@@ -138,6 +138,28 @@
       --progress-ink: linear-gradient(90deg, #355876 0%, #5782a6 100%);
     }
 
+    /* Radicals Mode Light Palette: Smoke-Grey Antique Xuan Paper (素宣 #F2F2EF -> #E7E7E2) */
+    body[data-mode="radicals"] {
+      --paper-bg: #edede8;
+      --paper-vignette: rgba(38, 38, 34, 0.08);
+      --paper-card: rgba(250, 250, 247, 0.92);
+      --paper-card-strong: rgba(252, 252, 249, 0.97);
+      --paper-surface: #fafaf7;
+      --ink-deep: #262626;
+      --ink-body: #32322e;
+      --ink-muted: #4A4A46;
+      --ink-soft: #75756f;
+      --cinnabar: #A63434;
+      --cinnabar-bright: #bd3c3c;
+      --cinnabar-soft: rgba(166, 52, 52, 0.11);
+      --border-subtle: rgba(38, 38, 38, 0.14);
+      --border-strong: rgba(38, 38, 38, 0.34);
+      --accent-bracket: rgba(166, 52, 52, 0.62);
+      --spotlight-tint: rgba(255, 255, 252, 0.55);
+      --sig-color: #3d3d39;
+      --progress-ink: linear-gradient(90deg, #3b3b37 0%, #A63434 100%);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -170,8 +192,8 @@
     }
 
     /* ============================================================
-       3 CRISP LIGHT SHUI-MO BACKGROUNDS (GPU-ONLY OPACITY CROSSFADE)
-       Song #f7f4ec | Article #e8f0ea | Roadmap #e8eef3
+       4 CRISP LIGHT SHUI-MO BACKGROUNDS (GPU-ONLY OPACITY CROSSFADE)
+       Song #f7f4ec | Article #e8f0ea | Roadmap #e8eef3 | Radicals #F2F2EF->#E7E7E2
     ============================================================ */
     .paper-tint-layer {
       position: fixed;
@@ -207,13 +229,27 @@
       opacity: 0;
     }
 
+    .paper-tint-radicals {
+      background-color: #edede8;
+      background-image:
+        linear-gradient(180deg, #F2F2EF 0%, #ECECE7 52%, #E7E7E2 100%);
+      opacity: 0;
+    }
+
     body[data-mode="article"] .paper-tint-song { opacity: 0; }
     body[data-mode="article"] .paper-tint-article { opacity: 1; }
     body[data-mode="article"] .paper-tint-roadmap { opacity: 0; }
+    body[data-mode="article"] .paper-tint-radicals { opacity: 0; }
 
     body[data-mode="roadmap"] .paper-tint-song { opacity: 0; }
     body[data-mode="roadmap"] .paper-tint-article { opacity: 0; }
     body[data-mode="roadmap"] .paper-tint-roadmap { opacity: 1; }
+    body[data-mode="roadmap"] .paper-tint-radicals { opacity: 0; }
+
+    body[data-mode="radicals"] .paper-tint-song { opacity: 0; }
+    body[data-mode="radicals"] .paper-tint-article { opacity: 0; }
+    body[data-mode="radicals"] .paper-tint-roadmap { opacity: 0; }
+    body[data-mode="radicals"] .paper-tint-radicals { opacity: 1; }
 
     /* One-time Canvas 128x128 Xuan Paper Grain Tile (Neutral subtle texture, zero yellow cast) */
     .xuan-grain-layer {
@@ -322,6 +358,18 @@
     body[data-mode="roadmap"] .shui-mo-art-song { opacity: 0; transform: translate3d(0, 8px, 0); }
     body[data-mode="roadmap"] .shui-mo-art-article { opacity: 0; transform: translate3d(0, 8px, 0); }
     body[data-mode="roadmap"] .shui-mo-art-roadmap { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Radicals Mode: completely hide Song (plum/sun/birds), Article (bamboo), and Roadmap (moon gate) art layers */
+    body[data-mode="radicals"] .shui-mo-art-song,
+    body[data-mode="radicals"] .shui-mo-art-article,
+    body[data-mode="radicals"] .shui-mo-art-roadmap,
+    body.mode-radicals .shui-mo-art-song,
+    body.mode-radicals .shui-mo-art-article,
+    body.mode-radicals .shui-mo-art-roadmap {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      display: none !important;
+    }
 
     /* Sun (Day) <-> Warm Gold Moon (Night) Crossfade in Song Mode */
     .song-sun-day { opacity: 1; transition: opacity var(--t-mode); }
@@ -570,19 +618,39 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 56px;
+      padding: 36px 64px;
+      border-top: 1px solid rgba(45, 38, 30, 0.22);
+      border-bottom: 1px solid rgba(45, 38, 30, 0.22);
+      background: linear-gradient(90deg, rgba(244, 238, 224, 0.72) 0%, rgba(252, 249, 241, 0.94) 50%, rgba(244, 238, 224, 0.72) 100%);
+      clip-path: inset(0 50% 0 50%);
+      will-change: clip-path, opacity;
+      animation: introScrollUnroll 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    .intro-stage::before,
+    .intro-stage::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 5px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #5c4534 0%, #3a2b20 50%, #5c4534 100%);
+      opacity: 0.72;
+    }
+
+    .intro-stage::before { left: 0; }
+    .intro-stage::after { right: 0; }
 
     .intro-ink-bloom {
       position: absolute;
-      width: 300px;
-      height: 190px;
+      width: 280px;
+      height: 170px;
       border-radius: 54% 46% 58% 42% / 48% 54% 46% 52%;
-      background: radial-gradient(ellipse at center, rgba(26, 23, 20, 0.16) 0%, rgba(40, 36, 31, 0.08) 46%, rgba(40, 36, 31, 0) 74%);
-      filter: blur(10px);
-      transform: scale(0.32);
+      background: radial-gradient(ellipse at center, rgba(26, 23, 20, 0.14) 0%, rgba(40, 36, 31, 0.06) 46%, rgba(40, 36, 31, 0) 74%);
+      transform: scale(0.4);
       opacity: 0;
-      animation: introInkSpread 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: introInkSpread 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
     }
 
     .intro-title {
@@ -596,21 +664,21 @@
       letter-spacing: 0.12em;
       line-height: 1.05;
       opacity: 0;
-      filter: blur(6px);
-      transform: scale(0.95);
-      animation: introTitleReveal 780ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+      filter: blur(4px);
+      transform: scale(0.96);
+      animation: introTitleReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
     }
 
     .intro-seal {
       position: absolute;
       top: 14px;
-      right: 12px;
+      right: 18px;
       z-index: 3;
       width: 44px;
       height: 44px;
       border: 2.2px solid var(--cinnabar);
       border-radius: 5px;
-      background: rgba(181, 56, 42, 0.07);
+      background: rgba(181, 56, 42, 0.08);
       color: var(--cinnabar);
       font-family: var(--font-hanzi);
       font-size: 0.96rem;
@@ -620,8 +688,8 @@
       text-align: center;
       box-shadow: inset 0 0 0 1px rgba(181, 56, 42, 0.28);
       opacity: 0;
-      transform: scale(2.2) rotate(-16deg);
-      animation: introSealStamp 320ms cubic-bezier(0.18, 0.89, 0.32, 1.18) 620ms forwards;
+      transform: scale(1.8) rotate(-12deg);
+      animation: introSealStamp 320ms cubic-bezier(0.18, 0.89, 0.32, 1.18) 520ms forwards;
     }
 
     .intro-skip-hint {
@@ -629,7 +697,7 @@
       bottom: max(26px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      font-family: var(--font-ui);
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 12.5px;
       font-style: italic;
       color: var(--ink-muted);
@@ -638,21 +706,26 @@
       user-select: none;
     }
 
+    @keyframes introScrollUnroll {
+      0% { clip-path: inset(0 50% 0 50%); opacity: 0.5; }
+      100% { clip-path: inset(0 0 0 0); opacity: 1; }
+    }
+
     @keyframes introInkSpread {
-      0% { transform: scale(0.32); opacity: 0; }
-      45% { opacity: 1; }
-      100% { transform: scale(1.22); opacity: 0.9; }
+      0% { transform: scale(0.4); opacity: 0; }
+      55% { opacity: 1; }
+      100% { transform: scale(1.16); opacity: 0.85; }
     }
 
     @keyframes introTitleReveal {
-      0% { opacity: 0; filter: blur(6px); transform: scale(0.95); }
+      0% { opacity: 0; filter: blur(4px); transform: scale(0.96); }
       100% { opacity: 1; filter: blur(0); transform: scale(1); }
     }
 
     @keyframes introSealStamp {
-      0% { opacity: 0; transform: scale(2.2) rotate(-16deg); }
-      70% { opacity: 1; transform: scale(0.93) rotate(-3deg); }
-      100% { opacity: 0.92; transform: scale(1) rotate(-4deg); }
+      0% { opacity: 0; transform: scale(1.8) rotate(-12deg); }
+      72% { opacity: 1; transform: scale(0.95) rotate(-3deg); }
+      100% { opacity: 0.94; transform: scale(1) rotate(-4deg); }
     }
 
     /* ============================================================
@@ -906,7 +979,7 @@
     .setup-hero-bar {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
       padding: 4px 2px 4px;
     }
 
@@ -915,19 +988,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .brand-lockup {
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .brand-title {
       margin: 0;
       font-family: var(--font-calligraphy);
-      font-size: clamp(2.25rem, 5vw, 3.1rem);
+      font-size: clamp(2.15rem, 4.8vw, 3.05rem);
       font-weight: 400;
       color: var(--ink-deep);
       line-height: 1.05;
@@ -955,6 +1029,117 @@
       box-shadow: inset 0 0 0 1px rgba(181, 56, 42, 0.22);
     }
 
+    /* Detached Antique-Paper Profile Card (Top-Right Corner of Header) */
+    .profile-card-box {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 340px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--paper-card-strong);
+      border: 1px solid rgba(45, 38, 30, 0.22);
+      box-shadow: 0 4px 14px rgba(26, 22, 16, 0.06);
+      color: var(--ink-deep);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      transition:
+        border-color var(--t-fast),
+        background-color var(--t-fast),
+        box-shadow var(--t-fast),
+        transform var(--t-release);
+    }
+
+    .profile-card-box:active {
+      transform: scale(0.975);
+      transition-duration: 80ms;
+    }
+
+    .profile-card-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .profile-card-rank-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .profile-card-rank-ico .val-rank-ico-sm {
+      width: 30px;
+      height: 30px;
+    }
+
+    .profile-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .profile-card-row1 {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .profile-card-name {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 132px;
+    }
+
+    .profile-card-sc {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a93226;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-card-row2 {
+      display: inline-flex;
+      align-items: baseline;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      color: var(--rank-color, #6b7075);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .setup-hero-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
     .hero-utility-group {
       display: flex;
       align-items: center;
@@ -976,6 +1161,13 @@
         border-color: var(--ink-deep);
         background: var(--paper-surface);
       }
+
+      .profile-card-box:hover {
+        border-color: rgba(45, 38, 30, 0.44);
+        background: var(--paper-surface);
+        box-shadow: 0 7px 18px rgba(26, 22, 16, 0.09);
+        transform: translateY(-1px);
+      }
     }
 
     .setup-hero-nav {
@@ -986,15 +1178,15 @@
       flex-wrap: wrap;
     }
 
-    /* Prominent 3-Mode Switcher with GSAP Expo Sliding Ink Pill */
+    /* Prominent 4-Mode Switcher with GSAP Expo Sliding Ink Pill */
     .mode-switch {
       position: relative;
       display: inline-grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
       gap: 2px;
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
       padding: 4px;
       background: var(--paper-card-strong);
       border: 1px solid var(--border-subtle);
@@ -1037,6 +1229,11 @@
       box-shadow: 0 4px 12px rgba(53, 88, 118, 0.24);
     }
 
+    body[data-mode="radicals"] .sliding-pill {
+      background: #A63434;
+      box-shadow: 0 4px 12px rgba(166, 52, 52, 0.24);
+    }
+
     .mode-btn {
       position: relative;
       z-index: 2;
@@ -1058,8 +1255,14 @@
 
     .mode-btn .zh-main { font-size: 1.08rem; }
 
-    .mode-btn.active {
-      color: #faf5e8;
+    .mode-btn.active,
+    .mode-btn.active .zh-main,
+    .mode-btn.active .vi-sub {
+      color: #ffffff;
+    }
+
+    .mode-btn.active .vi-sub {
+      opacity: 0.94;
     }
 
     .mode-swap-icon {
@@ -5553,22 +5756,28 @@
       }
 
       .mode-btn {
-        padding: 8px 4px;
-        gap: 3px;
-        font-size: 0.78rem;
+        padding: 7px 2px;
+        gap: 2px;
+        font-size: 0.72rem;
       }
 
       .mode-btn .svg-icon {
-        width: 13px;
-        height: 13px;
+        display: none;
+      }
+
+      .mode-btn .bi-nowrap {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        line-height: 1.1;
       }
 
       .mode-btn .zh-main {
-        font-size: 0.94rem;
+        font-size: 0.92rem;
       }
 
       .mode-btn .vi-sub {
-        font-size: 11px;
+        font-size: 10.5px;
       }
 
       .stage-card-head {
@@ -7614,12 +7823,12 @@
       flex-shrink: 0;
     }
 
-    /* Full-Screen Valorant-Inspired RANK UP Overlay (Zero backdrop-filter, GPU transform+opacity only) */
+    /* Full-Screen Opaque Pastel Valorant RANK UP Overlay (Zero backdrop-filter, 1.2s Reveal Phase) */
     .rankup-overlay {
       position: fixed;
       inset: 0;
-      z-index: 980;
-      background: rgba(15, 25, 35, 0.9);
+      z-index: 9990;
+      background: radial-gradient(circle at 50% 42%, var(--ru-bg-center, #FCF5DF) 0%, var(--ru-bg-edge, #F4E2B5) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -7628,8 +7837,10 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 280ms var(--ease-silk);
-      --ru-color: #d6a024;
+      transition: opacity 340ms cubic-bezier(0.16, 1, 0.3, 1);
+      --ru-bg-center: #FCF5DF;
+      --ru-bg-edge: #F4E2B5;
+      --ru-color: #8C6414;
     }
 
     .rankup-overlay.hidden {
@@ -7644,12 +7855,47 @@
     .rankup-overlay.closing {
       opacity: 0;
       pointer-events: none;
+      transition: opacity 300ms ease-out;
+    }
+
+    /* Subtle Tactical Geometric Grid & Diagonal Accent Lines on Pastel Canvas */
+    .rankup-tactical-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(to right, var(--ru-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--ru-color) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
+    }
+
+    /* Bright White Diagonal Light Sweep */
+    .rankup-sweep {
+      position: absolute;
+      top: -30%;
+      left: -40%;
+      width: 44%;
+      height: 165%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.68) 48%, rgba(255, 255, 255, 0.92) 52%, transparent 100%);
+      transform: rotate(22deg) translate3d(-120%, 0, 0);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-sweep {
+      animation: ruLightSweep 960ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
     }
 
     .rankup-stage {
       position: relative;
-      width: min(92vw, 480px);
-      min-height: 300px;
+      z-index: 2;
+      width: min(92vw, 520px);
+      min-height: 340px;
+      padding: 24px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -7662,51 +7908,70 @@
       position: absolute;
       left: 50%;
       top: 40%;
-      width: 560px;
-      height: 3px;
-      margin-left: -280px;
-      background: linear-gradient(90deg, transparent 0%, var(--ru-color) 42%, #ffffff 50%, var(--ru-color) 58%, transparent 100%);
+      width: min(96vw, 680px);
+      height: 2.5px;
+      margin-left: calc(min(96vw, 680px) * -0.5);
+      background: linear-gradient(90deg, transparent 0%, var(--ru-color) 36%, #ffffff 50%, var(--ru-color) 64%, transparent 100%);
       opacity: 0;
       pointer-events: none;
       will-change: transform, opacity;
     }
 
     .rankup-overlay.open .rankup-slash-a {
-      animation: ruSlashA 920ms var(--ease-silk) 320ms forwards;
+      animation: ruSlashA 1050ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
     }
 
     .rankup-overlay.open .rankup-slash-b {
-      height: 2px;
-      animation: ruSlashB 960ms var(--ease-silk) 380ms forwards;
+      height: 1.5px;
+      animation: ruSlashB 1080ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
     }
 
-    .rankup-ring {
+    .rankup-ring,
+    .rankup-ring-outer {
       position: absolute;
       left: 50%;
-      top: 40%;
-      width: 144px;
-      height: 144px;
-      margin-left: -72px;
-      margin-top: -72px;
+      top: 39%;
+      width: 156px;
+      height: 156px;
+      margin-left: -78px;
+      margin-top: -78px;
       border-radius: 50%;
-      border: 2.5px solid var(--ru-color);
-      box-shadow: 0 0 28px var(--ru-color);
-      opacity: 0;
       pointer-events: none;
+      opacity: 0;
       will-change: transform, opacity;
     }
 
+    .rankup-ring {
+      border: 2.5px solid var(--ru-color);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
+      box-shadow: 0 0 36px rgba(255, 255, 255, 0.85);
+    }
+
+    .rankup-ring-outer {
+      border: 1.5px dashed var(--ru-color);
+    }
+
     .rankup-overlay.open .rankup-ring {
-      animation: ruRingBurst 980ms var(--ease-silk) 360ms forwards;
+      animation: ruRingBurst 1020ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
+    }
+
+    .rankup-overlay.open .rankup-ring-outer {
+      animation: ruRingOuter 1120ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
     }
 
     .rankup-icon-stack {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 128px;
+      height: 128px;
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1000px;
+    }
+
+    .rankup-icon-stack .val-rank-ico-xl {
+      width: 112px;
+      height: 112px;
     }
 
     .rankup-old-icon,
@@ -7716,97 +7981,1188 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      backface-visibility: hidden;
       will-change: transform, opacity;
     }
 
     .rankup-overlay.open .rankup-old-icon {
-      animation: ruOldOut 480ms ease-in forwards;
+      animation: ruOldOut 420ms ease-in 60ms forwards;
     }
 
     .rankup-new-icon {
       opacity: 0;
-      transform: scale(1.75);
+      transform: rotateY(-180deg) scale(0.58);
+      filter: drop-shadow(0 14px 24px rgba(20, 24, 30, 0.24));
     }
 
     .rankup-overlay.open .rankup-new-icon {
-      animation: ruNewSlam 620ms var(--ease-silk) 400ms forwards;
+      animation: ruNewFlip3D 880ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
     }
 
     .rankup-kicker {
       font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
-      color: #f4f7fa;
+      letter-spacing: 0.26em;
+      color: var(--ru-color);
       opacity: 0;
       will-change: transform, opacity;
     }
 
     .rankup-overlay.open .rankup-kicker {
-      animation: ruTextIn 460ms var(--ease-silk) 480ms forwards;
+      animation: ruTextExpand 680ms cubic-bezier(0.16, 1, 0.3, 1) 480ms forwards;
     }
 
     .rankup-tier-title {
       display: inline-flex;
       align-items: baseline;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: clamp(1.65rem, 6.2vw, 2.45rem);
+      font-size: clamp(1.75rem, 6.4vw, 2.6rem);
       font-weight: 700;
       color: var(--ru-color);
-      line-height: 1.12;
+      line-height: 1.15;
       opacity: 0;
       will-change: transform, opacity;
     }
 
     .rankup-overlay.open .rankup-tier-title {
-      animation: ruTextIn 520ms var(--ease-silk) 560ms forwards;
+      animation: ruTextIn 620ms cubic-bezier(0.16, 1, 0.3, 1) 580ms forwards;
     }
 
     .rankup-sub-hint {
       font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
-      font-size: 0.82rem;
-      color: rgba(235, 242, 248, 0.78);
-      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ru-color);
+      margin-top: 8px;
       opacity: 0;
     }
 
     .rankup-overlay.open .rankup-sub-hint {
-      animation: ruTextIn 480ms var(--ease-silk) 720ms forwards;
+      animation: ruHintIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+    }
+
+    @keyframes ruLightSweep {
+      0% { opacity: 0; transform: rotate(22deg) translate3d(-110%, 0, 0); }
+      30% { opacity: 0.9; }
+      100% { opacity: 0; transform: rotate(22deg) translate3d(340%, 0, 0); }
     }
 
     @keyframes ruOldOut {
-      0% { opacity: 0.95; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.42); }
+      0% { opacity: 0.95; transform: rotateY(0deg) scale(1); }
+      100% { opacity: 0; transform: rotateY(90deg) scale(0.46); }
     }
 
-    @keyframes ruNewSlam {
-      0% { opacity: 0; transform: scale(1.78); }
-      58% { opacity: 1; transform: scale(0.95); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes ruNewFlip3D {
+      0% { opacity: 0; transform: rotateY(-180deg) scale(0.56); }
+      55% { opacity: 1; transform: rotateY(14deg) scale(1.12); }
+      82% { opacity: 1; transform: rotateY(-4deg) scale(0.985); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
     }
 
     @keyframes ruRingBurst {
-      0% { opacity: 0.92; transform: scale(0.55); }
-      100% { opacity: 0; transform: scale(2.55); }
+      0% { opacity: 0.88; transform: scale(0.48); }
+      100% { opacity: 0; transform: scale(2.75); }
+    }
+
+    @keyframes ruRingOuter {
+      0% { opacity: 0.55; transform: scale(0.65) rotate(0deg); }
+      100% { opacity: 0; transform: scale(2.3) rotate(36deg); }
     }
 
     @keyframes ruSlashA {
-      0% { opacity: 0; transform: rotate(-18deg) translate3d(-120px, 0, 0) scaleX(0.25); }
-      35% { opacity: 0.95; transform: rotate(-18deg) translate3d(0, 0, 0) scaleX(1.05); }
-      100% { opacity: 0; transform: rotate(-18deg) translate3d(120px, 0, 0) scaleX(0.35); }
+      0% { opacity: 0; transform: rotate(-16deg) translate3d(-140px, 0, 0) scaleX(0.25); }
+      38% { opacity: 0.72; transform: rotate(-16deg) translate3d(0, 0, 0) scaleX(1.06); }
+      100% { opacity: 0; transform: rotate(-16deg) translate3d(140px, 0, 0) scaleX(0.35); }
     }
 
     @keyframes ruSlashB {
-      0% { opacity: 0; transform: rotate(16deg) translate3d(110px, 0, 0) scaleX(0.25); }
-      35% { opacity: 0.75; transform: rotate(16deg) translate3d(0, 0, 0) scaleX(1); }
-      100% { opacity: 0; transform: rotate(16deg) translate3d(-110px, 0, 0) scaleX(0.35); }
+      0% { opacity: 0; transform: rotate(14deg) translate3d(130px, 0, 0) scaleX(0.25); }
+      38% { opacity: 0.56; transform: rotate(14deg) translate3d(0, 0, 0) scaleX(1); }
+      100% { opacity: 0; transform: rotate(14deg) translate3d(-130px, 0, 0) scaleX(0.35); }
+    }
+
+    @keyframes ruTextExpand {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.94); }
+      100% { opacity: 0.92; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     @keyframes ruTextIn {
-      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      0% { opacity: 0; transform: translate3d(0, 16px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes ruHintIn {
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+      100% { opacity: 0.74; transform: translate3d(0, 0, 0); }
+    }
+
+    /* ============================================================
+       SPOKEN CHINESE REFERENCE DICTIONARY MODAL (口语 · SỔ TAY KHẨU NGỮ)
+       Pure lookup reference — NO writing, NO typing, NO progress/rank
+    ============================================================ */
+    .spoken-pill-btn {
+      border-color: rgba(35, 110, 86, 0.34);
+    }
+
+    .spoken-dialog {
+      max-width: min(760px, 95vw);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 30px);
+      overflow: hidden;
+      padding: 18px 22px 20px;
+    }
+
+    .spoken-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-bottom: 12px;
+    }
+
+    .spoken-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .spoken-search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .spoken-search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(45, 38, 30, 0.24);
+      background: rgba(255, 253, 248, 0.96);
+      color: var(--ink-deep);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .spoken-search-input::placeholder {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .spoken-search-input:focus {
+      border-color: #236e56;
+      box-shadow: 0 0 0 3px rgba(35, 110, 86, 0.12);
+    }
+
+    .spoken-search-clear {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(45, 38, 30, 0.08);
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spoken-search-clear.hidden { display: none; }
+
+    .spoken-topic-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .spoken-topic-pill {
+      border: 1px solid rgba(45, 38, 30, 0.2);
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-release);
+    }
+
+    .spoken-topic-pill:active {
+      transform: scale(0.97);
+    }
+
+    .spoken-topic-pill.active {
+      background: #236e56;
+      border-color: #236e56;
+      color: #f7fdf9;
+      font-weight: 600;
+    }
+
+    .spoken-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+
+    .spoken-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    .spoken-topic-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 4px 0 2px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(45, 38, 30, 0.16);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+
+    .spoken-topic-heading .zh-main {
+      font-size: 1.04rem;
+      color: #236e56;
+    }
+
+    .spoken-card {
+      border: 1px solid rgba(45, 38, 30, 0.15);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 248, 0.94);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      contain: layout style;
+    }
+
+    .spoken-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .spoken-col {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .spoken-col-book {
+      background: rgba(53, 88, 118, 0.08);
+      border: 1px solid rgba(53, 88, 118, 0.24);
+    }
+
+    .spoken-col-real {
+      background: rgba(26, 132, 98, 0.11);
+      border: 1.2px solid rgba(26, 132, 98, 0.36);
+    }
+
+    .spoken-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .spoken-tag {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .spoken-col-book .spoken-tag { color: #355876; }
+    .spoken-col-real .spoken-tag { color: #197458; }
+
+    .spoken-pinyin {
+      font-family: var(--font-pinyin);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .spoken-zh {
+      font-family: var(--font-hanzi);
+      font-size: 1.42rem;
+      color: var(--ink-deep);
+      line-height: 1.28;
+      overflow-wrap: break-word;
+    }
+
+    .spoken-vi {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-body);
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    .spoken-note {
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: rgba(45, 38, 30, 0.045);
+      border-left: 2.5px solid #236e56;
+      border-radius: 0 6px 6px 0;
+      padding: 6px 10px;
+      line-height: 1.45;
+    }
+
+    .spoken-empty {
+      text-align: center;
+      padding: 28px 14px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spoken-topic-pill:hover:not(.active) {
+        border-color: #236e56;
+        color: #1c5a46;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .spoken-dialog {
+        padding: 14px 12px calc(16px + env(safe-area-inset-bottom));
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 24px);
+      }
+      .spoken-search-input {
+        font-size: 16px;
+        min-height: 40px;
+      }
+      .spoken-topic-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .spoken-topic-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .spoken-topic-pill {
+        flex-shrink: 0;
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+      .spoken-cols {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .spoken-zh {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* ============================================================
+       RADICALS MODE (部 · BỘ THỦ): SMOKE-GREY ANCIENT TEMPLE SVG & 50-RADICAL UI
+    ============================================================ */
+    body[data-mode="radicals"] .click-ink-ripple {
+      border-color: rgba(166, 52, 52, 0.56);
+      background: radial-gradient(circle, rgba(38, 38, 38, 0.12) 0%, rgba(38, 38, 38, 0) 72%);
+    }
+
+    .shui-mo-art-radicals {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0;
+      will-change: opacity, transform;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity var(--t-mode), transform var(--t-mode);
+    }
+
+    body[data-mode="radicals"] .shui-mo-art-radicals {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .temple-far-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .temple-mountains-svg {
+      width: 100%;
+      height: auto;
+      max-height: 52vh;
+      display: block;
+      pointer-events: none;
+    }
+
+    .temple-pavilion-slot {
+      position: absolute;
+      right: clamp(-30px, 1vw, 32px);
+      bottom: 0;
+      width: clamp(320px, 42vw, 620px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .temple-pavilion-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .temple-brush-slot {
+      position: absolute;
+      top: 68px;
+      left: clamp(10px, 2vw, 36px);
+      width: clamp(170px, 22vw, 300px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .temple-brush-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .radicals-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .radicals-panel.hidden { display: none; }
+
+    .radicals-hub-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      contain: layout style;
+    }
+
+    .radicals-hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .radicals-hub-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .radicals-hub-title {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radicals-hub-sub {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .radicals-prog-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .radicals-prog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink-body);
+    }
+
+    .radicals-prog-pill {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #A63434;
+      background: rgba(166, 52, 52, 0.09);
+      border: 1px solid rgba(166, 52, 52, 0.25);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .radicals-prog-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(38, 38, 38, 0.11);
+      overflow: hidden;
+    }
+
+    .radicals-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4A4A46 0%, #A63434 100%);
+      transition: width 360ms var(--ease-silk);
+    }
+
+    .radicals-filters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .radicals-group-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rad-group-pill {
+      border: 1px solid rgba(38, 38, 38, 0.2);
+      background: rgba(252, 252, 249, 0.9);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-release);
+    }
+
+    .rad-group-pill:active {
+      transform: scale(0.97);
+    }
+
+    .rad-group-pill.active {
+      background: #262626;
+      border-color: #262626;
+      color: #f7f7f4;
+      font-weight: 600;
+    }
+
+    .radicals-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(38, 38, 38, 0.07);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .rad-status-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-release);
+    }
+
+    .rad-status-btn:active { transform: scale(0.97); }
+
+    .rad-status-btn.active {
+      background: #A63434;
+      color: #fbfaf7;
+      font-weight: 600;
+    }
+
+    .radicals-music-slot {
+      margin: 0;
+    }
+
+    .radicals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      gap: 13px;
+    }
+
+    .radical-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: 0 5px 18px rgba(26, 26, 22, 0.045);
+      padding: 14px 15px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      contain: layout style;
+      transition: border-color var(--t-hover), transform var(--t-hover), box-shadow var(--t-hover);
+    }
+
+    .radical-card:active {
+      transform: scale(0.97);
+      transition-duration: 80ms;
+    }
+
+    .radical-card.learned {
+      border-color: rgba(166, 52, 52, 0.38);
+      background: rgba(252, 250, 247, 0.96);
+    }
+
+    .radical-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .radical-glyph-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .radical-glyph {
+      font-family: var(--font-hanzi);
+      font-size: 2.05rem;
+      line-height: 1.1;
+      color: var(--ink-deep);
+    }
+
+    .radical-hv-py {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .radical-hv {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #A63434;
+      line-height: 1.2;
+    }
+
+    .radical-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .radical-head-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .radical-done-tag {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #A63434;
+      background: rgba(166, 52, 52, 0.1);
+      border: 1px solid rgba(166, 52, 52, 0.28);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .radical-meaning {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.83rem;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+
+    .radical-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .radical-ex-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(38, 38, 38, 0.055);
+      border: 1px solid rgba(38, 38, 38, 0.1);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .radical-ex-chip .ex-hz {
+      font-family: var(--font-hanzi);
+      font-size: 0.96rem;
+      color: var(--ink-deep);
+    }
+
+    .radical-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(38, 38, 38, 0.12);
+    }
+
+    .radical-group-lbl {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .radical-write-btn {
+      padding: 5px 11px;
+      min-height: 32px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Radical Info Banner inside Screen 3 Writing Stage */
+    .radical-practice-info {
+      width: 100%;
+      max-width: 640px;
+      margin: 4px auto 2px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(38, 38, 38, 0.045);
+      border: 1px solid rgba(38, 38, 38, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .radical-practice-info.hidden { display: none; }
+
+    .radical-practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.88rem;
+      color: var(--ink-deep);
+    }
+
+    .radical-practice-glyph {
+      font-family: var(--font-hanzi);
+      font-size: 1.24rem;
+      color: #A63434;
+    }
+
+    .radical-practice-fallback-note {
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #A63434;
+      background: rgba(166, 52, 52, 0.1);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .radical-practice-examples {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rad-group-pill:hover:not(.active) {
+        border-color: #262626;
+        color: var(--ink-deep);
+      }
+      .radical-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(166, 52, 52, 0.48);
+        box-shadow: 0 10px 24px rgba(32, 32, 28, 0.09);
+      }
+    }
+
+    /* ============================================================
+       COMPREHENSIVE MOBILE RESPONSIVE POLISH (<= 768px & <= 480px)
+       Zero horizontal overflow, 2-tier Header, 2-col Radicals grid
+    ============================================================ */
+    @media (max-width: 768px) {
+      .app-shell,
+      .screen {
+        overflow-x: clip;
+      }
+
+      #screen-setup {
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+
+      .workspace-screen {
+        padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+
+      /* 2-Tier Mobile Header: Row 1 = Compact Logo Left + Compact Profile Card Right */
+      .setup-hero-bar {
+        gap: 10px;
+      }
+
+      .setup-hero-top {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand-lockup {
+        gap: 7px;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: clamp(1.52rem, 6.2vw, 2.05rem);
+        letter-spacing: 0.04em;
+      }
+
+      .seal-stamp {
+        width: 30px;
+        height: 30px;
+        font-size: 0.72rem;
+      }
+
+      .profile-card-box {
+        padding: 6px 9px;
+        border-radius: 10px;
+        max-width: 55vw;
+        flex-shrink: 1;
+      }
+
+      .profile-card-inner {
+        gap: 7px;
+      }
+
+      .profile-card-rank-ico .val-rank-ico-sm {
+        width: 24px;
+        height: 24px;
+      }
+
+      .profile-card-row1 {
+        gap: 5px;
+      }
+
+      .profile-card-name {
+        font-size: 0.78rem;
+        max-width: 82px;
+      }
+
+      .profile-card-sc {
+        font-size: 0.72rem;
+        gap: 3px;
+      }
+
+      .profile-card-row2 {
+        font-size: 0.67rem;
+      }
+
+      /* Row 2 = 4 Utility Buttons evenly laid out in 2x2 Grid (min-height >= 38px) */
+      .setup-hero-tools {
+        width: 100%;
+      }
+
+      .hero-utility-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+      }
+
+      .hero-utility-group .btn-pill-util {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 10px;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      /* 4-Mode Switcher touch-friendly */
+      .mode-switch {
+        min-height: 44px;
+        padding: 4px;
+      }
+
+      .mode-btn {
+        min-height: 38px;
+        padding: 6px 4px;
+        font-size: 0.8rem;
+        gap: 4px;
+      }
+
+      /* Radicals Hub & 2-Column Mobile Card Grid */
+      .radicals-hub-card {
+        padding: 13px 12px 15px;
+      }
+
+      .radicals-group-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .radicals-group-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .rad-group-pill {
+        flex-shrink: 0;
+        min-height: 38px;
+        padding: 6px 12px;
+      }
+
+      .radicals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .radical-card {
+        padding: 11px 10px 10px;
+        gap: 6px;
+        border-radius: 10px;
+      }
+
+      .radical-glyph-wrap {
+        gap: 6px;
+      }
+
+      .radical-glyph {
+        font-size: 1.68rem;
+      }
+
+      .radical-hv {
+        font-size: 0.8rem;
+      }
+
+      .radical-py {
+        font-size: 0.78rem;
+      }
+
+      .radical-done-tag {
+        font-size: 0.64rem;
+        padding: 2px 5px;
+      }
+
+      .radical-meaning {
+        font-size: 0.77rem;
+        line-height: 1.35;
+      }
+
+      .radical-examples {
+        gap: 4px;
+      }
+
+      .radical-ex-chip {
+        padding: 2px 5px;
+        font-size: 0.69rem;
+      }
+
+      .radical-ex-chip .ex-hz {
+        font-size: 0.88rem;
+      }
+
+      .radical-card-foot {
+        padding-top: 6px;
+        gap: 6px;
+      }
+
+      .radical-write-btn {
+        min-height: 34px;
+        padding: 4px 10px;
+        font-size: 0.76rem;
+      }
+
+      .temple-pavilion-slot {
+        width: 72vw;
+        opacity: 0.85;
+      }
+
+      /* Centered HanziWriter & Modals with Safe-Area Clearance */
+      .writer-stage {
+        align-items: center;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+
+      .writer-boxes-row {
+        justify-content: center;
+        max-width: 100%;
+      }
+
+      .modal-overlay {
+        padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      }
+
+      .modal-dialog {
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-title {
+        font-size: clamp(1.38rem, 5.8vw, 1.72rem);
+      }
+
+      .seal-stamp {
+        width: 26px;
+        height: 26px;
+        font-size: 0.64rem;
+      }
+
+      .profile-card-box {
+        padding: 5px 8px;
+        max-width: 58vw;
+      }
+
+      .profile-card-rank-ico .val-rank-ico-sm {
+        width: 21px;
+        height: 21px;
+      }
+
+      .profile-card-name {
+        font-size: 0.74rem;
+        max-width: 72px;
+      }
+
+      .profile-card-sc {
+        font-size: 0.69rem;
+      }
+
+      .profile-card-row2 {
+        font-size: 0.63rem;
+      }
+
+      .mode-btn .svg-icon {
+        display: none;
+      }
+
+      .mode-btn .bi-nowrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        line-height: 1.12;
+      }
+
+      .mode-btn .zh-main {
+        font-size: 0.94rem;
+      }
+
+      .mode-btn .vi-sub {
+        font-size: 0.68rem;
+      }
+
+      .radical-group-lbl {
+        display: none;
+      }
+
+      .radical-write-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ============================================================
+       UNIFIED SMOOTH FADE MODE TRANSITION (280ms ease-out, NO clip-path/rotateX)
+    ============================================================ */
+    .mode-fade-in {
+      animation: modeSmoothFadeIn 280ms ease-out both;
+    }
+
+    @keyframes modeSmoothFadeIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     /* ============================================================
@@ -7820,8 +9176,12 @@
         scroll-behavior: auto !important;
       }
       .modal-dialog,
-      .motion-blur-in {
+      .motion-blur-in,
+      .mode-fade-in,
+      .intro-stage {
         filter: none !important;
+        clip-path: none !important;
+        transform: none !important;
       }
       .click-ink-ripple {
         display: none !important;
@@ -7841,10 +9201,11 @@
   <!-- Top Ink Reading Progress Bar (Screen 2 Only, GPU scaleX) -->
   <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
 
-  <!-- Smooth Crossfading Paper Tint Layers (3 Light Palettes: Song / Article / Roadmap) -->
+  <!-- Smooth Crossfading Paper Tint Layers (4 Light Palettes: Song / Article / Roadmap / Radicals) -->
   <div class="paper-tint-layer paper-tint-song" aria-hidden="true"></div>
   <div class="paper-tint-layer paper-tint-article" aria-hidden="true"></div>
   <div class="paper-tint-layer paper-tint-roadmap" aria-hidden="true"></div>
+  <div class="paper-tint-layer paper-tint-radicals" aria-hidden="true"></div>
   <!-- One-time 128x128 Xuan Paper Grain Tile & Pure-CSS Frame Vignette -->
   <div id="xuan-grain-layer" class="xuan-grain-layer" aria-hidden="true"></div>
   <div class="paper-vignette-layer" aria-hidden="true"></div>
@@ -8075,6 +9436,96 @@
     </div>
   </div>
 
+  <!-- ============================================================
+       6D. RADICALS MODE SHUI-MO SVG ART (素宣 · 飞檐古刹 ANCIENT TEMPLE & MISTY PEAKS)
+       Ultra-light pure inline vector paths, opacity 0.12-0.18
+  ============================================================ -->
+  <div id="shui-mo-art-radicals" class="shui-mo-art-radicals" aria-hidden="true">
+    <!-- Far misty ink mountain ridges -->
+    <div class="temple-far-slot" data-depth="far">
+      <svg class="temple-mountains-svg" viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 320 C 160 250, 290 210, 440 265 C 580 315, 720 190, 910 230 C 1090 268, 1240 168, 1440 218 L 1440 420 L 0 420 Z" fill="#262626" opacity="0.075" />
+        <path d="M0 356 C 210 296, 360 330, 560 286 C 770 240, 960 318, 1180 262 C 1300 232, 1380 248, 1440 268 L 1440 420 L 0 420 Z" fill="#3a3a36" opacity="0.095" />
+        <path d="M40 310 C 180 245, 310 215, 455 268" stroke="#262626" stroke-width="1.6" stroke-linecap="round" opacity="0.14" />
+        <path d="M680 226 C 810 194, 965 215, 1120 252" stroke="#262626" stroke-width="1.4" stroke-linecap="round" opacity="0.13" />
+        <!-- Soft mist bands -->
+        <path d="M80 342 C 260 330, 460 354, 720 338" stroke="#4a4a46" stroke-width="6.5" stroke-linecap="round" opacity="0.09" />
+        <path d="M760 308 C 980 294, 1180 316, 1380 298" stroke="#4a4a46" stroke-width="5.5" stroke-linecap="round" opacity="0.08" />
+      </svg>
+    </div>
+
+    <!-- Top-left dry brush strokes & tiny subtle cinnabar seal stamp -->
+    <div class="temple-brush-slot" data-depth="mid">
+      <svg class="temple-brush-svg" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#262626" stroke-linecap="round">
+          <path d="M18 44 C 78 36, 152 40, 246 32" stroke-width="4.5" opacity="0.13" />
+          <path d="M24 49 C 96 42, 168 46, 232 39" stroke-width="1.8" stroke-dasharray="28 9 14 7" opacity="0.15" />
+          <path d="M42 74 C 110 66, 184 72, 276 62" stroke-width="2.8" opacity="0.12" />
+          <path d="M32 96 C 90 92, 138 96, 198 90" stroke-width="1.4" stroke-dasharray="18 8" opacity="0.13" />
+        </g>
+        <!-- Tiny faint cinnabar seal in corner -->
+        <g opacity="0.18" transform="translate(28, 118) rotate(-4)">
+          <rect x="0" y="0" width="28" height="28" rx="3" stroke="#A63434" stroke-width="1.8" fill="rgba(166,52,52,0.10)" />
+          <text x="14" y="20" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="#A63434">古</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bottom-right Ancient Temple / Pavilion with upturned curved eaves (飞檐古刹 · 白描水墨) -->
+    <div class="temple-pavilion-slot" data-depth="near">
+      <svg class="temple-pavilion-svg" viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#262626" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Finial spire -->
+          <path d="M352 46 L352 72" stroke-width="2.5" opacity="0.18" />
+          <circle cx="352" cy="54" r="4" stroke-width="1.9" opacity="0.17" />
+
+          <!-- Upper Tier Upturned Curved Eaves (飞檐) -->
+          <path d="M352 72 C 322 92, 278 106, 214 114 C 228 102, 234 96, 224 92" stroke-width="2.8" opacity="0.18" />
+          <path d="M352 72 C 382 92, 426 106, 490 114 C 476 102, 470 96, 480 92" stroke-width="2.8" opacity="0.18" />
+          <path d="M226 116 C 288 112, 416 112, 478 116" stroke-width="2.4" opacity="0.17" />
+          <path d="M244 123 C 304 120, 400 120, 460 123" stroke-width="1.5" opacity="0.14" />
+          <!-- Upper roof wash -->
+          <path d="M352 74 C 324 94, 280 107, 226 115 L 478 115 C 424 107, 380 94, 352 74 Z" fill="#262626" stroke="none" opacity="0.11" />
+
+          <!-- Upper Pavilion Pillars & Lattice -->
+          <path d="M276 123 L276 176 M314 123 L314 176 M390 123 L390 176 M428 123 L428 176" stroke-width="2.2" opacity="0.16" />
+          <path d="M270 156 L434 156 M270 170 L434 170" stroke-width="1.4" opacity="0.13" />
+
+          <!-- Main Lower Tier Sweeping Curved Eaves (重檐飞角) -->
+          <path d="M274 176 C 234 196, 186 212, 118 220 C 134 206, 142 198, 128 192" stroke-width="3.2" opacity="0.18" />
+          <path d="M430 176 C 470 196, 518 212, 586 220 C 570 206, 562 198, 576 192" stroke-width="3.2" opacity="0.18" />
+          <path d="M132 222 C 236 216, 468 216, 572 222" stroke-width="2.8" opacity="0.17" />
+          <path d="M162 232 C 258 228, 446 228, 542 232" stroke-width="1.6" opacity="0.14" />
+          <!-- Lower roof wash -->
+          <path d="M274 178 C 234 198, 186 212, 134 221 L 570 221 C 518 212, 470 198, 430 178 Z" fill="#262626" stroke="none" opacity="0.10" />
+
+          <!-- Main Hall Columns & Hanging Lantern -->
+          <path d="M204 232 L204 342 M268 232 L268 342 M436 232 L436 342 M500 232 L500 342" stroke-width="2.8" opacity="0.16" />
+          <!-- Arched Temple Gate -->
+          <path d="M312 342 L312 284 C 312 260, 392 260, 392 284 L392 342" stroke-width="2.2" opacity="0.15" />
+          <!-- Subtle hanging eaves bell/lantern -->
+          <path d="M168 225 L168 248" stroke-width="1.3" opacity="0.14" />
+          <ellipse cx="168" cy="256" rx="6" ry="8" stroke-width="1.4" opacity="0.15" />
+
+          <!-- Stone Terrace, Balustrade & Steps -->
+          <path d="M138 344 L564 344 M118 364 L578 364 M96 388 L590 388" stroke-width="2.2" opacity="0.15" />
+          <path d="M300 344 L290 388 M404 344 L414 388 M296 358 L408 358 M292 374 L412 374" stroke-width="1.5" opacity="0.13" />
+
+          <!-- Expressive Dry-Brush Pine & Rock Silhouette at Base -->
+          <path d="M26 420 C 78 378, 132 368, 194 384 C 244 396, 286 410, 344 416" stroke-width="4.2" opacity="0.12" />
+          <path d="M74 378 C 86 342, 102 318, 128 302" stroke-width="2.6" opacity="0.14" />
+          <path d="M96 334 C 74 328, 56 330, 38 338" stroke-width="2" opacity="0.13" />
+          <path d="M114 316 C 136 308, 158 310, 178 318" stroke-width="1.8" opacity="0.13" />
+          <!-- Tiny muted cinnabar temple seal stamp at bottom-right -->
+          <g opacity="0.18" transform="translate(534, 396) rotate(3)">
+            <rect x="0" y="0" width="24" height="24" rx="2.5" stroke="#A63434" stroke-width="1.6" fill="rgba(166,52,52,0.10)" />
+            <text x="12" y="17" text-anchor="middle" font-family="serif" font-size="13" font-weight="700" fill="#A63434">部</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
   <!-- Dynamic Shui-Mo Canvas: Subtle Ink Drops & Falling Petals/Bamboo Leaves (Song & Article) -->
   <canvas id="ink-bg-canvas" aria-hidden="true"></canvas>
 
@@ -8180,6 +9631,22 @@
               <div class="seal-stamp" aria-hidden="true">词<br />墨</div>
             </div>
 
+            <!-- Detached Antique-Paper Profile Card (Top-Right Corner) -->
+            <button type="button" id="btn-open-profile" class="profile-card-box magnetic-btn" title="Hồ sơ &amp; Social Credits">
+              <span id="profile-btn-label" class="profile-card-inner">
+                <span class="profile-card-rank-ico"><span class="val-rank-fallback val-rank-ico-sm" style="--rank-color:#6b7075;">I1</span></span>
+                <span class="profile-card-meta">
+                  <span class="profile-card-row1">
+                    <span class="profile-card-name">Đặt tên</span>
+                    <span class="profile-card-sc"><svg class="cn-flag-svg" width="15" height="10" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
+                  </span>
+                  <span class="profile-card-row2" style="--rank-color:#6b7075;"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="setup-hero-tools">
             <div class="hero-utility-group">
               <button type="button" id="btn-open-duel" class="btn btn-pill-util duel-pill-btn magnetic-btn" title="Phòng đấu song song 1v1 (PeerJS)">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -8195,13 +9662,6 @@
                   <span class="vi-sub">Phòng đấu</span>
                 </span>
               </button>
-              <button type="button" id="btn-open-profile" class="btn btn-pill-util profile-pill-btn magnetic-btn" title="Hồ sơ &amp; Social Credits">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21a8 8 0 0 0-16 0"></path>
-                  <circle cx="12" cy="8" r="4"></circle>
-                </svg>
-                <span id="profile-btn-label" class="profile-pill-text"><span class="profile-pill-name">Đặt tên</span><span>·</span><svg class="cn-flag-svg" width="16" height="11" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
-              </button>
               <button type="button" id="btn-open-leaderboard" class="btn btn-pill-util lb-pill-btn magnetic-btn" title="Bảng xếp hạng trực tiếp (Supabase Live)">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
@@ -8214,6 +9674,17 @@
                 <span class="bi-nowrap">
                   <span class="zh-main">榜</span>
                   <span class="vi-sub">Bảng xếp hạng</span>
+                </span>
+              </button>
+              <button type="button" id="btn-open-spoken" class="btn btn-pill-util spoken-pill-btn magnetic-btn" title="Sổ tay khẩu ngữ tra cứu (Trong sách vs Thực tế)">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  <path d="M8 9h8"></path>
+                  <path d="M8 13h5"></path>
+                </svg>
+                <span class="bi-nowrap">
+                  <span class="zh-main">口语</span>
+                  <span class="vi-sub">Khẩu ngữ</span>
                 </span>
               </button>
               <button type="button" id="btn-open-progress" class="btn btn-pill-util magnetic-btn">
@@ -8264,6 +9735,17 @@
                 <span class="bi-nowrap">
                   <span class="zh-main">修习</span>
                   <span class="vi-sub">Lộ trình</span>
+                </span>
+              </button>
+              <button type="button" id="btn-mode-radicals" class="mode-btn magnetic-btn" role="tab" aria-selected="false">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M12 3v18"></path>
+                  <path d="M3 12h18"></path>
+                </svg>
+                <span class="bi-nowrap">
+                  <span class="zh-main">部</span>
+                  <span class="vi-sub">Bộ thủ</span>
                 </span>
               </button>
             </div>
@@ -8653,6 +10135,61 @@
             </div>
           </div>
         </section>
+
+        <!-- ============================================================
+             MODE 4: 50 CORE CHINESE RADICALS (部 · BỘ THỦ CỐT LÕI)
+        ============================================================ -->
+        <section id="radicals-panel" class="radicals-panel hidden" aria-label="Luyện 50 bộ thủ tiếng Trung cốt lõi">
+          <div class="radicals-hub-card ink-box">
+            <div class="radicals-hub-top">
+              <div class="radicals-hub-title-wrap">
+                <h2 class="radicals-hub-title">
+                  <span class="zh-main">核心部首 · 50 部</span>
+                  <span>Luyện 50 Bộ thủ cốt lõi</span>
+                </h2>
+                <p class="radicals-hub-sub">Bật sẵn nét mờ dẫn hướng khi tập viết · Hoàn thành lần đầu +5 SC, luyện lại +1 SC</p>
+              </div>
+              <button type="button" id="btn-rad-practice-group" class="btn btn-primary magnetic-btn">
+                <span class="bi-nowrap">
+                  <span class="zh-main">练本组</span>
+                  <span class="vi-sub">Luyện cả nhóm</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="radicals-prog-row">
+              <div class="radicals-prog-head">
+                <span id="radicals-prog-text">Đã làm quen <strong>0 / 50</strong> bộ</span>
+                <span id="radicals-prog-pct" class="radicals-prog-pill">0%</span>
+              </div>
+              <div class="radicals-prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="radicals-prog-bar">
+                <div id="radicals-prog-fill" class="radicals-prog-fill"></div>
+              </div>
+            </div>
+
+            <div class="radicals-filters-row">
+              <div id="radicals-group-pills" class="radicals-group-pills" role="tablist" aria-label="Nhóm bộ thủ">
+                <button type="button" class="rad-group-pill active" data-rad-group="all" role="tab" aria-selected="true">Tất cả (50)</button>
+                <button type="button" class="rad-group-pill" data-rad-group="human" role="tab" aria-selected="false">Con người &amp; Cơ thể (12)</button>
+                <button type="button" class="rad-group-pill" data-rad-group="nature" role="tab" aria-selected="false">Thiên nhiên &amp; Ngũ hành (13)</button>
+                <button type="button" class="rad-group-pill" data-rad-group="life" role="tab" aria-selected="false">Đời sống &amp; Nhà cửa (13)</button>
+                <button type="button" class="rad-group-pill" data-rad-group="action" role="tab" aria-selected="false">Hành động &amp; Loài vật (12)</button>
+              </div>
+
+              <div class="radicals-status-group" role="group" aria-label="Lọc trạng thái học bộ thủ">
+                <button type="button" class="rad-status-btn active" data-rad-status="all" aria-pressed="true">Tất cả</button>
+                <button type="button" class="rad-status-btn" data-rad-status="unlearned" aria-pressed="false">Chưa học</button>
+                <button type="button" class="rad-status-btn" data-rad-status="learned" aria-pressed="false">Đã học</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Persistent Music Box Slot (mounted here when in Radicals Mode) -->
+          <div id="music-slot-radicals" class="radicals-music-slot"></div>
+
+          <!-- 50-Radical Card Grid -->
+          <div id="radicals-grid" class="radicals-grid" aria-label="Danh sách 50 bộ thủ"></div>
+        </section>
       </div>
     </main>
 
@@ -8853,6 +10390,12 @@
             <div id="prompt-context-zh" class="prompt-context-zh"></div>
             <div id="prompt-context-py" class="prompt-context-py"></div>
             <div id="prompt-context-vi" class="prompt-context-vi"></div>
+          </div>
+
+          <!-- Radicals Practice Info Strip (Shown only when practicing Radicals) -->
+          <div id="radical-practice-info" class="radical-practice-info hidden" aria-live="polite">
+            <div id="radical-practice-top" class="radical-practice-top"></div>
+            <div id="radical-practice-examples" class="radical-practice-examples"></div>
           </div>
 
           <div class="prompt-actions-row">
@@ -9617,20 +11160,71 @@
   </div>
 
   <!-- ============================================================
+       SPOKEN CHINESE REFERENCE DICTIONARY MODAL (口语 · SỔ TAY KHẨU NGỮ)
+       Pure lookup reference — NO writing, NO typing, NO rank/SC
+  ============================================================ -->
+  <div id="spoken-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="spoken-modal-title" aria-hidden="true">
+    <div class="modal-dialog spoken-dialog">
+      <div class="modal-header">
+        <h2 id="spoken-modal-title" class="modal-title bi-inline">
+          <span class="zh-main">口语手册</span>
+          <span class="vi-sub">Sổ tay khẩu ngữ · Trong sách vs Thực tế</span>
+        </h2>
+        <button type="button" id="btn-spoken-close" class="modal-close-x" aria-label="Đóng">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="spoken-controls">
+        <div class="spoken-search-wrap">
+          <svg class="svg-icon spoken-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.8-3.8"></path>
+          </svg>
+          <input
+            id="spoken-search-input"
+            class="spoken-search-input"
+            type="text"
+            placeholder="Tìm chữ Hán, Pinyin (vd: qingjin, kun) hoặc nghĩa tiếng Việt..."
+            autocomplete="off"
+          />
+          <button type="button" id="btn-spoken-search-clear" class="spoken-search-clear hidden" aria-label="Xóa từ khóa">×</button>
+        </div>
+        <div id="spoken-topic-pills" class="spoken-topic-pills" role="tablist" aria-label="Lọc chủ đề khẩu ngữ"></div>
+      </div>
+
+      <div class="spoken-meta-bar">
+        <span id="spoken-count-meta">Đang tải sổ tay khẩu ngữ…</span>
+        <span>Tra cứu thuần · Bấm loa để nghe phát âm</span>
+      </div>
+
+      <div id="spoken-list" class="spoken-list" aria-live="polite">
+        <div class="spoken-empty">Đang tải dữ liệu khẩu ngữ từ GitHub…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        VALORANT FULL-SCREEN RANK UP OVERLAY (CLICK ANYWHERE TO DISMISS)
   ============================================================ -->
   <div id="rankup-overlay" class="rankup-overlay hidden" role="status" aria-live="assertive" aria-label="Thăng hạng Valorant">
+    <div class="rankup-tactical-grid" aria-hidden="true"></div>
+    <div class="rankup-sweep" aria-hidden="true"></div>
     <div class="rankup-stage">
       <div class="rankup-slash rankup-slash-a" aria-hidden="true"></div>
       <div class="rankup-slash rankup-slash-b" aria-hidden="true"></div>
       <div class="rankup-ring" aria-hidden="true"></div>
+      <div class="rankup-ring-outer" aria-hidden="true"></div>
       <div class="rankup-icon-stack">
         <div id="rankup-old-icon" class="rankup-old-icon"></div>
         <div id="rankup-new-icon" class="rankup-new-icon"></div>
       </div>
       <div class="rankup-kicker">段位晋升 · RANK UP</div>
       <div id="rankup-tier-title" class="rankup-tier-title"><span class="rank-zh">黑铁二</span><span class="rank-sep">/</span><span class="rank-en">IRON 2</span></div>
-      <div id="rankup-sub-hint" class="rankup-sub-hint">Chạm bất kỳ đâu để tiếp tục</div>
+      <div id="rankup-sub-hint" class="rankup-sub-hint">Nhấn bất kỳ đâu để tiếp tục</div>
     </div>
   </div>
 
@@ -9669,6 +11263,7 @@
         favSongs: 'moyun_fav_songs_v1',
         userProfile: 'moyun_user_profile_v2',
         valRanksCache: 'moyun_val_ranks_v1',
+        radicals: 'moyun_radicals_v1',
       };
 
       const LEGACY_PROFILE_KEY = 'moyun_user_profile_v1';
@@ -10139,6 +11734,7 @@
         btnOpenProfile: document.getElementById('btn-open-profile'),
         profileBtnLabel: document.getElementById('profile-btn-label'),
         btnOpenLeaderboard: document.getElementById('btn-open-leaderboard'),
+        btnOpenSpoken: document.getElementById('btn-open-spoken'),
         btnOpenProgress: document.getElementById('btn-open-progress'),
         progressBtnLabel: document.getElementById('progress-btn-label'),
 
@@ -10172,6 +11768,15 @@
         lbUnnamedBanner: document.getElementById('lb-unnamed-banner'),
         btnLbSetName: document.getElementById('btn-lb-set-name'),
         lbList: document.getElementById('lb-list'),
+
+        // Spoken Chinese Reference Dictionary Modal DOM
+        spokenModal: document.getElementById('spoken-modal'),
+        btnSpokenClose: document.getElementById('btn-spoken-close'),
+        spokenSearchInput: document.getElementById('spoken-search-input'),
+        btnSpokenSearchClear: document.getElementById('btn-spoken-search-clear'),
+        spokenTopicPills: document.getElementById('spoken-topic-pills'),
+        spokenCountMeta: document.getElementById('spoken-count-meta'),
+        spokenList: document.getElementById('spoken-list'),
 
         // Duel Mode DOM
         practiceStageStepper: document.getElementById('practice-stage-stepper'),
@@ -10221,6 +11826,20 @@
         btnModeSong: document.getElementById('btn-mode-song'),
         btnModeArticle: document.getElementById('btn-mode-article'),
         btnModeRoadmap: document.getElementById('btn-mode-roadmap'),
+        btnModeRadicals: document.getElementById('btn-mode-radicals'),
+        shuiMoArtRadicals: document.getElementById('shui-mo-art-radicals'),
+        radicalsPanel: document.getElementById('radicals-panel'),
+        radicalsProgText: document.getElementById('radicals-prog-text'),
+        radicalsProgPct: document.getElementById('radicals-prog-pct'),
+        radicalsProgBar: document.getElementById('radicals-prog-bar'),
+        radicalsProgFill: document.getElementById('radicals-prog-fill'),
+        radicalsGroupPills: document.getElementById('radicals-group-pills'),
+        radicalsStatusBtns: Array.from(document.querySelectorAll('.rad-status-btn')),
+        btnRadPracticeGroup: document.getElementById('btn-rad-practice-group'),
+        radicalsGrid: document.getElementById('radicals-grid'),
+        radicalPracticeInfo: document.getElementById('radical-practice-info'),
+        radicalPracticeTop: document.getElementById('radical-practice-top'),
+        radicalPracticeExamples: document.getElementById('radical-practice-examples'),
         lrcCollapsible: document.getElementById('lrc-collapsible'),
         lrcSearchCard: document.getElementById('lrc-search-card'),
         lrcSearchInput: document.getElementById('lrc-search-input'),
@@ -10239,6 +11858,7 @@
 
         musicSlotSetup: document.getElementById('music-slot-setup'),
         musicSlotRoadmap: document.getElementById('music-slot-roadmap'),
+        musicSlotRadicals: document.getElementById('music-slot-radicals'),
         sharedMusicCard: document.getElementById('shared-music-card'),
         audioFileInput: document.getElementById('audio-file-input'),
         btnPickAudio: document.getElementById('btn-pick-audio'),
@@ -10497,6 +12117,7 @@
       }
 
       function getThemeColorForState() {
+        if (state.mode === 'radicals') return '#F2F2EF';
         if (state.mode === 'roadmap') return '#e8eef3';
         if (state.mode === 'article') return '#e8f0ea';
         return '#f7f4ec';
@@ -10790,10 +12411,12 @@
           }
         }
 
-        // Sliding Ink Pill for 3-Mode Switcher (歌曲 ⇄ 文章 ⇄ 修习)
+        // Sliding Ink Pill for 4-Mode Switcher (歌曲 ⇄ 文章 ⇄ 修习 ⇄ 部)
         function updateModePill(instant = false) {
           const activeBtn =
-            state.mode === 'roadmap'
+            state.mode === 'radicals'
+              ? dom.btnModeRadicals
+              : state.mode === 'roadmap'
               ? dom.btnModeRoadmap
               : state.mode === 'article'
               ? dom.btnModeArticle
@@ -11276,6 +12899,9 @@
 
         function getScrollBlurTarget() {
           if (dom.screenSetup && !dom.screenSetup.classList.contains('hidden')) {
+            if (state.mode === 'radicals') {
+              return dom.radicalsGrid || dom.radicalsPanel;
+            }
             if (state.mode === 'roadmap') {
               if (dom.roadmapDetailView && !dom.roadmapDetailView.classList.contains('hidden')) {
                 return dom.roadmapWordGrid || dom.roadmapDetailView;
@@ -11821,31 +13447,48 @@
       })();
 
       // ============================================================
-      // INTRO ANIMATION CONTROLLER (ENSURES display:none + LOCK GATE HANDOFF)
+      // INTRO ANIMATION CONTROLLER (ONCE PER SESSION VIA sessionStorage, ~1.3s, CLICK TO SKIP)
       // ============================================================
       const IntroController = (() => {
+        const SESSION_KEY = 'moyun_intro_seen_v1';
         let dismissed = false;
         let autoTimer = null;
+
+        function markSeen() {
+          try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+        }
+
+        function alreadySeen() {
+          try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) { return false; }
+        }
 
         function dismiss() {
           if (dismissed) return;
           dismissed = true;
           clearTimeout(autoTimer);
+          markSeen();
           dom.introOverlay.classList.add('fade-out');
           setTimeout(() => {
             dom.introOverlay.style.display = 'none';
             dom.introOverlay.style.pointerEvents = 'none';
             AccessGate.onIntroFinished();
-          }, 360);
+          }, 280);
         }
 
         function init() {
+          if (alreadySeen() || MotionSystem.isReducedMotion()) {
+            dismissed = true;
+            dom.introOverlay.style.display = 'none';
+            dom.introOverlay.style.pointerEvents = 'none';
+            AccessGate.onIntroFinished();
+            return;
+          }
           dom.introOverlay.addEventListener('click', dismiss);
           dom.introOverlay.addEventListener('touchstart', dismiss, { passive: true });
           dom.introOverlay.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') dismiss();
           });
-          autoTimer = setTimeout(dismiss, 1450);
+          autoTimer = setTimeout(dismiss, 1300);
         }
 
         return { init, dismiss };
@@ -11984,9 +13627,14 @@
         }
 
         function setMode(mode) {
+          if (canvas) {
+            canvas.style.opacity = mode === 'radicals' ? '0' : '1';
+          }
           if (mode === 'roadmap') {
             targetRoadmapBlend = 1;
             if (roadmapMotes.length === 0) syncRoadmapAmbientPool(true);
+          } else if (mode === 'radicals') {
+            targetRoadmapBlend = 1;
           } else {
             targetRoadmapBlend = 0;
             targetBlend = mode === 'article' ? 1 : 0;
@@ -13686,7 +15334,12 @@
 
       function mountSharedMusicCard(mode) {
         if (!dom.sharedMusicCard) return;
-        const targetSlot = mode === 'roadmap' ? dom.musicSlotRoadmap : dom.musicSlotSetup;
+        const targetSlot =
+          mode === 'radicals'
+            ? dom.musicSlotRadicals
+            : mode === 'roadmap'
+            ? dom.musicSlotRoadmap
+            : dom.musicSlotSetup;
         if (targetSlot && dom.sharedMusicCard.parentElement !== targetSlot) {
           targetSlot.appendChild(dom.sharedMusicCard);
         }
@@ -14561,19 +16214,75 @@
       }
 
       let modeCollapseRaf = null;
+      let modeInitialized = false;
+
+      function clearModeFadeClasses(els) {
+        els.forEach((el) => {
+          if (!el) return;
+          if (el._modeFadeTimer) {
+            clearTimeout(el._modeFadeTimer);
+            el._modeFadeTimer = null;
+          }
+          el.classList.remove('mode-fade-in');
+        });
+      }
+
+      function playModeFade(targetEl) {
+        if (!targetEl || MotionSystem.isReducedMotion()) return;
+        if (targetEl._modeFadeTimer) {
+          clearTimeout(targetEl._modeFadeTimer);
+          targetEl._modeFadeTimer = null;
+        }
+        targetEl.classList.remove('mode-fade-in');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('mode-fade-in');
+
+        const cleanup = () => {
+          if (targetEl._modeFadeTimer) {
+            clearTimeout(targetEl._modeFadeTimer);
+            targetEl._modeFadeTimer = null;
+          }
+          targetEl.classList.remove('mode-fade-in');
+        };
+        const onEnd = (ev) => {
+          if (ev.target !== targetEl) return;
+          targetEl.removeEventListener('animationend', onEnd);
+          cleanup();
+        };
+        targetEl.addEventListener('animationend', onEnd);
+        targetEl._modeFadeTimer = setTimeout(() => {
+          targetEl.removeEventListener('animationend', onEnd);
+          cleanup();
+        }, 320);
+      }
+
       function setMode(mode, clearOldInputs = false) {
-        const nextMode = mode === 'roadmap' ? 'roadmap' : mode === 'article' ? 'article' : 'song';
+        const nextMode =
+          mode === 'radicals'
+            ? 'radicals'
+            : mode === 'roadmap'
+            ? 'roadmap'
+            : mode === 'article'
+            ? 'article'
+            : 'song';
         const prevMode = state.mode;
         const changed = nextMode !== prevMode;
+
+        // Skip re-animating if user clicks the already-active tab
+        if (!changed && modeInitialized) return;
+        const shouldAnimate = modeInitialized && changed;
+        modeInitialized = true;
         state.mode = nextMode;
 
         const isSong = state.mode === 'song';
         const isArticle = state.mode === 'article';
         const isRoadmap = state.mode === 'roadmap';
-        const wasRoadmap = prevMode === 'roadmap';
+        const isRadicals = state.mode === 'radicals';
+        const wasSetupTextMode = prevMode === 'song' || prevMode === 'article';
 
-        // 1. Update Silk pill slide + 3-scene unified GPU opacity + 8px vertical crossfade (60fps)
+        // 1. Update 4-mode palette, body class, Sliding Ink Pill, meta theme color & background scene
         document.body.setAttribute('data-mode', state.mode);
+        document.body.classList.toggle('mode-radicals', isRadicals);
         syncMetaThemeColor();
         ShuiMoBackground.setMode(state.mode);
         dom.btnModeSong.classList.toggle('active', isSong);
@@ -14584,6 +16293,10 @@
           dom.btnModeRoadmap.classList.toggle('active', isRoadmap);
           dom.btnModeRoadmap.setAttribute('aria-selected', String(isRoadmap));
         }
+        if (dom.btnModeRadicals) {
+          dom.btnModeRadicals.classList.toggle('active', isRadicals);
+          dom.btnModeRadicals.setAttribute('aria-selected', String(isRadicals));
+        }
         MotionSystem.updateModePill();
 
         if (modeCollapseRaf) {
@@ -14591,91 +16304,65 @@
           modeCollapseRaf = null;
         }
 
-        const applySetupLabelsAndInputs = () => {
-          // Auto-clear old inputs when toggling between Song and Article (keeps MP3 playlist & SoundCloud/YouTube running!)
-          if (clearOldInputs && changed && !wasRoadmap) {
-            dom.lrcSearchInput.value = '';
-            dom.lrcDropdown.innerHTML = '';
-            hideLrcDropdown();
-            dom.contentTitleInput.value = '';
-            dom.contentInput.value = '';
-            dom.setupError.classList.add('hidden');
-            updateContentCounter();
-          }
+        // Cleanly reset any active fade class before switching (rapid-click safe)
+        clearModeFadeClasses([dom.setupForm, dom.roadmapPanel, dom.radicalsPanel]);
+        closeWordPopover();
 
-          dom.titleInputLabel.innerHTML = '';
-          dom.contentTextareaLabel.innerHTML = '';
-          if (isSong) {
-            dom.titleInputLabel.appendChild(makeBilingualFragment('歌曲名称', 'Tên bài hát'));
-            dom.contentTitleInput.placeholder = 'Ví dụ: 后来';
-            dom.contentTextareaLabel.appendChild(makeBilingualFragment('歌词内容', 'Lời bài hát'));
-            dom.contentInput.placeholder = 'Dán lời bài hát tiếng Trung vào đây (hoặc tìm ở ô trên)...';
-          } else {
-            dom.titleInputLabel.appendChild(makeBilingualFragment('文章标题', 'Tiêu đề văn bản'));
-            dom.contentTitleInput.placeholder = 'Ví dụ: 春天的故事 / Bài báo HSK...';
-            dom.contentTextareaLabel.appendChild(makeBilingualFragment('文章内容', 'Nội dung văn bản / bài báo'));
-            dom.contentInput.placeholder = 'Dán đoạn văn, bài báo hoặc truyện ngắn tiếng Trung vào đây để lọc từ HSK 3.0...';
-          }
-        };
+        // 2. Mode 4: Radicals (部 Bộ thủ — smooth 280ms Fade)
+        if (isRadicals) {
+          mountSharedMusicCard('radicals');
+          if (dom.setupForm) dom.setupForm.classList.add('hidden');
+          if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
+          if (dom.radicalsPanel) dom.radicalsPanel.classList.remove('hidden');
+          RadicalsEngine.render();
+          if (shouldAnimate) playModeFade(dom.radicalsPanel);
+          return;
+        }
 
-        // Case A: Entering Roadmap Mode (from Song/Article or initial)
+        // 3. Mode 3: Roadmap (修习 Lộ trình — smooth 280ms Fade)
         if (isRoadmap) {
-          closeWordPopover();
-          const swapToRoadmap = () => {
-            mountSharedMusicCard('roadmap');
-            if (dom.setupForm) dom.setupForm.classList.add('hidden');
-            if (dom.roadmapPanel) dom.roadmapPanel.classList.remove('hidden');
-            RoadmapEngine.onEnterMode(false);
-          };
-          if (changed && dom.setupForm && dom.roadmapPanel) {
-            MotionSystem.animateModePanelSwap(dom.setupForm, dom.roadmapPanel, swapToRoadmap, () => {
-              requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
-            });
-          } else {
-            swapToRoadmap();
-            requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
-          }
+          mountSharedMusicCard('roadmap');
+          if (dom.setupForm) dom.setupForm.classList.add('hidden');
+          if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
+          if (dom.roadmapPanel) dom.roadmapPanel.classList.remove('hidden');
+          RoadmapEngine.onEnterMode(false);
+          if (shouldAnimate) playModeFade(dom.roadmapPanel);
+          requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
           return;
         }
 
-        // Case B: Leaving Roadmap Mode -> Song or Article (Symmetrical smooth fade-out + 8px->0 silk fade-in!)
-        if (changed && wasRoadmap && dom.roadmapPanel && dom.setupForm) {
-          MotionSystem.animateModePanelSwap(
-            dom.roadmapPanel,
-            dom.setupForm,
-            () => {
-              applySetupLabelsAndInputs();
-              // Set LRCLIB collapsible state synchronously before fading setupForm in so there is zero layout jump
-              dom.lrcCollapsible.classList.toggle('collapsed', !isSong);
-              mountSharedMusicCard(state.mode);
-              dom.roadmapPanel.classList.add('hidden');
-              dom.setupForm.classList.remove('hidden');
-            },
-            () => {
-              requestAnimationFrame(() => MotionSystem.updateModePill(true));
-            }
-          );
-          return;
+        // 4. Modes 1 & 2: Song & Article — smooth 280ms Fade
+        if (clearOldInputs && changed && wasSetupTextMode) {
+          dom.lrcSearchInput.value = '';
+          dom.lrcDropdown.innerHTML = '';
+          hideLrcDropdown();
+          dom.contentTitleInput.value = '';
+          dom.contentInput.value = '';
+          dom.setupError.classList.add('hidden');
+          updateContentCounter();
         }
 
-        // Case C: Song <-> Article or initial setup
-        mountSharedMusicCard(state.mode);
-        if (dom.setupForm && dom.roadmapPanel) {
-          dom.setupForm.classList.remove('hidden');
-          dom.roadmapPanel.classList.add('hidden');
-        }
-        applySetupLabelsAndInputs();
-
-        if (changed) {
-          modeCollapseRaf = requestAnimationFrame(() => {
-            modeCollapseRaf = null;
-            dom.lrcCollapsible.classList.toggle('collapsed', !isSong);
-          });
-          // Subtle unified vertical silk fade on setupForm when switching Song <-> Article
-          MotionSystem.animateModePanelSwap(null, dom.setupForm, null, null);
+        dom.titleInputLabel.innerHTML = '';
+        dom.contentTextareaLabel.innerHTML = '';
+        if (isSong) {
+          dom.titleInputLabel.appendChild(makeBilingualFragment('歌曲名称', 'Tên bài hát'));
+          dom.contentTitleInput.placeholder = 'Ví dụ: 后来';
+          dom.contentTextareaLabel.appendChild(makeBilingualFragment('歌词内容', 'Lời bài hát'));
+          dom.contentInput.placeholder = 'Dán lời bài hát tiếng Trung vào đây (hoặc tìm ở ô trên)...';
         } else {
-          dom.lrcCollapsible.classList.toggle('collapsed', !isSong);
+          dom.titleInputLabel.appendChild(makeBilingualFragment('文章标题', 'Tiêu đề văn bản'));
+          dom.contentTitleInput.placeholder = 'Ví dụ: 春天的故事 / Bài báo HSK...';
+          dom.contentTextareaLabel.appendChild(makeBilingualFragment('文章内容', 'Nội dung văn bản / bài báo'));
+          dom.contentInput.placeholder = 'Dán đoạn văn, bài báo hoặc truyện ngắn tiếng Trung vào đây để lọc từ HSK 3.0...';
         }
+
+        dom.lrcCollapsible.classList.toggle('collapsed', !isSong);
+        mountSharedMusicCard(state.mode);
+        if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
+        if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
+        if (dom.setupForm) dom.setupForm.classList.remove('hidden');
+
+        if (shouldAnimate) playModeFade(dom.setupForm);
       }
 
       // ============================================================
@@ -15447,31 +17134,31 @@
       const ValorantRanks = (() => {
         const API_URL = 'https://valorant-api.com/v1/competitivetiers';
         const TIERS = [
-          { tier: 3, zh: '黑铁一', en: 'IRON 1', short: 'I1', color: '#6b7075' },
-          { tier: 4, zh: '黑铁二', en: 'IRON 2', short: 'I2', color: '#6b7075' },
-          { tier: 5, zh: '黑铁三', en: 'IRON 3', short: 'I3', color: '#6b7075' },
-          { tier: 6, zh: '青铜一', en: 'BRONZE 1', short: 'B1', color: '#9c6b43' },
-          { tier: 7, zh: '青铜二', en: 'BRONZE 2', short: 'B2', color: '#9c6b43' },
-          { tier: 8, zh: '青铜三', en: 'BRONZE 3', short: 'B3', color: '#9c6b43' },
-          { tier: 9, zh: '白银一', en: 'SILVER 1', short: 'S1', color: '#6e7c8a' },
-          { tier: 10, zh: '白银二', en: 'SILVER 2', short: 'S2', color: '#6e7c8a' },
-          { tier: 11, zh: '白银三', en: 'SILVER 3', short: 'S3', color: '#6e7c8a' },
-          { tier: 12, zh: '黄金一', en: 'GOLD 1', short: 'G1', color: '#c48d16' },
-          { tier: 13, zh: '黄金二', en: 'GOLD 2', short: 'G2', color: '#c48d16' },
-          { tier: 14, zh: '黄金三', en: 'GOLD 3', short: 'G3', color: '#c48d16' },
-          { tier: 15, zh: '铂金一', en: 'PLATINUM 1', short: 'P1', color: '#2194a0' },
-          { tier: 16, zh: '铂金二', en: 'PLATINUM 2', short: 'P2', color: '#2194a0' },
-          { tier: 17, zh: '铂金三', en: 'PLATINUM 3', short: 'P3', color: '#2194a0' },
-          { tier: 18, zh: '钻石一', en: 'DIAMOND 1', short: 'D1', color: '#9c52be' },
-          { tier: 19, zh: '钻石二', en: 'DIAMOND 2', short: 'D2', color: '#9c52be' },
-          { tier: 20, zh: '钻石三', en: 'DIAMOND 3', short: 'D3', color: '#9c52be' },
-          { tier: 21, zh: '超凡一', en: 'ASCENDANT 1', short: 'A1', color: '#1a925e' },
-          { tier: 22, zh: '超凡二', en: 'ASCENDANT 2', short: 'A2', color: '#1a925e' },
-          { tier: 23, zh: '超凡三', en: 'ASCENDANT 3', short: 'A3', color: '#1a925e' },
-          { tier: 24, zh: '神话一', en: 'IMMORTAL 1', short: 'IM1', color: '#b52c4a' },
-          { tier: 25, zh: '神话二', en: 'IMMORTAL 2', short: 'IM2', color: '#b52c4a' },
-          { tier: 26, zh: '神话三', en: 'IMMORTAL 3', short: 'IM3', color: '#b52c4a' },
-          { tier: 27, zh: '无畏战魂', en: 'RADIANT', short: 'RAD', color: '#cfa126' },
+          { tier: 3, zh: '黑铁一', en: 'IRON 1', short: 'I1', color: '#6b7075', bgCenter: '#ECEEF0', bgEdge: '#D8DCE2', ruColor: '#3D444E' },
+          { tier: 4, zh: '黑铁二', en: 'IRON 2', short: 'I2', color: '#6b7075', bgCenter: '#ECEEF0', bgEdge: '#D8DCE2', ruColor: '#3D444E' },
+          { tier: 5, zh: '黑铁三', en: 'IRON 3', short: 'I3', color: '#6b7075', bgCenter: '#ECEEF0', bgEdge: '#D8DCE2', ruColor: '#3D444E' },
+          { tier: 6, zh: '青铜一', en: 'BRONZE 1', short: 'B1', color: '#9c6b43', bgCenter: '#F5EAE0', bgEdge: '#E6D0BC', ruColor: '#7A4F2B' },
+          { tier: 7, zh: '青铜二', en: 'BRONZE 2', short: 'B2', color: '#9c6b43', bgCenter: '#F5EAE0', bgEdge: '#E6D0BC', ruColor: '#7A4F2B' },
+          { tier: 8, zh: '青铜三', en: 'BRONZE 3', short: 'B3', color: '#9c6b43', bgCenter: '#F5EAE0', bgEdge: '#E6D0BC', ruColor: '#7A4F2B' },
+          { tier: 9, zh: '白银一', en: 'SILVER 1', short: 'S1', color: '#6e7c8a', bgCenter: '#EFF3F7', bgEdge: '#DCE5EE', ruColor: '#435669' },
+          { tier: 10, zh: '白银二', en: 'SILVER 2', short: 'S2', color: '#6e7c8a', bgCenter: '#EFF3F7', bgEdge: '#DCE5EE', ruColor: '#435669' },
+          { tier: 11, zh: '白银三', en: 'SILVER 3', short: 'S3', color: '#6e7c8a', bgCenter: '#EFF3F7', bgEdge: '#DCE5EE', ruColor: '#435669' },
+          { tier: 12, zh: '黄金一', en: 'GOLD 1', short: 'G1', color: '#c48d16', bgCenter: '#FCF5DF', bgEdge: '#F4E2B5', ruColor: '#8C6414' },
+          { tier: 13, zh: '黄金二', en: 'GOLD 2', short: 'G2', color: '#c48d16', bgCenter: '#FCF5DF', bgEdge: '#F4E2B5', ruColor: '#8C6414' },
+          { tier: 14, zh: '黄金三', en: 'GOLD 3', short: 'G3', color: '#c48d16', bgCenter: '#FCF5DF', bgEdge: '#F4E2B5', ruColor: '#8C6414' },
+          { tier: 15, zh: '铂金一', en: 'PLATINUM 1', short: 'P1', color: '#2194a0', bgCenter: '#E3F5F7', bgEdge: '#C5E8EE', ruColor: '#1B6B78' },
+          { tier: 16, zh: '铂金二', en: 'PLATINUM 2', short: 'P2', color: '#2194a0', bgCenter: '#E3F5F7', bgEdge: '#C5E8EE', ruColor: '#1B6B78' },
+          { tier: 17, zh: '铂金三', en: 'PLATINUM 3', short: 'P3', color: '#2194a0', bgCenter: '#E3F5F7', bgEdge: '#C5E8EE', ruColor: '#1B6B78' },
+          { tier: 18, zh: '钻石一', en: 'DIAMOND 1', short: 'D1', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
+          { tier: 19, zh: '钻石二', en: 'DIAMOND 2', short: 'D2', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
+          { tier: 20, zh: '钻石三', en: 'DIAMOND 3', short: 'D3', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
+          { tier: 21, zh: '超凡一', en: 'ASCENDANT 1', short: 'A1', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 22, zh: '超凡二', en: 'ASCENDANT 2', short: 'A2', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 23, zh: '超凡三', en: 'ASCENDANT 3', short: 'A3', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 24, zh: '神话一', en: 'IMMORTAL 1', short: 'IM1', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 25, zh: '神话二', en: 'IMMORTAL 2', short: 'IM2', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 26, zh: '神话三', en: 'IMMORTAL 3', short: 'IM3', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 27, zh: '无畏战魂', en: 'RADIANT', short: 'RAD', color: '#cfa126', bgCenter: '#FFF9E6', bgEdge: '#FAECB9', ruColor: '#96670E' },
         ];
 
         let iconMap = {}; // tier -> { small, large }
@@ -15495,6 +17182,9 @@
             name: `${info.zh}/${info.en}`,
             short: info.short,
             color: info.color,
+            bgCenter: info.bgCenter,
+            bgEdge: info.bgEdge,
+            ruColor: info.ruColor,
             isRadiant,
             rr,
             pct,
@@ -15630,7 +17320,9 @@
           if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
           if (finishHideTimer) { clearTimeout(finishHideTimer); finishHideTimer = null; }
 
-          dom.rankupOverlay.style.setProperty('--ru-color', newRank.color);
+          dom.rankupOverlay.style.setProperty('--ru-bg-center', newRank.bgCenter || '#FCF5DF');
+          dom.rankupOverlay.style.setProperty('--ru-bg-edge', newRank.bgEdge || '#F4E2B5');
+          dom.rankupOverlay.style.setProperty('--ru-color', newRank.ruColor || newRank.color);
           if (dom.rankupOldIcon) {
             dom.rankupOldIcon.innerHTML = oldRank ? renderIconHtml(oldRank, 'xl') : '';
           }
@@ -15641,7 +17333,7 @@
             dom.rankupTierTitle.innerHTML = renderNameHtml(newRank);
           }
           if (dom.rankupSubHint) {
-            dom.rankupSubHint.textContent = `${oldRank ? oldRank.name + ' → ' : ''}${newRank.name} · Chạm bất kỳ đâu để tiếp tục`;
+            dom.rankupSubHint.textContent = `${oldRank ? oldRank.name + ' → ' : ''}${newRank.name} · Nhấn bất kỳ đâu để tiếp tục`;
           }
 
           dom.rankupOverlay.classList.remove('hidden', 'closing', 'open');
@@ -15652,15 +17344,21 @@
             SoundFX.playRankUp();
           }
 
+          // 1.2s reveal phase + ~2.4s hold = 3.6s total
           autoCloseTimer = setTimeout(() => {
             dismissRankUp();
-          }, 3000);
+          }, 3600);
         }
 
         function init() {
           if (dom.rankupOverlay) {
             dom.rankupOverlay.addEventListener('click', dismissRankUp);
           }
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dom.rankupOverlay && !dom.rankupOverlay.classList.contains('hidden')) {
+              dismissRankUp();
+            }
+          });
           if (!loadCachedSync()) {
             loadIcons(true);
           }
@@ -15690,13 +17388,14 @@
 
           if (dom.profileBtnLabel) {
             dom.profileBtnLabel.innerHTML =
-              ValorantRanks.renderIconHtml(rank, 'xs') +
-              `<span class="profile-pill-rank-txt" style="--rank-color:${rank.color};">${ValorantRanks.renderNameHtml(rank)}</span>` +
-              `<span class="profile-pill-rank-dot">·</span>` +
-              `<span class="profile-pill-name">${escapeHtml(displayName)}</span>` +
-              `<span>·</span>` +
-              cnFlagSvg(16, 11) +
-              `<span>${formattedScore} SC</span>`;
+              `<span class="profile-card-rank-ico">${ValorantRanks.renderIconHtml(rank, 'sm')}</span>` +
+              `<span class="profile-card-meta">` +
+                `<span class="profile-card-row1">` +
+                  `<span class="profile-card-name">${escapeHtml(displayName)}</span>` +
+                  `<span class="profile-card-sc">${cnFlagSvg(15, 10)}<span>${formattedScore} SC</span></span>` +
+                `</span>` +
+                `<span class="profile-card-row2" style="--rank-color:${rank.color};">${ValorantRanks.renderNameHtml(rank)}</span>` +
+              `</span>`;
           }
           if (dom.btnOpenProfile) {
             dom.btnOpenProfile.title = `${displayName} · ${rank.name} · ${formattedScore} SC`;
@@ -16186,6 +17885,592 @@
         }
 
         return { init, openModal, closeModal, syncProfile, fetchList, renderIfOpen, syncUnnamedBanner, cleanup };
+      })();
+
+      // ============================================================
+      // 3C-3. SPOKEN CHINESE REFERENCE DICTIONARY (口语手册 · PURE LOOKUP)
+      // Fetches spoken_data.json from GitHub -> ./spoken_data.json -> 4 offline fallback pairs
+      // Strictly NO writing, NO typing, NO progress, NO Social Credits / Rank
+      // ============================================================
+      const SpokenGuide = (() => {
+        const REMOTE_URL = 'https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/spoken_data.json';
+        const LOCAL_URL = './spoken_data.json';
+        const FALLBACK_DATA = {
+          topics: [
+            {
+              id: 'daily_fallback',
+              name: 'Giao tiếp hàng ngày (Mẫu dự phòng)',
+              zhName: '日常口语',
+              items: [
+                {
+                  id: 'fb-1',
+                  book: { zh: '请进', pinyin: 'qǐng jìn', vi: 'Mời vào' },
+                  real: { zh: '进来吧', pinyin: 'jìn lái ba', vi: 'Vào đi / Vào đây đi' },
+                  note: '请进 trang trọng (dùng với khách/sếp); bạn bè, người thân nói 进来吧 tự nhiên, thân mật hơn.',
+                },
+                {
+                  id: 'fb-2',
+                  book: { zh: '我回家了', pinyin: 'wǒ huí jiā le', vi: 'Tôi về nhà đây' },
+                  real: { zh: '我先走了', pinyin: 'wǒ xiān zǒu le', vi: 'Tôi đi trước nhé / Về trước nha' },
+                  note: 'Khi chào tạm biệt đồng nghiệp hoặc bạn bè, người bản xứ thường nói 我先走了 gọn và lịch sự.',
+                },
+                {
+                  id: 'fb-3',
+                  book: { zh: '我困了', pinyin: 'wǒ kùn le', vi: 'Tôi buồn ngủ rồi' },
+                  real: { zh: '困死了', pinyin: 'kùn sǐ le', vi: 'Buồn ngủ chết mất / Buồn ngủ rũ mắt' },
+                  note: 'Cấu trúc Tính từ + 死了 diễn đạt mức độ cực điểm rất phổ biến trong khẩu ngữ hằng ngày.',
+                },
+                {
+                  id: 'fb-4',
+                  book: { zh: '打扰一下', pinyin: 'dǎ rǎo yí xià', vi: 'Xin làm phiền một chút' },
+                  real: { zh: '借过', pinyin: 'jiè guò', vi: 'Cho tôi đi nhờ qua với' },
+                  note: 'Khi chen qua đám đông trên tàu điện hay ngoài phố, nói ngắn gọn 借过 (hoặc 借过一下) cực kỳ thực tế.',
+                },
+              ],
+            },
+          ],
+        };
+
+        let topics = [];
+        let activeTopicId = 'all';
+        let query = '';
+        let loaded = false;
+        let loading = false;
+        let sourceLabel = '';
+
+        function normText(s) {
+          return String(s || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .replace(/Đ/g, 'd')
+            .toLowerCase()
+            .trim();
+        }
+
+        function speakerSvg() {
+          return (
+            '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            '</svg>'
+          );
+        }
+
+        function sanitizeTopics(raw) {
+          const arr = Array.isArray(raw?.topics) ? raw.topics : [];
+          return arr
+            .filter((t) => t && Array.isArray(t.items) && t.items.length > 0)
+            .map((t, idx) => ({
+              id: String(t.id || `topic_${idx + 1}`),
+              name: String(t.name || `Chủ đề ${idx + 1}`),
+              zhName: String(t.zhName || ''),
+              items: t.items
+                .filter((it) => it && it.book && it.real)
+                .map((it, j) => ({
+                  id: String(it.id || `${idx}_${j}`),
+                  book: {
+                    zh: String(it.book.zh || ''),
+                    pinyin: String(it.book.pinyin || '').normalize('NFC'),
+                    vi: String(it.book.vi || ''),
+                  },
+                  real: {
+                    zh: String(it.real.zh || ''),
+                    pinyin: String(it.real.pinyin || '').normalize('NFC'),
+                    vi: String(it.real.vi || ''),
+                  },
+                  note: String(it.note || ''),
+                })),
+            }))
+            .filter((t) => t.items.length > 0);
+        }
+
+        async function ensureData() {
+          if (loaded || loading) return;
+          loading = true;
+          if (dom.spokenCountMeta) dom.spokenCountMeta.textContent = 'Đang tải sổ tay khẩu ngữ…';
+
+          let parsed = null;
+          try {
+            const res = await fetch(REMOTE_URL, { cache: 'no-store' });
+            if (res.ok) {
+              const json = await res.json();
+              const clean = sanitizeTopics(json);
+              if (clean.length > 0) {
+                parsed = clean;
+                sourceLabel = 'GitHub';
+              }
+            }
+          } catch (_) {}
+
+          if (!parsed) {
+            try {
+              const res = await fetch(LOCAL_URL, { cache: 'no-store' });
+              if (res.ok) {
+                const json = await res.json();
+                const clean = sanitizeTopics(json);
+                if (clean.length > 0) {
+                  parsed = clean;
+                  sourceLabel = 'Cục bộ';
+                }
+              }
+            } catch (_) {}
+          }
+
+          if (!parsed) {
+            parsed = sanitizeTopics(FALLBACK_DATA);
+            sourceLabel = 'Mẫu ngoại tuyến';
+          }
+
+          topics = parsed;
+          loaded = true;
+          loading = false;
+          renderTopicPills();
+          renderList();
+        }
+
+        function renderTopicPills() {
+          if (!dom.spokenTopicPills) return;
+          const totalItems = topics.reduce((acc, t) => acc + t.items.length, 0);
+          let html =
+            `<button type="button" class="spoken-topic-pill${activeTopicId === 'all' ? ' active' : ''}" data-spoken-topic="all" role="tab" aria-selected="${activeTopicId === 'all'}">` +
+            `<span>Tất cả (${totalItems})</span>` +
+            `</button>`;
+          topics.forEach((t) => {
+            const isAct = activeTopicId === t.id;
+            html +=
+              `<button type="button" class="spoken-topic-pill${isAct ? ' active' : ''}" data-spoken-topic="${escapeHtml(t.id)}" role="tab" aria-selected="${isAct}">` +
+              (t.zhName ? `<span class="zh-main" style="font-size:0.92em;">${escapeHtml(t.zhName)}</span>` : '') +
+              `<span>${escapeHtml(t.name)}</span>` +
+              `</button>`;
+          });
+          dom.spokenTopicPills.innerHTML = html;
+        }
+
+        function matchesItem(it, qRaw, qNorm) {
+          if (!qRaw) return true;
+          if (it.book.zh.includes(qRaw) || it.real.zh.includes(qRaw) || it.note.includes(qRaw)) return true;
+          const hay = normText(
+            `${it.book.pinyin} ${it.book.vi} ${it.real.pinyin} ${it.real.vi} ${it.note}`
+          );
+          return hay.includes(qNorm);
+        }
+
+        function renderList() {
+          if (!dom.spokenList) return;
+          const qRaw = query.trim();
+          const qNorm = normText(qRaw);
+          const visibleTopics = activeTopicId === 'all' ? topics : topics.filter((t) => t.id === activeTopicId);
+
+          let matchCount = 0;
+          const frag = document.createDocumentFragment();
+
+          visibleTopics.forEach((t) => {
+            const matched = t.items.filter((it) => matchesItem(it, qRaw, qNorm));
+            if (matched.length === 0) return;
+            matchCount += matched.length;
+
+            const heading = document.createElement('div');
+            heading.className = 'spoken-topic-heading';
+            heading.innerHTML =
+              (t.zhName ? `<span class="zh-main">${escapeHtml(t.zhName)}</span>` : '') +
+              `<span>${escapeHtml(t.name)}</span>`;
+            frag.appendChild(heading);
+
+            matched.forEach((it) => {
+              const card = document.createElement('article');
+              card.className = 'spoken-card';
+              card.innerHTML =
+                `<div class="spoken-cols">` +
+                `<div class="spoken-col spoken-col-book">` +
+                `<div class="spoken-col-head">` +
+                `<span class="spoken-tag">书面 · Trong sách</span>` +
+                `<button type="button" class="icon-circle-btn tts-btn spoken-tts-btn" data-spoken-zh="${escapeHtml(it.book.zh)}" title="Nghe câu trong sách" aria-label="Nghe câu trong sách">${speakerSvg()}</button>` +
+                `</div>` +
+                `<div class="spoken-pinyin">${escapeHtml(it.book.pinyin)}</div>` +
+                `<div class="spoken-zh">${escapeHtml(it.book.zh)}</div>` +
+                `<div class="spoken-vi">${escapeHtml(it.book.vi)}</div>` +
+                `</div>` +
+                `<div class="spoken-col spoken-col-real">` +
+                `<div class="spoken-col-head">` +
+                `<span class="spoken-tag">地道 · Thực tế</span>` +
+                `<button type="button" class="icon-circle-btn tts-btn spoken-tts-btn" data-spoken-zh="${escapeHtml(it.real.zh)}" title="Nghe câu thực tế" aria-label="Nghe câu thực tế">${speakerSvg()}</button>` +
+                `</div>` +
+                `<div class="spoken-pinyin">${escapeHtml(it.real.pinyin)}</div>` +
+                `<div class="spoken-zh">${escapeHtml(it.real.zh)}</div>` +
+                `<div class="spoken-vi">${escapeHtml(it.real.vi)}</div>` +
+                `</div>` +
+                `</div>` +
+                (it.note ? `<div class="spoken-note"><strong>Sắc thái:</strong> ${escapeHtml(it.note)}</div>` : '');
+              frag.appendChild(card);
+            });
+          });
+
+          dom.spokenList.innerHTML = '';
+          if (matchCount === 0) {
+            dom.spokenList.innerHTML =
+              '<div class="spoken-empty">Không tìm thấy mẫu khẩu ngữ nào khớp từ khóa. Thử từ khóa khác hoặc chọn "Tất cả".</div>';
+          } else {
+            dom.spokenList.appendChild(frag);
+          }
+
+          if (dom.spokenCountMeta) {
+            dom.spokenCountMeta.textContent = `${matchCount} cặp đối chiếu${sourceLabel ? ` · ${sourceLabel}` : ''}`;
+          }
+        }
+
+        function openModal() {
+          if (!dom.spokenModal) return;
+          dom.spokenModal.classList.add('open');
+          dom.spokenModal.setAttribute('aria-hidden', 'false');
+          ensureData();
+        }
+
+        function closeModal() {
+          if (!dom.spokenModal) return;
+          dom.spokenModal.classList.remove('open');
+          dom.spokenModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function init() {
+          if (dom.btnOpenSpoken) {
+            dom.btnOpenSpoken.addEventListener('click', openModal);
+          }
+          if (dom.btnSpokenClose) {
+            dom.btnSpokenClose.addEventListener('click', closeModal);
+          }
+          if (dom.spokenModal) {
+            dom.spokenModal.addEventListener('click', (e) => {
+              if (e.target === dom.spokenModal) closeModal();
+            });
+          }
+          if (dom.spokenTopicPills) {
+            dom.spokenTopicPills.addEventListener('click', (e) => {
+              const btn = e.target && e.target.closest ? e.target.closest('.spoken-topic-pill') : null;
+              if (!btn) return;
+              activeTopicId = btn.dataset.spokenTopic || 'all';
+              renderTopicPills();
+              renderList();
+              if (dom.spokenList) dom.spokenList.scrollTop = 0;
+            });
+          }
+          if (dom.spokenSearchInput) {
+            dom.spokenSearchInput.addEventListener('input', () => {
+              query = dom.spokenSearchInput.value || '';
+              if (dom.btnSpokenSearchClear) {
+                dom.btnSpokenSearchClear.classList.toggle('hidden', !query.trim());
+              }
+              renderList();
+            });
+          }
+          if (dom.btnSpokenSearchClear) {
+            dom.btnSpokenSearchClear.addEventListener('click', () => {
+              query = '';
+              if (dom.spokenSearchInput) dom.spokenSearchInput.value = '';
+              dom.btnSpokenSearchClear.classList.add('hidden');
+              renderList();
+            });
+          }
+          if (dom.spokenList) {
+            dom.spokenList.addEventListener('click', (e) => {
+              const ttsBtn = e.target && e.target.closest ? e.target.closest('.spoken-tts-btn') : null;
+              if (!ttsBtn) return;
+              e.stopPropagation();
+              const zh = ttsBtn.dataset.spokenZh || '';
+              if (zh) speakChinese(zh, ttsBtn);
+            });
+          }
+        }
+
+        return { init, openModal, closeModal };
+      })();
+
+      // ============================================================
+      // 3C-4. CORE CHINESE RADICALS ENGINE (部 · 50 BỘ THỦ CỐT LÕI)
+      // Persists to moyun_radicals_v1; awards +5 SC (first time) / +1 SC (review)
+      // ============================================================
+      const RadicalsEngine = (() => {
+        const GROUP_LABELS = {
+          human: 'Con người & Cơ thể',
+          nature: 'Thiên nhiên & Ngũ hành',
+          life: 'Đời sống & Nhà cửa',
+          action: 'Hành động & Loài vật',
+        };
+
+        const RADICALS_DATA = [
+          // 1. Con người & Cơ thể (12)
+          { id: 'r01', group: 'human', radical: '人 / 亻', writeChar: '人', fallbackChar: '人', hanViet: 'Nhân', pinyin: 'rén', meaning: 'Con người — dáng hai chân bước đi, xuất hiện nhiều trong từ chỉ người.', examples: [{ hz: '他', vi: 'anh ấy' }, { hz: '你', vi: 'bạn' }, { hz: '们', vi: 'chúng/các' }] },
+          { id: 'r02', group: 'human', radical: '口', writeChar: '口', fallbackChar: '口', hanViet: 'Khẩu', pinyin: 'kǒu', meaning: 'Cái miệng — chỉ ăn uống, phát âm hoặc lời nói.', examples: [{ hz: '吃', vi: 'ăn' }, { hz: '喝', vi: 'uống' }, { hz: '叫', vi: 'gọi' }] },
+          { id: 'r03', group: 'human', radical: '女', writeChar: '女', fallbackChar: '女', hanViet: 'Nữ', pinyin: 'nǚ', meaning: 'Phụ nữ — dáng người quỳ duyên dáng, chỉ phái nữ & gia đình.', examples: [{ hz: '妈', vi: 'mẹ' }, { hz: '好', vi: 'tốt' }, { hz: '姐', vi: 'chị gái' }] },
+          { id: 'r04', group: 'human', radical: '子', writeChar: '子', fallbackChar: '子', hanViet: 'Tử', pinyin: 'zǐ', meaning: 'Đứa trẻ, con cái — hình em bé quấn tã dang tay.', examples: [{ hz: '学', vi: 'học' }, { hz: '字', vi: 'chữ' }, { hz: '孩', vi: 'trẻ con' }] },
+          { id: 'r05', group: 'human', radical: '手 / 扌', writeChar: '手', fallbackChar: '手', hanViet: 'Thủ', pinyin: 'shǒu', meaning: 'Bàn tay — động tác dùng tay (gảy tay 扌 nằm bên trái).', examples: [{ hz: '打', vi: 'đánh/gọi' }, { hz: '找', vi: 'tìm' }, { hz: '把', vi: 'cầm/đem' }] },
+          { id: 'r06', group: 'human', radical: '心 / 忄', writeChar: '心', fallbackChar: '心', hanViet: 'Tâm', pinyin: 'xīn', meaning: 'Trái tim — cảm xúc, tâm trạng & suy nghĩ (tâm đứng 忄).', examples: [{ hz: '想', vi: 'nhớ/nghĩ' }, { hz: '忙', vi: 'bận' }, { hz: '快', vi: 'nhanh/vui' }] },
+          { id: 'r07', group: 'human', radical: '目', writeChar: '目', fallbackChar: '目', hanViet: 'Mục', pinyin: 'mù', meaning: 'Con mắt — dáng mắt xoay dọc, chỉ việc nhìn & giấc ngủ.', examples: [{ hz: '看', vi: 'nhìn' }, { hz: '睡', vi: 'ngủ' }, { hz: '眼', vi: 'con mắt' }] },
+          { id: 'r08', group: 'human', radical: '耳', writeChar: '耳', fallbackChar: '耳', hanViet: 'Nhĩ', pinyin: 'ěr', meaning: 'Đôi tai — liên quan đến thính giác & lắng nghe.', examples: [{ hz: '听', vi: 'nghe' }, { hz: '聪', vi: 'thông minh' }, { hz: '联', vi: 'liên hệ' }] },
+          { id: 'r09', group: 'human', radical: '足', writeChar: '足', fallbackChar: '足', hanViet: 'Túc', pinyin: 'zú', meaning: 'Bàn chân — chỉ các hoạt động đi, chạy, nhảy, đá.', examples: [{ hz: '跑', vi: 'chạy' }, { hz: '路', vi: 'con đường' }, { hz: '踢', vi: 'đá bóng' }] },
+          { id: 'r10', group: 'human', radical: '言 / 讠', writeChar: '言', fallbackChar: '言', hanViet: 'Ngôn', pinyin: 'yán', meaning: 'Lời nói — chỉ giao tiếp, ngôn ngữ & biểu đạt.', examples: [{ hz: '说', vi: 'nói' }, { hz: '话', vi: 'lời nói' }, { hz: '请', vi: 'xin/mời' }] },
+          { id: 'r11', group: 'human', radical: '大', writeChar: '大', fallbackChar: '大', hanViet: 'Đại', pinyin: 'dà', meaning: 'To lớn — hình người dang rộng cả hai tay hai chân.', examples: [{ hz: '天', vi: 'trời' }, { hz: '太', vi: 'quá' }, { hz: '夫', vi: 'chồng' }] },
+          { id: 'r12', group: 'human', radical: '力', writeChar: '力', fallbackChar: '力', hanViet: 'Lực', pinyin: 'lì', meaning: 'Sức lực — hình cánh tay hoặc lưỡi cày dùng sức.', examples: [{ hz: '男', vi: 'nam giới' }, { hz: '动', vi: 'vận động' }, { hz: '办', vi: 'làm/xử lý' }] },
+
+          // 2. Thiên nhiên & Ngũ hành (13)
+          { id: 'r13', group: 'nature', radical: '日', writeChar: '日', fallbackChar: '日', hanViet: 'Nhật', pinyin: 'rì', meaning: 'Mặt trời — liên quan đến ánh sáng, ngày & thời gian.', examples: [{ hz: '明', vi: 'sáng/mai' }, { hz: '时', vi: 'giờ' }, { hz: '早', vi: 'buổi sáng' }] },
+          { id: 'r14', group: 'nature', radical: '月', writeChar: '月', fallbackChar: '月', hanViet: 'Nguyệt', pinyin: 'yuè', meaning: 'Mặt trăng (hoặc thịt) — chỉ tháng hoặc bộ phận cơ thể.', examples: [{ hz: '期', vi: 'kỳ/tuần' }, { hz: '朋', vi: 'bạn bè' }, { hz: '肚', vi: 'cái bụng' }] },
+          { id: 'r15', group: 'nature', radical: '水 / 氵', writeChar: '水', fallbackChar: '水', hanViet: 'Thủy', pinyin: 'shuǐ', meaning: 'Nước — 3 chấm thủy 氵 bên trái, chỉ chất lỏng & sông biển.', examples: [{ hz: '河', vi: 'con sông' }, { hz: '洗', vi: 'rửa' }, { hz: '海', vi: 'biển cả' }] },
+          { id: 'r16', group: 'nature', radical: '火 / 灬', writeChar: '火', fallbackChar: '火', hanViet: 'Hỏa', pinyin: 'huǒ', meaning: 'Ngọn lửa — 4 chấm hỏa 灬 ở đáy, chỉ nhiệt & nấu nướng.', examples: [{ hz: '热', vi: 'nóng' }, { hz: '点', vi: 'giờ/chấm' }, { hz: '灯', vi: 'cái đèn' }] },
+          { id: 'r17', group: 'nature', radical: '木', writeChar: '木', fallbackChar: '木', hanViet: 'Mộc', pinyin: 'mù', meaning: 'Cây cối, gỗ — cành lá trên, rễ dưới; chỉ cây & đồ gỗ.', examples: [{ hz: '桌', vi: 'cái bàn' }, { hz: '椅', vi: 'cái ghế' }, { hz: '树', vi: 'cái cây' }] },
+          { id: 'r18', group: 'nature', radical: '土', writeChar: '土', fallbackChar: '土', hanViet: 'Thổ', pinyin: 'tǔ', meaning: 'Đất đai — mầm cây mọc lên từ mặt đất, chỉ nơi chốn.', examples: [{ hz: '坐', vi: 'ngồi' }, { hz: '地', vi: 'đất/nơi' }, { hz: '在', vi: 'ở tại' }] },
+          { id: 'r19', group: 'nature', radical: '金 / 钅', writeChar: '金', fallbackChar: '金', hanViet: 'Kim', pinyin: 'jīn', meaning: 'Kim loại — tiền bạc, vàng bạc & đồ vật bằng kim loại.', examples: [{ hz: '钱', vi: 'tiền' }, { hz: '钟', vi: 'đồng hồ' }, { hz: '错', vi: 'sai' }] },
+          { id: 'r20', group: 'nature', radical: '山', writeChar: '山', fallbackChar: '山', hanViet: 'Sơn', pinyin: 'shān', meaning: 'Ngọn núi — ba đỉnh núi nhấp nhô vươn lên trời.', examples: [{ hz: '岁', vi: 'tuổi' }, { hz: '岛', vi: 'hòn đảo' }, { hz: '岸', vi: 'bờ biển' }] },
+          { id: 'r21', group: 'nature', radical: '石', writeChar: '石', fallbackChar: '石', hanViet: 'Thạch', pinyin: 'shí', meaning: 'Hòn đá — tảng đá tròn nằm dưới vách núi.', examples: [{ hz: '破', vi: 'vỡ/rách' }, { hz: '碗', vi: 'cái bát' }, { hz: '码', vi: 'mã số' }] },
+          { id: 'r22', group: 'nature', radical: '雨', writeChar: '雨', fallbackChar: '雨', hanViet: 'Vũ', pinyin: 'yǔ', meaning: 'Cơn mưa — bốn giọt mưa rơi từ bầu trời mây.', examples: [{ hz: '雪', vi: 'tuyết' }, { hz: '零', vi: 'số không' }, { hz: '雷', vi: 'tiếng sấm' }] },
+          { id: 'r23', group: 'nature', radical: '风', writeChar: '风', fallbackChar: '风', hanViet: 'Phong', pinyin: 'fēng', meaning: 'Gió — luồng gió thổi cuốn, liên quan thời tiết.', examples: [{ hz: '刮', vi: 'thổi gió' }, { hz: '飘', vi: 'bay lơ lửng' }, { hz: '台', vi: 'bão/đài' }] },
+          { id: 'r24', group: 'nature', radical: '艹', writeChar: '艹', fallbackChar: '草', hanViet: 'Thảo', pinyin: 'cǎo', meaning: 'Cỏ cây — hai ngọn cỏ mọc song song, chỉ thực vật & rau hoa.', examples: [{ hz: '茶', vi: 'trà' }, { hz: '菜', vi: 'rau/món' }, { hz: '花', vi: 'bông hoa' }] },
+          { id: 'r25', group: 'nature', radical: '田', writeChar: '田', fallbackChar: '田', hanViet: 'Điền', pinyin: 'tián', meaning: 'Ruộng đất — mảnh ruộng chia thành bốn thửa vuông vức.', examples: [{ hz: '男', vi: 'nam giới' }, { hz: '电', vi: 'điện' }, { hz: '画', vi: 'vẽ tranh' }] },
+
+          // 3. Đời sống & Nhà cửa (13)
+          { id: 'r26', group: 'life', radical: '宀', writeChar: '宀', fallbackChar: '家', hanViet: 'Miên', pinyin: 'mián', meaning: 'Mái nhà — nét mái che phía trên, chỉ nhà cửa & an cư.', examples: [{ hz: '家', vi: 'gia đình' }, { hz: '安', vi: 'an toàn' }, { hz: '字', vi: 'chữ viết' }] },
+          { id: 'r27', group: 'life', radical: '广', writeChar: '广', fallbackChar: '广', hanViet: 'Nghiễm', pinyin: 'guǎng', meaning: 'Mái hiên rộng — chỉ công trình, cửa tiệm & phòng ốc.', examples: [{ hz: '店', vi: 'cửa tiệm' }, { hz: '床', vi: 'cái giường' }, { hz: '座', vi: 'chỗ ngồi' }] },
+          { id: 'r28', group: 'life', radical: '门', writeChar: '门', fallbackChar: '门', hanViet: 'Môn', pinyin: 'mén', meaning: 'Cánh cửa — hình khung cửa đôi, chỉ việc ra vào & không gian.', examples: [{ hz: '问', vi: 'hỏi' }, { hz: '间', vi: 'phòng' }, { hz: '关', vi: 'đóng lại' }] },
+          { id: 'r29', group: 'life', radical: '车', writeChar: '车', fallbackChar: '车', hanViet: 'Xa', pinyin: 'chē', meaning: 'Xe cộ — liên quan đến giao thông & bánh xe chuyển động.', examples: [{ hz: '辆', vi: 'chiếc xe' }, { hz: '轻', vi: 'nhẹ' }, { hz: '转', vi: 'rẽ/quay' }] },
+          { id: 'r30', group: 'life', radical: '舟', writeChar: '舟', fallbackChar: '舟', hanViet: 'Chu', pinyin: 'zhōu', meaning: 'Con thuyền — dáng chiếc thuyền gỗ, chỉ tàu bè & hàng hải.', examples: [{ hz: '船', vi: 'con tàu' }, { hz: '般', vi: 'như/loại' }, { hz: '航', vi: 'hàng không' }] },
+          { id: 'r31', group: 'life', radical: '衣 / 衤', writeChar: '衣', fallbackChar: '衣', hanViet: 'Y', pinyin: 'yī', meaning: 'Áo quần — dáng cổ áo và hai vạt, chỉ trang phục & vải vóc.', examples: [{ hz: '衬', vi: 'áo sơ mi' }, { hz: '裤', vi: 'cái quần' }, { hz: '裙', vi: 'cái váy' }] },
+          { id: 'r32', group: 'life', radical: '食 / 饣', writeChar: '食', fallbackChar: '食', hanViet: 'Thực', pinyin: 'shí', meaning: 'Thức ăn — chỉ đồ ăn, cơm nước & cảm giác đói no.', examples: [{ hz: '饭', vi: 'cơm' }, { hz: '饿', vi: 'đói bụng' }, { hz: '饮', vi: 'đồ uống' }] },
+          { id: 'r33', group: 'life', radical: '米', writeChar: '米', fallbackChar: '米', hanViet: 'Mễ', pinyin: 'mǐ', meaning: 'Hạt gạo — bông lúa trổ hạt, chỉ lương thực & bánh kẹo.', examples: [{ hz: '粉', vi: 'bún/bột' }, { hz: '糖', vi: 'đường/kẹo' }, { hz: '糕', vi: 'bánh ngọt' }] },
+          { id: 'r34', group: 'life', radical: '贝', writeChar: '贝', fallbackChar: '贝', hanViet: 'Bối', pinyin: 'bèi', meaning: 'Vỏ sò (tiền cổ) — chỉ tiền bạc, mua bán & giá trị.', examples: [{ hz: '买', vi: 'mua' }, { hz: '贵', vi: 'đắt tiền' }, { hz: '费', vi: 'chi phí' }] },
+          { id: 'r35', group: 'life', radical: '刀 / 刂', writeChar: '刀', fallbackChar: '刀', hanViet: 'Đao', pinyin: 'dāo', meaning: 'Con dao — lưỡi dao đứng 刂 bên phải, chỉ cắt chia & ranh giới.', examples: [{ hz: '分', vi: 'chia/phút' }, { hz: '到', vi: 'đến nơi' }, { hz: '别', vi: 'đừng/khác' }] },
+          { id: 'r36', group: 'life', radical: '竹', writeChar: '竹', fallbackChar: '竹', hanViet: 'Trúc', pinyin: 'zhú', meaning: 'Cây tre trúc — hai nhánh lá trúc rủ xuống, chỉ đồ tre & bút.', examples: [{ hz: '笑', vi: 'cười' }, { hz: '笔', vi: 'cây bút' }, { hz: '等', vi: 'chờ đợi' }] },
+          { id: 'r37', group: 'life', radical: '纟', writeChar: '纟', fallbackChar: '丝', hanViet: 'Mịch', pinyin: 'mì', meaning: 'Sợi tơ — cuộn chỉ xoắn, chỉ sợi vải, kết nối & màu sắc.', examples: [{ hz: '红', vi: 'màu đỏ' }, { hz: '给', vi: 'đưa cho' }, { hz: '纸', vi: 'tờ giấy' }] },
+          { id: 'r38', group: 'life', radical: '王', writeChar: '王', fallbackChar: '王', hanViet: 'Vương / Ngọc', pinyin: 'wáng', meaning: 'Vua / Ngọc quý — khi làm bộ bên trái là chữ 玉 (ngọc bích).', examples: [{ hz: '玩', vi: 'chơi đùa' }, { hz: '现', vi: 'hiện tại' }, { hz: '班', vi: 'lớp học' }] },
+
+          // 4. Hành động & Loài vật (12)
+          { id: 'r39', group: 'action', radical: '辶', writeChar: '辶', fallbackChar: '走', hanViet: 'Sước', pinyin: 'chuò', meaning: 'Bước đi — dáng con thuyền/con đường bên dưới, chỉ di chuyển.', examples: [{ hz: '这', vi: 'cái này' }, { hz: '进', vi: 'đi vào' }, { hz: '远', vi: 'xa xôi' }] },
+          { id: 'r40', group: 'action', radical: '彳', writeChar: '彳', fallbackChar: '行', hanViet: 'Xích', pinyin: 'chì', meaning: 'Bước chân nhỏ — hai nét phẩy bước đi bên trái.', examples: [{ hz: '很', vi: 'rất' }, { hz: '得', vi: 'được' }, { hz: '往', vi: 'hướng tới' }] },
+          { id: 'r41', group: 'action', radical: '走', writeChar: '走', fallbackChar: '走', hanViet: 'Tẩu', pinyin: 'zǒu', meaning: 'Đi bộ, chạy — người vung tay bước sải trên đất.', examples: [{ hz: '起', vi: 'đứng dậy' }, { hz: '超', vi: 'vượt/siêu' }, { hz: '越', vi: 'càng lúc' }] },
+          { id: 'r42', group: 'action', radical: '见', writeChar: '见', fallbackChar: '见', hanViet: 'Kiến', pinyin: 'jiàn', meaning: 'Nhìn thấy — con mắt đặt trên đôi chân, chỉ gặp gỡ & quan sát.', examples: [{ hz: '觉', vi: 'cảm thấy' }, { hz: '观', vi: 'tham quan' }, { hz: '视', vi: 'nhìn/TV' }] },
+          { id: 'r43', group: 'action', radical: '欠', writeChar: '欠', fallbackChar: '欠', hanViet: 'Khiếm', pinyin: 'qiàn', meaning: 'Há miệng thổi hơi — chỉ hơi thở, niềm vui & ca hát.', examples: [{ hz: '欢', vi: 'vui thích' }, { hz: '歌', vi: 'bài hát' }, { hz: '次', vi: 'lần/lượt' }] },
+          { id: 'r44', group: 'action', radical: '攵', writeChar: '攵', fallbackChar: '文', hanViet: 'Phộc', pinyin: 'pū', meaning: 'Đánh nhẹ, hành động — tay cầm que chỉ dẫn hoặc làm việc.', examples: [{ hz: '教', vi: 'giảng dạy' }, { hz: '放', vi: 'đặt/thả' }, { hz: '做', vi: 'làm việc' }] },
+          { id: 'r45', group: 'action', radical: '寸', writeChar: '寸', fallbackChar: '寸', hanViet: 'Thốn', pinyin: 'cùn', meaning: 'Một tấc — bàn tay đo mạch cổ tay, chỉ chuẩn mực & trao gửi.', examples: [{ hz: '对', vi: 'đúng' }, { hz: '过', vi: 'đi qua' }, { hz: '时', vi: 'thời gian' }] },
+          { id: 'r46', group: 'action', radical: '疒', writeChar: '疒', fallbackChar: '病', hanViet: 'Nạch', pinyin: 'nè', meaning: 'Bệnh tật — dáng người dựa giường nằm nghỉ.', examples: [{ hz: '病', vi: 'ốm/bệnh' }, { hz: '疼', vi: 'đau nhức' }, { hz: '瘦', vi: 'gầy' }] },
+          { id: 'r47', group: 'action', radical: '犭', writeChar: '犭', fallbackChar: '犬', hanViet: 'Khuyển', pinyin: 'quǎn', meaning: 'Loài chó, thú bốn chân — thường dùng cho tên động vật.', examples: [{ hz: '猫', vi: 'con mèo' }, { hz: '狗', vi: 'con chó' }, { hz: '猪', vi: 'con lợn' }] },
+          { id: 'r48', group: 'action', radical: '鸟', writeChar: '鸟', fallbackChar: '鸟', hanViet: 'Điểu', pinyin: 'niǎo', meaning: 'Loài chim — dáng chim có mỏ, mắt và chiếc đuôi.', examples: [{ hz: '鸡', vi: 'con gà' }, { hz: '鸭', vi: 'con vịt' }, { hz: '鹅', vi: 'con ngỗng' }] },
+          { id: 'r49', group: 'action', radical: '马', writeChar: '马', fallbackChar: '马', hanViet: 'Mã', pinyin: 'mǎ', meaning: 'Con ngựa — liên quan chạy nhanh, cưỡi ngựa & âm đọc ma.', examples: [{ hz: '妈', vi: 'mẹ' }, { hz: '吗', vi: 'không?' }, { hz: '骑', vi: 'cưỡi/đạp xe' }] },
+          { id: 'r50', group: 'action', radical: '虫', writeChar: '虫', fallbackChar: '虫', hanViet: 'Trùng', pinyin: 'chóng', meaning: 'Côn trùng, sâu bọ — liên quan sâu bọ & sinh vật nhỏ.', examples: [{ hz: '蛋', vi: 'quả trứng' }, { hz: '虽', vi: 'tuy rằng' }, { hz: '蜜', vi: 'mật ong' }] },
+        ];
+
+        let progressMap = {}; // id -> { count, updatedAt }
+        let activeGroup = 'all';
+        let activeStatus = 'all';
+
+        function load() {
+          const saved = safeGetJson(STORAGE_KEYS.radicals, null);
+          progressMap = {};
+          if (saved && typeof saved === 'object') {
+            Object.entries(saved).forEach(([id, val]) => {
+              if (typeof val === 'number' && val > 0) {
+                progressMap[id] = { count: Math.floor(val), updatedAt: Date.now() };
+              } else if (val && typeof val === 'object' && Number(val.count) > 0) {
+                progressMap[id] = { count: Math.floor(Number(val.count)), updatedAt: Number(val.updatedAt) || Date.now() };
+              }
+            });
+          }
+        }
+
+        function save() {
+          safeSetJson(STORAGE_KEYS.radicals, progressMap);
+        }
+
+        function getCount(id) {
+          return Number(progressMap[id]?.count || 0);
+        }
+
+        function recordCompleted(id) {
+          if (!id) return;
+          const prev = getCount(id);
+          progressMap[id] = { count: prev + 1, updatedAt: Date.now() };
+          save();
+          // Award +5 Social Credits on first completion, +1 on review (syncs Valorant Rank + Supabase Leaderboard)
+          UserProfile.awardCredits(prev === 0 ? 5 : 1);
+          render();
+        }
+
+        function getFilteredList() {
+          return RADICALS_DATA.filter((r) => {
+            if (activeGroup !== 'all' && r.group !== activeGroup) return false;
+            const c = getCount(r.id);
+            if (activeStatus === 'unlearned') return c === 0;
+            if (activeStatus === 'learned') return c >= 1;
+            return true;
+          });
+        }
+
+        function speakerSvg() {
+          return (
+            '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            '</svg>'
+          );
+        }
+
+        function buildPracticeQueue(list) {
+          return list.map((r) => ({
+            word: r.writeChar,
+            level: 1,
+            pinyin: r.pinyin.normalize('NFC'),
+            vi: `${r.hanViet} — ${r.meaning}`,
+            en: '',
+            context: '',
+            radicalMeta: r,
+          }));
+        }
+
+        function startPracticeList(list, titleLabel) {
+          if (!list || list.length === 0) return;
+          const queue = buildPracticeQueue(list);
+          startWritingWithQueue(queue, {
+            fromEl: dom.screenSetup,
+            title: titleLabel,
+            sealChar: '部',
+            sourceMode: 'radicals',
+            roadmapStageIdx: null,
+            wasStageClearedBefore: false,
+          });
+        }
+
+        function render() {
+          if (!dom.radicalsGrid) return;
+          let learnedTotal = 0;
+          RADICALS_DATA.forEach((r) => {
+            if (getCount(r.id) >= 1) learnedTotal += 1;
+          });
+          const pct = Math.round((learnedTotal / RADICALS_DATA.length) * 100);
+
+          if (dom.radicalsProgText) {
+            dom.radicalsProgText.innerHTML = `Đã làm quen <strong>${learnedTotal} / ${RADICALS_DATA.length}</strong> bộ`;
+          }
+          if (dom.radicalsProgPct) {
+            dom.radicalsProgPct.textContent = `${pct}%`;
+          }
+          if (dom.radicalsProgFill) {
+            dom.radicalsProgFill.style.width = `${pct}%`;
+          }
+          if (dom.radicalsProgBar) {
+            dom.radicalsProgBar.setAttribute('aria-valuenow', String(pct));
+          }
+
+          if (dom.radicalsGroupPills) {
+            dom.radicalsGroupPills.querySelectorAll('.rad-group-pill').forEach((btn) => {
+              const act = btn.dataset.radGroup === activeGroup;
+              btn.classList.toggle('active', act);
+              btn.setAttribute('aria-selected', String(act));
+            });
+          }
+          if (dom.radicalsStatusBtns) {
+            dom.radicalsStatusBtns.forEach((btn) => {
+              const act = btn.dataset.radStatus === activeStatus;
+              btn.classList.toggle('active', act);
+              btn.setAttribute('aria-pressed', String(act));
+            });
+          }
+
+          const items = getFilteredList();
+          dom.radicalsGrid.innerHTML = '';
+          if (items.length === 0) {
+            dom.radicalsGrid.innerHTML =
+              '<div class="roadmap-empty-state" style="grid-column:1 / -1;">Không có bộ thủ nào phù hợp bộ lọc hiện tại.</div>';
+            return;
+          }
+
+          const frag = document.createDocumentFragment();
+          items.forEach((r) => {
+            const c = getCount(r.id);
+            const card = document.createElement('article');
+            card.className = `radical-card${c >= 1 ? ' learned' : ''}`;
+            const exHtml = r.examples
+              .map(
+                (ex) =>
+                  `<span class="radical-ex-chip"><span class="ex-hz">${escapeHtml(ex.hz)}</span><span>(${escapeHtml(ex.vi)})</span></span>`
+              )
+              .join('');
+
+            card.innerHTML =
+              `<div class="radical-card-head">` +
+              `<div class="radical-glyph-wrap">` +
+              `<span class="radical-glyph">${escapeHtml(r.radical)}</span>` +
+              `<div class="radical-hv-py">` +
+              `<span class="radical-hv">${escapeHtml(r.hanViet)}</span>` +
+              `<span class="radical-py">${escapeHtml(r.pinyin.normalize('NFC'))}</span>` +
+              `</div>` +
+              `</div>` +
+              `<div class="radical-head-right">` +
+              (c >= 1 ? `<span class="radical-done-tag">×${c}</span>` : '') +
+              `<button type="button" class="icon-circle-btn tts-btn rad-tts-btn" data-rad-speak="${escapeHtml(r.fallbackChar || r.writeChar)}" title="Nghe phát âm bộ thủ" aria-label="Nghe phát âm bộ thủ">${speakerSvg()}</button>` +
+              `</div>` +
+              `</div>` +
+              `<div class="radical-meaning">${escapeHtml(r.meaning)}</div>` +
+              `<div class="radical-examples">${exHtml}</div>` +
+              `<div class="radical-card-foot">` +
+              `<span class="radical-group-lbl">${escapeHtml(GROUP_LABELS[r.group] || '')}</span>` +
+              `<button type="button" class="btn btn-primary radical-write-btn" data-rad-write="${escapeHtml(r.id)}">` +
+              `<span class="bi-nowrap"><span class="zh-main">写</span><span class="vi-sub">Tập viết</span></span>` +
+              `</button>` +
+              `</div>`;
+            frag.appendChild(card);
+          });
+          dom.radicalsGrid.appendChild(frag);
+        }
+
+        function init() {
+          load();
+          if (dom.radicalsGroupPills) {
+            dom.radicalsGroupPills.addEventListener('click', (e) => {
+              const btn = e.target && e.target.closest ? e.target.closest('.rad-group-pill') : null;
+              if (!btn) return;
+              activeGroup = btn.dataset.radGroup || 'all';
+              render();
+            });
+          }
+          if (dom.radicalsStatusBtns) {
+            dom.radicalsStatusBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                activeStatus = btn.dataset.radStatus || 'all';
+                render();
+              });
+            });
+          }
+          if (dom.btnRadPracticeGroup) {
+            dom.btnRadPracticeGroup.addEventListener('click', () => {
+              const groupList =
+                activeGroup === 'all' ? RADICALS_DATA : RADICALS_DATA.filter((r) => r.group === activeGroup);
+              const unlearned = groupList.filter((r) => getCount(r.id) === 0);
+              const queueList = unlearned.length > 0 ? unlearned : groupList;
+              const groupLabel = activeGroup === 'all' ? 'Tất cả 50 bộ thủ' : GROUP_LABELS[activeGroup];
+              startPracticeList(queueList, `部 Bộ thủ · ${groupLabel}`);
+            });
+          }
+          if (dom.radicalsGrid) {
+            dom.radicalsGrid.addEventListener('click', (e) => {
+              const ttsBtn = e.target && e.target.closest ? e.target.closest('.rad-tts-btn') : null;
+              if (ttsBtn) {
+                e.stopPropagation();
+                const ch = ttsBtn.dataset.radSpeak || '';
+                if (ch) speakChinese(ch, ttsBtn);
+                return;
+              }
+              const writeBtn = e.target && e.target.closest ? e.target.closest('.radical-write-btn') : null;
+              if (writeBtn) {
+                const id = writeBtn.dataset.radWrite;
+                const found = RADICALS_DATA.find((r) => r.id === id);
+                if (found) {
+                  startPracticeList([found], `部 Bộ thủ · ${found.radical} (${found.hanViet})`);
+                }
+              }
+            });
+          }
+          render();
+        }
+
+        return { init, render, recordCompleted, getCount };
       })();
 
       // ============================================================
@@ -17597,7 +19882,7 @@
           const nextNodes = dom.mapReadingLayout.querySelectorAll(`[data-para-index="${paraIdx}"]`);
           nextNodes.forEach((n) => n.classList.add('para-sync-active'));
 
-          // Internal scroll-only inside .trans-body if matching translation para is obscured (NEVER scrollIntoView!)
+          // Internal scroll-only inside .trans-body if matching translation para is obscured (keeps page scroll untouched)
           if (
             fromSource === 'text' &&
             state.mode === 'article' &&
@@ -18449,7 +20734,26 @@
       function handleWordCompleted(item) {
         clearPeekTimer();
         SoundFX.playWordSuccess();
-        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3);
+
+        const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
+        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3 || isRadicalsMode);
+
+        if (isRadicalsMode) {
+          state.stage3CompletedWords.push(item);
+          if (item.radicalMeta && item.radicalMeta.id) {
+            RadicalsEngine.recordCompleted(item.radicalMeta.id);
+          }
+          const isLastRad = state.wordIdx >= state.practiceQueue.length - 1;
+          setTimeout(() => {
+            if (!isLastRad) {
+              state.wordIdx += 1;
+              renderCurrentPracticeWord();
+            } else {
+              showPracticeSummary();
+            }
+          }, 820);
+          return;
+        }
 
         if (state.stage === 3) {
           dom.promptPinyin.textContent = item.pinyin;
@@ -18494,7 +20798,17 @@
         cancelActiveWriters();
         stopTts();
         if (dom.stampOverlay) dom.stampOverlay.innerHTML = '';
-        updateStageHeaderUI();
+
+        const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
+        const radMeta = isRadicalsMode ? item.radicalMeta : null;
+        if (isRadicalsMode) {
+          dom.practiceStagePill.innerHTML = '';
+          dom.practiceStagePill.appendChild(
+            makeBilingualFragment(`部首 ${state.wordIdx + 1}/${state.practiceQueue.length}`, 'Tập viết bộ thủ')
+          );
+        } else {
+          updateStageHeaderUI();
+        }
 
         state.charIdx = 0;
         state.stage3HintShown = false;
@@ -18502,28 +20816,63 @@
         state.charMistakesOnCurrentChar = 0;
 
         const chars = Array.from(item.word);
-        dom.promptHskBadge.textContent = `HSK ${item.level}`;
-        dom.promptHskBadge.className = `hsk-badge lv-${item.level}`;
-        dom.promptCharCount.textContent = `${chars.length} chữ Hán`;
+        if (radMeta) {
+          dom.promptHskBadge.textContent = `Bộ ${radMeta.hanViet}`;
+          dom.promptHskBadge.className = 'hsk-badge lv-3';
+          dom.promptCharCount.textContent = `Bộ thủ ${radMeta.radical}`;
+        } else {
+          dom.promptHskBadge.textContent = `HSK ${item.level}`;
+          dom.promptHskBadge.className = `hsk-badge lv-${item.level}`;
+          dom.promptCharCount.textContent = `${chars.length} chữ Hán`;
+        }
         dom.promptRevealedHanzi.classList.add('hidden');
         dom.promptRevealedHanzi.textContent = '';
         updateStage3MistakeUI();
 
-        // Meaning display (always prioritize GitHub static vi meaning)
-        const viNow = getWordViMeaning(item.word);
-        dom.promptMeaning.textContent = viNow || item.en || 'Đang tải nghĩa tiếng Việt…';
-        dom.promptMeaningEn.textContent = '';
-        if (!viNow) {
-          translateFallbackViaGtx(item.word, true).then((vi) => {
-            const cur = state.practiceQueue[state.wordIdx];
-            if (vi && cur && cur.word === item.word) {
-              dom.promptMeaning.textContent = vi;
+        // Radical Info Banner above writing box
+        if (dom.radicalPracticeInfo) {
+          if (radMeta) {
+            dom.radicalPracticeInfo.classList.remove('hidden');
+            if (dom.radicalPracticeTop) {
+              dom.radicalPracticeTop.innerHTML =
+                `<span class="radical-practice-glyph">${escapeHtml(radMeta.radical)}</span>` +
+                `<strong>${escapeHtml(radMeta.hanViet)}</strong>` +
+                `<span>(${escapeHtml(radMeta.pinyin.normalize('NFC'))})</span>` +
+                `<span id="rad-fallback-pill" class="radical-practice-fallback-note hidden"></span>`;
             }
-          });
+            if (dom.radicalPracticeExamples) {
+              dom.radicalPracticeExamples.innerHTML = radMeta.examples
+                .map(
+                  (ex) =>
+                    `<span class="radical-ex-chip"><span class="ex-hz">${escapeHtml(ex.hz)}</span><span>(${escapeHtml(ex.vi)})</span></span>`
+                )
+                .join('');
+            }
+          } else {
+            dom.radicalPracticeInfo.classList.add('hidden');
+          }
+        }
+
+        // Meaning display (Radicals use embedded meaning; HSK prioritizes GitHub static vi meaning)
+        if (radMeta) {
+          dom.promptMeaning.textContent = radMeta.meaning;
+          dom.promptMeaningEn.textContent = '';
+        } else {
+          const viNow = getWordViMeaning(item.word);
+          dom.promptMeaning.textContent = viNow || item.en || 'Đang tải nghĩa tiếng Việt…';
+          dom.promptMeaningEn.textContent = '';
+          if (!viNow) {
+            translateFallbackViaGtx(item.word, true).then((vi) => {
+              const cur = state.practiceQueue[state.wordIdx];
+              if (vi && cur && cur.word === item.word) {
+                dom.promptMeaning.textContent = vi;
+              }
+            });
+          }
         }
 
         // Stage-specific prompt & helper buttons
-        if (state.stage === 1) {
+        if (state.stage === 1 || isRadicalsMode) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.promptContextWrap.classList.add('hidden');
@@ -18566,11 +20915,11 @@
           MotionSystem.triggerMaskedReveal([dom.promptMeaning, dom.promptContextWrap]);
         }
 
-        // Build multi-character boxes (Stage 1: standard HanziWriter; Stage 2 & 3: Dual-layer real brush canvas + invisible HanziWriter)
+        // Build multi-character boxes (Stage 1 / Radicals: standard HanziWriter with outline ON; Stage 2 & 3: Dual-layer real brush canvas)
         dom.writerStage.innerHTML = '';
         const boxSize = computeWriterBoxSize(chars.length);
         const pad = Math.max(12, Math.round(boxSize * 0.08));
-        const isStage1 = state.stage === 1;
+        const isStage1 = state.stage === 1 || isRadicalsMode;
 
         if (!window.HanziWriter) {
           const msg = document.createElement('div');
@@ -18582,6 +20931,27 @@
 
         let loadedCount = 0;
         const totalChars = chars.length;
+
+        const radicalAwareCharLoader = (reqChar, onLoad, onError) => {
+          loadHanziCharData(reqChar, onLoad, (err) => {
+            if (radMeta && radMeta.fallbackChar && radMeta.fallbackChar !== reqChar) {
+              loadHanziCharData(
+                radMeta.fallbackChar,
+                (fbData) => {
+                  const pill = dom.radicalPracticeTop ? dom.radicalPracticeTop.querySelector('#rad-fallback-pill') : null;
+                  if (pill) {
+                    pill.textContent = `Tập theo chữ gốc: ${radMeta.fallbackChar}`;
+                    pill.classList.remove('hidden');
+                  }
+                  onLoad(fbData);
+                },
+                onError
+              );
+            } else if (onError) {
+              onError(err);
+            }
+          });
+        };
 
         chars.forEach((ch, idx) => {
           const box = document.createElement('div');
@@ -18652,7 +21022,7 @@
             highlightCompleteColor: isStage1 ? pal.highlightCompleteColor : 'rgba(0,0,0,0)',
             strokeAnimationSpeed: 1,
             delayBetweenStrokes: 240,
-            charDataLoader: loadHanziCharData,
+            charDataLoader: isRadicalsMode ? radicalAwareCharLoader : loadHanziCharData,
             onLoadCharDataSuccess() {
               statusEl.classList.add('hidden');
               loadedCount += 1;
@@ -18746,6 +21116,9 @@
         if (src.sourceMode === 'duel') {
           zh = '退出对决';
           vi = 'Rời phòng';
+        } else if (src.sourceMode === 'radicals') {
+          zh = '返回部首';
+          vi = 'Về bộ thủ';
         } else if (src.sourceMode === 'roadmap') {
           if (src.roadmapStageIdx !== null && src.roadmapStageIdx !== undefined) {
             zh = '返回关卡';
@@ -18777,6 +21150,7 @@
         if (!queue || queue.length === 0) return;
 
         const isDuel = opts.sourceMode === 'duel';
+        const isRadicals = opts.sourceMode === 'radicals';
         state.practiceQueue = queue;
         state.practiceSource = {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
@@ -18792,7 +21166,7 @@
         state.totalStrokesMistakes = 0;
 
         if (dom.practiceStageStepper) {
-          dom.practiceStageStepper.classList.toggle('hidden', isDuel);
+          dom.practiceStageStepper.classList.toggle('hidden', isDuel || isRadicals);
         }
         if (!isDuel && dom.duelLiveBar) {
           dom.duelLiveBar.classList.add('hidden');
@@ -19627,6 +22001,22 @@
           DuelEngine.leaveRoom(true);
           return;
         }
+        if (src.sourceMode === 'radicals') {
+          MotionSystem.transitionScreens(dom.screenPractice, dom.screenSetup, () => {
+            dom.screenPractice.classList.add('hidden');
+            if (dom.screenTyping) dom.screenTyping.classList.add('hidden');
+            dom.screenMap.classList.add('hidden');
+            dom.screenSetup.classList.remove('hidden');
+            if (state.mode !== 'radicals') {
+              setMode('radicals', false);
+            } else {
+              RadicalsEngine.render();
+            }
+            mountMiniPlayerToActiveScreen();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          });
+          return;
+        }
         if (src.sourceMode === 'roadmap') {
           state.roadmapLevel = src.roadmapLevel || state.roadmapLevel || 1;
           state.roadmapStageIdx =
@@ -19694,10 +22084,15 @@
         if (dom.btnModeRoadmap) {
           dom.btnModeRoadmap.addEventListener('click', () => setMode('roadmap', false));
         }
+        if (dom.btnModeRadicals) {
+          dom.btnModeRadicals.addEventListener('click', () => setMode('radicals', false));
+        }
         RoadmapEngine.initEvents();
         TypingEngine.initEvents();
         DuelEngine.initEvents();
         LiveLeaderboard.init();
+        SpokenGuide.init();
+        RadicalsEngine.init();
 
         // Live content counter
         dom.contentInput.addEventListener('input', updateContentCounter);
@@ -20073,6 +22468,7 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             if (dom.rankupOverlay && !dom.rankupOverlay.classList.contains('hidden')) ValorantRanks.dismissRankUp();
+            else if (dom.spokenModal && dom.spokenModal.classList.contains('open')) SpokenGuide.closeModal();
             else if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) LiveLeaderboard.closeModal();
             else if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
             else if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
