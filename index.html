@@ -1304,7 +1304,7 @@
     .text-input,
     .lyrics-textarea {
       width: 100%;
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 1.08rem;
       color: var(--ink-deep);
       background: rgba(255, 253, 248, 0.92);
@@ -1317,7 +1317,7 @@
 
     .text-input::placeholder,
     .lyrics-textarea::placeholder {
-      font-family: var(--font-ui);
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-style: italic;
       font-size: 0.9rem;
       color: var(--ink-soft);
@@ -1392,7 +1392,7 @@
     }
     .lrc-item-main { min-width: 0; flex: 1; }
     .lrc-track {
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 1.06rem;
       color: var(--ink-deep);
       white-space: nowrap;
@@ -1918,12 +1918,13 @@
     }
 
     .song-title-display {
-      font-family: var(--font-calligraphy);
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-family: 'Be Vietnam Pro', 'Ma Shan Zheng', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 600;
       color: var(--ink-deep);
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      max-width: 320px;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      max-width: 380px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -2230,7 +2231,7 @@
       vertical-align: top;
       margin: 7px 0.5px 9px;
       line-height: 1.18;
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
     }
 
     /* Anti-orphan punctuation: keeps closing punctuation glued to preceding char/word */
@@ -3366,10 +3367,19 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-float);
       padding: 20px 24px 22px;
-      transform: translateY(10px) scale(0.97);
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translateY(8px) scale(0.975);
+      filter: blur(3px);
+      transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal-backdrop.open .modal-dialog { transform: translateY(0) scale(1); }
+    .modal-backdrop.open .modal-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
 
     .modal-header {
       display: flex;
@@ -3704,7 +3714,7 @@
 
     .lock-title {
       margin: 0 0 6px;
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 1.48rem;
       font-weight: 600;
       color: var(--ink-deep);
@@ -3713,7 +3723,7 @@
 
     .lock-subtitle {
       margin: 0 0 20px;
-      font-family: var(--font-ui);
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.9rem;
       font-style: italic;
       color: var(--ink-muted);
@@ -3728,7 +3738,7 @@
 
     .lock-code-input {
       width: 100%;
-      font-family: var(--font-ui);
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.2em;
@@ -3774,38 +3784,63 @@
     .lock-error-msg {
       min-height: 1.3em;
       margin: 2px 0 0;
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 0.86rem;
       color: var(--cinnabar);
       line-height: 1.35;
     }
 
-    /* Click Ink Ripple Ring (Fixed GPU layer, never clips badges) */
+    /* Global Click Ink Ripple Ring (Fixed GPU layer, pointer-events: none, 360ms self-removing) */
     .click-ink-ripple {
       position: fixed;
       left: 0;
       top: 0;
-      width: 18px;
-      height: 18px;
-      margin-left: -9px;
-      margin-top: -9px;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
       border-radius: 50%;
-      border: 1.8px solid rgba(181, 56, 42, 0.56);
-      background: radial-gradient(circle, rgba(181, 56, 42, 0.14) 0%, rgba(181, 56, 42, 0) 70%);
+      border: 1.5px solid rgba(58, 44, 34, 0.55);
+      background: radial-gradient(circle, rgba(168, 52, 40, 0.14) 0%, rgba(168, 52, 40, 0) 72%);
       pointer-events: none;
-      z-index: 880;
+      z-index: 9999;
       will-change: transform, opacity;
-      animation: clickInkRipple 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: clickInkRipple 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     body[data-mode="article"] .click-ink-ripple {
       border-color: rgba(31, 95, 74, 0.54);
-      background: radial-gradient(circle, rgba(31, 95, 74, 0.14) 0%, rgba(31, 95, 74, 0) 70%);
+      background: radial-gradient(circle, rgba(31, 95, 74, 0.14) 0%, rgba(31, 95, 74, 0) 72%);
+    }
+
+    body[data-mode="roadmap"] .click-ink-ripple {
+      border-color: rgba(53, 88, 118, 0.56);
+      background: radial-gradient(circle, rgba(53, 88, 118, 0.15) 0%, rgba(53, 88, 118, 0) 72%);
     }
 
     @keyframes clickInkRipple {
-      0% { opacity: 0.85; transform: scale(0.35); }
-      100% { opacity: 0; transform: scale(3.1); }
+      0% { opacity: 0.55; transform: scale(0.2); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    @keyframes motionBlurIn {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+    }
+
+    .motion-blur-in {
+      animation: motionBlurIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lrc-item:active,
+    .lrc-fav-chip:active,
+    .summary-word-chip:active,
+    .duel-seg-btn:active,
+    .duel-tab-btn:active,
+    .roadmap-hsk-tab:active,
+    .mode-btn:active,
+    .hsk-token:active {
+      transform: scale(0.97);
     }
 
     /* Screen 3: Red Stamp Slam ("Cộp!") + Gold Dust & Ink Burst */
@@ -5125,13 +5160,15 @@
     }
 
     .stage-card-num {
-      font-family: var(--font-hanzi);
-      font-size: 1.15rem;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
       color: var(--ink-deep);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .stage-card-sub {
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 0.78rem;
       font-style: italic;
       color: var(--ink-muted);
@@ -5139,6 +5176,7 @@
     }
 
     .stage-card-ratio {
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink-muted);
@@ -5242,14 +5280,16 @@
     }
 
     .roadmap-detail-title {
-      font-family: var(--font-hanzi);
-      font-size: 1.38rem;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
       color: var(--ink-deep);
       margin: 0;
-      line-height: 1.2;
+      line-height: 1.3;
     }
 
     .roadmap-detail-progress {
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.86rem;
       color: var(--ink-muted);
       background: rgba(53, 88, 118, 0.09);
@@ -5727,6 +5767,7 @@
       border-radius: 999px;
       background: rgba(53, 88, 118, 0.12);
       color: #2c4e6b;
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -5735,7 +5776,7 @@
 
     .roadmap-topic-name {
       margin: 0;
-      font-family: var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 1.02rem;
       font-weight: 600;
       color: var(--ink-deep);
@@ -5743,6 +5784,7 @@
     }
 
     .roadmap-topic-stats {
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 0.82rem;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -6174,56 +6216,7 @@
       flex-wrap: wrap;
     }
 
-    /* Lightweight Circular Custom Cursor Follower (PC mouse only — NO ink trails, NO particles) */
-    .ink-cursor-ring {
-      display: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .ink-cursor-ring {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 22px;
-        height: 22px;
-        margin-left: -11px;
-        margin-top: -11px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(45, 38, 30, 0.42);
-        background: transparent;
-        pointer-events: none;
-        z-index: 9999;
-        opacity: 0;
-        will-change: transform, opacity;
-        transform: translate3d(-100px, -100px, 0) scale(1);
-        transition: opacity 240ms var(--ease-silk), border-color 280ms var(--ease-silk), background-color 280ms var(--ease-silk);
-      }
-
-      .ink-cursor-ring.visible {
-        opacity: 0.78;
-      }
-
-      .ink-cursor-ring.interactive {
-        opacity: 0.95;
-        border-color: rgba(168, 52, 40, 0.65);
-        background: rgba(168, 52, 40, 0.08);
-      }
-
-      body[data-mode="article"] .ink-cursor-ring.interactive {
-        border-color: rgba(33, 98, 74, 0.68);
-        background: rgba(33, 98, 74, 0.08);
-      }
-
-      body[data-mode="roadmap"] .ink-cursor-ring.interactive {
-        border-color: rgba(53, 88, 118, 0.72);
-        background: rgba(53, 88, 118, 0.09);
-      }
-
-      .ink-cursor-ring.suppressed {
-        opacity: 0 !important;
-      }
-    }
+    /* Native OS cursor preserved (default / pointer); click feedback uses .click-ink-ripple */
 
     /* Item 11: Touch-friendly Mobile TTS Speaker Buttons (>= 36x36px) & Floating Audio Notice */
     .icon-circle-btn,
@@ -6421,7 +6414,7 @@
     }
 
     .lrc-fav-chip-title {
-      font-family: var(--font-hanzi), var(--font-ui);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 0.9rem;
       color: var(--ink-deep);
       white-space: nowrap;
@@ -6462,7 +6455,7 @@
     ============================================================ */
     .profile-pill-btn {
       gap: 7px;
-      max-width: 270px;
+      max-width: 410px;
     }
 
     .profile-pill-text {
@@ -6738,6 +6731,13 @@
       flex-direction: column;
       gap: 12px;
       margin-top: 12px;
+    }
+
+    .duel-form-grid.hidden,
+    .duel-field.hidden,
+    #duel-setup-view.hidden,
+    #duel-room-view.hidden {
+      display: none !important;
     }
 
     .duel-field {
@@ -7460,6 +7460,356 @@
     }
 
     /* ============================================================
+       VALORANT 25-TIER BILINGUAL RANK SYSTEM & GPU-ONLY RANK UP OVERLAY
+    ============================================================ */
+    .val-rank-ico {
+      display: inline-block;
+      object-fit: contain;
+      flex-shrink: 0;
+      vertical-align: middle;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .val-rank-ico-xs { width: 20px; height: 20px; }
+    .val-rank-ico-sm { width: 22px; height: 22px; }
+    .val-rank-ico-lg { width: 80px; height: 80px; }
+    .val-rank-ico-xl { width: 96px; height: 96px; }
+
+    .val-rank-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rank-color, #6d7275);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .val-rank-fallback.val-rank-ico-xs { font-size: 0.66rem; }
+    .val-rank-fallback.val-rank-ico-sm { font-size: 0.7rem; }
+    .val-rank-fallback.val-rank-ico-lg { font-size: 1.5rem; }
+    .val-rank-fallback.val-rank-ico-xl { font-size: 2.1rem; }
+
+    .rank-zh {
+      font-family: var(--font-hanzi);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .rank-sep {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 500;
+      opacity: 0.52;
+      margin: 0 1px;
+    }
+
+    .rank-en {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .profile-pill-rank-txt {
+      display: inline-flex;
+      align-items: baseline;
+      color: var(--rank-color, #6d7275);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 680px) {
+      .profile-pill-rank-txt,
+      .profile-pill-rank-dot {
+        display: none;
+      }
+    }
+
+    .profile-rank-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 2px 0 4px;
+    }
+
+    .profile-rank-icon-wrap {
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-rank-tier-name {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1px;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      color: var(--rank-color, #6d7275);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .profile-rr-wrap {
+      width: 100%;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .profile-rr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      gap: 8px;
+    }
+
+    .profile-rr-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.12);
+      overflow: hidden;
+    }
+
+    .profile-rr-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--rank-color, #6d7275);
+      transition: width 360ms var(--ease-silk), background-color 300ms ease;
+    }
+
+    .lb-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--rank-color, #6d7275);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Full-Screen Valorant-Inspired RANK UP Overlay (Zero backdrop-filter, GPU transform+opacity only) */
+    .rankup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(15, 25, 35, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-silk);
+      --ru-color: #d6a024;
+    }
+
+    .rankup-overlay.hidden {
+      display: none !important;
+    }
+
+    .rankup-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .rankup-overlay.closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rankup-stage {
+      position: relative;
+      width: min(92vw, 480px);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .rankup-slash {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: 560px;
+      height: 3px;
+      margin-left: -280px;
+      background: linear-gradient(90deg, transparent 0%, var(--ru-color) 42%, #ffffff 50%, var(--ru-color) 58%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-slash-a {
+      animation: ruSlashA 920ms var(--ease-silk) 320ms forwards;
+    }
+
+    .rankup-overlay.open .rankup-slash-b {
+      height: 2px;
+      animation: ruSlashB 960ms var(--ease-silk) 380ms forwards;
+    }
+
+    .rankup-ring {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      width: 144px;
+      height: 144px;
+      margin-left: -72px;
+      margin-top: -72px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ru-color);
+      box-shadow: 0 0 28px var(--ru-color);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-ring {
+      animation: ruRingBurst 980ms var(--ease-silk) 360ms forwards;
+    }
+
+    .rankup-icon-stack {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rankup-old-icon,
+    .rankup-new-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-old-icon {
+      animation: ruOldOut 480ms ease-in forwards;
+    }
+
+    .rankup-new-icon {
+      opacity: 0;
+      transform: scale(1.75);
+    }
+
+    .rankup-overlay.open .rankup-new-icon {
+      animation: ruNewSlam 620ms var(--ease-silk) 400ms forwards;
+    }
+
+    .rankup-kicker {
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #f4f7fa;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-kicker {
+      animation: ruTextIn 460ms var(--ease-silk) 480ms forwards;
+    }
+
+    .rankup-tier-title {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(1.65rem, 6.2vw, 2.45rem);
+      font-weight: 700;
+      color: var(--ru-color);
+      line-height: 1.12;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .rankup-overlay.open .rankup-tier-title {
+      animation: ruTextIn 520ms var(--ease-silk) 560ms forwards;
+    }
+
+    .rankup-sub-hint {
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(235, 242, 248, 0.78);
+      margin-top: 6px;
+      opacity: 0;
+    }
+
+    .rankup-overlay.open .rankup-sub-hint {
+      animation: ruTextIn 480ms var(--ease-silk) 720ms forwards;
+    }
+
+    @keyframes ruOldOut {
+      0% { opacity: 0.95; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.42); }
+    }
+
+    @keyframes ruNewSlam {
+      0% { opacity: 0; transform: scale(1.78); }
+      58% { opacity: 1; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes ruRingBurst {
+      0% { opacity: 0.92; transform: scale(0.55); }
+      100% { opacity: 0; transform: scale(2.55); }
+    }
+
+    @keyframes ruSlashA {
+      0% { opacity: 0; transform: rotate(-18deg) translate3d(-120px, 0, 0) scaleX(0.25); }
+      35% { opacity: 0.95; transform: rotate(-18deg) translate3d(0, 0, 0) scaleX(1.05); }
+      100% { opacity: 0; transform: rotate(-18deg) translate3d(120px, 0, 0) scaleX(0.35); }
+    }
+
+    @keyframes ruSlashB {
+      0% { opacity: 0; transform: rotate(16deg) translate3d(110px, 0, 0) scaleX(0.25); }
+      35% { opacity: 0.75; transform: rotate(16deg) translate3d(0, 0, 0) scaleX(1); }
+      100% { opacity: 0; transform: rotate(16deg) translate3d(-110px, 0, 0) scaleX(0.35); }
+    }
+
+    @keyframes ruTextIn {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* ============================================================
        7. REDUCED MOTION ACCESSIBILITY GUARD
     ============================================================ */
     @media (prefers-reduced-motion: reduce) {
@@ -7468,6 +7818,13 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      .modal-dialog,
+      .motion-blur-in {
+        filter: none !important;
+      }
+      .click-ink-ripple {
+        display: none !important;
       }
       .parallax-slot,
       .bg-scroll-parallax-wrap,
@@ -7720,9 +8077,6 @@
 
   <!-- Dynamic Shui-Mo Canvas: Subtle Ink Drops & Falling Petals/Bamboo Leaves (Song & Article) -->
   <canvas id="ink-bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- Lightweight Circular Custom Cursor Follower (PC mouse only, NO ink trail) -->
-  <div id="ink-cursor-ring" class="ink-cursor-ring" aria-hidden="true"></div>
 
   <!-- Shared Mobile-Friendly TTS Audio Element & Notice Toast -->
   <audio id="tts-audio" playsinline preload="none"></audio>
@@ -8989,8 +9343,20 @@
             <span>社会信用分 · Social Credits</span>
             <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
           </div>
+          <div class="profile-rank-hero">
+            <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
+            <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
+          </div>
           <div id="profile-score-val" class="profile-score-val">0 SC</div>
-          <div id="profile-rank-badge" class="profile-rank-badge">Tân binh học chữ</div>
+          <div class="profile-rr-wrap">
+            <div class="profile-rr-head">
+              <span id="profile-rr-label">0 / 100 RR</span>
+              <span id="profile-rr-next-label">Tiếp theo: 黑铁二/IRON 2</span>
+            </div>
+            <div class="profile-rr-track">
+              <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
+            </div>
+          </div>
           <p id="profile-rank-next" class="profile-rank-next">Từ mới lần đầu: +10 SC · Luyện lại từ đã học: +1 SC</p>
         </div>
       </div>
@@ -9250,6 +9616,24 @@
     </div>
   </div>
 
+  <!-- ============================================================
+       VALORANT FULL-SCREEN RANK UP OVERLAY (CLICK ANYWHERE TO DISMISS)
+  ============================================================ -->
+  <div id="rankup-overlay" class="rankup-overlay hidden" role="status" aria-live="assertive" aria-label="Thăng hạng Valorant">
+    <div class="rankup-stage">
+      <div class="rankup-slash rankup-slash-a" aria-hidden="true"></div>
+      <div class="rankup-slash rankup-slash-b" aria-hidden="true"></div>
+      <div class="rankup-ring" aria-hidden="true"></div>
+      <div class="rankup-icon-stack">
+        <div id="rankup-old-icon" class="rankup-old-icon"></div>
+        <div id="rankup-new-icon" class="rankup-new-icon"></div>
+      </div>
+      <div class="rankup-kicker">段位晋升 · RANK UP</div>
+      <div id="rankup-tier-title" class="rankup-tier-title"><span class="rank-zh">黑铁二</span><span class="rank-sep">/</span><span class="rank-en">IRON 2</span></div>
+      <div id="rankup-sub-hint" class="rankup-sub-hint">Chạm bất kỳ đâu để tiếp tục</div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -9284,6 +9668,7 @@
         rmPracticeMode: 'moyun_rm_practice_mode_v1',
         favSongs: 'moyun_fav_songs_v1',
         userProfile: 'moyun_user_profile_v2',
+        valRanksCache: 'moyun_val_ranks_v1',
       };
 
       const LEGACY_PROFILE_KEY = 'moyun_user_profile_v1';
@@ -9724,7 +10109,6 @@
         readingProgressBar: document.getElementById('reading-progress-bar'),
         bgScrollParallaxWrap: document.getElementById('bg-scroll-parallax-wrap'),
         inkBgCanvas: document.getElementById('ink-bg-canvas'),
-        inkCursorRing: document.getElementById('ink-cursor-ring'),
         ttsAudio: document.getElementById('tts-audio'),
         ttsToast: document.getElementById('tts-toast'),
         scToastLayer: document.getElementById('sc-toast-layer'),
@@ -9760,13 +10144,24 @@
 
         profileModal: document.getElementById('profile-modal'),
         btnProfileClose: document.getElementById('btn-profile-close'),
+        profileRankIconWrap: document.getElementById('profile-rank-icon-wrap'),
         profileScoreVal: document.getElementById('profile-score-val'),
         profileRankBadge: document.getElementById('profile-rank-badge'),
+        profileRrLabel: document.getElementById('profile-rr-label'),
+        profileRrNextLabel: document.getElementById('profile-rr-next-label'),
+        profileRrFill: document.getElementById('profile-rr-fill'),
         profileRankNext: document.getElementById('profile-rank-next'),
         profileNameForm: document.getElementById('profile-name-form'),
         profileNameInput: document.getElementById('profile-name-input'),
         btnProfileSave: document.getElementById('btn-profile-save'),
         profileFeedback: document.getElementById('profile-feedback'),
+
+        // Valorant Rank Up Overlay DOM
+        rankupOverlay: document.getElementById('rankup-overlay'),
+        rankupOldIcon: document.getElementById('rankup-old-icon'),
+        rankupNewIcon: document.getElementById('rankup-new-icon'),
+        rankupTierTitle: document.getElementById('rankup-tier-title'),
+        rankupSubHint: document.getElementById('rankup-sub-hint'),
 
         // Global Live Leaderboard (Supabase) DOM
         leaderboardModal: document.getElementById('leaderboard-modal'),
@@ -10363,116 +10758,7 @@
           });
         }
 
-        // Lightweight Circular Custom Cursor Follower (PC mouse only, document event delegation, NO ink trail)
-        const CursorFollower = (() => {
-          const ring = dom.inkCursorRing;
-          let targetX = -100;
-          let targetY = -100;
-          let curX = -100;
-          let curY = -100;
-          let curScale = 1;
-          let targetScale = 1;
-          let visible = false;
-          let rafId = null;
-
-          const INTERACTIVE_SEL =
-            'button, a, input, textarea, label.opt-check, .hsk-token, .stage-card, .rm-word-card, .word-card, .lrc-item, .lrc-star-btn, .lrc-fav-chip, .playlist-row, .summary-word-chip, .music-lib-play-btn, .music-lib-act-btn, input[type="checkbox"]';
-          const SUPPRESS_SEL = '.writer-box, .writer-stage';
-
-          function step() {
-            rafId = null;
-            if (document.hidden || !visible || !isDesktopRichMotion()) return;
-            curX += (targetX - curX) * 0.18;
-            curY += (targetY - curY) * 0.18;
-            curScale += (targetScale - curScale) * 0.2;
-
-            ring.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${curScale.toFixed(3)})`;
-
-            const stillMoving =
-              Math.abs(targetX - curX) > 0.12 ||
-              Math.abs(targetY - curY) > 0.12 ||
-              Math.abs(targetScale - curScale) > 0.004;
-            if (stillMoving) {
-              rafId = requestAnimationFrame(step);
-            }
-          }
-
-          function schedule() {
-            if (!rafId && !document.hidden && visible && isDesktopRichMotion()) {
-              rafId = requestAnimationFrame(step);
-            }
-          }
-
-          function syncHoverTarget(target) {
-            if (!ring || !visible) return;
-            const suppressed = Boolean(target && target.closest && target.closest(SUPPRESS_SEL));
-            const interactive = !suppressed && Boolean(target && target.closest && target.closest(INTERACTIVE_SEL));
-            ring.classList.toggle('suppressed', suppressed);
-            ring.classList.toggle('interactive', interactive);
-            targetScale = suppressed ? 0.65 : interactive ? 1.68 : 1;
-            schedule();
-          }
-
-          function init() {
-            if (!ring) return;
-
-            window.addEventListener(
-              'pointermove',
-              (e) => {
-                if (!isDesktopRichMotion() || e.pointerType !== 'mouse') {
-                  if (visible) {
-                    visible = false;
-                    ring.classList.remove('visible', 'interactive', 'suppressed');
-                  }
-                  return;
-                }
-                targetX = e.clientX;
-                targetY = e.clientY;
-                if (!visible) {
-                  curX = targetX;
-                  curY = targetY;
-                  visible = true;
-                  ring.classList.add('visible');
-                }
-                schedule();
-              },
-              { passive: true }
-            );
-
-            // Event delegation on document so dynamic Roadmap cards, word cards & Typing buttons work seamlessly
-            document.addEventListener(
-              'mouseover',
-              (e) => {
-                if (!visible || !isDesktopRichMotion()) return;
-                syncHoverTarget(e.target);
-              },
-              { passive: true }
-            );
-
-            document.addEventListener(
-              'mouseout',
-              (e) => {
-                if (!visible || !isDesktopRichMotion()) return;
-                syncHoverTarget(e.relatedTarget);
-              },
-              { passive: true }
-            );
-
-            document.addEventListener('pointerleave', () => {
-              visible = false;
-              ring.classList.remove('visible', 'interactive', 'suppressed');
-            });
-
-            document.addEventListener('visibilitychange', () => {
-              if (document.hidden && rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-              }
-            });
-          }
-
-          return { init };
-        })();
+        // Native OS cursor preserved; global click feedback handled by spawnClickInkRipple on pointerdown
 
         // Unified GSAP Silk Ease-Out Sliding Ink Pill helper (0.64s expo.out with pure CSS fallback)
         function slideInkPill(pill, targetEl, instant = false) {
@@ -10541,7 +10827,7 @@
           slideInkPill(pill, activeEl, instant);
         }
 
-        // Click Ink Ripple at exact click coordinate (Fixed GPU ring, never clips badges)
+        // Global Click Ink Ripple at exact click/tap coordinate (Fixed GPU ring, 360ms self-removing)
         function spawnClickInkRipple(clientX, clientY) {
           if (isReducedMotion() || !Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
           const r = document.createElement('span');
@@ -10549,7 +10835,7 @@
           r.style.left = `${clientX}px`;
           r.style.top = `${clientY}px`;
           document.body.appendChild(r);
-          setTimeout(() => r.remove(), 400);
+          setTimeout(() => r.remove(), 380);
         }
 
         // Red Stamp Slam ("Cộp!" — GSAP power4.out 2.2 -> 1) + Gold Dust & Ink Burst on Screen 3
@@ -10648,7 +10934,7 @@
           }
         }
 
-        // Staggered Entrance (Silk Ease-Out 8px -> 0, 0.54s expo.out with mandatory clearProps:'transform')
+        // Staggered Entrance with 240ms Motion Blur (8px -> 0, blur 3px -> 0, mandatory clearProps)
         function triggerStaggeredEntrance(screenEl) {
           if (!screenEl) return;
           const items = Array.from(screenEl.querySelectorAll('.stagger-item')).filter((el) => {
@@ -10663,16 +10949,17 @@
             lib.gsap.killTweensOf(items);
             lib.gsap.fromTo(
               items,
-              { y: 8, opacity: 0 },
+              { y: 8, opacity: 0, filter: 'blur(3px)' },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.54,
-                stagger: 0.032,
-                ease: 'expo.out',
+                filter: 'blur(0px)',
+                duration: 0.24,
+                stagger: 0.025,
+                ease: 'power3.out',
                 overwrite: 'auto',
                 onComplete: () => {
-                  lib.gsap.set(items, { clearProps: 'transform,opacity' });
+                  lib.gsap.set(items, { clearProps: 'transform,opacity,filter' });
                 },
               }
             );
@@ -10680,41 +10967,32 @@
             return;
           }
 
-          // Pure CSS offline fallback
+          // Pure CSS offline fallback (240ms Motion Blur)
           items.forEach((el, idx) => {
             if (el._staggerCleanupTimer) {
               clearTimeout(el._staggerCleanupTimer);
               el._staggerCleanupTimer = null;
             }
-            el.classList.remove('stagger-animate');
-            el.style.setProperty('--stagger-delay', `${idx * 32}ms`);
+            el.classList.remove('motion-blur-in');
+            el.style.animationDelay = `${idx * 24}ms`;
           });
           void screenEl.offsetWidth;
           items.forEach((el, idx) => {
-            el.classList.add('stagger-animate');
+            el.classList.add('motion-blur-in');
             const finishCleanup = () => {
-              el.classList.remove('stagger-animate');
-              el.style.removeProperty('--stagger-delay');
+              el.classList.remove('motion-blur-in');
+              el.style.animationDelay = '';
               if (el._staggerCleanupTimer) {
                 clearTimeout(el._staggerCleanupTimer);
                 el._staggerCleanupTimer = null;
               }
             };
-            const onAnimEnd = (ev) => {
-              if (ev.target !== el) return;
-              el.removeEventListener('animationend', onAnimEnd);
-              finishCleanup();
-            };
-            el.addEventListener('animationend', onAnimEnd);
-            el._staggerCleanupTimer = setTimeout(() => {
-              el.removeEventListener('animationend', onAnimEnd);
-              finishCleanup();
-            }, idx * 32 + 560);
+            el._staggerCleanupTimer = setTimeout(finishCleanup, idx * 24 + 280);
           });
           pulseBoxCorners(items);
         }
 
-        // Asymmetric Screen Transition Timeline (Calm 0.22s fade-out -> Silk 0.54s entrance + clearProps)
+        // Asymmetric Screen Transition Timeline (Quick fade-out -> 240ms Motion Blur entrance + clearProps)
         function transitionScreens(fromEl, toEl, onMidSwap) {
           const lib = ensureGsap();
           if (screenTransitionTl) {
@@ -10747,17 +11025,18 @@
 
           screenTransitionTl.to(fromEl, {
             opacity: 0,
-            duration: 0.22,
+            filter: 'blur(2px)',
+            duration: 0.16,
             ease: 'power2.inOut',
             onComplete: () => {
-              gsap.set(fromEl, { clearProps: 'opacity,transform' });
+              gsap.set(fromEl, { clearProps: 'opacity,transform,filter' });
               finishMidSwap();
               triggerStaggeredEntrance(toEl);
             },
           });
         }
 
-        // Unified 3-Mode Panel Swap (Roadmap <-> Song/Article & Song <-> Article: smooth fade + 8px -> 0 lift)
+        // Unified 3-Mode Panel Swap (240ms Motion Blur: translateY(8px) + opacity 0 + blur(3px) -> crisp)
         let modeSwapTl = null;
         function animateModePanelSwap(fromEl, toEl, onMidSwap, onAfterShow) {
           const lib = ensureGsap();
@@ -10773,22 +11052,23 @@
           const runIn = () => {
             if (typeof onMidSwap === 'function') onMidSwap();
             if (!toEl || isReducedMotion()) {
-              if (toEl && lib && lib.gsap) lib.gsap.set(toEl, { clearProps: 'opacity,transform' });
+              if (toEl && lib && lib.gsap) lib.gsap.set(toEl, { clearProps: 'opacity,transform,filter' });
               if (typeof onAfterShow === 'function') onAfterShow();
               return;
             }
             if (lib && lib.gsap) {
               lib.gsap.fromTo(
                 toEl,
-                { opacity: 0, y: 8 },
+                { opacity: 0, y: 8, filter: 'blur(3px)' },
                 {
                   opacity: 1,
                   y: 0,
-                  duration: 0.5,
-                  ease: 'expo.out',
+                  filter: 'blur(0px)',
+                  duration: 0.24,
+                  ease: 'power3.out',
                   overwrite: 'auto',
                   onComplete: () => {
-                    lib.gsap.set(toEl, { clearProps: 'opacity,transform' });
+                    lib.gsap.set(toEl, { clearProps: 'opacity,transform,filter' });
                     if (typeof onAfterShow === 'function') onAfterShow();
                   },
                 }
@@ -10797,41 +11077,32 @@
                 (el) => !el.classList.contains('hidden') && !el.classList.contains('collapsed')
               );
               if (staggerCards.length > 0) {
-                lib.gsap.fromTo(
-                  staggerCards,
-                  { y: 8, opacity: 0.35 },
-                  {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.5,
-                    stagger: 0.028,
-                    ease: 'expo.out',
-                    overwrite: 'auto',
-                    onComplete: () => lib.gsap.set(staggerCards, { clearProps: 'transform,opacity' }),
-                  }
-                );
                 pulseBoxCorners(staggerCards);
               }
               return;
             }
-            // Pure CSS fallback when offline
+            // Pure CSS fallback when offline (240ms Motion Blur)
             toEl.style.transition = 'none';
             toEl.style.opacity = '0';
             toEl.style.transform = 'translate3d(0, 8px, 0)';
+            toEl.style.filter = 'blur(3px)';
             void toEl.offsetWidth;
-            toEl.style.transition = 'opacity 480ms var(--ease-silk), transform 480ms var(--ease-silk)';
+            toEl.style.transition =
+              'opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms cubic-bezier(0.22, 1, 0.36, 1)';
             toEl.style.opacity = '1';
             toEl.style.transform = 'translate3d(0, 0, 0)';
+            toEl.style.filter = 'blur(0px)';
             setTimeout(() => {
               toEl.style.transition = '';
               toEl.style.opacity = '';
               toEl.style.transform = '';
+              toEl.style.filter = '';
               if (typeof onAfterShow === 'function') onAfterShow();
-            }, 500);
+            }, 260);
           };
 
           if (!fromEl || fromEl === toEl || fromEl.classList.contains('hidden') || isReducedMotion() || !lib || !lib.gsap) {
-            if (fromEl && lib && lib.gsap) lib.gsap.set(fromEl, { clearProps: 'opacity,transform' });
+            if (fromEl && lib && lib.gsap) lib.gsap.set(fromEl, { clearProps: 'opacity,transform,filter' });
             runIn();
             return;
           }
@@ -10845,10 +11116,11 @@
           modeSwapTl.to(fromEl, {
             opacity: 0,
             y: 6,
-            duration: 0.16,
+            filter: 'blur(2px)',
+            duration: 0.14,
             ease: 'power2.inOut',
             onComplete: () => {
-              gsap.set(fromEl, { clearProps: 'opacity,transform' });
+              gsap.set(fromEl, { clearProps: 'opacity,transform,filter' });
               runIn();
             },
           });
@@ -10996,11 +11268,83 @@
           });
         }
 
-        // Scroll-Driven Motion on Screen 2: Top Ink Progress Bar + PC-only Bg Scroll Parallax + IntersectionObserver Reveal
+        // Scroll-Driven Motion: Reading Progress Bar + PC Bg Parallax + Lightweight Scroll Motion Blur (0.5-1.5px, 80ms settle)
+        let lastScrollY = window.scrollY || 0;
+        let lastScrollTs = performance.now();
+        let scrollBlurResetTimer = null;
+        let activeBlurTarget = null;
+
+        function getScrollBlurTarget() {
+          if (dom.screenSetup && !dom.screenSetup.classList.contains('hidden')) {
+            if (state.mode === 'roadmap') {
+              if (dom.roadmapDetailView && !dom.roadmapDetailView.classList.contains('hidden')) {
+                return dom.roadmapWordGrid || dom.roadmapDetailView;
+              }
+              return dom.roadmapTopicsList || dom.roadmapOverviewView;
+            }
+            return dom.setupForm;
+          }
+          if (dom.screenMap && !dom.screenMap.classList.contains('hidden')) {
+            return dom.textMapContainer;
+          }
+          if (dom.screenPractice && !dom.screenPractice.classList.contains('hidden')) {
+            return dom.practiceStageShell;
+          }
+          if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden')) {
+            return dom.typingStageShell;
+          }
+          return null;
+        }
+
+        function clearScrollMotionBlur() {
+          if (scrollBlurResetTimer) {
+            clearTimeout(scrollBlurResetTimer);
+            scrollBlurResetTimer = null;
+          }
+          if (activeBlurTarget) {
+            activeBlurTarget.style.filter = '';
+            activeBlurTarget = null;
+          }
+        }
+
+        function applyScrollVelocityBlur(scrollY) {
+          const now = performance.now();
+          const dt = Math.max(8, now - lastScrollTs);
+          const dy = Math.abs(scrollY - lastScrollY);
+          lastScrollY = scrollY;
+          lastScrollTs = now;
+
+          if (isReducedMotion()) {
+            clearScrollMotionBlur();
+            return;
+          }
+
+          const speed = dy / dt; // px per ms
+          if (speed > 1.1 && dy > 14) {
+            const target = getScrollBlurTarget();
+            if (target) {
+              if (activeBlurTarget && activeBlurTarget !== target) {
+                activeBlurTarget.style.filter = '';
+              }
+              const blurPx = Math.min(1.5, Math.max(0.5, (speed - 1.0) * 0.45));
+              target.style.filter = `blur(${blurPx.toFixed(2)}px)`;
+              activeBlurTarget = target;
+              if (scrollBlurResetTimer) clearTimeout(scrollBlurResetTimer);
+              scrollBlurResetTimer = setTimeout(clearScrollMotionBlur, 80);
+            }
+          } else if (activeBlurTarget) {
+            if (scrollBlurResetTimer) clearTimeout(scrollBlurResetTimer);
+            scrollBlurResetTimer = setTimeout(clearScrollMotionBlur, 80);
+          }
+        }
+
         function updateScrollMotionFrame() {
           scrollRafId = null;
-          const isMapVisible = dom.screenMap && !dom.screenMap.classList.contains('hidden');
+          const docEl = document.documentElement;
+          const scrollY = Math.max(0, window.scrollY || docEl.scrollTop || 0);
+          applyScrollVelocityBlur(scrollY);
 
+          const isMapVisible = dom.screenMap && !dom.screenMap.classList.contains('hidden');
           if (!isMapVisible) {
             if (dom.readingProgressBar) {
               dom.readingProgressBar.classList.remove('active');
@@ -11012,9 +11356,7 @@
             return;
           }
 
-          const docEl = document.documentElement;
           const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-          const scrollY = Math.max(0, window.scrollY || docEl.scrollTop || 0);
           const progress = maxScroll > 24 ? Math.min(1, scrollY / maxScroll) : 0;
 
           if (dom.readingProgressBar) {
@@ -11144,31 +11486,44 @@
           });
         }
 
-        // Lightweight GSAP Silk Expo Ease-Out reveal for Roadmap cards (10px -> 0, 0.025s capped stagger)
+        // Lightweight 240ms Motion Blur reveal for Roadmap tabs, topic blocks & stage detail cards
         function animateRoadmapReveal(containerEl, selector = null) {
           if (!containerEl || isReducedMotion()) return;
-          const lib = ensureGsap();
-          if (!lib || !lib.gsap) return;
           const targets = selector
             ? Array.from(containerEl.querySelectorAll(selector)).slice(0, 18)
             : [containerEl];
           if (targets.length === 0) return;
-          lib.gsap.killTweensOf(targets);
-          lib.gsap.fromTo(
-            targets,
-            { y: 10, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.52,
-              stagger: targets.length > 1 ? 0.025 : 0,
-              ease: 'expo.out',
-              overwrite: 'auto',
-              onComplete: () => {
-                lib.gsap.set(targets, { clearProps: 'transform,opacity' });
-              },
-            }
-          );
+          const lib = ensureGsap();
+          if (lib && lib.gsap) {
+            lib.gsap.killTweensOf(targets);
+            lib.gsap.fromTo(
+              targets,
+              { y: 8, opacity: 0, filter: 'blur(3px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.24,
+                stagger: targets.length > 1 ? 0.02 : 0,
+                ease: 'power3.out',
+                overwrite: 'auto',
+                onComplete: () => {
+                  lib.gsap.set(targets, { clearProps: 'transform,opacity,filter' });
+                },
+              }
+            );
+            return;
+          }
+          targets.forEach((el, idx) => {
+            el.classList.remove('motion-blur-in');
+            el.style.animationDelay = `${idx * 20}ms`;
+            void el.offsetWidth;
+            el.classList.add('motion-blur-in');
+            setTimeout(() => {
+              el.classList.remove('motion-blur-in');
+              el.style.animationDelay = '';
+            }, idx * 20 + 270);
+          });
         }
 
         function init() {
@@ -11182,7 +11537,6 @@
 
           initBoxCornersAndSpotlight();
           initMagneticButtons();
-          CursorFollower.init();
 
           const syncPills = () => {
             ensureGsap();
@@ -12320,7 +12674,50 @@
           woodOsc.stop(now + 0.09);
         }
 
-        return { playWordSuccess, playCharComplete, playMistake };
+        function playRankUp() {
+          try {
+            const ctx = getCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const master = ctx.createGain();
+            master.gain.setValueAtTime(0.22, now);
+            master.connect(ctx.destination);
+
+            // Subtle bass impact thud
+            const sub = ctx.createOscillator();
+            const subGain = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(165, now + 0.34);
+            sub.frequency.exponentialRampToValueAtTime(52, now + 0.62);
+            subGain.gain.setValueAtTime(0.0001, now + 0.34);
+            subGain.gain.linearRampToValueAtTime(0.32, now + 0.355);
+            subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+            sub.connect(subGain);
+            subGain.connect(master);
+            sub.start(now + 0.34);
+            sub.stop(now + 0.72);
+
+            // Ascending heroic crystalline chord (E5 - G#5 - B5 - E6)
+            const chord = [659.25, 830.61, 987.77, 1318.51];
+            chord.forEach((freq, idx) => {
+              const t0 = now + 0.36 + idx * 0.055;
+              const dur = 0.95;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(freq, t0);
+              g.gain.setValueAtTime(0.0001, t0);
+              g.gain.linearRampToValueAtTime(0.22, t0 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+              osc.connect(g);
+              g.connect(master);
+              osc.start(t0);
+              osc.stop(t0 + dur + 0.03);
+            });
+          } catch (_) {}
+        }
+
+        return { playWordSuccess, playCharComplete, playMistake, playRankUp };
       })();
 
       // ============================================================
@@ -15045,35 +15442,237 @@
       })();
 
       // ============================================================
-      // 3C. USER PROFILE & SOCIAL CREDITS SYSTEM (moyun_user_profile_v2)
+      // 3B-2. VALORANT 25-TIER BILINGUAL RANK SYSTEM (100 SC / TIER + OFFICIAL ICONS + RANK UP)
       // ============================================================
-      const UserProfile = (() => {
-        function getRankInfo(score) {
-          const s = Math.max(0, Math.floor(Number(score) || 0));
-          if (s >= 1500) {
-            return {
-              title: '顶级公民 · Công dân thượng hạng',
-              nextHint: 'Đã đạt danh hiệu tối cao — tiếp tục giữ vững phong độ!',
-            };
-          }
-          if (s >= 500) {
-            return {
-              title: 'Chiến thần HSK',
-              nextHint: `Còn ${(1500 - s).toLocaleString('vi-VN')} SC để đạt 顶级公民 · Công dân thượng hạng`,
-            };
-          }
-          if (s >= 100) {
-            return {
-              title: 'Công dân gương mẫu',
-              nextHint: `Còn ${(500 - s).toLocaleString('vi-VN')} SC để lên mốc Chiến thần HSK`,
-            };
-          }
+      const ValorantRanks = (() => {
+        const API_URL = 'https://valorant-api.com/v1/competitivetiers';
+        const TIERS = [
+          { tier: 3, zh: '黑铁一', en: 'IRON 1', short: 'I1', color: '#6b7075' },
+          { tier: 4, zh: '黑铁二', en: 'IRON 2', short: 'I2', color: '#6b7075' },
+          { tier: 5, zh: '黑铁三', en: 'IRON 3', short: 'I3', color: '#6b7075' },
+          { tier: 6, zh: '青铜一', en: 'BRONZE 1', short: 'B1', color: '#9c6b43' },
+          { tier: 7, zh: '青铜二', en: 'BRONZE 2', short: 'B2', color: '#9c6b43' },
+          { tier: 8, zh: '青铜三', en: 'BRONZE 3', short: 'B3', color: '#9c6b43' },
+          { tier: 9, zh: '白银一', en: 'SILVER 1', short: 'S1', color: '#6e7c8a' },
+          { tier: 10, zh: '白银二', en: 'SILVER 2', short: 'S2', color: '#6e7c8a' },
+          { tier: 11, zh: '白银三', en: 'SILVER 3', short: 'S3', color: '#6e7c8a' },
+          { tier: 12, zh: '黄金一', en: 'GOLD 1', short: 'G1', color: '#c48d16' },
+          { tier: 13, zh: '黄金二', en: 'GOLD 2', short: 'G2', color: '#c48d16' },
+          { tier: 14, zh: '黄金三', en: 'GOLD 3', short: 'G3', color: '#c48d16' },
+          { tier: 15, zh: '铂金一', en: 'PLATINUM 1', short: 'P1', color: '#2194a0' },
+          { tier: 16, zh: '铂金二', en: 'PLATINUM 2', short: 'P2', color: '#2194a0' },
+          { tier: 17, zh: '铂金三', en: 'PLATINUM 3', short: 'P3', color: '#2194a0' },
+          { tier: 18, zh: '钻石一', en: 'DIAMOND 1', short: 'D1', color: '#9c52be' },
+          { tier: 19, zh: '钻石二', en: 'DIAMOND 2', short: 'D2', color: '#9c52be' },
+          { tier: 20, zh: '钻石三', en: 'DIAMOND 3', short: 'D3', color: '#9c52be' },
+          { tier: 21, zh: '超凡一', en: 'ASCENDANT 1', short: 'A1', color: '#1a925e' },
+          { tier: 22, zh: '超凡二', en: 'ASCENDANT 2', short: 'A2', color: '#1a925e' },
+          { tier: 23, zh: '超凡三', en: 'ASCENDANT 3', short: 'A3', color: '#1a925e' },
+          { tier: 24, zh: '神话一', en: 'IMMORTAL 1', short: 'IM1', color: '#b52c4a' },
+          { tier: 25, zh: '神话二', en: 'IMMORTAL 2', short: 'IM2', color: '#b52c4a' },
+          { tier: 26, zh: '神话三', en: 'IMMORTAL 3', short: 'IM3', color: '#b52c4a' },
+          { tier: 27, zh: '无畏战魂', en: 'RADIANT', short: 'RAD', color: '#cfa126' },
+        ];
+
+        let iconMap = {}; // tier -> { small, large }
+        let autoCloseTimer = null;
+        let finishHideTimer = null;
+        let fetchInFlight = false;
+
+        function getRankForCredits(score) {
+          const sc = Math.max(0, Math.floor(Number(score) || 0));
+          const idx = Math.min(TIERS.length - 1, Math.floor(sc / 100));
+          const info = TIERS[idx];
+          const isRadiant = info.tier === 27;
+          const nextInfo = !isRadiant ? TIERS[idx + 1] : null;
+          const rr = isRadiant ? sc : sc % 100;
+          const pct = isRadiant ? 100 : rr;
+          const icons = iconMap[String(info.tier)] || {};
           return {
-            title: 'Tân binh học chữ',
-            nextHint: `Từ mới +10 SC · Luyện lại +1 SC · Còn ${(100 - s).toLocaleString('vi-VN')} SC lên mốc tiếp theo`,
+            tier: info.tier,
+            zh: info.zh,
+            en: info.en,
+            name: `${info.zh}/${info.en}`,
+            short: info.short,
+            color: info.color,
+            isRadiant,
+            rr,
+            pct,
+            nextName: nextInfo ? `${nextInfo.zh}/${nextInfo.en}` : null,
+            smallIcon: icons.small || '',
+            largeIcon: icons.large || '',
           };
         }
 
+        function renderNameHtml(rankInfo) {
+          return (
+            `<span class="rank-zh">${escapeHtml(rankInfo.zh)}</span>` +
+            `<span class="rank-sep">/</span>` +
+            `<span class="rank-en">${escapeHtml(rankInfo.en)}</span>`
+          );
+        }
+
+        function renderIconHtml(rankInfo, size = 'sm') {
+          const useLarge = size === 'lg' || size === 'xl';
+          const url = useLarge ? rankInfo.largeIcon || rankInfo.smallIcon : rankInfo.smallIcon || rankInfo.largeIcon;
+          const fallbackStyle = `--rank-color:${rankInfo.color};`;
+          if (url) {
+            return (
+              `<img class="val-rank-ico val-rank-ico-${size}" src="${escapeHtml(url)}" alt="${escapeHtml(rankInfo.name)}" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';" />` +
+              `<span class="val-rank-fallback val-rank-ico-${size}" style="${fallbackStyle}display:none;">${escapeHtml(rankInfo.short)}</span>`
+            );
+          }
+          return `<span class="val-rank-fallback val-rank-ico-${size}" style="${fallbackStyle}">${escapeHtml(rankInfo.short)}</span>`;
+        }
+
+        function isValidIconMap(obj) {
+          if (!obj || typeof obj !== 'object') return false;
+          let validCount = 0;
+          for (let t = 3; t <= 27; t++) {
+            const entry = obj[String(t)];
+            if (entry && typeof entry === 'object') {
+              const s = typeof entry.small === 'string' ? entry.small : typeof entry.smallIcon === 'string' ? entry.smallIcon : '';
+              const l = typeof entry.large === 'string' ? entry.large : typeof entry.largeIcon === 'string' ? entry.largeIcon : '';
+              if (s.startsWith('http') || l.startsWith('http')) validCount += 1;
+            }
+          }
+          return validCount >= 20;
+        }
+
+        function normalizeIconMap(obj) {
+          const out = {};
+          for (let t = 3; t <= 27; t++) {
+            const entry = obj && obj[String(t)];
+            if (!entry || typeof entry !== 'object') continue;
+            const s = typeof entry.small === 'string' ? entry.small : typeof entry.smallIcon === 'string' ? entry.smallIcon : '';
+            const l = typeof entry.large === 'string' ? entry.large : typeof entry.largeIcon === 'string' ? entry.largeIcon : '';
+            if (s.startsWith('http') || l.startsWith('http')) {
+              out[String(t)] = { small: s || l, large: l || s };
+            }
+          }
+          return out;
+        }
+
+        function notifyIconsReady() {
+          if (typeof UserProfile !== 'undefined' && UserProfile.render) UserProfile.render();
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.renderIfOpen) LiveLeaderboard.renderIfOpen();
+        }
+
+        function loadCachedSync() {
+          const cached = safeGetJson(STORAGE_KEYS.valRanksCache, null);
+          if (cached && cached.v === 1 && isValidIconMap(cached.icons)) {
+            iconMap = normalizeIconMap(cached.icons);
+            return true;
+          }
+          if (cached) {
+            safeRemoveKey(STORAGE_KEYS.valRanksCache);
+          }
+          return false;
+        }
+
+        async function loadIcons(forceFetch = false) {
+          if (!forceFetch && loadCachedSync()) {
+            notifyIconsReady();
+            return;
+          }
+          if (fetchInFlight) return;
+          fetchInFlight = true;
+
+          try {
+            const res = await fetch(API_URL);
+            if (!res.ok) return;
+            const json = await res.json();
+            const list = Array.isArray(json?.data) ? json.data : [];
+            const latest = list.length > 0 ? list[list.length - 1] : null;
+            const tiersArr = Array.isArray(latest?.tiers) ? latest.tiers : [];
+            const mapped = {};
+            tiersArr.forEach((t) => {
+              const num = Number(t?.tier);
+              const smallUrl = typeof t?.smallIcon === 'string' ? t.smallIcon : '';
+              const largeUrl = typeof t?.largeIcon === 'string' ? t.largeIcon : '';
+              if (num >= 3 && num <= 27 && (smallUrl.startsWith('http') || largeUrl.startsWith('http'))) {
+                mapped[String(num)] = {
+                  small: smallUrl || largeUrl,
+                  large: largeUrl || smallUrl,
+                };
+              }
+            });
+            if (Object.keys(mapped).length >= 20) {
+              iconMap = mapped;
+              safeSetJson(STORAGE_KEYS.valRanksCache, { v: 1, icons: mapped });
+              notifyIconsReady();
+            }
+          } catch (_) {
+            // Offline fallback badges remain active gracefully
+          } finally {
+            fetchInFlight = false;
+          }
+        }
+
+        function dismissRankUp() {
+          if (!dom.rankupOverlay) return;
+          if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+          if (finishHideTimer) { clearTimeout(finishHideTimer); finishHideTimer = null; }
+          if (dom.rankupOverlay.classList.contains('hidden')) return;
+          dom.rankupOverlay.classList.remove('open');
+          dom.rankupOverlay.classList.add('closing');
+          finishHideTimer = setTimeout(() => {
+            finishHideTimer = null;
+            if (dom.rankupOverlay) {
+              dom.rankupOverlay.classList.add('hidden');
+              dom.rankupOverlay.classList.remove('closing');
+            }
+          }, 290);
+        }
+
+        function showRankUp(oldRank, newRank) {
+          if (!dom.rankupOverlay || !newRank) return;
+          if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+          if (finishHideTimer) { clearTimeout(finishHideTimer); finishHideTimer = null; }
+
+          dom.rankupOverlay.style.setProperty('--ru-color', newRank.color);
+          if (dom.rankupOldIcon) {
+            dom.rankupOldIcon.innerHTML = oldRank ? renderIconHtml(oldRank, 'xl') : '';
+          }
+          if (dom.rankupNewIcon) {
+            dom.rankupNewIcon.innerHTML = renderIconHtml(newRank, 'xl');
+          }
+          if (dom.rankupTierTitle) {
+            dom.rankupTierTitle.innerHTML = renderNameHtml(newRank);
+          }
+          if (dom.rankupSubHint) {
+            dom.rankupSubHint.textContent = `${oldRank ? oldRank.name + ' → ' : ''}${newRank.name} · Chạm bất kỳ đâu để tiếp tục`;
+          }
+
+          dom.rankupOverlay.classList.remove('hidden', 'closing', 'open');
+          void dom.rankupOverlay.offsetWidth;
+          dom.rankupOverlay.classList.add('open');
+
+          if (typeof SoundFX !== 'undefined' && SoundFX.playRankUp) {
+            SoundFX.playRankUp();
+          }
+
+          autoCloseTimer = setTimeout(() => {
+            dismissRankUp();
+          }, 3000);
+        }
+
+        function init() {
+          if (dom.rankupOverlay) {
+            dom.rankupOverlay.addEventListener('click', dismissRankUp);
+          }
+          if (!loadCachedSync()) {
+            loadIcons(true);
+          }
+        }
+
+        return { init, loadIcons, getRankForCredits, renderIconHtml, renderNameHtml, showRankUp, dismissRankUp };
+      })();
+
+      // ============================================================
+      // 3C. USER PROFILE & SOCIAL CREDITS SYSTEM (moyun_user_profile_v2)
+      // ============================================================
+      const UserProfile = (() => {
         function save() {
           safeSetJson(STORAGE_KEYS.userProfile, {
             name: state.userProfile.name,
@@ -15087,23 +15686,49 @@
           const score = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0));
           const formattedScore = score.toLocaleString('vi-VN');
           const displayName = name || 'Đặt tên';
+          const rank = ValorantRanks.getRankForCredits(score);
 
           if (dom.profileBtnLabel) {
             dom.profileBtnLabel.innerHTML =
+              ValorantRanks.renderIconHtml(rank, 'xs') +
+              `<span class="profile-pill-rank-txt" style="--rank-color:${rank.color};">${ValorantRanks.renderNameHtml(rank)}</span>` +
+              `<span class="profile-pill-rank-dot">·</span>` +
               `<span class="profile-pill-name">${escapeHtml(displayName)}</span>` +
               `<span>·</span>` +
               cnFlagSvg(16, 11) +
               `<span>${formattedScore} SC</span>`;
           }
+          if (dom.btnOpenProfile) {
+            dom.btnOpenProfile.title = `${displayName} · ${rank.name} · ${formattedScore} SC`;
+          }
           if (dom.profileScoreVal) {
             dom.profileScoreVal.textContent = `${formattedScore} SC`;
           }
-          const rank = getRankInfo(score);
+          if (dom.profileRankIconWrap) {
+            dom.profileRankIconWrap.innerHTML = ValorantRanks.renderIconHtml(rank, 'lg');
+          }
           if (dom.profileRankBadge) {
-            dom.profileRankBadge.textContent = rank.title;
+            dom.profileRankBadge.innerHTML = ValorantRanks.renderNameHtml(rank);
+            dom.profileRankBadge.style.setProperty('--rank-color', rank.color);
+          }
+          if (dom.profileRrLabel) {
+            dom.profileRrLabel.textContent = rank.isRadiant
+              ? `${formattedScore} SC · 无畏战魂/RADIANT`
+              : `${rank.rr} / 100 RR`;
+          }
+          if (dom.profileRrNextLabel) {
+            dom.profileRrNextLabel.textContent = rank.nextName
+              ? `Tiếp theo: ${rank.nextName}`
+              : 'Bậc cao nhất';
+          }
+          if (dom.profileRrFill) {
+            dom.profileRrFill.style.width = `${rank.pct}%`;
+            dom.profileRrFill.style.setProperty('--rank-color', rank.color);
           }
           if (dom.profileRankNext) {
-            dom.profileRankNext.textContent = rank.nextHint;
+            dom.profileRankNext.textContent = rank.isRadiant
+              ? 'Đã đạt bậc 无畏战魂/RADIANT tối cao — từ mới +10 SC · luyện lại +1 SC'
+              : `Còn ${100 - rank.rr} SC để lên ${rank.nextName} · Từ mới +10 SC · Luyện lại +1 SC`;
           }
         }
 
@@ -15159,10 +15784,18 @@
         function awardCredits(delta = 10) {
           const add = Math.max(0, Math.floor(Number(delta) || 0));
           if (!add) return;
-          state.userProfile.socialCredits = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0)) + add;
+          const oldSc = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0));
+          const oldRank = ValorantRanks.getRankForCredits(oldSc);
+          const newSc = oldSc + add;
+          const newRank = ValorantRanks.getRankForCredits(newSc);
+
+          state.userProfile.socialCredits = newSc;
           save();
           render();
           showCreditToast(add);
+          if (newRank.tier > oldRank.tier) {
+            ValorantRanks.showRankUp(oldRank, newRank);
+          }
           if (typeof DuelEngine !== 'undefined' && DuelEngine.isActive && DuelEngine.isActive()) {
             DuelEngine.syncCreditsNow();
           }
@@ -15327,12 +15960,14 @@
               const words = Math.max(0, Math.floor(Number(r.words_learned) || 0));
               const wins = Math.max(0, Math.floor(Number(r.duel_wins) || 0));
               const ago = formatRelativeTime(r.updated_at);
+              const valRank = ValorantRanks.getRankForCredits(sc);
               return (
                 `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}">` +
                 `<span class="lb-rank-badge">#${rank}</span>` +
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
                 `<span class="lb-name">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                `<span class="lb-rank-pill" style="--rank-color:${valRank.color};">${ValorantRanks.renderIconHtml(valRank, 'sm')}${ValorantRanks.renderNameHtml(valRank)}</span>` +
                 (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
                 `</div>` +
                 `<div class="lb-sub">` +
@@ -15349,6 +15984,12 @@
               );
             })
             .join('');
+        }
+
+        function renderIfOpen() {
+          if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open') && rows.length > 0) {
+            renderList();
+          }
         }
 
         async function syncProfile() {
@@ -15544,7 +16185,7 @@
           }
         }
 
-        return { init, openModal, closeModal, syncProfile, fetchList, syncUnnamedBanner, cleanup };
+        return { init, openModal, closeModal, syncProfile, fetchList, renderIfOpen, syncUnnamedBanner, cleanup };
       })();
 
       // ============================================================
@@ -16400,6 +17041,22 @@
           }
         }
 
+        function setDuelTab(tab) {
+          const isHost = tab !== 'guest';
+          duel.hostTab = isHost ? 'host' : 'guest';
+          if (dom.btnDuelTabHost) {
+            dom.btnDuelTabHost.classList.toggle('active', isHost);
+            dom.btnDuelTabHost.setAttribute('aria-selected', String(isHost));
+          }
+          if (dom.btnDuelTabGuest) {
+            dom.btnDuelTabGuest.classList.toggle('active', !isHost);
+            dom.btnDuelTabGuest.setAttribute('aria-selected', String(!isHost));
+          }
+          if (dom.duelHostPane) dom.duelHostPane.classList.toggle('hidden', !isHost);
+          if (dom.duelGuestPane) dom.duelGuestPane.classList.toggle('hidden', isHost);
+          setSetupFeedback('');
+        }
+
         function openLobbyModal(stayInRoom = false) {
           if (!dom.duelModal) return;
           const savedName = state.userProfile.name || '';
@@ -16425,6 +17082,7 @@
             showReadyRoomView();
           } else {
             showSetupView();
+            setDuelTab(duel.hostTab || 'host');
           }
 
           dom.duelModal.classList.add('open');
@@ -16488,29 +17146,11 @@
           }
 
           if (dom.btnDuelTabHost) {
-            dom.btnDuelTabHost.addEventListener('click', () => {
-              duel.hostTab = 'host';
-              dom.btnDuelTabHost.classList.add('active');
-              dom.btnDuelTabHost.setAttribute('aria-selected', 'true');
-              dom.btnDuelTabGuest.classList.remove('active');
-              dom.btnDuelTabGuest.setAttribute('aria-selected', 'false');
-              dom.duelHostPane.classList.remove('hidden');
-              dom.duelGuestPane.classList.add('hidden');
-              setSetupFeedback('');
-            });
+            dom.btnDuelTabHost.addEventListener('click', () => setDuelTab('host'));
           }
 
           if (dom.btnDuelTabGuest) {
-            dom.btnDuelTabGuest.addEventListener('click', () => {
-              duel.hostTab = 'guest';
-              dom.btnDuelTabGuest.classList.add('active');
-              dom.btnDuelTabGuest.setAttribute('aria-selected', 'true');
-              dom.btnDuelTabHost.classList.remove('active');
-              dom.btnDuelTabHost.setAttribute('aria-selected', 'false');
-              dom.duelGuestPane.classList.remove('hidden');
-              dom.duelHostPane.classList.add('hidden');
-              setSetupFeedback('');
-            });
+            dom.btnDuelTabGuest.addEventListener('click', () => setDuelTab('guest'));
           }
 
           dom.duelModeBtns.forEach((btn) => {
@@ -17836,12 +18476,10 @@
           } else if (state.stage === 1) {
             state.stage = 2;
             state.wordIdx = 0;
-            showStageBanner('进入二阶 · 默写！', 'Hoàn thành Cấp 1 — Chuyển sang Cấp 2 (Giữ nét tay thật)', 2200);
             renderCurrentPracticeWord();
           } else if (state.stage === 2) {
             state.stage = 3;
             state.wordIdx = 0;
-            showStageBanner('进入三阶 · 考核！', 'Hoàn thành Cấp 2 — Bắt đầu Kiểm tra Cấp 3', 2400);
             renderCurrentPracticeWord();
           } else {
             showPracticeSummary();
@@ -19325,13 +19963,11 @@
         dom.btnStage3Peek.addEventListener('click', peekCurrentCharacter);
         dom.btnStage3Skip.addEventListener('click', skipCurrentWord);
 
-        // Ink ripple feedback at exact click coordinate for primary buttons & HSK word tokens
+        // Global Shui-Mo ink ripple at exact click/tap coordinate anywhere on the page
         document.addEventListener(
           'pointerdown',
           (e) => {
             if (e.button && e.button !== 0) return;
-            const target = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-start, .hsk-token') : null;
-            if (!target || target.disabled) return;
             MotionSystem.spawnClickInkRipple(e.clientX, e.clientY);
           },
           { passive: true }
@@ -19436,7 +20072,8 @@
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) LiveLeaderboard.closeModal();
+            if (dom.rankupOverlay && !dom.rankupOverlay.classList.contains('hidden')) ValorantRanks.dismissRankUp();
+            else if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) LiveLeaderboard.closeModal();
             else if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
             else if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
             else if (dom.progressModal.classList.contains('open')) closeProgressModal();
@@ -19458,6 +20095,7 @@
       // BOOTSTRAP
       // ============================================================
       loadPersistedData();
+      ValorantRanks.init();
       UserProfile.load();
       FavSongs.load();
       FavSongs.renderChips();
