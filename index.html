@@ -934,7 +934,8 @@
       position: relative;
       transition:
         background-color var(--t-mode),
-        border-color var(--t-mode),
+        border-color 240ms var(--ease-smooth),
+        box-shadow 260ms var(--ease-smooth),
         transform 280ms var(--ease-smooth),
         opacity 240ms var(--ease-smooth);
     }
@@ -1022,7 +1023,12 @@
     @media (hover: hover) and (pointer: fine) {
       .ink-box:hover {
         transform: translateY(-3px);
+        border-color: rgba(181, 56, 42, 0.34);
         box-shadow: var(--shadow-card-hover);
+      }
+
+      body[data-mode="article"] .ink-box:hover {
+        border-color: rgba(45, 95, 74, 0.38);
       }
 
       .ink-box:hover::before {
@@ -1855,8 +1861,8 @@
       contain: layout style;
     }
 
-    /* Article Mode Paragraph + Ruby Pinyin Styling (Song Mode untouched!) */
-    .text-map-card.article-ruby-mode {
+    /* Unified Ruby Pinyin Mode (works in BOTH Song Mode & Article Mode) */
+    .text-map-card.ruby-mode {
       line-height: 1.5;
     }
 
@@ -1926,7 +1932,15 @@
       font-family: var(--font-hanzi), var(--font-ui);
     }
 
-    /* Instant Pinyin toggle in Article Mode without DOM rebuild */
+    /* Anti-orphan punctuation: keeps closing punctuation glued to preceding char/word */
+    .no-break-punct {
+      display: inline-flex;
+      align-items: flex-start;
+      white-space: nowrap;
+      vertical-align: top;
+    }
+
+    /* Instant Pinyin toggle in both Song & Article Mode without DOM rebuild */
     .text-map-card.hide-article-pinyin .ruby-py {
       display: none;
     }
@@ -1937,7 +1951,7 @@
       margin-bottom: 5px;
     }
 
-    .text-map-card.article-ruby-mode .hsk-token {
+    .text-map-card.ruby-mode .hsk-token {
       vertical-align: top;
       align-items: flex-start;
       padding: 2px 6px 3px;
@@ -1945,7 +1959,7 @@
       line-height: 1.15;
     }
 
-    .text-map-card.article-ruby-mode .hsk-token .ruby-char {
+    .text-map-card.ruby-mode .hsk-token .ruby-char {
       margin: 0 1px;
     }
 
@@ -1955,26 +1969,40 @@
       gap: 1px;
     }
 
-    /* Separate Vietnamese Translation Box (Article Mode Only) */
+    .article-tool-btn.hidden {
+      display: none;
+    }
+
+    /* Separate Vietnamese Translation Box (Article Mode Only — locked header, 0 horizontal scroll) */
     .article-trans-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background: var(--paper-card);
       border: 1px solid rgba(33, 69, 54, 0.22);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 18px 20px 20px;
+      padding: 18px 18px 18px 20px;
+      box-sizing: border-box;
+      max-width: 100%;
       contain: layout style;
     }
 
     .article-trans-card.hidden { display: none; }
 
+    .article-trans-card.trans-spring-open {
+      animation: shuiMoSpringRise 420ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
     .trans-card-head {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border-subtle);
       color: var(--ink-deep);
       font-size: 1.02rem;
@@ -1986,14 +2014,47 @@
       font-style: italic;
     }
 
+    .trans-body,
     .article-trans-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overflow-anchor: none;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(74, 112, 88, 0.35) transparent;
+    }
+
+    .trans-body::-webkit-scrollbar,
+    .article-trans-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .trans-body::-webkit-scrollbar-track,
+    .article-trans-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .trans-body::-webkit-scrollbar-thumb,
+    .article-trans-body::-webkit-scrollbar-thumb {
+      background: rgba(74, 112, 88, 0.35);
+      border-radius: 999px;
+    }
+
+    .trans-body *,
+    .article-trans-body * {
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .trans-para {
       position: relative;
+      width: 100%;
       padding: 8px 10px 8px 34px;
       border-radius: var(--radius-sm);
       border-left: 2.5px solid rgba(33, 69, 54, 0.22);
@@ -2006,7 +2067,7 @@
     }
 
     .trans-para.para-sync-active {
-      background: rgba(35, 110, 86, 0.12);
+      background: rgba(35, 110, 86, 0.13);
       border-left-color: #236e56;
     }
 
@@ -2182,12 +2243,13 @@
 
     @keyframes quickPop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.09); }
+      40% { transform: scale(1.13); }
+      72% { transform: scale(0.96); }
       100% { transform: scale(1); }
     }
 
     .hsk-token.quick-pop {
-      animation: quickPop 240ms var(--ease-spring);
+      animation: quickPop 300ms cubic-bezier(0.22, 1.25, 0.36, 1);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -2690,25 +2752,32 @@
 
     .cloze-blank {
       display: inline-block;
-      min-width: 2.3em;
+      min-width: 2.4em;
       padding: 0 7px;
-      border-bottom: 2px solid var(--cinnabar);
+      border-bottom: 2px dashed var(--cinnabar);
       color: var(--cinnabar);
       font-family: var(--font-ui);
       font-size: 0.72em;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       line-height: 1.38;
     }
 
-    .cloze-blank-py {
-      font-family: var(--font-pinyin);
-      font-size: 0.72rem;
-      color: var(--cinnabar);
-      line-height: 1.15;
-      margin-top: 2px;
-      white-space: nowrap;
+    .cloze-filled {
+      display: inline-flex;
+      align-items: flex-start;
+      padding: 0 5px;
+      margin: 0 3px;
+      border-radius: 5px;
+      background: rgba(31, 95, 74, 0.14);
+      border-bottom: 2px solid var(--jade-bright);
+      color: var(--jade);
+      vertical-align: top;
+      animation: maskedReveal 260ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
     }
+
+    .cloze-filled .ex-ruby-char { color: var(--jade); font-weight: 600; }
+    .cloze-filled .ex-ruby-py { color: var(--jade); opacity: 0.9; }
 
     .prompt-actions-row {
       display: flex;
@@ -2731,9 +2800,24 @@
       padding: 3px 10px;
       white-space: nowrap;
     }
+    .mistake-counter-badge.assist {
+      color: var(--jade);
+      background: rgba(31, 95, 74, 0.12);
+      border-color: rgba(31, 95, 74, 0.36);
+      white-space: normal;
+      text-align: center;
+    }
     .mistake-counter-badge.hidden { display: none; }
 
     /* Multi-Character Dual-Layer Writer Stage */
+    .writer-stage-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     .writer-stage {
       width: 100%;
       display: flex;
@@ -2742,6 +2826,10 @@
       gap: 16px;
       flex-wrap: wrap;
       padding: 6px 0 12px;
+    }
+
+    .writer-stage.stamp-impact {
+      animation: stampImpact 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .writer-box {
@@ -3096,7 +3184,7 @@
     .reset-confirm-box.hidden { display: none; }
 
     /* ============================================================
-       ANIMATIONS (STAGGERED ENTRANCE & MASKED REVEAL)
+       ANIMATIONS (SPRING PHYSICS, BRUSH SWEEP, STAMP BURST, PC CLOUDS)
     ============================================================ */
     @keyframes fadeRise {
       from { opacity: 0; transform: translateY(8px); }
@@ -3106,17 +3194,27 @@
     @keyframes shuiMoRise {
       0% {
         opacity: 0;
-        transform: translate3d(0, 16px, 0);
+        transform: translate3d(0, 18px, 0) scale(0.985);
       }
       100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
 
+    @keyframes cornerPopIn {
+      0% { opacity: 0; transform: scale(0.55); }
+      100% { opacity: 0.72; transform: scale(1); }
+    }
+
     .stagger-animate {
-      animation: shuiMoRise 460ms var(--ease-smooth) both;
+      animation: shuiMoRise 440ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
       animation-delay: var(--stagger-delay, 0ms);
+    }
+
+    .stagger-animate > .box-corner {
+      animation: cornerPopIn 340ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
+      animation-delay: calc(var(--stagger-delay, 0ms) + 80ms);
     }
 
     @keyframes maskedReveal {
@@ -3131,7 +3229,7 @@
     }
 
     .masked-reveal {
-      animation: maskedReveal 360ms var(--ease-smooth) both;
+      animation: maskedReveal 340ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
     }
 
     @keyframes bounceSpring {
@@ -3156,6 +3254,428 @@
 
     @keyframes spin {
       to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       ACCESS LOCK BOX (POST-INTRO XUAN-PAPER SEAL GATE)
+    ============================================================ */
+    body.access-locked .app-shell {
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .access-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 42%, rgba(250, 245, 232, 0.96) 0%, rgba(239, 231, 213, 0.94) 68%, rgba(226, 214, 190, 0.95) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 380ms var(--ease-smooth);
+    }
+
+    .access-lock-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .access-lock-overlay.unlocking {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 440ms var(--ease-smooth);
+    }
+
+    .access-lock-overlay.hidden {
+      display: none;
+      pointer-events: none;
+    }
+
+    .access-lock-card {
+      width: min(410px, calc(100vw - 28px));
+      padding: 32px 26px 26px;
+      text-align: center;
+      background: var(--paper-card-strong);
+      border: 1px solid rgba(45, 38, 30, 0.24);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 22px 54px rgba(34, 26, 16, 0.16), inset 0 0 32px rgba(176, 152, 118, 0.12);
+      transform: translate3d(0, 16px, 0) scale(0.96);
+      opacity: 0;
+      transition:
+        transform 420ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 340ms var(--ease-smooth),
+        border-color 240ms var(--ease-smooth),
+        box-shadow 260ms var(--ease-smooth);
+    }
+
+    .access-lock-overlay.open .access-lock-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .access-lock-overlay.unlocking .access-lock-card {
+      transform: translate3d(0, -16px, 0) scale(1.04);
+      opacity: 0;
+      transition: transform 440ms var(--ease-smooth), opacity 380ms var(--ease-smooth);
+    }
+
+    .access-lock-card.shake {
+      animation: frameShake 350ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Keep lock box 4 corner brackets subtly visible on both PC and Mobile */
+    .access-lock-card > .box-corner {
+      display: block !important;
+      opacity: 0.62;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .lock-seal-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .lock-seal-emblem {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 2.4px solid var(--cinnabar);
+      background: linear-gradient(155deg, rgba(181, 56, 42, 0.12) 0%, rgba(181, 56, 42, 0.04) 100%);
+      color: var(--cinnabar);
+      box-shadow: inset 0 0 0 1.5px rgba(181, 56, 42, 0.32), 0 6px 20px rgba(181, 56, 42, 0.15);
+      animation: sealBreathe 2.8s ease-in-out infinite;
+      transition:
+        border-color 280ms ease,
+        background-color 280ms ease,
+        color 280ms ease,
+        transform 380ms cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    .lock-seal-shackle {
+      width: 15px;
+      height: 15px;
+      margin-bottom: -2px;
+      opacity: 0.86;
+    }
+
+    .lock-seal-glyph {
+      font-family: var(--font-brand);
+      font-size: 2.05rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .access-lock-overlay.unlocking .lock-seal-emblem {
+      border-color: var(--jade);
+      color: var(--jade);
+      background: rgba(31, 95, 74, 0.14);
+      box-shadow: 0 0 0 10px rgba(31, 95, 74, 0), 0 10px 26px rgba(31, 95, 74, 0.24);
+      animation: sealUnseal 440ms cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes sealBreathe {
+      0%, 100% {
+        box-shadow: inset 0 0 0 1.5px rgba(181, 56, 42, 0.32), 0 4px 16px rgba(181, 56, 42, 0.14), 0 0 0 0 rgba(181, 56, 42, 0.22);
+      }
+      50% {
+        box-shadow: inset 0 0 0 1.5px rgba(181, 56, 42, 0.44), 0 8px 24px rgba(181, 56, 42, 0.22), 0 0 0 9px rgba(181, 56, 42, 0);
+      }
+    }
+
+    @keyframes sealUnseal {
+      0% { transform: scale(1) rotate(0deg); }
+      45% { transform: scale(1.16) rotate(-12deg); }
+      100% { transform: scale(1.06) rotate(8deg); opacity: 0.92; }
+    }
+
+    .lock-title {
+      margin: 0 0 6px;
+      font-family: var(--font-hanzi), var(--font-ui);
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+      letter-spacing: 0.06em;
+    }
+
+    .lock-subtitle {
+      margin: 0 0 20px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-code-input {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      background: rgba(255, 253, 248, 0.96);
+      border: 1.5px solid rgba(45, 38, 30, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+
+    .lock-code-input::placeholder {
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-soft);
+      opacity: 0.8;
+    }
+
+    .lock-code-input:focus {
+      border-color: var(--ink-deep);
+      background: var(--paper-surface);
+      box-shadow: 0 0 0 3px rgba(34, 29, 23, 0.09);
+    }
+
+    .lock-code-input.error {
+      border-color: var(--cinnabar-bright);
+      background: rgba(255, 245, 243, 0.95);
+      box-shadow: 0 0 0 3px rgba(207, 61, 46, 0.16);
+    }
+
+    .lock-submit-btn {
+      width: 100%;
+      min-height: 46px;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .lock-error-msg {
+      min-height: 1.3em;
+      margin: 2px 0 0;
+      font-family: var(--font-hanzi), var(--font-ui);
+      font-size: 0.86rem;
+      color: var(--cinnabar);
+      line-height: 1.35;
+    }
+
+    /* Click Ink Ripple Ring (Fixed GPU layer, never clips badges) */
+    .click-ink-ripple {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(181, 56, 42, 0.56);
+      background: radial-gradient(circle, rgba(181, 56, 42, 0.14) 0%, rgba(181, 56, 42, 0) 70%);
+      pointer-events: none;
+      z-index: 880;
+      will-change: transform, opacity;
+      animation: clickInkRipple 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body[data-mode="article"] .click-ink-ripple {
+      border-color: rgba(31, 95, 74, 0.54);
+      background: radial-gradient(circle, rgba(31, 95, 74, 0.14) 0%, rgba(31, 95, 74, 0) 70%);
+    }
+
+    @keyframes clickInkRipple {
+      0% { opacity: 0.85; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(3.1); }
+    }
+
+    /* Screen 3: Red Stamp Slam ("Cộp!") + Gold Dust & Ink Burst */
+    .stamp-overlay {
+      position: absolute;
+      top: -6px;
+      right: max(4px, calc(50% - 210px));
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .stamp-seal-pop {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border: 2.8px solid #b52d20;
+      border-radius: 7px;
+      background: rgba(181, 45, 32, 0.08);
+      color: #b52d20;
+      font-family: var(--font-brand);
+      font-size: 2rem;
+      line-height: 1;
+      box-shadow: inset 0 0 0 1.5px rgba(181, 45, 32, 0.45), 0 4px 12px rgba(181, 45, 32, 0.2);
+      will-change: transform, opacity;
+      animation: stampSlam 260ms cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+    }
+
+    .stamp-seal-pop.fade-out {
+      animation: stampFadeOut 240ms ease forwards;
+    }
+
+    .stamp-plus-badge {
+      position: absolute;
+      top: -10px;
+      right: -14px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1f5f4a;
+      color: #faf5e8;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(26, 66, 52, 0.28);
+    }
+
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(2.4) rotate(-18deg);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(0.94) rotate(-7deg);
+      }
+      100% {
+        opacity: 0.96;
+        transform: scale(1) rotate(-8deg);
+      }
+    }
+
+    @keyframes stampFadeOut {
+      0% { opacity: 0.96; transform: scale(1) rotate(-8deg); }
+      100% { opacity: 0; transform: scale(0.92) rotate(-8deg); }
+    }
+
+    @keyframes stampImpact {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(0, 2px, 0); }
+      55% { transform: translate3d(0, -1.5px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .burst-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 870;
+      will-change: transform, opacity;
+      animation: burstFly var(--bd, 620ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .burst-particle.gold {
+      background: radial-gradient(circle, #f3d27a 0%, #c5912c 70%, rgba(197, 145, 44, 0) 100%);
+      box-shadow: 0 0 6px rgba(224, 178, 72, 0.55);
+    }
+
+    .burst-particle.ink {
+      background: radial-gradient(circle, #35302a 0%, #1c1916 75%, rgba(28, 25, 22, 0) 100%);
+    }
+
+    .burst-particle.cinnabar {
+      background: radial-gradient(circle, #cf4636 0%, #a52d20 75%, rgba(165, 45, 32, 0) 100%);
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 0.96;
+        transform: translate3d(0, 0, 0) scale(1.1);
+      }
+      70% {
+        opacity: 0.78;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--bx, 0px), var(--by, -40px), 0) scale(var(--bs, 0.25));
+      }
+    }
+
+    /* PC-Only Multi-Layer Counter-Drifting Mountain Mist / Clouds (Disabled on Mobile) */
+    .bg-cloud-layer {
+      display: none;
+      position: fixed;
+      left: -15%;
+      width: 130%;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    @keyframes cloudDriftRight {
+      0% { transform: translate3d(-4%, 0, 0); }
+      50% { transform: translate3d(4%, -6px, 0); }
+      100% { transform: translate3d(-4%, 0, 0); }
+    }
+
+    @keyframes cloudDriftLeft {
+      0% { transform: translate3d(4%, 0, 0); }
+      50% { transform: translate3d(-4%, 5px, 0); }
+      100% { transform: translate3d(4%, 0, 0); }
+    }
+
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      .bg-cloud-layer {
+        display: block;
+      }
+      .bg-cloud-a {
+        top: 6%;
+        height: 36vh;
+        opacity: 0.42;
+        background:
+          radial-gradient(ellipse 38% 48% at 24% 48%, rgba(255, 252, 245, 0.56) 0%, rgba(255, 252, 245, 0) 72%),
+          radial-gradient(ellipse 32% 42% at 72% 40%, rgba(246, 238, 224, 0.46) 0%, rgba(246, 238, 224, 0) 74%);
+        animation: cloudDriftRight 34s ease-in-out infinite;
+      }
+      .bg-cloud-b {
+        bottom: 6%;
+        height: 34vh;
+        opacity: 0.46;
+        background:
+          radial-gradient(ellipse 42% 52% at 32% 62%, rgba(252, 248, 239, 0.52) 0%, rgba(252, 248, 239, 0) 72%),
+          radial-gradient(ellipse 36% 44% at 76% 56%, rgba(244, 237, 222, 0.48) 0%, rgba(244, 237, 222, 0) 74%);
+        animation: cloudDriftLeft 42s ease-in-out infinite;
+      }
+      body[data-mode="article"] .bg-cloud-a {
+        background:
+          radial-gradient(ellipse 38% 48% at 24% 48%, rgba(241, 248, 243, 0.6) 0%, rgba(241, 248, 243, 0) 72%),
+          radial-gradient(ellipse 34% 42% at 74% 42%, rgba(212, 230, 218, 0.46) 0%, rgba(212, 230, 218, 0) 74%);
+      }
+      body[data-mode="article"] .bg-cloud-b {
+        background:
+          radial-gradient(ellipse 44% 52% at 34% 64%, rgba(226, 240, 231, 0.54) 0%, rgba(226, 240, 231, 0) 72%),
+          radial-gradient(ellipse 36% 44% at 76% 58%, rgba(238, 247, 241, 0.5) 0%, rgba(238, 247, 241, 0) 74%);
+      }
     }
 
     /* ============================================================
@@ -3221,8 +3741,8 @@
         top: 20px;
         max-height: calc(100vh - 40px);
         max-height: calc(100dvh - 40px);
-        overflow-y: auto;
-        padding: 22px 24px 24px;
+        overflow: hidden;
+        padding: 20px 20px 18px;
       }
 
       .text-map-card {
@@ -3231,13 +3751,13 @@
         line-height: 2.38;
       }
 
-      .text-map-card.article-ruby-mode {
+      .text-map-card.ruby-mode {
         padding: 26px 28px;
         font-size: clamp(23px, 1.9vw, 27px);
         line-height: 1.5;
       }
 
-      .text-map-card.article-ruby-mode .ruby-py {
+      .text-map-card.ruby-mode .ruby-py {
         font-size: 0.74rem;
       }
 
@@ -3550,7 +4070,7 @@
         line-height: 2.28;
       }
 
-      .text-map-card.article-ruby-mode {
+      .text-map-card.ruby-mode {
         padding: 14px 10px;
         font-size: 1.24rem;
         line-height: 1.45;
@@ -3574,8 +4094,26 @@
       .article-trans-card {
         position: static;
         max-height: none;
-        overflow-y: visible;
+        overflow: hidden;
         padding: 14px 13px 16px;
+      }
+
+      .trans-body,
+      .article-trans-body {
+        overflow-y: visible;
+        overflow-x: hidden;
+        padding-right: 0;
+      }
+
+      .stamp-overlay {
+        top: -8px;
+        right: 6px;
+      }
+
+      .stamp-seal-pop {
+        width: 50px;
+        height: 50px;
+        font-size: 1.72rem;
       }
 
       .trans-para {
@@ -3944,7 +4482,11 @@
     </div>
   </div>
 
-  <!-- Dynamic Shui-Mo Canvas: Ink Drops, Ink Mist Trail, Click Ripples, Mode Wave, Mountains, Mist, Boat, Wind-Reactive Petals/Leaves -->
+  <!-- PC-Only Counter-Drifting Mountain Mist / Clouds (Disabled on Mobile) -->
+  <div class="bg-cloud-layer bg-cloud-a" aria-hidden="true"></div>
+  <div class="bg-cloud-layer bg-cloud-b" aria-hidden="true"></div>
+
+  <!-- Dynamic Shui-Mo Canvas: Ink Drops, Brush Ribbon Trail, Click Ripples, Mountains, Mist, Cranes, Gold Dust, Petals/Leaves -->
   <canvas id="ink-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- Subtle Ink Halo Cursor Follower (Desktop Fine-Pointer Only) -->
@@ -3960,6 +4502,47 @@
       <div class="intro-seal" aria-hidden="true">词<br />墨</div>
     </div>
     <span class="intro-skip-hint">Chạm bất kỳ đâu để bỏ qua</span>
+  </div>
+
+  <!-- ============================================================
+       ACCESS LOCK BOX (SHOWN POST-INTRO IF NOT YET UNLOCKED)
+  ============================================================ -->
+  <div id="access-lock-overlay" class="access-lock-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lock-title" aria-hidden="true">
+    <div id="access-lock-card" class="access-lock-card ink-box">
+      <div class="lock-seal-wrap" aria-hidden="true">
+        <div id="lock-seal-emblem" class="lock-seal-emblem">
+          <svg class="lock-seal-shackle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span id="lock-seal-glyph" class="lock-seal-glyph">封</span>
+        </div>
+      </div>
+
+      <h2 id="lock-title" class="lock-title">藏书阁 · 已封缄</h2>
+      <p class="lock-subtitle">Thư phòng đang khóa — Nhập mã để mở</p>
+
+      <form id="access-lock-form" class="lock-form" novalidate autocomplete="off">
+        <input
+          type="password"
+          id="lock-code-input"
+          class="lock-code-input"
+          placeholder="Nhập mã mở khóa…"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          aria-label="Mã mở khóa"
+        />
+        <button type="submit" id="btn-unlock-access" class="btn btn-primary lock-submit-btn">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+          </svg>
+          <span class="bi-nowrap"><span class="zh-main">启封</span><span class="vi-sub">Mở khóa</span></span>
+        </button>
+        <p id="lock-error-msg" class="lock-error-msg" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 
   <!-- Shared Local Audio Element (Playlist plays seamlessly across all 3 screens) -->
@@ -4276,12 +4859,12 @@
             </button>
           </div>
 
-          <!-- Article-Mode-Only Pinyin & Translation Toggles (hidden in Song Mode) -->
-          <div id="article-tools-group" class="article-tools-group hidden" role="group" aria-label="Tùy chọn hiển thị văn bản">
+          <!-- Pinyin Toggle (Both Modes) + Translation Toggle (Article Mode Only) -->
+          <div id="article-tools-group" class="article-tools-group" role="group" aria-label="Tùy chọn hiển thị văn bản">
             <button type="button" id="btn-toggle-article-pinyin" class="article-tool-btn active" aria-pressed="true">
               <span class="bi-nowrap"><span class="zh-main">拼音</span><span class="vi-sub">Pinyin</span></span>
             </button>
-            <button type="button" id="btn-toggle-article-trans" class="article-tool-btn active" aria-pressed="true">
+            <button type="button" id="btn-toggle-article-trans" class="article-tool-btn active hidden" aria-pressed="true">
               <span class="bi-nowrap"><span class="zh-main">译文</span><span class="vi-sub">Bản dịch</span></span>
             </button>
           </div>
@@ -4329,7 +4912,7 @@
             </span>
             <span id="trans-progress-pill" class="trans-progress-pill"></span>
           </div>
-          <div id="article-trans-body" class="article-trans-body"></div>
+          <div id="article-trans-body" class="trans-body article-trans-body"></div>
         </aside>
       </div>
 
@@ -4442,10 +5025,29 @@
               </svg>
               <span class="bi-nowrap"><span class="zh-main">重写</span><span class="vi-sub">Viết lại</span></span>
             </button>
+
+            <button type="button" id="btn-stage3-peek" class="btn btn-secondary hidden">
+              <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span class="bi-nowrap"><span class="zh-main">偷看</span><span class="vi-sub">Xem thoáng</span></span>
+            </button>
+
+            <button type="button" id="btn-stage3-skip" class="btn btn-secondary hidden">
+              <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+              <span class="bi-nowrap"><span class="zh-main">跳过</span><span class="vi-sub">Bỏ qua</span></span>
+            </button>
           </div>
         </div>
 
-        <div id="writer-stage" class="writer-stage stagger-item" aria-label="Ô luyện viết chữ Hán"></div>
+        <div class="writer-stage-wrap">
+          <div id="writer-stage" class="writer-stage stagger-item" aria-label="Ô luyện viết chữ Hán"></div>
+          <div id="stamp-overlay" class="stamp-overlay" aria-hidden="true"></div>
+        </div>
         <div id="stage-banner" class="stage-banner hidden" aria-live="polite"></div>
       </div>
 
@@ -4742,7 +5344,10 @@
         mastered: 'moyun_mastered_v1',
         viCache: 'moyun_vi_cache_v1',
         articlePrefs: 'moyun_article_prefs_v1',
+        accessUnlocked: 'ink_access_unlocked_v1',
       };
+
+      const ACCESS_CODE_SHA256 = 'd0fcf479f5b022a6b4b597f4ae84f812d7ae34b4bb41bcb24a3857ecb98c0766';
 
       const LRCLIB_SEARCH_URL = 'https://lrclib.net/api/search';
       const GOOGLE_GTX_URL = 'https://translate.googleapis.com/translate_a/single';
@@ -4772,8 +5377,90 @@
       ];
 
       // ============================================================
-      // UTILITIES
+      // UTILITIES (INCLUDING PURE-JS SHA-256 FOR file:// & https://)
       // ============================================================
+      function sha256Hex(str) {
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          let code = str.charCodeAt(i);
+          if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+            const lo = str.charCodeAt(++i);
+            code = ((code - 0xd800) << 10) + (lo - 0xdc00) + 0x10000;
+          }
+          if (code < 0x80) {
+            bytes.push(code);
+          } else if (code < 0x800) {
+            bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else if (code < 0x10000) {
+            bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          } else {
+            bytes.push(
+              0xf0 | (code >> 18),
+              0x80 | ((code >> 12) & 0x3f),
+              0x80 | ((code >> 6) & 0x3f),
+              0x80 | (code & 0x3f)
+            );
+          }
+        }
+
+        const bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while ((bytes.length % 64) !== 56) bytes.push(0);
+        const hiBits = Math.floor(bitLen / 0x100000000);
+        const loBits = bitLen >>> 0;
+        bytes.push(
+          (hiBits >>> 24) & 0xff, (hiBits >>> 16) & 0xff, (hiBits >>> 8) & 0xff, hiBits & 0xff,
+          (loBits >>> 24) & 0xff, (loBits >>> 16) & 0xff, (loBits >>> 8) & 0xff, loBits & 0xff
+        );
+
+        const K = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        ];
+
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+        const w = new Uint32Array(64);
+
+        for (let off = 0; off < bytes.length; off += 64) {
+          for (let i = 0; i < 16; i++) {
+            const j = off + i * 4;
+            w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+          }
+          for (let i = 16; i < 64; i++) {
+            const x0 = w[i - 15];
+            const s0 = ((x0 >>> 7) | (x0 << 25)) ^ ((x0 >>> 18) | (x0 << 14)) ^ (x0 >>> 3);
+            const x1 = w[i - 2];
+            const s1 = ((x1 >>> 17) | (x1 << 15)) ^ ((x1 >>> 19) | (x1 << 13)) ^ (x1 >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+
+          let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+        }
+
+        return [h0, h1, h2, h3, h4, h5, h6, h7]
+          .map((v) => v.toString(16).padStart(8, '0'))
+          .join('');
+      }
+
       function safeGetJson(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
@@ -5006,6 +5693,11 @@
         stage3AutoRevealed: false,
         stage3CurrentEx: null,
         charMistakesOnCurrentWord: 0,
+        charMistakesOnCurrentChar: 0,
+        stage3CharOutlined: false,
+        stage3CompletedWords: [],
+        peekTimer: null,
+        stampToggle: 0,
         activeWriters: [],
         activeBoxEls: [],
         activeHandLayers: [], // Real handwriting canvas controllers for Stage 2 & 3
@@ -5023,6 +5715,14 @@
         inkBgCanvas: document.getElementById('ink-bg-canvas'),
         inkCursorRing: document.getElementById('ink-cursor-ring'),
         introOverlay: document.getElementById('intro-overlay'),
+        accessLockOverlay: document.getElementById('access-lock-overlay'),
+        accessLockCard: document.getElementById('access-lock-card'),
+        lockSealEmblem: document.getElementById('lock-seal-emblem'),
+        lockSealGlyph: document.getElementById('lock-seal-glyph'),
+        accessLockForm: document.getElementById('access-lock-form'),
+        lockCodeInput: document.getElementById('lock-code-input'),
+        btnUnlockAccess: document.getElementById('btn-unlock-access'),
+        lockErrorMsg: document.getElementById('lock-error-msg'),
         songAudio: document.getElementById('song-audio'),
         miniPlayer: document.getElementById('mini-player'),
         miniPlayerSlotSetup: document.getElementById('mini-player-slot-setup'),
@@ -5156,7 +5856,10 @@
         btnDemoStroke: document.getElementById('btn-demo-stroke'),
         btnStage3Hint: document.getElementById('btn-stage3-hint'),
         btnResetChar: document.getElementById('btn-reset-char'),
+        btnStage3Peek: document.getElementById('btn-stage3-peek'),
+        btnStage3Skip: document.getElementById('btn-stage3-skip'),
         writerStage: document.getElementById('writer-stage'),
+        stampOverlay: document.getElementById('stamp-overlay'),
         stageBanner: document.getElementById('stage-banner'),
 
         summaryCard: document.getElementById('summary-card'),
@@ -5194,14 +5897,20 @@
 
       // ============================================================
       // 4 & 5. MOTION SYSTEM (CURSOR FOLLOWER, MAGNETIC BUTTONS, BOX CORNERS,
-      //        SPOTLIGHT, SLIDING PILLS, STAGGERED ENTRANCE & MASKED REVEAL)
+      //        CLICK INK RIPPLE, STAMP SLAM & GOLD DUST BURST)
       // ============================================================
       const MotionSystem = (() => {
         const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
         const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let stampFadeTimer = null;
+        let stampClearTimer = null;
 
         function isDesktopRichMotion() {
           return finePointerMq.matches && !reducedMotionMq.matches && window.innerWidth > 768;
+        }
+
+        function isPcLivingBg() {
+          return finePointerMq.matches && !reducedMotionMq.matches && window.innerWidth >= 1024;
         }
 
         function isReducedMotion() {
@@ -5384,7 +6093,93 @@
           }
         }
 
-        // Staggered Entrance (55ms-65ms per box) on Intro exit & screen transitions
+        // Click Ink Ripple at exact click coordinate (Fixed GPU ring, never clips badges)
+        function spawnClickInkRipple(clientX, clientY) {
+          if (isReducedMotion() || !Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
+          const r = document.createElement('span');
+          r.className = 'click-ink-ripple';
+          r.style.left = `${clientX}px`;
+          r.style.top = `${clientY}px`;
+          document.body.appendChild(r);
+          setTimeout(() => r.remove(), 400);
+        }
+
+        // Red Stamp Slam ("Cộp!") + Gold Dust & Ink Burst on Screen 3 Word Completion
+        function triggerWordCompletionStampAndBurst(showPlusOne = false) {
+          if (isReducedMotion()) return;
+          const overlay = dom.stampOverlay;
+          const stageEl = dom.writerStage;
+          if (!overlay || !stageEl) return;
+
+          clearTimeout(stampFadeTimer);
+          clearTimeout(stampClearTimer);
+          overlay.innerHTML = '';
+
+          const sealChar = state.stampToggle++ % 2 === 0 ? '过' : '善';
+          const seal = document.createElement('div');
+          seal.className = 'stamp-seal-pop';
+          seal.textContent = sealChar;
+          if (showPlusOne) {
+            const plus = document.createElement('span');
+            plus.className = 'stamp-plus-badge';
+            plus.textContent = '+1';
+            seal.appendChild(plus);
+          }
+          overlay.appendChild(seal);
+
+          // 2px crisp impact shake on writing stage
+          stageEl.classList.remove('stamp-impact');
+          void stageEl.offsetWidth;
+          stageEl.classList.add('stamp-impact');
+
+          stampFadeTimer = setTimeout(() => {
+            seal.classList.add('fade-out');
+          }, 560);
+          stampClearTimer = setTimeout(() => {
+            overlay.innerHTML = '';
+            stageEl.classList.remove('stamp-impact');
+          }, 820);
+
+          // Burst particles (18 on PC, 8 on Mobile) radiating from writing stage center
+          const rect = stageEl.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const count = isDesktopRichMotion() ? 18 : 8;
+          const frag = document.createDocumentFragment();
+          const particles = [];
+
+          for (let i = 0; i < count; i++) {
+            const p = document.createElement('span');
+            const kind = i % 3 === 0 ? 'gold' : i % 3 === 1 ? 'ink' : 'cinnabar';
+            p.className = `burst-particle ${kind}`;
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.38;
+            const dist = (isDesktopRichMotion() ? 64 : 44) + Math.random() * (isDesktopRichMotion() ? 78 : 42);
+            const size = (kind === 'gold' ? 5.5 : 4.5) + Math.random() * 4;
+            const dur = 500 + Math.floor(Math.random() * 200);
+            p.style.left = `${cx}px`;
+            p.style.top = `${cy}px`;
+            p.style.width = `${size.toFixed(1)}px`;
+            p.style.height = `${size.toFixed(1)}px`;
+            p.style.setProperty('--bx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+            p.style.setProperty('--by', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+            p.style.setProperty('--bs', `${(0.2 + Math.random() * 0.35).toFixed(2)}`);
+            p.style.setProperty('--bd', `${dur}ms`);
+            frag.appendChild(p);
+            particles.push(p);
+          }
+          document.body.appendChild(frag);
+          setTimeout(() => {
+            particles.forEach((p) => p.remove());
+          }, 740);
+
+          // 1 subtle ink shockwave ring on background canvas
+          if (typeof ShuiMoBackground !== 'undefined' && ShuiMoBackground.triggerBurstRing) {
+            ShuiMoBackground.triggerBurstRing(cx, cy);
+          }
+        }
+
+        // Staggered Entrance (55ms per box, spring curve + corner pop);
+        // Removes .stagger-animate right after finishing so animation fill-mode never blocks PC :hover transforms/corners!
         function triggerStaggeredEntrance(screenEl) {
           if (!screenEl || isReducedMotion()) return;
           const items = Array.from(screenEl.querySelectorAll('.stagger-item')).filter((el) => {
@@ -5394,11 +6189,35 @@
           });
 
           items.forEach((el, idx) => {
+            if (el._staggerCleanupTimer) {
+              clearTimeout(el._staggerCleanupTimer);
+              el._staggerCleanupTimer = null;
+            }
             el.classList.remove('stagger-animate');
-            el.style.setProperty('--stagger-delay', `${idx * 60}ms`);
+            el.style.setProperty('--stagger-delay', `${idx * 55}ms`);
           });
           void screenEl.offsetWidth;
-          items.forEach((el) => el.classList.add('stagger-animate'));
+          items.forEach((el, idx) => {
+            el.classList.add('stagger-animate');
+            const finishCleanup = () => {
+              el.classList.remove('stagger-animate');
+              el.style.removeProperty('--stagger-delay');
+              if (el._staggerCleanupTimer) {
+                clearTimeout(el._staggerCleanupTimer);
+                el._staggerCleanupTimer = null;
+              }
+            };
+            const onAnimEnd = (ev) => {
+              if (ev.target !== el) return;
+              el.removeEventListener('animationend', onAnimEnd);
+              finishCleanup();
+            };
+            el.addEventListener('animationend', onAnimEnd);
+            el._staggerCleanupTimer = setTimeout(() => {
+              el.removeEventListener('animationend', onAnimEnd);
+              finishCleanup();
+            }, idx * 55 + 560);
+          });
         }
 
         // Masked Reveal for Screen 3 prompt text updates
@@ -5434,16 +6253,168 @@
         return {
           init,
           isDesktopRichMotion,
+          isPcLivingBg,
           isReducedMotion,
           updateModePill,
           updateStagePill,
+          spawnClickInkRipple,
+          triggerWordCompletionStampAndBurst,
           triggerStaggeredEntrance,
           triggerMaskedReveal,
         };
       })();
 
       // ============================================================
-      // INTRO ANIMATION CONTROLLER (ENSURES display:none + STAGGERED REVEAL)
+      // ACCESS LOCK GATE (POST-INTRO PURE-JS SHA-256 VERIFICATION)
+      // ============================================================
+      const AccessGate = (() => {
+        let unlocked = false;
+        let unlocking = false;
+
+        function readStoredUnlock() {
+          try {
+            return localStorage.getItem(STORAGE_KEYS.accessUnlocked) === '1';
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function saveStoredUnlock() {
+          try {
+            localStorage.setItem(STORAGE_KEYS.accessUnlocked, '1');
+          } catch (_) {}
+        }
+
+        function isUnlocked() {
+          return unlocked;
+        }
+
+        function revealMainInterface() {
+          document.body.classList.remove('access-locked');
+          MotionSystem.triggerStaggeredEntrance(dom.screenSetup);
+          requestAnimationFrame(() => MotionSystem.updateModePill());
+        }
+
+        function openLockModal() {
+          if (!dom.accessLockOverlay) {
+            revealMainInterface();
+            return;
+          }
+          dom.accessLockOverlay.classList.remove('hidden', 'unlocking');
+          dom.accessLockOverlay.setAttribute('aria-hidden', 'false');
+          void dom.accessLockOverlay.offsetWidth;
+          dom.accessLockOverlay.classList.add('open');
+
+          if (dom.lockCodeInput) {
+            setTimeout(() => {
+              try {
+                dom.lockCodeInput.focus({ preventScroll: true });
+              } catch (_) {
+                dom.lockCodeInput.focus();
+              }
+            }, 220);
+          }
+        }
+
+        function onIntroFinished() {
+          if (unlocked) {
+            revealMainInterface();
+          } else {
+            openLockModal();
+          }
+        }
+
+        function triggerWrongFeedback() {
+          if (typeof SoundFX !== 'undefined' && SoundFX.playMistake) {
+            SoundFX.playMistake();
+          }
+          if (dom.lockErrorMsg) {
+            dom.lockErrorMsg.textContent = '口令有误 · Mã khóa chưa đúng';
+          }
+          if (dom.lockCodeInput) {
+            dom.lockCodeInput.classList.add('error');
+          }
+          if (dom.accessLockCard) {
+            dom.accessLockCard.classList.remove('shake');
+            void dom.accessLockCard.offsetWidth;
+            dom.accessLockCard.classList.add('shake');
+          }
+          if (dom.lockCodeInput) {
+            setTimeout(() => {
+              dom.lockCodeInput.focus();
+              dom.lockCodeInput.select();
+            }, 140);
+          }
+        }
+
+        function handleSubmit(e) {
+          e.preventDefault();
+          if (unlocking || unlocked) return;
+          const normalized = (dom.lockCodeInput ? dom.lockCodeInput.value : '').trim().toUpperCase();
+          if (!normalized || sha256Hex(normalized) !== ACCESS_CODE_SHA256) {
+            triggerWrongFeedback();
+            return;
+          }
+
+          unlocking = true;
+          unlocked = true;
+          saveStoredUnlock();
+
+          if (typeof SoundFX !== 'undefined' && SoundFX.playWordSuccess) {
+            SoundFX.playWordSuccess();
+          }
+          if (dom.lockCodeInput) {
+            dom.lockCodeInput.classList.remove('error');
+            dom.lockCodeInput.blur();
+          }
+          if (dom.lockErrorMsg) {
+            dom.lockErrorMsg.textContent = '';
+          }
+          if (dom.lockSealGlyph) {
+            dom.lockSealGlyph.textContent = '启';
+          }
+
+          if (dom.accessLockOverlay) {
+            dom.accessLockOverlay.classList.remove('open');
+            dom.accessLockOverlay.classList.add('unlocking');
+          }
+
+          setTimeout(() => {
+            if (dom.accessLockOverlay) {
+              dom.accessLockOverlay.classList.add('hidden');
+              dom.accessLockOverlay.classList.remove('unlocking');
+              dom.accessLockOverlay.setAttribute('aria-hidden', 'true');
+            }
+            revealMainInterface();
+          }, 450);
+        }
+
+        function init() {
+          unlocked = readStoredUnlock();
+          if (!unlocked) {
+            document.body.classList.add('access-locked');
+          } else {
+            document.body.classList.remove('access-locked');
+          }
+
+          if (dom.accessLockForm) {
+            dom.accessLockForm.addEventListener('submit', handleSubmit);
+          }
+          if (dom.lockCodeInput) {
+            dom.lockCodeInput.addEventListener('input', () => {
+              dom.lockCodeInput.classList.remove('error');
+              if (dom.lockErrorMsg && dom.lockErrorMsg.textContent) {
+                dom.lockErrorMsg.textContent = '';
+              }
+            });
+          }
+        }
+
+        return { init, isUnlocked, onIntroFinished };
+      })();
+
+      // ============================================================
+      // INTRO ANIMATION CONTROLLER (ENSURES display:none + LOCK GATE HANDOFF)
       // ============================================================
       const IntroController = (() => {
         let dismissed = false;
@@ -5454,12 +6425,11 @@
           dismissed = true;
           clearTimeout(autoTimer);
           dom.introOverlay.classList.add('fade-out');
-          MotionSystem.triggerStaggeredEntrance(dom.screenSetup);
-          requestAnimationFrame(() => MotionSystem.updateModePill());
           setTimeout(() => {
             dom.introOverlay.style.display = 'none';
             dom.introOverlay.style.pointerEvents = 'none';
-          }, 400);
+            AccessGate.onIntroFinished();
+          }, 360);
         }
 
         function init() {
@@ -5475,9 +6445,9 @@
       })();
 
       // ============================================================
-      // 6. INTERACTIVE SHUI-MO BACKGROUND (3-DEPTH PARALLAX, INK MIST TRAIL,
-      //    CLICK RIPPLES ON DESKTOP, WIND PHYSICS, GPU-LIGHT 60FPS CROSSFADE,
-      //    AUTO-PAUSE WHEN TAB HIDDEN)
+      // 6. LIVING SHUI-MO BACKGROUND (3-DEPTH PARALLAX, TAPERED BRUSH TRAIL,
+      //    SONG GOLD DUST, ARTICLE PERIODIC CRANES, CLICK RIPPLES ON PC ONLY,
+      //    MOBILE LOCKED TO <=6 FLOATERS & AUTO-PAUSE DURING WRITING/HIDDEN)
       // ============================================================
       const ShuiMoBackground = (() => {
         const canvas = dom.inkBgCanvas;
@@ -5485,8 +6455,10 @@
         const SCALE = 0.6;
         const MAX_DROPS = 5;
         const DESKTOP_FLOATER_COUNT = 16;
-        const MOBILE_FLOATER_COUNT = 7;
-        const MAX_MIST_TRAILS = 24;
+        const MOBILE_FLOATER_COUNT = 6;
+        const GOLD_DUST_COUNT = 12;
+        const BRUSH_TRAIL_TTL = 450;
+        const MAX_BRUSH_POINTS = 34;
         const MAX_RIPPLES = 6;
 
         let width = 0;
@@ -5495,7 +6467,10 @@
         let mountainLayers = [];
         let mistBands = [];
         let floaters = [];
-        let inkTrails = [];
+        let goldDust = [];
+        let horizonCranes = [];
+        let nextCraneSpawnAt = 0;
+        let brushPoints = [];
         let clickRipples = [];
         let boatX = 0;
         let lastFrameTime = 0;
@@ -5507,7 +6482,7 @@
 
         // Interactive Mouse Parallax & Wind State
         let parallaxSlots = [];
-        let normTargetX = 0; // -1 .. 1
+        let normTargetX = 0;
         let normTargetY = 0;
         let normCurX = 0;
         let normCurY = 0;
@@ -5516,9 +6491,9 @@
         let mouseCanvasY = -999;
         let mouseCanvasVx = 0;
         let mouseCanvasVy = 0;
-        let lastTrailX = -999;
-        let lastTrailY = -999;
-        let lastTrailTime = 0;
+        let lastBrushX = -999;
+        let lastBrushY = -999;
+        let lastBrushTime = 0;
 
         const DEPTH_AMP = { far: 4, mid: 10, near: 18 };
 
@@ -5539,8 +6514,57 @@
           }
         }
 
+        function buildGoldDust() {
+          goldDust = [];
+          for (let i = 0; i < GOLD_DUST_COUNT; i++) {
+            goldDust.push({
+              x: Math.random() * width,
+              y: Math.random() * height * 0.85,
+              r: (1.1 + Math.random() * 1.6) * SCALE,
+              vx: (Math.random() - 0.5) * 0.09 * SCALE,
+              vy: (-0.04 - Math.random() * 0.08) * SCALE,
+              phase: Math.random() * Math.PI * 2,
+              twinkleSpeed: 0.0014 + Math.random() * 0.0016,
+            });
+          }
+        }
+
+        function spawnHorizonCranes(now) {
+          const count = Math.random() < 0.55 ? 2 : 1;
+          const goingRight = Math.random() < 0.65;
+          const baseY = height * (0.14 + Math.random() * 0.24);
+          const baseSpeed = (0.42 + Math.random() * 0.16) * SCALE * (goingRight ? 1 : -1);
+          for (let i = 0; i < count; i++) {
+            horizonCranes.push({
+              x: goingRight ? -26 - i * 34 * SCALE : width + 26 + i * 34 * SCALE,
+              y: baseY + i * (16 + Math.random() * 12) * SCALE,
+              vx: baseSpeed,
+              vy: (Math.random() - 0.5) * 0.03 * SCALE,
+              dir: goingRight ? 1 : -1,
+              size: (11 + Math.random() * 4.5 - i * 1.4) * SCALE,
+              phase: Math.random() * Math.PI * 2,
+              flapSpeed: 0.0052 + Math.random() * 0.0014,
+              alpha: 0.26 - i * 0.05,
+            });
+          }
+          nextCraneSpawnAt = now + 12000 + Math.random() * 6000;
+        }
+
         function setMode(mode) {
           targetBlend = mode === 'article' ? 1 : 0;
+        }
+
+        function triggerBurstRing(clientX, clientY) {
+          if (MotionSystem.isReducedMotion()) return;
+          clickRipples.push({
+            x: clientX * SCALE,
+            y: clientY * SCALE,
+            maxR: (92 + Math.random() * 24) * SCALE,
+            bornAt: performance.now(),
+            duration: 680,
+            isBurst: true,
+          });
+          if (clickRipples.length > MAX_RIPPLES) clickRipples.shift();
         }
 
         function lerp(a, b, t) {
@@ -5603,7 +6627,12 @@
           canvas.width = width;
           canvas.height = height;
           buildMountains();
+          buildGoldDust();
           syncFloaterPool(true);
+          if (!MotionSystem.isPcLivingBg()) {
+            brushPoints = [];
+            horizonCranes = [];
+          }
           if (!MotionSystem.isDesktopRichMotion()) {
             parallaxSlots.forEach(({ el }) => {
               el.style.transform = '';
@@ -5679,32 +6708,114 @@
           }
         }
 
-        // Delicate interactive ink mist trail & click water ripples
+        // PC-only ambient accents: Song Mode golden dust motes + Article Mode periodic gliding ink cranes
+        function drawPcLivingAccents(now, dtScale) {
+          if (!MotionSystem.isPcLivingBg()) return;
+
+          const songWeight = 1 - modeBlend;
+          const bambooWeight = modeBlend;
+
+          // Song Mode: softly twinkling ambient golden dust motes
+          if (songWeight > 0.05) {
+            for (let i = 0; i < goldDust.length; i++) {
+              const g = goldDust[i];
+              g.x += g.vx * dtScale;
+              g.y += g.vy * dtScale;
+              if (g.y < -8) {
+                g.y = height * 0.88;
+                g.x = Math.random() * width;
+              }
+              if (g.x < -8) g.x = width + 6;
+              if (g.x > width + 8) g.x = -6;
+              const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * g.twinkleSpeed + g.phase));
+              const alpha = 0.28 * twinkle * songWeight;
+              ctx.fillStyle = `rgba(202, 152, 54, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Article Mode: periodic 1-2 ink cranes gliding smoothly across the upper horizon every 12-18s
+          if (bambooWeight > 0.05) {
+            if (now >= nextCraneSpawnAt && horizonCranes.length === 0) {
+              spawnHorizonCranes(now);
+            }
+          }
+          if (horizonCranes.length > 0) {
+            const aliveCranes = [];
+            for (let i = 0; i < horizonCranes.length; i++) {
+              const c = horizonCranes[i];
+              c.x += c.vx * dtScale;
+              c.y += c.vy * dtScale;
+              if ((c.dir > 0 && c.x > width + 50) || (c.dir < 0 && c.x < -50)) continue;
+              const a = c.alpha * Math.max(0.15, bambooWeight);
+              if (a > 0.01) {
+                const flap = Math.sin(now * c.flapSpeed + c.phase);
+                const s = c.size;
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.scale(c.dir, 1);
+                ctx.strokeStyle = `rgba(28, 56, 46, ${a.toFixed(3)})`;
+                ctx.lineWidth = Math.max(1.1, 1.8 * SCALE);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                // Graceful ink body + neck
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.9, s * 0.06);
+                ctx.quadraticCurveTo(0, -s * 0.08, s * 1.15, -s * 0.14);
+                ctx.stroke();
+                // Far wing & near wing with soft sinusoidal wingbeat
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.15, 0);
+                ctx.quadraticCurveTo(-s * 0.35, -s * (0.42 + flap * 0.52), -s * 0.95, -s * (0.18 + flap * 0.62));
+                ctx.moveTo(s * 0.1, -s * 0.03);
+                ctx.quadraticCurveTo(s * 0.05, -s * (0.52 + flap * 0.45), -s * 0.42, -s * (0.28 + flap * 0.56));
+                ctx.stroke();
+                ctx.restore();
+              }
+              aliveCranes.push(c);
+            }
+            horizonCranes = aliveCranes;
+          }
+        }
+
+        // Tapered Calligraphy Brush Ribbon Trail (PC only, ~450ms) + Ink Ripples
         function drawInteractiveInkEffects(now, inkRGB) {
           const [ir, ig, ib] = inkRGB;
 
-          if (inkTrails.length > 0) {
-            const aliveTrails = [];
-            for (let i = 0; i < inkTrails.length; i++) {
-              const t = inkTrails[i];
-              const p = (now - t.bornAt) / t.duration;
-              if (p >= 1) continue;
-              const ease = 1 - Math.pow(1 - p, 2.2);
-              const r = t.startR + (t.endR - t.startR) * ease;
-              const a = t.peakAlpha * Math.pow(1 - p, 1.55);
-              if (a > 0.002) {
-                const g = ctx.createRadialGradient(t.x, t.y, r * 0.08, t.x, t.y, r);
-                g.addColorStop(0, `rgba(${ir}, ${ig}, ${ib}, ${a.toFixed(4)})`);
-                g.addColorStop(0.6, `rgba(${ir}, ${ig}, ${ib}, ${(a * 0.38).toFixed(4)})`);
-                g.addColorStop(1, `rgba(${ir}, ${ig}, ${ib}, 0)`);
-                ctx.fillStyle = g;
-                ctx.beginPath();
-                ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
-                ctx.fill();
-              }
-              aliveTrails.push(t);
+          if (brushPoints.length > 0) {
+            const alivePts = [];
+            for (let i = 0; i < brushPoints.length; i++) {
+              if (now - brushPoints[i].bornAt < BRUSH_TRAIL_TTL) alivePts.push(brushPoints[i]);
             }
-            inkTrails = aliveTrails;
+            brushPoints = alivePts;
+
+            if (brushPoints.length >= 2) {
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              const len = brushPoints.length;
+              for (let i = 1; i < len; i++) {
+                const p0 = brushPoints[i - 1];
+                const p1 = brushPoints[i];
+                if (p1.breakBefore) continue;
+                const age = (now - p1.bornAt) / BRUSH_TRAIL_TTL;
+                if (age >= 1) continue;
+                // Taper both ends smoothly like a pointed calligraphy brush ribbon
+                const posT = i / (len - 1);
+                const endTaper = Math.sin(posT * Math.PI);
+                const fade = Math.pow(1 - age, 1.45);
+                const w = Math.max(0.55, p1.width * (0.22 + 0.78 * endTaper) * (0.5 + 0.5 * fade));
+                const alpha = 0.145 * fade * (0.35 + 0.65 * endTaper);
+                if (alpha <= 0.003) continue;
+                ctx.strokeStyle = `rgba(${ir}, ${ig}, ${ib}, ${alpha.toFixed(4)})`;
+                ctx.lineWidth = w;
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.stroke();
+              }
+            }
           }
 
           if (clickRipples.length > 0) {
@@ -5715,18 +6826,19 @@
               if (p >= 1) continue;
               const ease = 1 - Math.pow(1 - p, 2.5);
               const r1 = rp.maxR * ease;
-              const a1 = 0.2 * Math.pow(1 - p, 1.7);
-              ctx.strokeStyle = `rgba(${ir}, ${ig}, ${ib}, ${a1.toFixed(4)})`;
-              ctx.lineWidth = Math.max(0.6, 1.45 * (1 - p * 0.6));
+              const a1 = (rp.isBurst ? 0.24 : 0.18) * Math.pow(1 - p, 1.65);
+              ctx.strokeStyle = rp.isBurst
+                ? `rgba(181, 56, 42, ${a1.toFixed(4)})`
+                : `rgba(${ir}, ${ig}, ${ib}, ${a1.toFixed(4)})`;
+              ctx.lineWidth = Math.max(0.6, (rp.isBurst ? 1.8 : 1.4) * (1 - p * 0.55));
               ctx.beginPath();
               ctx.arc(rp.x, rp.y, r1, 0, Math.PI * 2);
               ctx.stroke();
 
-              // Secondary concentric inner ring
-              if (p > 0.12) {
+              if (!rp.isBurst && p > 0.12) {
                 const p2 = (p - 0.12) / 0.88;
                 const r2 = rp.maxR * 0.72 * (1 - Math.pow(1 - p2, 2.2));
-                const a2 = 0.13 * Math.pow(1 - p2, 1.6);
+                const a2 = 0.12 * Math.pow(1 - p2, 1.6);
                 ctx.strokeStyle = `rgba(${ir}, ${ig}, ${ib}, ${a2.toFixed(4)})`;
                 ctx.lineWidth = 0.9;
                 ctx.beginPath();
@@ -5828,12 +6940,11 @@
           const plumWeight = 1 - modeBlend;
           const bambooWeight = modeBlend;
           const windRadius = 112 * SCALE;
-          const windEnabled = MotionSystem.isDesktopRichMotion() && mouseCanvasX > -100;
+          const windEnabled = MotionSystem.isPcLivingBg() && mouseCanvasX > -100;
 
           for (let i = 0; i < floaters.length; i++) {
             const f = floaters[i];
 
-            // Gentle Cursor Wind Repulsion Physics (within ~110px)
             if (windEnabled) {
               const dx = f.x - mouseCanvasX;
               const dy = f.y - mouseCanvasY;
@@ -5847,7 +6958,6 @@
               }
             }
 
-            // Smooth aerodynamic damping back to gentle breeze
             const damp = Math.pow(0.935, dtScale);
             f.windVx *= damp;
             f.windVy *= damp;
@@ -5892,13 +7002,12 @@
             ctx.restore();
           }
 
-          // Decay mouse velocity smoothly between frames
           mouseCanvasVx *= 0.8;
           mouseCanvasVy *= 0.8;
         }
 
         function updateParallaxLayers() {
-          if (!MotionSystem.isDesktopRichMotion()) return;
+          if (!MotionSystem.isPcLivingBg()) return;
           const dx = normTargetX - normCurX;
           const dy = normTargetY - normCurY;
           if (Math.abs(dx) > 0.0005 || Math.abs(dy) > 0.0005) {
@@ -5922,7 +7031,7 @@
           if (state.isPointerWriting) return;
 
           const elapsed = now - lastFrameTime;
-          if (elapsed < 32) return;
+          if (elapsed < 30) return;
           const dtScale = Math.min(elapsed / 16.67, 3);
           lastFrameTime = now;
 
@@ -5965,6 +7074,7 @@
           drops = alive;
 
           drawMountainsMistAndBoat(now, dtScale, inkRGB, mistRGB);
+          drawPcLivingAccents(now, dtScale);
           drawInteractiveInkEffects(now, inkRGB);
           drawFloaters(now, dtScale);
         }
@@ -5987,7 +7097,7 @@
           window.addEventListener(
             'pointermove',
             (e) => {
-              if (!MotionSystem.isDesktopRichMotion() || e.pointerType !== 'mouse') return;
+              if (!MotionSystem.isPcLivingBg() || e.pointerType !== 'mouse') return;
               const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
               const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
               normTargetX = Math.max(-1, Math.min(1, nx));
@@ -6002,24 +7112,32 @@
               mouseCanvasX = cx;
               mouseCanvasY = cy;
 
-              // Spawn delicate ink mist trail when moving over background paper (outside writing box)
-              const overWriter = Boolean(e.target && e.target.closest && e.target.closest('.writer-box'));
+              // Tapered calligraphy brush ribbon over blank background (never over boxes/writer/modals)
+              const overBlocked = Boolean(
+                e.target && e.target.closest && e.target.closest('.writer-box, .ink-box, .modal-dialog, .word-popover, .yt-dock')
+              );
               const now = performance.now();
-              const moveDist = Math.hypot(cx - lastTrailX, cy - lastTrailY);
-              if (!overWriter && moveDist >= 14 * SCALE && now - lastTrailTime >= 48) {
-                lastTrailX = cx;
-                lastTrailY = cy;
-                lastTrailTime = now;
-                inkTrails.push({
+              if (overBlocked) {
+                lastBrushX = -999;
+                return;
+              }
+              const dt = Math.max(8, now - lastBrushTime);
+              const dist = lastBrushX > -100 ? Math.hypot(cx - lastBrushX, cy - lastBrushY) : 0;
+              const breakBefore = lastBrushX < -100 || dt > 120 || dist > 65 * SCALE;
+              if (breakBefore || dist >= 3.2 * SCALE) {
+                const speed = dist / dt; // px/ms in canvas space
+                const widthVal = Math.max(1.6, Math.min(5.2, 4.8 - speed * 2.4)) * SCALE;
+                brushPoints.push({
                   x: cx,
                   y: cy,
-                  startR: (5 + Math.random() * 4) * SCALE,
-                  endR: (22 + Math.random() * 14) * SCALE,
-                  peakAlpha: 0.065 + Math.random() * 0.035,
+                  width: widthVal,
                   bornAt: now,
-                  duration: 1150 + Math.random() * 250,
+                  breakBefore,
                 });
-                if (inkTrails.length > MAX_MIST_TRAILS) inkTrails.shift();
+                if (brushPoints.length > MAX_BRUSH_POINTS) brushPoints.shift();
+                lastBrushX = cx;
+                lastBrushY = cy;
+                lastBrushTime = now;
               }
             },
             { passive: true }
@@ -6030,27 +7148,28 @@
             normTargetY = 0;
             mouseCanvasX = -999;
             mouseCanvasY = -999;
+            lastBrushX = -999;
           });
 
-          // Concentric ink ripple on clicking paper — strictly desktop fine-pointer mouse only
+          // Concentric ink ripple on clicking blank paper — strictly PC mouse only
           window.addEventListener(
             'pointerdown',
             (e) => {
-              if (!MotionSystem.isDesktopRichMotion() || e.pointerType !== 'mouse') return;
-              if (e.target && e.target.closest && e.target.closest('.writer-box')) return;
+              if (!MotionSystem.isPcLivingBg() || e.pointerType !== 'mouse') return;
+              if (e.target && e.target.closest && e.target.closest('.writer-box, button, a, input, textarea, .hsk-token, .modal-dialog, .word-popover')) return;
               clickRipples.push({
                 x: e.clientX * SCALE,
                 y: e.clientY * SCALE,
                 maxR: (58 + Math.random() * 26) * SCALE,
                 bornAt: performance.now(),
-                duration: 1050,
+                duration: 980,
+                isBurst: false,
               });
               if (clickRipples.length > MAX_RIPPLES) clickRipples.shift();
             },
             { passive: true }
           );
 
-          // Pause RAF completely when tab is hidden to save battery & CPU
           document.addEventListener('visibilitychange', () => {
             if (document.hidden) stopLoop();
             else startLoop();
@@ -6074,11 +7193,11 @@
           drops.push(createDrop(now, 0.25));
           drops.push(createDrop(now, 0.58));
           nextSpawnTime = now + 2600;
+          nextCraneSpawnAt = now + 3500;
           syncFloaterPool(true);
           lastFrameTime = now;
 
           if (MotionSystem.isReducedMotion()) {
-            // Render a single calm static Shui-Mo frame when reduced motion is preferred
             const inkRGB = [32, 29, 26];
             const mistRGB = [248, 241, 226];
             drawMountainsMistAndBoat(now, 0, inkRGB, mistRGB);
@@ -6087,7 +7206,7 @@
           }
         }
 
-        return { init, setMode };
+        return { init, setMode, triggerBurstRing };
       })();
 
       // ============================================================
@@ -7222,7 +8341,7 @@
 
         const isSong = state.mode === 'song';
 
-        // 1. Update pill slide + pure GPU opacity crossfade first
+        // 1. Update pill slide + pure GPU opacity crossfade (280-320ms, 60fps)
         document.body.setAttribute('data-mode', state.mode);
         dom.metaThemeColor.setAttribute('content', isSong ? '#f4efe2' : '#e8f0ea');
         ShuiMoBackground.setMode(state.mode);
@@ -7270,7 +8389,7 @@
       }
 
       // ============================================================
-      // 4. SCREEN 2: PRACTICE COUNT, QUICK-SELECT, ARTICLE RUBY PINYIN & TRANSLATION BOX
+      // 4. SCREEN 2: PRACTICE COUNT, QUICK-SELECT, SONG+ARTICLE RUBY PINYIN & TRANSLATION BOX
       // ============================================================
       function getWordPracticeCount(word) {
         const rec = state.practiceMap[word];
@@ -7341,33 +8460,99 @@
       function syncArticleViewControls(triggerTranslateIfVisible = false) {
         const isArticle = state.mode === 'article';
         if (dom.articleToolsGroup) {
-          dom.articleToolsGroup.classList.toggle('hidden', !isArticle);
+          dom.articleToolsGroup.classList.remove('hidden');
         }
 
-        const showPy = isArticle && state.articlePrefs.showPinyin;
-        const showTrans = isArticle && state.articlePrefs.showTrans;
+        const showPy = Boolean(state.articlePrefs.showPinyin);
+        const showTrans = isArticle && Boolean(state.articlePrefs.showTrans);
+        const wasTransHidden = dom.articleTransCard ? dom.articleTransCard.classList.contains('hidden') : true;
 
         if (dom.btnToggleArticlePinyin) {
-          dom.btnToggleArticlePinyin.classList.toggle('active', state.articlePrefs.showPinyin);
-          dom.btnToggleArticlePinyin.setAttribute('aria-pressed', String(state.articlePrefs.showPinyin));
+          dom.btnToggleArticlePinyin.classList.toggle('active', showPy);
+          dom.btnToggleArticlePinyin.setAttribute('aria-pressed', String(showPy));
         }
         if (dom.btnToggleArticleTrans) {
+          // Translation toggle & card remain strictly exclusive to Article Mode
+          dom.btnToggleArticleTrans.classList.toggle('hidden', !isArticle);
           dom.btnToggleArticleTrans.classList.toggle('active', state.articlePrefs.showTrans);
           dom.btnToggleArticleTrans.setAttribute('aria-pressed', String(state.articlePrefs.showTrans));
         }
 
-        dom.textMapContainer.classList.toggle('article-ruby-mode', isArticle);
-        dom.textMapContainer.classList.toggle('hide-article-pinyin', isArticle && !showPy);
+        // Per-character vertical Ruby Pinyin works in BOTH Song Mode & Article Mode
+        dom.textMapContainer.classList.add('ruby-mode');
+        dom.textMapContainer.classList.toggle('hide-article-pinyin', !showPy);
 
         if (dom.mapReadingLayout) {
           dom.mapReadingLayout.classList.toggle('with-trans', showTrans);
         }
         if (dom.articleTransCard) {
           dom.articleTransCard.classList.toggle('hidden', !showTrans);
+          if (showTrans && wasTransHidden && !MotionSystem.isReducedMotion()) {
+            if (dom.articleTransCard._transSpringTimer) {
+              clearTimeout(dom.articleTransCard._transSpringTimer);
+            }
+            dom.articleTransCard.classList.remove('trans-spring-open');
+            void dom.articleTransCard.offsetWidth;
+            dom.articleTransCard.classList.add('trans-spring-open');
+            dom.articleTransCard._transSpringTimer = setTimeout(() => {
+              dom.articleTransCard.classList.remove('trans-spring-open');
+              dom.articleTransCard._transSpringTimer = null;
+            }, 440);
+          }
+        }
+
+        if (showTrans && dom.articleTransBody && wasTransHidden) {
+          dom.articleTransBody.scrollTop = 0;
         }
 
         if (showTrans && triggerTranslateIfVisible) {
           renderAndTranslateArticleParagraphs();
+        }
+      }
+
+      // Attach closing Chinese punctuation directly to preceding Hanzi/HSK token so it never orphans at line start
+      const CLOSING_PUNCT_RE = /^([，。、？！：；”’》）】]+)/;
+      function attachClosingPunctuation(containerEl) {
+        if (!containerEl) return;
+        let node = containerEl.firstElementChild;
+        while (node) {
+          const next = node.nextElementSibling;
+          if (node.classList.contains('ruby-punct') && node.textContent) {
+            const match = node.textContent.match(CLOSING_PUNCT_RE);
+            const prev = node.previousElementSibling;
+            const canGlue =
+              match &&
+              prev &&
+              !prev.classList.contains('para-num') &&
+              (prev.classList.contains('ruby-char') ||
+                prev.classList.contains('hsk-token') ||
+                prev.classList.contains('no-break-punct'));
+            if (canGlue) {
+              const punctStr = match[1];
+              const restStr = node.textContent.slice(punctStr.length);
+              let gluedPunct = node;
+              if (restStr.length > 0) {
+                gluedPunct = document.createElement('span');
+                gluedPunct.className = 'ruby-punct';
+                gluedPunct.textContent = punctStr;
+                node.textContent = restStr;
+              }
+              if (prev.classList.contains('no-break-punct')) {
+                prev.appendChild(gluedPunct);
+              } else {
+                const wrap = document.createElement('span');
+                wrap.className = 'no-break-punct';
+                containerEl.insertBefore(wrap, prev);
+                wrap.appendChild(prev);
+                wrap.appendChild(gluedPunct);
+              }
+              if (restStr.length > 0) {
+                node = next;
+                continue;
+              }
+            }
+          }
+          node = next;
         }
       }
 
@@ -7496,6 +8681,7 @@
         const paragraphs = getArticleParagraphsList();
         const runId = ++state.articleTransRunId;
         dom.articleTransBody.innerHTML = '';
+        dom.articleTransBody.scrollTop = 0;
 
         if (paragraphs.length === 0) {
           dom.transProgressPill.textContent = '';
@@ -7520,6 +8706,8 @@
           paraEls.push(el);
         });
 
+        dom.articleTransBody.scrollTop = 0;
+
         if (pendingIndices.length === 0) {
           dom.transProgressPill.textContent = `${paragraphs.length} đoạn`;
           return;
@@ -7535,7 +8723,7 @@
         };
         updatePill();
 
-        // Throttled concurrency: 2 paragraphs per batch with ~150ms pacing
+        // Throttled concurrency: 2 paragraphs per batch with ~150ms pacing (never jumps scroll!)
         for (let i = 0; i < pendingIndices.length; i += 2) {
           if (runId !== state.articleTransRunId) return;
           const batch = pendingIndices.slice(i, i + 2);
@@ -7564,7 +8752,7 @@
       }
 
       let activeHoverParaIdx = null;
-      function setSyncedParaHighlight(paraIdx) {
+      function setSyncedParaHighlight(paraIdx, fromSource = 'text') {
         if (activeHoverParaIdx === paraIdx) return;
         if (activeHoverParaIdx !== null) {
           const prevNodes = dom.mapReadingLayout.querySelectorAll(`[data-para-index="${activeHoverParaIdx}"]`);
@@ -7574,11 +8762,33 @@
         if (paraIdx !== null) {
           const nextNodes = dom.mapReadingLayout.querySelectorAll(`[data-para-index="${paraIdx}"]`);
           nextNodes.forEach((n) => n.classList.add('para-sync-active'));
+
+          // Internal scroll-only inside .trans-body if matching translation para is obscured (NEVER scrollIntoView!)
+          if (
+            fromSource === 'text' &&
+            state.mode === 'article' &&
+            state.articlePrefs.showTrans &&
+            window.innerWidth >= 1024 &&
+            dom.articleTransBody
+          ) {
+            const transTarget = dom.articleTransBody.querySelector(`.trans-para[data-para-index="${paraIdx}"]`);
+            if (transTarget) {
+              const body = dom.articleTransBody;
+              const pTop = transTarget.offsetTop;
+              const pBottom = pTop + transTarget.offsetHeight;
+              const vTop = body.scrollTop;
+              const vBottom = vTop + body.clientHeight;
+              if (pTop < vTop + 6 || pBottom > vBottom - 6) {
+                body.scrollTo({ top: Math.max(0, pTop - 14), behavior: 'smooth' });
+              }
+            }
+          }
         }
       }
 
       function renderTextMap() {
         dom.textMapContainer.innerHTML = '';
+        if (dom.articleTransBody) dom.articleTransBody.scrollTop = 0;
         dom.mapSeal.textContent = state.mode === 'article' ? '文' : '乐';
         dom.mapTitleDisplay.textContent = state.currentTitle;
         dom.mapTitleDisplay.title = state.currentTitle;
@@ -7629,7 +8839,6 @@
           }
 
           if (isArticle) {
-            // Article Mode: Whole-paragraph contextual Pinyin via pinyin-pro + per-character vertical ruby pairs
             const curParaIdx = paraIdx++;
             p.className = 'text-map-line article-para';
             p.dataset.paraIndex = String(curParaIdx);
@@ -7638,64 +8847,42 @@
             numSpan.className = 'para-num';
             numSpan.textContent = String(curParaIdx + 1).padStart(2, '0');
             p.appendChild(numSpan);
-
-            const pyMap = computeContextualPinyinMap(rawLine);
-
-            tokens.forEach((tk) => {
-              if (tk.type === 'text') {
-                appendRubySegment(p, tk.text, tk.start || 0, pyMap);
-              } else {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `hsk-token lv-${tk.entry.level}`;
-                btn.dataset.word = tk.text;
-
-                const charsWrap = document.createElement('span');
-                charsWrap.className = 'token-chars';
-                appendRubySegment(charsWrap, tk.text, tk.start || 0, pyMap);
-                btn.appendChild(charsWrap);
-
-                applyTokenPracticeVisuals(btn, tk.text);
-
-                btn.addEventListener('click', (ev) => handleTokenInteraction(tk.text, ev.currentTarget));
-                btn.addEventListener('contextmenu', (ev) => {
-                  if (state.mapInteractMode === 'quick') {
-                    ev.preventDefault();
-                    openWordPopover(tk.text, ev.currentTarget);
-                  }
-                });
-                p.appendChild(btn);
-              }
-            });
           } else {
-            // Song Mode: Kept clean and untouched, enhanced with ×N practice badges & Quick-Select support
             p.className = 'text-map-line';
-            tokens.forEach((tk) => {
-              if (tk.type === 'text') {
-                p.appendChild(document.createTextNode(tk.text));
-              } else {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `hsk-token lv-${tk.entry.level}`;
-                btn.dataset.word = tk.text;
-
-                const txt = document.createElement('span');
-                txt.textContent = tk.text;
-                btn.appendChild(txt);
-
-                applyTokenPracticeVisuals(btn, tk.text);
-
-                btn.addEventListener('click', (ev) => handleTokenInteraction(tk.text, ev.currentTarget));
-                btn.addEventListener('contextmenu', (ev) => {
-                  if (state.mapInteractMode === 'quick') {
-                    ev.preventDefault();
-                    openWordPopover(tk.text, ev.currentTarget);
-                  }
-                });
-                p.appendChild(btn);
-              }
-            });
           }
+
+          // Compute contextual Pinyin per line/paragraph for BOTH Song Mode & Article Mode
+          const pyMap = computeContextualPinyinMap(rawLine);
+
+          tokens.forEach((tk) => {
+            if (tk.type === 'text') {
+              appendRubySegment(p, tk.text, tk.start || 0, pyMap);
+            } else {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `hsk-token lv-${tk.entry.level}`;
+              btn.dataset.word = tk.text;
+
+              const charsWrap = document.createElement('span');
+              charsWrap.className = 'token-chars';
+              appendRubySegment(charsWrap, tk.text, tk.start || 0, pyMap);
+              btn.appendChild(charsWrap);
+
+              applyTokenPracticeVisuals(btn, tk.text);
+
+              btn.addEventListener('click', (ev) => handleTokenInteraction(tk.text, ev.currentTarget));
+              btn.addEventListener('contextmenu', (ev) => {
+                if (state.mapInteractMode === 'quick') {
+                  ev.preventDefault();
+                  openWordPopover(tk.text, ev.currentTarget);
+                }
+              });
+              p.appendChild(btn);
+            }
+          });
+
+          // Anti-orphan closing punctuation pass (keeps ，。、？！：； attached to preceding char/token)
+          attachClosingPunctuation(p);
           frag.appendChild(p);
         });
 
@@ -8169,8 +9356,8 @@
         requestAnimationFrame(() => MotionSystem.updateStagePill(state.stage, false));
       }
 
-      // 6. Global cloze replacement with per-character Pinyin below non-blank Hanzi; blank Pinyin stays strictly hidden until hinted/completed!
-      function renderClozeContext(word, sentence, fullVi, revealBlankPinyin = false) {
+      // Stage 3 Cloze: hides blank Pinyin completely while writing; fills Hanzi + Pinyin in-place ONLY upon completion!
+      function renderClozeContext(word, sentence, fullVi, isCompleted = false) {
         state.stage3CurrentEx = { word, sentence: sentence || word, vi: fullVi || '' };
         dom.promptContextZh.innerHTML = '';
         if (dom.promptContextPy) dom.promptContextPy.textContent = '';
@@ -8189,28 +9376,22 @@
             const seg = text.slice(lastIndex, match.index);
             appendRubySegment(dom.promptContextZh, seg, lastIndex, pyMap);
           }
-          const blankWrap = document.createElement('span');
-          blankWrap.className = 'cloze-blank-wrap';
-          const blank = document.createElement('span');
-          blank.className = 'cloze-blank';
-          blank.textContent = '___'.repeat(Math.min(charLen, 2));
-          blankWrap.appendChild(blank);
 
-          if (revealBlankPinyin) {
-            const pyParts = [];
-            for (let k = 0; k < word.length; k++) {
-              const p = pyMap.get(match.index + k);
-              if (p) pyParts.push(p);
-            }
-            const blankPyText = pyParts.length > 0 ? pyParts.join(' ') : getFallbackPinyin(word);
-            if (blankPyText) {
-              const blankPy = document.createElement('span');
-              blankPy.className = 'cloze-blank-py';
-              blankPy.textContent = blankPyText;
-              blankWrap.appendChild(blankPy);
-            }
+          if (isCompleted) {
+            const filled = document.createElement('span');
+            filled.className = 'cloze-filled';
+            appendRubySegment(filled, word, match.index, pyMap);
+            dom.promptContextZh.appendChild(filled);
+          } else {
+            const blankWrap = document.createElement('span');
+            blankWrap.className = 'cloze-blank-wrap';
+            const blank = document.createElement('span');
+            blank.className = 'cloze-blank';
+            blank.textContent = '___'.repeat(Math.min(charLen, 2));
+            blankWrap.appendChild(blank);
+            dom.promptContextZh.appendChild(blankWrap);
           }
-          dom.promptContextZh.appendChild(blankWrap);
+
           lastIndex = match.index + match[0].length;
         }
         if (lastIndex < text.length) {
@@ -8218,28 +9399,35 @@
           appendRubySegment(dom.promptContextZh, tail, lastIndex, pyMap);
         }
         if (!matchedAny) {
-          const blankWrap = document.createElement('span');
-          blankWrap.className = 'cloze-blank-wrap';
-          const blank = document.createElement('span');
-          blank.className = 'cloze-blank';
-          blank.textContent = '___';
-          blankWrap.appendChild(blank);
-          if (revealBlankPinyin) {
-            const blankPyText = getFallbackPinyin(word);
-            if (blankPyText) {
-              const blankPy = document.createElement('span');
-              blankPy.className = 'cloze-blank-py';
-              blankPy.textContent = blankPyText;
-              blankWrap.appendChild(blankPy);
-            }
+          if (isCompleted) {
+            const filled = document.createElement('span');
+            filled.className = 'cloze-filled';
+            const fallbackMap = computeContextualPinyinMap(word);
+            appendRubySegment(filled, word, 0, fallbackMap);
+            dom.promptContextZh.appendChild(filled);
+          } else {
+            const blankWrap = document.createElement('span');
+            blankWrap.className = 'cloze-blank-wrap';
+            const blank = document.createElement('span');
+            blank.className = 'cloze-blank';
+            blank.textContent = '___';
+            blankWrap.appendChild(blank);
+            dom.promptContextZh.appendChild(blankWrap);
           }
-          dom.promptContextZh.appendChild(blankWrap);
         }
 
         dom.promptContextVi.textContent = fullVi || '';
       }
 
+      function clearPeekTimer() {
+        if (state.peekTimer) {
+          clearTimeout(state.peekTimer);
+          state.peekTimer = null;
+        }
+      }
+
       function cancelActiveWriters() {
+        clearPeekTimer();
         state.activeWriters.forEach((w) => {
           try { if (w && typeof w.cancelQuiz === 'function') w.cancelQuiz(); } catch (_) {}
         });
@@ -8253,18 +9441,25 @@
       }
 
       function updateStage3MistakeUI() {
-        if (state.stage !== 3 || state.charMistakesOnCurrentWord === 0) {
+        if (state.stage !== 3 || (state.charMistakesOnCurrentChar === 0 && !state.stage3CharOutlined)) {
           dom.mistakeCounterBadge.classList.add('hidden');
+          dom.mistakeCounterBadge.classList.remove('assist');
           return;
         }
-        dom.mistakeCounterBadge.textContent = state.stage3AutoRevealed
-          ? `错 ${state.charMistakesOnCurrentWord} 次 · Đã hiện đáp án & mẫu nét`
-          : `错 ${state.charMistakesOnCurrentWord} / 5`;
+        if (state.stage3CharOutlined) {
+          dom.mistakeCounterBadge.textContent = '已提示字形 · Đã hiện bóng mờ để bạn tô nhớ lại';
+          dom.mistakeCounterBadge.classList.add('assist');
+        } else {
+          dom.mistakeCounterBadge.textContent = `错 ${Math.min(state.charMistakesOnCurrentChar, 5)} / 5`;
+          dom.mistakeCounterBadge.classList.remove('assist');
+        }
         dom.mistakeCounterBadge.classList.remove('hidden');
       }
 
-      function revealStage3AutoAssist(item) {
-        if (state.stage3AutoRevealed) return;
+      // Triggered right at 5/5 mistakes on the active character in Stage 3 so user never gets stuck
+      function revealStage3CharOutlineAssist(item) {
+        clearPeekTimer();
+        state.stage3CharOutlined = true;
         state.stage3AutoRevealed = true;
         state.stage3HintShown = true;
 
@@ -8273,12 +9468,7 @@
         dom.promptRevealedHanzi.textContent = item.word;
         dom.promptRevealedHanzi.classList.remove('hidden');
         dom.btnStage3Hint.classList.add('hidden');
-        // Automatically unlock Stroke Demo button ONLY after >5 mistakes in Stage 3
         dom.btnDemoStroke.classList.remove('hidden');
-
-        if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
-          renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
-        }
 
         const activeWriter = state.activeWriters[state.charIdx];
         if (activeWriter && typeof activeWriter.showOutline === 'function') {
@@ -8287,11 +9477,60 @@
         updateStage3MistakeUI();
       }
 
+      // Stage 3 "偷看 Xem thoáng": flashes active character's outline for 1.8s without locking quiz
+      function peekCurrentCharacter() {
+        if (state.stage !== 3) return;
+        const idx = state.charIdx;
+        const writer = state.activeWriters[idx];
+        if (!writer || typeof writer.showOutline !== 'function') return;
+
+        clearPeekTimer();
+        writer.showOutline();
+        state.peekTimer = setTimeout(() => {
+          state.peekTimer = null;
+          if (
+            state.stage === 3 &&
+            !state.stage3CharOutlined &&
+            state.activeWriters[state.charIdx] === writer &&
+            typeof writer.hideOutline === 'function'
+          ) {
+            try { writer.hideOutline(); } catch (_) {}
+          }
+        }, 1800);
+      }
+
+      // Stage 3 "跳过 Bỏ qua": skips current word cleanly WITHOUT incrementing practiceCount
+      function skipCurrentWord() {
+        if (state.stage !== 3) return;
+        const item = state.practiceQueue[state.wordIdx];
+        if (!item) return;
+
+        clearPeekTimer();
+        cancelActiveWriters();
+        stopTts();
+        showStageBanner(`已跳过「${item.word}」`, 'Đã bỏ qua từ này (không cộng lượt luyện)', 2000);
+
+        const isLastWordInStage = state.wordIdx >= state.practiceQueue.length - 1;
+        if (!isLastWordInStage) {
+          state.wordIdx += 1;
+          renderCurrentPracticeWord();
+        } else {
+          showPracticeSummary();
+        }
+      }
+
       function activateCharacterQuiz(cIndex, startStrokeNum = 0) {
         const item = state.practiceQueue[state.wordIdx];
         if (!item) return;
 
+        clearPeekTimer();
         state.charIdx = cIndex;
+        if (startStrokeNum === 0) {
+          state.charMistakesOnCurrentChar = 0;
+          state.stage3CharOutlined = false;
+          updateStage3MistakeUI();
+        }
+
         state.activeBoxEls.forEach((box, idx) => {
           box.classList.toggle('active', idx === cIndex);
           box.classList.toggle('pending', idx > cIndex);
@@ -8303,7 +9542,7 @@
         const handLayer = state.activeHandLayers[cIndex]; // null in Stage 1; active in Stage 2 & 3
         if (!writer) return;
 
-        if (state.stage === 3 && state.stage3AutoRevealed && typeof writer.showOutline === 'function') {
+        if (state.stage === 3 && state.stage3CharOutlined && typeof writer.showOutline === 'function') {
           writer.showOutline();
         }
 
@@ -8328,9 +9567,11 @@
 
             if (state.stage === 3) {
               state.charMistakesOnCurrentWord += 1;
-              updateStage3MistakeUI();
-              if (state.charMistakesOnCurrentWord > 5) {
-                revealStage3AutoAssist(item);
+              state.charMistakesOnCurrentChar += 1;
+              if (state.charMistakesOnCurrentChar >= 5) {
+                revealStage3CharOutlineAssist(item);
+              } else {
+                updateStage3MistakeUI();
               }
             }
           },
@@ -8342,6 +9583,7 @@
             }
           },
           onComplete() {
+            clearPeekTimer();
             boxEl.classList.remove('active', 'shake');
             boxEl.classList.add('completed');
 
@@ -8366,15 +9608,19 @@
       }
 
       function handleWordCompleted(item) {
+        clearPeekTimer();
         SoundFX.playWordSuccess();
+        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3);
 
         if (state.stage === 3) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
+            // Fill completed Hanzi + matching contextual Pinyin into the cloze slot!
             renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
           }
-          // Auto-increment practice count (+1) upon completing the final stage of this word
+          // Auto-increment practice count (+1) upon completing Stage 3 of this word
+          state.stage3CompletedWords.push(item);
           incrementWordPracticeCount(item.word, item.level);
         }
 
@@ -8396,7 +9642,7 @@
           } else {
             showPracticeSummary();
           }
-        }, 720);
+        }, 860);
       }
 
       async function renderCurrentPracticeWord() {
@@ -8405,12 +9651,15 @@
 
         cancelActiveWriters();
         stopTts();
+        if (dom.stampOverlay) dom.stampOverlay.innerHTML = '';
         updateStageHeaderUI();
 
         state.charIdx = 0;
         state.stage3HintShown = false;
         state.stage3AutoRevealed = false;
         state.charMistakesOnCurrentWord = 0;
+        state.charMistakesOnCurrentChar = 0;
+        state.stage3CharOutlined = false;
 
         const chars = Array.from(item.word);
         dom.promptHskBadge.textContent = `HSK ${item.level}`;
@@ -8440,32 +9689,37 @@
           dom.promptContextWrap.classList.add('hidden');
           dom.btnDemoStroke.classList.remove('hidden');
           dom.btnStage3Hint.classList.add('hidden');
+          dom.btnStage3Peek.classList.add('hidden');
+          dom.btnStage3Skip.classList.add('hidden');
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow, dom.promptMeaning]);
         } else if (state.stage === 2) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.promptContextWrap.classList.add('hidden');
           dom.btnDemoStroke.classList.remove('hidden');
-          // Explicitly hide Pinyin hint button in Stage 2 (Pinyin is already shown!)
           dom.btnStage3Hint.classList.add('hidden');
+          dom.btnStage3Peek.classList.add('hidden');
+          dom.btnStage3Skip.classList.add('hidden');
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow, dom.promptMeaning]);
         } else {
-          // Stage 3: Hide Pinyin, hide Demo Stroke initially, show Cloze + Full Vietnamese Sentence from GitHub JSON
+          // Stage 3: Hide Pinyin & Demo Stroke initially; show Hint, Peek (1.8s), and Skip
           dom.promptPinyin.textContent = '';
           dom.promptPinyinRow.style.display = 'none';
           dom.promptContextWrap.classList.remove('hidden');
           dom.btnDemoStroke.classList.add('hidden');
           dom.btnStage3Hint.classList.remove('hidden');
+          dom.btnStage3Peek.classList.remove('hidden');
+          dom.btnStage3Skip.classList.remove('hidden');
 
           const staticRec = state.staticDataMap.get(item.word);
           if (staticRec && staticRec.ex && staticRec.ex.includes(item.word)) {
-            renderClozeContext(item.word, staticRec.ex, staticRec.exVi || staticRec.vi || '');
+            renderClozeContext(item.word, staticRec.ex, staticRec.exVi || staticRec.vi || '', false);
           } else {
-            renderClozeContext(item.word, item.context || item.word, 'Đang dịch câu ví dụ…');
+            renderClozeContext(item.word, item.context || item.word, 'Đang dịch câu ví dụ…', false);
             resolveExampleForStage3(item).then((ex) => {
               const cur = state.practiceQueue[state.wordIdx];
               if (cur && cur.word === item.word && state.stage === 3) {
-                renderClozeContext(item.word, ex.sentence, ex.vi);
+                renderClozeContext(item.word, ex.sentence, ex.vi, false);
               }
             });
           }
@@ -8511,12 +9765,21 @@
           const targetEl = box.querySelector('.writer-target');
           const statusEl = box.querySelector('.writer-box-status');
 
-          // Block touch scroll strictly inside the writing box
-          const blockTouch = (ev) => {
+          // Block touch scroll strictly inside the writing box & pause bg canvas during finger strokes
+          const blockTouchStart = (ev) => {
+            if (ev.cancelable) ev.preventDefault();
+            state.isPointerWriting = true;
+          };
+          const blockTouchMove = (ev) => {
             if (ev.cancelable) ev.preventDefault();
           };
-          box.addEventListener('touchstart', blockTouch, { passive: false });
-          box.addEventListener('touchmove', blockTouch, { passive: false });
+          const releaseTouch = () => {
+            state.isPointerWriting = false;
+          };
+          box.addEventListener('touchstart', blockTouchStart, { passive: false });
+          box.addEventListener('touchmove', blockTouchMove, { passive: false });
+          box.addEventListener('touchend', releaseTouch, { passive: true });
+          box.addEventListener('touchcancel', releaseTouch, { passive: true });
 
           dom.writerStage.appendChild(box);
           state.activeBoxEls.push(box);
@@ -8571,6 +9834,7 @@
         const handLayer = state.activeHandLayers[idx];
         if (!writer) return;
 
+        clearPeekTimer();
         if (typeof writer.cancelQuiz === 'function') writer.cancelQuiz();
 
         if (state.stage >= 2 && handLayer) {
@@ -8612,11 +9876,12 @@
         const totalAttempts = state.totalStrokesCorrect + state.totalStrokesMistakes;
         const acc = totalAttempts > 0 ? Math.round((state.totalStrokesCorrect / totalAttempts) * 100) : 100;
 
-        dom.summaryMasteredCount.textContent = String(state.practiceQueue.length);
+        dom.summaryMasteredCount.textContent = String(state.stage3CompletedWords.length);
         dom.summaryAccuracy.textContent = `${acc}%`;
 
         dom.summaryWordList.innerHTML = '';
-        state.practiceQueue.forEach((item) => {
+        const listToShow = state.stage3CompletedWords.length > 0 ? state.stage3CompletedWords : state.practiceQueue;
+        listToShow.forEach((item) => {
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'summary-word-chip';
@@ -8645,6 +9910,7 @@
         if (queue.length === 0) return;
 
         state.practiceQueue = queue;
+        state.stage3CompletedWords = [];
         state.stage = 1;
         state.wordIdx = 0;
         state.charIdx = 0;
@@ -9185,7 +10451,7 @@
         dom.btnMapModeLookup.addEventListener('click', () => setMapInteractMode('lookup'));
         dom.btnMapModeQuick.addEventListener('click', () => setMapInteractMode('quick'));
 
-        // Article-Mode-Only toggles (拼音 Pinyin & 译文 Bản dịch, persisted in localStorage)
+        // Pinyin toggle (Both Song & Article Modes) + Translation toggle (Article Mode Only), persisted in localStorage
         dom.btnToggleArticlePinyin.addEventListener('click', () => {
           state.articlePrefs.showPinyin = !state.articlePrefs.showPinyin;
           persistArticlePrefs();
@@ -9203,7 +10469,10 @@
           (e) => {
             if (state.mode !== 'article' || !MotionSystem.isDesktopRichMotion() || e.pointerType !== 'mouse') return;
             const para = e.target && e.target.closest ? e.target.closest('[data-para-index]') : null;
-            if (para) setSyncedParaHighlight(para.dataset.paraIndex);
+            if (para) {
+              const fromSource = e.target.closest('#text-map-container') ? 'text' : 'trans';
+              setSyncedParaHighlight(para.dataset.paraIndex, fromSource);
+            }
           },
           { passive: true }
         );
@@ -9285,9 +10554,7 @@
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.btnStage3Hint.classList.add('hidden');
-          if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
-            renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
-          }
+          // Keep cloze blank completely free of redundant Pinyin underneath while still writing
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow]);
         });
 
@@ -9296,10 +10563,26 @@
           const writer = state.activeWriters[idx];
           const handLayer = state.activeHandLayers[idx];
           if (!writer) return;
+          clearPeekTimer();
           if (typeof writer.cancelQuiz === 'function') writer.cancelQuiz();
           if (handLayer) handLayer.clear();
           activateCharacterQuiz(idx, 0);
         });
+
+        dom.btnStage3Peek.addEventListener('click', peekCurrentCharacter);
+        dom.btnStage3Skip.addEventListener('click', skipCurrentWord);
+
+        // Ink ripple feedback at exact click coordinate for primary buttons & HSK word tokens
+        document.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (e.button && e.button !== 0) return;
+            const target = e.target && e.target.closest ? e.target.closest('.btn-primary, .btn-start, .hsk-token') : null;
+            if (!target || target.disabled) return;
+            MotionSystem.spawnClickInkRipple(e.clientX, e.clientY);
+          },
+          { passive: true }
+        );
 
         // Responsive resize for both HanziWriter & dual-layer real hand canvas
         let resizeWriterTimer = null;
@@ -9401,6 +10684,7 @@
       updateLoopModeUI();
       updateContentCounter();
       MotionSystem.init();
+      AccessGate.init();
       IntroController.init();
       ShuiMoBackground.init();
       setMode('song', false);
