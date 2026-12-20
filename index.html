@@ -1724,6 +1724,97 @@
       flex-wrap: wrap;
     }
 
+    /* Screen 2 Toolbar Controls Row: Quick-Select Segmented Toggle + Article Mode Toggles */
+    .map-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .map-interact-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.08);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      gap: 2px;
+    }
+
+    .map-interact-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+    }
+
+    .map-interact-btn .zh-main { font-size: 0.98rem; }
+    .map-interact-btn .vi-sub { font-size: 0.82em; }
+
+    .map-interact-btn.active {
+      background: var(--ink-deep);
+      color: #faf5e8;
+      box-shadow: 0 2px 8px rgba(26, 23, 20, 0.18);
+    }
+
+    body[data-mode="article"] .map-interact-btn.active {
+      background: #214536;
+    }
+
+    .article-tools-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .article-tools-group.hidden { display: none; }
+
+    .article-tool-btn {
+      border: 1.4px solid rgba(33, 69, 54, 0.24);
+      background: rgba(255, 253, 248, 0.78);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    }
+
+    .article-tool-btn .zh-main { font-size: 0.98rem; }
+
+    .article-tool-btn.active {
+      background: rgba(33, 69, 54, 0.13);
+      border-color: #214536;
+      color: #1a3d2f;
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .map-interact-btn:not(.active):hover {
+        color: var(--ink-deep);
+        background: rgba(45, 38, 30, 0.06);
+      }
+      .article-tool-btn:not(.active):hover {
+        border-color: #214536;
+        color: #1a3d2f;
+      }
+    }
+
     .map-hint-row {
       display: flex;
       align-items: center;
@@ -1742,6 +1833,14 @@
       font-style: italic;
     }
 
+    /* Reading Layout: Single Column (Song / Article without Translation) or 2-Col Split (Article + Translation on Desktop) */
+    .map-reading-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
     /* Let Text Map scroll naturally with the main page scrollbar (no double scroll trap!) */
     .text-map-card {
       background: var(--paper-card);
@@ -1756,6 +1855,206 @@
       contain: layout style;
     }
 
+    /* Article Mode Paragraph + Ruby Pinyin Styling (Song Mode untouched!) */
+    .text-map-card.article-ruby-mode {
+      line-height: 1.5;
+    }
+
+    .article-para {
+      position: relative;
+      margin: 0 0 18px;
+      padding: 8px 10px 8px 34px;
+      border-radius: var(--radius-sm);
+      border-left: 2.5px solid transparent;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .article-para:last-child { margin-bottom: 0; }
+
+    .article-para.para-sync-active {
+      background: rgba(35, 110, 86, 0.09);
+      border-left-color: #236e56;
+    }
+
+    .para-num {
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      opacity: 0.62;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .ruby-char {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: top;
+      margin: 7px 1.5px 9px;
+      line-height: 1.15;
+    }
+
+    .ruby-hz {
+      font-family: var(--font-hanzi);
+      line-height: 1.18;
+    }
+
+    .ruby-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--ink-body);
+      opacity: 0.65;
+      line-height: 1.15;
+      margin-top: 2px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ruby-punct {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: top;
+      margin: 7px 0.5px 9px;
+      line-height: 1.18;
+      font-family: var(--font-hanzi), var(--font-ui);
+    }
+
+    /* Instant Pinyin toggle in Article Mode without DOM rebuild */
+    .text-map-card.hide-article-pinyin .ruby-py {
+      display: none;
+    }
+
+    .text-map-card.hide-article-pinyin .ruby-char,
+    .text-map-card.hide-article-pinyin .ruby-punct {
+      margin-top: 4px;
+      margin-bottom: 5px;
+    }
+
+    .text-map-card.article-ruby-mode .hsk-token {
+      vertical-align: top;
+      align-items: flex-start;
+      padding: 2px 6px 3px;
+      margin: 5px 3px 7px;
+      line-height: 1.15;
+    }
+
+    .text-map-card.article-ruby-mode .hsk-token .ruby-char {
+      margin: 0 1px;
+    }
+
+    .token-chars {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 1px;
+    }
+
+    /* Separate Vietnamese Translation Box (Article Mode Only) */
+    .article-trans-card {
+      background: var(--paper-card);
+      border: 1px solid rgba(33, 69, 54, 0.22);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px 20px;
+      contain: layout style;
+    }
+
+    .article-trans-card.hidden { display: none; }
+
+    .trans-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--ink-deep);
+      font-size: 1.02rem;
+    }
+
+    .trans-progress-pill {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .article-trans-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trans-para {
+      position: relative;
+      padding: 8px 10px 8px 34px;
+      border-radius: var(--radius-sm);
+      border-left: 2.5px solid rgba(33, 69, 54, 0.22);
+      background: rgba(255, 253, 248, 0.56);
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink-body);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .trans-para.para-sync-active {
+      background: rgba(35, 110, 86, 0.12);
+      border-left-color: #236e56;
+    }
+
+    .trans-para-num {
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      opacity: 0.72;
+      user-select: none;
+    }
+
+    .trans-para-loading {
+      color: var(--ink-soft);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .trans-para-error {
+      color: var(--cinnabar);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-trans-retry {
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(181, 56, 42, 0.4);
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     /* Sticky Bottom Action Bar for Mobile 1-Handed UX (hidden on desktop) */
     .map-mobile-bar {
       display: none;
@@ -1766,7 +2065,7 @@
       word-break: break-word;
     }
 
-    body[data-mode="article"] .text-map-line {
+    body[data-mode="article"] .text-map-line:not(.article-para) {
       margin-bottom: 16px;
       text-indent: 1.5em;
     }
@@ -1782,7 +2081,7 @@
       font-size: inherit;
       line-height: 1.3;
       padding: 1px 7px 2px;
-      margin: 0 2px;
+      margin: 4px 3px 2px;
       border-radius: 6px;
       border: 1.5px solid transparent;
       cursor: pointer;
@@ -1790,7 +2089,8 @@
       transition:
         transform 240ms var(--ease-spring),
         opacity var(--t-fast),
-        border-color var(--t-fast);
+        border-color var(--t-fast),
+        background-color var(--t-fast);
     }
 
     /* Calligraphic brush underline drawing left-to-right on hover */
@@ -1821,16 +2121,73 @@
     .hsk-token:not(.selected) {
       border-style: dashed;
       border-color: rgba(45, 38, 30, 0.24);
-      opacity: 0.72;
+      opacity: 0.74;
     }
 
-    .hsk-token.mastered {
-      opacity: 0.48;
-      background: rgba(35, 110, 86, 0.08);
+    /* Practice Count Tiered Shading (1-2 times: light jade; >=3 times: deep jade) */
+    .hsk-token.practiced-mid {
+      background: rgba(35, 110, 86, 0.15);
+      border-color: rgba(35, 110, 86, 0.44);
+      color: #1f5c47;
     }
 
-    .hsk-token.mastered.selected {
+    .hsk-token.practiced-mid:not(.selected) {
+      opacity: 0.84;
+    }
+
+    .hsk-token.practiced-high {
+      background: rgba(25, 96, 72, 0.25);
+      border-color: #1b6149;
+      color: #144736;
+    }
+
+    .hsk-token.practiced-high:not(.selected) {
       opacity: 0.9;
+    }
+
+    .hsk-token.selected.practiced-mid,
+    .hsk-token.selected.practiced-high {
+      border-style: solid;
+      border-color: #185741;
+      box-shadow: 0 2px 7px rgba(24, 87, 65, 0.2);
+      opacity: 1;
+    }
+
+    /* Compact Top-Right ×N Practice Count Badge */
+    .token-count-badge {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      z-index: 2;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      padding: 2px 4.5px;
+      border-radius: 999px;
+      background: #e4f2ec;
+      color: #1e624b;
+      border: 1px solid rgba(30, 98, 75, 0.42);
+      box-shadow: 0 1px 3px rgba(22, 46, 36, 0.14);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .hsk-token.practiced-high .token-count-badge {
+      background: #1b6149;
+      color: #faf5e8;
+      border-color: #144736;
+    }
+
+    @keyframes quickPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.09); }
+      100% { transform: scale(1); }
+    }
+
+    .hsk-token.quick-pop {
+      animation: quickPop 240ms var(--ease-spring);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1844,20 +2201,24 @@
       }
     }
 
-    .token-check {
-      width: 14px;
-      height: 14px;
-      color: var(--jade);
-      flex-shrink: 0;
-      align-self: center;
-    }
-
     .empty-map-notice {
       text-align: center;
-      padding: 36px 16px;
+      padding: 28px 16px;
       font-family: var(--font-ui);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
+    }
+
+    .empty-map-banner {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px dashed rgba(45, 38, 30, 0.22);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      text-align: center;
     }
 
     /* ============================================================
@@ -1875,8 +2236,8 @@
     .word-popover {
       position: fixed;
       z-index: 65;
-      min-width: 320px;
-      width: min(376px, 92vw);
+      min-width: 332px;
+      width: min(392px, 92vw);
       background: #fcf8ee;
       border: 1.5px solid rgba(45, 38, 30, 0.3);
       border-radius: var(--radius-md);
@@ -1961,7 +2322,7 @@
     }
 
     .pop-meaning-vi {
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       font-size: 0.96rem;
       font-weight: 500;
       color: var(--ink-deep);
@@ -1969,9 +2330,8 @@
     }
 
     .pop-meaning-en {
-      margin: 0 0 14px;
-      font-size: 0.82rem;
-      font-style: italic;
+      margin: 0 0 12px;
+      font-size: 0.84rem;
       color: var(--ink-muted);
       line-height: 1.45;
     }
@@ -1979,6 +2339,34 @@
     .pop-meaning-en:empty {
       display: none;
       margin: 0;
+    }
+
+    .pop-ex-ruby {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      row-gap: 4px;
+      column-gap: 1px;
+      font-family: var(--font-hanzi);
+      font-size: 1.06rem;
+      color: var(--ink-deep);
+      margin-bottom: 3px;
+    }
+
+    .pop-ex-ruby .ruby-char,
+    .pop-ex-ruby .ruby-punct {
+      margin: 1px 1px 2px;
+    }
+
+    .pop-ex-ruby .ruby-py {
+      font-size: 0.66rem;
+    }
+
+    .pop-ex-vi {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-muted);
     }
 
     .pop-footer {
@@ -1991,11 +2379,95 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .pop-footer .btn {
+    /* Practice Count Stepper inside Popover (- [已练 N 次] +) */
+    .pop-count-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 4px;
+      border-radius: var(--radius-sm);
+      border: 1.4px solid rgba(45, 38, 30, 0.22);
+      background: rgba(255, 253, 248, 0.88);
       flex: 1 1 auto;
-      font-size: 0.86rem;
-      padding: 8px 12px;
+      justify-content: space-between;
+      min-height: 40px;
+    }
+
+    .pop-count-stepper.practiced {
+      border-color: rgba(35, 110, 86, 0.45);
+      background: rgba(35, 110, 86, 0.08);
+    }
+
+    .pop-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(45, 38, 30, 0.18);
+      background: #fdfbf3;
+      color: var(--ink-deep);
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    }
+
+    .pop-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pop-step-btn:hover:not(:disabled) {
+        border-color: var(--ink-deep);
+        background: rgba(45, 38, 30, 0.08);
+      }
+    }
+
+    .pop-count-label {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.35em;
+      padding: 0 6px;
+      font-size: 0.84rem;
+      color: var(--ink-deep);
       white-space: nowrap;
+    }
+
+    .pop-count-stepper.practiced .pop-count-label .zh-main {
+      color: var(--jade);
+    }
+
+    .pop-footer > .btn {
+      flex: 0 1 auto;
+      font-size: 0.86rem;
+      padding: 8px 13px;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .prog-summary-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.45em;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--jade-soft);
+      border: 1px solid rgba(35, 110, 86, 0.28);
+      color: var(--jade);
+      font-size: 0.94rem;
+    }
+
+    .prog-summary-banner .zh-main {
+      font-size: 1.06rem;
     }
 
     /* ============================================================
@@ -2170,8 +2642,23 @@
       font-family: var(--font-hanzi);
       font-size: clamp(1.32rem, 3.4vw, 1.74rem);
       color: var(--ink-deep);
-      line-height: 1.5;
+      line-height: 1.35;
       word-break: break-word;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      row-gap: 6px;
+      column-gap: 1px;
+    }
+
+    .prompt-context-zh .ruby-char,
+    .prompt-context-zh .ruby-punct {
+      margin: 2px 1.5px;
+    }
+
+    .prompt-context-zh .ruby-py {
+      font-size: 0.72rem;
     }
 
     .prompt-context-py {
@@ -2193,10 +2680,17 @@
       word-break: break-word;
     }
 
+    .cloze-blank-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: top;
+      margin: 2px 4px;
+    }
+
     .cloze-blank {
       display: inline-block;
-      min-width: 2.4em;
-      margin: 0 5px;
+      min-width: 2.3em;
       padding: 0 7px;
       border-bottom: 2px solid var(--cinnabar);
       color: var(--cinnabar);
@@ -2204,7 +2698,16 @@
       font-size: 0.72em;
       font-weight: 600;
       letter-spacing: 0.06em;
-      vertical-align: baseline;
+      line-height: 1.38;
+    }
+
+    .cloze-blank-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.72rem;
+      color: var(--cinnabar);
+      line-height: 1.15;
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
     .prompt-actions-row {
@@ -2704,8 +3207,22 @@
       }
 
       .workspace-screen {
-        max-width: 1160px;
+        max-width: 1200px;
         padding: 20px 28px 52px;
+      }
+
+      .map-reading-layout.with-trans {
+        grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .article-trans-card {
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: 22px 24px 24px;
       }
 
       .text-map-card {
@@ -2714,9 +3231,19 @@
         line-height: 2.38;
       }
 
+      .text-map-card.article-ruby-mode {
+        padding: 26px 28px;
+        font-size: clamp(23px, 1.9vw, 27px);
+        line-height: 1.5;
+      }
+
+      .text-map-card.article-ruby-mode .ruby-py {
+        font-size: 0.74rem;
+      }
+
       .hsk-token {
         padding: 2px 8px 3px;
-        margin: 0 2.5px;
+        margin: 4px 3px 2px;
       }
 
       .map-toolbar {
@@ -2964,6 +3491,37 @@
         gap: 6px;
       }
 
+      .map-controls-row {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .map-interact-toggle {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .map-interact-btn {
+        flex: 1;
+        justify-content: center;
+        min-height: 36px;
+        padding: 6px 8px;
+        font-size: 0.78rem;
+      }
+
+      .article-tools-group {
+        width: 100%;
+      }
+
+      .article-tool-btn {
+        flex: 1;
+        justify-content: center;
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+
       .map-actions {
         width: 100%;
       }
@@ -2979,11 +3537,55 @@
         display: none;
       }
 
+      .map-reading-layout,
+      .map-reading-layout.with-trans {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
       .text-map-card {
         padding: 18px 14px;
         font-size: 1.32rem;
         line-height: 2.28;
-        margin-bottom: 12px;
+      }
+
+      .text-map-card.article-ruby-mode {
+        padding: 14px 10px;
+        font-size: 1.24rem;
+        line-height: 1.45;
+      }
+
+      .article-para {
+        padding: 6px 6px 6px 26px;
+        margin-bottom: 14px;
+      }
+
+      .para-num {
+        left: 3px;
+        top: 10px;
+        font-size: 0.68rem;
+      }
+
+      .ruby-py {
+        font-size: 0.68rem;
+      }
+
+      .article-trans-card {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding: 14px 13px 16px;
+      }
+
+      .trans-para {
+        padding: 7px 8px 7px 28px;
+        font-size: 0.9rem;
+      }
+
+      .trans-para-num {
+        left: 6px;
+        top: 9px;
       }
 
       .map-mobile-bar {
@@ -3056,8 +3658,18 @@
         transform: translate3d(0, 0, 0);
       }
 
-      .pop-footer .btn {
+      .pop-count-stepper {
         min-height: 44px;
+      }
+
+      .pop-step-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .pop-footer > .btn {
+        min-height: 44px;
+        flex: 1 1 auto;
       }
 
       /* Screen 3: Single-row Stepper + Compact Prompt + Centered Touch Writing Boxes */
@@ -3653,11 +4265,33 @@
           </span>
         </div>
 
+        <div class="map-controls-row">
+          <!-- Lookup vs Quick-Select Segmented Toggle -->
+          <div class="map-interact-toggle" role="group" aria-label="Chế độ tương tác từ">
+            <button type="button" id="btn-map-mode-lookup" class="map-interact-btn active" aria-pressed="true">
+              <span class="bi-nowrap"><span class="zh-main">查词</span><span class="vi-sub">Xem nghĩa</span></span>
+            </button>
+            <button type="button" id="btn-map-mode-quick" class="map-interact-btn" aria-pressed="false">
+              <span class="bi-nowrap"><span class="zh-main">快选</span><span class="vi-sub">Chọn nhanh</span></span>
+            </button>
+          </div>
+
+          <!-- Article-Mode-Only Pinyin & Translation Toggles (hidden in Song Mode) -->
+          <div id="article-tools-group" class="article-tools-group hidden" role="group" aria-label="Tùy chọn hiển thị văn bản">
+            <button type="button" id="btn-toggle-article-pinyin" class="article-tool-btn active" aria-pressed="true">
+              <span class="bi-nowrap"><span class="zh-main">拼音</span><span class="vi-sub">Pinyin</span></span>
+            </button>
+            <button type="button" id="btn-toggle-article-trans" class="article-tool-btn active" aria-pressed="true">
+              <span class="bi-nowrap"><span class="zh-main">译文</span><span class="vi-sub">Bản dịch</span></span>
+            </button>
+          </div>
+        </div>
+
         <div class="map-actions">
           <button type="button" id="btn-select-unmastered" class="btn btn-secondary">
             <span class="bi-nowrap">
-              <span class="zh-main">全选未掌握</span>
-              <span class="vi-sub">Chọn từ chưa thuộc</span>
+              <span class="zh-main">全选未练</span>
+              <span class="vi-sub">Chọn từ chưa luyện</span>
             </span>
           </button>
           <button type="button" id="btn-deselect-all" class="btn btn-secondary">
@@ -3676,14 +4310,28 @@
       </div>
 
       <div class="map-hint-row stagger-item">
-        <span class="bi-inline">
-          <span class="zh-main">点击高亮词语查看释义、标记掌握或增删练习词表</span>
-          <span class="vi-sub">Bấm vào từng từ để xem nghĩa, đổi trạng thái Đã thuộc/Chưa thuộc &amp; chọn luyện viết</span>
+        <span id="map-hint-text" class="bi-inline">
+          <span class="zh-main">点击高亮词语查看释义、记录练习次数或增删练习词表</span>
+          <span class="vi-sub">Bấm vào từ để xem nghĩa, chỉnh số lượt luyện &amp; chọn luyện viết</span>
         </span>
         <span id="vi-prefetch-status" class="vi-prefetch-status"></span>
       </div>
 
-      <article id="text-map-container" class="text-map-card ink-box stagger-item" aria-label="Văn bản đánh dấu từ HSK 3.0"></article>
+      <div id="map-reading-layout" class="map-reading-layout">
+        <article id="text-map-container" class="text-map-card ink-box stagger-item" aria-label="Văn bản đánh dấu từ HSK 3.0"></article>
+
+        <!-- Separate Paragraph-by-Paragraph Vietnamese Translation Card (Article Mode Only) -->
+        <aside id="article-trans-card" class="article-trans-card ink-box hidden" aria-label="Bản dịch tiếng Việt theo đoạn">
+          <div class="trans-card-head">
+            <span class="bi-inline">
+              <span class="zh-main">文章译文</span>
+              <span class="vi-sub">Bản dịch tiếng Việt</span>
+            </span>
+            <span id="trans-progress-pill" class="trans-progress-pill"></span>
+          </div>
+          <div id="article-trans-body" class="article-trans-body"></div>
+        </aside>
+      </div>
 
       <!-- Mobile Sticky Bottom Action Bar (1-handed UX on <= 768px) -->
       <div id="map-mobile-bar" class="map-mobile-bar" aria-label="Thanh bắt đầu luyện viết nhanh">
@@ -3914,11 +4562,18 @@
     </div>
     <p id="pop-pinyin" class="pop-pinyin"></p>
     <p id="pop-meaning-vi" class="pop-meaning-vi"></p>
-    <p id="pop-meaning-en" class="pop-meaning-en"></p>
+    <div id="pop-meaning-en" class="pop-meaning-en"></div>
     <div class="pop-footer">
-      <!-- Explicit Red (未掌握 Chưa thuộc) vs Green (✓ 已掌握 Đã thuộc) toggle -->
-      <button type="button" id="btn-pop-mastered" class="btn btn-status-unmastered"></button>
-      <!-- Practice queue toggle -->
+      <!-- Practice Count Stepper (- / 已练 N 次 / +) -->
+      <div id="pop-count-stepper" class="pop-count-stepper" role="group" aria-label="Điều chỉnh số lượt luyện">
+        <button type="button" id="btn-pop-count-dec" class="pop-step-btn" title="Giảm 1 lượt" aria-label="Giảm 1 lượt luyện">−</button>
+        <span id="pop-count-label" class="pop-count-label">
+          <span class="zh-main">未练习</span>
+          <span class="vi-sub">Chưa luyện</span>
+        </span>
+        <button type="button" id="btn-pop-count-inc" class="pop-step-btn" title="Tăng 1 lượt" aria-label="Tăng 1 lượt luyện">+</button>
+      </div>
+      <!-- Practice queue toggle (kept intact!) -->
       <button type="button" id="btn-pop-toggle" class="btn btn-primary"></button>
     </div>
   </div>
@@ -3944,8 +4599,12 @@
       <div class="modal-section">
         <h3 class="modal-sec-title">
           <span class="zh-main">学习统计</span>
-          <span class="vi-sub">Thống kê từ đã thuộc (HSK 3.0)</span>
+          <span class="vi-sub">Thống kê từ đã luyện &amp; số lượt (HSK 3.0)</span>
         </h3>
+        <div id="prog-summary-banner" class="prog-summary-banner">
+          <span class="zh-main">已练 0 词 · 共 0 次</span>
+          <span class="vi-sub">0 từ · 0 lượt</span>
+        </div>
         <div class="level-progress-list">
           <div class="lv-prog-row">
             <div class="lv-prog-head"><span class="hsk-badge lv-1">HSK 1</span><span id="prog-text-1">0 / 506</span></div>
@@ -4044,7 +4703,7 @@
         </div>
 
         <div id="reset-confirm-box" class="reset-confirm-box hidden">
-          <span>Bạn chắc chắn muốn xóa toàn bộ tiến độ từ đã thuộc trên máy này?</span>
+          <span>Bạn chắc chắn muốn xóa toàn bộ số lượt luyện của các từ trên máy này?</span>
           <div class="modal-btn-row">
             <button type="button" id="btn-confirm-reset" class="btn btn-danger">
               <span class="bi-nowrap"><span class="zh-main">确认重置</span><span class="vi-sub">Xác nhận xóa</span></span>
@@ -4082,6 +4741,7 @@
         staticDataCache: 'moyun_hsk30_static_vi_v1',
         mastered: 'moyun_mastered_v1',
         viCache: 'moyun_vi_cache_v1',
+        articlePrefs: 'moyun_article_prefs_v1',
       };
 
       const LRCLIB_SEARCH_URL = 'https://lrclib.net/api/search';
@@ -4165,11 +4825,91 @@
         return `${m}:${s < 10 ? '0' : ''}${s}`;
       }
 
+      function hasPinyinPro() {
+        return Boolean(window.pinyinPro && typeof window.pinyinPro.pinyin === 'function');
+      }
+
       function getFallbackPinyin(word) {
-        if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
-          return window.pinyinPro.pinyin(word, { toneType: 'symbol' }).normalize('NFC');
+        if (hasPinyinPro()) {
+          try {
+            return window.pinyinPro.pinyin(word, { toneType: 'symbol' }).normalize('NFC');
+          } catch (_) {}
         }
         return '';
+      }
+
+      // Computes contextual per-character Pinyin over an entire paragraph/sentence (handles polyphones accurately)
+      function computeContextualPinyinMap(text) {
+        const map = new Map();
+        if (!text || !hasPinyinPro()) return map;
+        try {
+          const arr = window.pinyinPro.pinyin(text, { type: 'array', nonZh: 'consecutive' });
+          if (!Array.isArray(arr)) return map;
+          let pos = 0;
+          for (let i = 0; i < arr.length && pos < text.length; i++) {
+            const item = String(arr[i] ?? '');
+            if (!item) continue;
+            if (!HANZI_REGEX.test(text[pos]) && text.startsWith(item, pos)) {
+              pos += item.length;
+            } else if (HANZI_REGEX.test(text[pos])) {
+              map.set(pos, item.normalize('NFC'));
+              pos += 1;
+            } else {
+              // Defensive alignment if a non-Hanzi segment differed slightly
+              const nextMatch = text.indexOf(item, pos);
+              if (nextMatch >= pos && !HANZI_REGEX.test(item)) {
+                pos = nextMatch + item.length;
+              } else {
+                while (pos < text.length && !HANZI_REGEX.test(text[pos])) pos += 1;
+                if (pos < text.length && HANZI_REGEX.test(text[pos])) {
+                  map.set(pos, item.normalize('NFC'));
+                  pos += 1;
+                }
+              }
+            }
+          }
+        } catch (_) {}
+        return map;
+      }
+
+      function createRubyCharNode(ch, pyText) {
+        const wrap = document.createElement('span');
+        wrap.className = 'ruby-char';
+        const hz = document.createElement('span');
+        hz.className = 'ruby-hz';
+        hz.textContent = ch;
+        wrap.appendChild(hz);
+        if (pyText) {
+          const py = document.createElement('span');
+          py.className = 'ruby-py';
+          py.textContent = pyText;
+          wrap.appendChild(py);
+        }
+        return wrap;
+      }
+
+      function appendRubySegment(parent, segText, absStartOffset, pyMap) {
+        const canPy = hasPinyinPro();
+        let nonZhBuf = '';
+        const flushNonZh = () => {
+          if (!nonZhBuf) return;
+          const sp = document.createElement('span');
+          sp.className = 'ruby-punct';
+          sp.textContent = nonZhBuf;
+          parent.appendChild(sp);
+          nonZhBuf = '';
+        };
+        for (let i = 0; i < segText.length; i++) {
+          const ch = segText[i];
+          if (HANZI_REGEX.test(ch)) {
+            flushNonZh();
+            const py = canPy ? pyMap.get(absStartOffset + i) || getFallbackPinyin(ch) : '';
+            parent.appendChild(createRubyCharNode(ch, py));
+          } else {
+            nonZhBuf += ch;
+          }
+        }
+        flushNonZh();
       }
 
       function makeBilingualFragment(zhText, viText) {
@@ -4226,9 +4966,10 @@
         dictMaxWordLen: 4,
         dictReady: false,
 
-        // Persisted in localStorage
-        masteredMap: {},
+        // Persisted in localStorage: word -> { count: N (>0), level, updatedAt }
+        practiceMap: {},
         viCache: {}, // Fallback Google GTX cache for any rare word absent from GitHub JSON
+        articlePrefs: { showPinyin: true, showTrans: true },
 
         // Multi-file MP3 Playlist
         playlist: [], // Array<{ id, name, url }>
@@ -4246,10 +4987,13 @@
 
         // Screen 2 state
         currentTitle: '',
-        analyzedLines: [],
+        analyzedLines: [], // Array<{ rawLine, tokens }>
         extractedWords: new Map(),
         selectedWords: new Set(),
         activePopoverWord: null,
+        mapInteractMode: 'lookup', // 'lookup' (查词) | 'quick' (快选)
+        articleTransCache: new Map(), // Map<rawParaText, viText> (in-memory session cache)
+        articleTransRunId: 0,
         lrcSearchReqId: 0,
         viPrefetchRunId: 0,
 
@@ -4260,6 +5004,7 @@
         charIdx: 0,
         stage3HintShown: false,
         stage3AutoRevealed: false,
+        stage3CurrentEx: null,
         charMistakesOnCurrentWord: 0,
         activeWriters: [],
         activeBoxEls: [],
@@ -4350,13 +5095,23 @@
         statLv3: document.getElementById('stat-lv3'),
         statSelected: document.getElementById('stat-selected'),
         mobileStatSelected: document.getElementById('mobile-stat-selected'),
+        btnMapModeLookup: document.getElementById('btn-map-mode-lookup'),
+        btnMapModeQuick: document.getElementById('btn-map-mode-quick'),
+        articleToolsGroup: document.getElementById('article-tools-group'),
+        btnToggleArticlePinyin: document.getElementById('btn-toggle-article-pinyin'),
+        btnToggleArticleTrans: document.getElementById('btn-toggle-article-trans'),
         btnSelectUnmastered: document.getElementById('btn-select-unmastered'),
         btnDeselectAll: document.getElementById('btn-deselect-all'),
         btnStartWriting: document.getElementById('btn-start-writing'),
         btnStartWritingMobile: document.getElementById('btn-start-writing-mobile'),
         btnStartWritingLabel: document.getElementById('btn-start-writing-label'),
+        mapHintText: document.getElementById('map-hint-text'),
         viPrefetchStatus: document.getElementById('vi-prefetch-status'),
+        mapReadingLayout: document.getElementById('map-reading-layout'),
         textMapContainer: document.getElementById('text-map-container'),
+        articleTransCard: document.getElementById('article-trans-card'),
+        transProgressPill: document.getElementById('trans-progress-pill'),
+        articleTransBody: document.getElementById('article-trans-body'),
 
         // Word Popover
         popoverBackdrop: document.getElementById('popover-backdrop'),
@@ -4368,7 +5123,10 @@
         popMeaningEn: document.getElementById('pop-meaning-en'),
         btnPopTts: document.getElementById('btn-pop-tts'),
         btnPopClose: document.getElementById('btn-pop-close'),
-        btnPopMastered: document.getElementById('btn-pop-mastered'),
+        popCountStepper: document.getElementById('pop-count-stepper'),
+        btnPopCountDec: document.getElementById('btn-pop-count-dec'),
+        popCountLabel: document.getElementById('pop-count-label'),
+        btnPopCountInc: document.getElementById('btn-pop-count-inc'),
         btnPopToggle: document.getElementById('btn-pop-toggle'),
 
         // Screen 3
@@ -4412,6 +5170,7 @@
         progressModal: document.getElementById('progress-modal'),
         btnProgressClose: document.getElementById('btn-progress-close'),
         btnProgressDone: document.getElementById('btn-progress-done'),
+        progSummaryBanner: document.getElementById('prog-summary-banner'),
         progText1: document.getElementById('prog-text-1'),
         progText2: document.getElementById('prog-text-2'),
         progText3: document.getElementById('prog-text-3'),
@@ -5838,7 +6597,9 @@
         for (let li = 0; li < lines.length; li++) {
           const line = lines[li];
           if (!line.trim()) {
-            if (state.mode === 'song' && analyzedLines.length > 0) analyzedLines.push([]);
+            if (state.mode === 'song' && analyzedLines.length > 0) {
+              analyzedLines.push({ rawLine: '', tokens: [] });
+            }
             continue;
           }
 
@@ -5857,7 +6618,7 @@
                 const absEnd = absStart + seg.text.length;
                 if (seg.type === 'word') {
                   const ctxSent = extractContextForSpan(line, absStart, absEnd);
-                  lineTokens.push({ type: 'word', text: seg.text, entry: seg.entry, context: ctxSent });
+                  lineTokens.push({ type: 'word', text: seg.text, start: absStart, entry: seg.entry, context: ctxSent });
                   const existing = extractedWords.get(seg.text);
                   if (!existing) {
                     extractedWords.set(seg.text, { entry: seg.entry, context: ctxSent, count: 1 });
@@ -5866,23 +6627,23 @@
                     if (existing.context.length < 6 && ctxSent.length >= 6) existing.context = ctxSent;
                   }
                 } else {
-                  lineTokens.push({ type: 'text', text: seg.text });
+                  lineTokens.push({ type: 'text', text: seg.text, start: absStart });
                 }
                 innerOffset += seg.text.length;
               }
             } else {
-              lineTokens.push({ type: 'text', text: part });
+              lineTokens.push({ type: 'text', text: part, start: offset });
             }
             offset += part.length;
           }
-          analyzedLines.push(lineTokens);
+          analyzedLines.push({ rawLine: line, tokens: lineTokens });
         }
 
         return { analyzedLines, extractedWords };
       }
 
       // ============================================================
-      // STATIC GITHUB MEANING LOOKUP & GOOGLE GTX FALLBACK TRANSLATION
+      // STATIC GITHUB MEANING LOOKUP & GOOGLE GTX TRANSLATION (GET / POST)
       // ============================================================
       function getWordViMeaning(word) {
         const staticRec = state.staticDataMap.get(word);
@@ -5893,6 +6654,34 @@
         return '';
       }
 
+      // Whole-paragraph free Google GTX translator: GET if encoded <= 1800 chars, POST otherwise
+      async function translateParagraphViaGtx(paraText) {
+        const trimmed = (paraText || '').trim();
+        if (!trimmed) return '';
+        const baseParams = 'client=gtx&dt=t&sl=zh-CN&tl=vi';
+        const encodedQ = encodeURIComponent(trimmed);
+        let res;
+        if (encodedQ.length <= 1800) {
+          res = await fetch(`${GOOGLE_GTX_URL}?${baseParams}&q=${encodedQ}`);
+        } else {
+          res = await fetch(`${GOOGLE_GTX_URL}?${baseParams}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: `q=${encodedQ}`,
+          });
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const vi = Array.isArray(data?.[0])
+          ? data[0]
+              .map((part) => (Array.isArray(part) ? part[0] || '' : ''))
+              .join('')
+              .trim()
+          : '';
+        if (!vi) throw new Error('Empty translation');
+        return vi;
+      }
+
       // Fallback ONLY when a rare word is not present in hsk1-3.json
       async function translateFallbackViaGtx(text, cacheAsWord = true) {
         if (!text) return '';
@@ -5901,16 +6690,7 @@
           if (existing) return existing;
         }
         try {
-          const url = `${GOOGLE_GTX_URL}?client=gtx&dt=t&sl=zh-CN&tl=vi&q=${encodeURIComponent(text)}`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          const vi = Array.isArray(data?.[0])
-            ? data[0]
-                .map((seg) => (Array.isArray(seg) ? seg[0] || '' : ''))
-                .join('')
-                .trim()
-            : '';
+          const vi = await translateParagraphViaGtx(text);
           if (vi) {
             if (cacheAsWord) {
               state.viCache[text] = vi;
@@ -6490,10 +7270,105 @@
       }
 
       // ============================================================
-      // 4. SCREEN 2: TEXT MAP & RED/GREEN MASTERED POPOVER
+      // 4. SCREEN 2: PRACTICE COUNT, QUICK-SELECT, ARTICLE RUBY PINYIN & TRANSLATION BOX
       // ============================================================
-      function isWordMastered(word) {
-        return Boolean(state.masteredMap[word]);
+      function getWordPracticeCount(word) {
+        const rec = state.practiceMap[word];
+        const c = Number(rec?.count);
+        return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
+      }
+
+      function setWordPracticeCount(word, nextCount, levelHint = 0) {
+        if (!word) return 0;
+        const clamped = Math.max(0, Math.floor(Number(nextCount) || 0));
+        if (clamped === 0) {
+          delete state.practiceMap[word];
+        } else {
+          const lv = Number(levelHint || state.practiceMap[word]?.level || state.dictMap.get(word)?.level || 1);
+          state.practiceMap[word] = {
+            count: clamped,
+            level: lv >= 1 && lv <= 9 ? lv : 1,
+            updatedAt: Date.now(),
+          };
+        }
+        persistPracticeProgress();
+        return clamped;
+      }
+
+      function incrementWordPracticeCount(word, levelHint = 0) {
+        return setWordPracticeCount(word, getWordPracticeCount(word) + 1, levelHint);
+      }
+
+      function updateMapHintText() {
+        if (!dom.mapHintText) return;
+        dom.mapHintText.innerHTML = '';
+        if (state.mapInteractMode === 'quick') {
+          dom.mapHintText.appendChild(
+            makeBilingualFragment(
+              '快选模式：轻点词语即选/取消，电脑右键可查词义',
+              'Chế độ Chọn nhanh: chạm 1 lần để chọn/bỏ chọn (PC chuột phải để xem nghĩa)'
+            )
+          );
+        } else {
+          dom.mapHintText.appendChild(
+            makeBilingualFragment(
+              '点击高亮词语查看释义、记录练习次数或增删练习词表',
+              'Bấm vào từ để xem nghĩa, chỉnh số lượt luyện & chọn luyện viết'
+            )
+          );
+        }
+      }
+
+      function setMapInteractMode(mode) {
+        state.mapInteractMode = mode === 'quick' ? 'quick' : 'lookup';
+        const isQuick = state.mapInteractMode === 'quick';
+        if (isQuick) closeWordPopover();
+        if (dom.btnMapModeLookup) {
+          dom.btnMapModeLookup.classList.toggle('active', !isQuick);
+          dom.btnMapModeLookup.setAttribute('aria-pressed', String(!isQuick));
+        }
+        if (dom.btnMapModeQuick) {
+          dom.btnMapModeQuick.classList.toggle('active', isQuick);
+          dom.btnMapModeQuick.setAttribute('aria-pressed', String(isQuick));
+        }
+        updateMapHintText();
+      }
+
+      function persistArticlePrefs() {
+        safeSetJson(STORAGE_KEYS.articlePrefs, state.articlePrefs);
+      }
+
+      function syncArticleViewControls(triggerTranslateIfVisible = false) {
+        const isArticle = state.mode === 'article';
+        if (dom.articleToolsGroup) {
+          dom.articleToolsGroup.classList.toggle('hidden', !isArticle);
+        }
+
+        const showPy = isArticle && state.articlePrefs.showPinyin;
+        const showTrans = isArticle && state.articlePrefs.showTrans;
+
+        if (dom.btnToggleArticlePinyin) {
+          dom.btnToggleArticlePinyin.classList.toggle('active', state.articlePrefs.showPinyin);
+          dom.btnToggleArticlePinyin.setAttribute('aria-pressed', String(state.articlePrefs.showPinyin));
+        }
+        if (dom.btnToggleArticleTrans) {
+          dom.btnToggleArticleTrans.classList.toggle('active', state.articlePrefs.showTrans);
+          dom.btnToggleArticleTrans.setAttribute('aria-pressed', String(state.articlePrefs.showTrans));
+        }
+
+        dom.textMapContainer.classList.toggle('article-ruby-mode', isArticle);
+        dom.textMapContainer.classList.toggle('hide-article-pinyin', isArticle && !showPy);
+
+        if (dom.mapReadingLayout) {
+          dom.mapReadingLayout.classList.toggle('with-trans', showTrans);
+        }
+        if (dom.articleTransCard) {
+          dom.articleTransCard.classList.toggle('hidden', !showTrans);
+        }
+
+        if (showTrans && triggerTranslateIfVisible) {
+          renderAndTranslateArticleParagraphs();
+        }
       }
 
       function updateMapStats() {
@@ -6520,25 +7395,186 @@
         }
       }
 
+      function applyTokenPracticeVisuals(btn, word) {
+        const count = getWordPracticeCount(word);
+        btn.classList.toggle('selected', state.selectedWords.has(word));
+        btn.classList.toggle('practiced-mid', count === 1 || count === 2);
+        btn.classList.toggle('practiced-high', count >= 3);
+
+        let badge = btn.querySelector('.token-count-badge');
+        if (count >= 1) {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'token-count-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            btn.appendChild(badge);
+          }
+          badge.textContent = `×${count}`;
+        } else if (badge) {
+          badge.remove();
+        }
+      }
+
       function syncMapTokenStyles() {
         const tokenBtns = dom.textMapContainer.querySelectorAll('.hsk-token');
         tokenBtns.forEach((btn) => {
-          const w = btn.dataset.word;
-          const mastered = isWordMastered(w);
-          btn.classList.toggle('selected', state.selectedWords.has(w));
-          btn.classList.toggle('mastered', mastered);
-
-          let checkEl = btn.querySelector('.token-check');
-          if (mastered && !checkEl) {
-            btn.insertAdjacentHTML(
-              'beforeend',
-              '<svg class="token-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-            );
-          } else if (!mastered && checkEl) {
-            checkEl.remove();
-          }
+          applyTokenPracticeVisuals(btn, btn.dataset.word);
         });
         updateMapStats();
+      }
+
+      function handleTokenInteraction(word, btnEl) {
+        if (state.mapInteractMode === 'quick') {
+          if (state.selectedWords.has(word)) state.selectedWords.delete(word);
+          else state.selectedWords.add(word);
+          syncMapTokenStyles();
+          if (btnEl) {
+            btnEl.classList.remove('quick-pop');
+            void btnEl.offsetWidth;
+            btnEl.classList.add('quick-pop');
+          }
+        } else {
+          openWordPopover(word, btnEl);
+        }
+      }
+
+      function getArticleParagraphsList() {
+        return state.analyzedLines
+          .map((lineObj) => (lineObj.rawLine || '').trim())
+          .filter((txt) => txt.length > 0);
+      }
+
+      function renderTransParaContent(paraEl, paraIdx, rawPara, status, payload = '') {
+        paraEl.innerHTML = '';
+        const num = document.createElement('span');
+        num.className = 'trans-para-num';
+        num.textContent = String(paraIdx + 1).padStart(2, '0');
+        paraEl.appendChild(num);
+
+        if (status === 'done') {
+          const textDiv = document.createElement('div');
+          textDiv.className = 'trans-para-text';
+          textDiv.textContent = payload;
+          paraEl.appendChild(textDiv);
+        } else if (status === 'loading') {
+          const load = document.createElement('div');
+          load.className = 'trans-para-loading';
+          load.innerHTML = '<span class="spinner spinner-dark" aria-hidden="true"></span>';
+          load.appendChild(makeBilingualFragment('正在翻译…', 'Đang dịch...'));
+          paraEl.appendChild(load);
+        } else {
+          const errWrap = document.createElement('div');
+          errWrap.className = 'trans-para-error';
+          const msg = document.createElement('span');
+          msg.appendChild(makeBilingualFragment('翻译失败', 'Lỗi mạng khi dịch đoạn này'));
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'btn-trans-retry';
+          retryBtn.appendChild(makeBilingualFragment('重试', 'Thử lại'));
+          retryBtn.addEventListener('click', () => {
+            retrySingleArticleParagraph(paraEl, paraIdx, rawPara);
+          });
+          errWrap.appendChild(msg);
+          errWrap.appendChild(retryBtn);
+          paraEl.appendChild(errWrap);
+        }
+      }
+
+      async function retrySingleArticleParagraph(paraEl, paraIdx, rawPara) {
+        renderTransParaContent(paraEl, paraIdx, rawPara, 'loading');
+        try {
+          const vi = await translateParagraphViaGtx(rawPara);
+          state.articleTransCache.set(rawPara, vi);
+          renderTransParaContent(paraEl, paraIdx, rawPara, 'done', vi);
+        } catch (_) {
+          renderTransParaContent(paraEl, paraIdx, rawPara, 'error');
+        }
+      }
+
+      async function renderAndTranslateArticleParagraphs() {
+        if (state.mode !== 'article' || !state.articlePrefs.showTrans) return;
+        const paragraphs = getArticleParagraphsList();
+        const runId = ++state.articleTransRunId;
+        dom.articleTransBody.innerHTML = '';
+
+        if (paragraphs.length === 0) {
+          dom.transProgressPill.textContent = '';
+          return;
+        }
+
+        const paraEls = [];
+        const pendingIndices = [];
+
+        paragraphs.forEach((rawPara, idx) => {
+          const el = document.createElement('div');
+          el.className = 'trans-para';
+          el.dataset.paraIndex = String(idx);
+          const cached = state.articleTransCache.get(rawPara);
+          if (cached) {
+            renderTransParaContent(el, idx, rawPara, 'done', cached);
+          } else {
+            renderTransParaContent(el, idx, rawPara, 'loading');
+            pendingIndices.push(idx);
+          }
+          dom.articleTransBody.appendChild(el);
+          paraEls.push(el);
+        });
+
+        if (pendingIndices.length === 0) {
+          dom.transProgressPill.textContent = `${paragraphs.length} đoạn`;
+          return;
+        }
+
+        let completed = paragraphs.length - pendingIndices.length;
+        const updatePill = () => {
+          if (runId !== state.articleTransRunId) return;
+          dom.transProgressPill.textContent =
+            completed >= paragraphs.length
+              ? `${paragraphs.length} đoạn`
+              : `Đang dịch ${completed}/${paragraphs.length}…`;
+        };
+        updatePill();
+
+        // Throttled concurrency: 2 paragraphs per batch with ~150ms pacing
+        for (let i = 0; i < pendingIndices.length; i += 2) {
+          if (runId !== state.articleTransRunId) return;
+          const batch = pendingIndices.slice(i, i + 2);
+          await Promise.all(
+            batch.map(async (pIdx) => {
+              const rawPara = paragraphs[pIdx];
+              const paraEl = paraEls[pIdx];
+              try {
+                const vi = await translateParagraphViaGtx(rawPara);
+                if (runId !== state.articleTransRunId) return;
+                state.articleTransCache.set(rawPara, vi);
+                renderTransParaContent(paraEl, pIdx, rawPara, 'done', vi);
+              } catch (_) {
+                if (runId !== state.articleTransRunId) return;
+                renderTransParaContent(paraEl, pIdx, rawPara, 'error');
+              } finally {
+                completed += 1;
+                updatePill();
+              }
+            })
+          );
+          if (i + 2 < pendingIndices.length && runId === state.articleTransRunId) {
+            await new Promise((r) => setTimeout(r, 155));
+          }
+        }
+      }
+
+      let activeHoverParaIdx = null;
+      function setSyncedParaHighlight(paraIdx) {
+        if (activeHoverParaIdx === paraIdx) return;
+        if (activeHoverParaIdx !== null) {
+          const prevNodes = dom.mapReadingLayout.querySelectorAll(`[data-para-index="${activeHoverParaIdx}"]`);
+          prevNodes.forEach((n) => n.classList.remove('para-sync-active'));
+        }
+        activeHoverParaIdx = paraIdx;
+        if (paraIdx !== null) {
+          const nextNodes = dom.mapReadingLayout.querySelectorAll(`[data-para-index="${paraIdx}"]`);
+          nextNodes.forEach((n) => n.classList.add('para-sync-active'));
+        }
       }
 
       function renderTextMap() {
@@ -6547,13 +7583,17 @@
         dom.mapTitleDisplay.textContent = state.currentTitle;
         dom.mapTitleDisplay.title = state.currentTitle;
 
-        if (state.extractedWords.size === 0) {
+        const isArticle = state.mode === 'article';
+        syncArticleViewControls(false);
+        updateMapHintText();
+
+        if (!isArticle && state.extractedWords.size === 0) {
           const empty = document.createElement('div');
           empty.className = 'empty-map-notice';
           empty.appendChild(
             makeBilingualFragment(
               '当前所选等级未匹配到 HSK 3.0 词汇',
-              'Không tìm thấy từ thuộc cấp HSK 3.0 đã chọn trong văn bản này.'
+              'Không tìm thấy từ thuộc cấp HSK 3.0 đã chọn trong bài hát này.'
             )
           );
           dom.textMapContainer.appendChild(empty);
@@ -6562,46 +7602,109 @@
         }
 
         const frag = document.createDocumentFragment();
-        state.analyzedLines.forEach((tokens) => {
+
+        if (isArticle && state.extractedWords.size === 0) {
+          const banner = document.createElement('div');
+          banner.className = 'empty-map-banner';
+          banner.appendChild(
+            makeBilingualFragment(
+              '当前所选等级未匹配到 HSK 3.0 词汇',
+              'Không có từ HSK 3.0 khớp cấp đã chọn — bạn vẫn có thể đọc Pinyin & bản dịch bên cạnh.'
+            )
+          );
+          frag.appendChild(banner);
+        }
+
+        let paraIdx = 0;
+        state.analyzedLines.forEach((lineObj) => {
+          const rawLine = lineObj.rawLine || '';
+          const tokens = lineObj.tokens || [];
           const p = document.createElement('p');
-          p.className = 'text-map-line';
+
           if (tokens.length === 0) {
+            p.className = 'text-map-line';
             p.innerHTML = '&nbsp;';
             frag.appendChild(p);
             return;
           }
 
-          tokens.forEach((tk) => {
-            if (tk.type === 'text') {
-              p.appendChild(document.createTextNode(tk.text));
-            } else {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = `hsk-token lv-${tk.entry.level}`;
-              btn.dataset.word = tk.text;
-              if (state.selectedWords.has(tk.text)) btn.classList.add('selected');
-              if (isWordMastered(tk.text)) btn.classList.add('mastered');
+          if (isArticle) {
+            // Article Mode: Whole-paragraph contextual Pinyin via pinyin-pro + per-character vertical ruby pairs
+            const curParaIdx = paraIdx++;
+            p.className = 'text-map-line article-para';
+            p.dataset.paraIndex = String(curParaIdx);
 
-              const txt = document.createElement('span');
-              txt.textContent = tk.text;
-              btn.appendChild(txt);
+            const numSpan = document.createElement('span');
+            numSpan.className = 'para-num';
+            numSpan.textContent = String(curParaIdx + 1).padStart(2, '0');
+            p.appendChild(numSpan);
 
-              if (isWordMastered(tk.text)) {
-                btn.insertAdjacentHTML(
-                  'beforeend',
-                  '<svg class="token-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-                );
+            const pyMap = computeContextualPinyinMap(rawLine);
+
+            tokens.forEach((tk) => {
+              if (tk.type === 'text') {
+                appendRubySegment(p, tk.text, tk.start || 0, pyMap);
+              } else {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `hsk-token lv-${tk.entry.level}`;
+                btn.dataset.word = tk.text;
+
+                const charsWrap = document.createElement('span');
+                charsWrap.className = 'token-chars';
+                appendRubySegment(charsWrap, tk.text, tk.start || 0, pyMap);
+                btn.appendChild(charsWrap);
+
+                applyTokenPracticeVisuals(btn, tk.text);
+
+                btn.addEventListener('click', (ev) => handleTokenInteraction(tk.text, ev.currentTarget));
+                btn.addEventListener('contextmenu', (ev) => {
+                  if (state.mapInteractMode === 'quick') {
+                    ev.preventDefault();
+                    openWordPopover(tk.text, ev.currentTarget);
+                  }
+                });
+                p.appendChild(btn);
               }
+            });
+          } else {
+            // Song Mode: Kept clean and untouched, enhanced with ×N practice badges & Quick-Select support
+            p.className = 'text-map-line';
+            tokens.forEach((tk) => {
+              if (tk.type === 'text') {
+                p.appendChild(document.createTextNode(tk.text));
+              } else {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `hsk-token lv-${tk.entry.level}`;
+                btn.dataset.word = tk.text;
 
-              btn.addEventListener('click', (ev) => openWordPopover(tk.text, ev.currentTarget));
-              p.appendChild(btn);
-            }
-          });
+                const txt = document.createElement('span');
+                txt.textContent = tk.text;
+                btn.appendChild(txt);
+
+                applyTokenPracticeVisuals(btn, tk.text);
+
+                btn.addEventListener('click', (ev) => handleTokenInteraction(tk.text, ev.currentTarget));
+                btn.addEventListener('contextmenu', (ev) => {
+                  if (state.mapInteractMode === 'quick') {
+                    ev.preventDefault();
+                    openWordPopover(tk.text, ev.currentTarget);
+                  }
+                });
+                p.appendChild(btn);
+              }
+            });
+          }
           frag.appendChild(p);
         });
 
         dom.textMapContainer.appendChild(frag);
         updateMapStats();
+
+        if (isArticle && state.articlePrefs.showTrans) {
+          renderAndTranslateArticleParagraphs();
+        }
       }
 
       function refreshPopoverMeaning(word) {
@@ -6609,29 +7712,41 @@
         if (!rec) return;
         const staticRec = state.staticDataMap.get(word);
         const vi = getWordViMeaning(word);
+        dom.popMeaningEn.innerHTML = '';
+
         if (vi) {
           dom.popMeaningVi.textContent = vi;
-          // Show clean GitHub example snippet or hide noisy English when official GitHub vi is available
-          dom.popMeaningEn.textContent =
-            staticRec && staticRec.ex ? `${staticRec.ex}${staticRec.exVi ? ' · ' + staticRec.exVi : ''}` : '';
+          if (staticRec && staticRec.ex) {
+            const rubyRow = document.createElement('div');
+            rubyRow.className = 'pop-ex-ruby';
+            const pyMap = computeContextualPinyinMap(staticRec.ex);
+            appendRubySegment(rubyRow, staticRec.ex, 0, pyMap);
+            dom.popMeaningEn.appendChild(rubyRow);
+            if (staticRec.exVi) {
+              const exViEl = document.createElement('div');
+              exViEl.className = 'pop-ex-vi';
+              exViEl.textContent = staticRec.exVi;
+              dom.popMeaningEn.appendChild(exViEl);
+            }
+          }
         } else {
           dom.popMeaningVi.textContent = rec.entry.en || 'Đang dịch nghĩa tiếng Việt…';
-          dom.popMeaningEn.textContent = '';
         }
       }
 
       function updatePopoverActionButtons(word) {
-        // 1. Explicit Red (未掌握 Chưa thuộc) vs Green (✓ 已掌握 Đã thuộc) toggle
-        const mastered = isWordMastered(word);
-        dom.btnPopMastered.innerHTML = '';
-        dom.btnPopMastered.className = mastered ? 'btn btn-status-mastered' : 'btn btn-status-unmastered';
-        dom.btnPopMastered.appendChild(
-          mastered
-            ? makeBilingualFragment('✓ 已掌握', 'Đã thuộc')
-            : makeBilingualFragment('未掌握', 'Chưa thuộc')
+        // 1. Practice Count Stepper (- / 已练 N 次 / +)
+        const count = getWordPracticeCount(word);
+        dom.popCountStepper.classList.toggle('practiced', count >= 1);
+        dom.btnPopCountDec.disabled = count <= 0;
+        dom.popCountLabel.innerHTML = '';
+        dom.popCountLabel.appendChild(
+          count >= 1
+            ? makeBilingualFragment(`已练 ${count} 次`, `Đã luyện ${count} lượt`)
+            : makeBilingualFragment('未练习', 'Chưa luyện')
         );
 
-        // 2. Practice queue toggle
+        // 2. Practice queue toggle (preserved intact)
         const selected = state.selectedWords.has(word);
         dom.btnPopToggle.innerHTML = '';
         dom.btnPopToggle.className = selected ? 'btn btn-secondary' : 'btn btn-primary';
@@ -6657,8 +7772,8 @@
 
         if (window.innerWidth > 768 && anchorEl) {
           const rect = anchorEl.getBoundingClientRect();
-          const popW = 376;
-          const popH = 240;
+          const popW = 392;
+          const popH = 270;
           let left = rect.left + rect.width / 2 - popW / 2;
           left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
           let top = rect.bottom + 8;
@@ -7054,13 +8169,16 @@
         requestAnimationFrame(() => MotionSystem.updateStagePill(state.stage, false));
       }
 
-      // 6. Global cloze replacement — replaces EVERY occurrence of target word in BOTH Hanzi and Pinyin so answer NEVER leaks!
-      function renderClozeContext(word, sentence, fullVi) {
+      // 6. Global cloze replacement with per-character Pinyin below non-blank Hanzi; blank Pinyin stays strictly hidden until hinted/completed!
+      function renderClozeContext(word, sentence, fullVi, revealBlankPinyin = false) {
+        state.stage3CurrentEx = { word, sentence: sentence || word, vi: fullVi || '' };
         dom.promptContextZh.innerHTML = '';
+        if (dom.promptContextPy) dom.promptContextPy.textContent = '';
+
         const text = sentence || word;
         const charLen = Array.from(word).length;
         const re = new RegExp(escapeRegExp(word), 'g');
-        const pyParts = [];
+        const pyMap = computeContextualPinyinMap(text);
 
         let lastIndex = 0;
         let match;
@@ -7069,36 +8187,53 @@
           matchedAny = true;
           if (match.index > lastIndex) {
             const seg = text.slice(lastIndex, match.index);
-            dom.promptContextZh.appendChild(document.createTextNode(seg));
-            const segPy = getFallbackPinyin(seg).trim();
-            if (segPy) pyParts.push(segPy);
+            appendRubySegment(dom.promptContextZh, seg, lastIndex, pyMap);
           }
+          const blankWrap = document.createElement('span');
+          blankWrap.className = 'cloze-blank-wrap';
           const blank = document.createElement('span');
           blank.className = 'cloze-blank';
           blank.textContent = '___'.repeat(Math.min(charLen, 2));
-          dom.promptContextZh.appendChild(blank);
-          pyParts.push('___');
+          blankWrap.appendChild(blank);
+
+          if (revealBlankPinyin) {
+            const pyParts = [];
+            for (let k = 0; k < word.length; k++) {
+              const p = pyMap.get(match.index + k);
+              if (p) pyParts.push(p);
+            }
+            const blankPyText = pyParts.length > 0 ? pyParts.join(' ') : getFallbackPinyin(word);
+            if (blankPyText) {
+              const blankPy = document.createElement('span');
+              blankPy.className = 'cloze-blank-py';
+              blankPy.textContent = blankPyText;
+              blankWrap.appendChild(blankPy);
+            }
+          }
+          dom.promptContextZh.appendChild(blankWrap);
           lastIndex = match.index + match[0].length;
         }
         if (lastIndex < text.length) {
           const tail = text.slice(lastIndex);
-          dom.promptContextZh.appendChild(document.createTextNode(tail));
-          const tailPy = getFallbackPinyin(tail).trim();
-          if (tailPy) pyParts.push(tailPy);
+          appendRubySegment(dom.promptContextZh, tail, lastIndex, pyMap);
         }
         if (!matchedAny) {
+          const blankWrap = document.createElement('span');
+          blankWrap.className = 'cloze-blank-wrap';
           const blank = document.createElement('span');
           blank.className = 'cloze-blank';
           blank.textContent = '___';
-          dom.promptContextZh.appendChild(blank);
-        }
-
-        if (dom.promptContextPy) {
-          const joinedPy = pyParts
-            .join(' ')
-            .replace(/\s+([，。！？；：、,.!?;:])/g, '$1')
-            .trim();
-          dom.promptContextPy.textContent = matchedAny && joinedPy && joinedPy !== '___' ? joinedPy : '';
+          blankWrap.appendChild(blank);
+          if (revealBlankPinyin) {
+            const blankPyText = getFallbackPinyin(word);
+            if (blankPyText) {
+              const blankPy = document.createElement('span');
+              blankPy.className = 'cloze-blank-py';
+              blankPy.textContent = blankPyText;
+              blankWrap.appendChild(blankPy);
+            }
+          }
+          dom.promptContextZh.appendChild(blankWrap);
         }
 
         dom.promptContextVi.textContent = fullVi || '';
@@ -7140,6 +8275,10 @@
         dom.btnStage3Hint.classList.add('hidden');
         // Automatically unlock Stroke Demo button ONLY after >5 mistakes in Stage 3
         dom.btnDemoStroke.classList.remove('hidden');
+
+        if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
+          renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
+        }
 
         const activeWriter = state.activeWriters[state.charIdx];
         if (activeWriter && typeof activeWriter.showOutline === 'function') {
@@ -7226,21 +8365,17 @@
         if (durationMs > 0) setTimeout(() => dom.stageBanner.classList.add('hidden'), durationMs);
       }
 
-      function markWordAsMastered(item) {
-        state.masteredMap[item.word] = {
-          level: item.level,
-          masteredAt: Date.now(),
-        };
-        persistMasteredProgress();
-      }
-
       function handleWordCompleted(item) {
         SoundFX.playWordSuccess();
 
         if (state.stage === 3) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
-          markWordAsMastered(item);
+          if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
+            renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
+          }
+          // Auto-increment practice count (+1) upon completing the final stage of this word
+          incrementWordPracticeCount(item.word, item.level);
         }
 
         const isLastWordInStage = state.wordIdx >= state.practiceQueue.length - 1;
@@ -7534,43 +8669,140 @@
       }
 
       // ============================================================
-      // PROGRESS, DICTIONARY REFRESH & BACKUP/RESTORE (localStorage)
+      // PROGRESS (practiceCount), DICTIONARY REFRESH & BACKUP/RESTORE (localStorage)
       // ============================================================
-      function loadPersistedData() {
-        const saved = safeGetJson(STORAGE_KEYS.mastered, null);
-        state.masteredMap = saved && saved.words && typeof saved.words === 'object' ? saved.words : {};
-        state.viCache = safeGetJson(STORAGE_KEYS.viCache, {});
+      function normalizePracticeEntry(word, rawVal) {
+        if (rawVal === null || rawVal === undefined || rawVal === false) return null;
+        let count = 0;
+        let level = Number(state.dictMap.get(word)?.level || 1);
+        let updatedAt = Date.now();
+
+        if (typeof rawVal === 'number') {
+          count = Math.floor(rawVal);
+        } else if (rawVal === true) {
+          // Legacy boolean mastered -> 1 practice round
+          count = 1;
+        } else if (typeof rawVal === 'object') {
+          if (typeof rawVal.count === 'number' && Number.isFinite(rawVal.count)) {
+            count = Math.floor(rawVal.count);
+          } else {
+            // Legacy mastered object { level, masteredAt } -> 1 practice round
+            count = 1;
+          }
+          if (rawVal.level) level = Number(rawVal.level);
+          if (rawVal.updatedAt || rawVal.masteredAt) {
+            updatedAt = Number(rawVal.updatedAt || rawVal.masteredAt) || Date.now();
+          }
+        }
+
+        if (!Number.isFinite(count) || count <= 0) return null;
+        return {
+          count,
+          level: level >= 1 && level <= 9 ? level : 1,
+          updatedAt,
+        };
       }
 
-      function persistMasteredProgress() {
+      function loadPersistedData() {
+        const saved = safeGetJson(STORAGE_KEYS.mastered, null);
+        const migrated = {};
+        if (saved && typeof saved === 'object') {
+          const rawCounts = saved.practiceCounts && typeof saved.practiceCounts === 'object' ? saved.practiceCounts : null;
+          const rawWords = saved.words && typeof saved.words === 'object' ? saved.words : null;
+          if (rawWords) {
+            Object.entries(rawWords).forEach(([word, meta]) => {
+              if (!HANZI_ONLY_REGEX.test(word)) return;
+              const norm = normalizePracticeEntry(word, meta);
+              if (norm) migrated[word] = norm;
+            });
+          }
+          if (rawCounts) {
+            Object.entries(rawCounts).forEach(([word, cnt]) => {
+              if (!HANZI_ONLY_REGEX.test(word)) return;
+              const norm = normalizePracticeEntry(word, cnt);
+              if (norm && (!migrated[word] || norm.count > migrated[word].count)) {
+                migrated[word] = norm;
+              }
+            });
+          }
+        }
+        state.practiceMap = migrated;
+        state.viCache = safeGetJson(STORAGE_KEYS.viCache, {});
+
+        const savedPrefs = safeGetJson(STORAGE_KEYS.articlePrefs, null);
+        if (savedPrefs && typeof savedPrefs === 'object') {
+          state.articlePrefs = {
+            showPinyin: savedPrefs.showPinyin !== false,
+            showTrans: savedPrefs.showTrans !== false,
+          };
+        } else {
+          state.articlePrefs = { showPinyin: true, showTrans: true };
+        }
+      }
+
+      function buildPlainPracticeCounts() {
+        const out = {};
+        Object.entries(state.practiceMap).forEach(([w, rec]) => {
+          const c = Number(rec?.count) || 0;
+          if (c > 0) out[w] = c;
+        });
+        return out;
+      }
+
+      function persistPracticeProgress() {
         safeSetJson(STORAGE_KEYS.mastered, {
-          version: 1,
+          version: 4,
           updatedAt: new Date().toISOString(),
-          words: state.masteredMap,
+          practiceCounts: buildPlainPracticeCounts(),
+          words: state.practiceMap,
         });
         updateProgressUI();
       }
 
-      function computeMasteredStats() {
-        const counts = { 1: 0, 2: 0, 3: 0, total: 0 };
-        Object.keys(state.masteredMap).forEach((w) => {
-          const rec = state.masteredMap[w];
+      function computePracticeStats() {
+        const wordsByLv = { 1: 0, 2: 0, 3: 0 };
+        const roundsByLv = { 1: 0, 2: 0, 3: 0 };
+        let totalWords = 0;
+        let totalRounds = 0;
+
+        Object.entries(state.practiceMap).forEach(([w, rec]) => {
+          const c = Number(rec?.count) || 0;
+          if (c <= 0) return;
           const lv = Number(rec?.level || state.dictMap.get(w)?.level || 0);
-          if (counts[lv] !== undefined) counts[lv] += 1;
-          counts.total += 1;
+          if (wordsByLv[lv] !== undefined) {
+            wordsByLv[lv] += 1;
+            roundsByLv[lv] += c;
+          }
+          totalWords += 1;
+          totalRounds += c;
         });
-        return counts;
+
+        return { wordsByLv, roundsByLv, totalWords, totalRounds };
       }
 
       function updateProgressUI() {
-        const st = computeMasteredStats();
+        const st = computePracticeStats();
         dom.progressBtnLabel.innerHTML = '';
-        dom.progressBtnLabel.appendChild(makeBilingualFragment('词库进度', `${st.total} từ`));
+        dom.progressBtnLabel.appendChild(
+          makeBilingualFragment('词库进度', `${st.totalWords} từ · ${st.totalRounds} lượt`)
+        );
+
+        if (dom.progSummaryBanner) {
+          dom.progSummaryBanner.innerHTML = '';
+          dom.progSummaryBanner.appendChild(
+            makeBilingualFragment(
+              `已练 ${st.totalWords} 词 · 共 ${st.totalRounds} 次`,
+              `Đã luyện ${st.totalWords} từ · Tổng ${st.totalRounds} lượt`
+            )
+          );
+        }
 
         [1, 2, 3].forEach((lv) => {
           const totalInLv = state.dictCountsByLevel[lv] || 1;
-          const pct = Math.min(100, Math.round((st[lv] / totalInLv) * 100));
-          dom[`progText${lv}`].textContent = `${st[lv]} / ${totalInLv} (${pct}%)`;
+          const practicedWords = st.wordsByLv[lv] || 0;
+          const practicedRounds = st.roundsByLv[lv] || 0;
+          const pct = Math.min(100, Math.round((practicedWords / totalInLv) * 100));
+          dom[`progText${lv}`].textContent = `${practicedWords} / ${totalInLv} (${pct}%) · ${practicedRounds} lượt`;
           dom[`progBar${lv}`].style.width = `${pct}%`;
         });
       }
@@ -7578,9 +8810,10 @@
       function buildBackupJsonString() {
         return JSON.stringify({
           app: 'moyun-hsk30',
-          version: 3,
+          version: 4,
           exportedAt: new Date().toISOString(),
-          words: state.masteredMap,
+          practiceCounts: buildPlainPracticeCounts(),
+          words: state.practiceMap,
         });
       }
 
@@ -7592,32 +8825,46 @@
           return { ok: false, message: 'Mã sao lưu không đúng định dạng JSON.' };
         }
 
-        const sourceWords = parsed?.words;
-        if (!sourceWords || typeof sourceWords !== 'object') {
-          return { ok: false, message: 'Dữ liệu sao lưu không hợp lệ (thiếu trường words).' };
+        const hasCounts = parsed && typeof parsed.practiceCounts === 'object' && parsed.practiceCounts !== null;
+        const hasWords = parsed && typeof parsed.words === 'object' && parsed.words !== null;
+        if (!hasCounts && !hasWords) {
+          return { ok: false, message: 'Dữ liệu sao lưu không hợp lệ (thiếu trường practiceCounts hoặc words).' };
         }
 
-        let added = 0;
-        let totalValid = 0;
-        Object.entries(sourceWords).forEach(([word, meta]) => {
-          if (!HANZI_ONLY_REGEX.test(word)) return;
-          totalValid += 1;
-          if (!state.masteredMap[word]) {
-            const lv = Number(meta?.level || state.dictMap.get(word)?.level || 1);
-            state.masteredMap[word] = {
-              level: lv >= 1 && lv <= 9 ? lv : 1,
-              masteredAt: Number(meta?.masteredAt) || Date.now(),
-            };
-            added += 1;
+        const incoming = new Map();
+        if (hasWords) {
+          Object.entries(parsed.words).forEach(([word, meta]) => {
+            if (!HANZI_ONLY_REGEX.test(word)) return;
+            const norm = normalizePracticeEntry(word, meta);
+            if (norm) incoming.set(word, norm);
+          });
+        }
+        if (hasCounts) {
+          Object.entries(parsed.practiceCounts).forEach(([word, cnt]) => {
+            if (!HANZI_ONLY_REGEX.test(word)) return;
+            const norm = normalizePracticeEntry(word, cnt);
+            if (norm && (!incoming.has(word) || norm.count > incoming.get(word).count)) {
+              incoming.set(word, norm);
+            }
+          });
+        }
+
+        let updated = 0;
+        const totalValid = incoming.size;
+        incoming.forEach((norm, word) => {
+          const curCount = getWordPracticeCount(word);
+          if (norm.count > curCount) {
+            state.practiceMap[word] = norm;
+            updated += 1;
           }
         });
 
-        persistMasteredProgress();
+        persistPracticeProgress();
         if (!dom.screenMap.classList.contains('hidden')) syncMapTokenStyles();
 
         return {
           ok: true,
-          message: `Khôi phục thành công! Đã gộp thêm ${added}/${totalValid} từ mới.`,
+          message: `Khôi phục thành công! Đã gộp cập nhật ${updated}/${totalValid} từ (tự động quy đổi backup cũ sang 1 lượt).`,
         };
       }
 
@@ -7753,9 +9000,13 @@
         state.analyzedLines = analyzedLines;
         state.extractedWords = extractedWords;
 
+        // Default to Lookup mode (查词 Xem nghĩa) whenever entering Screen 2 fresh
+        setMapInteractMode('lookup');
+
+        // Default-select all words currently at 0 practice rounds
         state.selectedWords.clear();
         extractedWords.forEach((_, word) => {
-          if (!isWordMastered(word)) state.selectedWords.add(word);
+          if (getWordPracticeCount(word) === 0) state.selectedWords.add(word);
         });
 
         dom.screenSetup.classList.add('hidden');
@@ -7929,10 +9180,46 @@
 
         // Screen 2 controls
         dom.btnBackSetup.addEventListener('click', returnToSetup);
+
+        // Lookup (查词) vs Quick-Select (快选) toggle
+        dom.btnMapModeLookup.addEventListener('click', () => setMapInteractMode('lookup'));
+        dom.btnMapModeQuick.addEventListener('click', () => setMapInteractMode('quick'));
+
+        // Article-Mode-Only toggles (拼音 Pinyin & 译文 Bản dịch, persisted in localStorage)
+        dom.btnToggleArticlePinyin.addEventListener('click', () => {
+          state.articlePrefs.showPinyin = !state.articlePrefs.showPinyin;
+          persistArticlePrefs();
+          syncArticleViewControls(false);
+        });
+        dom.btnToggleArticleTrans.addEventListener('click', () => {
+          state.articlePrefs.showTrans = !state.articlePrefs.showTrans;
+          persistArticlePrefs();
+          syncArticleViewControls(true);
+        });
+
+        // Desktop-only paragraph hover sync between Chinese Article & Vietnamese Translation Box
+        dom.mapReadingLayout.addEventListener(
+          'pointerover',
+          (e) => {
+            if (state.mode !== 'article' || !MotionSystem.isDesktopRichMotion() || e.pointerType !== 'mouse') return;
+            const para = e.target && e.target.closest ? e.target.closest('[data-para-index]') : null;
+            if (para) setSyncedParaHighlight(para.dataset.paraIndex);
+          },
+          { passive: true }
+        );
+        dom.mapReadingLayout.addEventListener(
+          'pointerleave',
+          () => {
+            setSyncedParaHighlight(null);
+          },
+          { passive: true }
+        );
+
+        // 全选未练: Select all words currently at 0 practice rounds
         dom.btnSelectUnmastered.addEventListener('click', () => {
           state.selectedWords.clear();
           state.extractedWords.forEach((_, w) => {
-            if (!isWordMastered(w)) state.selectedWords.add(w);
+            if (getWordPracticeCount(w) === 0) state.selectedWords.add(w);
           });
           syncMapTokenStyles();
         });
@@ -7945,26 +9232,27 @@
           dom.btnStartWritingMobile.addEventListener('click', startWritingSession);
         }
 
-        // Popover controls (Explicit Red/Green Mastered toggle + Practice toggle)
+        // Popover controls (Practice count stepper -/+ & Practice queue toggle)
         dom.popoverBackdrop.addEventListener('click', closeWordPopover);
         dom.btnPopClose.addEventListener('click', closeWordPopover);
         dom.btnPopTts.addEventListener('click', () => {
           if (state.activePopoverWord) speakChinese(state.activePopoverWord, dom.btnPopTts);
         });
 
-        dom.btnPopMastered.addEventListener('click', () => {
+        dom.btnPopCountDec.addEventListener('click', () => {
           const w = state.activePopoverWord;
           if (!w) return;
           const rec = state.extractedWords.get(w);
-          if (isWordMastered(w)) {
-            delete state.masteredMap[w];
-          } else {
-            state.masteredMap[w] = {
-              level: rec?.entry?.level || 1,
-              masteredAt: Date.now(),
-            };
-          }
-          persistMasteredProgress();
+          setWordPracticeCount(w, getWordPracticeCount(w) - 1, rec?.entry?.level || 1);
+          updatePopoverActionButtons(w);
+          syncMapTokenStyles();
+        });
+
+        dom.btnPopCountInc.addEventListener('click', () => {
+          const w = state.activePopoverWord;
+          if (!w) return;
+          const rec = state.extractedWords.get(w);
+          setWordPracticeCount(w, getWordPracticeCount(w) + 1, rec?.entry?.level || 1);
           updatePopoverActionButtons(w);
           syncMapTokenStyles();
         });
@@ -7997,6 +9285,9 @@
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.btnStage3Hint.classList.add('hidden');
+          if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
+            renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
+          }
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow]);
         });
 
@@ -8080,10 +9371,10 @@
         dom.btnResetPrompt.addEventListener('click', () => dom.resetConfirmBox.classList.toggle('hidden'));
         dom.btnCancelReset.addEventListener('click', () => dom.resetConfirmBox.classList.add('hidden'));
         dom.btnConfirmReset.addEventListener('click', () => {
-          state.masteredMap = {};
-          persistMasteredProgress();
+          state.practiceMap = {};
+          persistPracticeProgress();
           dom.resetConfirmBox.classList.add('hidden');
-          setModalFeedback(dom.modalFeedback, 'Đã xóa toàn bộ tiến độ từ đã thuộc.');
+          setModalFeedback(dom.modalFeedback, 'Đã xóa toàn bộ số lượt luyện của các từ.');
           if (!dom.screenMap.classList.contains('hidden')) syncMapTokenStyles();
         });
 
