@@ -1,2532 +1,3038 @@
 {
-  "爱": {
-    "vi": "yêu, thích",
-    "ex": "我非常爱我的家人。",
-    "exVi": "Tôi rất yêu gia đình của mình."
-  },
-  "爱好": {
-    "vi": "sở thích, yêu thích",
-    "ex": "你的爱好是什么？",
-    "exVi": "Sở thích của bạn là gì?"
-  },
-  "八": {
-    "vi": "tám, số 8",
-    "ex": "商店上午八点开门。",
-    "exVi": "Cửa hàng mở cửa lúc tám giờ sáng."
-  },
-  "爸": {
-    "vi": "bố, ba, cha",
-    "ex": "爸，晚饭已经做好了。",
-    "exVi": "Bố ơi, cơm tối đã nấu xong rồi."
-  },
-  "爸爸": {
-    "vi": "bố, ba, cha",
-    "ex": "爸爸每天早上喝咖啡。",
-    "exVi": "Bố tôi uống cà phê mỗi sáng."
-  },
-  "吧": {
-    "vi": "nhé, đi, nhỉ (trợ từ)",
-    "ex": "我们一起去看电影吧！",
-    "exVi": "Chúng ta cùng đi xem phim nhé!"
-  },
-  "白": {
-    "vi": "trắng, màu trắng",
-    "ex": "她穿了一件白衣服。",
-    "exVi": "Cô ấy mặc một chiếc áo màu trắng."
-  },
-  "白天": {
-    "vi": "ban ngày",
-    "ex": "他白天上班，晚上学习。",
-    "exVi": "Ban ngày anh ấy đi làm, buổi tối học bài."
-  },
-  "百": {
-    "vi": "trăm, một trăm",
-    "ex": "这件衣服两百块钱。",
-    "exVi": "Chiếc áo này giá hai trăm tệ."
-  },
-  "班": {
-    "vi": "lớp, ca làm việc",
-    "ex": "我们班有二十个学生。",
-    "exVi": "Lớp chúng tôi có hai mươi học sinh."
-  },
-  "半": {
-    "vi": "một nửa, rưỡi",
-    "ex": "我每天六点半起床。",
-    "exVi": "Tôi thức dậy lúc sáu giờ rưỡi mỗi ngày."
-  },
-  "半年": {
-    "vi": "nửa năm",
-    "ex": "他学汉语已经半年了。",
-    "exVi": "Anh ấy đã học tiếng Hán được nửa năm rồi."
-  },
-  "半天": {
-    "vi": "nửa ngày, một lúc lâu",
-    "ex": "我在车站等了半天。",
-    "exVi": "Tôi đã đợi ở bến xe một lúc lâu rồi."
-  },
-  "帮": {
-    "vi": "giúp, giúp đỡ",
-    "ex": "你能帮我拿一下书吗？",
-    "exVi": "Bạn có thể giúp tôi cầm sách một lát không?"
-  },
-  "帮忙": {
-    "vi": "giúp đỡ, phụ giúp",
-    "ex": "谢谢你今天来帮忙！",
-    "exVi": "Cảm ơn bạn hôm nay đã đến giúp đỡ!"
-  },
-  "包": {
-    "vi": "túi, cặp, gói",
-    "ex": "我的包放在桌子上。",
-    "exVi": "Cặp của tôi đặt ở trên bàn."
-  },
-  "包子": {
-    "vi": "bánh bao",
-    "ex": "早饭我想吃两个包子。",
-    "exVi": "Bữa sáng tôi muốn ăn hai cái bánh bao."
-  },
-  "杯": {
-    "vi": "cốc, ly, chén (lượng từ)",
-    "ex": "请给我来一杯热茶。",
-    "exVi": "Làm ơn cho tôi một cốc trà nóng."
-  },
-  "杯子": {
-    "vi": "cái cốc, cái ly",
-    "ex": "那个红色的杯子是我的。",
-    "exVi": "Cái cốc màu đỏ kia là của tôi."
-  },
-  "北": {
-    "vi": "bắc, phương bắc",
-    "ex": "学校在公园的北面。",
-    "exVi": "Trường học ở phía bắc công viên."
-  },
-  "北边": {
-    "vi": "phía bắc, bên bắc",
-    "ex": "医院在车站的北边。",
-    "exVi": "Bệnh viện ở phía bắc bến xe."
-  },
-  "北京": {
-    "vi": "Bắc Kinh",
-    "ex": "明年秋天我想去北京。",
-    "exVi": "Mùa thu năm sau tôi muốn đi Bắc Kinh."
-  },
-  "本": {
-    "vi": "quyển, cuốn (lượng từ)",
-    "ex": "我在书店买了三本书。",
-    "exVi": "Tôi đã mua ba quyển sách ở hiệu sách."
-  },
-  "本子": {
-    "vi": "quyển vở, sổ tay",
-    "ex": "请把名字写在本子上。",
-    "exVi": "Xin hãy viết tên vào quyển vở."
-  },
-  "比": {
-    "vi": "so với, hơn, so sánh",
-    "ex": "今天的天气比昨天好。",
-    "exVi": "Thời tiết hôm nay đẹp hơn hôm qua."
-  },
-  "别": {
-    "vi": "đừng, chớ",
-    "ex": "外面下雨了，别出去。",
-    "exVi": "Bên ngoài trời mưa rồi, đừng ra ngoài."
-  },
-  "别的": {
-    "vi": "khác, cái khác",
-    "ex": "你还要买别的东西吗？",
-    "exVi": "Bạn còn muốn mua thứ gì khác không?"
-  },
-  "别人": {
-    "vi": "người khác",
-    "ex": "我们要多帮助别人。",
-    "exVi": "Chúng ta nên giúp đỡ người khác nhiều hơn."
-  },
-  "病": {
-    "vi": "bệnh, ốm, bị ốm",
-    "ex": "他病了，今天没来上课。",
-    "exVi": "Anh ấy bị ốm nên hôm nay không đến lớp."
-  },
-  "病人": {
-    "vi": "bệnh nhân, người bệnh",
-    "ex": "医生正在给病人看病。",
-    "exVi": "Bác sĩ đang khám bệnh cho bệnh nhân."
-  },
-  "不": {
-    "vi": "không",
-    "ex": "我不太喜欢喝牛奶。",
-    "exVi": "Tôi không thích uống sữa bò lắm."
-  },
-  "不大": {
-    "vi": "không lớn, không lắm",
-    "ex": "我的房间不大，很干净。",
-    "exVi": "Phòng của tôi không lớn nhưng rất sạch sẽ."
-  },
-  "不对": {
-    "vi": "không đúng, sai",
-    "ex": "这个汉字写得不对。",
-    "exVi": "Chữ Hán này viết không đúng."
-  },
-  "不客气": {
-    "vi": "đừng khách sáo, không có gì",
-    "ex": "不客气，以后常来玩吧。",
-    "exVi": "Đừng khách sáo, sau này nhớ thường xuyên đến chơi nhé."
-  },
-  "不用": {
-    "vi": "không cần, khỏi phải",
-    "ex": "这里很近，不用坐车。",
-    "exVi": "Chỗ này rất gần, không cần đi xe đâu."
-  },
-  "菜": {
-    "vi": "rau, món ăn",
-    "ex": "妈妈做的菜真好吃！",
-    "exVi": "Món ăn mẹ nấu thật là ngon!"
-  },
-  "茶": {
-    "vi": "trà, chè",
-    "ex": "爷爷饭后喜欢喝一杯茶。",
-    "exVi": "Ông nội thích uống một tách trà sau bữa ăn."
-  },
-  "差": {
-    "vi": "kém, thiếu, tệ",
-    "ex": "现在差十分就八点了。",
-    "exVi": "Bây giờ là tám giờ kém mười phút rồi."
-  },
-  "常": {
-    "vi": "thường, hay",
-    "ex": "周末我常去公园跑步。",
-    "exVi": "Cuối tuần tôi thường đi công viên chạy bộ."
-  },
-  "常常": {
-    "vi": "thường xuyên, hay",
-    "ex": "他常常在图书馆看书。",
-    "exVi": "Anh ấy thường xuyên đọc sách ở thư viện."
-  },
-  "唱": {
-    "vi": "hát, ca hát",
-    "ex": "妹妹唱中文歌唱得很好。",
-    "exVi": "Em gái hát bài hát tiếng Trung rất hay."
-  },
-  "唱歌": {
-    "vi": "hát, ca hát",
-    "ex": "同学们都在教室里唱歌。",
-    "exVi": "Các bạn học đều đang hát trong lớp học."
-  },
-  "车": {
-    "vi": "xe, ô tô",
-    "ex": "今天路上的车真多！",
-    "exVi": "Hôm nay xe cộ trên đường đông thật đấy!"
-  },
-  "车票": {
-    "vi": "vé xe, vé tàu",
-    "ex": "你买好明天的车票了吗？",
-    "exVi": "Bạn đã mua vé xe cho ngày mai chưa?"
-  },
-  "车上": {
-    "vi": "trên xe",
-    "ex": "早上的车上人非常多。",
-    "exVi": "Trên xe buổi sáng có rất nhiều người."
-  },
-  "车站": {
-    "vi": "bến xe, nhà ga",
-    "ex": "从我家到车站很近。",
-    "exVi": "Từ nhà tôi đến bến xe rất gần."
-  },
-  "吃": {
-    "vi": "ăn",
-    "ex": "你中午想吃面条还是米饭？",
-    "exVi": "Trưa nay bạn muốn ăn mì hay ăn cơm?"
-  },
-  "吃饭": {
-    "vi": "ăn cơm, dùng bữa",
-    "ex": "十二点了，我们去吃饭吧。",
-    "exVi": "Mười hai giờ rồi, chúng ta đi ăn cơm thôi."
-  },
-  "出": {
-    "vi": "ra, đi ra, xuất hiện",
-    "ex": "你早上几点出门？",
-    "exVi": "Buổi sáng bạn ra khỏi nhà lúc mấy giờ?"
-  },
-  "出来": {
-    "vi": "đi ra, hiện ra",
-    "ex": "快出来看看外面的雪吧！",
-    "exVi": "Mau ra xem tuyết ở bên ngoài đi!"
-  },
-  "出去": {
-    "vi": "đi ra ngoài",
-    "ex": "晚饭后爷爷喜欢出去走走。",
-    "exVi": "Sau bữa tối, ông nội thích đi ra ngoài đi dạo."
-  },
-  "穿": {
-    "vi": "mặc, đi (giày), đeo",
-    "ex": "今天风大，多穿点衣服。",
-    "exVi": "Hôm nay gió to, nhớ mặc thêm quần áo nhé."
-  },
-  "床": {
-    "vi": "cái giường",
-    "ex": "小猫正在床上睡觉呢。",
-    "exVi": "Con mèo nhỏ đang ngủ ở trên giường."
-  },
-  "次": {
-    "vi": "lần (lượng từ)",
-    "ex": "这本书我已经读过两次了。",
-    "exVi": "Quyển sách này tôi đã đọc qua hai lần rồi."
-  },
-  "从": {
-    "vi": "từ",
-    "ex": "他每天从家走路去学校。",
-    "exVi": "Hằng ngày anh ấy đi bộ từ nhà đến trường."
-  },
-  "错": {
-    "vi": "sai, lỗi, nhầm",
-    "ex": "对不起，我写错你的名字了。",
-    "exVi": "Xin lỗi, tôi viết nhầm tên của bạn rồi."
-  },
-  "打": {
-    "vi": "đánh, chơi (bóng), gọi (điện)",
-    "ex": "弟弟下课后去打篮球了。",
-    "exVi": "Sau giờ tan học, em trai đã đi chơi bóng rổ rồi."
-  },
-  "打车": {
-    "vi": "bắt taxi, gọi xe",
-    "ex": "太晚了，我们打车回家吧。",
-    "exVi": "Muộn quá rồi, chúng ta bắt taxi về nhà đi."
-  },
-  "打电话": {
-    "vi": "gọi điện thoại",
-    "ex": "晚上我给你打电话。",
-    "exVi": "Buổi tối tôi sẽ gọi điện thoại cho bạn."
-  },
-  "打开": {
-    "vi": "mở ra, bật lên",
-    "ex": "请帮我把门打开。",
-    "exVi": "Làm ơn giúp tôi mở cửa ra."
-  },
-  "打球": {
-    "vi": "chơi bóng, đánh bóng",
-    "ex": "周末哥哥常和朋友去打球。",
-    "exVi": "Cuối tuần anh trai thường đi chơi bóng với bạn."
-  },
-  "大": {
-    "vi": "to, lớn",
-    "ex": "这个苹果又大又甜。",
-    "exVi": "Quả táo này vừa to vừa ngọt."
-  },
-  "大学": {
-    "vi": "trường đại học, đại học",
-    "ex": "姐姐明年就要上大学了。",
-    "exVi": "Chị gái sang năm là vào đại học rồi."
-  },
-  "大学生": {
-    "vi": "sinh viên đại học",
-    "ex": "我哥哥现在是大学生了。",
-    "exVi": "Anh trai tôi bây giờ là sinh viên đại học rồi."
-  },
-  "到": {
-    "vi": "đến, tới",
-    "ex": "火车上午十点到上海。",
-    "exVi": "Tàu hỏa đến Thượng Hải lúc mười giờ sáng."
-  },
-  "地": {
-    "vi": "một cách (trợ từ), đất",
-    "ex": "她高兴地回来了。",
-    "exVi": "Cô ấy vui vẻ trở về."
-  },
-  "地点": {
-    "vi": "địa điểm, nơi chốn",
-    "ex": "明天见面的地点在哪里？",
-    "exVi": "Địa điểm gặp mặt ngày mai ở đâu vậy?"
-  },
-  "地方": {
-    "vi": "nơi, chỗ, địa phương",
-    "ex": "你最想去什么地方旅游？",
-    "exVi": "Bạn muốn đi du lịch ở nơi nào nhất?"
-  },
-  "地上": {
-    "vi": "trên mặt đất, trên sàn",
-    "ex": "地上有很多白色的雪。",
-    "exVi": "Trên mặt đất có rất nhiều tuyết trắng."
-  },
-  "地图": {
-    "vi": "bản đồ",
-    "ex": "桌子上有一张中国地图。",
-    "exVi": "Trên bàn có một tấm bản đồ Trung Quốc."
-  },
-  "的": {
-    "vi": "của (trợ từ)",
-    "ex": "这是李老师的汉语书。",
-    "exVi": "Đây là sách tiếng Hán của thầy Lý."
-  },
-  "得到": {
-    "vi": "nhận được, đạt được",
-    "ex": "他得到了很多朋友的帮助。",
-    "exVi": "Anh ấy đã nhận được sự giúp đỡ của rất nhiều bạn bè."
-  },
-  "等": {
-    "vi": "đợi, chờ",
-    "ex": "请在门口等我五分钟。",
-    "exVi": "Xin hãy đợi tôi năm phút ở cổng nhé."
-  },
-  "弟": {
-    "vi": "em trai",
-    "ex": "这是我弟，他今年十岁。",
-    "exVi": "Đây là em trai tôi, năm nay em ấy mười tuổi."
-  },
-  "弟弟": {
-    "vi": "em trai",
-    "ex": "弟弟正在房间里写作业。",
-    "exVi": "Em trai đang làm bài tập ở trong phòng."
-  },
-  "第": {
-    "vi": "thứ (tiền tố số thứ tự)",
-    "ex": "今天我们学习第一课。",
-    "exVi": "Hôm nay chúng ta học bài thứ nhất."
-  },
-  "第二": {
-    "vi": "thứ hai",
-    "ex": "这是我第二次来中国。",
-    "exVi": "Đây là lần thứ hai tôi đến Trung Quốc."
-  },
-  "点": {
-    "vi": "giờ, chút, gọi (món)",
-    "ex": "你每天晚上几点睡觉？",
-    "exVi": "Mỗi tối bạn đi ngủ lúc mấy giờ?"
-  },
-  "电": {
-    "vi": "điện",
-    "ex": "房间里没有电，很黑。",
-    "exVi": "Trong phòng không có điện, tối lắm."
-  },
-  "电话": {
-    "vi": "điện thoại, cuộc gọi",
-    "ex": "请把你的电话写在这里。",
-    "exVi": "Xin hãy viết số điện thoại của bạn vào đây."
-  },
-  "电脑": {
-    "vi": "máy tính, máy vi tính",
-    "ex": "姐姐买了一台新电脑。",
-    "exVi": "Chị gái đã mua một chiếc máy tính mới."
-  },
-  "电视": {
-    "vi": "ti vi, truyền hình",
-    "ex": "爷爷每天晚上都看电视。",
-    "exVi": "Ông nội xem ti vi vào mỗi buổi tối."
-  },
-  "电视机": {
-    "vi": "máy ti vi, máy thu hình",
-    "ex": "我们家有两台电视机。",
-    "exVi": "Nhà chúng tôi có hai chiếc ti vi."
-  },
-  "电影": {
-    "vi": "phim, điện ảnh",
-    "ex": "这个电影非常好看。",
-    "exVi": "Bộ phim này rất hay."
-  },
-  "电影院": {
-    "vi": "rạp chiếu phim",
-    "ex": "学校前面有一家电影院。",
-    "exVi": "Phía trước trường học có một rạp chiếu phim."
-  },
-  "东": {
-    "vi": "đông, phương đông",
-    "ex": "太阳每天从东面出来。",
-    "exVi": "Mặt trời mọc từ phía đông mỗi ngày."
-  },
-  "东边": {
-    "vi": "phía đông, bên đông",
-    "ex": "书店在饭店的东边。",
-    "exVi": "Hiệu sách ở phía đông của nhà hàng."
-  },
-  "东西": {
-    "vi": "đồ vật, đồ đạc, thứ",
-    "ex": "妈妈在商店买了很多东西。",
-    "exVi": "Mẹ đã mua rất nhiều đồ ở cửa hàng."
-  },
-  "动": {
-    "vi": "động, di chuyển, cử động",
-    "ex": "请坐好，先别动。",
-    "exVi": "Xin hãy ngồi yên, tạm thời đừng cử động."
-  },
-  "动作": {
-    "vi": "động tác, cử động",
-    "ex": "请大家看老师的动作。",
-    "exVi": "Mọi người hãy nhìn động tác của thầy giáo nhé."
-  },
-  "都": {
-    "vi": "đều, cả",
-    "ex": "我们全家人都喜欢喝茶。",
-    "exVi": "Cả gia đình chúng tôi đều thích uống trà."
-  },
-  "读": {
-    "vi": "đọc, đọc to",
-    "ex": "请跟我一起读这个词。",
-    "exVi": "Xin hãy đọc từ này cùng với tôi."
-  },
-  "读书": {
-    "vi": "đọc sách, đi học",
-    "ex": "妹妹现在在北京读书。",
-    "exVi": "Em gái hiện đang đi học ở Bắc Kinh."
-  },
-  "对": {
-    "vi": "đúng, đối với",
-    "ex": "王老师说得很对。",
-    "exVi": "Thầy Vương nói rất đúng."
-  },
-  "对不起": {
-    "vi": "xin lỗi",
-    "ex": "对不起，今天我来晚了。",
-    "exVi": "Xin lỗi, hôm nay tôi đến muộn rồi."
-  },
-  "多": {
-    "vi": "nhiều, hơn",
-    "ex": "今天公园里的人真多！",
-    "exVi": "Hôm nay người trong công viên đông thật đấy!"
-  },
-  "多少": {
-    "vi": "bao nhiêu",
-    "ex": "请问这些苹果多少钱？",
-    "exVi": "Xin hỏi chỗ táo này bao nhiêu tiền vậy?"
-  },
-  "饿": {
-    "vi": "đói, đói bụng",
-    "ex": "走了这么久，我有点饿了。",
-    "exVi": "Đi lâu như vậy rồi, tôi hơi đói bụng rồi."
-  },
-  "儿子": {
-    "vi": "con trai",
-    "ex": "张老师的儿子今年八岁。",
-    "exVi": "Con trai của thầy Trương năm nay tám tuổi."
-  },
-  "二": {
-    "vi": "hai, số 2",
-    "ex": "我家住在二楼。",
-    "exVi": "Nhà tôi ở tầng hai."
-  },
-  "饭": {
-    "vi": "cơm, bữa ăn",
-    "ex": "饭快好了，先洗手吧。",
-    "exVi": "Cơm sắp chín rồi, đi rửa tay trước đi."
-  },
-  "饭店": {
-    "vi": "nhà hàng, khách sạn",
-    "ex": "今晚我们在那家饭店吃饭。",
-    "exVi": "Tối nay chúng tôi ăn cơm ở nhà hàng kia."
-  },
-  "房间": {
-    "vi": "căn phòng, phòng",
-    "ex": "这个房间里有一张床。",
-    "exVi": "Trong căn phòng này có một chiếc giường."
-  },
-  "房子": {
-    "vi": "ngôi nhà, căn nhà",
-    "ex": "他想在学校旁边买房子。",
-    "exVi": "Anh ấy muốn mua nhà ở bên cạnh trường học."
-  },
-  "放": {
-    "vi": "đặt, để, thả",
-    "ex": "我把书放在桌子上了。",
-    "exVi": "Tôi đã đặt quyển sách lên trên bàn rồi."
-  },
-  "放假": {
-    "vi": "nghỉ lễ, được nghỉ",
-    "ex": "下个星期我们就要放假了。",
-    "exVi": "Tuần sau là chúng tôi được nghỉ rồi."
-  },
-  "放学": {
-    "vi": "tan học, tan trường",
-    "ex": "孩子们下午四点半放学。",
-    "exVi": "Bọn trẻ tan học lúc bốn giờ rưỡi chiều."
-  },
-  "飞": {
-    "vi": "bay",
-    "ex": "几只小鸟在天上飞。",
-    "exVi": "Mấy chú chim nhỏ đang bay trên bầu trời."
-  },
-  "飞机": {
-    "vi": "máy bay",
-    "ex": "明天我坐飞机去上海。",
-    "exVi": "Ngày mai tôi đi máy bay đến Thượng Hải."
-  },
-  "非常": {
-    "vi": "rất, vô cùng",
-    "ex": "今天的天气非常好。",
-    "exVi": "Thời tiết hôm nay rất đẹp."
-  },
-  "分": {
-    "vi": "phút, điểm, chia",
-    "ex": "现在是上午九点十分。",
-    "exVi": "Bây giờ là chín giờ mười phút sáng."
-  },
-  "风": {
-    "vi": "gió",
-    "ex": "今天的风很大，有点冷。",
-    "exVi": "Gió hôm nay rất to, hơi lạnh."
-  },
-  "干": {
-    "vi": "làm, khô",
-    "ex": "外面的衣服都已经干了。",
-    "exVi": "Quần áo bên ngoài đều đã khô hết rồi."
-  },
-  "干净": {
-    "vi": "sạch sẽ",
-    "ex": "这件白衣服非常干净。",
-    "exVi": "Chiếc áo trắng này rất sạch sẽ."
-  },
-  "干什么": {
-    "vi": "làm gì, làm cái gì",
-    "ex": "周末你在家干什么呢？",
-    "exVi": "Cuối tuần bạn đang làm gì ở nhà vậy?"
-  },
-  "高": {
-    "vi": "cao",
-    "ex": "我哥哥比爸爸还高。",
-    "exVi": "Anh trai tôi còn cao hơn cả bố."
-  },
-  "高兴": {
-    "vi": "vui, vui mừng",
-    "ex": "认识你我非常高兴！",
-    "exVi": "Rất vui được làm quen với bạn!"
-  },
-  "告诉": {
-    "vi": "nói cho biết, báo cho",
-    "ex": "他告诉我明天有雨。",
-    "exVi": "Anh ấy nói với tôi ngày mai có mưa."
-  },
-  "哥": {
-    "vi": "anh trai",
-    "ex": "哥，明天你去机场吗？",
-    "exVi": "Anh ơi, ngày mai anh có ra sân bay không?"
-  },
-  "哥哥": {
-    "vi": "anh trai",
-    "ex": "哥哥在一家医院工作。",
-    "exVi": "Anh trai tôi làm việc ở một bệnh viện."
-  },
-  "歌": {
-    "vi": "bài hát, ca khúc",
-    "ex": "我非常喜欢这首歌。",
-    "exVi": "Tôi rất thích bài hát này."
-  },
-  "个": {
-    "vi": "cái, người (lượng từ)",
-    "ex": "桌子上放着三个苹果。",
-    "exVi": "Trên bàn đang đặt ba quả táo."
-  },
-  "给": {
-    "vi": "cho, đưa cho",
-    "ex": "妈妈给我买了一件衣服。",
-    "exVi": "Mẹ đã mua cho tôi một chiếc áo."
-  },
-  "跟": {
-    "vi": "cùng, với, theo",
-    "ex": "星期天我跟妈妈去买菜。",
-    "exVi": "Chủ nhật tôi đi mua rau cùng mẹ."
-  },
-  "工人": {
-    "vi": "công nhân",
-    "ex": "我的爸爸是一名工人。",
-    "exVi": "Bố của tôi là một công nhân."
-  },
-  "工作": {
-    "vi": "công việc, làm việc",
-    "ex": "姐姐很喜欢现在的工作。",
-    "exVi": "Chị gái rất thích công việc hiện tại."
-  },
-  "关": {
-    "vi": "đóng, tắt",
-    "ex": "出门前请把灯关上。",
-    "exVi": "Trước khi ra ngoài nhớ tắt đèn nhé."
-  },
-  "关上": {
-    "vi": "đóng lại, tắt đi",
-    "ex": "天冷了，关上门吧。",
-    "exVi": "Trời lạnh rồi, đóng cửa lại đi."
-  },
-  "贵": {
-    "vi": "đắt, đắt đỏ",
-    "ex": "这件衣服有点儿贵。",
-    "exVi": "Chiếc áo này hơi đắt."
-  },
-  "国": {
-    "vi": "nước, quốc gia",
-    "ex": "请问你是哪国人？",
-    "exVi": "Xin hỏi bạn là người nước nào?"
-  },
-  "国家": {
-    "vi": "đất nước, quốc gia",
-    "ex": "这是一个很大的国家。",
-    "exVi": "Đây là một đất nước rất lớn."
-  },
-  "国外": {
-    "vi": "nước ngoài",
-    "ex": "我哥哥在国外工作。",
-    "exVi": "Anh trai tôi làm việc ở nước ngoài."
-  },
-  "过": {
-    "vi": "qua, từng, đã từng",
-    "ex": "我去过北京两次。",
-    "exVi": "Tôi đã từng đi Bắc Kinh hai lần."
-  },
-  "还": {
-    "vi": "vẫn, còn",
-    "ex": "他现在还在公司上班。",
-    "exVi": "Bây giờ anh ấy vẫn đang đi làm ở công ty."
-  },
-  "还是": {
-    "vi": "hay là, vẫn là",
-    "ex": "你喝茶还是喝咖啡？",
-    "exVi": "Bạn uống trà hay uống cà phê?"
-  },
-  "还有": {
-    "vi": "còn có, ngoài ra còn",
-    "ex": "桌子上还有两个苹果。",
-    "exVi": "Trên bàn còn có hai quả táo."
-  },
-  "孩子": {
-    "vi": "trẻ em, con cái",
-    "ex": "这个孩子很喜欢读书。",
-    "exVi": "Đứa trẻ này rất thích đọc sách."
-  },
-  "汉语": {
-    "vi": "tiếng Hán, tiếng Trung",
-    "ex": "我每天都学习汉语。",
-    "exVi": "Mỗi ngày tôi đều học tiếng Trung."
-  },
-  "汉字": {
-    "vi": "chữ Hán",
-    "ex": "你会写这个汉字吗？",
-    "exVi": "Bạn biết viết chữ Hán này không?"
-  },
-  "好": {
-    "vi": "tốt, khỏe, được",
-    "ex": "今天的天气真好！",
-    "exVi": "Thời tiết hôm nay thật đẹp!"
-  },
-  "好吃": {
-    "vi": "ngon, ăn ngon",
-    "ex": "妈妈做的菜真好吃！",
-    "exVi": "Món mẹ nấu ngon thật đấy!"
-  },
-  "好看": {
-    "vi": "đẹp, hay (phim, sách)",
-    "ex": "这件白衣服真好看。",
-    "exVi": "Chiếc áo trắng này đẹp thật đấy."
-  },
-  "好听": {
-    "vi": "hay, êm tai",
-    "ex": "这首歌真好听！",
-    "exVi": "Bài hát này hay thật đấy!"
-  },
-  "好玩儿": {
-    "vi": "vui, thú vị",
-    "ex": "这个公园很好玩儿。",
-    "exVi": "Công viên này rất thú vị."
-  },
-  "号": {
-    "vi": "ngày (trong tháng), số",
-    "ex": "今天是五月十号。",
-    "exVi": "Hôm nay là ngày 10 tháng 5."
-  },
-  "喝": {
-    "vi": "uống",
-    "ex": "我早上喜欢喝热茶。",
-    "exVi": "Buổi sáng tôi thích uống trà nóng."
-  },
-  "和": {
-    "vi": "và, cùng với",
-    "ex": "我和朋友一起看电影。",
-    "exVi": "Tôi và bạn cùng nhau xem phim."
-  },
-  "很": {
-    "vi": "rất",
-    "ex": "我今天很高兴。",
-    "exVi": "Hôm nay tôi rất vui."
-  },
-  "后": {
-    "vi": "sau, phía sau",
-    "ex": "下课后我们去吃饭吧。",
-    "exVi": "Sau khi tan học chúng ta đi ăn cơm nhé."
-  },
-  "后边": {
-    "vi": "phía sau, đằng sau",
-    "ex": "学校后边有个小公园。",
-    "exVi": "Phía sau trường có một công viên nhỏ."
-  },
-  "后天": {
-    "vi": "ngày kia",
-    "ex": "我后天坐飞机去上海。",
-    "exVi": "Ngày kia tôi đi máy bay đến Thượng Hải."
-  },
-  "花": {
-    "vi": "hoa, tiêu (tiền, thời gian)",
-    "ex": "桌子上的花很漂亮。",
-    "exVi": "Bông hoa trên bàn rất đẹp."
-  },
-  "话": {
-    "vi": "lời nói, câu nói",
-    "ex": "我听不懂他说的话。",
-    "exVi": "Tôi nghe không hiểu lời anh ấy nói."
-  },
-  "坏": {
-    "vi": "hỏng, xấu, tồi",
-    "ex": "我的旧手机坏了。",
-    "exVi": "Chiếc điện thoại cũ của tôi hỏng rồi."
-  },
-  "回": {
-    "vi": "về, quay về, trở lại",
-    "ex": "我晚上八点回学校。",
-    "exVi": "Tối 8 giờ tôi về trường."
-  },
-  "回答": {
-    "vi": "trả lời, câu trả lời",
-    "ex": "请回答老师的这个问题。",
-    "exVi": "Xin hãy trả lời câu hỏi này của thầy giáo."
-  },
-  "回到": {
-    "vi": "về đến, trở về",
-    "ex": "爸爸刚回到北京。",
-    "exVi": "Bố vừa mới về đến Bắc Kinh."
-  },
-  "回家": {
-    "vi": "về nhà",
-    "ex": "下班后我就回家。",
-    "exVi": "Tan làm xong là tôi về nhà ngay."
-  },
-  "回来": {
-    "vi": "quay về, trở về",
-    "ex": "妈妈买完菜就回来了。",
-    "exVi": "Mẹ mua thức ăn xong là về ngay."
-  },
-  "回去": {
-    "vi": "trở về, quay về",
-    "ex": "天黑了，我们早点回去吧。",
-    "exVi": "Trời tối rồi, chúng ta về sớm thôi."
-  },
-  "会": {
-    "vi": "biết (kỹ năng), sẽ, cuộc họp",
-    "ex": "我妹妹会说一点儿汉语。",
-    "exVi": "Em gái tôi biết nói một chút tiếng Trung."
-  },
-  "火车": {
-    "vi": "tàu hỏa, xe lửa",
-    "ex": "我打算坐火车去旅游。",
-    "exVi": "Tôi định đi tàu hỏa đi du lịch."
-  },
-  "机场": {
-    "vi": "sân bay",
-    "ex": "我要去机场接朋友。",
-    "exVi": "Tôi phải ra sân bay đón bạn."
-  },
-  "机票": {
-    "vi": "vé máy bay",
-    "ex": "我在网上买了机票。",
-    "exVi": "Tôi đã mua vé máy bay trên mạng."
-  },
-  "鸡蛋": {
-    "vi": "trứng gà",
-    "ex": "我每天早上吃一个鸡蛋。",
-    "exVi": "Mỗi sáng tôi ăn một quả trứng gà."
-  },
-  "几": {
-    "vi": "mấy, vài",
-    "ex": "你们家有几口人？",
-    "exVi": "Nhà bạn có mấy người?"
-  },
-  "记": {
-    "vi": "nhớ, ghi chép",
-    "ex": "我在本子上记新词。",
-    "exVi": "Tôi ghi từ mới vào trong vở."
-  },
-  "记得": {
-    "vi": "nhớ, còn nhớ",
-    "ex": "我还记得他的名字。",
-    "exVi": "Tôi vẫn còn nhớ tên của anh ấy."
-  },
-  "记住": {
-    "vi": "ghi nhớ, nhớ kỹ",
-    "ex": "你一定要记住这个时间。",
-    "exVi": "Bạn nhất định phải nhớ kỹ thời gian này."
-  },
-  "家": {
-    "vi": "nhà, gia đình",
-    "ex": "我家离学校不太远。",
-    "exVi": "Nhà tôi cách trường không quá xa."
-  },
-  "家里": {
-    "vi": "trong nhà, ở nhà",
-    "ex": "周末我喜欢在家里休息。",
-    "exVi": "Cuối tuần tôi thích nghỉ ngơi ở nhà."
-  },
-  "家人": {
-    "vi": "người nhà, gia đình",
-    "ex": "晚上我和家人一起吃饭。",
-    "exVi": "Buổi tối tôi ăn cơm cùng người nhà."
-  },
-  "间": {
-    "vi": "gian, căn (lượng từ phòng), khoảng giữa",
-    "ex": "这间教室很干净。",
-    "exVi": "Phòng học này rất sạch sẽ."
-  },
-  "见": {
-    "vi": "gặp, thấy",
-    "ex": "我们明天上午九点见！",
-    "exVi": "Sáng mai 9 giờ chúng ta gặp nhé!"
-  },
-  "见面": {
-    "vi": "gặp mặt",
-    "ex": "我们好久没有见面了。",
-    "exVi": "Chúng ta lâu lắm rồi không gặp mặt."
-  },
-  "叫": {
-    "vi": "gọi, tên là, kêu",
-    "ex": "请问你叫什么名字？",
-    "exVi": "Xin hỏi bạn tên là gì?"
-  },
-  "教": {
-    "vi": "dạy",
-    "ex": "王老师教我们汉语。",
-    "exVi": "Thầy Vương dạy chúng tôi tiếng Trung."
-  },
-  "教学楼": {
-    "vi": "tòa nhà giảng đường, khu nhà học",
-    "ex": "图书馆在教学楼旁边。",
-    "exVi": "Thư viện nằm bên cạnh tòa nhà giảng đường."
-  },
-  "介绍": {
-    "vi": "giới thiệu",
-    "ex": "请你介绍一下自己吧。",
-    "exVi": "Mời bạn giới thiệu một chút về bản thân nhé."
-  },
-  "姐": {
-    "vi": "chị, chị gái",
-    "ex": "姐，你今天下班早吗？",
-    "exVi": "Chị ơi, hôm nay chị tan làm sớm không?"
-  },
-  "姐姐": {
-    "vi": "chị gái",
-    "ex": "我姐姐在医院当医生。",
-    "exVi": "Chị gái tôi làm bác sĩ ở bệnh viện."
-  },
-  "今年": {
-    "vi": "năm nay",
-    "ex": "我弟弟今年十二岁了。",
-    "exVi": "Em trai tôi năm nay mười hai tuổi rồi."
-  },
-  "今天": {
-    "vi": "hôm nay",
-    "ex": "今天是我妈妈的生日。",
-    "exVi": "Hôm nay là sinh nhật của mẹ tôi."
-  },
-  "进": {
-    "vi": "vào, tiến vào",
-    "ex": "请进，别站在门外。",
-    "exVi": "Mời vào, đừng đứng ngoài cửa."
-  },
-  "进来": {
-    "vi": "vào đây, đi vào",
-    "ex": "外面冷，快进来坐吧。",
-    "exVi": "Bên ngoài lạnh đấy, mau vào đây ngồi đi."
-  },
-  "进去": {
-    "vi": "đi vào, vào trong",
-    "ex": "门开着，我们进去看看吧。",
-    "exVi": "Cửa đang mở, chúng ta vào trong xem thử đi."
-  },
-  "九": {
-    "vi": "chín, số 9",
-    "ex": "我每天晚上九点看书。",
-    "exVi": "Mỗi tối 9 giờ tôi đọc sách."
-  },
-  "就": {
-    "vi": "liền, ngay, chính là",
-    "ex": "我写完作业就睡觉。",
-    "exVi": "Tôi làm xong bài tập là đi ngủ ngay."
-  },
-  "觉得": {
-    "vi": "cảm thấy, cho rằng",
-    "ex": "我觉得汉语不太难。",
-    "exVi": "Tôi cảm thấy tiếng Trung không quá khó."
-  },
-  "开": {
-    "vi": "mở, lái (xe), bật",
-    "ex": "商店早上八点开门。",
-    "exVi": "Cửa hàng mở cửa lúc 8 giờ sáng."
-  },
-  "开车": {
-    "vi": "lái xe",
-    "ex": "爸爸每天开车去上班。",
-    "exVi": "Bố mỗi ngày lái xe đi làm."
-  },
-  "开会": {
-    "vi": "họp, mở cuộc họp",
-    "ex": "我们下午两点要开会。",
-    "exVi": "Chiều nay 2 giờ chúng tôi phải họp."
-  },
-  "开玩笑": {
-    "vi": "nói đùa, đùa giỡn",
-    "ex": "别生气，我只是开玩笑。",
-    "exVi": "Đừng giận, tôi chỉ nói đùa thôi."
-  },
-  "看": {
-    "vi": "xem, nhìn, đọc",
-    "ex": "我喜欢晚上看书听音乐。",
-    "exVi": "Tôi thích buổi tối đọc sách và nghe nhạc."
-  },
-  "看病": {
-    "vi": "khám bệnh",
-    "ex": "他生病了，去医院看病了。",
-    "exVi": "Anh ấy bị ốm rồi, đã đi bệnh viện khám bệnh."
-  },
-  "看到": {
-    "vi": "nhìn thấy",
-    "ex": "我在路上看到他了。",
-    "exVi": "Tôi đã nhìn thấy anh ấy trên đường."
-  },
-  "看见": {
-    "vi": "nhìn thấy, trông thấy",
-    "ex": "你看见我的手机了吗？",
-    "exVi": "Bạn có nhìn thấy điện thoại của tôi không?"
-  },
-  "考": {
-    "vi": "thi, kiểm tra",
-    "ex": "明天上午我们要考汉语。",
-    "exVi": "Sáng mai chúng tôi phải thi tiếng Trung."
-  },
-  "考试": {
-    "vi": "thi, kỳ thi",
-    "ex": "下星期我们有汉语考试。",
-    "exVi": "Tuần sau chúng tôi có kỳ thi tiếng Trung."
-  },
-  "渴": {
-    "vi": "khát, khát nước",
-    "ex": "我有点儿渴，想喝水。",
-    "exVi": "Tôi hơi khát, muốn uống nước."
-  },
-  "课": {
-    "vi": "tiết học, môn học, bài học",
-    "ex": "我今天上午有三节课。",
-    "exVi": "Sáng nay tôi có ba tiết học."
-  },
-  "课本": {
-    "vi": "sách giáo khoa",
-    "ex": "请大家打开汉语课本。",
-    "exVi": "Mời mọi người mở sách giáo khoa tiếng Trung ra."
-  },
-  "课文": {
-    "vi": "bài khóa, bài đọc",
-    "ex": "请大家一起读课文。",
-    "exVi": "Mời mọi người cùng đọc bài khóa."
-  },
-  "口": {
-    "vi": "miệng, người (nhân khẩu), ngụm",
-    "ex": "我家一共有四口人。",
-    "exVi": "Nhà tôi có tổng cộng bốn người."
-  },
-  "块": {
-    "vi": "đồng (tiền tệ), miếng, cục",
-    "ex": "这杯咖啡十五块钱。",
-    "exVi": "Cốc cà phê này 15 đồng."
-  },
-  "快": {
-    "vi": "nhanh, sắp",
-    "ex": "时间过得真快啊！",
-    "exVi": "Thời gian trôi qua nhanh thật đấy!"
-  },
-  "来": {
-    "vi": "đến, tới",
-    "ex": "欢迎你来我们学校！",
-    "exVi": "Chào mừng bạn đến trường của chúng tôi!"
-  },
-  "来到": {
-    "vi": "đến, đi đến",
-    "ex": "欢迎大家来到中国！",
-    "exVi": "Chào mừng mọi người đến với Trung Quốc!"
-  },
-  "老": {
-    "vi": "già, cũ, lâu năm",
-    "ex": "他是我的老朋友。",
-    "exVi": "Anh ấy là bạn cũ của tôi."
-  },
-  "老人": {
-    "vi": "người già, người cao tuổi",
-    "ex": "早上公园里有很多老人。",
-    "exVi": "Buổi sáng trong công viên có rất nhiều người già."
-  },
-  "老师": {
-    "vi": "giáo viên, thầy giáo, cô giáo",
-    "ex": "李老师对学生非常好。",
-    "exVi": "Cô Lý đối với học sinh rất tốt."
-  },
-  "了": {
-    "vi": "rồi, đã (trợ từ ngữ khí)",
-    "ex": "外面开始下大雨了。",
-    "exVi": "Bên ngoài bắt đầu mưa to rồi."
-  },
-  "累": {
-    "vi": "mệt, mệt mỏi",
-    "ex": "今天工作太忙，我很累。",
-    "exVi": "Hôm nay công việc bận quá, tôi rất mệt."
-  },
-  "冷": {
-    "vi": "lạnh",
-    "ex": "北京的冬天非常冷。",
-    "exVi": "Mùa đông ở Bắc Kinh rất lạnh."
-  },
-  "里": {
-    "vi": "trong, bên trong",
-    "ex": "书包里有一本新书。",
-    "exVi": "Trong cặp sách có một quyển sách mới."
-  },
-  "里边": {
-    "vi": "bên trong, phía trong",
-    "ex": "教室里边有很多学生。",
-    "exVi": "Bên trong phòng học có rất nhiều học sinh."
-  },
-  "两": {
-    "vi": "hai, đôi",
-    "ex": "我买了两张电影票。",
-    "exVi": "Tôi đã mua hai vé xem phim."
-  },
-  "零": {
-    "vi": "không, số 0",
-    "ex": "这本书一百零五块。",
-    "exVi": "Cuốn sách này 105 đồng."
-  },
-  "六": {
-    "vi": "sáu, số 6",
-    "ex": "我每天早上六点起床。",
-    "exVi": "Mỗi sáng 6 giờ tôi thức dậy."
-  },
-  "楼": {
-    "vi": "tòa nhà, tầng, lầu",
-    "ex": "我们住在三楼。",
-    "exVi": "Chúng tôi sống ở tầng ba."
-  },
-  "楼上": {
-    "vi": "tầng trên, trên lầu",
-    "ex": "老师的办公室在楼上。",
-    "exVi": "Văn phòng của thầy giáo ở tầng trên."
-  },
-  "楼下": {
-    "vi": "tầng dưới, dưới lầu",
-    "ex": "我在楼下等你一起走。",
-    "exVi": "Tôi đợi bạn ở dưới lầu rồi cùng đi."
-  },
-  "路": {
-    "vi": "đường, con đường",
-    "ex": "这条路去火车站很近。",
-    "exVi": "Con đường này đi đến ga tàu hỏa rất gần."
-  },
-  "路口": {
-    "vi": "ngã tư, giao lộ, đầu đường",
-    "ex": "我在前面的路口等你。",
-    "exVi": "Tôi đợi bạn ở ngã tư phía trước."
-  },
-  "路上": {
-    "vi": "trên đường",
-    "ex": "路上车很多，请慢点走。",
-    "exVi": "Trên đường xe rất đông, xin hãy đi chậm thôi."
-  },
-  "妈": {
-    "vi": "mẹ, má",
-    "ex": "妈，今天晚上吃什么？",
-    "exVi": "Mẹ ơi, tối nay ăn gì thế?"
-  },
-  "妈妈": {
-    "vi": "mẹ, má",
-    "ex": "妈妈每天都起得很早。",
-    "exVi": "Mẹ mỗi ngày đều dậy rất sớm."
-  },
-  "马路": {
-    "vi": "đường cái, đường lớn",
-    "ex": "过马路的时候要小心。",
-    "exVi": "Khi qua đường phải cẩn thận."
-  },
-  "马上": {
-    "vi": "ngay lập tức, sắp",
-    "ex": "电影马上就要开始了。",
-    "exVi": "Bộ phim sắp bắt đầu rồi."
-  },
-  "吗": {
-    "vi": "không, à (trợ từ nghi vấn)",
-    "ex": "你喜欢吃中国菜吗？",
-    "exVi": "Bạn có thích ăn món Trung Quốc không?"
-  },
-  "买": {
-    "vi": "mua",
-    "ex": "我想去超市买点水果。",
-    "exVi": "Tôi muốn đi siêu thị mua một ít hoa quả."
-  },
-  "慢": {
-    "vi": "chậm, từ từ",
-    "ex": "下雨了，开车慢一点儿。",
-    "exVi": "Trời mưa rồi, lái xe chậm một chút."
-  },
-  "忙": {
-    "vi": "bận, bận rộn",
-    "ex": "你最近工作忙不忙？",
-    "exVi": "Gần đây công việc của bạn có bận không?"
-  },
-  "毛": {
-    "vi": "hào (đơn vị tiền tệ), lông",
-    "ex": "这个本子两块五毛。",
-    "exVi": "Quyển vở này 2 đồng 5 hào."
-  },
-  "没": {
-    "vi": "chưa, không, không có",
-    "ex": "今天早上我没吃早饭。",
-    "exVi": "Sáng nay tôi chưa ăn sáng."
-  },
-  "没关系": {
-    "vi": "không sao đâu, không có gì",
-    "ex": "没关系，下次早点来就行。",
-    "exVi": "Không sao đâu, lần sau đến sớm hơn là được."
-  },
-  "没什么": {
-    "vi": "không có gì",
-    "ex": "今天下午我没什么事。",
-    "exVi": "Chiều nay tôi không có việc gì."
-  },
-  "没事儿": {
-    "vi": "không sao, không có việc gì",
-    "ex": "你周末没事儿就来玩吧。",
-    "exVi": "Cuối tuần bạn không có việc gì thì sang chơi nhé."
-  },
-  "没有": {
-    "vi": "không có, chưa",
-    "ex": "我今天没有时间去玩。",
-    "exVi": "Hôm nay tôi không có thời gian đi chơi."
-  },
-  "妹": {
-    "vi": "em gái",
-    "ex": "妹，帮我拿一下杯子。",
-    "exVi": "Em ơi, lấy giúp anh cái cốc với."
-  },
-  "妹妹": {
-    "vi": "em gái",
-    "ex": "我妹妹很喜欢听音乐。",
-    "exVi": "Em gái tôi rất thích nghe nhạc."
-  },
-  "门": {
-    "vi": "cửa, cổng, môn (học)",
-    "ex": "请你帮我开一下门。",
-    "exVi": "Bạn mở cửa giúp tôi với."
-  },
-  "门口": {
-    "vi": "cổng, cửa ra vào",
-    "ex": "我在学校门口等你。",
-    "exVi": "Tôi đợi bạn ở cổng trường."
-  },
-  "门票": {
-    "vi": "vé vào cửa",
-    "ex": "这个公园的门票很便宜。",
-    "exVi": "Vé vào cửa của công viên này rất rẻ."
-  },
-  "们": {
-    "vi": "các, chúng (hậu tố số nhiều)",
-    "ex": "同学们都在教室里学习。",
-    "exVi": "Các bạn học đều đang học trong phòng học."
-  },
-  "米饭": {
-    "vi": "cơm",
-    "ex": "我中午吃了一碗米饭。",
-    "exVi": "Buổi trưa tôi đã ăn một bát cơm."
-  },
-  "面包": {
-    "vi": "bánh mì",
-    "ex": "早饭我吃面包喝牛奶。",
-    "exVi": "Bữa sáng tôi ăn bánh mì và uống sữa."
-  },
-  "面条儿": {
-    "vi": "mì, mì sợi",
-    "ex": "我中午想吃一碗面条儿。",
-    "exVi": "Buổi trưa tôi muốn ăn một bát mì."
-  },
-  "名字": {
-    "vi": "tên",
-    "ex": "你的中文名字真好听。",
-    "exVi": "Tên tiếng Trung của bạn nghe hay thật đấy."
-  },
-  "明白": {
-    "vi": "hiểu, rõ ràng",
-    "ex": "老师讲的我都明白了。",
-    "exVi": "Những gì thầy giáo giảng tôi đều hiểu rồi."
-  },
-  "明年": {
-    "vi": "năm sau, sang năm",
-    "ex": "我明年想去中国旅游。",
-    "exVi": "Năm sau tôi muốn đi Trung Quốc du lịch."
-  },
-  "明天": {
-    "vi": "ngày mai",
-    "ex": "明天是星期六，不上课。",
-    "exVi": "Ngày mai là thứ Bảy, không phải đi học."
-  },
-  "拿": {
-    "vi": "cầm, lấy, mang",
-    "ex": "请帮我拿一下那本书。",
-    "exVi": "Làm ơn lấy giúp tôi quyển sách kia với."
-  },
-  "哪": {
-    "vi": "nào, đâu",
-    "ex": "你想买哪件衣服？",
-    "exVi": "Bạn muốn mua chiếc áo nào?"
-  },
-  "哪儿": {
-    "vi": "đâu, ở đâu",
-    "ex": "你家住在哪儿？",
-    "exVi": "Nhà bạn ở đâu?"
-  },
-  "哪里": {
-    "vi": "đâu, ở đâu",
-    "ex": "明天我们去哪里玩儿？",
-    "exVi": "Ngày mai chúng ta đi đâu chơi?"
-  },
-  "哪些": {
-    "vi": "những nào, những cái nào",
-    "ex": "你买了哪些水果？",
-    "exVi": "Bạn đã mua những loại trái cây nào?"
-  },
-  "那": {
-    "vi": "kia, đó, vậy thì",
-    "ex": "那个人是我的老师。",
-    "exVi": "Người kia là giáo viên của tôi."
-  },
-  "那边": {
-    "vi": "bên kia, phía kia",
-    "ex": "书店在公园那边。",
-    "exVi": "Hiệu sách ở phía bên kia công viên."
-  },
-  "那儿": {
-    "vi": "ở đó, chỗ kia",
-    "ex": "我的书在那儿。",
-    "exVi": "Sách của tôi ở chỗ kia."
-  },
-  "那里": {
-    "vi": "ở đó, nơi đó",
-    "ex": "那里的天气非常好。",
-    "exVi": "Thời tiết ở đó rất đẹp."
-  },
-  "那些": {
-    "vi": "những cái kia, những người đó",
-    "ex": "那些书都是我的。",
-    "exVi": "Những quyển sách kia đều là của tôi."
-  },
-  "奶": {
-    "vi": "sữa",
-    "ex": "妹妹每天早上喝奶。",
-    "exVi": "Em gái mỗi sáng đều uống sữa."
-  },
-  "奶奶": {
-    "vi": "bà nội",
-    "ex": "我周末去看奶奶。",
-    "exVi": "Cuối tuần tôi đi thăm bà nội."
-  },
-  "男": {
-    "vi": "nam, đàn ông",
-    "ex": "我们班有十个男同学。",
-    "exVi": "Lớp chúng tôi có mười bạn học nam."
-  },
-  "男孩儿": {
-    "vi": "cậu bé, bé trai",
-    "ex": "那个男孩儿很喜欢跑步。",
-    "exVi": "Cậu bé kia rất thích chạy bộ."
-  },
-  "男朋友": {
-    "vi": "bạn trai",
-    "ex": "姐姐的男朋友很爱笑。",
-    "exVi": "Bạn trai của chị gái rất hay cười."
-  },
-  "男人": {
-    "vi": "đàn ông, người đàn ông",
-    "ex": "门口那个男人是我爸爸。",
-    "exVi": "Người đàn ông ở cửa kia là bố tôi."
-  },
-  "男生": {
-    "vi": "nam sinh, bạn nam",
-    "ex": "那个男生喜欢打篮球。",
-    "exVi": "Bạn nam kia thích chơi bóng rổ."
-  },
-  "南": {
-    "vi": "nam, phía nam",
-    "ex": "我们一起往南走吧。",
-    "exVi": "Chúng ta cùng đi về phía nam nhé."
-  },
-  "南边": {
-    "vi": "phía nam, bên nam",
-    "ex": "公园在学校南边。",
-    "exVi": "Công viên ở phía nam trường học."
-  },
-  "难": {
-    "vi": "khó",
-    "ex": "我觉得写汉字有点儿难。",
-    "exVi": "Tôi thấy viết chữ Hán hơi khó."
-  },
-  "呢": {
-    "vi": "thế, nhỉ, còn... thì sao",
-    "ex": "我很好，你呢？",
-    "exVi": "Tôi rất khỏe, còn bạn thì sao?"
-  },
-  "能": {
-    "vi": "có thể",
-    "ex": "你明天能来我家吗？",
-    "exVi": "Ngày mai bạn có thể đến nhà tôi không?"
-  },
-  "你": {
-    "vi": "bạn, anh, chị",
-    "ex": "你今天有时间吗？",
-    "exVi": "Hôm nay bạn có thời gian không?"
-  },
-  "你们": {
-    "vi": "các bạn",
-    "ex": "你们晚上想吃什么？",
-    "exVi": "Tối nay các bạn muốn ăn gì?"
-  },
-  "年": {
-    "vi": "năm",
-    "ex": "我在北京住了三年。",
-    "exVi": "Tôi đã sống ở Bắc Kinh ba năm."
-  },
-  "您": {
-    "vi": "ông, bà, ngài (lịch sự)",
-    "ex": "王老师，您好，请坐！",
-    "exVi": "Chào thầy Vương, mời thầy ngồi!"
-  },
-  "牛奶": {
-    "vi": "sữa bò, sữa tươi",
-    "ex": "我早上喝了一杯牛奶。",
-    "exVi": "Sáng nay tôi đã uống một cốc sữa bò."
-  },
-  "女": {
-    "vi": "nữ, phụ nữ",
-    "ex": "那是我的女同学。",
-    "exVi": "Kia là bạn học nữ của tôi."
-  },
-  "女儿": {
-    "vi": "con gái",
-    "ex": "她的女儿今年六岁了。",
-    "exVi": "Con gái cô ấy năm nay sáu tuổi rồi."
-  },
-  "女孩儿": {
-    "vi": "cô bé, bé gái",
-    "ex": "那个女孩儿唱歌很好听。",
-    "exVi": "Cô bé kia hát rất hay."
-  },
-  "女朋友": {
-    "vi": "bạn gái",
-    "ex": "哥哥带女朋友回家吃饭。",
-    "exVi": "Anh trai đưa bạn gái về nhà ăn cơm."
-  },
-  "女人": {
-    "vi": "phụ nữ, người phụ nữ",
-    "ex": "那个女人正在买衣服。",
-    "exVi": "Người phụ nữ kia đang mua quần áo."
-  },
-  "女生": {
-    "vi": "nữ sinh, bạn nữ",
-    "ex": "我们班有很多女生。",
-    "exVi": "Lớp chúng tôi có rất nhiều bạn nữ."
-  },
-  "旁边": {
-    "vi": "bên cạnh",
-    "ex": "椅子在桌子旁边。",
-    "exVi": "Cái ghế ở bên cạnh cái bàn."
-  },
-  "跑": {
-    "vi": "chạy",
-    "ex": "弟弟跑得非常快。",
-    "exVi": "Em trai chạy rất nhanh."
-  },
-  "朋友": {
-    "vi": "bạn bè, bạn",
-    "ex": "我有很多中国朋友。",
-    "exVi": "Tôi có rất nhiều bạn Trung Quốc."
-  },
-  "票": {
-    "vi": "vé",
-    "ex": "我买了两张电影票。",
-    "exVi": "Tôi đã mua hai vé xem phim."
-  },
-  "七": {
-    "vi": "bảy, số 7",
-    "ex": "我每天七点去学校。",
-    "exVi": "Mỗi ngày bảy giờ tôi đi học."
-  },
-  "起": {
-    "vi": "dậy, lên, bắt đầu",
-    "ex": "你今天怎么起这么早？",
-    "exVi": "Sao hôm nay bạn dậy sớm thế?"
-  },
-  "起床": {
-    "vi": "thức dậy, rời khỏi giường",
-    "ex": "周末我常常九点起床。",
-    "exVi": "Cuối tuần tôi thường thức dậy lúc chín giờ."
-  },
-  "起来": {
-    "vi": "đứng dậy, dậy, lên",
-    "ex": "他笑着站起来了。",
-    "exVi": "Anh ấy mỉm cười đứng dậy."
-  },
-  "汽车": {
-    "vi": "ô tô, xe hơi",
-    "ex": "爸爸买了一辆新汽车。",
-    "exVi": "Bố đã mua một chiếc ô tô mới."
-  },
-  "前": {
-    "vi": "trước, phía trước",
-    "ex": "吃饭前要先洗手。",
-    "exVi": "Trước khi ăn cơm phải rửa tay trước."
-  },
-  "前边": {
-    "vi": "phía trước, đằng trước",
-    "ex": "前边有一家小商店。",
-    "exVi": "Phía trước có một cửa hàng nhỏ."
-  },
-  "前天": {
-    "vi": "hôm kia",
-    "ex": "前天我去看了电影。",
-    "exVi": "Hôm kia tôi đã đi xem phim."
-  },
-  "钱": {
-    "vi": "tiền",
-    "ex": "这本书多少钱？",
-    "exVi": "Quyển sách này bao nhiêu tiền?"
-  },
-  "钱包": {
-    "vi": "ví tiền",
-    "ex": "我的钱包忘在家里了。",
-    "exVi": "Ví tiền của tôi để quên ở nhà rồi."
-  },
-  "请": {
-    "vi": "mời, xin, vui lòng",
-    "ex": "请给我一杯热茶。",
-    "exVi": "Xin cho tôi một tách trà nóng."
-  },
-  "请假": {
-    "vi": "xin nghỉ phép",
-    "ex": "他生病了，今天请假。",
-    "exVi": "Anh ấy bị ốm rồi, hôm nay xin nghỉ phép."
-  },
-  "请进": {
-    "vi": "mời vào",
-    "ex": "门开着，请进吧！",
-    "exVi": "Cửa đang mở, mời vào đi!"
-  },
-  "请问": {
-    "vi": "xin hỏi",
-    "ex": "请问，去车站怎么走？",
-    "exVi": "Xin hỏi, đi đến nhà ga đi thế nào?"
-  },
-  "请坐": {
-    "vi": "mời ngồi",
-    "ex": "大家请坐，别客气！",
-    "exVi": "Mời mọi người ngồi, đừng khách sáo!"
-  },
-  "球": {
-    "vi": "quả bóng, bóng",
-    "ex": "小狗正在玩儿球。",
-    "exVi": "Chú chó con đang chơi bóng."
-  },
-  "去": {
-    "vi": "đi, đến",
-    "ex": "下午我去医院看医生。",
-    "exVi": "Buổi chiều tôi đi bệnh viện khám bác sĩ."
-  },
-  "去年": {
-    "vi": "năm ngoái",
-    "ex": "去年我去过一次上海。",
-    "exVi": "Năm ngoái tôi đã đi Thượng Hải một lần."
-  },
-  "热": {
-    "vi": "nóng",
-    "ex": "今天天气非常热。",
-    "exVi": "Thời tiết hôm nay vô cùng nóng."
-  },
-  "人": {
-    "vi": "người",
-    "ex": "商店里有很多人。",
-    "exVi": "Trong cửa hàng có rất nhiều người."
-  },
-  "认识": {
-    "vi": "quen biết, nhận ra",
-    "ex": "很高兴认识你！",
-    "exVi": "Rất vui được làm quen với bạn!"
-  },
-  "认真": {
-    "vi": "chăm chỉ, nghiêm túc",
-    "ex": "她学习一直很认真。",
-    "exVi": "Cô ấy học hành luôn rất chăm chỉ."
-  },
-  "日": {
-    "vi": "ngày, mặt trời",
-    "ex": "今天是五月十日。",
-    "exVi": "Hôm nay là ngày 10 tháng 5."
-  },
-  "日期": {
-    "vi": "ngày tháng",
-    "ex": "请你写上今天的日期。",
-    "exVi": "Bạn hãy ghi ngày tháng hôm nay vào nhé."
-  },
-  "肉": {
-    "vi": "thịt",
-    "ex": "我不太喜欢吃肉。",
-    "exVi": "Tôi không thích ăn thịt lắm."
-  },
-  "三": {
-    "vi": "ba, số 3",
-    "ex": "桌上有三个大苹果。",
-    "exVi": "Trên bàn có ba quả táo to."
-  },
-  "山": {
-    "vi": "núi",
-    "ex": "周末我们一起去爬山吧！",
-    "exVi": "Cuối tuần chúng ta cùng đi leo núi nhé!"
-  },
-  "商场": {
-    "vi": "trung tâm thương mại",
-    "ex": "我周末常去商场买衣服。",
-    "exVi": "Cuối tuần tôi thường đi trung tâm thương mại mua quần áo."
-  },
-  "商店": {
-    "vi": "cửa hàng, tiệm",
-    "ex": "我家楼下有一家商店。",
-    "exVi": "Dưới nhà tôi có một cửa hàng."
-  },
-  "上": {
-    "vi": "trên, lên, trước",
-    "ex": "桌子上放着一本书。",
-    "exVi": "Trên bàn có đặt một quyển sách."
-  },
-  "上班": {
-    "vi": "đi làm",
-    "ex": "爸爸每天八点去上班。",
-    "exVi": "Bố mỗi ngày tám giờ đi làm."
-  },
-  "上边": {
-    "vi": "bên trên, phía trên",
-    "ex": "桌子上边放着一个杯子。",
-    "exVi": "Phía trên bàn có đặt một cái cốc."
-  },
-  "上车": {
-    "vi": "lên xe",
-    "ex": "公共汽车来了，快上车！",
-    "exVi": "Xe buýt đến rồi, mau lên xe!"
-  },
-  "上次": {
-    "vi": "lần trước",
-    "ex": "上次我们去过那家饭店。",
-    "exVi": "Lần trước chúng tôi đã đến nhà hàng đó rồi."
-  },
-  "上课": {
-    "vi": "lên lớp, vào học",
-    "ex": "八点了，我们去上课吧。",
-    "exVi": "Tám giờ rồi, chúng ta vào lớp học thôi."
-  },
-  "上网": {
-    "vi": "lên mạng, vào mạng",
-    "ex": "我每天晚上上网看新闻。",
-    "exVi": "Mỗi tối tôi đều lên mạng đọc tin tức."
-  },
-  "上午": {
-    "vi": "buổi sáng",
-    "ex": "明天上午我有汉语课。",
-    "exVi": "Sáng mai tôi có tiết tiếng Trung."
-  },
-  "上学": {
-    "vi": "đi học",
-    "ex": "弟弟每天走路去上学。",
-    "exVi": "Em trai mỗi ngày đều đi bộ đi học."
-  },
-  "少": {
-    "vi": "ít, thiếu",
-    "ex": "今天来公园的人很少。",
-    "exVi": "Hôm nay người đến công viên rất ít."
-  },
-  "身上": {
-    "vi": "trên người",
-    "ex": "我今天身上没带钱。",
-    "exVi": "Hôm nay tôi không mang tiền trong người."
-  },
-  "身体": {
-    "vi": "cơ thể, sức khỏe",
-    "ex": "祝爷爷身体健康！",
-    "exVi": "Chúc ông nội mạnh khỏe!"
-  },
-  "什么": {
-    "vi": "cái gì, gì",
-    "ex": "你喜欢吃什么菜？",
-    "exVi": "Bạn thích ăn món gì?"
-  },
-  "生病": {
-    "vi": "bị ốm, đổ bệnh",
-    "ex": "妹妹生病了，在家休息。",
-    "exVi": "Em gái bị ốm rồi, đang nghỉ ngơi ở nhà."
-  },
-  "生气": {
-    "vi": "tức giận, giận dữ",
-    "ex": "对不起，请你别生气了。",
-    "exVi": "Xin lỗi, bạn đừng giận nữa nhé."
-  },
-  "生日": {
-    "vi": "sinh nhật",
-    "ex": "明天是妈妈的生日。",
-    "exVi": "Ngày mai là sinh nhật của mẹ."
-  },
-  "十": {
-    "vi": "mười, số 10",
-    "ex": "我买了十个鸡蛋。",
-    "exVi": "Tôi đã mua mười quả trứng gà."
-  },
-  "时候": {
-    "vi": "lúc, khi, thời gian",
-    "ex": "你什么时候回北京？",
-    "exVi": "Khi nào bạn về Bắc Kinh?"
-  },
-  "时间": {
-    "vi": "thời gian",
-    "ex": "我周末有时间看电影。",
-    "exVi": "Cuối tuần tôi có thời gian xem phim."
-  },
-  "事": {
-    "vi": "việc, chuyện",
-    "ex": "明天上午我有点儿事。",
-    "exVi": "Sáng mai tôi có chút việc."
-  },
-  "试": {
-    "vi": "thử",
-    "ex": "这件衣服我能试一下吗？",
-    "exVi": "Bộ quần áo này tôi có thể thử một chút không?"
-  },
-  "是": {
-    "vi": "là, đúng, vâng",
-    "ex": "她是我的好朋友。",
-    "exVi": "Cô ấy là bạn thân của tôi."
-  },
-  "是不是": {
-    "vi": "có phải... không",
-    "ex": "你是不是很喜欢看书？",
-    "exVi": "Có phải bạn rất thích đọc sách không?"
-  },
-  "手": {
-    "vi": "tay, bàn tay",
-    "ex": "请你先去洗一下手。",
-    "exVi": "Bạn hãy đi rửa tay một chút trước nhé."
-  },
-  "手机": {
-    "vi": "điện thoại di động",
-    "ex": "我的新手机很好用。",
-    "exVi": "Chiếc điện thoại mới của tôi rất dễ dùng."
-  },
-  "书": {
-    "vi": "sách",
-    "ex": "他每天晚上都看书。",
-    "exVi": "Tối nào anh ấy cũng đọc sách."
-  },
-  "书包": {
-    "vi": "cặp sách",
-    "ex": "弟弟的书包很重。",
-    "exVi": "Cặp sách của em trai rất nặng."
-  },
-  "书店": {
-    "vi": "hiệu sách, nhà sách",
-    "ex": "学校旁边有一家书店。",
-    "exVi": "Bên cạnh trường học có một hiệu sách."
-  },
-  "树": {
-    "vi": "cây",
-    "ex": "公园里有很多大树。",
-    "exVi": "Trong công viên có rất nhiều cây to."
-  },
-  "谁": {
-    "vi": "ai",
-    "ex": "请问，桌上的杯子是谁的？",
-    "exVi": "Xin hỏi, cái cốc trên bàn là của ai?"
-  },
-  "水": {
-    "vi": "nước",
-    "ex": "夏天要多喝水。",
-    "exVi": "Mùa hè cần uống nhiều nước."
-  },
-  "水果": {
-    "vi": "trái cây, hoa quả",
-    "ex": "我每天都吃很多水果。",
-    "exVi": "Ngày nào tôi cũng ăn rất nhiều trái cây."
-  },
-  "睡": {
-    "vi": "ngủ",
-    "ex": "太晚了，我先去睡了。",
-    "exVi": "Muộn quá rồi, tôi đi ngủ trước đây."
-  },
-  "睡觉": {
-    "vi": "ngủ, đi ngủ",
-    "ex": "我晚上十一点睡觉。",
-    "exVi": "Buổi tối tôi đi ngủ lúc mười một giờ."
-  },
-  "说": {
-    "vi": "nói, bảo",
-    "ex": "她会说一点儿汉语。",
-    "exVi": "Cô ấy biết nói một chút tiếng Trung."
-  },
-  "说话": {
-    "vi": "nói chuyện, phát biểu",
-    "ex": "他们正在教室里说话。",
-    "exVi": "Họ đang nói chuyện trong lớp học."
-  },
-  "四": {
-    "vi": "bốn, số 4",
-    "ex": "我家一共有四口人。",
-    "exVi": "Nhà tôi có tất cả bốn người."
-  },
-  "送": {
-    "vi": "tặng, tiễn, giao",
-    "ex": "朋友送给我一本书。",
-    "exVi": "Bạn tặng cho tôi một quyển sách."
-  },
-  "岁": {
-    "vi": "tuổi",
-    "ex": "今年哥哥二十岁了。",
-    "exVi": "Năm nay anh trai hai mươi tuổi rồi."
-  },
-  "他": {
-    "vi": "anh ấy, ông ấy",
-    "ex": "他是我的好同学。",
-    "exVi": "Cậu ấy là bạn học tốt của tôi."
-  },
-  "他们": {
-    "vi": "họ, bọn họ",
-    "ex": "他们都很喜欢踢足球。",
-    "exVi": "Họ đều rất thích đá bóng."
-  },
-  "她": {
-    "vi": "cô ấy, chị ấy, bà ấy",
-    "ex": "她在家做晚饭呢。",
-    "exVi": "Cô ấy đang nấu bữa tối ở nhà."
-  },
-  "她们": {
-    "vi": "các cô ấy, họ (nữ)",
-    "ex": "她们一起去买水果了。",
-    "exVi": "Các cô ấy cùng nhau đi mua trái cây rồi."
-  },
-  "太": {
-    "vi": "quá, lắm",
-    "ex": "今天的天气太好了！",
-    "exVi": "Thời tiết hôm nay đẹp quá!"
-  },
-  "天": {
-    "vi": "ngày, trời",
-    "ex": "我只休息了两天。",
-    "exVi": "Tôi chỉ nghỉ có hai ngày."
-  },
-  "天气": {
-    "vi": "thời tiết",
-    "ex": "明天北京的天气怎么样？",
-    "exVi": "Thời tiết Bắc Kinh ngày mai thế nào?"
-  },
-  "听": {
-    "vi": "nghe",
-    "ex": "我喜欢在家听音乐。",
-    "exVi": "Tôi thích ở nhà nghe nhạc."
-  },
-  "听到": {
-    "vi": "nghe thấy",
-    "ex": "我听到有人在叫我。",
-    "exVi": "Tôi nghe thấy có người đang gọi mình."
-  },
-  "听见": {
-    "vi": "nghe thấy",
-    "ex": "你听见我说的话了吗？",
-    "exVi": "Bạn có nghe thấy lời tôi nói không?"
-  },
-  "听写": {
-    "vi": "nghe viết, chính tả",
-    "ex": "明天汉语课要听写汉字。",
-    "exVi": "Ngày mai tiết tiếng Trung sẽ nghe viết chữ Hán."
-  },
-  "同学": {
-    "vi": "bạn học, bạn cùng lớp",
-    "ex": "我和同学一起吃午饭。",
-    "exVi": "Tôi ăn trưa cùng bạn học."
-  },
-  "图书馆": {
-    "vi": "thư viện",
-    "ex": "我下午去图书馆看书。",
-    "exVi": "Buổi chiều tôi đến thư viện đọc sách."
-  },
-  "外": {
-    "vi": "ngoài, bên ngoài",
-    "ex": "门外站着一个人。",
-    "exVi": "Ngoài cửa có một người đang đứng."
-  },
-  "外边": {
-    "vi": "bên ngoài",
-    "ex": "外边正在下大雨呢。",
-    "exVi": "Bên ngoài đang mưa to đấy."
-  },
-  "外国": {
-    "vi": "nước ngoài",
-    "ex": "我们学校有很多外国学生。",
-    "exVi": "Trường chúng tôi có rất nhiều học sinh nước ngoài."
-  },
-  "外语": {
-    "vi": "ngoại ngữ",
-    "ex": "我喜欢学习外语。",
-    "exVi": "Tôi thích học ngoại ngữ."
-  },
-  "玩儿": {
-    "vi": "chơi, vui chơi",
-    "ex": "孩子们在公园里玩儿。",
-    "exVi": "Lũ trẻ đang chơi trong công viên."
-  },
-  "晚": {
-    "vi": "muộn, tối",
-    "ex": "对不起，我来晚了！",
-    "exVi": "Xin lỗi, tôi đến muộn rồi!"
-  },
-  "晚饭": {
-    "vi": "bữa tối, cơm tối",
-    "ex": "我们七点吃晚饭。",
-    "exVi": "Chúng tôi ăn tối lúc bảy giờ."
-  },
-  "晚上": {
-    "vi": "buổi tối",
-    "ex": "我晚上常常看电视。",
-    "exVi": "Buổi tối tôi thường xem tivi."
-  },
-  "网上": {
-    "vi": "trên mạng",
-    "ex": "我在网上买了新衣服。",
-    "exVi": "Tôi đã mua quần áo mới trên mạng."
-  },
-  "网友": {
-    "vi": "bạn trên mạng, cư dân mạng",
-    "ex": "我有一个很好的网友。",
-    "exVi": "Tôi có một người bạn trên mạng rất tốt."
-  },
-  "忘": {
-    "vi": "quên",
-    "ex": "我忘了带手机。",
-    "exVi": "Tôi quên mang điện thoại rồi."
-  },
-  "忘记": {
-    "vi": "quên",
-    "ex": "我忘记带手机了。",
-    "exVi": "Tôi quên mang điện thoại rồi."
-  },
-  "问": {
-    "vi": "hỏi, thăm hỏi",
-    "ex": "我想问你一个问题。",
-    "exVi": "Tôi muốn hỏi bạn một câu hỏi."
-  },
   "我": {
     "vi": "tôi, mình",
     "ex": "我是北京来的学生。",
-    "exVi": "Tôi là học sinh đến từ Bắc Kinh."
+    "exVi": "Tôi là học sinh đến từ Bắc Kinh.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
   "我们": {
     "vi": "chúng tôi, chúng ta",
     "ex": "我们一起去公园玩吧！",
-    "exVi": "Chúng ta cùng đi công viên chơi nhé!"
-  },
-  "五": {
-    "vi": "năm, số năm",
-    "ex": "现在是下午五点钟。",
-    "exVi": "Bây giờ là năm giờ chiều."
-  },
-  "午饭": {
-    "vi": "bữa trưa, cơm trưa",
-    "ex": "我们十二点吃午饭。",
-    "exVi": "Chúng tôi ăn trưa lúc mười hai giờ."
-  },
-  "洗": {
-    "vi": "rửa, giặt, tắm",
-    "ex": "吃饭前要先洗手。",
-    "exVi": "Trước khi ăn cơm phải rửa tay trước."
-  },
-  "洗手间": {
-    "vi": "nhà vệ sinh",
-    "ex": "请问洗手间在哪儿？",
-    "exVi": "Xin hỏi nhà vệ sinh ở đâu ạ?"
-  },
-  "喜欢": {
-    "vi": "thích, yêu thích",
-    "ex": "妹妹很喜欢喝牛奶。",
-    "exVi": "Em gái rất thích uống sữa bò."
-  },
-  "西": {
-    "vi": "tây, phía tây",
-    "ex": "我们往西走五分钟。",
-    "exVi": "Chúng ta đi về phía tây năm phút."
-  },
-  "西边": {
-    "vi": "phía tây, bên tây",
-    "ex": "图书馆在学校西边。",
-    "exVi": "Thư viện ở phía tây trường học."
-  },
-  "下": {
-    "vi": "dưới, xuống, sau",
-    "ex": "我们下个月去上海。",
-    "exVi": "Tháng sau chúng tôi đi Thượng Hải."
-  },
-  "下班": {
-    "vi": "tan làm, hết giờ làm",
-    "ex": "爸爸每天六点下班。",
-    "exVi": "Bố tan làm lúc sáu giờ mỗi ngày."
-  },
-  "下边": {
-    "vi": "bên dưới, phía dưới",
-    "ex": "小猫在椅子下边睡觉。",
-    "exVi": "Mèo con đang ngủ ở bên dưới ghế."
-  },
-  "下车": {
-    "vi": "xuống xe",
-    "ex": "前面一站我要下车。",
-    "exVi": "Trạm phía trước tôi phải xuống xe."
-  },
-  "下次": {
-    "vi": "lần sau",
-    "ex": "欢迎你下次再来玩！",
-    "exVi": "Hoan nghênh bạn lần sau lại đến chơi!"
-  },
-  "下课": {
-    "vi": "tan học, hết tiết",
-    "ex": "我们十一点半下课。",
-    "exVi": "Chúng tôi tan học lúc mười một giờ rưỡi."
-  },
-  "下午": {
-    "vi": "buổi chiều",
-    "ex": "今天下午我没有课。",
-    "exVi": "Chiều nay tôi không có tiết học."
-  },
-  "下雨": {
-    "vi": "trời mưa, mưa",
-    "ex": "外面下雨了，别出去。",
-    "exVi": "Bên ngoài trời mưa rồi, đừng ra ngoài."
-  },
-  "先": {
-    "vi": "trước, trước tiên",
-    "ex": "你先吃，我一会儿来。",
-    "exVi": "Bạn ăn trước đi, một lát nữa tôi tới."
-  },
-  "先生": {
-    "vi": "ông, ngài, tiên sinh",
-    "ex": "王先生，您好，请进！",
-    "exVi": "Chào ông Vương, mời ông vào!"
-  },
-  "现在": {
-    "vi": "bây giờ, hiện tại",
-    "ex": "请问现在几点了？",
-    "exVi": "Xin hỏi bây giờ là mấy giờ rồi?"
-  },
-  "想": {
-    "vi": "muốn, nghĩ, nhớ",
-    "ex": "我想去中国学汉语。",
-    "exVi": "Tôi muốn đi Trung Quốc học tiếng Trung."
-  },
-  "小": {
-    "vi": "nhỏ, bé",
-    "ex": "这只小狗真可爱！",
-    "exVi": "Chú chó nhỏ này thật đáng yêu!"
-  },
-  "小孩儿": {
-    "vi": "trẻ con, em bé",
-    "ex": "那个小孩儿今年五岁。",
-    "exVi": "Đứa bé kia năm nay năm tuổi."
-  },
-  "小姐": {
-    "vi": "cô, tiểu thư",
-    "ex": "李小姐，请问您找谁？",
-    "exVi": "Cô Lý, xin hỏi cô tìm ai ạ?"
-  },
-  "小朋友": {
-    "vi": "bạn nhỏ, trẻ em",
-    "ex": "小朋友们在教室唱歌。",
-    "exVi": "Các bạn nhỏ đang hát trong lớp học."
-  },
-  "小时": {
-    "vi": "giờ, tiếng đồng hồ",
-    "ex": "我每天学习两个小时。",
-    "exVi": "Mỗi ngày tôi học hai tiếng đồng hồ."
-  },
-  "小学": {
-    "vi": "trường tiểu học",
-    "ex": "弟弟今年开始上小学。",
-    "exVi": "Năm nay em trai bắt đầu học tiểu học."
-  },
-  "小学生": {
-    "vi": "học sinh tiểu học",
-    "ex": "我妹妹是一个小学生。",
-    "exVi": "Em gái tôi là một học sinh tiểu học."
-  },
-  "笑": {
-    "vi": "cười",
-    "ex": "大家都很高兴地笑了。",
-    "exVi": "Mọi người đều cười rất vui vẻ."
-  },
-  "写": {
-    "vi": "viết",
-    "ex": "哥哥正在写汉字呢。",
-    "exVi": "Anh trai đang viết chữ Hán."
-  },
-  "谢谢": {
-    "vi": "cảm ơn",
-    "ex": "谢谢你帮我买水果！",
-    "exVi": "Cảm ơn bạn đã giúp tôi mua hoa quả!"
-  },
-  "新": {
-    "vi": "mới",
-    "ex": "我买了一件新衣服。",
-    "exVi": "Tôi đã mua một chiếc áo mới."
-  },
-  "新年": {
-    "vi": "năm mới",
-    "ex": "祝大家新年快乐！",
-    "exVi": "Chúc mọi người năm mới vui vẻ!"
-  },
-  "星期": {
-    "vi": "tuần, thứ",
-    "ex": "这个星期我很忙。",
-    "exVi": "Tuần này tôi rất bận."
-  },
-  "星期日": {
-    "vi": "Chủ nhật",
-    "ex": "星期日我们去看电影。",
-    "exVi": "Chủ nhật chúng tôi đi xem phim."
-  },
-  "星期天": {
-    "vi": "Chủ nhật",
-    "ex": "星期天我常常在家休息。",
-    "exVi": "Chủ nhật tôi thường nghỉ ngơi ở nhà."
-  },
-  "行": {
-    "vi": "được, ổn",
-    "ex": "明天上午见面行吗？",
-    "exVi": "Sáng mai gặp nhau được không?"
-  },
-  "休息": {
-    "vi": "nghỉ ngơi",
-    "ex": "你太累了，快休息吧。",
-    "exVi": "Bạn mệt quá rồi, mau nghỉ ngơi đi."
-  },
-  "学": {
-    "vi": "học, học tập",
-    "ex": "我喜欢学说汉语。",
-    "exVi": "Tôi thích học nói tiếng Trung."
-  },
-  "学生": {
-    "vi": "học sinh, sinh viên",
-    "ex": "我们班有二十个学生。",
-    "exVi": "Lớp chúng tôi có hai mươi học sinh."
-  },
-  "学习": {
-    "vi": "học tập, học",
-    "ex": "他每天都认真学习。",
-    "exVi": "Mỗi ngày anh ấy đều chăm chỉ học tập."
-  },
-  "学校": {
-    "vi": "trường học",
-    "ex": "我们的学校很大很漂亮。",
-    "exVi": "Trường học của chúng tôi rất lớn và rất đẹp."
-  },
-  "学院": {
-    "vi": "học viện, trường cao đẳng",
-    "ex": "哥哥在语言学院学习。",
-    "exVi": "Anh trai học ở học viện ngôn ngữ."
-  },
-  "要": {
-    "vi": "muốn, cần, sắp",
-    "ex": "我要一杯热茶，谢谢。",
-    "exVi": "Cho tôi một cốc trà nóng, cảm ơn."
-  },
-  "也": {
-    "vi": "cũng",
-    "ex": "他是学生，我也是学生。",
-    "exVi": "Anh ấy là học sinh, tôi cũng là học sinh."
-  },
-  "页": {
-    "vi": "trang (sách)",
-    "ex": "请打开书看第十页。",
-    "exVi": "Xin hãy mở sách xem trang mười."
-  },
-  "爷爷": {
-    "vi": "ông nội",
-    "ex": "爷爷每天早上喝茶。",
-    "exVi": "Ông nội uống trà vào mỗi buổi sáng."
-  },
-  "一": {
-    "vi": "một, số một",
-    "ex": "桌子上有一杯水。",
-    "exVi": "Trên bàn có một cốc nước."
-  },
-  "一半": {
-    "vi": "một nửa",
-    "ex": "这个苹果我吃了一半。",
-    "exVi": "Quả táo này tôi đã ăn một nửa."
-  },
-  "一边": {
-    "vi": "một bên, vừa... vừa...",
-    "ex": "他一边听歌一边看书。",
-    "exVi": "Anh ấy vừa nghe nhạc vừa đọc sách."
-  },
-  "一点儿": {
-    "vi": "một chút, một ít",
-    "ex": "我会说一点儿汉语。",
-    "exVi": "Tôi biết nói một chút tiếng Trung."
-  },
-  "一会儿": {
-    "vi": "một lát, một chốc",
-    "ex": "请坐，老师一会儿就来。",
-    "exVi": "Mời ngồi, thầy giáo một lát nữa sẽ đến."
-  },
-  "一块儿": {
-    "vi": "cùng nhau, cùng một chỗ",
-    "ex": "我们一块儿去吃饭吧！",
-    "exVi": "Chúng ta cùng nhau đi ăn cơm nhé!"
-  },
-  "一起": {
-    "vi": "cùng nhau, với nhau",
-    "ex": "周末我们一起去打球。",
-    "exVi": "Cuối tuần chúng ta cùng nhau đi chơi bóng."
-  },
-  "一下儿": {
-    "vi": "một chút, một lát",
-    "ex": "请等我一下儿！",
-    "exVi": "Xin đợi tôi một chút!"
-  },
-  "一些": {
-    "vi": "một số, một ít, vài",
-    "ex": "我去商店买了一些水果。",
-    "exVi": "Tôi đi cửa hàng mua một ít hoa quả."
-  },
-  "一样": {
-    "vi": "giống nhau, như nhau",
-    "ex": "我和哥哥一样高。",
-    "exVi": "Tôi cao bằng anh trai."
-  },
-  "衣服": {
-    "vi": "quần áo",
-    "ex": "这件红色的衣服很好看。",
-    "exVi": "Chiếc áo màu đỏ này rất đẹp."
-  },
-  "医生": {
-    "vi": "bác sĩ",
-    "ex": "我姐姐是医院的医生。",
-    "exVi": "Chị gái tôi là bác sĩ của bệnh viện."
-  },
-  "医院": {
-    "vi": "bệnh viện",
-    "ex": "她生病了，要去医院。",
-    "exVi": "Cô ấy bị ốm rồi, phải đi bệnh viện."
-  },
-  "用": {
-    "vi": "dùng, sử dụng",
-    "ex": "我喜欢用电脑写字。",
-    "exVi": "Tôi thích dùng máy tính để viết chữ."
-  },
-  "有": {
-    "vi": "có",
-    "ex": "我有两个好朋友。",
-    "exVi": "Tôi có hai người bạn tốt."
-  },
-  "有的": {
-    "vi": "có người, có cái, một số",
-    "ex": "大家有的看书，有的喝茶。",
-    "exVi": "Mọi người có người đọc sách, có người uống trà."
-  },
-  "有名": {
-    "vi": "nổi tiếng",
-    "ex": "这家饭店非常有名。",
-    "exVi": "Nhà hàng này vô cùng nổi tiếng."
-  },
-  "有时": {
-    "vi": "thỉnh thoảng, có lúc",
-    "ex": "我有时走路去学校。",
-    "exVi": "Tôi thỉnh thoảng đi bộ đến trường."
-  },
-  "有时候": {
-    "vi": "có lúc, thỉnh thoảng",
-    "ex": "他有时候在家里看电影。",
-    "exVi": "Anh ấy có lúc xem phim ở nhà."
-  },
-  "有些": {
-    "vi": "một số, có phần, hơi",
-    "ex": "有些学生喜欢喝咖啡。",
-    "exVi": "Một số học sinh thích uống cà phê."
-  },
-  "有一些": {
-    "vi": "có một số, có một ít",
-    "ex": "桌子上有一些中文书。",
-    "exVi": "Trên bàn có một số sách tiếng Trung."
-  },
-  "有用": {
-    "vi": "hữu ích, có ích",
-    "ex": "这本书对我很有用。",
-    "exVi": "Quyển sách này rất hữu ích với tôi."
-  },
-  "右": {
-    "vi": "phải, bên phải",
-    "ex": "从前面往右走就到了。",
-    "exVi": "Từ phía trước rẽ phải đi là tới rồi."
-  },
-  "右边": {
-    "vi": "bên phải, phía phải",
-    "ex": "书店在学校的右边。",
-    "exVi": "Hiệu sách ở bên phải trường học."
-  },
-  "雨": {
-    "vi": "mưa, cơn mưa",
-    "ex": "今天的雨下得很大。",
-    "exVi": "Trận mưa hôm nay rơi rất to."
-  },
-  "元": {
-    "vi": "đồng, nhân dân tệ",
-    "ex": "这本新书三十元。",
-    "exVi": "Quyển sách mới này ba mươi đồng."
-  },
-  "远": {
-    "vi": "xa",
-    "ex": "我家离公司不远。",
-    "exVi": "Nhà tôi cách công ty không xa."
-  },
-  "月": {
-    "vi": "tháng, mặt trăng",
-    "ex": "一年有十二个月。",
-    "exVi": "Một năm có mười hai tháng."
-  },
-  "再": {
-    "vi": "lại, nữa, rồi mới",
-    "ex": "我们明天再见面吧。",
-    "exVi": "Ngày mai chúng ta lại gặp nhau nhé."
-  },
-  "再见": {
-    "vi": "tạm biệt",
-    "ex": "时间不早了，大家再见！",
-    "exVi": "Không còn sớm nữa, tạm biệt mọi người!"
-  },
-  "在": {
-    "vi": "ở, tại, đang",
-    "ex": "奶奶在家里做饭呢。",
-    "exVi": "Bà nội đang nấu cơm ở nhà."
-  },
-  "在家": {
-    "vi": "ở nhà",
-    "ex": "爸爸今天休息，在家看报。",
-    "exVi": "Bố hôm nay nghỉ, ở nhà đọc báo."
-  },
-  "早": {
-    "vi": "sớm, buổi sáng",
-    "ex": "我今天起得很早。",
-    "exVi": "Hôm nay tôi dậy rất sớm."
-  },
-  "早饭": {
-    "vi": "bữa sáng, cơm sáng",
-    "ex": "你每天几点吃早饭？",
-    "exVi": "Mỗi ngày bạn ăn sáng lúc mấy giờ?"
-  },
-  "早上": {
-    "vi": "buổi sáng, sáng sớm",
-    "ex": "早上好，今天天气真好！",
-    "exVi": "Chào buổi sáng, thời tiết hôm nay thật đẹp!"
-  },
-  "怎么": {
-    "vi": "như thế nào, sao, tại sao",
-    "ex": "请问去火车站怎么走？",
-    "exVi": "Xin hỏi đi đến ga tàu hỏa đi như thế nào?"
-  },
-  "站": {
-    "vi": "đứng, trạm, bến xe",
-    "ex": "我站在门外等你。",
-    "exVi": "Tôi đứng ở ngoài cửa đợi bạn."
-  },
-  "找": {
-    "vi": "tìm, tìm kiếm",
-    "ex": "请问你在找什么东西？",
-    "exVi": "Xin hỏi bạn đang tìm đồ gì vậy?"
-  },
-  "找到": {
-    "vi": "tìm thấy",
-    "ex": "我找到我的手机了！",
-    "exVi": "Tôi tìm thấy điện thoại của tôi rồi!"
+    "exVi": "Chúng ta cùng đi công viên chơi nhé!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "你": {
+    "vi": "bạn, anh, chị",
+    "ex": "你今天有时间吗？",
+    "exVi": "Hôm nay bạn có thời gian không?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "你们": {
+    "vi": "các bạn",
+    "ex": "你们晚上想吃什么？",
+    "exVi": "Tối nay các bạn muốn ăn gì?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "您": {
+    "vi": "ông, bà, ngài (lịch sự)",
+    "ex": "王老师，您好，请坐！",
+    "exVi": "Chào thầy Vương, mời thầy ngồi!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "他": {
+    "vi": "anh ấy, ông ấy",
+    "ex": "他是我的好同学。",
+    "exVi": "Cậu ấy là bạn học tốt của tôi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "他们": {
+    "vi": "họ, bọn họ",
+    "ex": "他们都很喜欢踢足球。",
+    "exVi": "Họ đều rất thích đá bóng.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "她": {
+    "vi": "cô ấy, chị ấy, bà ấy",
+    "ex": "她在家做晚饭呢。",
+    "exVi": "Cô ấy đang nấu bữa tối ở nhà.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "她们": {
+    "vi": "các cô ấy, họ (nữ)",
+    "ex": "她们一起去买水果了。",
+    "exVi": "Các cô ấy cùng nhau đi mua trái cây rồi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "谁": {
+    "vi": "ai",
+    "ex": "请问，桌上的杯子是谁的？",
+    "exVi": "Xin hỏi, cái cốc trên bàn là của ai?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
   "这": {
     "vi": "này, đây",
     "ex": "这是我妈妈买的茶。",
-    "exVi": "Đây là trà mẹ tôi mua."
-  },
-  "这边": {
-    "vi": "bên này, phía này",
-    "ex": "请往这边走，别走错了。",
-    "exVi": "Xin mời đi về phía này, đừng đi nhầm."
+    "exVi": "Đây là trà mẹ tôi mua.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
   "这儿": {
     "vi": "ở đây, chỗ này",
     "ex": "请坐在这儿休息一下。",
-    "exVi": "Xin mời ngồi ở đây nghỉ ngơi một lát."
+    "exVi": "Xin mời ngồi ở đây nghỉ ngơi một lát.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
   "这里": {
     "vi": "ở đây, nơi này",
     "ex": "这里的菜非常好吃！",
-    "exVi": "Món ăn ở đây vô cùng ngon!"
+    "exVi": "Món ăn ở đây vô cùng ngon!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "这边": {
+    "vi": "bên này, phía này",
+    "ex": "请往这边走，别走错了。",
+    "exVi": "Xin mời đi về phía này, đừng đi nhầm.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
   "这些": {
     "vi": "những cái này, những người này",
     "ex": "这些苹果都非常好吃。",
-    "exVi": "Những quả táo này đều rất ngon."
+    "exVi": "Những quả táo này đều rất ngon.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "着": {
-    "vi": "đang (trợ từ chỉ trạng thái)",
-    "ex": "门开着，请快进来吧。",
-    "exVi": "Cửa đang mở, mời mau vào đi."
+  "那": {
+    "vi": "kia, đó, vậy thì",
+    "ex": "那个人是我的老师。",
+    "exVi": "Người kia là giáo viên của tôi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "真": {
-    "vi": "thật, thật sự, quả là",
-    "ex": "今天的天气真热啊！",
-    "exVi": "Thời tiết hôm nay thật nóng quá!"
+  "那儿": {
+    "vi": "ở đó, chỗ kia",
+    "ex": "我的书在那儿。",
+    "exVi": "Sách của tôi ở chỗ kia.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "真的": {
-    "vi": "thật, thật sự, thật đấy",
-    "ex": "你真的会说汉语吗？",
-    "exVi": "Bạn thật sự biết nói tiếng Trung sao?"
+  "那里": {
+    "vi": "ở đó, nơi đó",
+    "ex": "那里的天气非常好。",
+    "exVi": "Thời tiết ở đó rất đẹp.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "正": {
-    "vi": "đang, đúng lúc",
-    "ex": "我正想给你打电话呢。",
-    "exVi": "Tôi đang định gọi điện thoại cho bạn đây."
+  "那边": {
+    "vi": "bên kia, phía kia",
+    "ex": "书店在公园那边。",
+    "exVi": "Hiệu sách ở phía bên kia công viên.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "正在": {
-    "vi": "đang",
-    "ex": "同学们正在教室上课。",
-    "exVi": "Các bạn học sinh đang học bài trong lớp."
+  "那些": {
+    "vi": "những cái kia, những người đó",
+    "ex": "那些书都是我的。",
+    "exVi": "Những quyển sách kia đều là của tôi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "知道": {
-    "vi": "biết",
-    "ex": "我知道他的电话号码。",
-    "exVi": "Tôi biết số điện thoại của anh ấy."
+  "哪": {
+    "vi": "nào, đâu",
+    "ex": "你想买哪件衣服？",
+    "exVi": "Bạn muốn mua chiếc áo nào?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "知识": {
-    "vi": "kiến thức, tri thức",
-    "ex": "多看书能学到很多知识。",
-    "exVi": "Đọc nhiều sách có thể học được rất nhiều kiến thức."
+  "哪儿": {
+    "vi": "đâu, ở đâu",
+    "ex": "你家住在哪儿？",
+    "exVi": "Nhà bạn ở đâu?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "中": {
-    "vi": "giữa, ở giữa, trong",
-    "ex": "一年中有十二个月。",
-    "exVi": "Trong một năm có mười hai tháng."
+  "哪里": {
+    "vi": "đâu, ở đâu",
+    "ex": "明天我们去哪里玩儿？",
+    "exVi": "Ngày mai chúng ta đi đâu chơi?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
   },
-  "中国": {
-    "vi": "Trung Quốc",
+  "哪些": {
+    "vi": "những nào, những cái nào",
+    "ex": "你买了哪些水果？",
+    "exVi": "Bạn đã mua những loại trái cây nào?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "什么": {
+    "vi": "cái gì, gì",
+    "ex": "你喜欢吃什么菜？",
+    "exVi": "Bạn thích ăn món gì?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "怎么": {
+    "vi": "như thế nào, sao, tại sao",
+    "ex": "请问去火车站怎么走？",
+    "exVi": "Xin hỏi đi đến ga tàu hỏa đi như thế nào?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "干什么": {
+    "vi": "làm gì, làm cái gì",
+    "ex": "周末你在家干什么呢？",
+    "exVi": "Cuối tuần bạn đang làm gì ở nhà vậy?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "多少": {
+    "vi": "bao nhiêu",
+    "ex": "请问这些苹果多少钱？",
+    "exVi": "Xin hỏi chỗ táo này bao nhiêu tiền vậy?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "几": {
+    "vi": "mấy, vài",
+    "ex": "你们家有几口人？",
+    "exVi": "Nhà bạn có mấy người?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "别的": {
+    "vi": "khác, cái khác",
+    "ex": "你还要买别的东西吗？",
+    "exVi": "Bạn còn muốn mua thứ gì khác không?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "请": {
+    "vi": "mời, xin, vui lòng",
+    "ex": "请给我一杯热茶。",
+    "exVi": "Xin cho tôi một tách trà nóng.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "请问": {
+    "vi": "xin hỏi",
+    "ex": "请问，去车站怎么走？",
+    "exVi": "Xin hỏi, đi đến nhà ga đi thế nào?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "请进": {
+    "vi": "mời vào",
+    "ex": "门开着，请进吧！",
+    "exVi": "Cửa đang mở, mời vào đi!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "请坐": {
+    "vi": "mời ngồi",
+    "ex": "大家请坐，别客气！",
+    "exVi": "Mời mọi người ngồi, đừng khách sáo!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "谢谢": {
+    "vi": "cảm ơn",
+    "ex": "谢谢你帮我买水果！",
+    "exVi": "Cảm ơn bạn đã giúp tôi mua hoa quả!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "不客气": {
+    "vi": "đừng khách sáo, không có gì",
+    "ex": "不客气，以后常来玩吧。",
+    "exVi": "Đừng khách sáo, sau này nhớ thường xuyên đến chơi nhé.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "对不起": {
+    "vi": "xin lỗi",
+    "ex": "对不起，今天我来晚了。",
+    "exVi": "Xin lỗi, hôm nay tôi đến muộn rồi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "没关系": {
+    "vi": "không sao đâu, không có gì",
+    "ex": "没关系，下次早点来就行。",
+    "exVi": "Không sao đâu, lần sau đến sớm hơn là được.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "再见": {
+    "vi": "tạm biệt",
+    "ex": "时间不早了，大家再见！",
+    "exVi": "Không còn sớm nữa, tạm biệt mọi người!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "叫": {
+    "vi": "gọi, tên là, kêu",
+    "ex": "请问你叫什么名字？",
+    "exVi": "Xin hỏi bạn tên là gì?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "名字": {
+    "vi": "tên",
+    "ex": "你的中文名字真好听。",
+    "exVi": "Tên tiếng Trung của bạn nghe hay thật đấy.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "认识": {
+    "vi": "quen biết, nhận ra",
+    "ex": "很高兴认识你！",
+    "exVi": "Rất vui được làm quen với bạn!",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "介绍": {
+    "vi": "giới thiệu",
+    "ex": "请你介绍一下自己吧。",
+    "exVi": "Mời bạn giới thiệu một chút về bản thân nhé.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "说": {
+    "vi": "nói, bảo",
+    "ex": "她会说一点儿汉语。",
+    "exVi": "Cô ấy biết nói một chút tiếng Trung.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "说话": {
+    "vi": "nói chuyện, phát biểu",
+    "ex": "他们正在教室里说话。",
+    "exVi": "Họ đang nói chuyện trong lớp học.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "话": {
+    "vi": "lời nói, câu nói",
+    "ex": "我听不懂他说的话。",
+    "exVi": "Tôi nghe không hiểu lời anh ấy nói.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "问": {
+    "vi": "hỏi, thăm hỏi",
+    "ex": "我想问你一个问题。",
+    "exVi": "Tôi muốn hỏi bạn một câu hỏi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "回答": {
+    "vi": "trả lời, câu trả lời",
+    "ex": "请回答老师的这个问题。",
+    "exVi": "Xin hãy trả lời câu hỏi này của thầy giáo.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "告诉": {
+    "vi": "nói cho biết, báo cho",
+    "ex": "他告诉我明天有雨。",
+    "exVi": "Anh ấy nói với tôi ngày mai có mưa.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "打电话": {
+    "vi": "gọi điện thoại",
+    "ex": "晚上我给你打电话。",
+    "exVi": "Buổi tối tôi sẽ gọi điện thoại cho bạn.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "开玩笑": {
+    "vi": "nói đùa, đùa giỡn",
+    "ex": "别生气，我只是开玩笑。",
+    "exVi": "Đừng giận, tôi chỉ nói đùa thôi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "没事儿": {
+    "vi": "không sao, không có việc gì",
+    "ex": "你周末没事儿就来玩吧。",
+    "exVi": "Cuối tuần bạn không có việc gì thì sang chơi nhé.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "没什么": {
+    "vi": "không có gì",
+    "ex": "今天下午我没什么事。",
+    "exVi": "Chiều nay tôi không có việc gì.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "行": {
+    "vi": "được, ổn",
+    "ex": "明天上午见面行吗？",
+    "exVi": "Sáng mai gặp nhau được không?",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "对": {
+    "vi": "đúng, đối với",
+    "ex": "王老师说得很对。",
+    "exVi": "Thầy Vương nói rất đúng.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "不对": {
+    "vi": "không đúng, sai",
+    "ex": "这个汉字写得不对。",
+    "exVi": "Chữ Hán này viết không đúng.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "错": {
+    "vi": "sai, lỗi, nhầm",
+    "ex": "对不起，我写错你的名字了。",
+    "exVi": "Xin lỗi, tôi viết nhầm tên của bạn rồi.",
+    "topic": "Chào hỏi, Đại từ & Giao tiếp"
+  },
+  "家": {
+    "vi": "nhà, gia đình",
+    "ex": "我家离学校不太远。",
+    "exVi": "Nhà tôi cách trường không quá xa.",
+    "topic": "Gia đình & Con người"
+  },
+  "家人": {
+    "vi": "người nhà, gia đình",
+    "ex": "晚上我和家人一起吃饭。",
+    "exVi": "Buổi tối tôi ăn cơm cùng người nhà.",
+    "topic": "Gia đình & Con người"
+  },
+  "家里": {
+    "vi": "trong nhà, ở nhà",
+    "ex": "周末我喜欢在家里休息。",
+    "exVi": "Cuối tuần tôi thích nghỉ ngơi ở nhà.",
+    "topic": "Gia đình & Con người"
+  },
+  "在家": {
+    "vi": "ở nhà",
+    "ex": "爸爸今天休息，在家看报。",
+    "exVi": "Bố hôm nay nghỉ, ở nhà đọc báo.",
+    "topic": "Gia đình & Con người"
+  },
+  "爷爷": {
+    "vi": "ông nội",
+    "ex": "爷爷每天早上喝茶。",
+    "exVi": "Ông nội uống trà vào mỗi buổi sáng.",
+    "topic": "Gia đình & Con người"
+  },
+  "奶奶": {
+    "vi": "bà nội",
+    "ex": "我周末去看奶奶。",
+    "exVi": "Cuối tuần tôi đi thăm bà nội.",
+    "topic": "Gia đình & Con người"
+  },
+  "爸": {
+    "vi": "bố, ba, cha",
+    "ex": "爸，晚饭已经做好了。",
+    "exVi": "Bố ơi, cơm tối đã nấu xong rồi.",
+    "topic": "Gia đình & Con người"
+  },
+  "爸爸": {
+    "vi": "bố, ba, cha",
+    "ex": "爸爸每天早上喝咖啡。",
+    "exVi": "Bố tôi uống cà phê mỗi sáng.",
+    "topic": "Gia đình & Con người"
+  },
+  "妈": {
+    "vi": "mẹ, má",
+    "ex": "妈，今天晚上吃什么？",
+    "exVi": "Mẹ ơi, tối nay ăn gì thế?",
+    "topic": "Gia đình & Con người"
+  },
+  "妈妈": {
+    "vi": "mẹ, má",
+    "ex": "妈妈每天都起得很早。",
+    "exVi": "Mẹ mỗi ngày đều dậy rất sớm.",
+    "topic": "Gia đình & Con người"
+  },
+  "哥": {
+    "vi": "anh trai",
+    "ex": "哥，明天你去机场吗？",
+    "exVi": "Anh ơi, ngày mai anh có ra sân bay không?",
+    "topic": "Gia đình & Con người"
+  },
+  "哥哥": {
+    "vi": "anh trai",
+    "ex": "哥哥在一家医院工作。",
+    "exVi": "Anh trai tôi làm việc ở một bệnh viện.",
+    "topic": "Gia đình & Con người"
+  },
+  "姐": {
+    "vi": "chị, chị gái",
+    "ex": "姐，你今天下班早吗？",
+    "exVi": "Chị ơi, hôm nay chị tan làm sớm không?",
+    "topic": "Gia đình & Con người"
+  },
+  "姐姐": {
+    "vi": "chị gái",
+    "ex": "我姐姐在医院当医生。",
+    "exVi": "Chị gái tôi làm bác sĩ ở bệnh viện.",
+    "topic": "Gia đình & Con người"
+  },
+  "弟": {
+    "vi": "em trai",
+    "ex": "这是我弟，他今年十岁。",
+    "exVi": "Đây là em trai tôi, năm nay em ấy mười tuổi.",
+    "topic": "Gia đình & Con người"
+  },
+  "弟弟": {
+    "vi": "em trai",
+    "ex": "弟弟正在房间里写作业。",
+    "exVi": "Em trai đang làm bài tập ở trong phòng.",
+    "topic": "Gia đình & Con người"
+  },
+  "妹": {
+    "vi": "em gái",
+    "ex": "妹，帮我拿一下杯子。",
+    "exVi": "Em ơi, lấy giúp anh cái cốc với.",
+    "topic": "Gia đình & Con người"
+  },
+  "妹妹": {
+    "vi": "em gái",
+    "ex": "我妹妹很喜欢听音乐。",
+    "exVi": "Em gái tôi rất thích nghe nhạc.",
+    "topic": "Gia đình & Con người"
+  },
+  "儿子": {
+    "vi": "con trai",
+    "ex": "张老师的儿子今年八岁。",
+    "exVi": "Con trai của thầy Trương năm nay tám tuổi.",
+    "topic": "Gia đình & Con người"
+  },
+  "女儿": {
+    "vi": "con gái",
+    "ex": "她的女儿今年六岁了。",
+    "exVi": "Con gái cô ấy năm nay sáu tuổi rồi.",
+    "topic": "Gia đình & Con người"
+  },
+  "人": {
+    "vi": "người",
+    "ex": "商店里有很多人。",
+    "exVi": "Trong cửa hàng có rất nhiều người.",
+    "topic": "Gia đình & Con người"
+  },
+  "别人": {
+    "vi": "người khác",
+    "ex": "我们要多帮助别人。",
+    "exVi": "Chúng ta nên giúp đỡ người khác nhiều hơn.",
+    "topic": "Gia đình & Con người"
+  },
+  "男": {
+    "vi": "nam, đàn ông",
+    "ex": "我们班有十个男同学。",
+    "exVi": "Lớp chúng tôi có mười bạn học nam.",
+    "topic": "Gia đình & Con người"
+  },
+  "男人": {
+    "vi": "đàn ông, người đàn ông",
+    "ex": "门口那个男人是我爸爸。",
+    "exVi": "Người đàn ông ở cửa kia là bố tôi.",
+    "topic": "Gia đình & Con người"
+  },
+  "男孩儿": {
+    "vi": "cậu bé, bé trai",
+    "ex": "那个男孩儿很喜欢跑步。",
+    "exVi": "Cậu bé kia rất thích chạy bộ.",
+    "topic": "Gia đình & Con người"
+  },
+  "男生": {
+    "vi": "nam sinh, bạn nam",
+    "ex": "那个男生喜欢打篮球。",
+    "exVi": "Bạn nam kia thích chơi bóng rổ.",
+    "topic": "Gia đình & Con người"
+  },
+  "女": {
+    "vi": "nữ, phụ nữ",
+    "ex": "那是我的女同学。",
+    "exVi": "Kia là bạn học nữ của tôi.",
+    "topic": "Gia đình & Con người"
+  },
+  "女人": {
+    "vi": "phụ nữ, người phụ nữ",
+    "ex": "那个女人正在买衣服。",
+    "exVi": "Người phụ nữ kia đang mua quần áo.",
+    "topic": "Gia đình & Con người"
+  },
+  "女孩儿": {
+    "vi": "cô bé, bé gái",
+    "ex": "那个女孩儿唱歌很好听。",
+    "exVi": "Cô bé kia hát rất hay.",
+    "topic": "Gia đình & Con người"
+  },
+  "女生": {
+    "vi": "nữ sinh, bạn nữ",
+    "ex": "我们班有很多女生。",
+    "exVi": "Lớp chúng tôi có rất nhiều bạn nữ.",
+    "topic": "Gia đình & Con người"
+  },
+  "孩子": {
+    "vi": "trẻ em, con cái",
+    "ex": "这个孩子很喜欢读书。",
+    "exVi": "Đứa trẻ này rất thích đọc sách.",
+    "topic": "Gia đình & Con người"
+  },
+  "小孩儿": {
+    "vi": "trẻ con, em bé",
+    "ex": "那个小孩儿今年五岁。",
+    "exVi": "Đứa bé kia năm nay năm tuổi.",
+    "topic": "Gia đình & Con người"
+  },
+  "小朋友": {
+    "vi": "bạn nhỏ, trẻ em",
+    "ex": "小朋友们在教室唱歌。",
+    "exVi": "Các bạn nhỏ đang hát trong lớp học.",
+    "topic": "Gia đình & Con người"
+  },
+  "老人": {
+    "vi": "người già, người cao tuổi",
+    "ex": "早上公园里有很多老人。",
+    "exVi": "Buổi sáng trong công viên có rất nhiều người già.",
+    "topic": "Gia đình & Con người"
+  },
+  "老": {
+    "vi": "già, cũ, lâu năm",
+    "ex": "他是我的老朋友。",
+    "exVi": "Anh ấy là bạn cũ của tôi.",
+    "topic": "Gia đình & Con người"
+  },
+  "岁": {
+    "vi": "tuổi",
+    "ex": "今年哥哥二十岁了。",
+    "exVi": "Năm nay anh trai hai mươi tuổi rồi.",
+    "topic": "Gia đình & Con người"
+  },
+  "先生": {
+    "vi": "ông, ngài, tiên sinh",
+    "ex": "王先生，您好，请进！",
+    "exVi": "Chào ông Vương, mời ông vào!",
+    "topic": "Gia đình & Con người"
+  },
+  "小姐": {
+    "vi": "cô, tiểu thư",
+    "ex": "李小姐，请问您找谁？",
+    "exVi": "Cô Lý, xin hỏi cô tìm ai ạ?",
+    "topic": "Gia đình & Con người"
+  },
+  "朋友": {
+    "vi": "bạn bè, bạn",
+    "ex": "我有很多中国朋友。",
+    "exVi": "Tôi có rất nhiều bạn Trung Quốc.",
+    "topic": "Gia đình & Con người"
+  },
+  "男朋友": {
+    "vi": "bạn trai",
+    "ex": "姐姐的男朋友很爱笑。",
+    "exVi": "Bạn trai của chị gái rất hay cười.",
+    "topic": "Gia đình & Con người"
+  },
+  "女朋友": {
+    "vi": "bạn gái",
+    "ex": "哥哥带女朋友回家吃饭。",
+    "exVi": "Anh trai đưa bạn gái về nhà ăn cơm.",
+    "topic": "Gia đình & Con người"
+  },
+  "网友": {
+    "vi": "bạn trên mạng, cư dân mạng",
+    "ex": "我有一个很好的网友。",
+    "exVi": "Tôi có một người bạn trên mạng rất tốt.",
+    "topic": "Gia đình & Con người"
+  },
+  "同学": {
+    "vi": "bạn học, bạn cùng lớp",
+    "ex": "我和同学一起吃午饭。",
+    "exVi": "Tôi ăn trưa cùng bạn học.",
+    "topic": "Gia đình & Con người"
+  },
+  "零": {
+    "vi": "không, số 0",
+    "ex": "这本书一百零五块。",
+    "exVi": "Cuốn sách này 105 đồng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "一": {
+    "vi": "một, số một",
+    "ex": "桌子上有一杯水。",
+    "exVi": "Trên bàn có một cốc nước.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "二": {
+    "vi": "hai, số 2",
+    "ex": "我家住在二楼。",
+    "exVi": "Nhà tôi ở tầng hai.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "两": {
+    "vi": "hai, đôi",
+    "ex": "我买了两张电影票。",
+    "exVi": "Tôi đã mua hai vé xem phim.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "三": {
+    "vi": "ba, số 3",
+    "ex": "桌上有三个大苹果。",
+    "exVi": "Trên bàn có ba quả táo to.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "四": {
+    "vi": "bốn, số 4",
+    "ex": "我家一共有四口人。",
+    "exVi": "Nhà tôi có tất cả bốn người.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "五": {
+    "vi": "năm, số năm",
+    "ex": "现在是下午五点钟。",
+    "exVi": "Bây giờ là năm giờ chiều.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "六": {
+    "vi": "sáu, số 6",
+    "ex": "我每天早上六点起床。",
+    "exVi": "Mỗi sáng 6 giờ tôi thức dậy.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "七": {
+    "vi": "bảy, số 7",
+    "ex": "我每天七点去学校。",
+    "exVi": "Mỗi ngày bảy giờ tôi đi học.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "八": {
+    "vi": "tám, số 8",
+    "ex": "商店上午八点开门。",
+    "exVi": "Cửa hàng mở cửa lúc tám giờ sáng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "九": {
+    "vi": "chín, số 9",
+    "ex": "我每天晚上九点看书。",
+    "exVi": "Mỗi tối 9 giờ tôi đọc sách.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "十": {
+    "vi": "mười, số 10",
+    "ex": "我买了十个鸡蛋。",
+    "exVi": "Tôi đã mua mười quả trứng gà.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "百": {
+    "vi": "trăm, một trăm",
+    "ex": "这件衣服两百块钱。",
+    "exVi": "Chiếc áo này giá hai trăm tệ.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "半": {
+    "vi": "một nửa, rưỡi",
+    "ex": "我每天六点半起床。",
+    "exVi": "Tôi thức dậy lúc sáu giờ rưỡi mỗi ngày.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "一半": {
+    "vi": "một nửa",
+    "ex": "这个苹果我吃了一半。",
+    "exVi": "Quả táo này tôi đã ăn một nửa.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "第": {
+    "vi": "thứ (tiền tố số thứ tự)",
+    "ex": "今天我们学习第一课。",
+    "exVi": "Hôm nay chúng ta học bài thứ nhất.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "第二": {
+    "vi": "thứ hai",
+    "ex": "这是我第二次来中国。",
+    "exVi": "Đây là lần thứ hai tôi đến Trung Quốc.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "个": {
+    "vi": "cái, người (lượng từ)",
+    "ex": "桌子上放着三个苹果。",
+    "exVi": "Trên bàn đang đặt ba quả táo.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "口": {
+    "vi": "miệng, người (nhân khẩu), ngụm",
+    "ex": "我家一共有四口人。",
+    "exVi": "Nhà tôi có tổng cộng bốn người.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "本": {
+    "vi": "quyển, cuốn (lượng từ)",
+    "ex": "我在书店买了三本书。",
+    "exVi": "Tôi đã mua ba quyển sách ở hiệu sách.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "杯": {
+    "vi": "cốc, ly, chén (lượng từ)",
+    "ex": "请给我来一杯热茶。",
+    "exVi": "Làm ơn cho tôi một cốc trà nóng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "间": {
+    "vi": "gian, căn (lượng từ phòng), khoảng giữa",
+    "ex": "这间教室很干净。",
+    "exVi": "Phòng học này rất sạch sẽ.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "页": {
+    "vi": "trang (sách)",
+    "ex": "请打开书看第十页。",
+    "exVi": "Xin hãy mở sách xem trang mười.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "次": {
+    "vi": "lần (lượng từ)",
+    "ex": "这本书我已经读过两次了。",
+    "exVi": "Quyển sách này tôi đã đọc qua hai lần rồi.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "一下儿": {
+    "vi": "một chút, một lát",
+    "ex": "请等我一下儿！",
+    "exVi": "Xin đợi tôi một chút!",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "一点儿": {
+    "vi": "một chút, một ít",
+    "ex": "我会说一点儿汉语。",
+    "exVi": "Tôi biết nói một chút tiếng Trung.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "一些": {
+    "vi": "một số, một ít, vài",
+    "ex": "我去商店买了一些水果。",
+    "exVi": "Tôi đi cửa hàng mua một ít hoa quả.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "有一些": {
+    "vi": "có một số, có một ít",
+    "ex": "桌子上有一些中文书。",
+    "exVi": "Trên bàn có một số sách tiếng Trung.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "有些": {
+    "vi": "một số, có phần, hơi",
+    "ex": "有些学生喜欢喝咖啡。",
+    "exVi": "Một số học sinh thích uống cà phê.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "有的": {
+    "vi": "có người, có cái, một số",
+    "ex": "大家有的看书，有的喝茶。",
+    "exVi": "Mọi người có người đọc sách, có người uống trà.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "钱": {
+    "vi": "tiền",
+    "ex": "这本书多少钱？",
+    "exVi": "Quyển sách này bao nhiêu tiền?",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "元": {
+    "vi": "đồng, nhân dân tệ",
+    "ex": "这本新书三十元。",
+    "exVi": "Quyển sách mới này ba mươi đồng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "块": {
+    "vi": "đồng (tiền tệ), miếng, cục",
+    "ex": "这杯咖啡十五块钱。",
+    "exVi": "Cốc cà phê này 15 đồng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "毛": {
+    "vi": "hào (đơn vị tiền tệ), lông",
+    "ex": "这个本子两块五毛。",
+    "exVi": "Quyển vở này 2 đồng 5 hào.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "钱包": {
+    "vi": "ví tiền",
+    "ex": "我的钱包忘在家里了。",
+    "exVi": "Ví tiền của tôi để quên ở nhà rồi.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "买": {
+    "vi": "mua",
+    "ex": "我想去超市买点水果。",
+    "exVi": "Tôi muốn đi siêu thị mua một ít hoa quả.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "贵": {
+    "vi": "đắt, đắt đỏ",
+    "ex": "这件衣服有点儿贵。",
+    "exVi": "Chiếc áo này hơi đắt.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "商店": {
+    "vi": "cửa hàng, tiệm",
+    "ex": "我家楼下有一家商店。",
+    "exVi": "Dưới nhà tôi có một cửa hàng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "商场": {
+    "vi": "trung tâm thương mại",
+    "ex": "我周末常去商场买衣服。",
+    "exVi": "Cuối tuần tôi thường đi trung tâm thương mại mua quần áo.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "东西": {
+    "vi": "đồ vật, đồ đạc, thứ",
+    "ex": "妈妈在商店买了很多东西。",
+    "exVi": "Mẹ đã mua rất nhiều đồ ở cửa hàng.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "试": {
+    "vi": "thử",
+    "ex": "这件衣服我能试一下吗？",
+    "exVi": "Bộ quần áo này tôi có thể thử một chút không?",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "票": {
+    "vi": "vé",
+    "ex": "我买了两张电影票。",
+    "exVi": "Tôi đã mua hai vé xem phim.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "门票": {
+    "vi": "vé vào cửa",
+    "ex": "这个公园的门票很便宜。",
+    "exVi": "Vé vào cửa của công viên này rất rẻ.",
+    "topic": "Số đếm, Lượng từ & Mua sắm"
+  },
+  "年": {
+    "vi": "năm",
+    "ex": "我在北京住了三年。",
+    "exVi": "Tôi đã sống ở Bắc Kinh ba năm.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "今年": {
+    "vi": "năm nay",
+    "ex": "我弟弟今年十二岁了。",
+    "exVi": "Em trai tôi năm nay mười hai tuổi rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "明年": {
+    "vi": "năm sau, sang năm",
     "ex": "我明年想去中国旅游。",
-    "exVi": "Sang năm tôi muốn đi Trung Quốc du lịch."
+    "exVi": "Năm sau tôi muốn đi Trung Quốc du lịch.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "中间": {
-    "vi": "ở giữa, chính giữa",
-    "ex": "我坐在爸爸和妈妈中间。",
-    "exVi": "Tôi ngồi ở giữa bố và mẹ."
+  "去年": {
+    "vi": "năm ngoái",
+    "ex": "去年我去过一次上海。",
+    "exVi": "Năm ngoái tôi đã đi Thượng Hải một lần.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "中文": {
-    "vi": "tiếng Trung, chữ Hán",
-    "ex": "你会唱中文歌吗？",
-    "exVi": "Bạn có biết hát bài hát tiếng Trung không?"
+  "新年": {
+    "vi": "năm mới",
+    "ex": "祝大家新年快乐！",
+    "exVi": "Chúc mọi người năm mới vui vẻ!",
+    "topic": "Thời gian & Lịch trình"
   },
-  "中午": {
-    "vi": "buổi trưa",
-    "ex": "中午我们去饭店吃饭。",
-    "exVi": "Buổi trưa chúng tôi đi nhà hàng ăn cơm."
+  "半年": {
+    "vi": "nửa năm",
+    "ex": "他学汉语已经半年了。",
+    "exVi": "Anh ấy đã học tiếng Hán được nửa năm rồi.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "中学": {
-    "vi": "trường trung học",
-    "ex": "我哥哥在第一中学学习。",
-    "exVi": "Anh trai tôi học ở trường Trung học số 1."
+  "月": {
+    "vi": "tháng, mặt trăng",
+    "ex": "一年有十二个月。",
+    "exVi": "Một năm có mười hai tháng.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "中学生": {
-    "vi": "học sinh trung học",
-    "ex": "我哥哥是个中学生。",
-    "exVi": "Anh trai tôi là một học sinh trung học."
+  "日": {
+    "vi": "ngày, mặt trời",
+    "ex": "今天是五月十日。",
+    "exVi": "Hôm nay là ngày 10 tháng 5.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "重": {
-    "vi": "nặng",
-    "ex": "这个大书包很重。",
-    "exVi": "Chiếc cặp sách lớn này rất nặng."
+  "号": {
+    "vi": "ngày (trong tháng), số",
+    "ex": "今天是五月十号。",
+    "exVi": "Hôm nay là ngày 10 tháng 5.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "重要": {
-    "vi": "quan trọng",
-    "ex": "身体健康非常重要。",
-    "exVi": "Sức khỏe cơ thể vô cùng quan trọng."
+  "日期": {
+    "vi": "ngày tháng",
+    "ex": "请你写上今天的日期。",
+    "exVi": "Bạn hãy ghi ngày tháng hôm nay vào nhé.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "住": {
-    "vi": "sống, ở, cư trú",
-    "ex": "我爷爷奶奶住在上海。",
-    "exVi": "Ông bà nội tôi sống ở Thượng Hải."
+  "生日": {
+    "vi": "sinh nhật",
+    "ex": "明天是妈妈的生日。",
+    "exVi": "Ngày mai là sinh nhật của mẹ.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "准备": {
-    "vi": "chuẩn bị, định",
-    "ex": "我准备明天早上去北京。",
-    "exVi": "Tôi định sáng mai đi Bắc Kinh."
+  "星期": {
+    "vi": "tuần, thứ",
+    "ex": "这个星期我很忙。",
+    "exVi": "Tuần này tôi rất bận.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "桌子": {
-    "vi": "cái bàn",
-    "ex": "桌子上放着两本书。",
-    "exVi": "Trên bàn đang đặt hai quyển sách."
+  "星期天": {
+    "vi": "Chủ nhật",
+    "ex": "星期天我常常在家休息。",
+    "exVi": "Chủ nhật tôi thường nghỉ ngơi ở nhà.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "字": {
-    "vi": "chữ, chữ viết",
-    "ex": "你写的字真好看！",
-    "exVi": "Chữ bạn viết thật đẹp!"
+  "星期日": {
+    "vi": "Chủ nhật",
+    "ex": "星期日我们去看电影。",
+    "exVi": "Chủ nhật chúng tôi đi xem phim.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "子": {
-    "vi": "hậu tố danh từ, con, hạt",
-    "ex": "桌子上有一个新杯子。",
-    "exVi": "Trên bàn có một chiếc cốc mới."
+  "天": {
+    "vi": "ngày, trời",
+    "ex": "我只休息了两天。",
+    "exVi": "Tôi chỉ nghỉ có hai ngày.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "走": {
-    "vi": "đi, đi bộ, rời đi",
-    "ex": "时间不早了，我要走了。",
-    "exVi": "Không còn sớm nữa, tôi phải đi rồi."
+  "今天": {
+    "vi": "hôm nay",
+    "ex": "今天是我妈妈的生日。",
+    "exVi": "Hôm nay là sinh nhật của mẹ tôi.",
+    "topic": "Thời gian & Lịch trình"
   },
-  "走路": {
-    "vi": "đi bộ",
-    "ex": "我每天走路去上班。",
-    "exVi": "Mỗi ngày tôi đi bộ đi làm."
-  },
-  "最": {
-    "vi": "nhất",
-    "ex": "我最喜欢吃西瓜。",
-    "exVi": "Tôi thích ăn dưa hấu nhất."
-  },
-  "最好": {
-    "vi": "tốt nhất, nên",
-    "ex": "明天最好早一点儿去。",
-    "exVi": "Ngày mai tốt nhất là đi sớm một chút."
-  },
-  "最后": {
-    "vi": "cuối cùng, sau cùng",
-    "ex": "最后大家都回家了。",
-    "exVi": "Cuối cùng mọi người đều về nhà rồi."
+  "明天": {
+    "vi": "ngày mai",
+    "ex": "明天是星期六，不上课。",
+    "exVi": "Ngày mai là thứ Bảy, không phải đi học.",
+    "topic": "Thời gian & Lịch trình"
   },
   "昨天": {
     "vi": "hôm qua",
     "ex": "昨天晚上我去看了电影。",
-    "exVi": "Tối hôm qua tôi đã đi xem phim."
+    "exVi": "Tối hôm qua tôi đã đi xem phim.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "后天": {
+    "vi": "ngày kia",
+    "ex": "我后天坐飞机去上海。",
+    "exVi": "Ngày kia tôi đi máy bay đến Thượng Hải.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "前天": {
+    "vi": "hôm kia",
+    "ex": "前天我去看了电影。",
+    "exVi": "Hôm kia tôi đã đi xem phim.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "白天": {
+    "vi": "ban ngày",
+    "ex": "他白天上班，晚上学习。",
+    "exVi": "Ban ngày anh ấy đi làm, buổi tối học bài.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "半天": {
+    "vi": "nửa ngày, một lúc lâu",
+    "ex": "我在车站等了半天。",
+    "exVi": "Tôi đã đợi ở bến xe một lúc lâu rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "早上": {
+    "vi": "buổi sáng, sáng sớm",
+    "ex": "早上好，今天天气真好！",
+    "exVi": "Chào buổi sáng, thời tiết hôm nay thật đẹp!",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "早": {
+    "vi": "sớm, buổi sáng",
+    "ex": "我今天起得很早。",
+    "exVi": "Hôm nay tôi dậy rất sớm.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "上午": {
+    "vi": "buổi sáng",
+    "ex": "明天上午我有汉语课。",
+    "exVi": "Sáng mai tôi có tiết tiếng Trung.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "中午": {
+    "vi": "buổi trưa",
+    "ex": "中午我们去饭店吃饭。",
+    "exVi": "Buổi trưa chúng tôi đi nhà hàng ăn cơm.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "下午": {
+    "vi": "buổi chiều",
+    "ex": "今天下午我没有课。",
+    "exVi": "Chiều nay tôi không có tiết học.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "晚上": {
+    "vi": "buổi tối",
+    "ex": "我晚上常常看电视。",
+    "exVi": "Buổi tối tôi thường xem tivi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "晚": {
+    "vi": "muộn, tối",
+    "ex": "对不起，我来晚了！",
+    "exVi": "Xin lỗi, tôi đến muộn rồi!",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "时间": {
+    "vi": "thời gian",
+    "ex": "我周末有时间看电影。",
+    "exVi": "Cuối tuần tôi có thời gian xem phim.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "时候": {
+    "vi": "lúc, khi, thời gian",
+    "ex": "你什么时候回北京？",
+    "exVi": "Khi nào bạn về Bắc Kinh?",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "小时": {
+    "vi": "giờ, tiếng đồng hồ",
+    "ex": "我每天学习两个小时。",
+    "exVi": "Mỗi ngày tôi học hai tiếng đồng hồ.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "点": {
+    "vi": "giờ, chút, gọi (món)",
+    "ex": "你每天晚上几点睡觉？",
+    "exVi": "Mỗi tối bạn đi ngủ lúc mấy giờ?",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "分": {
+    "vi": "phút, điểm, chia",
+    "ex": "现在是上午九点十分。",
+    "exVi": "Bây giờ là chín giờ mười phút sáng.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "差": {
+    "vi": "kém, thiếu, tệ",
+    "ex": "现在差十分就八点了。",
+    "exVi": "Bây giờ là tám giờ kém mười phút rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "一会儿": {
+    "vi": "một lát, một chốc",
+    "ex": "请坐，老师一会儿就来。",
+    "exVi": "Mời ngồi, thầy giáo một lát nữa sẽ đến.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "现在": {
+    "vi": "bây giờ, hiện tại",
+    "ex": "请问现在几点了？",
+    "exVi": "Xin hỏi bây giờ là mấy giờ rồi?",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "马上": {
+    "vi": "ngay lập tức, sắp",
+    "ex": "电影马上就要开始了。",
+    "exVi": "Bộ phim sắp bắt đầu rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "先": {
+    "vi": "trước, trước tiên",
+    "ex": "你先吃，我一会儿来。",
+    "exVi": "Bạn ăn trước đi, một lát nữa tôi tới.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "前": {
+    "vi": "trước, phía trước",
+    "ex": "吃饭前要先洗手。",
+    "exVi": "Trước khi ăn cơm phải rửa tay trước.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "后": {
+    "vi": "sau, phía sau",
+    "ex": "下课后我们去吃饭吧。",
+    "exVi": "Sau khi tan học chúng ta đi ăn cơm nhé.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "上次": {
+    "vi": "lần trước",
+    "ex": "上次我们去过那家饭店。",
+    "exVi": "Lần trước chúng tôi đã đến nhà hàng đó rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "下次": {
+    "vi": "lần sau",
+    "ex": "欢迎你下次再来玩！",
+    "exVi": "Hoan nghênh bạn lần sau lại đến chơi!",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "最后": {
+    "vi": "cuối cùng, sau cùng",
+    "ex": "最后大家都回家了。",
+    "exVi": "Cuối cùng mọi người đều về nhà rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "常": {
+    "vi": "thường, hay",
+    "ex": "周末我常去公园跑步。",
+    "exVi": "Cuối tuần tôi thường đi công viên chạy bộ.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "常常": {
+    "vi": "thường xuyên, hay",
+    "ex": "他常常在图书馆看书。",
+    "exVi": "Anh ấy thường xuyên đọc sách ở thư viện.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "有时": {
+    "vi": "thỉnh thoảng, có lúc",
+    "ex": "我有时走路去学校。",
+    "exVi": "Tôi thỉnh thoảng đi bộ đến trường.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "有时候": {
+    "vi": "có lúc, thỉnh thoảng",
+    "ex": "他有时候在家里看电影。",
+    "exVi": "Anh ấy có lúc xem phim ở nhà.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "正": {
+    "vi": "đang, đúng lúc",
+    "ex": "我正想给你打电话呢。",
+    "exVi": "Tôi đang định gọi điện thoại cho bạn đây.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "正在": {
+    "vi": "đang",
+    "ex": "同学们正在教室上课。",
+    "exVi": "Các bạn học sinh đang học bài trong lớp.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "放假": {
+    "vi": "nghỉ lễ, được nghỉ",
+    "ex": "下个星期我们就要放假了。",
+    "exVi": "Tuần sau là chúng tôi được nghỉ rồi.",
+    "topic": "Thời gian & Lịch trình"
+  },
+  "吃": {
+    "vi": "ăn",
+    "ex": "你中午想吃面条还是米饭？",
+    "exVi": "Trưa nay bạn muốn ăn mì hay ăn cơm?",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "吃饭": {
+    "vi": "ăn cơm, dùng bữa",
+    "ex": "十二点了，我们去吃饭吧。",
+    "exVi": "Mười hai giờ rồi, chúng ta đi ăn cơm thôi.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "喝": {
+    "vi": "uống",
+    "ex": "我早上喜欢喝热茶。",
+    "exVi": "Buổi sáng tôi thích uống trà nóng.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "饿": {
+    "vi": "đói, đói bụng",
+    "ex": "走了这么久，我有点饿了。",
+    "exVi": "Đi lâu như vậy rồi, tôi hơi đói bụng rồi.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "渴": {
+    "vi": "khát, khát nước",
+    "ex": "我有点儿渴，想喝水。",
+    "exVi": "Tôi hơi khát, muốn uống nước.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "好吃": {
+    "vi": "ngon, ăn ngon",
+    "ex": "妈妈做的菜真好吃！",
+    "exVi": "Món mẹ nấu ngon thật đấy!",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "饭": {
+    "vi": "cơm, bữa ăn",
+    "ex": "饭快好了，先洗手吧。",
+    "exVi": "Cơm sắp chín rồi, đi rửa tay trước đi.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "早饭": {
+    "vi": "bữa sáng, cơm sáng",
+    "ex": "你每天几点吃早饭？",
+    "exVi": "Mỗi ngày bạn ăn sáng lúc mấy giờ?",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "午饭": {
+    "vi": "bữa trưa, cơm trưa",
+    "ex": "我们十二点吃午饭。",
+    "exVi": "Chúng tôi ăn trưa lúc mười hai giờ.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "晚饭": {
+    "vi": "bữa tối, cơm tối",
+    "ex": "我们七点吃晚饭。",
+    "exVi": "Chúng tôi ăn tối lúc bảy giờ.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "饭店": {
+    "vi": "nhà hàng, khách sạn",
+    "ex": "今晚我们在那家饭店吃饭。",
+    "exVi": "Tối nay chúng tôi ăn cơm ở nhà hàng kia.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "米饭": {
+    "vi": "cơm",
+    "ex": "我中午吃了一碗米饭。",
+    "exVi": "Buổi trưa tôi đã ăn một bát cơm.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "面条儿": {
+    "vi": "mì, mì sợi",
+    "ex": "我中午想吃一碗面条儿。",
+    "exVi": "Buổi trưa tôi muốn ăn một bát mì.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "包子": {
+    "vi": "bánh bao",
+    "ex": "早饭我想吃两个包子。",
+    "exVi": "Bữa sáng tôi muốn ăn hai cái bánh bao.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "面包": {
+    "vi": "bánh mì",
+    "ex": "早饭我吃面包喝牛奶。",
+    "exVi": "Bữa sáng tôi ăn bánh mì và uống sữa.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "菜": {
+    "vi": "rau, món ăn",
+    "ex": "妈妈做的菜真好吃！",
+    "exVi": "Món ăn mẹ nấu thật là ngon!",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "肉": {
+    "vi": "thịt",
+    "ex": "我不太喜欢吃肉。",
+    "exVi": "Tôi không thích ăn thịt lắm.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "鸡蛋": {
+    "vi": "trứng gà",
+    "ex": "我每天早上吃一个鸡蛋。",
+    "exVi": "Mỗi sáng tôi ăn một quả trứng gà.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "水果": {
+    "vi": "trái cây, hoa quả",
+    "ex": "我每天都吃很多水果。",
+    "exVi": "Ngày nào tôi cũng ăn rất nhiều trái cây.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "水": {
+    "vi": "nước",
+    "ex": "夏天要多喝水。",
+    "exVi": "Mùa hè cần uống nhiều nước.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "茶": {
+    "vi": "trà, chè",
+    "ex": "爷爷饭后喜欢喝一杯茶。",
+    "exVi": "Ông nội thích uống một tách trà sau bữa ăn.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "奶": {
+    "vi": "sữa",
+    "ex": "妹妹每天早上喝奶。",
+    "exVi": "Em gái mỗi sáng đều uống sữa.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "牛奶": {
+    "vi": "sữa bò, sữa tươi",
+    "ex": "我早上喝了一杯牛奶。",
+    "exVi": "Sáng nay tôi đã uống một cốc sữa bò.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "杯子": {
+    "vi": "cái cốc, cái ly",
+    "ex": "那个红色的杯子是我的。",
+    "exVi": "Cái cốc màu đỏ kia là của tôi.",
+    "topic": "Ẩm thực & Ăn uống"
+  },
+  "房子": {
+    "vi": "ngôi nhà, căn nhà",
+    "ex": "他想在学校旁边买房子。",
+    "exVi": "Anh ấy muốn mua nhà ở bên cạnh trường học.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "房间": {
+    "vi": "căn phòng, phòng",
+    "ex": "这个房间里有一张床。",
+    "exVi": "Trong căn phòng này có một chiếc giường.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "楼": {
+    "vi": "tòa nhà, tầng, lầu",
+    "ex": "我们住在三楼。",
+    "exVi": "Chúng tôi sống ở tầng ba.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "楼上": {
+    "vi": "tầng trên, trên lầu",
+    "ex": "老师的办公室在楼上。",
+    "exVi": "Văn phòng của thầy giáo ở tầng trên.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "楼下": {
+    "vi": "tầng dưới, dưới lầu",
+    "ex": "我在楼下等你一起走。",
+    "exVi": "Tôi đợi bạn ở dưới lầu rồi cùng đi.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "门": {
+    "vi": "cửa, cổng, môn (học)",
+    "ex": "请你帮我开一下门。",
+    "exVi": "Bạn mở cửa giúp tôi với.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "门口": {
+    "vi": "cổng, cửa ra vào",
+    "ex": "我在学校门口等你。",
+    "exVi": "Tôi đợi bạn ở cổng trường.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "洗手间": {
+    "vi": "nhà vệ sinh",
+    "ex": "请问洗手间在哪儿？",
+    "exVi": "Xin hỏi nhà vệ sinh ở đâu ạ?",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "住": {
+    "vi": "sống, ở, cư trú",
+    "ex": "我爷爷奶奶住在上海。",
+    "exVi": "Ông bà nội tôi sống ở Thượng Hải.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "床": {
+    "vi": "cái giường",
+    "ex": "小猫正在床上睡觉呢。",
+    "exVi": "Con mèo nhỏ đang ngủ ở trên giường.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "桌子": {
+    "vi": "cái bàn",
+    "ex": "桌子上放着两本书。",
+    "exVi": "Trên bàn đang đặt hai quyển sách.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "包": {
+    "vi": "túi, cặp, gói",
+    "ex": "我的包放在桌子上。",
+    "exVi": "Cặp của tôi đặt ở trên bàn.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "书包": {
+    "vi": "cặp sách",
+    "ex": "弟弟的书包很重。",
+    "exVi": "Cặp sách của em trai rất nặng.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "本子": {
+    "vi": "quyển vở, sổ tay",
+    "ex": "请把名字写在本子上。",
+    "exVi": "Xin hãy viết tên vào quyển vở.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "书": {
+    "vi": "sách",
+    "ex": "他每天晚上都看书。",
+    "exVi": "Tối nào anh ấy cũng đọc sách.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "地图": {
+    "vi": "bản đồ",
+    "ex": "桌子上有一张中国地图。",
+    "exVi": "Trên bàn có một tấm bản đồ Trung Quốc.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "电": {
+    "vi": "điện",
+    "ex": "房间里没有电，很黑。",
+    "exVi": "Trong phòng không có điện, tối lắm.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "电话": {
+    "vi": "điện thoại, cuộc gọi",
+    "ex": "请把你的电话写在这里。",
+    "exVi": "Xin hãy viết số điện thoại của bạn vào đây.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "手机": {
+    "vi": "điện thoại di động",
+    "ex": "我的新手机很好用。",
+    "exVi": "Chiếc điện thoại mới của tôi rất dễ dùng.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "电脑": {
+    "vi": "máy tính, máy vi tính",
+    "ex": "姐姐买了一台新电脑。",
+    "exVi": "Chị gái đã mua một chiếc máy tính mới.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "电视": {
+    "vi": "ti vi, truyền hình",
+    "ex": "爷爷每天晚上都看电视。",
+    "exVi": "Ông nội xem ti vi vào mỗi buổi tối.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "电视机": {
+    "vi": "máy ti vi, máy thu hình",
+    "ex": "我们家有两台电视机。",
+    "exVi": "Nhà chúng tôi có hai chiếc ti vi.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "上网": {
+    "vi": "lên mạng, vào mạng",
+    "ex": "我每天晚上上网看新闻。",
+    "exVi": "Mỗi tối tôi đều lên mạng đọc tin tức.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "网上": {
+    "vi": "trên mạng",
+    "ex": "我在网上买了新衣服。",
+    "exVi": "Tôi đã mua quần áo mới trên mạng.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "衣服": {
+    "vi": "quần áo",
+    "ex": "这件红色的衣服很好看。",
+    "exVi": "Chiếc áo màu đỏ này rất đẹp.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "穿": {
+    "vi": "mặc, đi (giày), đeo",
+    "ex": "今天风大，多穿点衣服。",
+    "exVi": "Hôm nay gió to, nhớ mặc thêm quần áo nhé.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "白": {
+    "vi": "trắng, màu trắng",
+    "ex": "她穿了一件白衣服。",
+    "exVi": "Cô ấy mặc một chiếc áo màu trắng.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "干净": {
+    "vi": "sạch sẽ",
+    "ex": "这件白衣服非常干净。",
+    "exVi": "Chiếc áo trắng này rất sạch sẽ.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "新": {
+    "vi": "mới",
+    "ex": "我买了一件新衣服。",
+    "exVi": "Tôi đã mua một chiếc áo mới.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "坏": {
+    "vi": "hỏng, xấu, tồi",
+    "ex": "我的旧手机坏了。",
+    "exVi": "Chiếc điện thoại cũ của tôi hỏng rồi.",
+    "topic": "Nhà cửa, Đồ dùng & Trang phục"
+  },
+  "学校": {
+    "vi": "trường học",
+    "ex": "我们的学校很大很漂亮。",
+    "exVi": "Trường học của chúng tôi rất lớn và rất đẹp.",
+    "topic": "Học tập & Trường học"
+  },
+  "小学": {
+    "vi": "trường tiểu học",
+    "ex": "弟弟今年开始上小学。",
+    "exVi": "Năm nay em trai bắt đầu học tiểu học.",
+    "topic": "Học tập & Trường học"
+  },
+  "中学": {
+    "vi": "trường trung học",
+    "ex": "我哥哥在第一中学学习。",
+    "exVi": "Anh trai tôi học ở trường Trung học số 1.",
+    "topic": "Học tập & Trường học"
+  },
+  "大学": {
+    "vi": "trường đại học, đại học",
+    "ex": "姐姐明年就要上大学了。",
+    "exVi": "Chị gái sang năm là vào đại học rồi.",
+    "topic": "Học tập & Trường học"
+  },
+  "学院": {
+    "vi": "học viện, trường cao đẳng",
+    "ex": "哥哥在语言学院学习。",
+    "exVi": "Anh trai học ở học viện ngôn ngữ.",
+    "topic": "Học tập & Trường học"
+  },
+  "教学楼": {
+    "vi": "tòa nhà giảng đường, khu nhà học",
+    "ex": "图书馆在教学楼旁边。",
+    "exVi": "Thư viện nằm bên cạnh tòa nhà giảng đường.",
+    "topic": "Học tập & Trường học"
+  },
+  "图书馆": {
+    "vi": "thư viện",
+    "ex": "我下午去图书馆看书。",
+    "exVi": "Buổi chiều tôi đến thư viện đọc sách.",
+    "topic": "Học tập & Trường học"
+  },
+  "书店": {
+    "vi": "hiệu sách, nhà sách",
+    "ex": "学校旁边有一家书店。",
+    "exVi": "Bên cạnh trường học có một hiệu sách.",
+    "topic": "Học tập & Trường học"
+  },
+  "班": {
+    "vi": "lớp, ca làm việc",
+    "ex": "我们班有二十个学生。",
+    "exVi": "Lớp chúng tôi có hai mươi học sinh.",
+    "topic": "Học tập & Trường học"
+  },
+  "老师": {
+    "vi": "giáo viên, thầy giáo, cô giáo",
+    "ex": "李老师对学生非常好。",
+    "exVi": "Cô Lý đối với học sinh rất tốt.",
+    "topic": "Học tập & Trường học"
+  },
+  "学生": {
+    "vi": "học sinh, sinh viên",
+    "ex": "我们班有二十个学生。",
+    "exVi": "Lớp chúng tôi có hai mươi học sinh.",
+    "topic": "Học tập & Trường học"
+  },
+  "小学生": {
+    "vi": "học sinh tiểu học",
+    "ex": "我妹妹是一个小学生。",
+    "exVi": "Em gái tôi là một học sinh tiểu học.",
+    "topic": "Học tập & Trường học"
+  },
+  "中学生": {
+    "vi": "học sinh trung học",
+    "ex": "我哥哥是个中学生。",
+    "exVi": "Anh trai tôi là một học sinh trung học.",
+    "topic": "Học tập & Trường học"
+  },
+  "大学生": {
+    "vi": "sinh viên đại học",
+    "ex": "我哥哥现在是大学生了。",
+    "exVi": "Anh trai tôi bây giờ là sinh viên đại học rồi.",
+    "topic": "Học tập & Trường học"
+  },
+  "汉语": {
+    "vi": "tiếng Hán, tiếng Trung",
+    "ex": "我每天都学习汉语。",
+    "exVi": "Mỗi ngày tôi đều học tiếng Trung.",
+    "topic": "Học tập & Trường học"
+  },
+  "中文": {
+    "vi": "tiếng Trung, chữ Hán",
+    "ex": "你会唱中文歌吗？",
+    "exVi": "Bạn có biết hát bài hát tiếng Trung không?",
+    "topic": "Học tập & Trường học"
+  },
+  "外语": {
+    "vi": "ngoại ngữ",
+    "ex": "我喜欢学习外语。",
+    "exVi": "Tôi thích học ngoại ngữ.",
+    "topic": "Học tập & Trường học"
+  },
+  "汉字": {
+    "vi": "chữ Hán",
+    "ex": "你会写这个汉字吗？",
+    "exVi": "Bạn biết viết chữ Hán này không?",
+    "topic": "Học tập & Trường học"
+  },
+  "字": {
+    "vi": "chữ, chữ viết",
+    "ex": "你写的字真好看！",
+    "exVi": "Chữ bạn viết thật đẹp!",
+    "topic": "Học tập & Trường học"
+  },
+  "课": {
+    "vi": "tiết học, môn học, bài học",
+    "ex": "我今天上午有三节课。",
+    "exVi": "Sáng nay tôi có ba tiết học.",
+    "topic": "Học tập & Trường học"
+  },
+  "课本": {
+    "vi": "sách giáo khoa",
+    "ex": "请大家打开汉语课本。",
+    "exVi": "Mời mọi người mở sách giáo khoa tiếng Trung ra.",
+    "topic": "Học tập & Trường học"
+  },
+  "课文": {
+    "vi": "bài khóa, bài đọc",
+    "ex": "请大家一起读课文。",
+    "exVi": "Mời mọi người cùng đọc bài khóa.",
+    "topic": "Học tập & Trường học"
+  },
+  "知识": {
+    "vi": "kiến thức, tri thức",
+    "ex": "多看书能学到很多知识。",
+    "exVi": "Đọc nhiều sách có thể học được rất nhiều kiến thức.",
+    "topic": "Học tập & Trường học"
+  },
+  "学": {
+    "vi": "học, học tập",
+    "ex": "我喜欢学说汉语。",
+    "exVi": "Tôi thích học nói tiếng Trung.",
+    "topic": "Học tập & Trường học"
+  },
+  "学习": {
+    "vi": "học tập, học",
+    "ex": "他每天都认真学习。",
+    "exVi": "Mỗi ngày anh ấy đều chăm chỉ học tập.",
+    "topic": "Học tập & Trường học"
+  },
+  "教": {
+    "vi": "dạy",
+    "ex": "王老师教我们汉语。",
+    "exVi": "Thầy Vương dạy chúng tôi tiếng Trung.",
+    "topic": "Học tập & Trường học"
+  },
+  "上学": {
+    "vi": "đi học",
+    "ex": "弟弟每天走路去上学。",
+    "exVi": "Em trai mỗi ngày đều đi bộ đi học.",
+    "topic": "Học tập & Trường học"
+  },
+  "上课": {
+    "vi": "lên lớp, vào học",
+    "ex": "八点了，我们去上课吧。",
+    "exVi": "Tám giờ rồi, chúng ta vào lớp học thôi.",
+    "topic": "Học tập & Trường học"
+  },
+  "下课": {
+    "vi": "tan học, hết tiết",
+    "ex": "我们十一点半下课。",
+    "exVi": "Chúng tôi tan học lúc mười một giờ rưỡi.",
+    "topic": "Học tập & Trường học"
+  },
+  "放学": {
+    "vi": "tan học, tan trường",
+    "ex": "孩子们下午四点半放学。",
+    "exVi": "Bọn trẻ tan học lúc bốn giờ rưỡi chiều.",
+    "topic": "Học tập & Trường học"
+  },
+  "读书": {
+    "vi": "đọc sách, đi học",
+    "ex": "妹妹现在在北京读书。",
+    "exVi": "Em gái hiện đang đi học ở Bắc Kinh.",
+    "topic": "Học tập & Trường học"
+  },
+  "读": {
+    "vi": "đọc, đọc to",
+    "ex": "请跟我一起读这个词。",
+    "exVi": "Xin hãy đọc từ này cùng với tôi.",
+    "topic": "Học tập & Trường học"
+  },
+  "写": {
+    "vi": "viết",
+    "ex": "哥哥正在写汉字呢。",
+    "exVi": "Anh trai đang viết chữ Hán.",
+    "topic": "Học tập & Trường học"
+  },
+  "听写": {
+    "vi": "nghe viết, chính tả",
+    "ex": "明天汉语课要听写汉字。",
+    "exVi": "Ngày mai tiết tiếng Trung sẽ nghe viết chữ Hán.",
+    "topic": "Học tập & Trường học"
+  },
+  "考": {
+    "vi": "thi, kiểm tra",
+    "ex": "明天上午我们要考汉语。",
+    "exVi": "Sáng mai chúng tôi phải thi tiếng Trung.",
+    "topic": "Học tập & Trường học"
+  },
+  "考试": {
+    "vi": "thi, kỳ thi",
+    "ex": "下星期我们有汉语考试。",
+    "exVi": "Tuần sau chúng tôi có kỳ thi tiếng Trung.",
+    "topic": "Học tập & Trường học"
+  },
+  "记": {
+    "vi": "nhớ, ghi chép",
+    "ex": "我在本子上记新词。",
+    "exVi": "Tôi ghi từ mới vào trong vở.",
+    "topic": "Học tập & Trường học"
+  },
+  "记得": {
+    "vi": "nhớ, còn nhớ",
+    "ex": "我还记得他的名字。",
+    "exVi": "Tôi vẫn còn nhớ tên của anh ấy.",
+    "topic": "Học tập & Trường học"
+  },
+  "记住": {
+    "vi": "ghi nhớ, nhớ kỹ",
+    "ex": "你一定要记住这个时间。",
+    "exVi": "Bạn nhất định phải nhớ kỹ thời gian này.",
+    "topic": "Học tập & Trường học"
+  },
+  "忘": {
+    "vi": "quên",
+    "ex": "我忘了带手机。",
+    "exVi": "Tôi quên mang điện thoại rồi.",
+    "topic": "Học tập & Trường học"
+  },
+  "忘记": {
+    "vi": "quên",
+    "ex": "我忘记带手机了。",
+    "exVi": "Tôi quên mang điện thoại rồi.",
+    "topic": "Học tập & Trường học"
+  },
+  "明白": {
+    "vi": "hiểu, rõ ràng",
+    "ex": "老师讲的我都明白了。",
+    "exVi": "Những gì thầy giáo giảng tôi đều hiểu rồi.",
+    "topic": "Học tập & Trường học"
+  },
+  "知道": {
+    "vi": "biết",
+    "ex": "我知道他的电话号码。",
+    "exVi": "Tôi biết số điện thoại của anh ấy.",
+    "topic": "Học tập & Trường học"
+  },
+  "认真": {
+    "vi": "chăm chỉ, nghiêm túc",
+    "ex": "她学习一直很认真。",
+    "exVi": "Cô ấy học hành luôn rất chăm chỉ.",
+    "topic": "Học tập & Trường học"
+  },
+  "工作": {
+    "vi": "công việc, làm việc",
+    "ex": "姐姐很喜欢现在的工作。",
+    "exVi": "Chị gái rất thích công việc hiện tại.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "工人": {
+    "vi": "công nhân",
+    "ex": "我的爸爸是一名工人。",
+    "exVi": "Bố của tôi là một công nhân.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "上班": {
+    "vi": "đi làm",
+    "ex": "爸爸每天八点去上班。",
+    "exVi": "Bố mỗi ngày tám giờ đi làm.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "下班": {
+    "vi": "tan làm, hết giờ làm",
+    "ex": "爸爸每天六点下班。",
+    "exVi": "Bố tan làm lúc sáu giờ mỗi ngày.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "开会": {
+    "vi": "họp, mở cuộc họp",
+    "ex": "我们下午两点要开会。",
+    "exVi": "Chiều nay 2 giờ chúng tôi phải họp.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "请假": {
+    "vi": "xin nghỉ phép",
+    "ex": "他生病了，今天请假。",
+    "exVi": "Anh ấy bị ốm rồi, hôm nay xin nghỉ phép.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "忙": {
+    "vi": "bận, bận rộn",
+    "ex": "你最近工作忙不忙？",
+    "exVi": "Gần đây công việc của bạn có bận không?",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "事": {
+    "vi": "việc, chuyện",
+    "ex": "明天上午我有点儿事。",
+    "exVi": "Sáng mai tôi có chút việc.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "准备": {
+    "vi": "chuẩn bị, định",
+    "ex": "我准备明天早上去北京。",
+    "exVi": "Tôi định sáng mai đi Bắc Kinh.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "身体": {
+    "vi": "cơ thể, sức khỏe",
+    "ex": "祝爷爷身体健康！",
+    "exVi": "Chúc ông nội mạnh khỏe!",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "身上": {
+    "vi": "trên người",
+    "ex": "我今天身上没带钱。",
+    "exVi": "Hôm nay tôi không mang tiền trong người.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "手": {
+    "vi": "tay, bàn tay",
+    "ex": "请你先去洗一下手。",
+    "exVi": "Bạn hãy đi rửa tay một chút trước nhé.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "洗": {
+    "vi": "rửa, giặt, tắm",
+    "ex": "吃饭前要先洗手。",
+    "exVi": "Trước khi ăn cơm phải rửa tay trước.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "起": {
+    "vi": "dậy, lên, bắt đầu",
+    "ex": "你今天怎么起这么早？",
+    "exVi": "Sao hôm nay bạn dậy sớm thế?",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "起床": {
+    "vi": "thức dậy, rời khỏi giường",
+    "ex": "周末我常常九点起床。",
+    "exVi": "Cuối tuần tôi thường thức dậy lúc chín giờ.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "睡": {
+    "vi": "ngủ",
+    "ex": "太晚了，我先去睡了。",
+    "exVi": "Muộn quá rồi, tôi đi ngủ trước đây.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "睡觉": {
+    "vi": "ngủ, đi ngủ",
+    "ex": "我晚上十一点睡觉。",
+    "exVi": "Buổi tối tôi đi ngủ lúc mười một giờ.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "休息": {
+    "vi": "nghỉ ngơi",
+    "ex": "你太累了，快休息吧。",
+    "exVi": "Bạn mệt quá rồi, mau nghỉ ngơi đi.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "累": {
+    "vi": "mệt, mệt mỏi",
+    "ex": "今天工作太忙，我很累。",
+    "exVi": "Hôm nay công việc bận quá, tôi rất mệt.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "病": {
+    "vi": "bệnh, ốm, bị ốm",
+    "ex": "他病了，今天没来上课。",
+    "exVi": "Anh ấy bị ốm nên hôm nay không đến lớp.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "生病": {
+    "vi": "bị ốm, đổ bệnh",
+    "ex": "妹妹生病了，在家休息。",
+    "exVi": "Em gái bị ốm rồi, đang nghỉ ngơi ở nhà.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "病人": {
+    "vi": "bệnh nhân, người bệnh",
+    "ex": "医生正在给病人看病。",
+    "exVi": "Bác sĩ đang khám bệnh cho bệnh nhân.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "看病": {
+    "vi": "khám bệnh",
+    "ex": "他生病了，去医院看病了。",
+    "exVi": "Anh ấy bị ốm rồi, đã đi bệnh viện khám bệnh.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "医生": {
+    "vi": "bác sĩ",
+    "ex": "我姐姐是医院的医生。",
+    "exVi": "Chị gái tôi là bác sĩ của bệnh viện.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "医院": {
+    "vi": "bệnh viện",
+    "ex": "她生病了，要去医院。",
+    "exVi": "Cô ấy bị ốm rồi, phải đi bệnh viện.",
+    "topic": "Công việc, Cơ thể & Sức khỏe"
+  },
+  "国": {
+    "vi": "nước, quốc gia",
+    "ex": "请问你是哪国人？",
+    "exVi": "Xin hỏi bạn là người nước nào?",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "国家": {
+    "vi": "đất nước, quốc gia",
+    "ex": "这是一个很大的国家。",
+    "exVi": "Đây là một đất nước rất lớn.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "中国": {
+    "vi": "Trung Quốc",
+    "ex": "我明年想去中国旅游。",
+    "exVi": "Sang năm tôi muốn đi Trung Quốc du lịch.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "北京": {
+    "vi": "Bắc Kinh",
+    "ex": "明年秋天我想去北京。",
+    "exVi": "Mùa thu năm sau tôi muốn đi Bắc Kinh.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "外国": {
+    "vi": "nước ngoài",
+    "ex": "我们学校有很多外国学生。",
+    "exVi": "Trường chúng tôi có rất nhiều học sinh nước ngoài.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "国外": {
+    "vi": "nước ngoài",
+    "ex": "我哥哥在国外工作。",
+    "exVi": "Anh trai tôi làm việc ở nước ngoài.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "地方": {
+    "vi": "nơi, chỗ, địa phương",
+    "ex": "你最想去什么地方旅游？",
+    "exVi": "Bạn muốn đi du lịch ở nơi nào nhất?",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "地点": {
+    "vi": "địa điểm, nơi chốn",
+    "ex": "明天见面的地点在哪里？",
+    "exVi": "Địa điểm gặp mặt ngày mai ở đâu vậy?",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "东": {
+    "vi": "đông, phương đông",
+    "ex": "太阳每天从东面出来。",
+    "exVi": "Mặt trời mọc từ phía đông mỗi ngày.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "东边": {
+    "vi": "phía đông, bên đông",
+    "ex": "书店在饭店的东边。",
+    "exVi": "Hiệu sách ở phía đông của nhà hàng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "西": {
+    "vi": "tây, phía tây",
+    "ex": "我们往西走五分钟。",
+    "exVi": "Chúng ta đi về phía tây năm phút.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "西边": {
+    "vi": "phía tây, bên tây",
+    "ex": "图书馆在学校西边。",
+    "exVi": "Thư viện ở phía tây trường học.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "南": {
+    "vi": "nam, phía nam",
+    "ex": "我们一起往南走吧。",
+    "exVi": "Chúng ta cùng đi về phía nam nhé.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "南边": {
+    "vi": "phía nam, bên nam",
+    "ex": "公园在学校南边。",
+    "exVi": "Công viên ở phía nam trường học.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "北": {
+    "vi": "bắc, phương bắc",
+    "ex": "学校在公园的北面。",
+    "exVi": "Trường học ở phía bắc công viên.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "北边": {
+    "vi": "phía bắc, bên bắc",
+    "ex": "医院在车站的北边。",
+    "exVi": "Bệnh viện ở phía bắc bến xe.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "上": {
+    "vi": "trên, lên, trước",
+    "ex": "桌子上放着一本书。",
+    "exVi": "Trên bàn có đặt một quyển sách.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "上边": {
+    "vi": "bên trên, phía trên",
+    "ex": "桌子上边放着一个杯子。",
+    "exVi": "Phía trên bàn có đặt một cái cốc.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "下": {
+    "vi": "dưới, xuống, sau",
+    "ex": "我们下个月去上海。",
+    "exVi": "Tháng sau chúng tôi đi Thượng Hải.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "下边": {
+    "vi": "bên dưới, phía dưới",
+    "ex": "小猫在椅子下边睡觉。",
+    "exVi": "Mèo con đang ngủ ở bên dưới ghế.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "前边": {
+    "vi": "phía trước, đằng trước",
+    "ex": "前边有一家小商店。",
+    "exVi": "Phía trước có một cửa hàng nhỏ.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "后边": {
+    "vi": "phía sau, đằng sau",
+    "ex": "学校后边有个小公园。",
+    "exVi": "Phía sau trường có một công viên nhỏ.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
   },
   "左": {
     "vi": "trái, bên trái",
     "ex": "前面往左走就是医院。",
-    "exVi": "Phía trước đi về bên trái chính là bệnh viện."
+    "exVi": "Phía trước đi về bên trái chính là bệnh viện.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
   },
   "左边": {
     "vi": "bên trái, phía trái",
     "ex": "银行在超市的左边。",
-    "exVi": "Ngân hàng ở bên trái siêu thị."
+    "exVi": "Ngân hàng ở bên trái siêu thị.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "右": {
+    "vi": "phải, bên phải",
+    "ex": "从前面往右走就到了。",
+    "exVi": "Từ phía trước rẽ phải đi là tới rồi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "右边": {
+    "vi": "bên phải, phía phải",
+    "ex": "书店在学校的右边。",
+    "exVi": "Hiệu sách ở bên phải trường học.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "里": {
+    "vi": "trong, bên trong",
+    "ex": "书包里有一本新书。",
+    "exVi": "Trong cặp sách có một quyển sách mới.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "里边": {
+    "vi": "bên trong, phía trong",
+    "ex": "教室里边有很多学生。",
+    "exVi": "Bên trong phòng học có rất nhiều học sinh.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "外": {
+    "vi": "ngoài, bên ngoài",
+    "ex": "门外站着一个人。",
+    "exVi": "Ngoài cửa có một người đang đứng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "外边": {
+    "vi": "bên ngoài",
+    "ex": "外边正在下大雨呢。",
+    "exVi": "Bên ngoài đang mưa to đấy.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "中": {
+    "vi": "giữa, ở giữa, trong",
+    "ex": "一年中有十二个月。",
+    "exVi": "Trong một năm có mười hai tháng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "中间": {
+    "vi": "ở giữa, chính giữa",
+    "ex": "我坐在爸爸和妈妈中间。",
+    "exVi": "Tôi ngồi ở giữa bố và mẹ.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "旁边": {
+    "vi": "bên cạnh",
+    "ex": "椅子在桌子旁边。",
+    "exVi": "Cái ghế ở bên cạnh cái bàn.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "地上": {
+    "vi": "trên mặt đất, trên sàn",
+    "ex": "地上有很多白色的雪。",
+    "exVi": "Trên mặt đất có rất nhiều tuyết trắng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "远": {
+    "vi": "xa",
+    "ex": "我家离公司不远。",
+    "exVi": "Nhà tôi cách công ty không xa.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "路": {
+    "vi": "đường, con đường",
+    "ex": "这条路去火车站很近。",
+    "exVi": "Con đường này đi đến ga tàu hỏa rất gần.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "马路": {
+    "vi": "đường cái, đường lớn",
+    "ex": "过马路的时候要小心。",
+    "exVi": "Khi qua đường phải cẩn thận.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "路口": {
+    "vi": "ngã tư, giao lộ, đầu đường",
+    "ex": "我在前面的路口等你。",
+    "exVi": "Tôi đợi bạn ở ngã tư phía trước.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "路上": {
+    "vi": "trên đường",
+    "ex": "路上车很多，请慢点走。",
+    "exVi": "Trên đường xe rất đông, xin hãy đi chậm thôi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "车": {
+    "vi": "xe, ô tô",
+    "ex": "今天路上的车真多！",
+    "exVi": "Hôm nay xe cộ trên đường đông thật đấy!",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "汽车": {
+    "vi": "ô tô, xe hơi",
+    "ex": "爸爸买了一辆新汽车。",
+    "exVi": "Bố đã mua một chiếc ô tô mới.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "火车": {
+    "vi": "tàu hỏa, xe lửa",
+    "ex": "我打算坐火车去旅游。",
+    "exVi": "Tôi định đi tàu hỏa đi du lịch.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "飞机": {
+    "vi": "máy bay",
+    "ex": "明天我坐飞机去上海。",
+    "exVi": "Ngày mai tôi đi máy bay đến Thượng Hải.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "车上": {
+    "vi": "trên xe",
+    "ex": "早上的车上人非常多。",
+    "exVi": "Trên xe buổi sáng có rất nhiều người.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "车站": {
+    "vi": "bến xe, nhà ga",
+    "ex": "从我家到车站很近。",
+    "exVi": "Từ nhà tôi đến bến xe rất gần.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "机场": {
+    "vi": "sân bay",
+    "ex": "我要去机场接朋友。",
+    "exVi": "Tôi phải ra sân bay đón bạn.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "车票": {
+    "vi": "vé xe, vé tàu",
+    "ex": "你买好明天的车票了吗？",
+    "exVi": "Bạn đã mua vé xe cho ngày mai chưa?",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "机票": {
+    "vi": "vé máy bay",
+    "ex": "我在网上买了机票。",
+    "exVi": "Tôi đã mua vé máy bay trên mạng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "去": {
+    "vi": "đi, đến",
+    "ex": "下午我去医院看医生。",
+    "exVi": "Buổi chiều tôi đi bệnh viện khám bác sĩ.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "来": {
+    "vi": "đến, tới",
+    "ex": "欢迎你来我们学校！",
+    "exVi": "Chào mừng bạn đến trường của chúng tôi!",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "来到": {
+    "vi": "đến, đi đến",
+    "ex": "欢迎大家来到中国！",
+    "exVi": "Chào mừng mọi người đến với Trung Quốc!",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "到": {
+    "vi": "đến, tới",
+    "ex": "火车上午十点到上海。",
+    "exVi": "Tàu hỏa đến Thượng Hải lúc mười giờ sáng.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "回": {
+    "vi": "về, quay về, trở lại",
+    "ex": "我晚上八点回学校。",
+    "exVi": "Tối 8 giờ tôi về trường.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "回到": {
+    "vi": "về đến, trở về",
+    "ex": "爸爸刚回到北京。",
+    "exVi": "Bố vừa mới về đến Bắc Kinh.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "回家": {
+    "vi": "về nhà",
+    "ex": "下班后我就回家。",
+    "exVi": "Tan làm xong là tôi về nhà ngay.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "回来": {
+    "vi": "quay về, trở về",
+    "ex": "妈妈买完菜就回来了。",
+    "exVi": "Mẹ mua thức ăn xong là về ngay.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "回去": {
+    "vi": "trở về, quay về",
+    "ex": "天黑了，我们早点回去吧。",
+    "exVi": "Trời tối rồi, chúng ta về sớm thôi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "进": {
+    "vi": "vào, tiến vào",
+    "ex": "请进，别站在门外。",
+    "exVi": "Mời vào, đừng đứng ngoài cửa.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "进来": {
+    "vi": "vào đây, đi vào",
+    "ex": "外面冷，快进来坐吧。",
+    "exVi": "Bên ngoài lạnh đấy, mau vào đây ngồi đi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "进去": {
+    "vi": "đi vào, vào trong",
+    "ex": "门开着，我们进去看看吧。",
+    "exVi": "Cửa đang mở, chúng ta vào trong xem thử đi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "出": {
+    "vi": "ra, đi ra, xuất hiện",
+    "ex": "你早上几点出门？",
+    "exVi": "Buổi sáng bạn ra khỏi nhà lúc mấy giờ?",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "出来": {
+    "vi": "đi ra, hiện ra",
+    "ex": "快出来看看外面的雪吧！",
+    "exVi": "Mau ra xem tuyết ở bên ngoài đi!",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "出去": {
+    "vi": "đi ra ngoài",
+    "ex": "晚饭后爷爷喜欢出去走走。",
+    "exVi": "Sau bữa tối, ông nội thích đi ra ngoài đi dạo.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "走": {
+    "vi": "đi, đi bộ, rời đi",
+    "ex": "时间不早了，我要走了。",
+    "exVi": "Không còn sớm nữa, tôi phải đi rồi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "走路": {
+    "vi": "đi bộ",
+    "ex": "我每天走路去上班。",
+    "exVi": "Mỗi ngày tôi đi bộ đi làm.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "跑": {
+    "vi": "chạy",
+    "ex": "弟弟跑得非常快。",
+    "exVi": "Em trai chạy rất nhanh.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "飞": {
+    "vi": "bay",
+    "ex": "几只小鸟在天上飞。",
+    "exVi": "Mấy chú chim nhỏ đang bay trên bầu trời.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
   },
   "坐": {
     "vi": "ngồi, đi (xe, tàu, máy bay)",
     "ex": "请坐，喝杯热茶吧。",
-    "exVi": "Mời ngồi, uống cốc trà nóng đi."
+    "exVi": "Mời ngồi, uống cốc trà nóng đi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
   },
   "坐下": {
     "vi": "ngồi xuống",
     "ex": "你累了，快坐下休息吧。",
-    "exVi": "Bạn mệt rồi, mau ngồi xuống nghỉ ngơi đi."
+    "exVi": "Bạn mệt rồi, mau ngồi xuống nghỉ ngơi đi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "站": {
+    "vi": "đứng, trạm, bến xe",
+    "ex": "我站在门外等你。",
+    "exVi": "Tôi đứng ở ngoài cửa đợi bạn.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "起来": {
+    "vi": "đứng dậy, dậy, lên",
+    "ex": "他笑着站起来了。",
+    "exVi": "Anh ấy mỉm cười đứng dậy.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "上车": {
+    "vi": "lên xe",
+    "ex": "公共汽车来了，快上车！",
+    "exVi": "Xe buýt đến rồi, mau lên xe!",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "下车": {
+    "vi": "xuống xe",
+    "ex": "前面一站我要下车。",
+    "exVi": "Trạm phía trước tôi phải xuống xe.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "开车": {
+    "vi": "lái xe",
+    "ex": "爸爸每天开车去上班。",
+    "exVi": "Bố mỗi ngày lái xe đi làm.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "打车": {
+    "vi": "bắt taxi, gọi xe",
+    "ex": "太晚了，我们打车回家吧。",
+    "exVi": "Muộn quá rồi, chúng ta bắt taxi về nhà đi.",
+    "topic": "Địa điểm, Phương hướng & Đi lại"
+  },
+  "天气": {
+    "vi": "thời tiết",
+    "ex": "明天北京的天气怎么样？",
+    "exVi": "Thời tiết Bắc Kinh ngày mai thế nào?",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "风": {
+    "vi": "gió",
+    "ex": "今天的风很大，有点冷。",
+    "exVi": "Gió hôm nay rất to, hơi lạnh.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "雨": {
+    "vi": "mưa, cơn mưa",
+    "ex": "今天的雨下得很大。",
+    "exVi": "Trận mưa hôm nay rơi rất to.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "下雨": {
+    "vi": "trời mưa, mưa",
+    "ex": "外面下雨了，别出去。",
+    "exVi": "Bên ngoài trời mưa rồi, đừng ra ngoài.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "冷": {
+    "vi": "lạnh",
+    "ex": "北京的冬天非常冷。",
+    "exVi": "Mùa đông ở Bắc Kinh rất lạnh.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "热": {
+    "vi": "nóng",
+    "ex": "今天天气非常热。",
+    "exVi": "Thời tiết hôm nay vô cùng nóng.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "山": {
+    "vi": "núi",
+    "ex": "周末我们一起去爬山吧！",
+    "exVi": "Cuối tuần chúng ta cùng đi leo núi nhé!",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "树": {
+    "vi": "cây",
+    "ex": "公园里有很多大树。",
+    "exVi": "Trong công viên có rất nhiều cây to.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "花": {
+    "vi": "hoa, tiêu (tiền, thời gian)",
+    "ex": "桌子上的花很漂亮。",
+    "exVi": "Bông hoa trên bàn rất đẹp.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "爱好": {
+    "vi": "sở thích, yêu thích",
+    "ex": "你的爱好是什么？",
+    "exVi": "Sở thích của bạn là gì?",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "玩儿": {
+    "vi": "chơi, vui chơi",
+    "ex": "孩子们在公园里玩儿。",
+    "exVi": "Lũ trẻ đang chơi trong công viên.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "好玩儿": {
+    "vi": "vui, thú vị",
+    "ex": "这个公园很好玩儿。",
+    "exVi": "Công viên này rất thú vị.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "歌": {
+    "vi": "bài hát, ca khúc",
+    "ex": "我非常喜欢这首歌。",
+    "exVi": "Tôi rất thích bài hát này.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "唱": {
+    "vi": "hát, ca hát",
+    "ex": "妹妹唱中文歌唱得很好。",
+    "exVi": "Em gái hát bài hát tiếng Trung rất hay.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "唱歌": {
+    "vi": "hát, ca hát",
+    "ex": "同学们都在教室里唱歌。",
+    "exVi": "Các bạn học đều đang hát trong lớp học.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "好听": {
+    "vi": "hay, êm tai",
+    "ex": "这首歌真好听！",
+    "exVi": "Bài hát này hay thật đấy!",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "电影": {
+    "vi": "phim, điện ảnh",
+    "ex": "这个电影非常好看。",
+    "exVi": "Bộ phim này rất hay.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "电影院": {
+    "vi": "rạp chiếu phim",
+    "ex": "学校前面有一家电影院。",
+    "exVi": "Phía trước trường học có một rạp chiếu phim.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "好看": {
+    "vi": "đẹp, hay (phim, sách)",
+    "ex": "这件白衣服真好看。",
+    "exVi": "Chiếc áo trắng này đẹp thật đấy.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "球": {
+    "vi": "quả bóng, bóng",
+    "ex": "小狗正在玩儿球。",
+    "exVi": "Chú chó con đang chơi bóng.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "打球": {
+    "vi": "chơi bóng, đánh bóng",
+    "ex": "周末哥哥常和朋友去打球。",
+    "exVi": "Cuối tuần anh trai thường đi chơi bóng với bạn.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "爱": {
+    "vi": "yêu, thích",
+    "ex": "我非常爱我的家人。",
+    "exVi": "Tôi rất yêu gia đình của mình.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "喜欢": {
+    "vi": "thích, yêu thích",
+    "ex": "妹妹很喜欢喝牛奶。",
+    "exVi": "Em gái rất thích uống sữa bò.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "高兴": {
+    "vi": "vui, vui mừng",
+    "ex": "认识你我非常高兴！",
+    "exVi": "Rất vui được làm quen với bạn!",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "笑": {
+    "vi": "cười",
+    "ex": "大家都很高兴地笑了。",
+    "exVi": "Mọi người đều cười rất vui vẻ.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
+  },
+  "生气": {
+    "vi": "tức giận, giận dữ",
+    "ex": "对不起，请你别生气了。",
+    "exVi": "Xin lỗi, bạn đừng giận nữa nhé.",
+    "topic": "Thiên nhiên, Thời tiết & Giải trí"
   },
   "做": {
     "vi": "làm, chế biến",
     "ex": "妈妈会做很多中国菜。",
-    "exVi": "Mẹ biết nấu rất nhiều món ăn Trung Quốc."
+    "exVi": "Mẹ biết nấu rất nhiều món ăn Trung Quốc.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "干": {
+    "vi": "làm, khô",
+    "ex": "外面的衣服都已经干了。",
+    "exVi": "Quần áo bên ngoài đều đã khô hết rồi.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "用": {
+    "vi": "dùng, sử dụng",
+    "ex": "我喜欢用电脑写字。",
+    "exVi": "Tôi thích dùng máy tính để viết chữ.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "看": {
+    "vi": "xem, nhìn, đọc",
+    "ex": "我喜欢晚上看书听音乐。",
+    "exVi": "Tôi thích buổi tối đọc sách và nghe nhạc.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "看到": {
+    "vi": "nhìn thấy",
+    "ex": "我在路上看到他了。",
+    "exVi": "Tôi đã nhìn thấy anh ấy trên đường.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "看见": {
+    "vi": "nhìn thấy, trông thấy",
+    "ex": "你看见我的手机了吗？",
+    "exVi": "Bạn có nhìn thấy điện thoại của tôi không?",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "听": {
+    "vi": "nghe",
+    "ex": "我喜欢在家听音乐。",
+    "exVi": "Tôi thích ở nhà nghe nhạc.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "听到": {
+    "vi": "nghe thấy",
+    "ex": "我听到有人在叫我。",
+    "exVi": "Tôi nghe thấy có người đang gọi mình.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "听见": {
+    "vi": "nghe thấy",
+    "ex": "你听见我说的话了吗？",
+    "exVi": "Bạn có nghe thấy lời tôi nói không?",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "见": {
+    "vi": "gặp, thấy",
+    "ex": "我们明天上午九点见！",
+    "exVi": "Sáng mai 9 giờ chúng ta gặp nhé!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "见面": {
+    "vi": "gặp mặt",
+    "ex": "我们好久没有见面了。",
+    "exVi": "Chúng ta lâu lắm rồi không gặp mặt.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "拿": {
+    "vi": "cầm, lấy, mang",
+    "ex": "请帮我拿一下那本书。",
+    "exVi": "Làm ơn lấy giúp tôi quyển sách kia với.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "放": {
+    "vi": "đặt, để, thả",
+    "ex": "我把书放在桌子上了。",
+    "exVi": "Tôi đã đặt quyển sách lên trên bàn rồi.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "给": {
+    "vi": "cho, đưa cho",
+    "ex": "妈妈给我买了一件衣服。",
+    "exVi": "Mẹ đã mua cho tôi một chiếc áo.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "送": {
+    "vi": "tặng, tiễn, giao",
+    "ex": "朋友送给我一本书。",
+    "exVi": "Bạn tặng cho tôi một quyển sách.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "找": {
+    "vi": "tìm, tìm kiếm",
+    "ex": "请问你在找什么东西？",
+    "exVi": "Xin hỏi bạn đang tìm đồ gì vậy?",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "找到": {
+    "vi": "tìm thấy",
+    "ex": "我找到我的手机了！",
+    "exVi": "Tôi tìm thấy điện thoại của tôi rồi!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "得到": {
+    "vi": "nhận được, đạt được",
+    "ex": "他得到了很多朋友的帮助。",
+    "exVi": "Anh ấy đã nhận được sự giúp đỡ của rất nhiều bạn bè.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "帮": {
+    "vi": "giúp, giúp đỡ",
+    "ex": "你能帮我拿一下书吗？",
+    "exVi": "Bạn có thể giúp tôi cầm sách một lát không?",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "帮忙": {
+    "vi": "giúp đỡ, phụ giúp",
+    "ex": "谢谢你今天来帮忙！",
+    "exVi": "Cảm ơn bạn hôm nay đã đến giúp đỡ!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "开": {
+    "vi": "mở, lái (xe), bật",
+    "ex": "商店早上八点开门。",
+    "exVi": "Cửa hàng mở cửa lúc 8 giờ sáng.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "打开": {
+    "vi": "mở ra, bật lên",
+    "ex": "请帮我把门打开。",
+    "exVi": "Làm ơn giúp tôi mở cửa ra.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "关": {
+    "vi": "đóng, tắt",
+    "ex": "出门前请把灯关上。",
+    "exVi": "Trước khi ra ngoài nhớ tắt đèn nhé.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "关上": {
+    "vi": "đóng lại, tắt đi",
+    "ex": "天冷了，关上门吧。",
+    "exVi": "Trời lạnh rồi, đóng cửa lại đi.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "打": {
+    "vi": "đánh, chơi (bóng), gọi (điện)",
+    "ex": "弟弟下课后去打篮球了。",
+    "exVi": "Sau giờ tan học, em trai đã đi chơi bóng rổ rồi.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "动": {
+    "vi": "động, di chuyển, cử động",
+    "ex": "请坐好，先别动。",
+    "exVi": "Xin hãy ngồi yên, tạm thời đừng cử động.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "动作": {
+    "vi": "động tác, cử động",
+    "ex": "请大家看老师的动作。",
+    "exVi": "Mọi người hãy nhìn động tác của thầy giáo nhé.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "等": {
+    "vi": "đợi, chờ",
+    "ex": "请在门口等我五分钟。",
+    "exVi": "Xin hãy đợi tôi năm phút ở cổng nhé.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "过": {
+    "vi": "qua, từng, đã từng",
+    "ex": "我去过北京两次。",
+    "exVi": "Tôi đã từng đi Bắc Kinh hai lần.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "好": {
+    "vi": "tốt, khỏe, được",
+    "ex": "今天的天气真好！",
+    "exVi": "Thời tiết hôm nay thật đẹp!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "大": {
+    "vi": "to, lớn",
+    "ex": "这个苹果又大又甜。",
+    "exVi": "Quả táo này vừa to vừa ngọt.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "不大": {
+    "vi": "không lớn, không lắm",
+    "ex": "我的房间不大，很干净。",
+    "exVi": "Phòng của tôi không lớn nhưng rất sạch sẽ.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "小": {
+    "vi": "nhỏ, bé",
+    "ex": "这只小狗真可爱！",
+    "exVi": "Chú chó nhỏ này thật đáng yêu!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "多": {
+    "vi": "nhiều, hơn",
+    "ex": "今天公园里的人真多！",
+    "exVi": "Hôm nay người trong công viên đông thật đấy!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "少": {
+    "vi": "ít, thiếu",
+    "ex": "今天来公园的人很少。",
+    "exVi": "Hôm nay người đến công viên rất ít.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "高": {
+    "vi": "cao",
+    "ex": "我哥哥比爸爸还高。",
+    "exVi": "Anh trai tôi còn cao hơn cả bố.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "重": {
+    "vi": "nặng",
+    "ex": "这个大书包很重。",
+    "exVi": "Chiếc cặp sách lớn này rất nặng.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "快": {
+    "vi": "nhanh, sắp",
+    "ex": "时间过得真快啊！",
+    "exVi": "Thời gian trôi qua nhanh thật đấy!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "慢": {
+    "vi": "chậm, từ từ",
+    "ex": "下雨了，开车慢一点儿。",
+    "exVi": "Trời mưa rồi, lái xe chậm một chút.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "难": {
+    "vi": "khó",
+    "ex": "我觉得写汉字有点儿难。",
+    "exVi": "Tôi thấy viết chữ Hán hơi khó.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "重要": {
+    "vi": "quan trọng",
+    "ex": "身体健康非常重要。",
+    "exVi": "Sức khỏe cơ thể vô cùng quan trọng.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "有名": {
+    "vi": "nổi tiếng",
+    "ex": "这家饭店非常有名。",
+    "exVi": "Nhà hàng này vô cùng nổi tiếng.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "有用": {
+    "vi": "hữu ích, có ích",
+    "ex": "这本书对我很有用。",
+    "exVi": "Quyển sách này rất hữu ích với tôi.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "一样": {
+    "vi": "giống nhau, như nhau",
+    "ex": "我和哥哥一样高。",
+    "exVi": "Tôi cao bằng anh trai.",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "真": {
+    "vi": "thật, thật sự, quả là",
+    "ex": "今天的天气真热啊！",
+    "exVi": "Thời tiết hôm nay thật nóng quá!",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "真的": {
+    "vi": "thật, thật sự, thật đấy",
+    "ex": "你真的会说汉语吗？",
+    "exVi": "Bạn thật sự biết nói tiếng Trung sao?",
+    "topic": "Hành động & Tính từ cốt lõi"
+  },
+  "是": {
+    "vi": "là, đúng, vâng",
+    "ex": "她是我的好朋友。",
+    "exVi": "Cô ấy là bạn thân của tôi.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "是不是": {
+    "vi": "có phải... không",
+    "ex": "你是不是很喜欢看书？",
+    "exVi": "Có phải bạn rất thích đọc sách không?",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "有": {
+    "vi": "có",
+    "ex": "我有两个好朋友。",
+    "exVi": "Tôi có hai người bạn tốt.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "没有": {
+    "vi": "không có, chưa",
+    "ex": "我今天没有时间去玩。",
+    "exVi": "Hôm nay tôi không có thời gian đi chơi.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "没": {
+    "vi": "chưa, không, không có",
+    "ex": "今天早上我没吃早饭。",
+    "exVi": "Sáng nay tôi chưa ăn sáng.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "在": {
+    "vi": "ở, tại, đang",
+    "ex": "奶奶在家里做饭呢。",
+    "exVi": "Bà nội đang nấu cơm ở nhà.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "能": {
+    "vi": "có thể",
+    "ex": "你明天能来我家吗？",
+    "exVi": "Ngày mai bạn có thể đến nhà tôi không?",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "会": {
+    "vi": "biết (kỹ năng), sẽ, cuộc họp",
+    "ex": "我妹妹会说一点儿汉语。",
+    "exVi": "Em gái tôi biết nói một chút tiếng Trung.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "要": {
+    "vi": "muốn, cần, sắp",
+    "ex": "我要一杯热茶，谢谢。",
+    "exVi": "Cho tôi một cốc trà nóng, cảm ơn.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "想": {
+    "vi": "muốn, nghĩ, nhớ",
+    "ex": "我想去中国学汉语。",
+    "exVi": "Tôi muốn đi Trung Quốc học tiếng Trung.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "觉得": {
+    "vi": "cảm thấy, cho rằng",
+    "ex": "我觉得汉语不太难。",
+    "exVi": "Tôi cảm thấy tiếng Trung không quá khó.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "不用": {
+    "vi": "không cần, khỏi phải",
+    "ex": "这里很近，不用坐车。",
+    "exVi": "Chỗ này rất gần, không cần đi xe đâu.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "不": {
+    "vi": "không",
+    "ex": "我不太喜欢喝牛奶。",
+    "exVi": "Tôi không thích uống sữa bò lắm.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "别": {
+    "vi": "đừng, chớ",
+    "ex": "外面下雨了，别出去。",
+    "exVi": "Bên ngoài trời mưa rồi, đừng ra ngoài.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "很": {
+    "vi": "rất",
+    "ex": "我今天很高兴。",
+    "exVi": "Hôm nay tôi rất vui.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "非常": {
+    "vi": "rất, vô cùng",
+    "ex": "今天的天气非常好。",
+    "exVi": "Thời tiết hôm nay rất đẹp.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "太": {
+    "vi": "quá, lắm",
+    "ex": "今天的天气太好了！",
+    "exVi": "Thời tiết hôm nay đẹp quá!",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "最": {
+    "vi": "nhất",
+    "ex": "我最喜欢吃西瓜。",
+    "exVi": "Tôi thích ăn dưa hấu nhất.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "最好": {
+    "vi": "tốt nhất, nên",
+    "ex": "明天最好早一点儿去。",
+    "exVi": "Ngày mai tốt nhất là đi sớm một chút.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "都": {
+    "vi": "đều, cả",
+    "ex": "我们全家人都喜欢喝茶。",
+    "exVi": "Cả gia đình chúng tôi đều thích uống trà.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "也": {
+    "vi": "cũng",
+    "ex": "他是学生，我也是学生。",
+    "exVi": "Anh ấy là học sinh, tôi cũng là học sinh.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "还": {
+    "vi": "vẫn, còn",
+    "ex": "他现在还在公司上班。",
+    "exVi": "Bây giờ anh ấy vẫn đang đi làm ở công ty.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "还有": {
+    "vi": "còn có, ngoài ra còn",
+    "ex": "桌子上还有两个苹果。",
+    "exVi": "Trên bàn còn có hai quả táo.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "再": {
+    "vi": "lại, nữa, rồi mới",
+    "ex": "我们明天再见面吧。",
+    "exVi": "Ngày mai chúng ta lại gặp nhau nhé.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "就": {
+    "vi": "liền, ngay, chính là",
+    "ex": "我写完作业就睡觉。",
+    "exVi": "Tôi làm xong bài tập là đi ngủ ngay.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "一起": {
+    "vi": "cùng nhau, với nhau",
+    "ex": "周末我们一起去打球。",
+    "exVi": "Cuối tuần chúng ta cùng nhau đi chơi bóng.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "一块儿": {
+    "vi": "cùng nhau, cùng một chỗ",
+    "ex": "我们一块儿去吃饭吧！",
+    "exVi": "Chúng ta cùng nhau đi ăn cơm nhé!",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "一边": {
+    "vi": "một bên, vừa... vừa...",
+    "ex": "他一边听歌一边看书。",
+    "exVi": "Anh ấy vừa nghe nhạc vừa đọc sách.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "和": {
+    "vi": "và, cùng với",
+    "ex": "我和朋友一起看电影。",
+    "exVi": "Tôi và bạn cùng nhau xem phim.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "跟": {
+    "vi": "cùng, với, theo",
+    "ex": "星期天我跟妈妈去买菜。",
+    "exVi": "Chủ nhật tôi đi mua rau cùng mẹ.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "从": {
+    "vi": "từ",
+    "ex": "他每天从家走路去学校。",
+    "exVi": "Hằng ngày anh ấy đi bộ từ nhà đến trường.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "比": {
+    "vi": "so với, hơn, so sánh",
+    "ex": "今天的天气比昨天好。",
+    "exVi": "Thời tiết hôm nay đẹp hơn hôm qua.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "还是": {
+    "vi": "hay là, vẫn là",
+    "ex": "你喝茶还是喝咖啡？",
+    "exVi": "Bạn uống trà hay uống cà phê?",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "的": {
+    "vi": "của (trợ từ)",
+    "ex": "这是李老师的汉语书。",
+    "exVi": "Đây là sách tiếng Hán của thầy Lý.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "地": {
+    "vi": "một cách (trợ từ), đất",
+    "ex": "她高兴地回来了。",
+    "exVi": "Cô ấy vui vẻ trở về.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "了": {
+    "vi": "rồi, đã (trợ từ ngữ khí)",
+    "ex": "外面开始下大雨了。",
+    "exVi": "Bên ngoài bắt đầu mưa to rồi.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "着": {
+    "vi": "đang (trợ từ chỉ trạng thái)",
+    "ex": "门开着，请快进来吧。",
+    "exVi": "Cửa đang mở, mời mau vào đi.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "吗": {
+    "vi": "không, à (trợ từ nghi vấn)",
+    "ex": "你喜欢吃中国菜吗？",
+    "exVi": "Bạn có thích ăn món Trung Quốc không?",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "呢": {
+    "vi": "thế, nhỉ, còn... thì sao",
+    "ex": "我很好，你呢？",
+    "exVi": "Tôi rất khỏe, còn bạn thì sao?",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "吧": {
+    "vi": "nhé, đi, nhỉ (trợ từ)",
+    "ex": "我们一起去看电影吧！",
+    "exVi": "Chúng ta cùng đi xem phim nhé!",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "们": {
+    "vi": "các, chúng (hậu tố số nhiều)",
+    "ex": "同学们都在教室里学习。",
+    "exVi": "Các bạn học đều đang học trong phòng học.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
+  },
+  "子": {
+    "vi": "hậu tố danh từ, con, hạt",
+    "ex": "桌子上有一个新杯子。",
+    "exVi": "Trên bàn có một chiếc cốc mới.",
+    "topic": "Ngữ pháp, Liên từ & Hư từ"
   }
 }
