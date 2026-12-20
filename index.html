@@ -183,12 +183,12 @@
       overscroll-behavior-y: contain;
       font-family: var(--font-ui);
       color: var(--ink-body);
-      background-color: var(--paper-bg);
+      background-color: #f7f4ec;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
       position: relative;
-      transition: background-color var(--t-mode), color var(--t-mode);
+      transition: color 260ms ease-out;
     }
 
     /* ============================================================
@@ -200,9 +200,10 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       will-change: opacity;
       transform: translateZ(0);
-      transition: opacity var(--t-mode);
+      transition: opacity 260ms ease-out;
     }
 
     .paper-tint-song {
@@ -257,43 +258,27 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       background-repeat: repeat;
       background-size: 128px 128px;
       opacity: 0.03;
       transform: translateZ(0);
     }
 
-    /* Feather-Light Pure-CSS Frame Vignette (mode-synced, zero amber cast) */
+    /* Static Feather-Light Neutral Vignette (zero repaint on mode switch) */
     .paper-vignette-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       background: radial-gradient(
         ellipse 78% 76% at 50% 46%,
         transparent 58%,
-        rgba(78, 70, 58, 0.045) 84%,
-        rgba(64, 56, 46, 0.1) 100%
+        rgba(64, 62, 58, 0.045) 84%,
+        rgba(48, 46, 42, 0.095) 100%
       );
       transform: translateZ(0);
-    }
-
-    body[data-mode="article"] .paper-vignette-layer {
-      background: radial-gradient(
-        ellipse 78% 76% at 50% 46%,
-        transparent 58%,
-        rgba(42, 74, 58, 0.055) 84%,
-        rgba(28, 54, 42, 0.12) 100%
-      );
-    }
-
-    body[data-mode="roadmap"] .paper-vignette-layer {
-      background: radial-gradient(
-        ellipse 78% 76% at 50% 46%,
-        transparent 58%,
-        rgba(46, 72, 98, 0.055) 84%,
-        rgba(28, 48, 70, 0.12) 100%
-      );
     }
 
     /* Top Ink Reading Progress Bar (Screen 2 Only, 100% GPU scaleX) */
@@ -326,12 +311,12 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       overflow: hidden;
-      will-change: transform;
       transform: translate3d(0, 0, 0);
     }
 
-    /* SVG Shui-Mo Illustration Overlays (Unified GPU opacity + subtle 8px vertical silk fade across all 3 modes) */
+    /* SVG Shui-Mo Illustration Overlays (Dedicated GPU Layers, Pure Opacity 0 <-> 1 Crossfade in 260ms ease-out) */
     .shui-mo-art-layer {
       position: absolute;
       inset: 0;
@@ -339,36 +324,33 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       overflow: hidden;
-      will-change: opacity, transform;
-      transform: translate3d(0, 8px, 0);
-      transition:
-        opacity var(--t-mode),
-        transform var(--t-mode);
+      will-change: opacity;
+      transform: translateZ(0);
+      transition: opacity 260ms ease-out;
     }
 
-    .shui-mo-art-song { opacity: 1; transform: translate3d(0, 0, 0); }
-    .shui-mo-art-article { opacity: 0; transform: translate3d(0, 8px, 0); }
-    .shui-mo-art-roadmap { opacity: 0; transform: translate3d(0, 8px, 0); }
+    .shui-mo-art-song { opacity: 1; }
+    .shui-mo-art-article { opacity: 0; }
+    .shui-mo-art-roadmap { opacity: 0; }
 
-    body[data-mode="article"] .shui-mo-art-song { opacity: 0; transform: translate3d(0, 8px, 0); }
-    body[data-mode="article"] .shui-mo-art-article { opacity: 1; transform: translate3d(0, 0, 0); }
-    body[data-mode="article"] .shui-mo-art-roadmap { opacity: 0; transform: translate3d(0, 8px, 0); }
+    body[data-mode="article"] .shui-mo-art-song { opacity: 0; }
+    body[data-mode="article"] .shui-mo-art-article { opacity: 1; }
+    body[data-mode="article"] .shui-mo-art-roadmap { opacity: 0; }
 
-    body[data-mode="roadmap"] .shui-mo-art-song { opacity: 0; transform: translate3d(0, 8px, 0); }
-    body[data-mode="roadmap"] .shui-mo-art-article { opacity: 0; transform: translate3d(0, 8px, 0); }
-    body[data-mode="roadmap"] .shui-mo-art-roadmap { opacity: 1; transform: translate3d(0, 0, 0); }
+    body[data-mode="roadmap"] .shui-mo-art-song { opacity: 0; }
+    body[data-mode="roadmap"] .shui-mo-art-article { opacity: 0; }
+    body[data-mode="roadmap"] .shui-mo-art-roadmap { opacity: 1; }
 
-    /* Radicals Mode: completely hide Song (plum/sun/birds), Article (bamboo), and Roadmap (moon gate) art layers */
+    /* Radicals Mode: GPU-only opacity 0 on Song/Article/Roadmap layers (zero display toggle / repaint) */
     body[data-mode="radicals"] .shui-mo-art-song,
     body[data-mode="radicals"] .shui-mo-art-article,
     body[data-mode="radicals"] .shui-mo-art-roadmap,
     body.mode-radicals .shui-mo-art-song,
     body.mode-radicals .shui-mo-art-article,
     body.mode-radicals .shui-mo-art-roadmap {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      display: none !important;
+      opacity: 0;
     }
 
     /* Sun (Day) <-> Warm Gold Moon (Night) Crossfade in Song Mode */
@@ -528,6 +510,9 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
+      will-change: opacity;
+      transition: opacity 260ms ease-out;
     }
 
     /* ============================================================
@@ -5337,7 +5322,9 @@
       cursor: pointer;
       color: var(--ink-deep);
       font-family: var(--font-ui);
-      contain: layout style;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 110px;
       transition:
         border-color var(--t-fast),
         background-color var(--t-fast),
@@ -5567,7 +5554,9 @@
       background: var(--paper-surface);
       border: 1.4px solid var(--border-subtle);
       cursor: pointer;
-      contain: layout style;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 140px;
       transition:
         border-color var(--t-fast),
         background-color var(--t-fast),
@@ -5844,7 +5833,7 @@
       }
     }
 
-    /* Roadmap Mode SVG Art: Moon Gate (月洞门) & Auspicious Clouds (祥云) with subtle PC mouse parallax */
+    /* Roadmap Mode SVG Art: Moon Gate (月洞门) & Auspicious Clouds (祥云) on strict fixed GPU layer */
     .shui-mo-art-roadmap {
       position: fixed;
       inset: 0;
@@ -5852,18 +5841,16 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       overflow: hidden;
       opacity: 0;
-      will-change: opacity, transform;
-      transform: translate3d(0, 8px, 0);
-      transition:
-        opacity var(--t-mode),
-        transform var(--t-mode);
+      will-change: opacity;
+      transform: translateZ(0);
+      transition: opacity 260ms ease-out;
     }
 
     body[data-mode="roadmap"] .shui-mo-art-roadmap {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
     }
 
     .moongate-parallax-slot {
@@ -5949,7 +5936,9 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      contain: layout style;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
     }
 
     .roadmap-topic-head {
@@ -8263,7 +8252,9 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      contain: layout style;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 130px;
     }
 
     .spoken-cols {
@@ -8408,16 +8399,17 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      contain: strict;
       overflow: hidden;
       opacity: 0;
-      will-change: opacity, transform;
-      transform: translate3d(0, 6px, 0);
-      transition: opacity var(--t-mode), transform var(--t-mode);
+      will-change: opacity;
+      transform: translateZ(0);
+      transition: opacity 260ms ease-out;
     }
 
-    body[data-mode="radicals"] .shui-mo-art-radicals {
+    body[data-mode="radicals"] .shui-mo-art-radicals,
+    body.mode-radicals .shui-mo-art-radicals {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
     }
 
     .temple-far-slot {
@@ -8659,7 +8651,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      contain: layout style;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 175px;
       transition: border-color var(--t-hover), transform var(--t-hover), box-shadow var(--t-hover);
     }
 
@@ -9148,20 +9142,48 @@
     }
 
     /* ============================================================
-       UNIFIED SMOOTH FADE MODE TRANSITION (280ms ease-out, NO clip-path/rotateX)
+       GPU-COMPOSITOR MODE TRANSITIONS (260ms cubic-bezier(0.22, 1, 0.36, 1))
+       Long lists (Roadmap / Radicals): pure opacity + translate3d (ZERO full-list blur)
+       Compact top hub cards only: optional light blur(5px -> 0)
     ============================================================ */
+    .tab-animating {
+      will-change: transform, opacity;
+    }
+
+    .mode-pre-enter {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+
     .mode-fade-in {
-      animation: modeSmoothFadeIn 280ms ease-out both;
+      animation: modeSmoothFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .mode-hub-blur-in {
+      animation: modeHubBlurIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes modeSmoothFadeIn {
       0% {
         opacity: 0;
-        transform: translate3d(0, 6px, 0);
+        transform: translate3d(0, 12px, 0);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes modeHubBlurIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0px);
       }
     }
 
@@ -9178,10 +9200,13 @@
       .modal-dialog,
       .motion-blur-in,
       .mode-fade-in,
+      .mode-hub-blur-in,
+      .mode-pre-enter,
       .intro-stage {
         filter: none !important;
         clip-path: none !important;
         transform: none !important;
+        opacity: 1 !important;
       }
       .click-ink-ripple {
         display: none !important;
@@ -13112,11 +13137,11 @@
           });
         }
 
-        // Lightweight 240ms Motion Blur reveal for Roadmap tabs, topic blocks & stage detail cards
+        // GPU-only 260ms compositor reveal for Roadmap topic blocks & stage detail cards (no tall-container blur)
         function animateRoadmapReveal(containerEl, selector = null) {
           if (!containerEl || isReducedMotion()) return;
           const targets = selector
-            ? Array.from(containerEl.querySelectorAll(selector)).slice(0, 18)
+            ? Array.from(containerEl.querySelectorAll(selector)).slice(0, 12)
             : [containerEl];
           if (targets.length === 0) return;
           const lib = ensureGsap();
@@ -13124,31 +13149,35 @@
             lib.gsap.killTweensOf(targets);
             lib.gsap.fromTo(
               targets,
-              { y: 8, opacity: 0, filter: 'blur(3px)' },
+              { y: 12, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                filter: 'blur(0px)',
-                duration: 0.24,
-                stagger: targets.length > 1 ? 0.02 : 0,
+                duration: 0.26,
+                stagger: targets.length > 1 ? 0.018 : 0,
                 ease: 'power3.out',
                 overwrite: 'auto',
                 onComplete: () => {
-                  lib.gsap.set(targets, { clearProps: 'transform,opacity,filter' });
+                  lib.gsap.set(targets, { clearProps: 'transform,opacity' });
                 },
               }
             );
             return;
           }
-          targets.forEach((el, idx) => {
-            el.classList.remove('motion-blur-in');
-            el.style.animationDelay = `${idx * 20}ms`;
-            void el.offsetWidth;
-            el.classList.add('motion-blur-in');
-            setTimeout(() => {
-              el.classList.remove('motion-blur-in');
-              el.style.animationDelay = '';
-            }, idx * 20 + 270);
+          targets.forEach((el) => {
+            el.classList.remove('mode-fade-in', 'tab-animating');
+            el.classList.add('mode-pre-enter', 'tab-animating');
+          });
+          requestAnimationFrame(() => {
+            targets.forEach((el, idx) => {
+              el.classList.remove('mode-pre-enter');
+              el.style.animationDelay = `${idx * 18}ms`;
+              el.classList.add('mode-fade-in');
+              setTimeout(() => {
+                el.classList.remove('mode-fade-in', 'tab-animating');
+                el.style.animationDelay = '';
+              }, idx * 18 + 290);
+            });
           });
         }
 
@@ -16219,41 +16248,61 @@
       function clearModeFadeClasses(els) {
         els.forEach((el) => {
           if (!el) return;
+          if (el._modeFadeRaf) {
+            cancelAnimationFrame(el._modeFadeRaf);
+            el._modeFadeRaf = null;
+          }
           if (el._modeFadeTimer) {
             clearTimeout(el._modeFadeTimer);
             el._modeFadeTimer = null;
           }
-          el.classList.remove('mode-fade-in');
+          el.classList.remove('mode-pre-enter', 'mode-fade-in', 'mode-hub-blur-in', 'motion-blur-in', 'tab-animating');
         });
       }
 
-      function playModeFade(targetEl) {
+      function playModeFade(targetEl, opts = {}) {
         if (!targetEl || MotionSystem.isReducedMotion()) return;
-        if (targetEl._modeFadeTimer) {
-          clearTimeout(targetEl._modeFadeTimer);
-          targetEl._modeFadeTimer = null;
-        }
-        targetEl.classList.remove('mode-fade-in');
-        void targetEl.offsetWidth;
-        targetEl.classList.add('mode-fade-in');
+        const animClass = opts.animClass || 'mode-fade-in';
+        const hubEl = opts.hubEl || null;
 
-        const cleanup = () => {
-          if (targetEl._modeFadeTimer) {
-            clearTimeout(targetEl._modeFadeTimer);
-            targetEl._modeFadeTimer = null;
+        clearModeFadeClasses([targetEl, hubEl]);
+
+        // Pre-enter hidden offset state before rAF so browser commits visibility first (zero sync offsetWidth reflow)
+        targetEl.classList.add('mode-pre-enter', 'tab-animating');
+        if (hubEl) {
+          hubEl.classList.add('tab-animating');
+        }
+
+        targetEl._modeFadeRaf = requestAnimationFrame(() => {
+          targetEl._modeFadeRaf = null;
+          targetEl.classList.remove('mode-pre-enter');
+          targetEl.classList.add(animClass);
+          if (hubEl) {
+            hubEl.classList.add('mode-hub-blur-in');
           }
-          targetEl.classList.remove('mode-fade-in');
-        };
-        const onEnd = (ev) => {
-          if (ev.target !== targetEl) return;
-          targetEl.removeEventListener('animationend', onEnd);
-          cleanup();
-        };
-        targetEl.addEventListener('animationend', onEnd);
-        targetEl._modeFadeTimer = setTimeout(() => {
-          targetEl.removeEventListener('animationend', onEnd);
-          cleanup();
-        }, 320);
+
+          const cleanup = () => {
+            if (targetEl._modeFadeTimer) {
+              clearTimeout(targetEl._modeFadeTimer);
+              targetEl._modeFadeTimer = null;
+            }
+            targetEl.classList.remove('mode-pre-enter', 'mode-fade-in', 'motion-blur-in', 'tab-animating');
+            if (hubEl) {
+              hubEl.classList.remove('mode-hub-blur-in', 'tab-animating');
+            }
+          };
+
+          const onEnd = (ev) => {
+            if (ev.target !== targetEl) return;
+            targetEl.removeEventListener('animationend', onEnd);
+            cleanup();
+          };
+          targetEl.addEventListener('animationend', onEnd);
+          targetEl._modeFadeTimer = setTimeout(() => {
+            targetEl.removeEventListener('animationend', onEnd);
+            cleanup();
+          }, 300);
+        });
       }
 
       function setMode(mode, clearOldInputs = false) {
@@ -16304,34 +16353,40 @@
           modeCollapseRaf = null;
         }
 
-        // Cleanly reset any active fade class before switching (rapid-click safe)
-        clearModeFadeClasses([dom.setupForm, dom.roadmapPanel, dom.radicalsPanel]);
+        // Cleanly reset any active fade/blur class before switching (rapid-click safe)
+        const rmHub = dom.roadmapPanel ? dom.roadmapPanel.querySelector('.roadmap-hub-card') : null;
+        const radHub = dom.radicalsPanel ? dom.radicalsPanel.querySelector('.radicals-hub-card') : null;
+        clearModeFadeClasses([dom.setupForm, dom.roadmapPanel, dom.radicalsPanel, rmHub, radHub]);
         closeWordPopover();
 
-        // 2. Mode 4: Radicals (部 Bộ thủ — smooth 280ms Fade)
+        // 2. Mode 4: Radicals (部 Bộ thủ — cached DOM + GPU-only 260ms list slide + compact hub blur)
         if (isRadicals) {
           mountSharedMusicCard('radicals');
           if (dom.setupForm) dom.setupForm.classList.add('hidden');
           if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
           if (dom.radicalsPanel) dom.radicalsPanel.classList.remove('hidden');
-          RadicalsEngine.render();
-          if (shouldAnimate) playModeFade(dom.radicalsPanel);
+          RadicalsEngine.onEnterMode();
+          if (shouldAnimate) {
+            playModeFade(dom.radicalsPanel, { animClass: 'mode-fade-in', hubEl: radHub });
+          }
           return;
         }
 
-        // 3. Mode 3: Roadmap (修习 Lộ trình — smooth 280ms Fade)
+        // 3. Mode 3: Roadmap (修习 Lộ trình — cached DOM + GPU-only 260ms list slide + compact hub blur)
         if (isRoadmap) {
           mountSharedMusicCard('roadmap');
           if (dom.setupForm) dom.setupForm.classList.add('hidden');
           if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
           if (dom.roadmapPanel) dom.roadmapPanel.classList.remove('hidden');
           RoadmapEngine.onEnterMode(false);
-          if (shouldAnimate) playModeFade(dom.roadmapPanel);
+          if (shouldAnimate) {
+            playModeFade(dom.roadmapPanel, { animClass: 'mode-fade-in', hubEl: rmHub });
+          }
           requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
           return;
         }
 
-        // 4. Modes 1 & 2: Song & Article — smooth 280ms Fade
+        // 4. Modes 1 & 2: Song & Article — preserve smooth Motion Blur on compact form via rAF
         if (clearOldInputs && changed && wasSetupTextMode) {
           dom.lrcSearchInput.value = '';
           dom.lrcDropdown.innerHTML = '';
@@ -16362,7 +16417,7 @@
         if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
         if (dom.setupForm) dom.setupForm.classList.remove('hidden');
 
-        if (shouldAnimate) playModeFade(dom.setupForm);
+        if (shouldAnimate) playModeFade(dom.setupForm, { animClass: 'motion-blur-in' });
       }
 
       // ============================================================
@@ -16371,6 +16426,12 @@
       const RoadmapEngine = (() => {
         const STAGE_SIZE = 10;
         let toastTimer = null;
+        let hasRenderedOverview = false;
+        let overviewDirty = true;
+        let lastOverviewKey = '';
+        let hasRenderedDetail = false;
+        let detailDirty = true;
+        let lastDetailKey = '';
 
         function stripSearchText(str) {
           return String(str || '')
@@ -16800,6 +16861,9 @@
 
           dom.roadmapTopicsList.innerHTML = '';
           dom.roadmapTopicsList.appendChild(frag);
+          hasRenderedOverview = true;
+          overviewDirty = false;
+          lastOverviewKey = `${state.roadmapLevel}|${state.dictReady ? 1 : 0}|${words.length}`;
           renderSearchResults();
 
           if (animate) {
@@ -16930,8 +16994,11 @@
             dom.roadmapWordGrid.appendChild(frag);
           }
 
+          hasRenderedDetail = true;
+          detailDirty = false;
+          lastDetailKey = `${state.roadmapLevel}|${idx}|${state.roadmapFilter}|${state.rmPracticeMode}`;
+
           if (animate) {
-            MotionSystem.animateRoadmapReveal(dom.roadmapDetailView);
             MotionSystem.animateRoadmapReveal(dom.roadmapWordGrid, '.rm-word-card');
           }
           if (celebrateNewlyCleared && cleared) {
@@ -16943,6 +17010,7 @@
           state.roadmapStageIdx = stageIdx;
           state.roadmapFilter = 'all';
           state.roadmapSelectedWords.clear();
+          detailDirty = true;
           renderStageDetail(animate, false);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -16952,6 +17020,7 @@
           state.roadmapLevel = next;
           state.roadmapStageIdx = null;
           state.roadmapSelectedWords.clear();
+          overviewDirty = true;
           renderOverview(true);
         }
 
@@ -17013,19 +17082,40 @@
           }
         }
 
+        function markDirty() {
+          overviewDirty = true;
+          detailDirty = true;
+        }
+
         function onEnterMode(animate = false) {
           if (!state.dictReady) {
             loadHSKDictionary(false);
           }
           if (state.roadmapStageIdx !== null) {
-            renderStageDetail(animate, false);
+            const curDetailKey = `${state.roadmapLevel}|${state.roadmapStageIdx}|${state.roadmapFilter}|${state.rmPracticeMode}`;
+            if (!hasRenderedDetail || detailDirty || lastDetailKey !== curDetailKey) {
+              renderStageDetail(animate, false);
+            } else {
+              dom.roadmapOverviewView.classList.add('hidden');
+              dom.roadmapDetailView.classList.remove('hidden');
+              syncPracticeModeUI();
+            }
           } else {
-            renderOverview(animate);
+            const words = getLevelWords(state.roadmapLevel);
+            const curOverviewKey = `${state.roadmapLevel}|${state.dictReady ? 1 : 0}|${words.length}`;
+            if (!hasRenderedOverview || overviewDirty || lastOverviewKey !== curOverviewKey) {
+              renderOverview(animate);
+            } else {
+              dom.roadmapOverviewView.classList.remove('hidden');
+              dom.roadmapDetailView.classList.add('hidden');
+              syncPracticeModeUI();
+            }
           }
           requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
         }
 
         function refresh(celebrateNewlyCleared = false) {
+          markDirty();
           if (state.mode !== 'roadmap') return;
           if (state.roadmapStageIdx !== null) {
             renderStageDetail(false, celebrateNewlyCleared);
@@ -17067,7 +17157,16 @@
           }
           if (dom.btnRoadmapBackStages) {
             dom.btnRoadmapBackStages.addEventListener('click', () => {
-              renderOverview(true);
+              state.roadmapStageIdx = null;
+              const words = getLevelWords(state.roadmapLevel);
+              const curOverviewKey = `${state.roadmapLevel}|${state.dictReady ? 1 : 0}|${words.length}`;
+              if (!hasRenderedOverview || overviewDirty || lastOverviewKey !== curOverviewKey) {
+                renderOverview(true);
+              } else {
+                dom.roadmapDetailView.classList.add('hidden');
+                dom.roadmapOverviewView.classList.remove('hidden');
+                syncPracticeModeUI();
+              }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             });
           }
@@ -17075,6 +17174,7 @@
           dom.roadmapFilterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
               state.roadmapFilter = btn.dataset.rmFilter || 'all';
+              detailDirty = true;
               renderStageDetail(false, false);
             });
           });
@@ -17117,6 +17217,7 @@
         return {
           initEvents,
           onEnterMode,
+          markDirty,
           refresh,
           renderOverview,
           renderStageDetail,
@@ -18260,6 +18361,9 @@
         let progressMap = {}; // id -> { count, updatedAt }
         let activeGroup = 'all';
         let activeStatus = 'all';
+        let hasRendered = false;
+        let isDirty = true;
+        let lastRenderKey = '';
 
         function load() {
           const saved = safeGetJson(STORAGE_KEYS.radicals, null);
@@ -18273,6 +18377,7 @@
               }
             });
           }
+          isDirty = true;
         }
 
         function save() {
@@ -18283,14 +18388,21 @@
           return Number(progressMap[id]?.count || 0);
         }
 
+        function markDirty() {
+          isDirty = true;
+        }
+
         function recordCompleted(id) {
           if (!id) return;
           const prev = getCount(id);
           progressMap[id] = { count: prev + 1, updatedAt: Date.now() };
           save();
+          isDirty = true;
           // Award +5 Social Credits on first completion, +1 on review (syncs Valorant Rank + Supabase Leaderboard)
           UserProfile.awardCredits(prev === 0 ? 5 : 1);
-          render();
+          if (state.mode === 'radicals') {
+            render();
+          }
         }
 
         function getFilteredList() {
@@ -18378,6 +18490,9 @@
           if (items.length === 0) {
             dom.radicalsGrid.innerHTML =
               '<div class="roadmap-empty-state" style="grid-column:1 / -1;">Không có bộ thủ nào phù hợp bộ lọc hiện tại.</div>';
+            hasRendered = true;
+            isDirty = false;
+            lastRenderKey = `${activeGroup}|${activeStatus}`;
             return;
           }
 
@@ -18418,6 +18533,16 @@
             frag.appendChild(card);
           });
           dom.radicalsGrid.appendChild(frag);
+          hasRendered = true;
+          isDirty = false;
+          lastRenderKey = `${activeGroup}|${activeStatus}`;
+        }
+
+        function onEnterMode() {
+          const curKey = `${activeGroup}|${activeStatus}`;
+          if (!hasRendered || isDirty || lastRenderKey !== curKey) {
+            render();
+          }
         }
 
         function init() {
@@ -18426,14 +18551,20 @@
             dom.radicalsGroupPills.addEventListener('click', (e) => {
               const btn = e.target && e.target.closest ? e.target.closest('.rad-group-pill') : null;
               if (!btn) return;
-              activeGroup = btn.dataset.radGroup || 'all';
+              const nextGroup = btn.dataset.radGroup || 'all';
+              if (nextGroup === activeGroup && hasRendered && !isDirty) return;
+              activeGroup = nextGroup;
+              isDirty = true;
               render();
             });
           }
           if (dom.radicalsStatusBtns) {
             dom.radicalsStatusBtns.forEach((btn) => {
               btn.addEventListener('click', () => {
-                activeStatus = btn.dataset.radStatus || 'all';
+                const nextStatus = btn.dataset.radStatus || 'all';
+                if (nextStatus === activeStatus && hasRendered && !isDirty) return;
+                activeStatus = nextStatus;
+                isDirty = true;
                 render();
               });
             });
@@ -18467,10 +18598,9 @@
               }
             });
           }
-          render();
         }
 
-        return { init, render, recordCompleted, getCount };
+        return { init, onEnterMode, markDirty, render, recordCompleted, getCount };
       })();
 
       // ============================================================
@@ -19532,6 +19662,9 @@
           updatedAt: Date.now(),
         };
         persistPracticeProgress();
+        if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.markDirty) {
+          RoadmapEngine.markDirty();
+        }
         const creditDelta = prevCount === 0 ? 10 : 1;
         UserProfile.awardCredits(creditDelta);
         return nextCount;
@@ -22010,7 +22143,7 @@
             if (state.mode !== 'radicals') {
               setMode('radicals', false);
             } else {
-              RadicalsEngine.render();
+              RadicalsEngine.onEnterMode();
             }
             mountMiniPlayerToActiveScreen();
             window.scrollTo({ top: 0, behavior: 'auto' });
