@@ -30,6 +30,7 @@
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/pinyin-pro@3.18.2/dist/index.js';document.head.appendChild(s);"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
 
   <style>
     :root {
@@ -6662,6 +6663,549 @@
     }
 
     /* ============================================================
+       INLINE SVG CHINA FLAG & PARALLEL DUEL MODE (对决模式)
+    ============================================================ */
+    .cn-flag-svg {
+      display: inline-block;
+      border-radius: 2px;
+      vertical-align: -1px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0.5px rgba(45, 38, 30, 0.22);
+    }
+
+    .profile-pill-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .profile-pill-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 118px;
+    }
+
+    .duel-pill-btn {
+      border-color: rgba(181, 56, 42, 0.34);
+      background: rgba(181, 56, 42, 0.08);
+      color: var(--cinnabar);
+    }
+
+    .duel-pill-btn .zh-main {
+      color: var(--cinnabar);
+    }
+
+    .duel-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px solid rgba(45, 38, 30, 0.1);
+    }
+
+    .duel-tab-btn {
+      min-height: 38px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .duel-tab-btn.active {
+      background: var(--paper-surface);
+      color: var(--ink-deep);
+      border-color: rgba(45, 38, 30, 0.16);
+      box-shadow: 0 2px 6px rgba(45, 38, 30, 0.08);
+      font-weight: 600;
+    }
+
+    .duel-form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .duel-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .duel-field-label {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .duel-seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .duel-seg-btn {
+      flex: 1 1 auto;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-body);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    }
+
+    .duel-seg-btn.active {
+      background: rgba(181, 56, 42, 0.11);
+      border-color: rgba(181, 56, 42, 0.52);
+      color: var(--cinnabar);
+      font-weight: 600;
+    }
+
+    .duel-seg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .duel-select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--paper-surface);
+      color: var(--ink-deep);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .duel-room-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(181, 56, 42, 0.36);
+      background: rgba(255, 250, 240, 0.92);
+    }
+
+    .duel-room-code-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .duel-room-code-label {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .duel-room-code {
+      font-family: var(--font-ui);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cinnabar);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duel-config-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .duel-config-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 38, 30, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--ink-body);
+    }
+
+    .duel-players-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .duel-player-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .duel-player-card.ready {
+      border-color: rgba(35, 110, 86, 0.48);
+      background: rgba(35, 110, 86, 0.07);
+    }
+
+    .duel-player-role {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .duel-player-name {
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .duel-player-sc {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duel-player-status {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .duel-player-card.ready .duel-player-status {
+      color: var(--jade);
+    }
+
+    .duel-conn-note {
+      margin: 8px 0 0;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .duel-conn-note.ok { color: var(--jade); }
+    .duel-conn-note.err { color: var(--cinnabar); }
+
+    .duel-lobby-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .duel-lobby-actions .btn {
+      flex: 1 1 130px;
+      justify-content: center;
+    }
+
+    /* Countdown Overlay (3 - 2 - 1) */
+    .duel-countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: rgba(247, 244, 236, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .duel-countdown-overlay.hidden {
+      display: none;
+    }
+
+    .duel-countdown-num {
+      font-family: var(--font-brand);
+      font-size: clamp(4.8rem, 16vw, 7.5rem);
+      color: var(--cinnabar);
+      line-height: 1;
+      will-change: transform, opacity;
+      animation: duelCountPop 850ms var(--ease-silk) forwards;
+    }
+
+    .duel-countdown-sub {
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    @keyframes duelCountPop {
+      0% { opacity: 0; transform: scale(1.65); }
+      28% { opacity: 1; transform: scale(1); }
+      80% { opacity: 1; transform: scale(0.98); }
+      100% { opacity: 0.15; transform: scale(0.86); }
+    }
+
+    /* Duo Live Leaderboard Banner (Screen 3 & Screen 4 during active duel) */
+    .duel-live-bar {
+      width: 100%;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(181, 56, 42, 0.24);
+      background: var(--paper-card-strong);
+      box-shadow: 0 4px 16px rgba(45, 38, 30, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .duel-live-bar.hidden {
+      display: none;
+    }
+
+    .duel-live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .duel-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cinnabar);
+      letter-spacing: 0.02em;
+    }
+
+    .duel-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cinnabar-bright);
+      display: inline-block;
+    }
+
+    .duel-live-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duel-live-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .duel-lb-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(45, 38, 30, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .duel-lb-row.leader {
+      border-color: rgba(197, 145, 44, 0.56);
+      background: rgba(255, 250, 236, 0.92);
+    }
+
+    .duel-lb-row.is-me {
+      box-shadow: inset 3px 0 0 var(--cinnabar);
+    }
+
+    .duel-lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+    }
+
+    .duel-lb-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+
+    .duel-lb-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 130px;
+    }
+
+    .duel-lb-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.08);
+      color: var(--ink-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .duel-lb-row.leader .duel-lb-rank {
+      background: rgba(197, 145, 44, 0.22);
+      color: #82550d;
+    }
+
+    .duel-lb-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .duel-lb-sc {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .duel-lb-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.1);
+      overflow: hidden;
+    }
+
+    .duel-lb-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b5382a, #d18a2e);
+      transition: width 280ms var(--ease-silk);
+    }
+
+    .duel-lb-row.is-opp .duel-lb-fill {
+      background: linear-gradient(90deg, #355876, #4b829e);
+    }
+
+    /* Duel Summary Modal Leaderboard */
+    .duel-winner-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 145, 44, 0.45);
+      background: linear-gradient(155deg, rgba(255, 250, 236, 0.96), rgba(248, 238, 214, 0.88));
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .duel-winner-title {
+      font-family: var(--font-ui);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cinnabar);
+    }
+
+    .duel-winner-sub {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .duel-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .duel-pill-btn:hover {
+        background: rgba(181, 56, 42, 0.14);
+        border-color: rgba(181, 56, 42, 0.52);
+      }
+
+      .duel-seg-btn:hover:not(:disabled) {
+        border-color: rgba(181, 56, 42, 0.36);
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .duel-tab-btn:hover:not(.active) {
+        color: var(--ink-deep);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .duel-players-grid,
+      .duel-live-rows {
+        grid-template-columns: 1fr;
+      }
+
+      .duel-room-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ============================================================
        7. REDUCED MOTION ACCESSIBILITY GUARD
     ============================================================ */
     @media (prefers-reduced-motion: reduce) {
@@ -7029,12 +7573,26 @@
             </div>
 
             <div class="hero-utility-group">
+              <button type="button" id="btn-open-duel" class="btn btn-pill-util duel-pill-btn magnetic-btn" title="Phòng đấu song song 1v1 (PeerJS)">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path>
+                  <path d="M13 19l6-6"></path>
+                  <path d="M16 16l4 4"></path>
+                  <path d="M9.5 17.5 21 6V3h-3L6.5 14.5"></path>
+                  <path d="M11 19l-6-6"></path>
+                  <path d="M8 16l-4 4"></path>
+                </svg>
+                <span class="bi-nowrap">
+                  <span class="zh-main">对决</span>
+                  <span class="vi-sub">Phòng đấu</span>
+                </span>
+              </button>
               <button type="button" id="btn-open-profile" class="btn btn-pill-util profile-pill-btn magnetic-btn" title="Hồ sơ &amp; Social Credits">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 21a8 8 0 0 0-16 0"></path>
                   <circle cx="12" cy="8" r="4"></circle>
                 </svg>
-                <span id="profile-btn-label" class="profile-pill-text">Đặt tên · 🇨🇳 0 SC</span>
+                <span id="profile-btn-label" class="profile-pill-text"><span class="profile-pill-name">Đặt tên</span><span>·</span><svg class="cn-flag-svg" width="16" height="11" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
               </button>
               <button type="button" id="btn-open-progress" class="btn btn-pill-util magnetic-btn">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -7624,8 +8182,11 @@
         <div id="mini-player-slot-practice"></div>
       </header>
 
+      <!-- Live Duo Leaderboard Slot (Only populated during active Duel Mode) -->
+      <div id="duel-live-slot-practice"></div>
+
       <!-- 3-Stage Stepper with Elastic Sliding Pill -->
-      <div class="stage-stepper stagger-item" aria-label="Tiến trình 3 cấp độ">
+      <div id="practice-stage-stepper" class="stage-stepper stagger-item" aria-label="Tiến trình 3 cấp độ">
         <div id="stage-pill-indicator" class="stage-sliding-pill ink-pill" aria-hidden="true"></div>
         <div id="step-ind-1" class="step-item active">
           <span class="zh-main">一阶 · 描红</span>
@@ -7786,6 +8347,9 @@
 
         <div id="mini-player-slot-typing"></div>
       </header>
+
+      <!-- Live Duo Leaderboard Slot (Only populated during active Duel Mode) -->
+      <div id="duel-live-slot-typing"></div>
 
       <!-- Active Typing Card -->
       <div id="typing-stage-shell" class="typing-card ink-box stagger-item">
@@ -8153,10 +8717,13 @@
 
       <div class="modal-section">
         <div class="profile-score-card">
-          <div class="profile-score-label">社会信用分 · Social Credits 🇨🇳</div>
+          <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
+            <span>社会信用分 · Social Credits</span>
+            <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
+          </div>
           <div id="profile-score-val" class="profile-score-val">0 SC</div>
           <div id="profile-rank-badge" class="profile-rank-badge">Tân binh học chữ</div>
-          <p id="profile-rank-next" class="profile-rank-next">Hoàn thành mỗi từ luyện viết hoặc gõ phím nhận ngay +10 SC</p>
+          <p id="profile-rank-next" class="profile-rank-next">Từ mới lần đầu: +10 SC · Luyện lại từ đã học: +1 SC</p>
         </div>
       </div>
 
@@ -8179,6 +8746,193 @@
           </button>
         </form>
         <p id="profile-feedback" class="modal-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SHARED LIVE DUO LEADERBOARD BAR (MOUNTED INTO SCREEN 3 / 4 DURING DUEL)
+  ============================================================ -->
+  <div id="duel-live-bar" class="duel-live-bar hidden" aria-label="Bảng xếp hạng phòng đấu trực tiếp">
+    <div class="duel-live-head">
+      <span class="duel-live-badge">
+        <span class="duel-live-dot" aria-hidden="true"></span>
+        <span>对决模式 · LIVE DUO LEADERBOARD</span>
+      </span>
+      <span id="duel-live-meta" class="duel-live-meta"></span>
+    </div>
+    <div id="duel-live-rows" class="duel-live-rows"></div>
+  </div>
+
+  <!-- ============================================================
+       DUEL COUNTDOWN OVERLAY (3 - 2 - 1)
+  ============================================================ -->
+  <div id="duel-countdown-overlay" class="duel-countdown-overlay hidden" aria-live="assertive">
+    <div id="duel-countdown-num" class="duel-countdown-num">3</div>
+    <div id="duel-countdown-sub" class="duel-countdown-sub">Chuẩn bị đối đầu song song…</div>
+  </div>
+
+  <!-- ============================================================
+       DUEL MODE LOBBY MODAL (HOST / GUEST + READY ROOM)
+  ============================================================ -->
+  <div id="duel-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="duel-modal-title" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 id="duel-modal-title" class="modal-title bi-inline">
+          <span class="zh-main">对决房间</span>
+          <span class="vi-sub">Phòng đấu song song (1v1)</span>
+        </h2>
+        <button type="button" id="btn-duel-close" class="modal-close-x" aria-label="Đóng">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Setup View (Create Room / Join Room tabs) -->
+      <div id="duel-setup-view">
+        <div class="duel-tabs" role="tablist" aria-label="Tạo hoặc vào phòng đấu">
+          <button type="button" id="btn-duel-tab-host" class="duel-tab-btn active" role="tab" aria-selected="true">
+            <span class="zh-main">创建房间</span>
+            <span class="vi-sub">Tạo phòng</span>
+          </button>
+          <button type="button" id="btn-duel-tab-guest" class="duel-tab-btn" role="tab" aria-selected="false">
+            <span class="zh-main">加入房间</span>
+            <span class="vi-sub">Vào phòng</span>
+          </button>
+        </div>
+
+        <!-- HOST FORM -->
+        <div id="duel-host-pane" class="duel-form-grid">
+          <div class="duel-field">
+            <span class="duel-field-label">Chế độ thi đấu</span>
+            <div class="duel-seg-group">
+              <button type="button" class="duel-seg-btn active" data-duel-mode="write">
+                <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                <span>Viết tay</span>
+              </button>
+              <button type="button" class="duel-seg-btn" data-duel-mode="typing">
+                <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 15h8"></path></svg>
+                <span>Gõ phím</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="duel-field">
+            <span class="duel-field-label">Nguồn từ vựng</span>
+            <div class="duel-seg-group">
+              <button type="button" class="duel-seg-btn active" data-duel-src="hsk1">HSK 1</button>
+              <button type="button" class="duel-seg-btn" data-duel-src="hsk2">HSK 2</button>
+              <button type="button" class="duel-seg-btn" data-duel-src="hsk3">HSK 3</button>
+              <button type="button" id="btn-duel-src-map" class="duel-seg-btn" data-duel-src="map">Từ Màn 2</button>
+            </div>
+          </div>
+
+          <div id="duel-stage-picker-wrap" class="duel-field">
+            <label for="duel-stage-select" class="duel-field-label">Chọn ải HSK (hoặc ngẫu nhiên trong cấp)</label>
+            <select id="duel-stage-select" class="duel-select"></select>
+          </div>
+
+          <div class="duel-field">
+            <span class="duel-field-label">Số lượng từ</span>
+            <div class="duel-seg-group">
+              <button type="button" class="duel-seg-btn" data-duel-count="5">5 từ</button>
+              <button type="button" class="duel-seg-btn active" data-duel-count="10">10 từ</button>
+              <button type="button" class="duel-seg-btn" data-duel-count="all">Toàn bộ ải</button>
+            </div>
+          </div>
+
+          <div class="duel-field">
+            <label for="duel-host-name" class="duel-field-label">Tên hiển thị của bạn</label>
+            <input id="duel-host-name" class="text-input" type="text" maxlength="24" placeholder="Nhập tên của bạn..." autocomplete="nickname" />
+          </div>
+
+          <button type="button" id="btn-duel-create" class="btn btn-primary magnetic-btn" style="width:100%;justify-content:center;">
+            <span class="bi-nowrap"><span class="zh-main">创建房间</span><span class="vi-sub">Tạo phòng &amp; Lấy mã</span></span>
+          </button>
+        </div>
+
+        <!-- GUEST FORM -->
+        <div id="duel-guest-pane" class="duel-form-grid hidden">
+          <div class="duel-field">
+            <label for="duel-join-code" class="duel-field-label">Mã phòng 6 ký tự (VD: MOYUN-4X9)</label>
+            <input id="duel-join-code" class="text-input" type="text" maxlength="16" placeholder="Nhập mã phòng (VD: MOYUN-4X9)..." autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:600;" />
+          </div>
+
+          <div class="duel-field">
+            <label for="duel-guest-name" class="duel-field-label">Tên hiển thị của bạn</label>
+            <input id="duel-guest-name" class="text-input" type="text" maxlength="24" placeholder="Nhập tên của bạn..." autocomplete="nickname" />
+          </div>
+
+          <button type="button" id="btn-duel-join" class="btn btn-primary magnetic-btn" style="width:100%;justify-content:center;">
+            <span class="bi-nowrap"><span class="zh-main">进入房间</span><span class="vi-sub">Vào phòng đấu</span></span>
+          </button>
+        </div>
+
+        <p id="duel-setup-feedback" class="duel-conn-note" aria-live="polite"></p>
+      </div>
+
+      <!-- Ready Room View (once room created or joined) -->
+      <div id="duel-room-view" class="hidden">
+        <div class="duel-room-banner">
+          <div class="duel-room-code-wrap">
+            <span class="duel-room-code-label">Mã phòng (gửi cho bạn bè hoặc mở tab thứ 2 để đấu)</span>
+            <span id="duel-room-code-text" class="duel-room-code">MOYUN-000</span>
+          </div>
+          <button type="button" id="btn-duel-copy-code" class="btn btn-secondary">
+            <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="bi-nowrap"><span class="zh-main">复制</span><span class="vi-sub">Copy mã</span></span>
+          </button>
+        </div>
+
+        <div id="duel-config-summary" class="duel-config-summary"></div>
+
+        <div id="duel-players-grid" class="duel-players-grid"></div>
+
+        <p id="duel-room-status" class="duel-conn-note" aria-live="polite"></p>
+
+        <div class="duel-lobby-actions">
+          <button type="button" id="btn-duel-ready" class="btn btn-primary magnetic-btn" disabled>
+            <span class="bi-nowrap"><span class="zh-main">准备</span><span class="vi-sub">Sẵn sàng</span></span>
+          </button>
+          <button type="button" id="btn-duel-leave" class="btn btn-secondary">
+            <span class="bi-nowrap"><span class="zh-main">退出</span><span class="vi-sub">Rời phòng</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DUEL SUMMARY MODAL (DUO WINNER + LIVE RANKING + REMATCH)
+  ============================================================ -->
+  <div id="duel-summary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="duel-summary-title" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-header">
+        <h2 id="duel-summary-title" class="modal-title bi-inline">
+          <span class="zh-main">对决结果</span>
+          <span class="vi-sub">Tổng kết phòng đấu</span>
+        </h2>
+      </div>
+
+      <div id="duel-winner-banner" class="duel-winner-banner">
+        <div id="duel-winner-title" class="duel-winner-title">Đang chờ đối thủ về đích…</div>
+        <div id="duel-winner-sub" class="duel-winner-sub"></div>
+      </div>
+
+      <div id="duel-summary-list" class="duel-summary-list"></div>
+
+      <div class="duel-lobby-actions" style="margin-top:16px;">
+        <button type="button" id="btn-duel-rematch" class="btn btn-primary magnetic-btn">
+          <span class="bi-nowrap"><span class="zh-main">再来一局</span><span class="vi-sub">Đấu lại</span></span>
+        </button>
+        <button type="button" id="btn-duel-exit" class="btn btn-secondary">
+          <span class="bi-nowrap"><span class="zh-main">退出</span><span class="vi-sub">Rời phòng</span></span>
+        </button>
       </div>
     </div>
   </div>
@@ -8213,8 +8967,32 @@
         musicLibrary: 'moyun_music_library_v1',
         rmPracticeMode: 'moyun_rm_practice_mode_v1',
         favSongs: 'moyun_fav_songs_v1',
-        userProfile: 'moyun_user_profile_v1',
+        userProfile: 'moyun_user_profile_v2',
       };
+
+      const LEGACY_PROFILE_KEY = 'moyun_user_profile_v1';
+
+      function cnFlagSvg(width = 18, height = 12) {
+        return (
+          `<svg class="cn-flag-svg" width="${width}" height="${height}" viewBox="0 0 30 20" aria-hidden="true">` +
+          `<rect width="30" height="20" rx="2" fill="#DE2910"/>` +
+          `<polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/>` +
+          `<circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/>` +
+          `<circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/>` +
+          `<circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/>` +
+          `<circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/>` +
+          `</svg>`
+        );
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       const LEGACY_STATIC_CACHE_KEYS = [
         'moyun_hsk30_static_vi_v1',
@@ -8657,6 +9435,7 @@
 
         dictDot: document.getElementById('dict-dot'),
         dictStatusText: document.getElementById('dict-status-text'),
+        btnOpenDuel: document.getElementById('btn-open-duel'),
         btnOpenProfile: document.getElementById('btn-open-profile'),
         profileBtnLabel: document.getElementById('profile-btn-label'),
         btnOpenProgress: document.getElementById('btn-open-progress'),
@@ -8671,6 +9450,50 @@
         profileNameInput: document.getElementById('profile-name-input'),
         btnProfileSave: document.getElementById('btn-profile-save'),
         profileFeedback: document.getElementById('profile-feedback'),
+
+        // Duel Mode DOM
+        practiceStageStepper: document.getElementById('practice-stage-stepper'),
+        duelLiveSlotPractice: document.getElementById('duel-live-slot-practice'),
+        duelLiveSlotTyping: document.getElementById('duel-live-slot-typing'),
+        duelLiveBar: document.getElementById('duel-live-bar'),
+        duelLiveMeta: document.getElementById('duel-live-meta'),
+        duelLiveRows: document.getElementById('duel-live-rows'),
+        duelCountdownOverlay: document.getElementById('duel-countdown-overlay'),
+        duelCountdownNum: document.getElementById('duel-countdown-num'),
+        duelCountdownSub: document.getElementById('duel-countdown-sub'),
+        duelModal: document.getElementById('duel-modal'),
+        btnDuelClose: document.getElementById('btn-duel-close'),
+        duelSetupView: document.getElementById('duel-setup-view'),
+        duelRoomView: document.getElementById('duel-room-view'),
+        btnDuelTabHost: document.getElementById('btn-duel-tab-host'),
+        btnDuelTabGuest: document.getElementById('btn-duel-tab-guest'),
+        duelHostPane: document.getElementById('duel-host-pane'),
+        duelGuestPane: document.getElementById('duel-guest-pane'),
+        duelModeBtns: Array.from(document.querySelectorAll('[data-duel-mode]')),
+        duelSrcBtns: Array.from(document.querySelectorAll('[data-duel-src]')),
+        btnDuelSrcMap: document.getElementById('btn-duel-src-map'),
+        duelStagePickerWrap: document.getElementById('duel-stage-picker-wrap'),
+        duelStageSelect: document.getElementById('duel-stage-select'),
+        duelCountBtns: Array.from(document.querySelectorAll('[data-duel-count]')),
+        duelHostName: document.getElementById('duel-host-name'),
+        btnDuelCreate: document.getElementById('btn-duel-create'),
+        duelJoinCode: document.getElementById('duel-join-code'),
+        duelGuestName: document.getElementById('duel-guest-name'),
+        btnDuelJoin: document.getElementById('btn-duel-join'),
+        duelSetupFeedback: document.getElementById('duel-setup-feedback'),
+        duelRoomCodeText: document.getElementById('duel-room-code-text'),
+        btnDuelCopyCode: document.getElementById('btn-duel-copy-code'),
+        duelConfigSummary: document.getElementById('duel-config-summary'),
+        duelPlayersGrid: document.getElementById('duel-players-grid'),
+        duelRoomStatus: document.getElementById('duel-room-status'),
+        btnDuelReady: document.getElementById('btn-duel-ready'),
+        btnDuelLeave: document.getElementById('btn-duel-leave'),
+        duelSummaryModal: document.getElementById('duel-summary-modal'),
+        duelWinnerTitle: document.getElementById('duel-winner-title'),
+        duelWinnerSub: document.getElementById('duel-winner-sub'),
+        duelSummaryList: document.getElementById('duel-summary-list'),
+        btnDuelRematch: document.getElementById('btn-duel-rematch'),
+        btnDuelExit: document.getElementById('btn-duel-exit'),
 
         modePillIndicator: document.getElementById('mode-pill-indicator'),
         btnModeSong: document.getElementById('btn-mode-song'),
@@ -13890,22 +14713,14 @@
           isStageCleared,
           setPracticeMode,
           launchPracticeFromRoadmap,
+          getStagesForLevel,
         };
       })();
 
       // ============================================================
-      // 3C. USER PROFILE & SOCIAL CREDITS SYSTEM (moyun_user_profile_v1)
+      // 3C. USER PROFILE & SOCIAL CREDITS SYSTEM (moyun_user_profile_v2)
       // ============================================================
       const UserProfile = (() => {
-        function getTotalPracticeCount() {
-          let total = 0;
-          Object.values(state.practiceMap || {}).forEach((rec) => {
-            const c = Number(rec?.count);
-            if (Number.isFinite(c) && c > 0) total += Math.floor(c);
-          });
-          return total;
-        }
-
         function getRankInfo(score) {
           const s = Math.max(0, Math.floor(Number(score) || 0));
           if (s >= 1500) {
@@ -13928,7 +14743,7 @@
           }
           return {
             title: 'Tân binh học chữ',
-            nextHint: `Còn ${(100 - s).toLocaleString('vi-VN')} SC để lên mốc Công dân gương mẫu`,
+            nextHint: `Từ mới +10 SC · Luyện lại +1 SC · Còn ${(100 - s).toLocaleString('vi-VN')} SC lên mốc tiếp theo`,
           };
         }
 
@@ -13946,7 +14761,11 @@
           const displayName = name || 'Đặt tên';
 
           if (dom.profileBtnLabel) {
-            dom.profileBtnLabel.textContent = `${displayName} · 🇨🇳 ${formattedScore} SC`;
+            dom.profileBtnLabel.innerHTML =
+              `<span class="profile-pill-name">${escapeHtml(displayName)}</span>` +
+              `<span>·</span>` +
+              cnFlagSvg(16, 11) +
+              `<span>${formattedScore} SC</span>`;
           }
           if (dom.profileScoreVal) {
             dom.profileScoreVal.textContent = `${formattedScore} SC`;
@@ -13961,16 +14780,26 @@
         }
 
         function load() {
-          const saved = safeGetJson(STORAGE_KEYS.userProfile, null);
-          const hasSavedCredits =
-            saved && typeof saved === 'object' && typeof saved.socialCredits === 'number' && Number.isFinite(saved.socialCredits);
-          const name = saved && typeof saved.name === 'string' ? saved.name.trim().slice(0, 32) : '';
-          const socialCredits = hasSavedCredits
-            ? Math.max(0, Math.floor(saved.socialCredits))
-            : getTotalPracticeCount() * 10;
+          // Reset old v1 scores cleanly: preserve display name if present, remove v1 key, start v2 at 0 SC
+          const legacyV1 = safeGetJson(LEGACY_PROFILE_KEY, null);
+          safeRemoveKey(LEGACY_PROFILE_KEY);
 
-          state.userProfile = { name, socialCredits };
-          if (!hasSavedCredits) save();
+          const savedV2 = safeGetJson(STORAGE_KEYS.userProfile, null);
+          if (savedV2 && typeof savedV2 === 'object' && typeof savedV2.socialCredits === 'number' && Number.isFinite(savedV2.socialCredits)) {
+            const name = typeof savedV2.name === 'string' ? savedV2.name.trim().slice(0, 32) : '';
+            state.userProfile = {
+              name,
+              socialCredits: Math.max(0, Math.floor(savedV2.socialCredits)),
+            };
+          } else {
+            const carriedName =
+              legacyV1 && typeof legacyV1.name === 'string' ? legacyV1.name.trim().slice(0, 32) : '';
+            state.userProfile = {
+              name: carriedName,
+              socialCredits: 0,
+            };
+            save();
+          }
           render();
         }
 
@@ -13978,10 +14807,12 @@
           if (!dom.scToastLayer) return;
           const toast = document.createElement('div');
           toast.className = 'sc-toast';
-          toast.innerHTML = `<span class="sc-toast-seal" aria-hidden="true">信</span><span>+${delta} Social Credits 🇨🇳</span>`;
+          toast.innerHTML =
+            `<span class="sc-toast-seal" aria-hidden="true">信</span>` +
+            `<span>+${delta} Social Credits</span>` +
+            cnFlagSvg(18, 12);
           dom.scToastLayer.appendChild(toast);
 
-          // Keep at most 2 stacked toasts if completing words very rapidly
           while (dom.scToastLayer.children.length > 2) {
             dom.scToastLayer.removeChild(dom.scToastLayer.firstChild);
           }
@@ -13998,6 +14829,9 @@
           save();
           render();
           showCreditToast(add);
+          if (typeof DuelEngine !== 'undefined' && DuelEngine.isActive && DuelEngine.isActive()) {
+            DuelEngine.syncCreditsNow();
+          }
         }
 
         function openModal() {
@@ -14043,6 +14877,1036 @@
       })();
 
       // ============================================================
+      // 3D. PARALLEL DUEL MODE (对决模式 · PeerJS / WebRTC + BroadcastChannel)
+      // ============================================================
+      const DuelEngine = (() => {
+        const SENDER_ID = `p_${Math.random().toString(36).slice(2, 10)}`;
+        const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+        let peer = null;
+        let conn = null;
+        let bc = null;
+        let transport = null; // null | 'peer' | 'bc'
+        let joinTimeout = null;
+        let countdownTimer = null;
+        let liveClockTimer = null;
+        let connectFallbackTimer = null;
+
+        const duel = {
+          phase: 'idle', // 'idle' | 'lobby' | 'countdown' | 'playing' | 'summary'
+          role: 'host', // 'host' | 'guest'
+          roomCode: '',
+          hostTab: 'host',
+          selectedMode: 'write', // 'write' | 'typing'
+          selectedSrc: 'hsk1', // 'hsk1' | 'hsk2' | 'hsk3' | 'map'
+          selectedStageVal: 'random', // 'random' | stageIndex string
+          selectedCount: '10', // '5' | '10' | 'all'
+          config: null, // { mode, sourceLabel, totalCount }
+          words: [], // Array<{ word, level, pinyin, vi, ex, exVi }>
+          matchStartMs: 0,
+          me: null,
+          opp: null,
+        };
+
+        function createPlayerObj(name, sc = 0) {
+          return {
+            name: String(name || '').trim() || 'Kỳ thủ',
+            socialCredits: Math.max(0, Math.floor(Number(sc) || 0)),
+            ready: false,
+            connected: true,
+            doneCount: 0,
+            correctCount: 0,
+            totalCount: 0,
+            mistakes: 0,
+            accuracy: 100,
+            elapsedMs: 0,
+            finished: false,
+            finishedOrder: 0,
+          };
+        }
+
+        let finishOrderCounter = 0;
+
+        function generateRoomCode() {
+          let suffix = '';
+          for (let i = 0; i < 3; i++) {
+            suffix += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+          }
+          return `MOYUN-${suffix}`;
+        }
+
+        function normalizeRoomCode(raw) {
+          const clean = String(raw || '')
+            .trim()
+            .toUpperCase()
+            .replace(/[^A-Z0-9-]/g, '');
+          if (!clean) return '';
+          if (clean.startsWith('MOYUN-')) return clean;
+          if (clean.length === 3) return `MOYUN-${clean}`;
+          return clean;
+        }
+
+        function formatElapsed(ms) {
+          const totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+          const m = Math.floor(totalSec / 60);
+          const s = totalSec % 60;
+          return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function shuffleCopy(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        function setSetupFeedback(msg, type = '') {
+          if (!dom.duelSetupFeedback) return;
+          dom.duelSetupFeedback.textContent = msg || '';
+          dom.duelSetupFeedback.className = `duel-conn-note${type ? ' ' + type : ''}`;
+        }
+
+        function setRoomStatus(msg, type = '') {
+          if (!dom.duelRoomStatus) return;
+          dom.duelRoomStatus.textContent = msg || '';
+          dom.duelRoomStatus.className = `duel-conn-note${type ? ' ' + type : ''}`;
+        }
+
+        function isActive() {
+          return duel.phase === 'playing' || duel.phase === 'countdown' || duel.phase === 'summary';
+        }
+
+        function isPlaying() {
+          return duel.phase === 'playing';
+        }
+
+        function getActiveMode() {
+          return duel.config ? duel.config.mode : duel.selectedMode;
+        }
+
+        function populateStagePicker() {
+          if (!dom.duelStageSelect || !dom.duelStagePickerWrap) return;
+          const isMap = duel.selectedSrc === 'map';
+          dom.duelStagePickerWrap.classList.toggle('hidden', isMap);
+          if (isMap) return;
+
+          const lv = duel.selectedSrc === 'hsk2' ? 2 : duel.selectedSrc === 'hsk3' ? 3 : 1;
+          const stages = RoadmapEngine && RoadmapEngine.getStagesForLevel ? RoadmapEngine.getStagesForLevel(lv) : [];
+          dom.duelStageSelect.innerHTML = '';
+
+          const optRand = document.createElement('option');
+          optRand.value = 'random';
+          optRand.textContent = `Ngẫu nhiên trong toàn bộ HSK ${lv}`;
+          dom.duelStageSelect.appendChild(optRand);
+
+          stages.forEach((st, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            const num = String(idx + 1).padStart(2, '0');
+            opt.textContent = st.topicName
+              ? `Ải ${num} · ${st.topicName} (${st.words.length} từ)`
+              : `第 ${num} 关 · Ải ${num} (${st.words.length} từ)`;
+            dom.duelStageSelect.appendChild(opt);
+          });
+
+          if (Array.from(dom.duelStageSelect.options).some((o) => o.value === duel.selectedStageVal)) {
+            dom.duelStageSelect.value = duel.selectedStageVal;
+          } else {
+            duel.selectedStageVal = 'random';
+            dom.duelStageSelect.value = 'random';
+          }
+        }
+
+        function buildHostWordBatch() {
+          let pool = [];
+          let sourceLabel = '';
+
+          if (duel.selectedSrc === 'map') {
+            const fromSelected = [];
+            state.extractedWords.forEach(({ entry, context }, word) => {
+              if (state.selectedWords.size === 0 || state.selectedWords.has(word)) {
+                const st = state.staticDataMap.get(word);
+                fromSelected.push({
+                  word,
+                  level: entry.level || 1,
+                  pinyin: entry.pinyin || getFallbackPinyin(word),
+                  vi: entry.vi || (st ? st.vi : '') || getWordViMeaning(word) || entry.en || '',
+                  ex: (st ? st.ex : '') || context || '',
+                  exVi: (st ? st.exVi : '') || '',
+                });
+              }
+            });
+            pool = shuffleCopy(fromSelected);
+            sourceLabel = state.currentTitle ? `Màn 2 · ${state.currentTitle}` : 'Từ Màn 2';
+          } else {
+            const lv = duel.selectedSrc === 'hsk2' ? 2 : duel.selectedSrc === 'hsk3' ? 3 : 1;
+            const stages = RoadmapEngine && RoadmapEngine.getStagesForLevel ? RoadmapEngine.getStagesForLevel(lv) : [];
+            if (duel.selectedStageVal !== 'random' && stages[Number(duel.selectedStageVal)]) {
+              const stObj = stages[Number(duel.selectedStageVal)];
+              pool = shuffleCopy(stObj.words);
+              sourceLabel = `HSK ${lv} · Ải ${Number(duel.selectedStageVal) + 1}`;
+            } else {
+              const allLv = state.roadmapWordsByLevel[lv] || [];
+              pool = shuffleCopy(allLv);
+              sourceLabel = `HSK ${lv} Ngẫu nhiên`;
+            }
+          }
+
+          if (pool.length === 0) return { words: [], sourceLabel };
+
+          let limit = pool.length;
+          if (duel.selectedCount === '5') limit = Math.min(5, pool.length);
+          else if (duel.selectedCount === '10') limit = Math.min(10, pool.length);
+          else if (duel.selectedStageVal === 'random' && duel.selectedSrc !== 'map') {
+            limit = Math.min(20, pool.length);
+          }
+
+          const cleanWords = pool.slice(0, limit).map((it) => {
+            const st = state.staticDataMap.get(it.word);
+            return {
+              word: it.word,
+              level: Number(it.level) || 1,
+              pinyin: it.pinyin || getFallbackPinyin(it.word),
+              vi: it.vi || (st ? st.vi : '') || getWordViMeaning(it.word) || it.en || '',
+              ex: it.ex || (st ? st.ex : '') || '',
+              exVi: it.exVi || (st ? st.exVi : '') || '',
+            };
+          });
+          return { words: cleanWords, sourceLabel };
+        }
+
+        function sendMsg(msg) {
+          const envelope = Object.assign({ senderId: SENDER_ID }, msg);
+          if (conn && conn.open) {
+            try { conn.send(envelope); } catch (_) {}
+          }
+          if (bc && (transport === 'bc' || !conn || !conn.open)) {
+            try { bc.postMessage(envelope); } catch (_) {}
+          }
+        }
+
+        function teardownTransports() {
+          if (joinTimeout) { clearTimeout(joinTimeout); joinTimeout = null; }
+          if (connectFallbackTimer) { clearTimeout(connectFallbackTimer); connectFallbackTimer = null; }
+          if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
+          if (liveClockTimer) { clearInterval(liveClockTimer); liveClockTimer = null; }
+          try { if (conn) conn.close(); } catch (_) {}
+          try { if (peer && !peer.destroyed) peer.destroy(); } catch (_) {}
+          try { if (bc) bc.close(); } catch (_) {}
+          conn = null;
+          peer = null;
+          bc = null;
+          transport = null;
+        }
+
+        function renderReadyRoom() {
+          if (dom.duelRoomCodeText) dom.duelRoomCodeText.textContent = duel.roomCode || '---';
+
+          if (dom.duelConfigSummary && duel.config) {
+            const modeLabel = duel.config.mode === 'typing' ? 'Gõ phím IME' : 'Viết tay';
+            dom.duelConfigSummary.innerHTML =
+              `<span class="duel-config-pill">${escapeHtml(modeLabel)}</span>` +
+              `<span class="duel-config-pill">${escapeHtml(duel.config.sourceLabel)}</span>` +
+              `<span class="duel-config-pill">${duel.words.length} từ</span>`;
+          }
+
+          if (dom.duelPlayersGrid) {
+            const hostCardObj = duel.role === 'host' ? duel.me : duel.opp;
+            const guestCardObj = duel.role === 'guest' ? duel.me : duel.opp;
+            const renderCard = (roleLabel, p, isMe) => {
+              if (!p) {
+                return (
+                  `<div class="duel-player-card">` +
+                  `<span class="duel-player-role">${roleLabel}</span>` +
+                  `<div class="duel-player-name" style="color:var(--ink-soft);">Đang chờ đối thủ…</div>` +
+                  `<div class="duel-player-status">Chưa kết nối</div>` +
+                  `</div>`
+                );
+              }
+              return (
+                `<div class="duel-player-card${p.ready ? ' ready' : ''}">` +
+                `<span class="duel-player-role">${roleLabel}${isMe ? ' · Bạn' : ''}</span>` +
+                `<div class="duel-player-name">${escapeHtml(p.name)}</div>` +
+                `<div class="duel-player-sc">${cnFlagSvg(16, 11)}<span>${p.socialCredits.toLocaleString('vi-VN')} SC</span></div>` +
+                `<div class="duel-player-status">${p.ready ? '✓ Đã sẵn sàng' : 'Chưa sẵn sàng'}</div>` +
+                `</div>`
+              );
+            };
+            dom.duelPlayersGrid.innerHTML =
+              renderCard('Chủ phòng (Host)', hostCardObj, duel.role === 'host') +
+              renderCard('Khách (Guest)', guestCardObj, duel.role === 'guest');
+          }
+
+          if (dom.btnDuelReady) {
+            const hasOpp = Boolean(duel.opp && duel.opp.connected);
+            dom.btnDuelReady.disabled = !hasOpp || !duel.words.length;
+            dom.btnDuelReady.innerHTML = duel.me && duel.me.ready
+              ? '<span class="bi-nowrap"><span class="zh-main">取消准备</span><span class="vi-sub">Hủy sẵn sàng</span></span>'
+              : '<span class="bi-nowrap"><span class="zh-main">准备</span><span class="vi-sub">Sẵn sàng</span></span>';
+          }
+        }
+
+        function sortDuoRankings(players) {
+          return players.slice().sort((a, b) => {
+            // 1. Finished first (hoàn thành trước)
+            if (a.finished !== b.finished) return a.finished ? -1 : 1;
+            if (!a.finished && !b.finished && a.doneCount !== b.doneCount) {
+              return b.doneCount - a.doneCount;
+            }
+            // 2. Accuracy (độ chính xác)
+            if (a.accuracy !== b.accuracy) return b.accuracy - a.accuracy;
+            // 3. Shorter elapsed time (thời gian ngắn hơn)
+            if (a.elapsedMs !== b.elapsedMs) return a.elapsedMs - b.elapsedMs;
+            return (a.finishedOrder || 99) - (b.finishedOrder || 99);
+          });
+        }
+
+        function buildLeaderboardRowHtml(p, rankIdx, isMe, isSummary = false) {
+          const total = Math.max(1, p.totalCount || duel.words.length || 1);
+          const pct = Math.min(100, Math.round((p.doneCount / total) * 100));
+          const rankLabel = rankIdx === 0 ? '#1' : '#2';
+          const statusTag = p.finished ? ' · ✓ Xong' : '';
+          return (
+            `<div class="duel-lb-row${rankIdx === 0 ? ' leader' : ''} ${isMe ? 'is-me' : 'is-opp'}">` +
+            `<div class="duel-lb-top">` +
+            `<span class="duel-lb-name-wrap"><span class="duel-lb-rank">${rankLabel}</span><span class="duel-lb-name">${escapeHtml(p.name)}${isMe ? ' (Bạn)' : ''}</span></span>` +
+            `<span style="font-weight:700;color:var(--ink-deep);">${p.doneCount}/${total}${statusTag}</span>` +
+            `</div>` +
+            `<div class="duel-lb-track"><div class="duel-lb-fill" style="width:${pct}%"></div></div>` +
+            `<div class="duel-lb-stats">` +
+            `<span>Chính xác: <strong>${p.accuracy}%</strong> · ${formatElapsed(p.elapsedMs)}</span>` +
+            `<span class="duel-lb-sc">${cnFlagSvg(15, 10)}<span>${p.socialCredits.toLocaleString('vi-VN')} SC</span></span>` +
+            `</div>` +
+            `</div>`
+          );
+        }
+
+        function renderLiveLeaderboard() {
+          if (!dom.duelLiveBar || !dom.duelLiveRows || !duel.me) return;
+          if (!isActive()) {
+            dom.duelLiveBar.classList.add('hidden');
+            return;
+          }
+          dom.duelLiveBar.classList.remove('hidden');
+
+          if (duel.phase === 'playing' && !duel.me.finished && duel.matchStartMs > 0) {
+            duel.me.elapsedMs = Math.max(0, performance.now() - duel.matchStartMs);
+          }
+
+          if (dom.duelLiveMeta && duel.config) {
+            const modeText = duel.config.mode === 'typing' ? 'Gõ phím' : 'Viết tay';
+            dom.duelLiveMeta.textContent = `${duel.roomCode} · ${modeText} · ${formatElapsed(duel.me.elapsedMs)}`;
+          }
+
+          const list = duel.opp ? [duel.me, duel.opp] : [duel.me];
+          const sorted = sortDuoRankings(list);
+          dom.duelLiveRows.innerHTML = sorted
+            .map((p, idx) => buildLeaderboardRowHtml(p, idx, p === duel.me, false))
+            .join('');
+
+          if (duel.phase === 'summary') {
+            renderDuelSummaryModal();
+          }
+        }
+
+        function mountLiveBarForMode(mode) {
+          if (!dom.duelLiveBar) return;
+          const targetSlot = mode === 'typing' ? dom.duelLiveSlotTyping : dom.duelLiveSlotPractice;
+          if (targetSlot && dom.duelLiveBar.parentElement !== targetSlot) {
+            targetSlot.appendChild(dom.duelLiveBar);
+          }
+          dom.duelLiveBar.classList.remove('hidden');
+          renderLiveLeaderboard();
+        }
+
+        function broadcastProgress() {
+          if (!duel.me || !isActive()) return;
+          if (!duel.me.finished && duel.matchStartMs > 0) {
+            duel.me.elapsedMs = Math.max(0, performance.now() - duel.matchStartMs);
+          }
+          duel.me.socialCredits = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0));
+          sendMsg({
+            type: 'progress',
+            payload: {
+              name: duel.me.name,
+              doneCount: duel.me.doneCount,
+              totalCount: duel.me.totalCount,
+              mistakes: duel.me.mistakes,
+              accuracy: duel.me.accuracy,
+              elapsedMs: Math.round(duel.me.elapsedMs),
+              socialCredits: duel.me.socialCredits,
+              finished: duel.me.finished,
+            },
+          });
+          renderLiveLeaderboard();
+        }
+
+        function renderDuelSummaryModal() {
+          if (!dom.duelSummaryModal || !duel.me) return;
+          const list = duel.opp ? [duel.me, duel.opp] : [duel.me];
+          const sorted = sortDuoRankings(list);
+          const bothFinished = !duel.opp || (duel.me.finished && duel.opp.finished);
+
+          if (dom.duelWinnerTitle && dom.duelWinnerSub) {
+            if (!bothFinished) {
+              dom.duelWinnerTitle.textContent = 'Bạn đã về đích! Đang chờ đối thủ hoàn thành…';
+              dom.duelWinnerSub.textContent = `Tiến độ đối thủ: ${duel.opp.doneCount}/${duel.opp.totalCount || duel.words.length} · Bảng xếp hạng cập nhật trực tiếp`;
+            } else {
+              const winner = sorted[0];
+              const isMeWinner = winner === duel.me;
+              dom.duelWinnerTitle.textContent = isMeWinner
+                ? `Chiến thắng! ${winner.name} về nhất`
+                : `${winner.name} giành chiến thắng!`;
+              dom.duelWinnerSub.textContent =
+                'Xếp hạng theo: Hoàn thành trước → Độ chính xác → Thời gian ngắn hơn';
+            }
+          }
+
+          if (dom.duelSummaryList) {
+            dom.duelSummaryList.innerHTML = sorted
+              .map((p, idx) => buildLeaderboardRowHtml(p, idx, p === duel.me, true))
+              .join('');
+          }
+        }
+
+        function openDuelSummaryModal() {
+          duel.phase = 'summary';
+          renderDuelSummaryModal();
+          if (dom.duelSummaryModal) {
+            dom.duelSummaryModal.classList.add('open');
+            dom.duelSummaryModal.setAttribute('aria-hidden', 'false');
+          }
+        }
+
+        function closeDuelSummaryModal() {
+          if (dom.duelSummaryModal) {
+            dom.duelSummaryModal.classList.remove('open');
+            dom.duelSummaryModal.setAttribute('aria-hidden', 'true');
+          }
+        }
+
+        function launchMatchNow() {
+          duel.phase = 'playing';
+          duel.matchStartMs = performance.now();
+          finishOrderCounter = 0;
+
+          const total = duel.words.length;
+          [duel.me, duel.opp].forEach((p) => {
+            if (!p) return;
+            p.doneCount = 0;
+            p.correctCount = 0;
+            p.totalCount = total;
+            p.mistakes = 0;
+            p.accuracy = 100;
+            p.elapsedMs = 0;
+            p.finished = false;
+            p.finishedOrder = 0;
+          });
+
+          if (liveClockTimer) clearInterval(liveClockTimer);
+          liveClockTimer = setInterval(() => {
+            if (duel.phase === 'playing') renderLiveLeaderboard();
+          }, 1000);
+
+          const activeFromEl = !dom.screenPractice.classList.contains('hidden')
+            ? dom.screenPractice
+            : !dom.screenTyping.classList.contains('hidden')
+            ? dom.screenTyping
+            : !dom.screenMap.classList.contains('hidden')
+            ? dom.screenMap
+            : dom.screenSetup;
+
+          const mode = getActiveMode();
+          const title = `对决 · ${duel.config ? duel.config.sourceLabel : 'HSK'}`;
+          mountLiveBarForMode(mode);
+
+          if (mode === 'typing') {
+            TypingEngine.start(duel.words, {
+              fromEl: activeFromEl,
+              title,
+              sourceMode: 'duel',
+            });
+          } else {
+            startWritingWithQueue(duel.words, {
+              fromEl: activeFromEl,
+              title,
+              sealChar: '决',
+              sourceMode: 'duel',
+              duelStartStage: 3,
+            });
+          }
+
+          broadcastProgress();
+        }
+
+        function runCountdownAndLaunch() {
+          if (duel.phase === 'countdown' || duel.phase === 'playing') return;
+          duel.phase = 'countdown';
+          closeLobbyModal(false);
+          closeDuelSummaryModal();
+
+          const steps = ['3', '2', '1', '开战!'];
+          let idx = 0;
+          if (dom.duelCountdownOverlay) dom.duelCountdownOverlay.classList.remove('hidden');
+
+          const showStep = () => {
+            if (duel.phase !== 'countdown') return;
+            const val = steps[idx];
+            if (dom.duelCountdownNum) {
+              dom.duelCountdownNum.textContent = val;
+              dom.duelCountdownNum.style.animation = 'none';
+              void dom.duelCountdownNum.offsetWidth;
+              dom.duelCountdownNum.style.animation = '';
+            }
+            if (dom.duelCountdownSub) {
+              const modeLabel = getActiveMode() === 'typing' ? 'Gõ phím IME' : 'Viết tay';
+              dom.duelCountdownSub.textContent =
+                idx < 3
+                  ? `${modeLabel} · ${duel.words.length} từ · Chuẩn bị!`
+                  : 'Bắt đầu!';
+            }
+            if (idx < 3) SoundFX.playCharComplete();
+            else SoundFX.playWordSuccess();
+
+            idx += 1;
+            if (idx < steps.length) {
+              countdownTimer = setTimeout(showStep, 820);
+            } else {
+              countdownTimer = setTimeout(() => {
+                if (dom.duelCountdownOverlay) dom.duelCountdownOverlay.classList.add('hidden');
+                launchMatchNow();
+              }, 460);
+            }
+          };
+          showStep();
+        }
+
+        function checkBothReady() {
+          if (duel.role !== 'host' || duel.phase !== 'lobby') return;
+          if (duel.me && duel.me.ready && duel.opp && duel.opp.ready && duel.words.length > 0) {
+            sendMsg({
+              type: 'start_countdown',
+              config: duel.config,
+              words: duel.words,
+            });
+            runCountdownAndLaunch();
+          }
+        }
+
+        function handleIncomingMessage(msg, via) {
+          if (!msg || typeof msg !== 'object' || msg.senderId === SENDER_ID) return;
+          if (!transport && via) transport = via;
+
+          switch (msg.type) {
+            case 'hello': {
+              if (duel.role !== 'host') return;
+              duel.opp = createPlayerObj(msg.name || 'Kỳ thủ 2', msg.socialCredits || 0);
+              duel.opp.totalCount = duel.words.length;
+              setRoomStatus(`Đã kết nối với ${duel.opp.name}! Cả 2 cùng bấm Sẵn sàng để bắt đầu.`, 'ok');
+              sendMsg({
+                type: 'room_sync',
+                host: {
+                  name: duel.me.name,
+                  socialCredits: duel.me.socialCredits,
+                  ready: duel.me.ready,
+                },
+                config: duel.config,
+                words: duel.words,
+              });
+              renderReadyRoom();
+              break;
+            }
+            case 'room_sync': {
+              if (duel.role !== 'guest') return;
+              if (joinTimeout) { clearTimeout(joinTimeout); joinTimeout = null; }
+              duel.config = msg.config || duel.config;
+              duel.words = Array.isArray(msg.words) ? msg.words : [];
+              duel.opp = createPlayerObj(msg.host?.name || 'Chủ phòng', msg.host?.socialCredits || 0);
+              duel.opp.ready = Boolean(msg.host?.ready);
+              duel.opp.totalCount = duel.words.length;
+              if (duel.me) duel.me.totalCount = duel.words.length;
+              duel.phase = 'lobby';
+              showReadyRoomView();
+              setRoomStatus(`Đã vào phòng ${duel.roomCode}! Bấm Sẵn sàng để bắt đầu.`, 'ok');
+              renderReadyRoom();
+              break;
+            }
+            case 'ready': {
+              if (!duel.opp) {
+                duel.opp = createPlayerObj(msg.name || 'Đối thủ', msg.socialCredits || 0);
+              }
+              duel.opp.ready = Boolean(msg.ready);
+              if (msg.name) duel.opp.name = msg.name;
+              if (typeof msg.socialCredits === 'number') duel.opp.socialCredits = msg.socialCredits;
+              renderReadyRoom();
+              checkBothReady();
+              break;
+            }
+            case 'start_countdown': {
+              if (msg.config) duel.config = msg.config;
+              if (Array.isArray(msg.words) && msg.words.length > 0) duel.words = msg.words;
+              runCountdownAndLaunch();
+              break;
+            }
+            case 'progress': {
+              const p = msg.payload || {};
+              if (!duel.opp) duel.opp = createPlayerObj(p.name || 'Đối thủ', p.socialCredits || 0);
+              if (p.name) duel.opp.name = p.name;
+              duel.opp.doneCount = Math.max(0, Number(p.doneCount) || 0);
+              duel.opp.totalCount = Math.max(1, Number(p.totalCount) || duel.words.length || 1);
+              duel.opp.mistakes = Math.max(0, Number(p.mistakes) || 0);
+              duel.opp.accuracy = Math.max(0, Math.min(100, Number(p.accuracy ?? 100)));
+              duel.opp.elapsedMs = Math.max(0, Number(p.elapsedMs) || 0);
+              duel.opp.socialCredits = Math.max(0, Number(p.socialCredits) || 0);
+              if (p.finished && !duel.opp.finished) {
+                duel.opp.finished = true;
+                duel.opp.finishedOrder = ++finishOrderCounter;
+              }
+              renderLiveLeaderboard();
+              break;
+            }
+            case 'rematch_req': {
+              enterRematchLobby(false);
+              break;
+            }
+            case 'leave': {
+              if (duel.opp) duel.opp.connected = false;
+              setRoomStatus('Đối thủ đã rời phòng đấu.', 'err');
+              if (duel.phase === 'lobby') {
+                duel.opp = null;
+                if (duel.me) duel.me.ready = false;
+                renderReadyRoom();
+              } else if (duel.phase === 'summary') {
+                if (dom.duelWinnerSub) dom.duelWinnerSub.textContent = 'Đối thủ đã rời phòng.';
+              }
+              break;
+            }
+          }
+        }
+
+        function attachPeerConn(c) {
+          conn = c;
+          c.on('open', () => {
+            transport = 'peer';
+            if (duel.role === 'guest') {
+              sendMsg({
+                type: 'hello',
+                name: duel.me.name,
+                socialCredits: duel.me.socialCredits,
+              });
+            }
+          });
+          c.on('data', (data) => handleIncomingMessage(data, 'peer'));
+          c.on('close', () => {
+            if (transport === 'peer') {
+              handleIncomingMessage({ senderId: 'sys', type: 'leave' }, 'peer');
+            }
+          });
+        }
+
+        function openBroadcastChannel(code) {
+          if (typeof BroadcastChannel === 'undefined') return;
+          try {
+            bc = new BroadcastChannel(`moyun_duel_${code}`);
+            bc.onmessage = (ev) => handleIncomingMessage(ev.data, 'bc');
+          } catch (_) {
+            bc = null;
+          }
+        }
+
+        function showReadyRoomView() {
+          if (dom.duelSetupView) dom.duelSetupView.classList.add('hidden');
+          if (dom.duelRoomView) dom.duelRoomView.classList.remove('hidden');
+          renderReadyRoom();
+        }
+
+        function showSetupView() {
+          if (dom.duelRoomView) dom.duelRoomView.classList.add('hidden');
+          if (dom.duelSetupView) dom.duelSetupView.classList.remove('hidden');
+          setSetupFeedback('');
+        }
+
+        function createRoom() {
+          const { words, sourceLabel } = buildHostWordBatch();
+          if (words.length === 0) {
+            setSetupFeedback('Chưa có từ vựng trong nguồn này. Hãy đợi từ điển tải xong hoặc chọn cấp HSK khác.', 'err');
+            return;
+          }
+
+          teardownTransports();
+          const hostName = (dom.duelHostName ? dom.duelHostName.value.trim() : '') || state.userProfile.name || 'Chủ phòng';
+          if (dom.duelHostName && !state.userProfile.name && hostName !== 'Chủ phòng') {
+            state.userProfile.name = hostName;
+            UserProfile.save();
+            UserProfile.render();
+          }
+
+          duel.role = 'host';
+          duel.roomCode = generateRoomCode();
+          duel.words = words;
+          duel.config = {
+            mode: duel.selectedMode,
+            sourceLabel,
+            totalCount: words.length,
+          };
+          duel.me = createPlayerObj(hostName, state.userProfile.socialCredits);
+          duel.me.totalCount = words.length;
+          duel.opp = null;
+          duel.phase = 'lobby';
+
+          openBroadcastChannel(duel.roomCode);
+
+          if (typeof window.Peer === 'function') {
+            try {
+              const peerId = `moyun-duel-${duel.roomCode.toLowerCase()}`;
+              peer = new window.Peer(peerId);
+              peer.on('open', () => {
+                if (duel.phase === 'lobby' && !duel.opp) {
+                  setRoomStatus('Phòng đã mở (WebRTC + Tab cục bộ). Gửi mã phòng cho đối thủ để bắt đầu!', 'ok');
+                }
+              });
+              peer.on('connection', (incomingConn) => {
+                attachPeerConn(incomingConn);
+              });
+              peer.on('error', () => {
+                if (duel.phase === 'lobby' && !duel.opp) {
+                  setRoomStatus('Đang dùng chế độ phòng cục bộ cùng trình duyệt (BroadcastChannel). Mở tab thứ 2 để đấu ngay!');
+                }
+              });
+            } catch (_) {}
+          }
+
+          showReadyRoomView();
+          setRoomStatus('Đang chờ đối thủ nhập mã phòng để kết nối…');
+        }
+
+        function joinRoom() {
+          const code = normalizeRoomCode(dom.duelJoinCode ? dom.duelJoinCode.value : '');
+          if (!code || code.length < 4) {
+            setSetupFeedback('Vui lòng nhập mã phòng hợp lệ (VD: MOYUN-4X9).', 'err');
+            if (dom.duelJoinCode) dom.duelJoinCode.focus();
+            return;
+          }
+
+          teardownTransports();
+          const guestName = (dom.duelGuestName ? dom.duelGuestName.value.trim() : '') || state.userProfile.name || 'Khách';
+          if (dom.duelGuestName && !state.userProfile.name && guestName !== 'Khách') {
+            state.userProfile.name = guestName;
+            UserProfile.save();
+            UserProfile.render();
+          }
+
+          duel.role = 'guest';
+          duel.roomCode = code;
+          duel.words = [];
+          duel.config = null;
+          duel.me = createPlayerObj(guestName, state.userProfile.socialCredits);
+          duel.opp = null;
+          duel.phase = 'lobby';
+
+          setSetupFeedback(`Đang kết nối tới phòng ${code}…`);
+          openBroadcastChannel(code);
+
+          // Instant same-browser 2-tab handshake via BroadcastChannel
+          if (bc) {
+            try {
+              bc.postMessage({
+                senderId: SENDER_ID,
+                type: 'hello',
+                name: duel.me.name,
+                socialCredits: duel.me.socialCredits,
+              });
+            } catch (_) {}
+          }
+
+          // Cross-device WebRTC handshake via PeerJS
+          if (typeof window.Peer === 'function') {
+            try {
+              peer = new window.Peer();
+              peer.on('open', () => {
+                if (transport === 'bc') return; // Already connected instantly via BroadcastChannel
+                const targetId = `moyun-duel-${code.toLowerCase()}`;
+                const c = peer.connect(targetId, { reliable: true });
+                attachPeerConn(c);
+              });
+              peer.on('error', () => {
+                if (!transport) {
+                  setSetupFeedback('Không kết nối được qua PeerJS. Nếu thử trên cùng máy, hãy đảm bảo chủ phòng đang mở ở tab khác.', 'err');
+                }
+              });
+            } catch (_) {}
+          }
+
+          joinTimeout = setTimeout(() => {
+            if (!duel.opp) {
+              setSetupFeedback(`Chưa tìm thấy phòng ${code}. Kiểm tra lại mã phòng hoặc bảo chủ phòng giữ cửa sổ mở.`, 'err');
+            }
+          }, 8000);
+        }
+
+        function toggleReady() {
+          if (!duel.me || !duel.opp) return;
+          duel.me.ready = !duel.me.ready;
+          duel.me.socialCredits = state.userProfile.socialCredits;
+          sendMsg({
+            type: 'ready',
+            ready: duel.me.ready,
+            name: duel.me.name,
+            socialCredits: duel.me.socialCredits,
+          });
+          renderReadyRoom();
+          checkBothReady();
+        }
+
+        function enterRematchLobby(isInitiator = true) {
+          closeDuelSummaryModal();
+          if (liveClockTimer) { clearInterval(liveClockTimer); liveClockTimer = null; }
+          if (dom.duelLiveBar) dom.duelLiveBar.classList.add('hidden');
+          duel.phase = 'lobby';
+          if (duel.me) duel.me.ready = false;
+          if (duel.opp) duel.opp.ready = false;
+
+          if (isInitiator) {
+            sendMsg({ type: 'rematch_req' });
+          }
+
+          if (duel.role === 'host') {
+            const { words, sourceLabel } = buildHostWordBatch();
+            if (words.length > 0) {
+              duel.words = words;
+              duel.config = { mode: duel.selectedMode, sourceLabel, totalCount: words.length };
+            }
+            sendMsg({
+              type: 'room_sync',
+              host: {
+                name: duel.me.name,
+                socialCredits: state.userProfile.socialCredits,
+                ready: false,
+              },
+              config: duel.config,
+              words: duel.words,
+            });
+          }
+
+          openLobbyModal(true);
+          setRoomStatus('Sẵn sàng cho ván mới! Cả 2 bấm Sẵn sàng để bắt đầu.', 'ok');
+          renderReadyRoom();
+        }
+
+        function leaveRoom(returnHome = true) {
+          if (duel.phase !== 'idle') {
+            sendMsg({ type: 'leave' });
+          }
+          teardownTransports();
+          closeDuelSummaryModal();
+          closeLobbyModal(false);
+          if (dom.duelCountdownOverlay) dom.duelCountdownOverlay.classList.add('hidden');
+          if (dom.duelLiveBar) dom.duelLiveBar.classList.add('hidden');
+          if (dom.practiceStageStepper) dom.practiceStageStepper.classList.remove('hidden');
+
+          duel.phase = 'idle';
+          duel.roomCode = '';
+          duel.words = [];
+          duel.config = null;
+          duel.me = null;
+          duel.opp = null;
+
+          if (returnHome && (dom.screenPractice && !dom.screenPractice.classList.contains('hidden') || dom.screenTyping && !dom.screenTyping.classList.contains('hidden'))) {
+            returnToSetup();
+          }
+        }
+
+        function openLobbyModal(stayInRoom = false) {
+          if (!dom.duelModal) return;
+          const savedName = state.userProfile.name || '';
+          if (dom.duelHostName && !dom.duelHostName.value) dom.duelHostName.value = savedName;
+          if (dom.duelGuestName && !dom.duelGuestName.value) dom.duelGuestName.value = savedName;
+
+          const hasMapWords = state.extractedWords && state.extractedWords.size > 0;
+          if (dom.btnDuelSrcMap) {
+            dom.btnDuelSrcMap.disabled = !hasMapWords;
+            dom.btnDuelSrcMap.title = hasMapWords
+              ? `Dùng ${state.selectedWords.size || state.extractedWords.size} từ ở Màn 2`
+              : 'Hãy phân tích một bài hát hoặc văn bản trước để dùng nguồn Màn 2';
+            if (!hasMapWords && duel.selectedSrc === 'map') {
+              duel.selectedSrc = 'hsk1';
+              dom.duelSrcBtns.forEach((b) => b.classList.toggle('active', b.dataset.duelSrc === 'hsk1'));
+            }
+          }
+          populateStagePicker();
+
+          if (stayInRoom && duel.roomCode) {
+            showReadyRoomView();
+          } else if (duel.phase === 'lobby' && duel.roomCode) {
+            showReadyRoomView();
+          } else {
+            showSetupView();
+          }
+
+          dom.duelModal.classList.add('open');
+          dom.duelModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLobbyModal(resetIfWaiting = false) {
+          if (dom.duelModal) {
+            dom.duelModal.classList.remove('open');
+            dom.duelModal.setAttribute('aria-hidden', 'true');
+          }
+          if (resetIfWaiting && duel.phase === 'lobby') {
+            leaveRoom(false);
+          }
+        }
+
+        function recordWordDone(doneCount, mistakesCount, accuracyPct) {
+          if (!isPlaying() || !duel.me) return;
+          duel.me.doneCount = Math.min(duel.me.totalCount || duel.words.length, Math.max(0, Number(doneCount) || 0));
+          duel.me.mistakes = Math.max(0, Number(mistakesCount) || 0);
+          duel.me.accuracy = Math.max(0, Math.min(100, Math.round(Number(accuracyPct ?? 100))));
+          broadcastProgress();
+        }
+
+        function recordMistake(mistakesCount, accuracyPct) {
+          if (!isPlaying() || !duel.me) return;
+          duel.me.mistakes = Math.max(0, Number(mistakesCount) || 0);
+          duel.me.accuracy = Math.max(0, Math.min(100, Math.round(Number(accuracyPct ?? 100))));
+          broadcastProgress();
+        }
+
+        function recordMatchFinished(doneCount, mistakesCount, accuracyPct) {
+          if (!isPlaying() || !duel.me) return;
+          duel.me.doneCount = Math.min(duel.me.totalCount || duel.words.length, Math.max(0, Number(doneCount) || 0));
+          duel.me.mistakes = Math.max(0, Number(mistakesCount) || 0);
+          duel.me.accuracy = Math.max(0, Math.min(100, Math.round(Number(accuracyPct ?? 100))));
+          duel.me.elapsedMs = Math.max(0, performance.now() - duel.matchStartMs);
+          if (!duel.me.finished) {
+            duel.me.finished = true;
+            duel.me.finishedOrder = ++finishOrderCounter;
+          }
+          broadcastProgress();
+          openDuelSummaryModal();
+        }
+
+        function syncCreditsNow() {
+          if (duel.me) {
+            duel.me.socialCredits = state.userProfile.socialCredits;
+            if (isPlaying() || duel.phase === 'summary') broadcastProgress();
+            else if (duel.phase === 'lobby') renderReadyRoom();
+          }
+        }
+
+        function initEvents() {
+          if (dom.btnOpenDuel) dom.btnOpenDuel.addEventListener('click', () => openLobbyModal(false));
+          if (dom.btnDuelClose) dom.btnDuelClose.addEventListener('click', () => closeLobbyModal(false));
+          if (dom.duelModal) {
+            dom.duelModal.addEventListener('click', (e) => {
+              if (e.target === dom.duelModal) closeLobbyModal(false);
+            });
+          }
+
+          if (dom.btnDuelTabHost) {
+            dom.btnDuelTabHost.addEventListener('click', () => {
+              duel.hostTab = 'host';
+              dom.btnDuelTabHost.classList.add('active');
+              dom.btnDuelTabHost.setAttribute('aria-selected', 'true');
+              dom.btnDuelTabGuest.classList.remove('active');
+              dom.btnDuelTabGuest.setAttribute('aria-selected', 'false');
+              dom.duelHostPane.classList.remove('hidden');
+              dom.duelGuestPane.classList.add('hidden');
+              setSetupFeedback('');
+            });
+          }
+
+          if (dom.btnDuelTabGuest) {
+            dom.btnDuelTabGuest.addEventListener('click', () => {
+              duel.hostTab = 'guest';
+              dom.btnDuelTabGuest.classList.add('active');
+              dom.btnDuelTabGuest.setAttribute('aria-selected', 'true');
+              dom.btnDuelTabHost.classList.remove('active');
+              dom.btnDuelTabHost.setAttribute('aria-selected', 'false');
+              dom.duelGuestPane.classList.remove('hidden');
+              dom.duelHostPane.classList.add('hidden');
+              setSetupFeedback('');
+            });
+          }
+
+          dom.duelModeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              duel.selectedMode = btn.dataset.duelMode === 'typing' ? 'typing' : 'write';
+              dom.duelModeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            });
+          });
+
+          dom.duelSrcBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (btn.disabled) return;
+              duel.selectedSrc = btn.dataset.duelSrc || 'hsk1';
+              duel.selectedStageVal = 'random';
+              dom.duelSrcBtns.forEach((b) => b.classList.toggle('active', b === btn));
+              populateStagePicker();
+            });
+          });
+
+          if (dom.duelStageSelect) {
+            dom.duelStageSelect.addEventListener('change', () => {
+              duel.selectedStageVal = dom.duelStageSelect.value || 'random';
+            });
+          }
+
+          dom.duelCountBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              duel.selectedCount = btn.dataset.duelCount || '10';
+              dom.duelCountBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            });
+          });
+
+          if (dom.btnDuelCreate) dom.btnDuelCreate.addEventListener('click', createRoom);
+          if (dom.btnDuelJoin) dom.btnDuelJoin.addEventListener('click', joinRoom);
+          if (dom.duelJoinCode) {
+            dom.duelJoinCode.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                joinRoom();
+              }
+            });
+          }
+
+          if (dom.btnDuelCopyCode) {
+            dom.btnDuelCopyCode.addEventListener('click', async () => {
+              if (!duel.roomCode) return;
+              try {
+                await navigator.clipboard.writeText(duel.roomCode);
+                setRoomStatus(`Đã chép mã phòng ${duel.roomCode}! Gửi cho bạn bè hoặc mở tab thứ 2.`, 'ok');
+              } catch (_) {
+                setRoomStatus(`Mã phòng của bạn: ${duel.roomCode}`);
+              }
+            });
+          }
+
+          if (dom.btnDuelReady) dom.btnDuelReady.addEventListener('click', toggleReady);
+          if (dom.btnDuelLeave) dom.btnDuelLeave.addEventListener('click', () => leaveRoom(false));
+          if (dom.btnDuelRematch) dom.btnDuelRematch.addEventListener('click', () => enterRematchLobby(true));
+          if (dom.btnDuelExit) dom.btnDuelExit.addEventListener('click', () => leaveRoom(true));
+        }
+
+        return {
+          initEvents,
+          openLobbyModal,
+          closeLobbyModal,
+          isActive,
+          isPlaying,
+          recordWordDone,
+          recordMistake,
+          recordMatchFinished,
+          syncCreditsNow,
+          leaveRoom,
+        };
+      })();
+
+      // ============================================================
       // 4. SCREEN 2: READ-ONLY PRACTICE COUNT, QUICK-SELECT, SONG+ARTICLE RUBY PINYIN & TRANSLATION BOX
       // ============================================================
       function getWordPracticeCount(word) {
@@ -14051,10 +15915,11 @@
         return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
       }
 
-      // Auto-incremented ONLY upon completing Stage 3 Handwriting or Typing word (no manual +/- edits)
+      // Auto-incremented ONLY upon completing Stage 3 Handwriting or Typing word (+10 SC new word, +1 SC review)
       function incrementWordPracticeCount(word, levelHint = 0) {
         if (!word) return 0;
-        const nextCount = getWordPracticeCount(word) + 1;
+        const prevCount = getWordPracticeCount(word);
+        const nextCount = prevCount + 1;
         const lv = Number(levelHint || state.practiceMap[word]?.level || state.dictMap.get(word)?.level || 1);
         state.practiceMap[word] = {
           count: nextCount,
@@ -14062,7 +15927,8 @@
           updatedAt: Date.now(),
         };
         persistPracticeProgress();
-        UserProfile.awardCredits(10);
+        const creditDelta = prevCount === 0 ? 10 : 1;
+        UserProfile.awardCredits(creditDelta);
         return nextCount;
       }
 
@@ -15160,6 +17026,13 @@
         stopTts();
         showStageBanner(`已跳过「${item.word}」`, 'Đã bỏ qua từ này (không cộng lượt luyện)', 2000);
 
+        if (DuelEngine.isPlaying()) {
+          state.totalStrokesMistakes += 1;
+          const totalAtt = state.totalStrokesCorrect + state.totalStrokesMistakes;
+          const acc = totalAtt > 0 ? Math.round((state.totalStrokesCorrect / totalAtt) * 100) : 0;
+          DuelEngine.recordWordDone(state.wordIdx + 1, state.totalStrokesMistakes, acc);
+        }
+
         const isLastWordInStage = state.wordIdx >= state.practiceQueue.length - 1;
         if (!isLastWordInStage) {
           state.wordIdx += 1;
@@ -15214,6 +17087,11 @@
               state.charMistakesOnCurrentWord += 1;
               state.charMistakesOnCurrentChar += 1;
               updateStage3MistakeUI();
+              if (DuelEngine.isPlaying()) {
+                const totalAtt = state.totalStrokesCorrect + state.totalStrokesMistakes;
+                const acc = totalAtt > 0 ? Math.round((state.totalStrokesCorrect / totalAtt) * 100) : 100;
+                DuelEngine.recordMistake(state.totalStrokesMistakes, acc);
+              }
             }
           },
           onCorrectStroke() {
@@ -15263,6 +17141,11 @@
           // Auto-increment practice count (+1) upon completing Stage 3 of this word
           state.stage3CompletedWords.push(item);
           incrementWordPracticeCount(item.word, item.level);
+          if (DuelEngine.isPlaying()) {
+            const totalAtt = state.totalStrokesCorrect + state.totalStrokesMistakes;
+            const acc = totalAtt > 0 ? Math.round((state.totalStrokesCorrect / totalAtt) * 100) : 100;
+            DuelEngine.recordWordDone(state.wordIdx + 1, state.totalStrokesMistakes, acc);
+          }
         }
 
         const isLastWordInStage = state.wordIdx >= state.practiceQueue.length - 1;
@@ -15533,13 +17416,19 @@
         });
 
         SoundFX.playWordSuccess();
+        if (DuelEngine.isPlaying()) {
+          DuelEngine.recordMatchFinished(state.practiceQueue.length, state.totalStrokesMistakes, acc);
+        }
       }
 
       function updatePracticeBackButtonLabels() {
         const src = state.practiceSource || { sourceMode: 'lyrics', roadmapStageIdx: null };
         let zh = '返回文本';
         let vi = 'Bản đồ từ';
-        if (src.sourceMode === 'roadmap') {
+        if (src.sourceMode === 'duel') {
+          zh = '退出对决';
+          vi = 'Rời phòng';
+        } else if (src.sourceMode === 'roadmap') {
           if (src.roadmapStageIdx !== null && src.roadmapStageIdx !== undefined) {
             zh = '返回关卡';
             vi = 'Quay về ải';
@@ -15569,6 +17458,7 @@
       function startWritingWithQueue(queue, opts = {}) {
         if (!queue || queue.length === 0) return;
 
+        const isDuel = opts.sourceMode === 'duel';
         state.practiceQueue = queue;
         state.practiceSource = {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
@@ -15577,11 +17467,18 @@
           wasStageClearedBefore: Boolean(opts.wasStageClearedBefore),
         };
         state.stage3CompletedWords = [];
-        state.stage = 1;
+        state.stage = opts.duelStartStage ? Number(opts.duelStartStage) : 1;
         state.wordIdx = 0;
         state.charIdx = 0;
         state.totalStrokesCorrect = 0;
         state.totalStrokesMistakes = 0;
+
+        if (dom.practiceStageStepper) {
+          dom.practiceStageStepper.classList.toggle('hidden', isDuel);
+        }
+        if (!isDuel && dom.duelLiveBar) {
+          dom.duelLiveBar.classList.add('hidden');
+        }
 
         dom.practiceSeal.textContent = opts.sealChar || (state.mode === 'article' ? '文' : '墨');
         dom.practiceTitleDisplay.textContent = opts.title || state.currentTitle;
@@ -15596,6 +17493,7 @@
         MotionSystem.transitionScreens(fromEl, dom.screenPractice, () => {
           dom.screenSetup.classList.add('hidden');
           dom.screenMap.classList.add('hidden');
+          if (dom.screenTyping) dom.screenTyping.classList.add('hidden');
           dom.screenPractice.classList.remove('hidden');
           mountMiniPlayerToActiveScreen();
           window.scrollTo({ top: 0, behavior: 'auto' });
@@ -16089,6 +17987,12 @@
               dom.typingFeedback.className = 'typing-feedback ok';
             }
 
+            if (DuelEngine.isPlaying()) {
+              const mistakes = Math.max(0, state.typingAttempts - state.typingCorrect);
+              const acc = state.typingAttempts > 0 ? Math.min(100, Math.round((state.typingCorrect / state.typingAttempts) * 100)) : 100;
+              DuelEngine.recordWordDone(state.typingIdx + 1, mistakes, acc);
+            }
+
             // Auto-TTS right inside the user submit event stack for iOS/Android compatibility
             speakChinese(item.word, dom.btnTypingTts, { silentFail: true });
 
@@ -16103,6 +18007,11 @@
             if (dom.typingFeedback) {
               dom.typingFeedback.textContent = 'Chưa đúng, thử lại nhé';
               dom.typingFeedback.className = 'typing-feedback err';
+            }
+            if (DuelEngine.isPlaying()) {
+              const mistakes = Math.max(0, state.typingAttempts - state.typingCorrect);
+              const acc = state.typingAttempts > 0 ? Math.min(100, Math.round((state.typingCorrect / state.typingAttempts) * 100)) : 100;
+              DuelEngine.recordMistake(mistakes, acc);
             }
             dom.typingHanziInput.focus();
             dom.typingHanziInput.select();
@@ -16145,6 +18054,12 @@
             dom.typingFeedback.textContent = `Đã bỏ qua「${item.word}」(không cộng lượt luyện)`;
             dom.typingFeedback.className = 'typing-feedback';
           }
+          if (DuelEngine.isPlaying()) {
+            state.typingAttempts += 1;
+            const mistakes = Math.max(0, state.typingAttempts - state.typingCorrect);
+            const acc = state.typingAttempts > 0 ? Math.min(100, Math.round((state.typingCorrect / state.typingAttempts) * 100)) : 0;
+            DuelEngine.recordWordDone(state.typingIdx + 1, mistakes, acc);
+          }
           clearTimers();
           state.typingAutoNextTimer = setTimeout(() => {
             advanceNext();
@@ -16186,11 +18101,19 @@
             });
           }
           SoundFX.playWordSuccess();
+          if (DuelEngine.isPlaying()) {
+            const mistakes = Math.max(0, state.typingAttempts - state.typingCorrect);
+            DuelEngine.recordMatchFinished(state.typingQueue.length, mistakes, acc);
+          }
         }
 
         function exitToRoadmap(goOverview = false) {
           clearTimers();
           stopTts();
+          if (state.practiceSource && state.practiceSource.sourceMode === 'duel') {
+            DuelEngine.leaveRoom(true);
+            return;
+          }
           const src = state.practiceSource || { sourceMode: 'roadmap', roadmapLevel: state.roadmapLevel, roadmapStageIdx: null };
           state.roadmapLevel = src.roadmapLevel || state.roadmapLevel || 1;
           state.roadmapStageIdx = goOverview
@@ -16227,6 +18150,11 @@
           closeWordPopover();
           stopTts();
 
+          const isDuel = options.sourceMode === 'duel';
+          if (!isDuel && dom.duelLiveBar) {
+            dom.duelLiveBar.classList.add('hidden');
+          }
+
           state.typingQueue = queue;
           state.typingIdx = 0;
           state.typingCorrect = 0;
@@ -16239,6 +18167,15 @@
             wasStageClearedBefore: Boolean(options.wasStageClearedBefore),
           };
 
+          if (dom.btnTypingBack) {
+            const lbl = dom.btnTypingBack.querySelector('.bi-nowrap');
+            if (lbl) {
+              lbl.innerHTML = '';
+              lbl.appendChild(
+                makeBilingualFragment(isDuel ? '退出对决' : '返回关卡', isDuel ? 'Rời phòng' : 'Quay lại ải')
+              );
+            }
+          }
           if (dom.typingTitleDisplay) dom.typingTitleDisplay.textContent = options.title || `HSK ${state.roadmapLevel}`;
           if (dom.typingSummaryCard) dom.typingSummaryCard.classList.add('hidden');
           if (dom.typingStageShell) dom.typingStageShell.classList.remove('hidden');
@@ -16368,6 +18305,10 @@
         stopTts();
 
         const src = state.practiceSource || { sourceMode: 'lyrics', roadmapStageIdx: null };
+        if (src.sourceMode === 'duel') {
+          DuelEngine.leaveRoom(true);
+          return;
+        }
         if (src.sourceMode === 'roadmap') {
           state.roadmapLevel = src.roadmapLevel || state.roadmapLevel || 1;
           state.roadmapStageIdx =
@@ -16437,6 +18378,7 @@
         }
         RoadmapEngine.initEvents();
         TypingEngine.initEvents();
+        DuelEngine.initEvents();
 
         // Live content counter
         dom.contentInput.addEventListener('input', updateContentCounter);
@@ -16813,7 +18755,8 @@
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
+            if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
+            else if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
             else if (dom.progressModal.classList.contains('open')) closeProgressModal();
             else if (dom.wordPopover.classList.contains('open')) closeWordPopover();
           }
@@ -16821,6 +18764,7 @@
 
         window.addEventListener('beforeunload', () => {
           stopTts();
+          DuelEngine.leaveRoom(false);
           state.playlist.forEach((tr) => {
             if (tr.url) URL.revokeObjectURL(tr.url);
           });
