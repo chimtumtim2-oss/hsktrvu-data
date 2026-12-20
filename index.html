@@ -31,6 +31,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
@@ -7206,6 +7207,259 @@
     }
 
     /* ============================================================
+       SUPABASE GLOBAL LIVE LEADERBOARD (风云榜 · BẢNG XẾP HẠNG)
+    ============================================================ */
+    .lb-pill-btn {
+      border-color: rgba(197, 145, 44, 0.42);
+      background: rgba(197, 145, 44, 0.1);
+      color: #82550d;
+    }
+
+    .lb-pill-btn .zh-main {
+      color: #82550d;
+    }
+
+    .lb-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lb-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(45, 38, 30, 0.14);
+      background: rgba(45, 38, 30, 0.05);
+      color: var(--ink-muted);
+    }
+
+    .lb-live-pill.online {
+      border-color: rgba(35, 110, 86, 0.36);
+      background: rgba(35, 110, 86, 0.1);
+      color: var(--jade);
+    }
+
+    .lb-live-pill.offline {
+      border-color: rgba(181, 56, 42, 0.28);
+      background: rgba(181, 56, 42, 0.08);
+      color: var(--cinnabar);
+    }
+
+    .lb-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .lb-unnamed-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(197, 145, 44, 0.48);
+      background: rgba(255, 250, 236, 0.92);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--ink-body);
+      margin-bottom: 10px;
+    }
+
+    .lb-unnamed-banner.hidden {
+      display: none;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: min(56vh, 440px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 3px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 38, 30, 0.12);
+      background: rgba(255, 255, 255, 0.78);
+      transition: border-color var(--t-fast), background-color var(--t-fast);
+    }
+
+    .lb-row.rank-1 {
+      border-color: rgba(197, 145, 44, 0.56);
+      background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(252, 243, 214, 0.86));
+    }
+
+    .lb-row.rank-2 {
+      border-color: rgba(74, 112, 138, 0.36);
+      background: rgba(244, 248, 251, 0.9);
+    }
+
+    .lb-row.rank-3 {
+      border-color: rgba(168, 102, 58, 0.36);
+      background: rgba(253, 247, 241, 0.9);
+    }
+
+    .lb-row.is-self {
+      border-color: rgba(181, 56, 42, 0.56);
+      box-shadow: inset 3px 0 0 var(--cinnabar);
+    }
+
+    .lb-rank-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(45, 38, 30, 0.07);
+      color: var(--ink-body);
+    }
+
+    .lb-row.rank-1 .lb-rank-badge {
+      background: linear-gradient(135deg, #d8a43b, #b67a15);
+      color: #fffaf0;
+      box-shadow: 0 2px 6px rgba(182, 122, 21, 0.32);
+    }
+
+    .lb-row.rank-2 .lb-rank-badge {
+      background: linear-gradient(135deg, #6d8da4, #49677d);
+      color: #f8fbfe;
+    }
+
+    .lb-row.rank-3 .lb-rank-badge {
+      background: linear-gradient(135deg, #bf7a4b, #94542a);
+      color: #fff8f2;
+    }
+
+    .lb-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lb-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .lb-name {
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-self-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(181, 56, 42, 0.12);
+      color: var(--cinnabar);
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .lb-sub {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-score-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lb-score-val {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #a93226;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lb-time-ago {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .lb-empty {
+      padding: 24px 14px;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lb-pill-btn:hover {
+        background: rgba(197, 145, 44, 0.18);
+        border-color: rgba(182, 122, 21, 0.62);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .lb-unnamed-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .lb-row {
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 9px 10px;
+      }
+
+      .lb-rank-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 0.76rem;
+      }
+    }
+
+    /* ============================================================
        7. REDUCED MOTION ACCESSIBILITY GUARD
     ============================================================ */
     @media (prefers-reduced-motion: reduce) {
@@ -7593,6 +7847,20 @@
                   <circle cx="12" cy="8" r="4"></circle>
                 </svg>
                 <span id="profile-btn-label" class="profile-pill-text"><span class="profile-pill-name">Đặt tên</span><span>·</span><svg class="cn-flag-svg" width="16" height="11" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
+              </button>
+              <button type="button" id="btn-open-leaderboard" class="btn btn-pill-util lb-pill-btn magnetic-btn" title="Bảng xếp hạng trực tiếp (Supabase Live)">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <span class="bi-nowrap">
+                  <span class="zh-main">榜</span>
+                  <span class="vi-sub">Bảng xếp hạng</span>
+                </span>
               </button>
               <button type="button" id="btn-open-progress" class="btn btn-pill-util magnetic-btn">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -8937,13 +9205,61 @@
     </div>
   </div>
 
+  <!-- ============================================================
+       SUPABASE GLOBAL LIVE LEADERBOARD MODAL (风云榜)
+  ============================================================ -->
+  <div id="leaderboard-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 id="leaderboard-modal-title" class="modal-title bi-inline">
+          <span class="zh-main">风云榜</span>
+          <span class="vi-sub">Bảng xếp hạng trực tiếp</span>
+        </h2>
+        <div class="lb-head-actions">
+          <span id="lb-live-pill" class="lb-live-pill" title="Trạng thái kết nối Supabase Realtime">
+            <span class="lb-live-dot" aria-hidden="true"></span>
+            <span id="lb-live-text">Đang kết nối…</span>
+          </span>
+          <button type="button" id="btn-lb-refresh" class="modal-close-x" title="Làm mới bảng xếp hạng" aria-label="Làm mới bảng xếp hạng">
+            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+          <button type="button" id="btn-lb-close" class="modal-close-x" aria-label="Đóng">
+            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="lb-unnamed-banner" class="lb-unnamed-banner hidden">
+        <span>Đặt tên hiển thị trong Hồ sơ để điểm Social Credits của bạn xuất hiện trên Bảng xếp hạng.</span>
+        <button type="button" id="btn-lb-set-name" class="btn btn-primary" style="flex-shrink:0;padding:6px 12px;min-height:34px;">
+          <span class="bi-nowrap"><span class="zh-main">设名</span><span class="vi-sub">Đặt tên ngay</span></span>
+        </button>
+      </div>
+
+      <div id="lb-list" class="lb-list" aria-live="polite">
+        <div class="lb-empty">Đang tải bảng xếp hạng…</div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
 
       // ============================================================
-      // 1. CONSTANTS & EXTENSIBLE HSK 3.0 CONFIG (GITHUB STATIC CDN)
+      // 1. CONSTANTS & EXTENSIBLE HSK 3.0 CONFIG (GITHUB STATIC CDN + SUPABASE)
       // ============================================================
+      const SUPABASE_URL = 'https://dreszaxbinrxmswmbaow.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_LYbv5UyHeF3UqS14_TBuLw_n6S6sX4S';
+
       const HSK_CONFIG = {
         activeDatasetLevels: [1, 2, 3],
         cacheBust: '20261220-topics-v3',
@@ -9438,6 +9754,7 @@
         btnOpenDuel: document.getElementById('btn-open-duel'),
         btnOpenProfile: document.getElementById('btn-open-profile'),
         profileBtnLabel: document.getElementById('profile-btn-label'),
+        btnOpenLeaderboard: document.getElementById('btn-open-leaderboard'),
         btnOpenProgress: document.getElementById('btn-open-progress'),
         progressBtnLabel: document.getElementById('progress-btn-label'),
 
@@ -9450,6 +9767,16 @@
         profileNameInput: document.getElementById('profile-name-input'),
         btnProfileSave: document.getElementById('btn-profile-save'),
         profileFeedback: document.getElementById('profile-feedback'),
+
+        // Global Live Leaderboard (Supabase) DOM
+        leaderboardModal: document.getElementById('leaderboard-modal'),
+        btnLbClose: document.getElementById('btn-lb-close'),
+        btnLbRefresh: document.getElementById('btn-lb-refresh'),
+        lbLivePill: document.getElementById('lb-live-pill'),
+        lbLiveText: document.getElementById('lb-live-text'),
+        lbUnnamedBanner: document.getElementById('lb-unnamed-banner'),
+        btnLbSetName: document.getElementById('btn-lb-set-name'),
+        lbList: document.getElementById('lb-list'),
 
         // Duel Mode DOM
         practiceStageStepper: document.getElementById('practice-stage-stepper'),
@@ -14751,6 +15078,7 @@
           safeSetJson(STORAGE_KEYS.userProfile, {
             name: state.userProfile.name,
             socialCredits: state.userProfile.socialCredits,
+            duelWins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
           });
         }
 
@@ -14787,9 +15115,14 @@
           const savedV2 = safeGetJson(STORAGE_KEYS.userProfile, null);
           if (savedV2 && typeof savedV2 === 'object' && typeof savedV2.socialCredits === 'number' && Number.isFinite(savedV2.socialCredits)) {
             const name = typeof savedV2.name === 'string' ? savedV2.name.trim().slice(0, 32) : '';
+            const duelWins =
+              typeof savedV2.duelWins === 'number' && Number.isFinite(savedV2.duelWins)
+                ? Math.max(0, Math.floor(savedV2.duelWins))
+                : 0;
             state.userProfile = {
               name,
               socialCredits: Math.max(0, Math.floor(savedV2.socialCredits)),
+              duelWins,
             };
           } else {
             const carriedName =
@@ -14797,6 +15130,7 @@
             state.userProfile = {
               name: carriedName,
               socialCredits: 0,
+              duelWins: 0,
             };
             save();
           }
@@ -14832,6 +15166,17 @@
           if (typeof DuelEngine !== 'undefined' && DuelEngine.isActive && DuelEngine.isActive()) {
             DuelEngine.syncCreditsNow();
           }
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+            LiveLeaderboard.syncProfile();
+          }
+        }
+
+        function incrementDuelWins() {
+          state.userProfile.duelWins = Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)) + 1;
+          save();
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+            LiveLeaderboard.syncProfile();
+          }
         }
 
         function openModal() {
@@ -14865,15 +15210,341 @@
           state.userProfile.name = nextName;
           save();
           render();
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+            LiveLeaderboard.syncProfile();
+            LiveLeaderboard.syncUnnamedBanner();
+          }
           if (dom.profileFeedback) {
             setModalFeedback(
               dom.profileFeedback,
-              nextName ? `Đã lưu tên hiển thị “${nextName}”.` : 'Đã xóa tên hiển thị.'
+              nextName
+                ? `Đã lưu tên hiển thị “${nextName}” và đồng bộ lên Bảng xếp hạng.`
+                : 'Đã xóa tên hiển thị.'
             );
           }
         }
 
-        return { load, save, render, awardCredits, openModal, closeModal, saveNameFromInput };
+        return { load, save, render, awardCredits, incrementDuelWins, openModal, closeModal, saveNameFromInput };
+      })();
+
+      // ============================================================
+      // 3C-2. SUPABASE GLOBAL LIVE LEADERBOARD (public.leaderboard + Realtime)
+      // ============================================================
+      const LiveLeaderboard = (() => {
+        let client = null;
+        let realtimeChannel = null;
+        let rows = [];
+        let isLoaded = false;
+        let isSubscribed = false;
+        let timeRefreshTimer = null;
+
+        function getClient() {
+          if (client) return client;
+          if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            return null;
+          }
+          try {
+            client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            return client;
+          } catch (_) {
+            client = null;
+            return null;
+          }
+        }
+
+        function setLiveStatus(statusKind, text) {
+          if (!dom.lbLivePill || !dom.lbLiveText) return;
+          dom.lbLivePill.classList.remove('online', 'offline');
+          if (statusKind === 'online') dom.lbLivePill.classList.add('online');
+          else if (statusKind === 'offline') dom.lbLivePill.classList.add('offline');
+          dom.lbLiveText.textContent = text;
+        }
+
+        function getWordsLearnedCount() {
+          let count = 0;
+          Object.values(state.practiceMap || {}).forEach((rec) => {
+            const c = Number(rec?.count);
+            if (Number.isFinite(c) && c >= 1) count += 1;
+          });
+          return count;
+        }
+
+        function getSelfId() {
+          const name = String(state.userProfile.name || '').trim();
+          return name ? name.toLowerCase() : '';
+        }
+
+        function syncUnnamedBanner() {
+          if (!dom.lbUnnamedBanner) return;
+          const hasName = Boolean(getSelfId());
+          dom.lbUnnamedBanner.classList.toggle('hidden', hasName);
+        }
+
+        function formatRelativeTime(isoStr) {
+          if (!isoStr) return 'vừa xong';
+          const ts = Date.parse(isoStr);
+          if (!Number.isFinite(ts)) return 'vừa xong';
+          const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+          if (diffSec < 45) return 'vừa xong';
+          const diffMin = Math.floor(diffSec / 60);
+          if (diffMin < 60) return `${diffMin} phút trước`;
+          const diffHr = Math.floor(diffMin / 60);
+          if (diffHr < 24) return `${diffHr} giờ trước`;
+          const diffDay = Math.floor(diffHr / 24);
+          if (diffDay < 30) return `${diffDay} ngày trước`;
+          return new Date(ts).toLocaleDateString('vi-VN');
+        }
+
+        function sortRows() {
+          rows.sort((a, b) => {
+            const scDiff = (Number(b.social_credits) || 0) - (Number(a.social_credits) || 0);
+            if (scDiff !== 0) return scDiff;
+            const wDiff = (Number(b.words_learned) || 0) - (Number(a.words_learned) || 0);
+            if (wDiff !== 0) return wDiff;
+            const dDiff = (Number(b.duel_wins) || 0) - (Number(a.duel_wins) || 0);
+            if (dDiff !== 0) return dDiff;
+            return String(a.display_name || '').localeCompare(String(b.display_name || ''));
+          });
+        }
+
+        function renderList() {
+          if (!dom.lbList) return;
+          syncUnnamedBanner();
+          if (!rows.length) {
+            dom.lbList.innerHTML =
+              '<div class="lb-empty">Chưa có kỳ thủ nào trên bảng xếp hạng. Đặt tên và luyện ngay từ đầu tiên!</div>';
+            return;
+          }
+
+          sortRows();
+          const selfId = getSelfId();
+          dom.lbList.innerHTML = rows
+            .map((r, idx) => {
+              const rank = idx + 1;
+              const isSelf = Boolean(selfId && String(r.id || '').toLowerCase() === selfId);
+              const rankClass = rank === 1 ? ' rank-1' : rank === 2 ? ' rank-2' : rank === 3 ? ' rank-3' : '';
+              const sc = Math.max(0, Math.floor(Number(r.social_credits) || 0));
+              const words = Math.max(0, Math.floor(Number(r.words_learned) || 0));
+              const wins = Math.max(0, Math.floor(Number(r.duel_wins) || 0));
+              const ago = formatRelativeTime(r.updated_at);
+              return (
+                `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}">` +
+                `<span class="lb-rank-badge">#${rank}</span>` +
+                `<div class="lb-info">` +
+                `<div class="lb-name-line">` +
+                `<span class="lb-name">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
+                `</div>` +
+                `<div class="lb-sub">` +
+                `<span>${words.toLocaleString('vi-VN')} từ đã học</span>` +
+                `<span>·</span>` +
+                `<span>${wins} thắng 1v1</span>` +
+                `</div>` +
+                `</div>` +
+                `<div class="lb-score-col">` +
+                `<span class="lb-score-val">${cnFlagSvg(16, 11)}<span>${sc.toLocaleString('vi-VN')} SC</span></span>` +
+                `<span class="lb-time-ago">${escapeHtml(ago)}</span>` +
+                `</div>` +
+                `</div>`
+              );
+            })
+            .join('');
+        }
+
+        async function syncProfile() {
+          const displayName = String(state.userProfile.name || '').trim();
+          if (!displayName) return false;
+          const sb = getClient();
+          if (!sb) return false;
+
+          const payload = {
+            id: displayName.toLowerCase(),
+            display_name: displayName,
+            social_credits: Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0)),
+            words_learned: getWordsLearnedCount(),
+            duel_wins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
+            updated_at: new Date().toISOString(),
+          };
+
+          try {
+            const { error } = await sb.from('leaderboard').upsert(payload, { onConflict: 'id' });
+            if (!error) {
+              // Optimistically reflect own row locally too
+              const idx = rows.findIndex((r) => String(r.id || '').toLowerCase() === payload.id);
+              if (idx >= 0) rows[idx] = payload;
+              else rows.push(payload);
+              if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) {
+                renderList();
+              }
+              return true;
+            }
+          } catch (_) {}
+          return false;
+        }
+
+        async function fetchList() {
+          const sb = getClient();
+          if (!sb) {
+            setLiveStatus('offline', 'Offline');
+            if (!isLoaded && dom.lbList) {
+              dom.lbList.innerHTML =
+                '<div class="lb-empty">Chưa kết nối được Supabase (đang chạy chế độ ngoại tuyến với localStorage).</div>';
+            }
+            return;
+          }
+
+          if (!isLoaded && dom.lbList) {
+            dom.lbList.innerHTML = '<div class="lb-empty">Đang tải bảng xếp hạng…</div>';
+          }
+
+          try {
+            const { data, error } = await sb
+              .from('leaderboard')
+              .select('id, display_name, social_credits, words_learned, duel_wins, updated_at')
+              .order('social_credits', { ascending: false })
+              .limit(50);
+
+            if (error) throw error;
+            rows = Array.isArray(data) ? data : [];
+            isLoaded = true;
+            if (!isSubscribed) setLiveStatus('online', 'Đã đồng bộ');
+            renderList();
+          } catch (_) {
+            setLiveStatus('offline', 'Ngoại tuyến');
+            if (!isLoaded && dom.lbList) {
+              dom.lbList.innerHTML =
+                '<div class="lb-empty">Không thể tải bảng xếp hạng lúc này. Dữ liệu cá nhân vẫn được lưu an toàn trên máy.</div>';
+            }
+          }
+        }
+
+        function handleRealtimeChange(payload) {
+          if (!payload) return;
+          const evType = payload.eventType;
+          if (evType === 'DELETE') {
+            const oldId = payload.old && payload.old.id ? String(payload.old.id).toLowerCase() : '';
+            if (oldId) {
+              rows = rows.filter((r) => String(r.id || '').toLowerCase() !== oldId);
+            }
+          } else if (payload.new && payload.new.id) {
+            const rec = payload.new;
+            const recId = String(rec.id).toLowerCase();
+            const idx = rows.findIndex((r) => String(r.id || '').toLowerCase() === recId);
+            if (idx >= 0) rows[idx] = rec;
+            else rows.push(rec);
+          }
+          isLoaded = true;
+          if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) {
+            renderList();
+          }
+        }
+
+        function ensureRealtime() {
+          if (realtimeChannel) return;
+          const sb = getClient();
+          if (!sb || typeof sb.channel !== 'function') {
+            setLiveStatus('offline', 'Offline');
+            return;
+          }
+          try {
+            realtimeChannel = sb
+              .channel('moyun-leaderboard-live')
+              .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'leaderboard' },
+                handleRealtimeChange
+              )
+              .subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                  isSubscribed = true;
+                  setLiveStatus('online', 'LIVE');
+                } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+                  isSubscribed = false;
+                  setLiveStatus('offline', 'Ngoại tuyến');
+                }
+              });
+          } catch (_) {
+            setLiveStatus('offline', 'Offline');
+          }
+        }
+
+        function openModal() {
+          if (!dom.leaderboardModal) return;
+          syncUnnamedBanner();
+          dom.leaderboardModal.classList.add('open');
+          dom.leaderboardModal.setAttribute('aria-hidden', 'false');
+          ensureRealtime();
+          fetchList();
+          if (getSelfId()) syncProfile();
+          if (timeRefreshTimer) clearInterval(timeRefreshTimer);
+          timeRefreshTimer = setInterval(() => {
+            if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open') && rows.length > 0) {
+              renderList();
+            }
+          }, 30000);
+        }
+
+        function closeModal() {
+          if (!dom.leaderboardModal) return;
+          dom.leaderboardModal.classList.remove('open');
+          dom.leaderboardModal.setAttribute('aria-hidden', 'true');
+          if (timeRefreshTimer) {
+            clearInterval(timeRefreshTimer);
+            timeRefreshTimer = null;
+          }
+        }
+
+        function cleanup() {
+          if (timeRefreshTimer) {
+            clearInterval(timeRefreshTimer);
+            timeRefreshTimer = null;
+          }
+          if (realtimeChannel && client && typeof client.removeChannel === 'function') {
+            try { client.removeChannel(realtimeChannel); } catch (_) {}
+          }
+          realtimeChannel = null;
+          isSubscribed = false;
+        }
+
+        function init() {
+          if (dom.btnOpenLeaderboard) {
+            dom.btnOpenLeaderboard.addEventListener('click', openModal);
+          }
+          if (dom.btnLbClose) {
+            dom.btnLbClose.addEventListener('click', closeModal);
+          }
+          if (dom.btnLbRefresh) {
+            dom.btnLbRefresh.addEventListener('click', () => {
+              if (getSelfId()) syncProfile();
+              fetchList();
+            });
+          }
+          if (dom.btnLbSetName) {
+            dom.btnLbSetName.addEventListener('click', () => {
+              closeModal();
+              UserProfile.openModal();
+            });
+          }
+          if (dom.leaderboardModal) {
+            dom.leaderboardModal.addEventListener('click', (e) => {
+              if (e.target === dom.leaderboardModal) closeModal();
+            });
+          }
+
+          // Defer initial Realtime subscription + profile sync slightly so deferred CDN script finishes loading
+          const bootConnect = () => {
+            if (!getClient()) return;
+            ensureRealtime();
+            if (getSelfId()) syncProfile();
+          };
+          if (document.readyState === 'complete') {
+            bootConnect();
+          } else {
+            window.addEventListener('load', bootConnect, { once: true });
+          }
+        }
+
+        return { init, openModal, closeModal, syncProfile, fetchList, syncUnnamedBanner, cleanup };
       })();
 
       // ============================================================
@@ -15258,6 +15929,14 @@
             } else {
               const winner = sorted[0];
               const isMeWinner = winner === duel.me;
+              if (!duel.winRecorded) {
+                duel.winRecorded = true;
+                if (duel.opp && isMeWinner) {
+                  UserProfile.incrementDuelWins();
+                } else if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+                  LiveLeaderboard.syncProfile();
+                }
+              }
               dom.duelWinnerTitle.textContent = isMeWinner
                 ? `Chiến thắng! ${winner.name} về nhất`
                 : `${winner.name} giành chiến thắng!`;
@@ -15292,6 +15971,7 @@
         function launchMatchNow() {
           duel.phase = 'playing';
           duel.matchStartMs = performance.now();
+          duel.winRecorded = false;
           finishOrderCounter = 0;
 
           const total = duel.words.length;
@@ -18379,6 +19059,7 @@
         RoadmapEngine.initEvents();
         TypingEngine.initEvents();
         DuelEngine.initEvents();
+        LiveLeaderboard.init();
 
         // Live content counter
         dom.contentInput.addEventListener('input', updateContentCounter);
@@ -18755,7 +19436,8 @@
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
+            if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) LiveLeaderboard.closeModal();
+            else if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
             else if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
             else if (dom.progressModal.classList.contains('open')) closeProgressModal();
             else if (dom.wordPopover.classList.contains('open')) closeWordPopover();
@@ -18765,6 +19447,7 @@
         window.addEventListener('beforeunload', () => {
           stopTts();
           DuelEngine.leaveRoom(false);
+          LiveLeaderboard.cleanup();
           state.playlist.forEach((tr) => {
             if (tr.url) URL.revokeObjectURL(tr.url);
           });
