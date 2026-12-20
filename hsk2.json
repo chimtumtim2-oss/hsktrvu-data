@@ -1,0 +1,3752 @@
+{
+  "啊": {
+    "vi": "à, ồ, nhé",
+    "ex": "今天的天气真好啊！",
+    "exVi": "Thời tiết hôm nay thật đẹp quá!"
+  },
+  "爱情": {
+    "vi": "tình yêu",
+    "ex": "我很喜欢看爱情电影。",
+    "exVi": "Tôi rất thích xem phim tình yêu."
+  },
+  "爱人": {
+    "vi": "vợ hoặc chồng, người yêu",
+    "ex": "周末我和爱人去看父母。",
+    "exVi": "Cuối tuần tôi cùng vợ đi thăm bố mẹ."
+  },
+  "安静": {
+    "vi": "yên tĩnh, tĩnh lặng",
+    "ex": "图书馆里非常安静。",
+    "exVi": "Trong thư viện vô cùng yên tĩnh."
+  },
+  "安全": {
+    "vi": "an toàn",
+    "ex": "过马路时要注意安全。",
+    "exVi": "Khi qua đường cần chú ý an toàn."
+  },
+  "白色": {
+    "vi": "màu trắng",
+    "ex": "她穿了一件白色衬衫。",
+    "exVi": "Cô ấy mặc một chiếc áo sơ mi màu trắng."
+  },
+  "班长": {
+    "vi": "lớp trưởng, tổ trưởng",
+    "ex": "我们班长学习很努力。",
+    "exVi": "Lớp trưởng của chúng tôi học tập rất chăm chỉ."
+  },
+  "办": {
+    "vi": "làm, xử lý, giải quyết",
+    "ex": "明天我要去办银行卡。",
+    "exVi": "Ngày mai tôi phải đi làm thẻ ngân hàng."
+  },
+  "办法": {
+    "vi": "cách, biện pháp, phương pháp",
+    "ex": "你有什么好办法吗？",
+    "exVi": "Bạn có cách nào hay không?"
+  },
+  "办公室": {
+    "vi": "văn phòng, phòng làm việc",
+    "ex": "王老师现在在办公室里。",
+    "exVi": "Thầy Vương hiện đang ở trong văn phòng."
+  },
+  "半夜": {
+    "vi": "nửa đêm",
+    "ex": "他经常工作到半夜。",
+    "exVi": "Anh ấy thường làm việc đến tận nửa đêm."
+  },
+  "帮助": {
+    "vi": "giúp đỡ, sự giúp đỡ",
+    "ex": "非常感谢你的帮助！",
+    "exVi": "Rất cảm ơn sự giúp đỡ của bạn!"
+  },
+  "饱": {
+    "vi": "no",
+    "ex": "谢谢，我已经吃饱了。",
+    "exVi": "Cảm ơn, tôi đã ăn no rồi."
+  },
+  "报名": {
+    "vi": "đăng ký, ghi danh",
+    "ex": "我想报名参加汉语班。",
+    "exVi": "Tôi muốn đăng ký tham gia lớp tiếng Trung."
+  },
+  "报纸": {
+    "vi": "báo giấy, tờ báo",
+    "ex": "爷爷每天早上都看报纸。",
+    "exVi": "Ông nội mỗi sáng đều đọc báo."
+  },
+  "北方": {
+    "vi": "miền Bắc, phương Bắc",
+    "ex": "北方冬天常常下雪。",
+    "exVi": "Mùa đông ở miền Bắc thường có tuyết rơi."
+  },
+  "背": {
+    "vi": "đeo, cõng, lưng",
+    "ex": "小女孩背着一个红书包。",
+    "exVi": "Cô bé đang đeo một chiếc cặp sách màu đỏ."
+  },
+  "比如": {
+    "vi": "ví dụ, chẳng hạn",
+    "ex": "我喜欢运动，比如跑步。",
+    "exVi": "Tôi thích thể thao, ví dụ như chạy bộ."
+  },
+  "比如说": {
+    "vi": "ví dụ như, chẳng hạn như",
+    "ex": "有很多水果，比如说苹果。",
+    "exVi": "Có rất nhiều loại hoa quả, ví dụ như táo."
+  },
+  "笔": {
+    "vi": "bút, cây bút",
+    "ex": "请借我一支黑笔好吗？",
+    "exVi": "Làm ơn cho tôi mượn một cây bút đen được không?"
+  },
+  "笔记": {
+    "vi": "ghi chép, vở ghi",
+    "ex": "上课要认真记笔记。",
+    "exVi": "Trong giờ học cần chăm chú ghi chép."
+  },
+  "笔记本": {
+    "vi": "sổ tay, vở ghi, máy tính xách tay",
+    "ex": "我买了一个新笔记本。",
+    "exVi": "Tôi đã mua một quyển sổ tay mới."
+  },
+  "必须": {
+    "vi": "phải, bắt buộc phải",
+    "ex": "今天我们必须完成作业。",
+    "exVi": "Hôm nay chúng ta bắt buộc phải hoàn thành bài tập."
+  },
+  "边": {
+    "vi": "bên, cạnh, vừa... vừa...",
+    "ex": "我们边吃饭边聊天吧。",
+    "exVi": "Chúng ta vừa ăn cơm vừa trò chuyện nhé."
+  },
+  "变": {
+    "vi": "thay đổi, biến đổi",
+    "ex": "这几年家乡变了很多。",
+    "exVi": "Mấy năm nay quê hương đã thay đổi rất nhiều."
+  },
+  "变成": {
+    "vi": "biến thành, trở thành",
+    "ex": "他从学生变成了老师。",
+    "exVi": "Anh ấy từ học sinh đã trở thành giáo viên."
+  },
+  "便宜": {
+    "vi": "rẻ, giá rẻ",
+    "ex": "这家商店的衣服很便宜。",
+    "exVi": "Quần áo của cửa hàng này rất rẻ."
+  },
+  "遍": {
+    "vi": "lần, lượt",
+    "ex": "请再读一遍这句话。",
+    "exVi": "Xin hãy đọc lại câu này một lần nữa."
+  },
+  "表": {
+    "vi": "đồng hồ, bảng biểu",
+    "ex": "妈妈送给我一块新表。",
+    "exVi": "Mẹ tặng cho tôi một chiếc đồng hồ mới."
+  },
+  "不错": {
+    "vi": "tốt, khá tốt, không tồi",
+    "ex": "这家饭馆的菜很不错。",
+    "exVi": "Món ăn của nhà hàng này khá ngon."
+  },
+  "不但": {
+    "vi": "không những, không chỉ",
+    "ex": "他不但会英语，还会汉语。",
+    "exVi": "Anh ấy không chỉ biết tiếng Anh mà còn biết tiếng Trung."
+  },
+  "不够": {
+    "vi": "không đủ, chưa đủ",
+    "ex": "我带的钱可能不够。",
+    "exVi": "Số tiền tôi mang theo có lẽ không đủ."
+  },
+  "不过": {
+    "vi": "nhưng, tuy nhiên, chỉ là",
+    "ex": "鞋很好看，不过有点贵。",
+    "exVi": "Đôi giày rất đẹp, nhưng hơi đắt một chút."
+  },
+  "不好意思": {
+    "vi": "ngại quá, xin lỗi",
+    "ex": "不好意思，我来晚了。",
+    "exVi": "Xin lỗi nhé, tôi đến muộn rồi."
+  },
+  "不久": {
+    "vi": "không lâu, chẳng bao lâu",
+    "ex": "我刚来中国不久。",
+    "exVi": "Tôi mới đến Trung Quốc chưa lâu."
+  },
+  "不满": {
+    "vi": "không hài lòng, bất mãn",
+    "ex": "大家对这个结果很不满。",
+    "exVi": "Mọi người đều rất không hài lòng với kết quả này."
+  },
+  "不如": {
+    "vi": "không bằng, chi bằng",
+    "ex": "骑车不如坐地铁快。",
+    "exVi": "Đi xe đạp không nhanh bằng đi tàu điện ngầm."
+  },
+  "不少": {
+    "vi": "không ít, khá nhiều",
+    "ex": "我在这里认识了不少朋友。",
+    "exVi": "Tôi đã quen biết không ít bạn bè ở đây."
+  },
+  "不太": {
+    "vi": "không quá, không hẳn",
+    "ex": "我今天不太想去公园。",
+    "exVi": "Hôm nay tôi không muốn đi công viên lắm."
+  },
+  "不同": {
+    "vi": "khác nhau, không giống nhau",
+    "ex": "我们的想法完全不同。",
+    "exVi": "Suy nghĩ của chúng tôi hoàn toàn khác nhau."
+  },
+  "不行": {
+    "vi": "không được, không ổn",
+    "ex": "今天太累了，实在不行。",
+    "exVi": "Hôm nay mệt quá rồi, thật sự không chịu nổi nữa."
+  },
+  "不要": {
+    "vi": "đừng, không nên",
+    "ex": "教室里不要大声说话。",
+    "exVi": "Trong lớp học đừng nói chuyện lớn tiếng."
+  },
+  "不一定": {
+    "vi": "không nhất định, chưa chắc",
+    "ex": "明天他不一定有时间。",
+    "exVi": "Ngày mai chưa chắc anh ấy đã có thời gian."
+  },
+  "不一会儿": {
+    "vi": "một lát sau, chẳng mấy chốc",
+    "ex": "不一会儿，天就下雨了。",
+    "exVi": "Chẳng mấy chốc trời đã đổ mưa rồi."
+  },
+  "部分": {
+    "vi": "bộ phận, phần",
+    "ex": "这部分课文我已经懂了。",
+    "exVi": "Phần bài khóa này tôi đã hiểu rồi."
+  },
+  "才": {
+    "vi": "mới, chỉ mới",
+    "ex": "昨晚我十一点才睡觉。",
+    "exVi": "Tối qua mười một giờ tôi mới đi ngủ."
+  },
+  "菜单": {
+    "vi": "thực đơn",
+    "ex": "服务员，请给我菜单。",
+    "exVi": "Phục vụ ơi, vui lòng cho tôi xem thực đơn."
+  },
+  "参观": {
+    "vi": "tham quan",
+    "ex": "下周我们去参观博物馆。",
+    "exVi": "Tuần sau chúng tôi đi tham quan bảo tàng."
+  },
+  "参加": {
+    "vi": "tham gia, tham dự",
+    "ex": "你也来参加晚会吗？",
+    "exVi": "Bạn cũng đến tham dự buổi tiệc tối à?"
+  },
+  "草": {
+    "vi": "cỏ",
+    "ex": "春天到了，小草绿了。",
+    "exVi": "Mùa xuân đến rồi, cỏ non đã xanh mướt."
+  },
+  "草地": {
+    "vi": "bãi cỏ, thảm cỏ",
+    "ex": "孩子们在草地上跑步。",
+    "exVi": "Bọn trẻ đang chạy bộ trên bãi cỏ."
+  },
+  "层": {
+    "vi": "tầng, lớp",
+    "ex": "我家住在五层。",
+    "exVi": "Nhà tôi ở tầng năm."
+  },
+  "查": {
+    "vi": "tra cứu, kiểm tra",
+    "ex": "我在网上查一下车票。",
+    "exVi": "Tôi lên mạng tra thử vé xe một chút."
+  },
+  "差不多": {
+    "vi": "gần như, xấp xỉ, sàn sàn nhau",
+    "ex": "他们俩长得差不多高。",
+    "exVi": "Hai người họ cao gần bằng nhau."
+  },
+  "常见": {
+    "vi": "thường gặp, phổ biến",
+    "ex": "这是一种常见的感冒。",
+    "exVi": "Đây là một loại cảm cúm thường gặp."
+  },
+  "常用": {
+    "vi": "thường dùng, thông dụng",
+    "ex": "这些都是常用汉字。",
+    "exVi": "Những chữ này đều là chữ Hán thường dùng."
+  },
+  "场": {
+    "vi": "trận, buổi, sân",
+    "ex": "昨晚下了一场大雨。",
+    "exVi": "Tối qua đã có một trận mưa lớn."
+  },
+  "超过": {
+    "vi": "vượt quá, hơn",
+    "ex": "这袋苹果超过了三公斤。",
+    "exVi": "Túi táo này nặng hơn ba ki-lô-gam."
+  },
+  "超市": {
+    "vi": "siêu thị",
+    "ex": "我去超市买点牛奶。",
+    "exVi": "Tôi đi siêu thị mua một ít sữa tươi."
+  },
+  "车辆": {
+    "vi": "xe cộ, phương tiện",
+    "ex": "早上路上车辆很多。",
+    "exVi": "Buổi sáng trên đường có rất nhiều xe cộ."
+  },
+  "称": {
+    "vi": "gọi là, cân",
+    "ex": "请帮我称一下这些香蕉。",
+    "exVi": "Làm ơn cân giúp tôi chỗ chuối này với."
+  },
+  "成": {
+    "vi": "thành, trở thành, xong",
+    "ex": "这件事终于办成了！",
+    "exVi": "Chuyện này cuối cùng cũng làm xong rồi!"
+  },
+  "成绩": {
+    "vi": "thành tích, điểm số",
+    "ex": "这次考试她成绩很好。",
+    "exVi": "Kỳ thi lần này cô ấy đạt điểm rất cao."
+  },
+  "成为": {
+    "vi": "trở thành",
+    "ex": "他长大想成为一名医生。",
+    "exVi": "Lớn lên cậu ấy muốn trở thành một bác sĩ."
+  },
+  "出发": {
+    "vi": "xuất phát, khởi hành",
+    "ex": "我们明天早上八点出发。",
+    "exVi": "Sáng mai tám giờ chúng ta xuất phát."
+  },
+  "出国": {
+    "vi": "ra nước ngoài, xuất ngoại",
+    "ex": "姐姐明年打算出国留学。",
+    "exVi": "Năm sau chị gái dự định đi nước ngoài du học."
+  },
+  "出口": {
+    "vi": "lối ra, xuất khẩu",
+    "ex": "地铁站的出口在前面。",
+    "exVi": "Lối ra của ga tàu điện ngầm ở phía trước."
+  },
+  "出门": {
+    "vi": "ra ngoài, ra khỏi nhà",
+    "ex": "出门前记得关好窗户。",
+    "exVi": "Trước khi ra ngoài nhớ đóng kỹ cửa sổ."
+  },
+  "出生": {
+    "vi": "sinh ra, ra đời",
+    "ex": "我出生在一个小城市。",
+    "exVi": "Tôi sinh ra ở một thành phố nhỏ."
+  },
+  "出现": {
+    "vi": "xuất hiện",
+    "ex": "天上出现了很多白云。",
+    "exVi": "Trên trời xuất hiện rất nhiều mây trắng."
+  },
+  "出院": {
+    "vi": "xuất viện, ra viện",
+    "ex": "奶奶病好了，明天出院。",
+    "exVi": "Bà nội đã khỏi bệnh, ngày mai sẽ xuất viện."
+  },
+  "出租": {
+    "vi": "cho thuê",
+    "ex": "这间房子现在出租。",
+    "exVi": "Căn nhà này hiện đang cho thuê."
+  },
+  "出租车": {
+    "vi": "xe taxi",
+    "ex": "太晚了，我们坐出租车吧。",
+    "exVi": "Muộn quá rồi, chúng ta đi taxi nhé."
+  },
+  "船": {
+    "vi": "thuyền, tàu thủy",
+    "ex": "湖面上有几条小船。",
+    "exVi": "Trên mặt hồ có mấy chiếc thuyền nhỏ."
+  },
+  "吹": {
+    "vi": "thổi",
+    "ex": "风把树叶吹下来了。",
+    "exVi": "Gió thổi lá cây rơi xuống rồi."
+  },
+  "春节": {
+    "vi": "Tết Nguyên Đán, Tết âm lịch",
+    "ex": "春节时全家一起吃饺子。",
+    "exVi": "Dịp Tết Nguyên Đán cả nhà cùng nhau ăn sủi cảo."
+  },
+  "春天": {
+    "vi": "mùa xuân",
+    "ex": "我最喜欢的季节是春天。",
+    "exVi": "Mùa tôi thích nhất là mùa xuân."
+  },
+  "词": {
+    "vi": "từ, từ ngữ",
+    "ex": "这个词的意思我懂了。",
+    "exVi": "Tôi hiểu nghĩa của từ này rồi."
+  },
+  "词典": {
+    "vi": "từ điển",
+    "ex": "学习外语最好有本词典。",
+    "exVi": "Học ngoại ngữ tốt nhất là có một cuốn từ điển."
+  },
+  "词语": {
+    "vi": "từ ngữ",
+    "ex": "每天要复习十个新词语。",
+    "exVi": "Mỗi ngày cần ôn tập mười từ ngữ mới."
+  },
+  "从小": {
+    "vi": "từ nhỏ, từ bé",
+    "ex": "她从小就喜欢画画儿。",
+    "exVi": "Cô ấy thích vẽ tranh từ nhỏ."
+  },
+  "答应": {
+    "vi": "đồng ý, nhận lời, hứa",
+    "ex": "爸爸答应周末带我去玩。",
+    "exVi": "Bố hứa cuối tuần sẽ đưa tôi đi chơi."
+  },
+  "打工": {
+    "vi": "làm thêm, đi làm thuê",
+    "ex": "他在咖啡店里打工。",
+    "exVi": "Cậu ấy đang làm thêm ở quán cà phê."
+  },
+  "打算": {
+    "vi": "dự định, dự tính, kế hoạch",
+    "ex": "你暑假有什么打算？",
+    "exVi": "Kỳ nghỉ hè bạn có dự định gì không?"
+  },
+  "打印": {
+    "vi": "in, in ấn",
+    "ex": "请帮我打印这张照片。",
+    "exVi": "Làm ơn in giúp tôi tấm ảnh này."
+  },
+  "大部分": {
+    "vi": "phần lớn, đại bộ phận",
+    "ex": "大部分学生都喜欢体育。",
+    "exVi": "Phần lớn học sinh đều thích thể dục."
+  },
+  "大大": {
+    "vi": "rất nhiều, đáng kể",
+    "ex": "他的汉语水平大大提高了。",
+    "exVi": "Trình độ tiếng Trung của anh ấy đã nâng cao rất nhiều."
+  },
+  "大多数": {
+    "vi": "đa số, phần đông",
+    "ex": "大多数人同意这个计划。",
+    "exVi": "Đa số mọi người đều đồng ý với kế hoạch này."
+  },
+  "大海": {
+    "vi": "biển cả, đại dương",
+    "ex": "夏天我喜欢去看大海。",
+    "exVi": "Mùa hè tôi thích đi ngắm biển."
+  },
+  "大家": {
+    "vi": "mọi người",
+    "ex": "大家好，很高兴认识你们！",
+    "exVi": "Chào mọi người, rất vui được làm quen với các bạn!"
+  },
+  "大量": {
+    "vi": "số lượng lớn, rất nhiều",
+    "ex": "运动后要喝大量的水。",
+    "exVi": "Sau khi vận động cần uống thật nhiều nước."
+  },
+  "大门": {
+    "vi": "cổng chính, cửa lớn",
+    "ex": "我在学校大门等你。",
+    "exVi": "Tôi đợi bạn ở cổng trường nhé."
+  },
+  "大人": {
+    "vi": "người lớn",
+    "ex": "这件事大人会解决的。",
+    "exVi": "Chuyện này người lớn sẽ giải quyết."
+  },
+  "大声": {
+    "vi": "lớn tiếng, to tiếng",
+    "ex": "请你再大声说一遍。",
+    "exVi": "Xin bạn hãy nói to thêm một lần nữa."
+  },
+  "大小": {
+    "vi": "kích thước, cỡ, lớn nhỏ",
+    "ex": "这双鞋的大小正合适。",
+    "exVi": "Cỡ của đôi giày này vừa khít luôn."
+  },
+  "大衣": {
+    "vi": "áo khoác dài, áo choàng",
+    "ex": "外面很冷，穿上大衣吧。",
+    "exVi": "Bên ngoài lạnh lắm, mặc áo khoác dài vào đi."
+  },
+  "大自然": {
+    "vi": "thiên nhiên, giới tự nhiên",
+    "ex": "我们都很喜欢大自然。",
+    "exVi": "Chúng tôi đều rất yêu thích thiên nhiên."
+  },
+  "带": {
+    "vi": "mang theo, dẫn theo",
+    "ex": "今天可能下雨，记得带伞。",
+    "exVi": "Hôm nay có thể mưa, nhớ mang theo ô nhé."
+  },
+  "带来": {
+    "vi": "mang đến, đem lại",
+    "ex": "朋友给我带来一些茶叶。",
+    "exVi": "Bạn tôi mang đến cho tôi một ít trà."
+  },
+  "单位": {
+    "vi": "đơn vị, cơ quan",
+    "ex": "我叔叔在这个单位工作。",
+    "exVi": "Chú tôi làm việc ở cơ quan này."
+  },
+  "但": {
+    "vi": "nhưng, nhưng mà",
+    "ex": "雨停了，但风还是很大。",
+    "exVi": "Mưa tạnh rồi, nhưng gió vẫn còn rất to."
+  },
+  "但是": {
+    "vi": "nhưng, tuy nhiên",
+    "ex": "虽然很忙，但是我很快乐。",
+    "exVi": "Tuy rất bận, nhưng tôi cảm thấy rất vui."
+  },
+  "蛋": {
+    "vi": "trứng",
+    "ex": "早餐我吃了一个鸡蛋。",
+    "exVi": "Bữa sáng tôi ăn một quả trứng gà."
+  },
+  "当": {
+    "vi": "làm, khi, lúc",
+    "ex": "我妹妹将来想当老师。",
+    "exVi": "Em gái tôi sau này muốn làm giáo viên."
+  },
+  "当时": {
+    "vi": "lúc đó, khi ấy",
+    "ex": "当时下着大雨，路很滑。",
+    "exVi": "Lúc đó trời đang mưa lớn, đường rất trơn."
+  },
+  "到处": {
+    "vi": "khắp nơi, đâu đâu cũng",
+    "ex": "春天公园里到处都是花。",
+    "exVi": "Mùa xuân trong công viên đâu đâu cũng có hoa."
+  },
+  "倒": {
+    "vi": "rót, đổ, ngã",
+    "ex": "请帮我倒一杯热水。",
+    "exVi": "Làm ơn rót giúp tôi một cốc nước nóng."
+  },
+  "道": {
+    "vi": "con đường, món, câu",
+    "ex": "这道数学题真不容易。",
+    "exVi": "Bài toán này thật sự không dễ chút nào."
+  },
+  "道理": {
+    "vi": "đạo lý, lý lẽ",
+    "ex": "妈妈说的话很有道理。",
+    "exVi": "Lời mẹ nói rất có lý."
+  },
+  "道路": {
+    "vi": "đường sá, con đường",
+    "ex": "这条道路又宽又干净。",
+    "exVi": "Con đường này vừa rộng vừa sạch sẽ."
+  },
+  "地球": {
+    "vi": "Trái Đất",
+    "ex": "我们要保护地球环境。",
+    "exVi": "Chúng ta cần bảo vệ môi trường Trái Đất."
+  },
+  "地铁": {
+    "vi": "tàu điện ngầm",
+    "ex": "我每天坐地铁去上班。",
+    "exVi": "Mỗi ngày tôi đi tàu điện ngầm đến chỗ làm."
+  },
+  "地铁站": {
+    "vi": "ga tàu điện ngầm",
+    "ex": "地铁站离我家只有五分钟。",
+    "exVi": "Ga tàu điện ngầm chỉ cách nhà tôi năm phút đi bộ."
+  },
+  "的话": {
+    "vi": "nếu, nếu như",
+    "ex": "明天有空的话，一起喝茶。",
+    "exVi": "Nếu ngày mai rảnh, chúng ta cùng uống trà nhé."
+  },
+  "得": {
+    "vi": "được, đạt được, trợ từ bổ ngữ",
+    "ex": "她说汉语说得非常好。",
+    "exVi": "Cô ấy nói tiếng Trung rất giỏi."
+  },
+  "得出": {
+    "vi": "rút ra, đi đến (kết luận)",
+    "ex": "他们终于得出了结果。",
+    "exVi": "Họ cuối cùng đã rút ra được kết quả."
+  },
+  "灯": {
+    "vi": "đèn",
+    "ex": "房间太暗了，把灯打开吧。",
+    "exVi": "Phòng tối quá, bật đèn lên đi nhé."
+  },
+  "等到": {
+    "vi": "đợi đến, chờ đến khi",
+    "ex": "等到放假我们再去旅游。",
+    "exVi": "Đợi đến kỳ nghỉ chúng ta hãy đi du lịch nhé."
+  },
+  "等于": {
+    "vi": "bằng, tương đương với",
+    "ex": "三加五等于八。",
+    "exVi": "Ba cộng năm bằng tám."
+  },
+  "低": {
+    "vi": "thấp, cúi xuống",
+    "ex": "这张小桌子有点儿低。",
+    "exVi": "Chiếc bàn nhỏ này hơi thấp một chút."
+  },
+  "点头": {
+    "vi": "gật đầu",
+    "ex": "老师听了笑着点点头。",
+    "exVi": "Thầy giáo nghe xong liền mỉm cười gật đầu."
+  },
+  "店": {
+    "vi": "cửa hàng, tiệm, quán",
+    "ex": "前面那家店的面很好吃。",
+    "exVi": "Mì ở quán phía trước kia rất ngon."
+  },
+  "掉": {
+    "vi": "rơi, rụng, mất",
+    "ex": "小心，你的钥匙掉了！",
+    "exVi": "Cẩn thận, chìa khóa của bạn bị rơi rồi!"
+  },
+  "东北": {
+    "vi": "Đông Bắc, phía đông bắc",
+    "ex": "我家在城市的东北方向。",
+    "exVi": "Nhà tôi nằm ở phía đông bắc của thành phố."
+  },
+  "东方": {
+    "vi": "phương Đông, phía đông",
+    "ex": "太阳每天从东方出来。",
+    "exVi": "Mặt trời mỗi ngày đều mọc từ phương Đông."
+  },
+  "东南": {
+    "vi": "Đông Nam, phía đông nam",
+    "ex": "风是从东南方向吹来的。",
+    "exVi": "Gió thổi đến từ hướng đông nam."
+  },
+  "冬天": {
+    "vi": "mùa đông",
+    "ex": "北京的冬天非常冷。",
+    "exVi": "Mùa đông ở Bắc Kinh vô cùng lạnh."
+  },
+  "懂": {
+    "vi": "hiểu, nắm rõ",
+    "ex": "老师讲的我全听懂了。",
+    "exVi": "Những gì thầy giảng tôi đều nghe hiểu hết rồi."
+  },
+  "懂得": {
+    "vi": "hiểu rõ, biết, thấu hiểu",
+    "ex": "长大了才会懂得父母。",
+    "exVi": "Lớn lên rồi mới thấu hiểu được bố mẹ."
+  },
+  "动物": {
+    "vi": "động vật",
+    "ex": "小孩子都很喜欢小动物。",
+    "exVi": "Trẻ nhỏ đều rất thích các loài động vật nhỏ."
+  },
+  "动物园": {
+    "vi": "sở thú, vườn thú",
+    "ex": "星期天我带儿子去动物园。",
+    "exVi": "Chủ nhật tôi đưa con trai đi sở thú."
+  },
+  "读音": {
+    "vi": "cách đọc, phát âm",
+    "ex": "这两个字的读音一样。",
+    "exVi": "Cách đọc của hai chữ này giống nhau."
+  },
+  "度": {
+    "vi": "độ, trải qua",
+    "ex": "今天外面有三十度。",
+    "exVi": "Hôm nay bên ngoài nóng tới ba mươi độ."
+  },
+  "短": {
+    "vi": "ngắn",
+    "ex": "这条裤子对我来说太短。",
+    "exVi": "Chiếc quần này đối với tôi quá ngắn."
+  },
+  "短信": {
+    "vi": "tin nhắn",
+    "ex": "我收到了你的短信。",
+    "exVi": "Tôi đã nhận được tin nhắn của bạn rồi."
+  },
+  "段": {
+    "vi": "đoạn, quãng",
+    "ex": "这段时间我特别忙。",
+    "exVi": "Khoảng thời gian này tôi đặc biệt bận."
+  },
+  "队": {
+    "vi": "đội, hàng",
+    "ex": "买票的人排了很长的队。",
+    "exVi": "Người mua vé xếp thành một hàng rất dài."
+  },
+  "队长": {
+    "vi": "đội trưởng",
+    "ex": "小明是我们足球队的队长。",
+    "exVi": "Tiểu Minh là đội trưởng đội bóng đá của chúng tôi."
+  },
+  "对话": {
+    "vi": "đối thoại, hội thoại",
+    "ex": "请两人一组练习对话。",
+    "exVi": "Xin hãy chia nhóm hai người để luyện hội thoại."
+  },
+  "对面": {
+    "vi": "đối diện, phía đối diện",
+    "ex": "银行就在医院对面。",
+    "exVi": "Ngân hàng ở ngay đối diện bệnh viện."
+  },
+  "多久": {
+    "vi": "bao lâu",
+    "ex": "你学汉语学了多久了？",
+    "exVi": "Bạn đã học tiếng Trung được bao lâu rồi?"
+  },
+  "多么": {
+    "vi": "biết bao, thật là",
+    "ex": "今天的天空多么蓝啊！",
+    "exVi": "Bầu trời hôm nay mới xanh làm sao!"
+  },
+  "多数": {
+    "vi": "đa số, phần lớn",
+    "ex": "班里多数同学喜欢唱歌。",
+    "exVi": "Đa số các bạn trong lớp thích hát."
+  },
+  "多云": {
+    "vi": "nhiều mây",
+    "ex": "今天天气多云，不太热。",
+    "exVi": "Thời tiết hôm nay nhiều mây, không nóng lắm."
+  },
+  "而且": {
+    "vi": "hơn nữa, mà còn",
+    "ex": "这菜便宜，而且很新鲜。",
+    "exVi": "Món rau này rẻ, hơn nữa lại rất tươi."
+  },
+  "发": {
+    "vi": "gửi, phát, mọc",
+    "ex": "我晚上给你发电子邮件。",
+    "exVi": "Tối nay tôi sẽ gửi thư điện tử cho bạn."
+  },
+  "发现": {
+    "vi": "phát hiện, nhận ra",
+    "ex": "我发现前面开了家新店。",
+    "exVi": "Tôi phát hiện phía trước mới mở một cửa hàng."
+  },
+  "饭馆": {
+    "vi": "nhà hàng, quán ăn",
+    "ex": "我们去附近饭馆吃午饭。",
+    "exVi": "Chúng ta đến quán ăn gần đây ăn trưa nhé."
+  },
+  "方便": {
+    "vi": "tiện lợi, thuận tiện",
+    "ex": "住在这里买东西很方便。",
+    "exVi": "Sống ở đây mua sắm rất thuận tiện."
+  },
+  "方便面": {
+    "vi": "mì ăn liền, mì gói",
+    "ex": "忙的时候只能吃方便面。",
+    "exVi": "Lúc bận rộn đành phải ăn mì gói thôi."
+  },
+  "方法": {
+    "vi": "phương pháp, cách làm",
+    "ex": "你有什么好方法吗？",
+    "exVi": "Bạn có phương pháp nào hay không?"
+  },
+  "方面": {
+    "vi": "phương diện, mặt, khía cạnh",
+    "ex": "他在学习方面很努力。",
+    "exVi": "Cậu ấy rất chăm chỉ trong phương diện học tập."
+  },
+  "方向": {
+    "vi": "phương hướng, hướng đi",
+    "ex": "我们好像走错方向了。",
+    "exVi": "Hình như chúng ta đi nhầm hướng rồi."
+  },
+  "放下": {
+    "vi": "đặt xuống, buông xuống",
+    "ex": "请把手机先放下吧。",
+    "exVi": "Xin hãy đặt điện thoại xuống trước đã."
+  },
+  "放心": {
+    "vi": "yên tâm, an tâm",
+    "ex": "你放心，我会准时到的。",
+    "exVi": "Bạn cứ yên tâm, tôi sẽ đến đúng giờ."
+  },
+  "分开": {
+    "vi": "tách ra, chia ra, rời xa",
+    "ex": "请把这些衣服分开洗。",
+    "exVi": "Xin hãy tách riêng chỗ quần áo này ra để giặt."
+  },
+  "分数": {
+    "vi": "điểm số, số điểm",
+    "ex": "他这次考试分数很高。",
+    "exVi": "Điểm số kỳ thi lần này của cậu ấy rất cao."
+  },
+  "分钟": {
+    "vi": "phút",
+    "ex": "火车还有十分钟就开了。",
+    "exVi": "Còn mười phút nữa là tàu hỏa chạy rồi."
+  },
+  "份": {
+    "vi": "phần, suất, tờ (lượng từ)",
+    "ex": "我想买一份今天的报纸。",
+    "exVi": "Tôi muốn mua một tờ báo hôm nay."
+  },
+  "封": {
+    "vi": "bức (thư), phong, niêm phong",
+    "ex": "我昨天收到一封信。",
+    "exVi": "Hôm qua tôi nhận được một bức thư."
+  },
+  "服务": {
+    "vi": "phục vụ, dịch vụ",
+    "ex": "这家饭店的服务很好。",
+    "exVi": "Dịch vụ của nhà hàng này rất tốt."
+  },
+  "复习": {
+    "vi": "ôn tập, ôn bài",
+    "ex": "明天考试，我要好好复习。",
+    "exVi": "Ngày mai thi rồi, tôi phải ôn tập thật tốt."
+  },
+  "该": {
+    "vi": "nên, phải, đến lượt",
+    "ex": "时间不早了，我们该走了。",
+    "exVi": "Không còn sớm nữa rồi, chúng ta nên đi thôi."
+  },
+  "改": {
+    "vi": "sửa, đổi, thay đổi",
+    "ex": "请帮我改一下见面时间。",
+    "exVi": "Xin hãy giúp tôi đổi lại thời gian gặp mặt một chút."
+  },
+  "改变": {
+    "vi": "thay đổi, biến đổi",
+    "ex": "他改变了自己的计划。",
+    "exVi": "Anh ấy đã thay đổi kế hoạch của mình."
+  },
+  "感到": {
+    "vi": "cảm thấy, cảm nhận",
+    "ex": "听到这个消息，我感到很开心。",
+    "exVi": "Nghe được tin này, tôi cảm thấy rất vui."
+  },
+  "感动": {
+    "vi": "cảm động, xúc động",
+    "ex": "这个故事让人非常感动。",
+    "exVi": "Câu chuyện này khiến người ta vô cùng cảm động."
+  },
+  "感觉": {
+    "vi": "cảm giác, cảm thấy",
+    "ex": "我今天感觉有点累。",
+    "exVi": "Hôm nay tôi cảm thấy hơi mệt."
+  },
+  "感谢": {
+    "vi": "cảm ơn, biết ơn",
+    "ex": "非常感谢你帮助我。",
+    "exVi": "Vô cùng cảm ơn bạn đã giúp đỡ tôi."
+  },
+  "干杯": {
+    "vi": "cạn ly, nâng ly chúc mừng",
+    "ex": "祝你生日快乐，我们干杯！",
+    "exVi": "Chúc bạn sinh nhật vui vẻ, chúng ta cạn ly nào!"
+  },
+  "干活儿": {
+    "vi": "làm việc, làm lụng",
+    "ex": "他每天早上都去干活儿。",
+    "exVi": "Mỗi sáng ông ấy đều đi làm việc."
+  },
+  "刚": {
+    "vi": "vừa, vừa mới",
+    "ex": "我刚到家，还没吃饭呢。",
+    "exVi": "Tôi vừa mới về đến nhà, vẫn chưa ăn cơm đâu."
+  },
+  "刚才": {
+    "vi": "vừa nãy, lúc nãy",
+    "ex": "你刚才去哪儿了？",
+    "exVi": "Lúc nãy bạn đi đâu vậy?"
+  },
+  "刚刚": {
+    "vi": "vừa mới, mới đây",
+    "ex": "电影刚刚开始，快坐下吧。",
+    "exVi": "Phim vừa mới bắt đầu, mau ngồi xuống đi."
+  },
+  "高级": {
+    "vi": "cao cấp, trình độ cao",
+    "ex": "这是一家很高级的酒店。",
+    "exVi": "Đây là một khách sạn rất cao cấp."
+  },
+  "高中": {
+    "vi": "cấp ba, trung học phổ thông",
+    "ex": "我妹妹今年上高中了。",
+    "exVi": "Em gái tôi năm nay lên cấp ba rồi."
+  },
+  "个子": {
+    "vi": "vóc dáng, chiều cao",
+    "ex": "我弟弟个子比我高。",
+    "exVi": "Em trai tôi cao hơn tôi."
+  },
+  "更": {
+    "vi": "càng, hơn nữa",
+    "ex": "今天比昨天更冷了。",
+    "exVi": "Hôm nay còn lạnh hơn cả hôm qua."
+  },
+  "公共汽车": {
+    "vi": "xe buýt",
+    "ex": "我每天坐公共汽车上班。",
+    "exVi": "Mỗi ngày tôi đều đi làm bằng xe buýt."
+  },
+  "公交车": {
+    "vi": "xe buýt",
+    "ex": "这辆公交车去公园吗？",
+    "exVi": "Chiếc xe buýt này có đi đến công viên không?"
+  },
+  "公斤": {
+    "vi": "ki-lô-gam (kg)",
+    "ex": "我买了两公斤苹果。",
+    "exVi": "Tôi đã mua hai ki-lô-gam táo."
+  },
+  "公里": {
+    "vi": "ki-lô-mét (km)",
+    "ex": "我家离学校有五公里。",
+    "exVi": "Nhà tôi cách trường năm ki-lô-mét."
+  },
+  "公路": {
+    "vi": "đường bộ, đường lớn",
+    "ex": "这条新公路又宽又长。",
+    "exVi": "Con đường mới này vừa rộng vừa dài."
+  },
+  "公平": {
+    "vi": "công bằng",
+    "ex": "这次比赛非常公平。",
+    "exVi": "Cuộc thi lần này vô cùng công bằng."
+  },
+  "公司": {
+    "vi": "công ty",
+    "ex": "他在一家大公司工作。",
+    "exVi": "Anh ấy làm việc tại một công ty lớn."
+  },
+  "公园": {
+    "vi": "công viên",
+    "ex": "周末我们去公园散步吧。",
+    "exVi": "Cuối tuần chúng ta đi công viên dạo bộ nhé."
+  },
+  "狗": {
+    "vi": "con chó",
+    "ex": "那只白色的小狗真可爱！",
+    "exVi": "Chú chó nhỏ màu trắng kia thật đáng yêu!"
+  },
+  "够": {
+    "vi": "đủ",
+    "ex": "这些钱够买两张票了。",
+    "exVi": "Số tiền này đủ để mua hai tấm vé rồi."
+  },
+  "故事": {
+    "vi": "câu chuyện",
+    "ex": "奶奶常给我讲好听的故事。",
+    "exVi": "Bà nội thường kể cho tôi nghe những câu chuyện hay."
+  },
+  "故意": {
+    "vi": "cố ý, cố tình",
+    "ex": "对不起，我不是故意的。",
+    "exVi": "Xin lỗi, tôi không cố ý đâu."
+  },
+  "顾客": {
+    "vi": "khách hàng",
+    "ex": "周末店里的顾客特别多。",
+    "exVi": "Cuối tuần khách hàng trong cửa tiệm đặc biệt đông."
+  },
+  "关机": {
+    "vi": "tắt máy, tắt nguồn",
+    "ex": "上飞机前请把手机关机。",
+    "exVi": "Trước khi lên máy bay xin hãy tắt nguồn điện thoại."
+  },
+  "关心": {
+    "vi": "quan tâm, chăm lo",
+    "ex": "妈妈非常关心我的身体。",
+    "exVi": "Mẹ rất quan tâm đến sức khỏe của tôi."
+  },
+  "观点": {
+    "vi": "quan điểm, ý kiến",
+    "ex": "我同意你的这个观点。",
+    "exVi": "Tôi đồng ý với quan điểm này của bạn."
+  },
+  "广场": {
+    "vi": "quảng trường",
+    "ex": "晚上有很多人在广场跳舞。",
+    "exVi": "Buổi tối có rất nhiều người khiêu vũ ở quảng trường."
+  },
+  "广告": {
+    "vi": "quảng cáo",
+    "ex": "电视里的这个广告很有趣。",
+    "exVi": "Đoạn quảng cáo này trên ti vi rất thú vị."
+  },
+  "国际": {
+    "vi": "quốc tế",
+    "ex": "这是一家国际学校。",
+    "exVi": "Đây là một trường học quốc tế."
+  },
+  "过来": {
+    "vi": "lại đây, qua đây",
+    "ex": "你快过来看看这张照片！",
+    "exVi": "Bạn mau lại đây xem bức ảnh này đi!"
+  },
+  "过年": {
+    "vi": "ăn Tết, đón năm mới",
+    "ex": "我们全家一起回家过年。",
+    "exVi": "Cả nhà chúng tôi cùng nhau về quê ăn Tết."
+  },
+  "过去": {
+    "vi": "qua đó, quá khứ, trước đây",
+    "ex": "那件事已经过去很久了。",
+    "exVi": "Chuyện đó đã trôi qua rất lâu rồi."
+  },
+  "海": {
+    "vi": "biển, đại dương",
+    "ex": "这里的海非常蓝。",
+    "exVi": "Biển ở đây vô cùng xanh."
+  },
+  "海边": {
+    "vi": "bờ biển, ven biển",
+    "ex": "夏天我最喜欢去海边玩。",
+    "exVi": "Mùa hè tôi thích nhất là đi chơi ở bờ biển."
+  },
+  "喊": {
+    "vi": "gọi to, hét lên",
+    "ex": "外面好像有人在喊你。",
+    "exVi": "Bên ngoài hình như có ai đang gọi bạn đấy."
+  },
+  "好处": {
+    "vi": "lợi ích, điểm tốt",
+    "ex": "每天运动对身体很有好处。",
+    "exVi": "Tập thể dục mỗi ngày rất có lợi cho sức khỏe."
+  },
+  "好多": {
+    "vi": "rất nhiều, bao nhiêu là",
+    "ex": "桌子上放着好多水果。",
+    "exVi": "Trên bàn bày rất nhiều hoa quả."
+  },
+  "好久": {
+    "vi": "rất lâu, lâu lắm rồi",
+    "ex": "好久不见，你最近好吗？",
+    "exVi": "Lâu rồi không gặp, dạo này bạn có khỏe không?"
+  },
+  "好人": {
+    "vi": "người tốt",
+    "ex": "王老师真是个好人。",
+    "exVi": "Thầy Vương thật sự là một người tốt."
+  },
+  "好事": {
+    "vi": "việc tốt, chuyện vui",
+    "ex": "帮助别人是一件好事。",
+    "exVi": "Giúp đỡ người khác là một việc tốt."
+  },
+  "好像": {
+    "vi": "hình như, dường như",
+    "ex": "外面好像开始下雨了。",
+    "exVi": "Bên ngoài hình như bắt đầu đổ mưa rồi."
+  },
+  "合适": {
+    "vi": "thích hợp, phù hợp, vừa vặn",
+    "ex": "这件衣服你穿正合适。",
+    "exVi": "Bộ quần áo này bạn mặc vừa vặn lắm."
+  },
+  "河": {
+    "vi": "con sông",
+    "ex": "公园里有一条小河。",
+    "exVi": "Trong công viên có một con sông nhỏ."
+  },
+  "黑": {
+    "vi": "đen, tối",
+    "ex": "天黑了，快回家吧。",
+    "exVi": "Trời tối rồi, mau về nhà thôi."
+  },
+  "黑板": {
+    "vi": "bảng đen",
+    "ex": "老师在黑板上写了几个字。",
+    "exVi": "Giáo viên viết mấy chữ lên bảng đen."
+  },
+  "黑色": {
+    "vi": "màu đen",
+    "ex": "我喜欢穿黑色的衣服。",
+    "exVi": "Tôi thích mặc quần áo màu đen."
+  },
+  "红": {
+    "vi": "đỏ, nổi tiếng",
+    "ex": "秋天的树叶都变红了。",
+    "exVi": "Lá cây mùa thu đều chuyển sang màu đỏ rồi."
+  },
+  "红色": {
+    "vi": "màu đỏ",
+    "ex": "她买了一件红色的裙子。",
+    "exVi": "Cô ấy đã mua một chiếc váy màu đỏ."
+  },
+  "后来": {
+    "vi": "sau này, về sau",
+    "ex": "我们后来成了好朋友。",
+    "exVi": "Sau này chúng tôi đã trở thành bạn tốt."
+  },
+  "忽然": {
+    "vi": "đột nhiên, bỗng nhiên",
+    "ex": "天忽然下起了大雨。",
+    "exVi": "Trời đột nhiên đổ mưa to."
+  },
+  "湖": {
+    "vi": "cái hồ",
+    "ex": "我们去湖边走走吧。",
+    "exVi": "Chúng ta ra bờ hồ đi dạo một chút nhé."
+  },
+  "护照": {
+    "vi": "hộ chiếu",
+    "ex": "出国旅游一定要带护照。",
+    "exVi": "Đi du lịch nước ngoài nhất định phải mang theo hộ chiếu."
+  },
+  "花园": {
+    "vi": "vườn hoa, khu vườn",
+    "ex": "我家后面有一个小花园。",
+    "exVi": "Phía sau nhà tôi có một khu vườn nhỏ."
+  },
+  "画": {
+    "vi": "vẽ, bức tranh",
+    "ex": "妹妹很喜欢画小动物。",
+    "exVi": "Em gái rất thích vẽ các con vật nhỏ."
+  },
+  "画儿": {
+    "vi": "bức tranh, bức vẽ",
+    "ex": "这是我画的一张画儿。",
+    "exVi": "Đây là một bức tranh do tôi vẽ."
+  },
+  "画家": {
+    "vi": "họa sĩ",
+    "ex": "我哥哥是一位有名的画家。",
+    "exVi": "Anh trai tôi là một họa sĩ nổi tiếng."
+  },
+  "坏处": {
+    "vi": "tác hại, điểm xấu",
+    "ex": "不吃早饭对身体有坏处。",
+    "exVi": "Không ăn sáng có hại cho sức khỏe."
+  },
+  "坏人": {
+    "vi": "người xấu, kẻ xấu",
+    "ex": "妈妈说不要相信坏人。",
+    "exVi": "Mẹ dặn không được tin lời người xấu."
+  },
+  "换": {
+    "vi": "đổi, thay",
+    "ex": "这双鞋太小，我想换一双。",
+    "exVi": "Đôi giày này nhỏ quá, tôi muốn đổi một đôi khác."
+  },
+  "欢迎": {
+    "vi": "hoan nghênh, chào đón",
+    "ex": "欢迎大家来我家做客！",
+    "exVi": "Hoan nghênh mọi người đến nhà tôi chơi!"
+  },
+  "黄": {
+    "vi": "vàng, màu vàng",
+    "ex": "秋天到了，树叶慢慢变黄了。",
+    "exVi": "Mùa thu đến rồi, lá cây dần dần ngả vàng."
+  },
+  "黄色": {
+    "vi": "màu vàng",
+    "ex": "这只黄色的小猫很可爱。",
+    "exVi": "Chú mèo con màu vàng này rất đáng yêu."
+  },
+  "回国": {
+    "vi": "về nước",
+    "ex": "他打算下个月回国工作。",
+    "exVi": "Anh ấy dự định tháng sau sẽ về nước làm việc."
+  },
+  "活动": {
+    "vi": "hoạt động, vận động",
+    "ex": "学校明天有一个有趣的活动。",
+    "exVi": "Ngày mai trường học có một hoạt động rất thú vị."
+  },
+  "或": {
+    "vi": "hoặc, hay là",
+    "ex": "你可以坐地铁或坐公交去。",
+    "exVi": "Bạn có thể đi tàu điện ngầm hoặc đi xe buýt tới đó."
+  },
+  "或者": {
+    "vi": "hoặc, hoặc là",
+    "ex": "周末我们看电影或者去爬山。",
+    "exVi": "Cuối tuần chúng ta đi xem phim hoặc đi leo núi."
+  },
+  "机会": {
+    "vi": "cơ hội",
+    "ex": "我希望有机会去北京旅游。",
+    "exVi": "Tôi hy vọng có cơ hội đi du lịch Bắc Kinh."
+  },
+  "鸡": {
+    "vi": "con gà",
+    "ex": "妈妈在超市买了一只鸡。",
+    "exVi": "Mẹ đã mua một con gà ở siêu thị."
+  },
+  "级": {
+    "vi": "cấp, bậc, lớp",
+    "ex": "我妹妹现在上三年级。",
+    "exVi": "Em gái tôi hiện đang học lớp ba."
+  },
+  "急": {
+    "vi": "vội, gấp, sốt ruột",
+    "ex": "别急，时间还来得及。",
+    "exVi": "Đừng vội, thời gian vẫn còn kịp mà."
+  },
+  "计划": {
+    "vi": "kế hoạch, dự định",
+    "ex": "你暑假有什么旅游计划？",
+    "exVi": "Kỳ nghỉ hè bạn có kế hoạch du lịch gì không?"
+  },
+  "计算机": {
+    "vi": "máy tính, máy vi tính",
+    "ex": "哥哥在大学学习计算机。",
+    "exVi": "Anh trai học ngành máy tính ở trường đại học."
+  },
+  "加": {
+    "vi": "thêm, cộng",
+    "ex": "请帮我在咖啡里加点糖。",
+    "exVi": "Làm ơn cho thêm chút đường vào cà phê giúp tôi."
+  },
+  "加油": {
+    "vi": "cố lên, đổ xăng",
+    "ex": "明天的比赛你一定要加油！",
+    "exVi": "Cuộc thi ngày mai bạn nhất định phải cố lên nhé!"
+  },
+  "家庭": {
+    "vi": "gia đình",
+    "ex": "他有一个非常幸福的家庭。",
+    "exVi": "Anh ấy có một gia đình vô cùng hạnh phúc."
+  },
+  "家长": {
+    "vi": "phụ huynh, chủ hộ",
+    "ex": "下周学校要开家长会。",
+    "exVi": "Tuần sau trường học sẽ tổ chức họp phụ huynh."
+  },
+  "假": {
+    "vi": "giả, không thật",
+    "ex": "那个消息肯定是假的。",
+    "exVi": "Tin tức đó chắc chắn là giả."
+  },
+  "假期": {
+    "vi": "kỳ nghỉ",
+    "ex": "这个假期我想去海边玩。",
+    "exVi": "Kỳ nghỉ này tôi muốn đi chơi ở biển."
+  },
+  "检查": {
+    "vi": "kiểm tra, khám",
+    "ex": "交作业前请再检查一遍。",
+    "exVi": "Trước khi nộp bài tập xin hãy kiểm tra lại một lượt."
+  },
+  "见到": {
+    "vi": "gặp được, trông thấy",
+    "ex": "今天能见到你我很高兴。",
+    "exVi": "Hôm nay gặp được bạn tôi rất vui."
+  },
+  "见过": {
+    "vi": "từng gặp, đã thấy qua",
+    "ex": "我好像在哪儿见过他。",
+    "exVi": "Hình như tôi đã từng gặp anh ấy ở đâu đó rồi."
+  },
+  "件": {
+    "vi": "chiếc, cái, việc (lượng từ)",
+    "ex": "我买了一件新衣服。",
+    "exVi": "Tôi đã mua một chiếc áo mới."
+  },
+  "健康": {
+    "vi": "khỏe mạnh, sức khỏe",
+    "ex": "祝爷爷奶奶身体健康！",
+    "exVi": "Chúc ông bà luôn dồi dào sức khỏe!"
+  },
+  "讲": {
+    "vi": "nói, kể, giảng",
+    "ex": "张老师讲课非常清楚。",
+    "exVi": "Cô Trương giảng bài rất rõ ràng."
+  },
+  "讲话": {
+    "vi": "nói chuyện, phát biểu",
+    "ex": "上课时请不要大声讲话。",
+    "exVi": "Trong giờ học xin đừng nói chuyện lớn tiếng."
+  },
+  "交": {
+    "vi": "nộp, giao, kết (bạn)",
+    "ex": "请把作业交给我吧。",
+    "exVi": "Hãy nộp bài tập cho tôi nhé."
+  },
+  "交给": {
+    "vi": "giao cho, nộp cho",
+    "ex": "这件事就交给我来办吧。",
+    "exVi": "Việc này cứ giao cho tôi lo liệu nhé."
+  },
+  "交朋友": {
+    "vi": "kết bạn",
+    "ex": "他很喜欢和大家交朋友。",
+    "exVi": "Cậu ấy rất thích kết bạn với mọi người."
+  },
+  "交通": {
+    "vi": "giao thông",
+    "ex": "这儿离地铁近，交通很方便。",
+    "exVi": "Ở đây gần tàu điện ngầm nên giao thông rất thuận tiện."
+  },
+  "角": {
+    "vi": "góc, hào (đơn vị tiền tệ)",
+    "ex": "这支铅笔只要五角钱。",
+    "exVi": "Chiếc bút chì này chỉ có giá năm hào thôi."
+  },
+  "角度": {
+    "vi": "góc độ, góc nhìn",
+    "ex": "换个角度看问题会更清楚。",
+    "exVi": "Đổi góc nhìn khác để xem xét vấn đề sẽ rõ ràng hơn."
+  },
+  "饺子": {
+    "vi": "bánh chẻo, sủi cảo",
+    "ex": "过年的时候我们一起包饺子。",
+    "exVi": "Vào dịp Tết chúng tôi cùng nhau gói bánh chẻo."
+  },
+  "脚": {
+    "vi": "bàn chân, chân",
+    "ex": "走了太多路，我的脚很疼。",
+    "exVi": "Đi bộ nhiều quá nên chân tôi rất đau."
+  },
+  "叫作": {
+    "vi": "gọi là, được gọi là",
+    "ex": "这种水果叫作西瓜。",
+    "exVi": "Loại trái cây này được gọi là dưa hấu."
+  },
+  "教师": {
+    "vi": "giáo viên",
+    "ex": "我姐姐是一名小学教师。",
+    "exVi": "Chị gái tôi là một giáo viên tiểu học."
+  },
+  "教室": {
+    "vi": "phòng học, lớp học",
+    "ex": "同学们都在教室里看书。",
+    "exVi": "Các bạn học sinh đều đang đọc sách trong lớp học."
+  },
+  "教学": {
+    "vi": "giảng dạy, dạy học",
+    "ex": "她非常喜欢教学工作。",
+    "exVi": "Cô ấy vô cùng yêu thích công việc giảng dạy."
+  },
+  "教育": {
+    "vi": "giáo dục",
+    "ex": "父母很关心孩子的教育。",
+    "exVi": "Cha mẹ rất quan tâm đến việc giáo dục con cái."
+  },
+  "接": {
+    "vi": "đón, nghe (điện thoại), nhận",
+    "ex": "下午我去机场接朋友。",
+    "exVi": "Buổi chiều tôi ra sân bay đón bạn."
+  },
+  "接到": {
+    "vi": "nhận được, nghe được",
+    "ex": "我刚才接到妈妈的电话。",
+    "exVi": "Lúc nãy tôi vừa nhận được điện thoại của mẹ."
+  },
+  "接受": {
+    "vi": "chấp nhận, tiếp nhận",
+    "ex": "他高兴地接受了这份礼物。",
+    "exVi": "Cậu ấy vui vẻ nhận lấy món quà này."
+  },
+  "接下来": {
+    "vi": "tiếp theo, kế tiếp",
+    "ex": "接下来我们学习新课文。",
+    "exVi": "Tiếp theo chúng ta sẽ học bài khóa mới."
+  },
+  "接着": {
+    "vi": "tiếp tục, sau đó",
+    "ex": "休息一会儿，我们接着走吧。",
+    "exVi": "Nghỉ một lát rồi chúng ta đi tiếp nhé."
+  },
+  "街": {
+    "vi": "phố, đường phố",
+    "ex": "周末这条街上人很多。",
+    "exVi": "Cuối tuần trên con phố này rất đông người."
+  },
+  "节": {
+    "vi": "tiết (học), ngày lễ, đoạn",
+    "ex": "今天上午我有三节课。",
+    "exVi": "Sáng nay tôi có ba tiết học."
+  },
+  "节目": {
+    "vi": "chương trình, tiết mục",
+    "ex": "晚上电视有什么好节目？",
+    "exVi": "Tối nay trên ti vi có chương trình gì hay không?"
+  },
+  "节日": {
+    "vi": "ngày lễ, lễ hội",
+    "ex": "春节是中国最重要的节日。",
+    "exVi": "Tết Nguyên Đán là ngày lễ quan trọng nhất của Trung Quốc."
+  },
+  "结果": {
+    "vi": "kết quả, cuối cùng",
+    "ex": "考试结果明天就会出来。",
+    "exVi": "Kết quả kỳ thi ngày mai sẽ có."
+  },
+  "借": {
+    "vi": "mượn, cho mượn",
+    "ex": "我去图书馆借两本书。",
+    "exVi": "Tôi đến thư viện mượn hai cuốn sách."
+  },
+  "今后": {
+    "vi": "từ nay về sau, sau này",
+    "ex": "今后我会更加努力学习。",
+    "exVi": "Từ nay về sau tôi sẽ càng chăm chỉ học tập hơn."
+  },
+  "斤": {
+    "vi": "cân (Trung Quốc, 500g)",
+    "ex": "我在超市买了三斤西瓜。",
+    "exVi": "Tôi đã mua ba cân dưa hấu ở siêu thị."
+  },
+  "近": {
+    "vi": "gần",
+    "ex": "地铁站离我家很近。",
+    "exVi": "Ga tàu điện ngầm rất gần nhà tôi."
+  },
+  "进入": {
+    "vi": "đi vào, bước vào",
+    "ex": "请大家安静地进入教室。",
+    "exVi": "Xin mọi người giữ yên lặng khi bước vào lớp học."
+  },
+  "进行": {
+    "vi": "tiến hành, diễn ra",
+    "ex": "会议下午两点准时进行。",
+    "exVi": "Cuộc họp sẽ diễn ra đúng hai giờ chiều."
+  },
+  "经常": {
+    "vi": "thường xuyên, hay",
+    "ex": "周末我经常去打篮球。",
+    "exVi": "Cuối tuần tôi thường xuyên đi chơi bóng rổ."
+  },
+  "经过": {
+    "vi": "đi qua, trải qua, quá trình",
+    "ex": "我每天上班都经过公园。",
+    "exVi": "Mỗi ngày đi làm tôi đều đi qua công viên."
+  },
+  "经理": {
+    "vi": "giám đốc, quản lý",
+    "ex": "李经理现在正在开会。",
+    "exVi": "Giám đốc Lý hiện đang họp."
+  },
+  "酒": {
+    "vi": "rượu",
+    "ex": "爸爸平时很少喝酒。",
+    "exVi": "Bình thường bố tôi rất ít khi uống rượu."
+  },
+  "酒店": {
+    "vi": "khách sạn",
+    "ex": "我们住的酒店离海边很近。",
+    "exVi": "Khách sạn chúng tôi ở rất gần bờ biển."
+  },
+  "就要": {
+    "vi": "sắp, sắp sửa",
+    "ex": "火车就要开了，快上车吧！",
+    "exVi": "Tàu sắp chạy rồi, mau lên tàu thôi!"
+  },
+  "举": {
+    "vi": "giơ lên, nâng lên, nêu ra",
+    "ex": "你能举一个简单的例子吗？",
+    "exVi": "Bạn có thể nêu một ví dụ đơn giản không?"
+  },
+  "举手": {
+    "vi": "giơ tay",
+    "ex": "有问题请先举手再说。",
+    "exVi": "Có câu hỏi xin hãy giơ tay trước rồi mới nói."
+  },
+  "举行": {
+    "vi": "tổ chức",
+    "ex": "学校明天举行运动会。",
+    "exVi": "Ngày mai trường học sẽ tổ chức hội thao."
+  },
+  "句": {
+    "vi": "câu (lượng từ)",
+    "ex": "我只会说几句汉语。",
+    "exVi": "Tôi chỉ biết nói vài câu tiếng Hán."
+  },
+  "句子": {
+    "vi": "câu (văn)",
+    "ex": "这个汉语句子很容易懂。",
+    "exVi": "Câu tiếng Hán này rất dễ hiểu."
+  },
+  "卡": {
+    "vi": "thẻ, bị kẹt",
+    "ex": "出门别忘了带公交卡。",
+    "exVi": "Ra ngoài đừng quên mang theo thẻ xe buýt."
+  },
+  "开机": {
+    "vi": "bật máy, khởi động máy",
+    "ex": "这台电脑刚开机有点慢。",
+    "exVi": "Chiếc máy tính này mới bật máy nên hơi chậm."
+  },
+  "开心": {
+    "vi": "vui vẻ, vui mừng",
+    "ex": "和朋友在一起我非常开心。",
+    "exVi": "Ở bên bạn bè tôi cảm thấy rất vui vẻ."
+  },
+  "开学": {
+    "vi": "khai giảng, tựu trường",
+    "ex": "九月一日我们就要开学了。",
+    "exVi": "Ngày một tháng chín chúng tôi sẽ khai giảng rồi."
+  },
+  "看法": {
+    "vi": "cách nhìn, ý kiến, quan điểm",
+    "ex": "你对这件事有什么看法？",
+    "exVi": "Bạn có ý kiến gì về chuyện này?"
+  },
+  "考生": {
+    "vi": "thí sinh",
+    "ex": "所有考生都已经进教室了。",
+    "exVi": "Tất cả thí sinh đều đã vào phòng thi rồi."
+  },
+  "靠": {
+    "vi": "dựa vào, tựa vào, gần",
+    "ex": "请大家靠右边慢慢走。",
+    "exVi": "Xin mọi người đi chậm sát về phía bên phải."
+  },
+  "科": {
+    "vi": "khoa, môn học, phòng ban",
+    "ex": "请问你去哪个科看病？",
+    "exVi": "Xin hỏi bạn đi khám bệnh ở khoa nào?"
+  },
+  "科学": {
+    "vi": "khoa học",
+    "ex": "科学让我们的生活更方便。",
+    "exVi": "Khoa học giúp cuộc sống của chúng ta tiện lợi hơn."
+  },
+  "科学家": {
+    "vi": "nhà khoa học",
+    "ex": "我长大后想当科学家。",
+    "exVi": "Lớn lên tôi muốn làm nhà khoa học."
+  },
+  "可爱": {
+    "vi": "đáng yêu, dễ thương",
+    "ex": "这只小猫非常可爱。",
+    "exVi": "Chú mèo con này vô cùng đáng yêu."
+  },
+  "可能": {
+    "vi": "có thể, có lẽ, khả năng",
+    "ex": "明天下午可能会下雨。",
+    "exVi": "Chiều mai có thể sẽ mưa."
+  },
+  "可怕": {
+    "vi": "đáng sợ, kinh khủng",
+    "ex": "那部电影太可怕了！",
+    "exVi": "Bộ phim đó đáng sợ quá!"
+  },
+  "可是": {
+    "vi": "nhưng, nhưng mà",
+    "ex": "我想去玩，可是没时间。",
+    "exVi": "Tôi muốn đi chơi, nhưng không có thời gian."
+  },
+  "可以": {
+    "vi": "có thể, được",
+    "ex": "请问我可以坐在这里吗？",
+    "exVi": "Xin hỏi tôi có thể ngồi ở đây không?"
+  },
+  "克": {
+    "vi": "gam (đơn vị đo khối lượng)",
+    "ex": "请给我买五百克苹果。",
+    "exVi": "Làm ơn mua cho tôi năm trăm gam táo."
+  },
+  "刻": {
+    "vi": "khắc (15 phút), khắc",
+    "ex": "现在已经是三点一刻了。",
+    "exVi": "Bây giờ đã là ba giờ mười lăm phút rồi."
+  },
+  "客人": {
+    "vi": "khách, khách hàng",
+    "ex": "今天晚上家里会来客人。",
+    "exVi": "Tối nay nhà tôi sẽ có khách đến chơi."
+  },
+  "课堂": {
+    "vi": "lớp học, giờ học",
+    "ex": "课堂上大家听得很认真。",
+    "exVi": "Trong giờ học mọi người đều nghe giảng rất chăm chú."
+  },
+  "空气": {
+    "vi": "không khí",
+    "ex": "早上的公园空气很新鲜。",
+    "exVi": "Không khí công viên buổi sáng rất trong lành."
+  },
+  "哭": {
+    "vi": "khóc",
+    "ex": "小妹妹怎么突然哭了？",
+    "exVi": "Em gái nhỏ sao tự dưng lại khóc thế?"
+  },
+  "快餐": {
+    "vi": "đồ ăn nhanh",
+    "ex": "我中午忙的时候常吃快餐。",
+    "exVi": "Buổi trưa lúc bận rộn tôi thường ăn đồ ăn nhanh."
+  },
+  "快点儿": {
+    "vi": "nhanh lên, nhanh một chút",
+    "ex": "快点儿走，我们要迟到了！",
+    "exVi": "Đi nhanh lên, chúng ta sắp trễ rồi!"
+  },
+  "快乐": {
+    "vi": "vui vẻ, hạnh phúc",
+    "ex": "祝你生日快乐，天天开心！",
+    "exVi": "Chúc bạn sinh nhật vui vẻ, ngày nào cũng hạnh phúc!"
+  },
+  "快要": {
+    "vi": "sắp, sắp sửa",
+    "ex": "我们坐的火车快要开了。",
+    "exVi": "Chuyến tàu hỏa chúng ta đi sắp chạy rồi."
+  },
+  "筷子": {
+    "vi": "đũa",
+    "ex": "你会用筷子吃饭吗？",
+    "exVi": "Bạn có biết dùng đũa ăn cơm không?"
+  },
+  "拉": {
+    "vi": "kéo, lôi",
+    "ex": "请帮我拉一下这个箱子。",
+    "exVi": "Làm ơn giúp tôi kéo chiếc vali này một chút."
+  },
+  "来自": {
+    "vi": "đến từ",
+    "ex": "这位新同学来自北京。",
+    "exVi": "Bạn học mới này đến từ Bắc Kinh."
+  },
+  "蓝": {
+    "vi": "xanh lam, xanh dương",
+    "ex": "今天的天空真蓝啊！",
+    "exVi": "Bầu trời hôm nay xanh thật đấy!"
+  },
+  "蓝色": {
+    "vi": "màu xanh lam, màu xanh dương",
+    "ex": "我最喜欢蓝色的衬衫。",
+    "exVi": "Tôi thích nhất chiếc áo sơ mi màu xanh dương."
+  },
+  "篮球": {
+    "vi": "bóng rổ",
+    "ex": "哥哥每天下午都去打篮球。",
+    "exVi": "Anh trai chiều nào cũng đi chơi bóng rổ."
+  },
+  "老年": {
+    "vi": "tuổi già, người cao tuổi",
+    "ex": "很多老年人早上在公园散步。",
+    "exVi": "Rất nhiều người cao tuổi đi dạo trong công viên vào buổi sáng."
+  },
+  "老朋友": {
+    "vi": "bạn cũ, bạn lâu năm",
+    "ex": "昨天我见到了我的老朋友。",
+    "exVi": "Hôm qua tôi đã gặp lại người bạn cũ của mình."
+  },
+  "老是": {
+    "vi": "cứ, luôn luôn, suốt ngày",
+    "ex": "他最近老是睡得很晚。",
+    "exVi": "Gần đây anh ấy cứ ngủ rất muộn."
+  },
+  "离": {
+    "vi": "cách, rời xa",
+    "ex": "我家离地铁站非常近。",
+    "exVi": "Nhà tôi cách ga tàu điện ngầm rất gần."
+  },
+  "离开": {
+    "vi": "rời khỏi, rời đi",
+    "ex": "他明天就要离开这座城市。",
+    "exVi": "Ngày mai anh ấy sẽ rời khỏi thành phố này."
+  },
+  "礼物": {
+    "vi": "quà, món quà",
+    "ex": "谢谢你送给我的生日礼物！",
+    "exVi": "Cảm ơn món quà sinh nhật bạn tặng tôi!"
+  },
+  "里头": {
+    "vi": "bên trong, ở trong",
+    "ex": "这个盒子里头有什么东西？",
+    "exVi": "Bên trong chiếc hộp này có thứ gì thế?"
+  },
+  "理想": {
+    "vi": "lý tưởng, ước mơ",
+    "ex": "年轻时你有什么理想？",
+    "exVi": "Khi còn trẻ bạn có ước mơ gì?"
+  },
+  "例如": {
+    "vi": "ví dụ, chẳng hạn",
+    "ex": "我爱吃水果，例如西瓜。",
+    "exVi": "Tôi thích ăn trái cây, ví dụ như dưa hấu."
+  },
+  "例子": {
+    "vi": "ví dụ",
+    "ex": "你能给我说一个例子吗？",
+    "exVi": "Bạn có thể nói cho tôi một ví dụ không?"
+  },
+  "脸": {
+    "vi": "mặt, khuôn mặt",
+    "ex": "每天起床后要先洗脸。",
+    "exVi": "Mỗi ngày sau khi thức dậy phải rửa mặt trước."
+  },
+  "练": {
+    "vi": "luyện, tập luyện",
+    "ex": "姐姐正在房间里练字呢。",
+    "exVi": "Chị gái đang luyện chữ trong phòng đấy."
+  },
+  "练习": {
+    "vi": "luyện tập, bài tập",
+    "ex": "学汉语要多练习说话。",
+    "exVi": "Học tiếng Hán phải luyện nói nhiều."
+  },
+  "凉": {
+    "vi": "mát, lạnh, nguội",
+    "ex": "快喝吧，这碗汤要凉了。",
+    "exVi": "Mau uống đi, bát canh này sắp nguội rồi."
+  },
+  "凉快": {
+    "vi": "mát mẻ",
+    "ex": "夏天的晚上外面很凉快。",
+    "exVi": "Buổi tối mùa hè bên ngoài rất mát mẻ."
+  },
+  "亮": {
+    "vi": "sáng, thắp sáng",
+    "ex": "天已经亮了，快起床吧。",
+    "exVi": "Trời đã sáng rồi, mau dậy đi thôi."
+  },
+  "辆": {
+    "vi": "chiếc (lượng từ cho xe cộ)",
+    "ex": "爸爸上个月买了一辆新车。",
+    "exVi": "Tháng trước bố đã mua một chiếc xe mới."
+  },
+  "零下": {
+    "vi": "âm (dưới 0 độ)",
+    "ex": "今天的气温是零下五度。",
+    "exVi": "Nhiệt độ hôm nay là âm năm độ."
+  },
+  "流": {
+    "vi": "chảy, trôi",
+    "ex": "河水一直在慢慢地流。",
+    "exVi": "Nước sông cứ chảy chầm chậm mãi."
+  },
+  "流利": {
+    "vi": "lưu loát, trôi chảy",
+    "ex": "她的汉语说得非常流利。",
+    "exVi": "Cô ấy nói tiếng Hán vô cùng lưu loát."
+  },
+  "流行": {
+    "vi": "thịnh hành, phổ biến",
+    "ex": "这首歌今年特别流行。",
+    "exVi": "Bài hát này năm nay đặc biệt thịnh hành."
+  },
+  "留": {
+    "vi": "để lại, ở lại, giữ lại",
+    "ex": "请把你的电话留给我吧。",
+    "exVi": "Xin hãy để lại số điện thoại của bạn cho tôi nhé."
+  },
+  "留下": {
+    "vi": "để lại, ở lại",
+    "ex": "爷爷给我留下很多好书。",
+    "exVi": "Ông nội để lại cho tôi rất nhiều sách hay."
+  },
+  "留学生": {
+    "vi": "du học sinh",
+    "ex": "我们班有十个外国留学生。",
+    "exVi": "Lớp chúng tôi có mười du học sinh nước ngoài."
+  },
+  "路边": {
+    "vi": "bên đường, ven đường",
+    "ex": "路边开了很多漂亮的花。",
+    "exVi": "Bên đường nở rất nhiều hoa đẹp."
+  },
+  "旅客": {
+    "vi": "hành khách, du khách",
+    "ex": "火车站里有很多旅客。",
+    "exVi": "Trong nhà ga xe lửa có rất nhiều hành khách."
+  },
+  "旅行": {
+    "vi": "du lịch, đi du lịch",
+    "ex": "我打算下个月去北方旅行。",
+    "exVi": "Tôi dự định tháng sau sẽ đi du lịch miền Bắc."
+  },
+  "旅游": {
+    "vi": "du lịch",
+    "ex": "夏天很多人来海边旅游。",
+    "exVi": "Mùa hè rất nhiều người đến vùng biển du lịch."
+  },
+  "绿": {
+    "vi": "xanh lá cây",
+    "ex": "春天到了，树叶都绿了。",
+    "exVi": "Mùa xuân đến rồi, lá cây đều xanh cả rồi."
+  },
+  "绿色": {
+    "vi": "màu xanh lá cây",
+    "ex": "我喜欢坐在绿色的草地上。",
+    "exVi": "Tôi thích ngồi trên bãi cỏ màu xanh lá cây."
+  },
+  "卖": {
+    "vi": "bán",
+    "ex": "这家小店卖各种新鲜水果。",
+    "exVi": "Cửa hàng nhỏ này bán đủ loại trái cây tươi."
+  },
+  "满": {
+    "vi": "đầy, tràn đầy, đủ",
+    "ex": "杯子里的水已经倒满了。",
+    "exVi": "Nước trong cốc đã rót đầy rồi."
+  },
+  "满意": {
+    "vi": "hài lòng",
+    "ex": "妈妈对我的成绩很满意。",
+    "exVi": "Mẹ rất hài lòng với thành tích của tôi."
+  },
+  "猫": {
+    "vi": "mèo, con mèo",
+    "ex": "我家养了两只白色的小猫。",
+    "exVi": "Nhà tôi nuôi hai con mèo con màu trắng."
+  },
+  "米": {
+    "vi": "mét, gạo",
+    "ex": "他每天早上都跑一千米。",
+    "exVi": "Anh ấy sáng nào cũng chạy một nghìn mét."
+  },
+  "面": {
+    "vi": "mặt, phía, mì",
+    "ex": "这张纸的两面都写满了字。",
+    "exVi": "Cả hai mặt của tờ giấy này đều viết đầy chữ."
+  },
+  "面前": {
+    "vi": "trước mặt",
+    "ex": "他站在老师面前认真听。",
+    "exVi": "Anh ấy đứng trước mặt thầy giáo chăm chú lắng nghe."
+  },
+  "名": {
+    "vi": "người (lượng từ), tên, hạng",
+    "ex": "我姐姐是一名中学老师。",
+    "exVi": "Chị gái tôi là một giáo viên trung học."
+  },
+  "名称": {
+    "vi": "tên gọi, danh xưng",
+    "ex": "请在这里写上公司的名称。",
+    "exVi": "Xin hãy viết tên công ty vào đây."
+  },
+  "名单": {
+    "vi": "danh sách",
+    "ex": "请问名单上有我的名字吗？",
+    "exVi": "Xin hỏi trong danh sách có tên tôi không?"
+  },
+  "明星": {
+    "vi": "ngôi sao, người nổi tiếng",
+    "ex": "她是很有名的电影明星。",
+    "exVi": "Cô ấy là một ngôi sao điện ảnh rất nổi tiếng."
+  },
+  "目的": {
+    "vi": "mục đích",
+    "ex": "你来这里的目的是什么？",
+    "exVi": "Mục đích bạn đến đây là gì?"
+  },
+  "拿出": {
+    "vi": "lấy ra, đưa ra",
+    "ex": "请大家拿出课本和笔。",
+    "exVi": "Xin mời mọi người lấy sách giáo khoa và bút ra."
+  },
+  "拿到": {
+    "vi": "lấy được, nhận được",
+    "ex": "我已经拿到明天的车票了。",
+    "exVi": "Tôi đã lấy được vé xe của ngày mai rồi."
+  },
+  "那会儿": {
+    "vi": "lúc đó, hồi đó",
+    "ex": "那会儿我还是个小学生。",
+    "exVi": "Hồi đó tôi vẫn còn là học sinh tiểu học."
+  },
+  "那么": {
+    "vi": "như thế, đến thế, vậy thì",
+    "ex": "今天的风怎么刮得那么大？",
+    "exVi": "Gió hôm nay sao lại thổi to đến thế?"
+  },
+  "那时": {
+    "vi": "lúc ấy, khi đó",
+    "ex": "那时我们经常一起去玩。",
+    "exVi": "Lúc ấy chúng tôi thường xuyên đi chơi cùng nhau."
+  },
+  "那时候": {
+    "vi": "lúc đó, hồi ấy",
+    "ex": "那时候这里还没有地铁。",
+    "exVi": "Hồi ấy ở đây vẫn chưa có tàu điện ngầm."
+  },
+  "那样": {
+    "vi": "như vậy, kiểu đó",
+    "ex": "别那样说，他会不高兴的。",
+    "exVi": "Đừng nói như vậy, anh ấy sẽ không vui đâu."
+  },
+  "南方": {
+    "vi": "miền Nam, phương Nam",
+    "ex": "南方的冬天一般不太冷。",
+    "exVi": "Mùa đông ở miền Nam thường không quá lạnh."
+  },
+  "难过": {
+    "vi": "buồn, buồn bã",
+    "ex": "听到这个消息我很难过。",
+    "exVi": "Nghe tin này tôi rất buồn."
+  },
+  "难看": {
+    "vi": "xấu, khó coi",
+    "ex": "这件外套的颜色很难看。",
+    "exVi": "Màu sắc của chiếc áo khoác này rất xấu."
+  },
+  "难受": {
+    "vi": "khó chịu, không thoải mái",
+    "ex": "我感冒了，身体很难受。",
+    "exVi": "Tôi bị cảm rồi, trong người rất khó chịu."
+  },
+  "难题": {
+    "vi": "vấn đề khó, bài toán khó",
+    "ex": "谁能帮我解决这个难题？",
+    "exVi": "Ai có thể giúp tôi giải quyết vấn đề khó này?"
+  },
+  "难听": {
+    "vi": "khó nghe, chói tai",
+    "ex": "他刚才说的话太难听了。",
+    "exVi": "Lời anh ấy vừa nói khó nghe quá."
+  },
+  "能够": {
+    "vi": "có thể",
+    "ex": "我相信你能够做好这件事。",
+    "exVi": "Tôi tin bạn có thể làm tốt việc này."
+  },
+  "年级": {
+    "vi": "lớp, khối lớp, năm học",
+    "ex": "弟弟今年上小学三年级了。",
+    "exVi": "Em trai năm nay học lớp ba tiểu học rồi."
+  },
+  "年轻": {
+    "vi": "trẻ, trẻ trung",
+    "ex": "我们的英语老师非常年轻。",
+    "exVi": "Cô giáo tiếng Anh của chúng tôi vô cùng trẻ."
+  },
+  "鸟": {
+    "vi": "chim, con chim",
+    "ex": "树上有几只小鸟在唱歌。",
+    "exVi": "Trên cây có mấy con chim nhỏ đang hót."
+  },
+  "弄": {
+    "vi": "làm, xử lý, bày ra",
+    "ex": "我不小心把衣服弄脏了。",
+    "exVi": "Tôi không cẩn thận làm bẩn quần áo rồi."
+  },
+  "努力": {
+    "vi": "cố gắng, nỗ lực, chăm chỉ",
+    "ex": "只要努力学习就一定进步。",
+    "exVi": "Chỉ cần chăm chỉ học tập thì nhất định sẽ tiến bộ."
+  },
+  "爬": {
+    "vi": "leo, trèo, bò",
+    "ex": "那只猫很快爬上了大树。",
+    "exVi": "Con mèo đó rất nhanh đã trèo lên cây lớn."
+  },
+  "爬山": {
+    "vi": "leo núi",
+    "ex": "周末我们一起去爬山吧！",
+    "exVi": "Cuối tuần chúng ta cùng đi leo núi nhé!"
+  },
+  "怕": {
+    "vi": "sợ, e rằng",
+    "ex": "小妹妹晚上很怕黑。",
+    "exVi": "Em gái nhỏ buổi tối rất sợ bóng tối."
+  },
+  "排": {
+    "vi": "hàng, dãy, xếp hàng",
+    "ex": "请同学们站成一排。",
+    "exVi": "Xin mời các bạn học sinh đứng thành một hàng."
+  },
+  "排队": {
+    "vi": "xếp hàng",
+    "ex": "买票的人很多，请排队。",
+    "exVi": "Người mua vé rất đông, xin hãy xếp hàng."
+  },
+  "排球": {
+    "vi": "bóng chuyền",
+    "ex": "她们正在操场上打排球。",
+    "exVi": "Các cô ấy đang chơi bóng chuyền trên sân tập."
+  },
+  "碰": {
+    "vi": "chạm, đụng, gặp",
+    "ex": "这是我的电脑，你别碰！",
+    "exVi": "Đây là máy tính của tôi, bạn đừng đụng vào!"
+  },
+  "碰到": {
+    "vi": "gặp phải, tình cờ gặp",
+    "ex": "我刚才在超市碰到了王老师。",
+    "exVi": "Tôi vừa tình cờ gặp thầy Vương ở siêu thị."
+  },
+  "碰见": {
+    "vi": "tình cờ gặp, chạm mặt",
+    "ex": "昨天我在回家路上碰见了他。",
+    "exVi": "Hôm qua tôi tình cờ gặp anh ấy trên đường về nhà."
+  },
+  "篇": {
+    "vi": "bài (lượng từ cho bài viết)",
+    "ex": "我每天晚上写一篇日记。",
+    "exVi": "Tối nào tôi cũng viết một bài nhật ký."
+  },
+  "片": {
+    "vi": "lát, mảnh, vùng (lượng từ)",
+    "ex": "早上我只吃了两片面包。",
+    "exVi": "Buổi sáng tôi chỉ ăn hai lát bánh mì."
+  },
+  "漂亮": {
+    "vi": "đẹp, xinh đẹp",
+    "ex": "你穿这条裙子真漂亮！",
+    "exVi": "Bạn mặc chiếc váy này thật đẹp!"
+  },
+  "平": {
+    "vi": "phẳng, bằng phẳng, ngang bằng",
+    "ex": "这条新路修得又宽又平。",
+    "exVi": "Con đường mới này làm vừa rộng vừa bằng phẳng."
+  },
+  "平安": {
+    "vi": "bình an, an toàn",
+    "ex": "祝你们全家一路平安！",
+    "exVi": "Chúc cả gia đình các bạn thượng lộ bình an!"
+  },
+  "平常": {
+    "vi": "bình thường, thông thường",
+    "ex": "我平常七点半就起床了。",
+    "exVi": "Bình thường bảy giờ rưỡi tôi đã thức dậy rồi."
+  },
+  "平等": {
+    "vi": "bình đẳng",
+    "ex": "在学校里大家都是平等的。",
+    "exVi": "Ở trong trường mọi người đều bình đẳng như nhau."
+  },
+  "平时": {
+    "vi": "ngày thường, bình thường",
+    "ex": "你平时喜欢做什么运动？",
+    "exVi": "Ngày thường bạn thích chơi môn thể thao nào?"
+  },
+  "瓶": {
+    "vi": "chai, bình, lọ",
+    "ex": "我口渴了，想买一瓶水。",
+    "exVi": "Tôi khát rồi, muốn mua một chai nước."
+  },
+  "瓶子": {
+    "vi": "cái chai, cái lọ",
+    "ex": "桌子上有两个空瓶子。",
+    "exVi": "Trên bàn có hai cái chai rỗng."
+  },
+  "普通": {
+    "vi": "bình thường, phổ thông",
+    "ex": "这只是一件普通的衣服。",
+    "exVi": "Đây chỉ là một chiếc áo bình thường thôi."
+  },
+  "普通话": {
+    "vi": "tiếng phổ thông (Trung Quốc)",
+    "ex": "他的普通话说得非常标准。",
+    "exVi": "Tiếng phổ thông của anh ấy nói rất chuẩn."
+  },
+  "其他": {
+    "vi": "khác, cái khác, người khác",
+    "ex": "请问你还有其他问题吗？",
+    "exVi": "Xin hỏi bạn còn câu hỏi nào khác không?"
+  },
+  "其中": {
+    "vi": "trong đó, trong số đó",
+    "ex": "书有很多，其中这本最有趣。",
+    "exVi": "Sách có rất nhiều, trong đó quyển này thú vị nhất."
+  },
+  "骑": {
+    "vi": "cưỡi, đạp (xe)",
+    "ex": "我每天骑自行车去上班。",
+    "exVi": "Tôi mỗi ngày đi xe đạp đến chỗ làm."
+  },
+  "骑车": {
+    "vi": "đi xe đạp, lái xe hai bánh",
+    "ex": "早上骑车去学校很舒服。",
+    "exVi": "Buổi sáng đạp xe đi học rất dễ chịu."
+  },
+  "起飞": {
+    "vi": "cất cánh",
+    "ex": "飞机十分钟后就要起飞了。",
+    "exVi": "Máy bay mười phút nữa sẽ cất cánh rồi."
+  },
+  "气": {
+    "vi": "khí, hơi, giận",
+    "ex": "自行车没气了，不能骑了。",
+    "exVi": "Xe đạp hết hơi rồi, không đi được nữa."
+  },
+  "气温": {
+    "vi": "nhiệt độ không khí",
+    "ex": "最近北京的气温下降了。",
+    "exVi": "Gần đây nhiệt độ ở Bắc Kinh đã giảm xuống."
+  },
+  "千": {
+    "vi": "nghìn, ngàn",
+    "ex": "这台新电脑花了三千元。",
+    "exVi": "Chiếc máy tính mới này tốn ba nghìn tệ."
+  },
+  "千克": {
+    "vi": "ki-lô-gam, cân (kg)",
+    "ex": "这个行李箱重二十千克。",
+    "exVi": "Chiếc vali hành lý này nặng hai mươi ki-lô-gam."
+  },
+  "前年": {
+    "vi": "năm kia",
+    "ex": "我前年去过一次上海。",
+    "exVi": "Năm kia tôi đã đến Thượng Hải một lần."
+  },
+  "墙": {
+    "vi": "tường, bức tường",
+    "ex": "墙上挂着一张世界地图。",
+    "exVi": "Trên tường có treo một tấm bản đồ thế giới."
+  },
+  "青年": {
+    "vi": "thanh niên",
+    "ex": "他们都是有理想的青年。",
+    "exVi": "Họ đều là những thanh niên có lý tưởng."
+  },
+  "青少年": {
+    "vi": "thanh thiếu niên",
+    "ex": "青少年应该多做体育运动。",
+    "exVi": "Thanh thiếu niên nên tập thể dục thể thao nhiều hơn."
+  },
+  "轻": {
+    "vi": "nhẹ, nhẹ nhàng",
+    "ex": "这个包很轻，我来拿吧。",
+    "exVi": "Chiếc túi này rất nhẹ, để tôi cầm cho."
+  },
+  "清楚": {
+    "vi": "rõ ràng, hiểu rõ",
+    "ex": "请问大家听清楚了吗？",
+    "exVi": "Xin hỏi mọi người đã nghe rõ chưa?"
+  },
+  "晴": {
+    "vi": "nắng, quang đãng",
+    "ex": "雨停了，天很快晴了。",
+    "exVi": "Mưa tạnh rồi, trời rất nhanh đã quang đãng trở lại."
+  },
+  "晴天": {
+    "vi": "ngày nắng, trời quang",
+    "ex": "我最喜欢秋天的晴天。",
+    "exVi": "Tôi thích nhất những ngày nắng mùa thu."
+  },
+  "请客": {
+    "vi": "mời khách, khao, bao ăn",
+    "ex": "今天我请客，大家随便吃！",
+    "exVi": "Hôm nay tôi mời, mọi người cứ ăn tự nhiên nhé!"
+  },
+  "请求": {
+    "vi": "yêu cầu, thỉnh cầu, đề nghị",
+    "ex": "我有一个小小的请求。",
+    "exVi": "Tôi có một yêu cầu nho nhỏ."
+  },
+  "秋天": {
+    "vi": "mùa thu",
+    "ex": "秋天的树叶都变成黄色的。",
+    "exVi": "Lá cây mùa thu đều chuyển sang màu vàng."
+  },
+  "求": {
+    "vi": "cầu xin, van xin, tìm kiếm",
+    "ex": "弟弟求妈妈买一双新鞋。",
+    "exVi": "Em trai năn nỉ mẹ mua cho một đôi giày mới."
+  },
+  "球场": {
+    "vi": "sân bóng",
+    "ex": "同学们都在球场上踢球。",
+    "exVi": "Các bạn học đều đang đá bóng trên sân bóng."
+  },
+  "球队": {
+    "vi": "đội bóng",
+    "ex": "你们学校有足球队吗？",
+    "exVi": "Trường các bạn có đội bóng đá không?"
+  },
+  "球鞋": {
+    "vi": "giày thể thao",
+    "ex": "我买了一双白色的球鞋。",
+    "exVi": "Tôi đã mua một đôi giày thể thao màu trắng."
+  },
+  "取": {
+    "vi": "lấy, rút (tiền)",
+    "ex": "我要去银行取一点儿钱。",
+    "exVi": "Tôi cần ra ngân hàng rút một ít tiền."
+  },
+  "取得": {
+    "vi": "đạt được, giành được",
+    "ex": "他在比赛中取得了第一名。",
+    "exVi": "Anh ấy đã giành được giải nhất trong cuộc thi."
+  },
+  "全": {
+    "vi": "toàn bộ, tất cả, đủ",
+    "ex": "大家都来了，人已经全了。",
+    "exVi": "Mọi người đều đến rồi, đã đủ người rồi."
+  },
+  "全部": {
+    "vi": "toàn bộ, tất cả",
+    "ex": "这些作业我全部做完了。",
+    "exVi": "Tất cả số bài tập này tôi đều làm xong rồi."
+  },
+  "全国": {
+    "vi": "toàn quốc, cả nước",
+    "ex": "这首歌在全国都很有名。",
+    "exVi": "Bài hát này nổi tiếng khắp cả nước."
+  },
+  "全家": {
+    "vi": "cả nhà, toàn gia đình",
+    "ex": "春节时我们全家一起吃饭。",
+    "exVi": "Vào dịp Tết Nguyên Đán, cả nhà chúng tôi ăn cơm cùng nhau."
+  },
+  "全年": {
+    "vi": "cả năm, suốt năm",
+    "ex": "这里全年气候都很暖和。",
+    "exVi": "Khí hậu ở đây cả năm đều rất ấm áp."
+  },
+  "全身": {
+    "vi": "toàn thân, cả người",
+    "ex": "跑完步后我全身都是汗。",
+    "exVi": "Sau khi chạy bộ xong cả người tôi đầy mồ hôi."
+  },
+  "全体": {
+    "vi": "toàn thể, tất cả",
+    "ex": "全体同学都很喜欢王老师。",
+    "exVi": "Toàn thể các bạn học đều rất yêu quý thầy Vương."
+  },
+  "然后": {
+    "vi": "sau đó, rồi thì",
+    "ex": "我先吃饭，然后写作业。",
+    "exVi": "Tôi ăn cơm trước, sau đó làm bài tập."
+  },
+  "让": {
+    "vi": "bảo, cho phép, nhường",
+    "ex": "妈妈让我早点儿回家。",
+    "exVi": "Mẹ bảo tôi về nhà sớm một chút."
+  },
+  "热情": {
+    "vi": "nhiệt tình, niềm nở",
+    "ex": "这里的人们非常热情友好。",
+    "exVi": "Người dân ở đây vô cùng nhiệt tình và thân thiện."
+  },
+  "人口": {
+    "vi": "dân số",
+    "ex": "这座城市的人口非常多。",
+    "exVi": "Dân số của thành phố này rất đông."
+  },
+  "人们": {
+    "vi": "mọi người, người ta",
+    "ex": "人们在公园里快乐地散步。",
+    "exVi": "Mọi người đang đi dạo vui vẻ trong công viên."
+  },
+  "人数": {
+    "vi": "số người",
+    "ex": "参加活动的人数已经够了。",
+    "exVi": "Số người tham gia hoạt động đã đủ rồi."
+  },
+  "认为": {
+    "vi": "cho rằng, nghĩ rằng",
+    "ex": "我认为这个主意非常不错。",
+    "exVi": "Tôi cho rằng ý tưởng này rất hay."
+  },
+  "日报": {
+    "vi": "nhật báo, báo hằng ngày",
+    "ex": "爷爷每天早上都看日报。",
+    "exVi": "Ông nội sáng nào cũng đọc báo hằng ngày."
+  },
+  "日子": {
+    "vi": "ngày, ngày tháng, cuộc sống",
+    "ex": "现在的日子越来越好了。",
+    "exVi": "Cuộc sống bây giờ ngày càng tốt đẹp hơn."
+  },
+  "如果": {
+    "vi": "nếu, nếu như",
+    "ex": "如果明天晴天，我们就去。",
+    "exVi": "Nếu ngày mai trời nắng, chúng ta sẽ đi."
+  },
+  "入口": {
+    "vi": "lối vào, cổng vào",
+    "ex": "请问地铁站的入口在哪儿？",
+    "exVi": "Xin hỏi lối vào ga tàu điện ngầm ở đâu?"
+  },
+  "商量": {
+    "vi": "bàn bạc, thương lượng",
+    "ex": "这件事我们一起商量吧。",
+    "exVi": "Chuyện này chúng ta cùng nhau bàn bạc nhé."
+  },
+  "商人": {
+    "vi": "thương nhân, doanh nhân",
+    "ex": "我叔叔是一位商人。",
+    "exVi": "Chú tôi là một doanh nhân."
+  },
+  "上周": {
+    "vi": "tuần trước",
+    "ex": "上周我们去上海出差了。",
+    "exVi": "Tuần trước chúng tôi đã đi Thượng Hải công tác."
+  },
+  "少年": {
+    "vi": "thiếu niên",
+    "ex": "那个少年很喜欢打篮球。",
+    "exVi": "Cậu thiếu niên kia rất thích chơi bóng rổ."
+  },
+  "少数": {
+    "vi": "thiểu số, số ít",
+    "ex": "只有少数人不同意。",
+    "exVi": "Chỉ có số ít người không đồng ý."
+  },
+  "身边": {
+    "vi": "bên cạnh, bên mình",
+    "ex": "妈妈一直在我身边照顾我。",
+    "exVi": "Mẹ vẫn luôn ở bên cạnh chăm sóc tôi."
+  },
+  "什么样": {
+    "vi": "như thế nào, kiểu gì",
+    "ex": "你想买什么样的电脑？",
+    "exVi": "Bạn muốn mua chiếc máy tính như thế nào?"
+  },
+  "生": {
+    "vi": "sinh, đẻ, sống (chưa chín)",
+    "ex": "姐姐上个月生了个女儿。",
+    "exVi": "Chị gái tháng trước vừa sinh một bé gái."
+  },
+  "生词": {
+    "vi": "từ mới",
+    "ex": "这一课的生词不太多。",
+    "exVi": "Từ mới của bài này không quá nhiều."
+  },
+  "生活": {
+    "vi": "cuộc sống, sinh hoạt, sống",
+    "ex": "我很喜欢这里的生活。",
+    "exVi": "Tôi rất thích cuộc sống ở đây."
+  },
+  "声音": {
+    "vi": "âm thanh, giọng nói",
+    "ex": "你的声音真好听！",
+    "exVi": "Giọng nói của bạn thật dễ nghe!"
+  },
+  "省": {
+    "vi": "tỉnh, tiết kiệm",
+    "ex": "坐地铁既快又省钱。",
+    "exVi": "Đi tàu điện ngầm vừa nhanh vừa tiết kiệm tiền."
+  },
+  "十分": {
+    "vi": "vô cùng, rất, hết sức",
+    "ex": "他对这个结果十分满意。",
+    "exVi": "Anh ấy vô cùng hài lòng với kết quả này."
+  },
+  "实际": {
+    "vi": "thực tế",
+    "ex": "实际情况和想的不一样。",
+    "exVi": "Tình hình thực tế không giống như đã nghĩ."
+  },
+  "实习": {
+    "vi": "thực tập",
+    "ex": "妹妹在一家大公司实习。",
+    "exVi": "Em gái đang thực tập tại một công ty lớn."
+  },
+  "实现": {
+    "vi": "thực hiện, đạt được",
+    "ex": "我希望有一天能实现梦想。",
+    "exVi": "Tôi hy vọng có một ngày có thể thực hiện ước mơ."
+  },
+  "实在": {
+    "vi": "thật sự, quả thật, thật thà",
+    "ex": "今天实在太累了，早点睡吧。",
+    "exVi": "Hôm nay thật sự quá mệt rồi, đi ngủ sớm thôi."
+  },
+  "食物": {
+    "vi": "thức ăn, thực phẩm",
+    "ex": "冰箱里还有不少食物。",
+    "exVi": "Trong tủ lạnh vẫn còn khá nhiều thức ăn."
+  },
+  "使用": {
+    "vi": "sử dụng, dùng",
+    "ex": "这台新电脑使用起来很简单。",
+    "exVi": "Chiếc máy tính mới này sử dụng rất đơn giản."
+  },
+  "市": {
+    "vi": "thành phố, chợ",
+    "ex": "广州市有很多好吃的菜。",
+    "exVi": "Thành phố Quảng Châu có rất nhiều món ăn ngon."
+  },
+  "市长": {
+    "vi": "thị trưởng",
+    "ex": "市长昨天来我们学校参观了。",
+    "exVi": "Thị trưởng hôm qua đã đến tham quan trường chúng tôi."
+  },
+  "事情": {
+    "vi": "sự việc, công việc, chuyện",
+    "ex": "下午我有一件重要的事情。",
+    "exVi": "Chiều nay tôi có một việc quan trọng."
+  },
+  "收": {
+    "vi": "nhận, thu, cất",
+    "ex": "下雨了，快把衣服收进来！",
+    "exVi": "Trời mưa rồi, mau cất quần áo vào đi!"
+  },
+  "收到": {
+    "vi": "nhận được",
+    "ex": "我昨天收到你的信了。",
+    "exVi": "Hôm qua tôi đã nhận được thư của bạn rồi."
+  },
+  "收入": {
+    "vi": "thu nhập",
+    "ex": "他现在每个月收入不错。",
+    "exVi": "Hiện tại thu nhập hằng tháng của anh ấy khá tốt."
+  },
+  "手表": {
+    "vi": "đồng hồ đeo tay",
+    "ex": "这块手表是爸爸送给我的。",
+    "exVi": "Chiếc đồng hồ đeo tay này là bố tặng tôi."
+  },
+  "受到": {
+    "vi": "nhận được, chịu, bị",
+    "ex": "他的歌受到年轻人欢迎。",
+    "exVi": "Bài hát của anh ấy được giới trẻ yêu thích."
+  },
+  "舒服": {
+    "vi": "thoải mái, dễ chịu",
+    "ex": "这把椅子坐着很舒服。",
+    "exVi": "Chiếc ghế này ngồi rất thoải mái."
+  },
+  "熟": {
+    "vi": "chín, quen thuộc",
+    "ex": "桌上的米饭已经煮熟了。",
+    "exVi": "Cơm trên bàn đã nấu chín rồi."
+  },
+  "数": {
+    "vi": "đếm, số",
+    "ex": "你数一下这里有几本书。",
+    "exVi": "Bạn đếm xem ở đây có mấy quyển sách."
+  },
+  "数字": {
+    "vi": "con số, chữ số",
+    "ex": "中国人很喜欢八这个数字。",
+    "exVi": "Người Trung Quốc rất thích con số tám."
+  },
+  "水平": {
+    "vi": "trình độ, mức độ",
+    "ex": "她的汉语水平提高得很快。",
+    "exVi": "Trình độ tiếng Hán của cô ấy tiến bộ rất nhanh."
+  },
+  "顺利": {
+    "vi": "thuận lợi, suôn sẻ",
+    "ex": "今天的考试非常顺利。",
+    "exVi": "Kỳ thi hôm nay vô cùng thuận lợi."
+  },
+  "说明": {
+    "vi": "giải thích, thuyết minh, chứng tỏ",
+    "ex": "请先仔细看一下使用说明。",
+    "exVi": "Xin hãy đọc kỹ hướng dẫn sử dụng trước."
+  },
+  "司机": {
+    "vi": "tài xế, người lái xe",
+    "ex": "这位出租车司机很热情。",
+    "exVi": "Người tài xế taxi này rất nhiệt tình."
+  },
+  "送到": {
+    "vi": "đưa đến, giao đến",
+    "ex": "外卖已经送到门口了。",
+    "exVi": "Đồ ăn giao tận nơi đã được mang đến cửa rồi."
+  },
+  "送给": {
+    "vi": "tặng cho, gửi cho",
+    "ex": "我想把这本书送给小红。",
+    "exVi": "Tôi muốn tặng quyển sách này cho Tiểu Hồng."
+  },
+  "算": {
+    "vi": "tính, tính toán, coi như",
+    "ex": "请帮我算一下一共多少钱。",
+    "exVi": "Làm ơn tính giúp tôi tổng cộng hết bao nhiêu tiền."
+  },
+  "虽然": {
+    "vi": "tuy rằng, mặc dù",
+    "ex": "虽然天气很冷，但我很开心。",
+    "exVi": "Tuy thời tiết rất lạnh nhưng tôi rất vui."
+  },
+  "随便": {
+    "vi": "tùy ý, thoải mái, qua loa",
+    "ex": "到我家别客气，随便坐。",
+    "exVi": "Đến nhà tôi đừng khách sáo, cứ ngồi tự nhiên."
+  },
+  "随时": {
+    "vi": "bất cứ lúc nào",
+    "ex": "有问题请随时给我打电话。",
+    "exVi": "Có vấn đề gì xin cứ gọi điện cho tôi bất cứ lúc nào."
+  },
+  "所以": {
+    "vi": "cho nên, vì vậy",
+    "ex": "因为下雨，所以我们没出门。",
+    "exVi": "Vì trời mưa nên chúng tôi không ra ngoài."
+  },
+  "所有": {
+    "vi": "tất cả, mọi, sở hữu",
+    "ex": "今天所有的同学都来了。",
+    "exVi": "Hôm nay tất cả các bạn học đều đã đến."
+  },
+  "它": {
+    "vi": "nó (chỉ vật, con vật)",
+    "ex": "这只小猫很可爱，我喜欢它。",
+    "exVi": "Chú mèo con này rất đáng yêu, tôi thích nó."
+  },
+  "它们": {
+    "vi": "chúng nó (chỉ vật, con vật)",
+    "ex": "公园里有几只小狗，它们在跑。",
+    "exVi": "Trong công viên có mấy chú chó con, chúng đang chạy."
+  },
+  "太太": {
+    "vi": "bà, phu nhân, vợ",
+    "ex": "张先生和他太太都很友好。",
+    "exVi": "Ông Trương và vợ ông ấy đều rất thân thiện."
+  },
+  "太阳": {
+    "vi": "mặt trời",
+    "ex": "雨停了，太阳出来了。",
+    "exVi": "Mưa tạnh rồi, mặt trời đã ló rạng."
+  },
+  "态度": {
+    "vi": "thái độ",
+    "ex": "这家店的服务态度非常好。",
+    "exVi": "Thái độ phục vụ của cửa hàng này rất tốt."
+  },
+  "讨论": {
+    "vi": "thảo luận, bàn luận",
+    "ex": "下课后我们一起讨论这道题。",
+    "exVi": "Sau giờ học chúng ta cùng thảo luận câu hỏi này nhé."
+  },
+  "套": {
+    "vi": "bộ (lượng từ), lồng vào",
+    "ex": "哥哥在城里买了一套新房。",
+    "exVi": "Anh trai đã mua một căn nhà mới trong thành phố."
+  },
+  "特别": {
+    "vi": "đặc biệt, vô cùng",
+    "ex": "这个地方的风景特别美。",
+    "exVi": "Phong cảnh ở nơi này đặc biệt đẹp."
+  },
+  "特点": {
+    "vi": "đặc điểm",
+    "ex": "每个季节都有自己的特点。",
+    "exVi": "Mỗi mùa đều có đặc điểm riêng của mình."
+  },
+  "疼": {
+    "vi": "đau, nhức, thương yêu",
+    "ex": "我吃了凉东西，现在肚子疼。",
+    "exVi": "Tôi ăn đồ lạnh nên giờ bị đau bụng."
+  },
+  "提": {
+    "vi": "xách, nhấc, nhắc đến",
+    "ex": "箱子太重，我帮您提吧。",
+    "exVi": "Vali nặng quá, để tôi xách giúp bác nhé."
+  },
+  "提出": {
+    "vi": "đưa ra, đề xuất",
+    "ex": "他在会上提出了很好的建议。",
+    "exVi": "Anh ấy đã đưa ra một kiến nghị rất hay trong cuộc họp."
+  },
+  "提到": {
+    "vi": "nhắc đến, đề cập đến",
+    "ex": "信里提到了他的新工作。",
+    "exVi": "Trong thư có nhắc đến công việc mới của anh ấy."
+  },
+  "提高": {
+    "vi": "nâng cao, cải thiện",
+    "ex": "多听多说能提高汉语水平。",
+    "exVi": "Nghe nhiều nói nhiều có thể nâng cao trình độ tiếng Hán."
+  },
+  "题": {
+    "vi": "đề bài, câu hỏi",
+    "ex": "这道数学题我不会做。",
+    "exVi": "Bài toán này tôi không biết làm."
+  },
+  "体育": {
+    "vi": "thể dục, thể thao",
+    "ex": "弟弟最喜欢上体育课。",
+    "exVi": "Em trai thích nhất là học môn thể dục."
+  },
+  "体育场": {
+    "vi": "sân vận động",
+    "ex": "周末体育场有一场足球赛。",
+    "exVi": "Cuối tuần sân vận động có một trận đấu bóng đá."
+  },
+  "体育馆": {
+    "vi": "nhà thi đấu, nhà thể chất",
+    "ex": "我们去体育馆打羽毛球吧。",
+    "exVi": "Chúng ta đến nhà thi đấu đánh cầu lông đi."
+  },
+  "天上": {
+    "vi": "trên trời",
+    "ex": "天上有几朵白色的云。",
+    "exVi": "Trên trời có mấy đám mây trắng."
+  },
+  "条": {
+    "vi": "chiếc, con, cái (lượng từ vật dài)",
+    "ex": "妈妈给我买了一条新裙子。",
+    "exVi": "Mẹ đã mua cho tôi một chiếc váy mới."
+  },
+  "条件": {
+    "vi": "điều kiện",
+    "ex": "现在大家的生活条件好多了。",
+    "exVi": "Bây giờ điều kiện sống của mọi người tốt hơn nhiều rồi."
+  },
+  "听讲": {
+    "vi": "nghe giảng",
+    "ex": "上课时要认真听讲。",
+    "exVi": "Khi lên lớp phải chăm chú nghe giảng."
+  },
+  "听说": {
+    "vi": "nghe nói",
+    "ex": "听说下周就要放假了。",
+    "exVi": "Nghe nói tuần sau là được nghỉ rồi."
+  },
+  "停": {
+    "vi": "dừng, tạnh, đỗ (xe)",
+    "ex": "公共汽车在前面停了下来。",
+    "exVi": "Xe buýt đã dừng lại ở phía trước."
+  },
+  "停车": {
+    "vi": "đỗ xe, dừng xe",
+    "ex": "这条路边不能随便停车。",
+    "exVi": "Bên lề đường này không được đỗ xe tùy tiện."
+  },
+  "停车场": {
+    "vi": "bãi đỗ xe",
+    "ex": "超市后面有一个大停车场。",
+    "exVi": "Phía sau siêu thị có một bãi đỗ xe lớn."
+  },
+  "挺": {
+    "vi": "khá, rất",
+    "ex": "今天的天气挺暖和的。",
+    "exVi": "Thời tiết hôm nay khá ấm áp."
+  },
+  "挺好": {
+    "vi": "khá tốt, rất tốt",
+    "ex": "我觉得你的想法挺好。",
+    "exVi": "Tôi thấy ý kiến của bạn khá hay."
+  },
+  "通": {
+    "vi": "thông, nối máy, thông suốt",
+    "ex": "电话打通了，你快说吧。",
+    "exVi": "Điện thoại gọi thông rồi, bạn mau nói đi."
+  },
+  "通过": {
+    "vi": "thông qua, vượt qua, thi đỗ",
+    "ex": "她顺利通过了汉语考试。",
+    "exVi": "Cô ấy đã thi đỗ kỳ thi tiếng Hán một cách suôn sẻ."
+  },
+  "通知": {
+    "vi": "thông báo",
+    "ex": "有消息我会马上通知你。",
+    "exVi": "Có tin tức tôi sẽ lập tức thông báo cho bạn."
+  },
+  "同时": {
+    "vi": "đồng thời, cùng lúc",
+    "ex": "他一边工作，同时准备考试。",
+    "exVi": "Anh ấy vừa đi làm, đồng thời ôn thi."
+  },
+  "同事": {
+    "vi": "đồng nghiệp",
+    "ex": "我的同事们都很热情。",
+    "exVi": "Các đồng nghiệp của tôi đều rất nhiệt tình."
+  },
+  "同样": {
+    "vi": "giống nhau, tương tự, cũng như vậy",
+    "ex": "我们两个买了同样的书包。",
+    "exVi": "Hai đứa tôi đã mua chiếc cặp sách giống nhau."
+  },
+  "头": {
+    "vi": "đầu, con (lượng từ gia súc)",
+    "ex": "我感冒了，今天有点儿头疼。",
+    "exVi": "Tôi bị cảm rồi, hôm nay hơi đau đầu."
+  },
+  "头发": {
+    "vi": "tóc",
+    "ex": "姐姐把长头发剪短了。",
+    "exVi": "Chị gái đã cắt ngắn mái tóc dài rồi."
+  },
+  "图片": {
+    "vi": "hình ảnh, bức ảnh",
+    "ex": "这张图片拍得真清楚。",
+    "exVi": "Bức ảnh này chụp thật rõ nét."
+  },
+  "推": {
+    "vi": "đẩy",
+    "ex": "这扇门往里推就能打开。",
+    "exVi": "Cánh cửa này đẩy vào trong là mở được."
+  },
+  "腿": {
+    "vi": "chân, đùi",
+    "ex": "我今天走了很多路，腿很累。",
+    "exVi": "Hôm nay tôi đi bộ rất nhiều, chân rất mỏi."
+  },
+  "外地": {
+    "vi": "nơi khác, tỉnh ngoài",
+    "ex": "他是从外地来这里工作的。",
+    "exVi": "Anh ấy từ tỉnh ngoài đến đây làm việc."
+  },
+  "外卖": {
+    "vi": "đồ ăn giao tận nơi, đồ mang đi",
+    "ex": "今天不想做饭，我们点外卖吧。",
+    "exVi": "Hôm nay không muốn nấu cơm, chúng ta gọi đồ giao tận nơi đi."
+  },
+  "完": {
+    "vi": "xong, hết",
+    "ex": "我刚做完今天的作业。",
+    "exVi": "Tôi vừa làm xong bài tập hôm nay."
+  },
+  "完成": {
+    "vi": "hoàn thành",
+    "ex": "你今天能完成这些作业吗？",
+    "exVi": "Hôm nay bạn có thể hoàn thành đống bài tập này không?"
+  },
+  "完全": {
+    "vi": "hoàn toàn",
+    "ex": "我完全同意你的意见。",
+    "exVi": "Tôi hoàn toàn đồng ý với ý kiến của bạn."
+  },
+  "晚安": {
+    "vi": "chúc ngủ ngon",
+    "ex": "时间不早了，祝你晚安！",
+    "exVi": "Muộn rồi, chúc bạn ngủ ngon!"
+  },
+  "晚报": {
+    "vi": "báo chiều, báo buổi tối",
+    "ex": "爷爷每天都看北京晚报。",
+    "exVi": "Ông nội mỗi ngày đều đọc báo chiều Bắc Kinh."
+  },
+  "晚餐": {
+    "vi": "bữa tối",
+    "ex": "今晚的晚餐做得真好吃。",
+    "exVi": "Bữa tối hôm nay nấu ngon thật."
+  },
+  "晚会": {
+    "vi": "đêm hội, tiệc tối",
+    "ex": "学校周末有一场新年晚会。",
+    "exVi": "Cuối tuần trường có một đêm hội đón năm mới."
+  },
+  "碗": {
+    "vi": "bát, chén",
+    "ex": "请给我来一碗牛肉面。",
+    "exVi": "Làm ơn cho tôi một bát mì bò."
+  },
+  "万": {
+    "vi": "vạn, mười nghìn",
+    "ex": "这辆新车只要五万块钱。",
+    "exVi": "Chiếc xe mới này chỉ năm vạn tệ thôi."
+  },
+  "网": {
+    "vi": "mạng, lưới",
+    "ex": "这里信号不好，上不了网。",
+    "exVi": "Ở đây sóng yếu, không lên mạng được."
+  },
+  "网球": {
+    "vi": "quần vợt, bóng tennis",
+    "ex": "爸爸每个周六都去打网球。",
+    "exVi": "Bố mỗi thứ bảy đều đi đánh quần vợt."
+  },
+  "网站": {
+    "vi": "trang web",
+    "ex": "这个网站可以免费学汉语。",
+    "exVi": "Trang web này có thể học tiếng Hán miễn phí."
+  },
+  "往": {
+    "vi": "về phía, hướng về",
+    "ex": "往前走五分钟就是地铁站。",
+    "exVi": "Đi về phía trước năm phút là tới ga tàu điện ngầm."
+  },
+  "为": {
+    "vi": "vì, cho, làm",
+    "ex": "妈妈每天为我们准备早饭。",
+    "exVi": "Mẹ mỗi ngày đều chuẩn bị bữa sáng cho chúng tôi."
+  },
+  "为什么": {
+    "vi": "tại sao, vì sao",
+    "ex": "你今天为什么来得这么晚？",
+    "exVi": "Tại sao hôm nay bạn đến muộn thế?"
+  },
+  "位": {
+    "vi": "vị (lượng từ chỉ người lịch sự), chỗ",
+    "ex": "那位老师教我们口语课。",
+    "exVi": "Vị giáo viên kia dạy lớp khẩu ngữ cho chúng tôi."
+  },
+  "味道": {
+    "vi": "mùi vị, hương vị",
+    "ex": "这道菜的味道真不错。",
+    "exVi": "Hương vị của món ăn này thật ngon."
+  },
+  "喂": {
+    "vi": "a lô, này, cho ăn",
+    "ex": "喂，请问王经理在公司吗？",
+    "exVi": "A lô, xin hỏi giám đốc Vương có ở công ty không?"
+  },
+  "温度": {
+    "vi": "nhiệt độ",
+    "ex": "今天房间里的温度很合适。",
+    "exVi": "Nhiệt độ trong phòng hôm nay rất dễ chịu."
+  },
+  "闻": {
+    "vi": "ngửi",
+    "ex": "你闻一下，这花真香！",
+    "exVi": "Bạn ngửi thử xem, bông hoa này thơm quá!"
+  },
+  "问路": {
+    "vi": "hỏi đường",
+    "ex": "我不认识路，去问路吧。",
+    "exVi": "Tôi không biết đường, đi hỏi đường thôi."
+  },
+  "问题": {
+    "vi": "câu hỏi, vấn đề",
+    "ex": "如果你有问题，可以举手问。",
+    "exVi": "Nếu bạn có câu hỏi thì có thể giơ tay hỏi."
+  },
+  "午餐": {
+    "vi": "bữa trưa",
+    "ex": "我们中午一起吃午餐吧。",
+    "exVi": "Trưa nay chúng ta cùng ăn bữa trưa nhé."
+  },
+  "午睡": {
+    "vi": "ngủ trưa",
+    "ex": "爷爷每天中午都要午睡。",
+    "exVi": "Ông nội mỗi buổi trưa đều phải ngủ trưa."
+  },
+  "习惯": {
+    "vi": "thói quen, quen với",
+    "ex": "我已经习惯早睡早起了。",
+    "exVi": "Tôi đã quen với việc ngủ sớm dậy sớm rồi."
+  },
+  "洗衣机": {
+    "vi": "máy giặt",
+    "ex": "妈妈用洗衣机洗衣服。",
+    "exVi": "Mẹ dùng máy giặt để giặt quần áo."
+  },
+  "洗澡": {
+    "vi": "tắm, tắm rửa",
+    "ex": "运动完我想先去洗澡。",
+    "exVi": "Tập thể dục xong tôi muốn đi tắm trước."
+  },
+  "西北": {
+    "vi": "tây bắc",
+    "ex": "今年秋天我们想去西北旅游。",
+    "exVi": "Mùa thu năm nay chúng tôi muốn đi du lịch vùng Tây Bắc."
+  },
+  "西餐": {
+    "vi": "món Âu, đồ ăn phương Tây",
+    "ex": "周末我们去吃西餐吧。",
+    "exVi": "Cuối tuần chúng ta đi ăn món Âu nhé."
+  },
+  "西方": {
+    "vi": "phương Tây",
+    "ex": "他对西方历史很感兴趣。",
+    "exVi": "Anh ấy rất có hứng thú với lịch sử phương Tây."
+  },
+  "西南": {
+    "vi": "tây nam",
+    "ex": "火车站就在学校的西南边。",
+    "exVi": "Ga tàu hỏa nằm ngay phía tây nam của trường học."
+  },
+  "西医": {
+    "vi": "tây y, bác sĩ tây y",
+    "ex": "生病时他习惯去看西医。",
+    "exVi": "Khi bị ốm anh ấy quen đi khám tây y."
+  },
+  "下雪": {
+    "vi": "tuyết rơi",
+    "ex": "快看窗外，外面下雪了！",
+    "exVi": "Mau nhìn ra ngoài cửa sổ kìa, ngoài trời tuyết rơi rồi!"
+  },
+  "下周": {
+    "vi": "tuần sau",
+    "ex": "下周一我们有一场考试。",
+    "exVi": "Thứ hai tuần sau chúng tôi có một kỳ thi."
+  },
+  "夏天": {
+    "vi": "mùa hè",
+    "ex": "夏天最适合去海边游泳。",
+    "exVi": "Mùa hè thích hợp nhất là đi biển bơi lội."
+  },
+  "相机": {
+    "vi": "máy ảnh",
+    "ex": "出门旅游别忘了带相机。",
+    "exVi": "Đi du lịch đừng quên mang theo máy ảnh."
+  },
+  "相同": {
+    "vi": "giống nhau, tương đồng",
+    "ex": "我们俩的爱好完全相同。",
+    "exVi": "Sở thích của hai đứa tôi hoàn toàn giống nhau."
+  },
+  "相信": {
+    "vi": "tin tưởng",
+    "ex": "我相信你一定能考好。",
+    "exVi": "Tôi tin chắc bạn nhất định sẽ thi tốt."
+  },
+  "响": {
+    "vi": "kêu, vang, to (âm thanh)",
+    "ex": "你的手机响了，快接吧。",
+    "exVi": "Điện thoại của bạn đổ chuông rồi, mau nghe đi."
+  },
+  "想到": {
+    "vi": "nghĩ đến, nghĩ ra",
+    "ex": "我刚才想到一个好办法。",
+    "exVi": "Lúc nãy tôi vừa nghĩ ra một cách hay."
+  },
+  "想法": {
+    "vi": "suy nghĩ, ý kiến, ý tưởng",
+    "ex": "关于这件事，你有什么想法？",
+    "exVi": "Về việc này, bạn có suy nghĩ gì không?"
+  },
+  "想起": {
+    "vi": "nhớ lại, nhớ ra",
+    "ex": "我突然想起今天是她生日。",
+    "exVi": "Tôi chợt nhớ ra hôm nay là sinh nhật cô ấy."
+  },
+  "向": {
+    "vi": "hướng về, về phía",
+    "ex": "你向前走一百米就到了。",
+    "exVi": "Bạn đi về phía trước một trăm mét là tới."
+  },
+  "像": {
+    "vi": "giống, như",
+    "ex": "小女儿长得很像她妈妈。",
+    "exVi": "Cô con gái nhỏ trông rất giống mẹ của bé."
+  },
+  "小声": {
+    "vi": "nhỏ tiếng, nói nhỏ",
+    "ex": "图书馆里请大家小声说话。",
+    "exVi": "Trong thư viện xin mọi người hãy nói chuyện nhỏ tiếng."
+  },
+  "小时候": {
+    "vi": "lúc nhỏ, hồi bé",
+    "ex": "小时候我经常去外婆家玩。",
+    "exVi": "Hồi bé tôi thường xuyên sang nhà bà ngoại chơi."
+  },
+  "小说": {
+    "vi": "tiểu thuyết",
+    "ex": "睡前我喜欢看一会儿小说。",
+    "exVi": "Trước khi ngủ tôi thích đọc tiểu thuyết một lát."
+  },
+  "小心": {
+    "vi": "cẩn thận",
+    "ex": "过马路的时候要小心点儿！",
+    "exVi": "Khi sang đường phải cẩn thận một chút!"
+  },
+  "小组": {
+    "vi": "nhóm, tổ",
+    "ex": "我们班分成了四个学习小组。",
+    "exVi": "Lớp chúng tôi chia thành bốn nhóm học tập."
+  },
+  "校园": {
+    "vi": "khuôn viên trường học",
+    "ex": "春天的校园里开满了花。",
+    "exVi": "Khuôn viên trường mùa xuân nở đầy hoa."
+  },
+  "校长": {
+    "vi": "hiệu trưởng",
+    "ex": "明天上午校长要给我们讲话。",
+    "exVi": "Sáng mai hiệu trưởng sẽ nói chuyện với chúng tôi."
+  },
+  "笑话": {
+    "vi": "chuyện cười, chế giễu",
+    "ex": "他讲的笑话真有意思。",
+    "exVi": "Câu chuyện cười anh ấy kể thật thú vị."
+  },
+  "笑话儿": {
+    "vi": "chuyện cười, trò cười",
+    "ex": "哥哥爱给我讲有趣的笑话儿。",
+    "exVi": "Anh trai thích kể cho tôi nghe những câu chuyện cười thú vị."
+  },
+  "鞋": {
+    "vi": "giày",
+    "ex": "这双新鞋穿起来很舒服。",
+    "exVi": "Đôi giày mới này đi rất thoải mái."
+  },
+  "心里": {
+    "vi": "trong lòng",
+    "ex": "听到好消息，我心里真高兴。",
+    "exVi": "Nghe được tin vui, trong lòng tôi thật phấn khởi."
+  },
+  "心情": {
+    "vi": "tâm trạng",
+    "ex": "今天天气好，我的心情也不错。",
+    "exVi": "Hôm nay thời tiết đẹp, tâm trạng của tôi cũng rất tốt."
+  },
+  "心中": {
+    "vi": "trong lòng",
+    "ex": "我心中一直很感谢那位老师。",
+    "exVi": "Trong lòng tôi vẫn luôn rất biết ơn vị giáo viên ấy."
+  },
+  "新闻": {
+    "vi": "tin tức, thời sự",
+    "ex": "爸爸每天晚上都要看新闻。",
+    "exVi": "Bố mỗi tối đều xem bản tin thời sự."
+  },
+  "信": {
+    "vi": "thư, tin tưởng",
+    "ex": "我给老朋友写了一封长信。",
+    "exVi": "Tôi đã viết một bức thư dài cho người bạn cũ."
+  },
+  "信号": {
+    "vi": "tín hiệu, sóng (điện thoại)",
+    "ex": "电梯里没有手机信号。",
+    "exVi": "Trong thang máy không có sóng điện thoại."
+  },
+  "信息": {
+    "vi": "thông tin, tin nhắn",
+    "ex": "刚才有人给你发了条信息。",
+    "exVi": "Lúc nãy có người gửi tin nhắn cho bạn."
+  },
+  "信心": {
+    "vi": "lòng tin, sự tự tin",
+    "ex": "我对明天的比赛很有信心。",
+    "exVi": "Tôi rất tự tin vào cuộc thi ngày mai."
+  },
+  "信用卡": {
+    "vi": "thẻ tín dụng",
+    "ex": "请问这里能用信用卡吗？",
+    "exVi": "Xin hỏi ở đây có dùng được thẻ tín dụng không?"
+  },
+  "星星": {
+    "vi": "ngôi sao",
+    "ex": "今晚天上的星星真亮啊！",
+    "exVi": "Những ngôi sao trên trời tối nay sáng thật đấy!"
+  },
+  "行动": {
+    "vi": "hành động, di chuyển",
+    "ex": "大家一起行动会更快完成。",
+    "exVi": "Mọi người cùng nhau hành động sẽ hoàn thành nhanh hơn."
+  },
+  "行人": {
+    "vi": "người đi bộ",
+    "ex": "开车时要注意路上的行人。",
+    "exVi": "Khi lái xe phải chú ý người đi bộ trên đường."
+  },
+  "行为": {
+    "vi": "hành vi, cách cư xử",
+    "ex": "这种行为非常不好。",
+    "exVi": "Hành vi như thế này rất không tốt."
+  },
+  "姓": {
+    "vi": "họ (tên họ)",
+    "ex": "请问，您贵姓？",
+    "exVi": "Xin hỏi, quý danh (họ) của ngài là gì?"
+  },
+  "姓名": {
+    "vi": "họ và tên, họ tên",
+    "ex": "请在这里写下你的姓名。",
+    "exVi": "Xin vui lòng viết họ tên của bạn vào đây."
+  },
+  "休假": {
+    "vi": "nghỉ phép, nghỉ lễ",
+    "ex": "下个月我要休假一周。",
+    "exVi": "Tháng sau tôi sẽ nghỉ phép một tuần."
+  },
+  "许多": {
+    "vi": "rất nhiều, nhiều",
+    "ex": "公园里有许多人在散步。",
+    "exVi": "Trong công viên có rất nhiều người đang đi dạo."
+  },
+  "选": {
+    "vi": "chọn, lựa chọn",
+    "ex": "我选了一本有趣的书。",
+    "exVi": "Tôi đã chọn một cuốn sách thú vị."
+  },
+  "学期": {
+    "vi": "học kỳ",
+    "ex": "新学期明天就开始了。",
+    "exVi": "Học kỳ mới sẽ bắt đầu vào ngày mai."
+  },
+  "雪": {
+    "vi": "tuyết",
+    "ex": "外面正在下大雪。",
+    "exVi": "Bên ngoài tuyết đang rơi rất to."
+  },
+  "颜色": {
+    "vi": "màu sắc, màu",
+    "ex": "你最喜欢什么颜色？",
+    "exVi": "Bạn thích màu sắc nào nhất?"
+  },
+  "眼": {
+    "vi": "mắt, cái nhìn",
+    "ex": "他看了一眼手表就走了。",
+    "exVi": "Anh ấy nhìn đồng hồ một cái rồi đi ngay."
+  },
+  "眼睛": {
+    "vi": "đôi mắt, mắt",
+    "ex": "她的眼睛又大又亮。",
+    "exVi": "Đôi mắt của cô ấy vừa to vừa sáng."
+  },
+  "养": {
+    "vi": "nuôi, nuôi dưỡng",
+    "ex": "我家养了一只可爱的小猫。",
+    "exVi": "Nhà tôi nuôi một chú mèo con đáng yêu."
+  },
+  "样子": {
+    "vi": "dáng vẻ, vẻ ngoài, kiểu dáng",
+    "ex": "她笑的样子真好看。",
+    "exVi": "Dáng vẻ lúc cô ấy cười thật đẹp."
+  },
+  "药": {
+    "vi": "thuốc",
+    "ex": "感冒了要记得吃药。",
+    "exVi": "Bị cảm rồi thì phải nhớ uống thuốc."
+  },
+  "药店": {
+    "vi": "hiệu thuốc, nhà thuốc",
+    "ex": "医院旁边有一家药店。",
+    "exVi": "Bên cạnh bệnh viện có một hiệu thuốc."
+  },
+  "药片": {
+    "vi": "viên thuốc",
+    "ex": "请喝点儿水吃这些药片。",
+    "exVi": "Xin hãy uống chút nước để uống những viên thuốc này."
+  },
+  "药水": {
+    "vi": "thuốc nước, dung dịch thuốc",
+    "ex": "医生给我开了两瓶药水。",
+    "exVi": "Bác sĩ kê cho tôi hai chai thuốc nước."
+  },
+  "要求": {
+    "vi": "yêu cầu, đòi hỏi",
+    "ex": "你对房间有什么要求吗？",
+    "exVi": "Bạn có yêu cầu gì về căn phòng không?"
+  },
+  "也许": {
+    "vi": "có lẽ, biết đâu",
+    "ex": "明天也许会下雨。",
+    "exVi": "Ngày mai có lẽ trời sẽ mưa."
+  },
+  "夜": {
+    "vi": "đêm, ban đêm",
+    "ex": "昨晚我一夜没睡好。",
+    "exVi": "Tối qua tôi cả đêm ngủ không ngon."
+  },
+  "夜里": {
+    "vi": "ban đêm, trong đêm",
+    "ex": "夜里外面非常安静。",
+    "exVi": "Ban đêm bên ngoài vô cùng yên tĩnh."
+  },
+  "一般": {
+    "vi": "thông thường, bình thường, nói chung",
+    "ex": "我一般七点钟起床。",
+    "exVi": "Tôi thường thức dậy lúc bảy giờ."
+  },
+  "一部分": {
+    "vi": "một phần, một bộ phận",
+    "ex": "这只是一部分原因。",
+    "exVi": "Đây chỉ là một phần nguyên nhân thôi."
+  },
+  "一点点": {
+    "vi": "một chút xíu, một ít",
+    "ex": "我只懂一点点汉语。",
+    "exVi": "Tôi chỉ hiểu một chút xíu tiếng Hán."
+  },
+  "一定": {
+    "vi": "nhất định, chắc chắn",
+    "ex": "明天我一定准时到。",
+    "exVi": "Ngày mai tôi nhất định sẽ đến đúng giờ."
+  },
+  "一共": {
+    "vi": "tổng cộng, tất cả",
+    "ex": "这些水果一共三十块钱。",
+    "exVi": "Chỗ hoa quả này tổng cộng ba mươi tệ."
+  },
+  "一路平安": {
+    "vi": "thượng lộ bình an, đi đường bình an",
+    "ex": "祝你一路平安！",
+    "exVi": "Chúc bạn thượng lộ bình an!"
+  },
+  "一路顺风": {
+    "vi": "thuận buồm xuôi gió, thượng lộ bình an",
+    "ex": "祝大家一路顺风！",
+    "exVi": "Chúc mọi người thượng lộ bình an!"
+  },
+  "一生": {
+    "vi": "cả đời, suốt đời",
+    "ex": "爷爷一生都住在这里。",
+    "exVi": "Ông nội cả đời đều sống ở đây."
+  },
+  "一直": {
+    "vi": "luôn luôn, suốt, đi thẳng",
+    "ex": "往前一直走就是车站。",
+    "exVi": "Đi thẳng về phía trước chính là bến xe."
+  },
+  "已经": {
+    "vi": "đã",
+    "ex": "现在已经晚上十点了。",
+    "exVi": "Bây giờ đã là mười giờ tối rồi."
+  },
+  "以后": {
+    "vi": "sau này, sau khi",
+    "ex": "下班以后我去买菜。",
+    "exVi": "Sau khi tan làm tôi sẽ đi mua thức ăn."
+  },
+  "以前": {
+    "vi": "trước đây, trước khi",
+    "ex": "我以前学过三年钢琴。",
+    "exVi": "Trước đây tôi từng học đàn piano ba năm."
+  },
+  "以上": {
+    "vi": "trở lên, trên đây",
+    "ex": "十八岁以上可以参加。",
+    "exVi": "Từ mười tám tuổi trở lên có thể tham gia."
+  },
+  "以外": {
+    "vi": "ngoài ra, trừ... ra",
+    "ex": "除了中文以外，我还学英语。",
+    "exVi": "Ngoài tiếng Trung ra, tôi còn học tiếng Anh."
+  },
+  "以为": {
+    "vi": "tưởng rằng, cho rằng",
+    "ex": "我以为今天是星期六。",
+    "exVi": "Tôi cứ tưởng hôm nay là thứ Bảy."
+  },
+  "以下": {
+    "vi": "trở xuống, dưới đây",
+    "ex": "请认真看以下问题。",
+    "exVi": "Hãy xem kỹ những câu hỏi dưới đây."
+  },
+  "椅子": {
+    "vi": "cái ghế, ghế tựa",
+    "ex": "请把那把椅子搬过来。",
+    "exVi": "Hãy khiêng chiếc ghế kia lại đây giúp tôi."
+  },
+  "亿": {
+    "vi": "trăm triệu, ức",
+    "ex": "中国有十几亿人口。",
+    "exVi": "Trung Quốc có hơn một tỷ dân số."
+  },
+  "意见": {
+    "vi": "ý kiến, quan điểm",
+    "ex": "关于这件事，你有什么意见？",
+    "exVi": "Về việc này, bạn có ý kiến gì không?"
+  },
+  "意思": {
+    "vi": "ý nghĩa, ý, hứng thú",
+    "ex": "这句话是什么意思？",
+    "exVi": "Câu nói này có ý nghĩa là gì?"
+  },
+  "因为": {
+    "vi": "bởi vì, vì",
+    "ex": "因为下雨，我们没去爬山。",
+    "exVi": "Vì trời mưa nên chúng tôi không đi leo núi."
+  },
+  "阴": {
+    "vi": "âm u, nhiều mây",
+    "ex": "今天天很阴，快下雨了。",
+    "exVi": "Hôm nay trời rất âm u, sắp mưa rồi."
+  },
+  "阴天": {
+    "vi": "trời âm u, ngày nhiều mây",
+    "ex": "天气预报说今天是阴天。",
+    "exVi": "Dự báo thời tiết nói hôm nay trời âm u."
+  },
+  "音节": {
+    "vi": "âm tiết",
+    "ex": "这个词有两个音节。",
+    "exVi": "Từ này có hai âm tiết."
+  },
+  "音乐": {
+    "vi": "âm nhạc, nhạc",
+    "ex": "我喜欢边看书边听音乐。",
+    "exVi": "Tôi thích vừa đọc sách vừa nghe nhạc."
+  },
+  "音乐会": {
+    "vi": "buổi hòa nhạc",
+    "ex": "周六晚上有一场音乐会。",
+    "exVi": "Tối thứ Bảy có một buổi hòa nhạc."
+  },
+  "银行": {
+    "vi": "ngân hàng",
+    "ex": "我要去银行换一点钱。",
+    "exVi": "Tôi cần đi ngân hàng đổi một ít tiền."
+  },
+  "银行卡": {
+    "vi": "thẻ ngân hàng",
+    "ex": "我的银行卡忘在家里了。",
+    "exVi": "Thẻ ngân hàng của tôi để quên ở nhà rồi."
+  },
+  "应该": {
+    "vi": "nên, phải",
+    "ex": "我们应该多帮助别人。",
+    "exVi": "Chúng ta nên giúp đỡ người khác nhiều hơn."
+  },
+  "英文": {
+    "vi": "tiếng Anh (chữ viết)",
+    "ex": "这本英文小说很有趣。",
+    "exVi": "Cuốn tiểu thuyết tiếng Anh này rất thú vị."
+  },
+  "英语": {
+    "vi": "tiếng Anh",
+    "ex": "她的英语说得非常好。",
+    "exVi": "Cô ấy nói tiếng Anh rất giỏi."
+  },
+  "影片": {
+    "vi": "bộ phim, phim",
+    "ex": "这部新影片非常好看。",
+    "exVi": "Bộ phim mới này rất hay."
+  },
+  "影响": {
+    "vi": "ảnh hưởng, tác động",
+    "ex": "这件事对他的影响很大。",
+    "exVi": "Chuyện này ảnh hưởng rất lớn đến anh ấy."
+  },
+  "永远": {
+    "vi": "mãi mãi, vĩnh viễn",
+    "ex": "我们永远都是好朋友。",
+    "exVi": "Chúng ta mãi mãi là bạn tốt của nhau."
+  },
+  "油": {
+    "vi": "dầu, dầu ăn, xăng",
+    "ex": "做菜的时候别放太多油。",
+    "exVi": "Lúc nấu ăn đừng cho quá nhiều dầu ăn."
+  },
+  "游客": {
+    "vi": "du khách, khách du lịch",
+    "ex": "放假时这里的游客很多。",
+    "exVi": "Vào kỳ nghỉ du khách ở đây rất đông."
+  },
+  "有点儿": {
+    "vi": "hơi, có chút",
+    "ex": "今天的天气有点儿冷。",
+    "exVi": "Thời tiết hôm nay hơi lạnh."
+  },
+  "有空儿": {
+    "vi": "rảnh rỗi, có thời gian rảnh",
+    "ex": "明天下午你有空儿吗？",
+    "exVi": "Chiều mai bạn có rảnh không?"
+  },
+  "有人": {
+    "vi": "có người, ai đó",
+    "ex": "外面好像有人敲门。",
+    "exVi": "Bên ngoài hình như có người gõ cửa."
+  },
+  "有一点儿": {
+    "vi": "hơi, có một chút",
+    "ex": "爬完山我有一点儿累。",
+    "exVi": "Leo núi xong tôi hơi mệt một chút."
+  },
+  "有意思": {
+    "vi": "thú vị, hay",
+    "ex": "这个故事真有意思！",
+    "exVi": "Câu chuyện này thật thú vị!"
+  },
+  "又": {
+    "vi": "lại, vừa... vừa...",
+    "ex": "他昨天又来找你了。",
+    "exVi": "Hôm qua anh ấy lại đến tìm bạn đấy."
+  },
+  "友好": {
+    "vi": "thân thiện, hữu nghị",
+    "ex": "这里的人都很友好。",
+    "exVi": "Người dân ở đây đều rất thân thiện."
+  },
+  "鱼": {
+    "vi": "cá",
+    "ex": "妈妈做的鱼非常好吃。",
+    "exVi": "Món cá mẹ làm rất ngon."
+  },
+  "语言": {
+    "vi": "ngôn ngữ",
+    "ex": "学习一门新语言需要时间。",
+    "exVi": "Học một ngôn ngữ mới cần có thời gian."
+  },
+  "原来": {
+    "vi": "hóa ra, ban đầu, vốn dĩ",
+    "ex": "原来你就是小王的哥哥！",
+    "exVi": "Hóa ra anh chính là anh trai của Tiểu Vương!"
+  },
+  "原因": {
+    "vi": "nguyên nhân, lý do",
+    "ex": "你知道他迟到的原因吗？",
+    "exVi": "Bạn có biết lý do anh ấy đến muộn không?"
+  },
+  "院": {
+    "vi": "sân, viện",
+    "ex": "我们院里种了很多花。",
+    "exVi": "Trong sân nhà chúng tôi trồng rất nhiều hoa."
+  },
+  "院长": {
+    "vi": "viện trưởng, giám đốc bệnh viện",
+    "ex": "张院长今天下午要开会。",
+    "exVi": "Viện trưởng Trương chiều nay phải họp."
+  },
+  "院子": {
+    "vi": "sân, khoảng sân",
+    "ex": "奶奶正在院子里喝茶。",
+    "exVi": "Bà nội đang uống trà ở ngoài sân."
+  },
+  "愿意": {
+    "vi": "sẵn lòng, bằng lòng, muốn",
+    "ex": "我非常愿意帮助你。",
+    "exVi": "Tôi rất sẵn lòng giúp đỡ bạn."
+  },
+  "月份": {
+    "vi": "tháng (trong năm)",
+    "ex": "北京哪几个月份最舒服？",
+    "exVi": "Ở Bắc Kinh những tháng nào dễ chịu nhất?"
+  },
+  "月亮": {
+    "vi": "mặt trăng, trăng",
+    "ex": "今晚的月亮又圆又亮。",
+    "exVi": "Trăng tối nay vừa tròn vừa sáng."
+  },
+  "越": {
+    "vi": "càng",
+    "ex": "外面的雨越下越大了。",
+    "exVi": "Mưa bên ngoài càng lúc càng to."
+  },
+  "越来越": {
+    "vi": "càng ngày càng",
+    "ex": "他的中文说得越来越好。",
+    "exVi": "Anh ấy nói tiếng Trung càng ngày càng giỏi."
+  },
+  "云": {
+    "vi": "mây",
+    "ex": "蓝天上有几朵白云。",
+    "exVi": "Trên bầu trời xanh có mấy đám mây trắng."
+  },
+  "运动": {
+    "vi": "thể thao, tập thể dục, vận động",
+    "ex": "每天运动对身体很有好处。",
+    "exVi": "Tập thể dục mỗi ngày rất tốt cho sức khỏe."
+  },
+  "咱": {
+    "vi": "chúng ta, ta, mình",
+    "ex": "咱俩一起去吃午饭吧。",
+    "exVi": "Hai đứa mình cùng đi ăn trưa nhé."
+  },
+  "咱们": {
+    "vi": "chúng ta, tụi mình",
+    "ex": "咱们明天早上八点出发。",
+    "exVi": "Chúng ta tám giờ sáng mai xuất phát nhé."
+  },
+  "脏": {
+    "vi": "bẩn, dơ",
+    "ex": "你的手太脏了，快去洗洗。",
+    "exVi": "Tay của con bẩn quá rồi, mau đi rửa đi."
+  },
+  "早餐": {
+    "vi": "bữa sáng",
+    "ex": "你每天早上都吃早餐吗？",
+    "exVi": "Mỗi sáng bạn đều ăn bữa sáng chứ?"
+  },
+  "早晨": {
+    "vi": "buổi sáng, sáng sớm",
+    "ex": "早晨的空气特别新鲜。",
+    "exVi": "Không khí buổi sáng sớm đặc biệt trong lành."
+  },
+  "早就": {
+    "vi": "từ lâu đã, đã sớm",
+    "ex": "我早就把作业做完了。",
+    "exVi": "Tôi đã làm xong bài tập từ lâu rồi."
+  },
+  "怎么办": {
+    "vi": "làm thế nào, phải làm sao",
+    "ex": "手机丢了，现在怎么办？",
+    "exVi": "Điện thoại mất rồi, bây giờ phải làm sao?"
+  },
+  "怎么样": {
+    "vi": "thế nào, ra sao",
+    "ex": "你觉得这件衣服怎么样？",
+    "exVi": "Bạn thấy chiếc áo này thế nào?"
+  },
+  "怎样": {
+    "vi": "như thế nào, ra sao",
+    "ex": "请问去火车站怎样走？",
+    "exVi": "Xin hỏi đi đến ga tàu hỏa đi như thế nào?"
+  },
+  "占": {
+    "vi": "chiếm, chiếm giữ",
+    "ex": "这张大桌子占了很多地方。",
+    "exVi": "Chiếc bàn lớn này chiếm rất nhiều chỗ."
+  },
+  "站住": {
+    "vi": "đứng lại, dừng lại",
+    "ex": "别跑，快给我站住！",
+    "exVi": "Đừng chạy, mau đứng lại cho tôi!"
+  },
+  "长": {
+    "vi": "dài, lâu dài",
+    "ex": "这条河非常长。",
+    "exVi": "Con sông này vô cùng dài."
+  },
+  "长大": {
+    "vi": "lớn lên, trưởng thành",
+    "ex": "弟弟长大后想当医生。",
+    "exVi": "Em trai sau khi lớn lên muốn làm bác sĩ."
+  },
+  "找出": {
+    "vi": "tìm ra, phát hiện ra",
+    "ex": "请你找出句子里的错字。",
+    "exVi": "Em hãy tìm ra chữ sai trong câu này."
+  },
+  "照顾": {
+    "vi": "chăm sóc, trông nom",
+    "ex": "姐姐每天在家照顾妹妹。",
+    "exVi": "Chị gái mỗi ngày ở nhà chăm sóc em gái."
+  },
+  "照片": {
+    "vi": "bức ảnh, ảnh chụp",
+    "ex": "这是我们旅游时拍的照片。",
+    "exVi": "Đây là bức ảnh chúng tôi chụp khi đi du lịch."
+  },
+  "照相": {
+    "vi": "chụp ảnh",
+    "ex": "我们一起在桥边照相吧。",
+    "exVi": "Chúng ta cùng chụp ảnh ở bên cầu nhé."
+  },
+  "这么": {
+    "vi": "như thế này, đến thế, vậy",
+    "ex": "你怎么这么晚才回家？",
+    "exVi": "Sao bây giờ muộn thế này bạn mới về nhà?"
+  },
+  "这时": {
+    "vi": "lúc này, khi ấy",
+    "ex": "这时外面突然下起了雨。",
+    "exVi": "Lúc này bên ngoài trời bỗng nhiên đổ mưa."
+  },
+  "这时候": {
+    "vi": "lúc này, vào lúc này",
+    "ex": "这时候路上车非常多。",
+    "exVi": "Vào lúc này xe cộ trên đường rất đông."
+  },
+  "这样": {
+    "vi": "như thế này, như vậy",
+    "ex": "这样做又简单又方便。",
+    "exVi": "Làm như vậy vừa đơn giản vừa tiện lợi."
+  },
+  "真正": {
+    "vi": "thật sự, chân chính, đích thực",
+    "ex": "他是我真正的好朋友。",
+    "exVi": "Anh ấy là người bạn tốt thật sự của tôi."
+  },
+  "正常": {
+    "vi": "bình thường",
+    "ex": "现在一切都很正常。",
+    "exVi": "Bây giờ mọi thứ đều rất bình thường."
+  },
+  "正好": {
+    "vi": "vừa hay, vừa vặn, đúng lúc",
+    "ex": "这双鞋我穿正好合适。",
+    "exVi": "Đôi giày này tôi đi vừa vặn luôn."
+  },
+  "正确": {
+    "vi": "đúng đắn, chính xác",
+    "ex": "你的回答完全正确！",
+    "exVi": "Câu trả lời của bạn hoàn toàn chính xác!"
+  },
+  "正是": {
+    "vi": "chính là, đúng là",
+    "ex": "这正是我要找的那本书。",
+    "exVi": "Đây chính là cuốn sách tôi đang tìm."
+  },
+  "直接": {
+    "vi": "trực tiếp, thẳng thắn",
+    "ex": "有什么事请直接告诉我。",
+    "exVi": "Có chuyện gì xin hãy nói trực tiếp với tôi."
+  },
+  "只": {
+    "vi": "chỉ, chỉ có",
+    "ex": "我只喝了一杯热茶。",
+    "exVi": "Tôi chỉ uống một tách trà nóng thôi."
+  },
+  "只能": {
+    "vi": "chỉ có thể, đành phải",
+    "ex": "太晚了，我只能打车回去。",
+    "exVi": "Muộn quá rồi, tôi chỉ có thể bắt taxi về."
+  },
+  "只要": {
+    "vi": "chỉ cần, miễn là",
+    "ex": "只要努力，就一定能成功。",
+    "exVi": "Chỉ cần nỗ lực thì nhất định sẽ thành công."
+  },
+  "纸": {
+    "vi": "giấy, tờ giấy",
+    "ex": "请给我一张白色的纸。",
+    "exVi": "Làm ơn cho tôi một tờ giấy trắng."
+  },
+  "中餐": {
+    "vi": "món ăn Trung Quốc, bữa trưa",
+    "ex": "我们晚上去吃中餐吧。",
+    "exVi": "Tối nay chúng ta đi ăn món Trung Quốc nhé."
+  },
+  "中级": {
+    "vi": "trung cấp",
+    "ex": "我现在上中级汉语班。",
+    "exVi": "Hiện tại tôi đang học lớp tiếng Hán trung cấp."
+  },
+  "中年": {
+    "vi": "trung niên",
+    "ex": "那位中年男人是我们的老师。",
+    "exVi": "Người đàn ông trung niên kia là thầy giáo của chúng tôi."
+  },
+  "中小学": {
+    "vi": "trường tiểu học và trung học",
+    "ex": "附近有几所中小学。",
+    "exVi": "Gần đây có vài trường tiểu học và trung học."
+  },
+  "中心": {
+    "vi": "trung tâm, trọng tâm",
+    "ex": "这家饭店就在市中心。",
+    "exVi": "Nhà hàng này nằm ngay tại trung tâm thành phố."
+  },
+  "中医": {
+    "vi": "Đông y, bác sĩ Đông y",
+    "ex": "爷爷去医院看中医了。",
+    "exVi": "Ông nội đi bệnh viện khám Đông y rồi."
+  },
+  "重点": {
+    "vi": "trọng điểm, điểm chính",
+    "ex": "请记住今天讲的重点。",
+    "exVi": "Hãy nhớ kỹ trọng điểm của bài giảng hôm nay."
+  },
+  "重复": {
+    "vi": "lặp lại, nhắc lại",
+    "ex": "请您再重复一遍好吗？",
+    "exVi": "Ngài có thể nhắc lại một lần nữa được không?"
+  },
+  "重视": {
+    "vi": "coi trọng, chú trọng",
+    "ex": "学校非常重视体育课。",
+    "exVi": "Nhà trường vô cùng coi trọng môn thể dục."
+  },
+  "重新": {
+    "vi": "làm lại, lại từ đầu",
+    "ex": "写错了没关系，重新写吧。",
+    "exVi": "Viết sai không sao đâu, viết lại nhé."
+  },
+  "周": {
+    "vi": "tuần, chu kỳ",
+    "ex": "我每周去三次图书馆。",
+    "exVi": "Mỗi tuần tôi đến thư viện ba lần."
+  },
+  "周末": {
+    "vi": "cuối tuần",
+    "ex": "周末你打算去哪儿玩？",
+    "exVi": "Cuối tuần bạn dự định đi đâu chơi?"
+  },
+  "周年": {
+    "vi": "kỷ niệm tròn năm, năm tròn",
+    "ex": "今天是我们结婚三周年。",
+    "exVi": "Hôm nay là kỷ niệm ba năm ngày cưới của chúng tôi."
+  },
+  "主人": {
+    "vi": "chủ nhân, chủ nhà",
+    "ex": "热情的主人请我们喝茶。",
+    "exVi": "Người chủ nhà nhiệt tình mời chúng tôi uống trà."
+  },
+  "主要": {
+    "vi": "chủ yếu, chính",
+    "ex": "你来中国主要学什么？",
+    "exVi": "Bạn đến Trung Quốc chủ yếu học gì?"
+  },
+  "住房": {
+    "vi": "nhà ở, chỗ ở",
+    "ex": "大城市的住房很贵。",
+    "exVi": "Nhà ở ở các thành phố lớn rất đắt."
+  },
+  "住院": {
+    "vi": "nhập viện, nằm viện",
+    "ex": "奶奶生病住院三天了。",
+    "exVi": "Bà nội bị ốm nằm viện ba ngày rồi."
+  },
+  "装": {
+    "vi": "đựng, chứa, lắp đặt",
+    "ex": "这个包里装满了书。",
+    "exVi": "Trong chiếc túi này đựng đầy sách."
+  },
+  "准确": {
+    "vi": "chính xác, chuẩn xác",
+    "ex": "这块表的时间非常准确。",
+    "exVi": "Giờ của chiếc đồng hồ này rất chính xác."
+  },
+  "字典": {
+    "vi": "từ điển (chữ Hán)",
+    "ex": "不认识的字可以查字典。",
+    "exVi": "Chữ nào không biết thì có thể tra từ điển."
+  },
+  "自己": {
+    "vi": "bản thân, tự mình",
+    "ex": "自己的事情要自己做。",
+    "exVi": "Việc của bản thân thì phải tự mình làm."
+  },
+  "自行车": {
+    "vi": "xe đạp",
+    "ex": "我每天骑自行车去上班。",
+    "exVi": "Mỗi ngày tôi đều đạp xe đạp đi làm."
+  },
+  "自由": {
+    "vi": "tự do, thoải mái",
+    "ex": "小鸟在天上自由地飞。",
+    "exVi": "Chú chim nhỏ tự do bay trên bầu trời."
+  },
+  "走过": {
+    "vi": "đi qua, bước qua",
+    "ex": "我每天都会走过这条街。",
+    "exVi": "Mỗi ngày tôi đều đi qua con phố này."
+  },
+  "走进": {
+    "vi": "đi vào, bước vào",
+    "ex": "老师笑着走进了教室。",
+    "exVi": "Cô giáo mỉm cười bước vào lớp học."
+  },
+  "走开": {
+    "vi": "đi chỗ khác, tránh ra, bỏ đi",
+    "ex": "他听完就生气地走开了。",
+    "exVi": "Anh ấy nghe xong liền tức giận bỏ đi."
+  },
+  "租": {
+    "vi": "thuê, cho thuê",
+    "ex": "我在公司附近租了一间房。",
+    "exVi": "Tôi đã thuê một căn phòng gần công ty."
+  },
+  "组": {
+    "vi": "nhóm, tổ, bộ",
+    "ex": "全班同学分成了四个组。",
+    "exVi": "Các bạn cả lớp được chia thành bốn nhóm."
+  },
+  "组成": {
+    "vi": "tạo thành, cấu thành, gồm có",
+    "ex": "我们班由二十人组成。",
+    "exVi": "Lớp chúng tôi gồm có hai mươi người."
+  },
+  "组长": {
+    "vi": "nhóm trưởng, tổ trưởng",
+    "ex": "大家选小明当学习组长。",
+    "exVi": "Mọi người bầu Tiểu Minh làm tổ trưởng học tập."
+  },
+  "嘴": {
+    "vi": "miệng, mồm",
+    "ex": "请张开嘴让我看看。",
+    "exVi": "Xin hãy há miệng ra để tôi xem nào."
+  },
+  "最近": {
+    "vi": "gần đây, dạo này",
+    "ex": "你最近工作忙不忙？",
+    "exVi": "Dạo này công việc của bạn có bận không?"
+  },
+  "作家": {
+    "vi": "nhà văn, tác giả",
+    "ex": "这位作家写了很多好书。",
+    "exVi": "Nhà văn này đã viết rất nhiều cuốn sách hay."
+  },
+  "作文": {
+    "vi": "bài văn, bài tập làm văn",
+    "ex": "今晚我要写一篇作文。",
+    "exVi": "Tối nay tôi phải viết một bài tập làm văn."
+  },
+  "作业": {
+    "vi": "bài tập về nhà, bài tập",
+    "ex": "妹妹正在房间里写作业。",
+    "exVi": "Em gái đang làm bài tập trong phòng."
+  },
+  "作用": {
+    "vi": "tác dụng, ảnh hưởng",
+    "ex": "这种药的作用非常好。",
+    "exVi": "Tác dụng của loại thuốc này rất tốt."
+  },
+  "座": {
+    "vi": "tòa, ngọn (lượng từ), chỗ ngồi",
+    "ex": "前面有一座很高的大山。",
+    "exVi": "Phía trước có một ngọn núi lớn rất cao."
+  },
+  "座位": {
+    "vi": "chỗ ngồi, ghế ngồi",
+    "ex": "请问这个座位有人吗？",
+    "exVi": "Xin hỏi chỗ ngồi này có người chưa?"
+  },
+  "做到": {
+    "vi": "làm được, đạt được",
+    "ex": "我相信你一定能做到！",
+    "exVi": "Tôi tin bạn nhất định có thể làm được!"
+  },
+  "做法": {
+    "vi": "cách làm, phương pháp làm",
+    "ex": "这种菜的做法很简单。",
+    "exVi": "Cách làm món ăn này rất đơn giản."
+  },
+  "做饭": {
+    "vi": "nấu cơm, nấu ăn",
+    "ex": "爸爸正在厨房里做饭。",
+    "exVi": "Bố đang nấu cơm ở trong bếp."
+  }
+}
