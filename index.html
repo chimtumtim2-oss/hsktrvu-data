@@ -12680,6 +12680,43 @@
       .gs-rm-stamp { opacity: 1 !important; transform: rotate(-7deg) scale(1) !important; }
     }
 
+
+    /* Change Password Collapsible Form inside Profile Modal */
+    .acc-changepw-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 253, 248, 0.86);
+      animation: fadeRise 220ms cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+
+    .acc-changepw-form.hidden {
+      display: none !important;
+    }
+
+    .acc-changepw-title {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+
+    .acc-changepw-form .text-input {
+      font-size: 0.88rem;
+      padding: 8px 11px;
+    }
+
+    .acc-changepw-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -14768,9 +14805,21 @@
             </div>
             <div class="acc-signed-btns">
               <button type="button" id="btn-acc-sync-now" class="btn btn-secondary acc-mini-btn hidden" title="Đồng bộ lên Cloud ngay">↻ Sync</button>
+              <button type="button" id="btn-acc-toggle-pw" class="btn btn-secondary acc-mini-btn" title="Đổi mật khẩu tài khoản">Đổi MK</button>
               <button type="button" id="btn-acc-logout" class="btn btn-danger acc-mini-btn">Đăng xuất</button>
             </div>
           </div>
+
+          <form id="acc-changepw-form" class="acc-changepw-form hidden" novalidate>
+            <div class="acc-changepw-title">Đổi mật khẩu tài khoản</div>
+            <input id="acc-old-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu hiện tại..." autocomplete="current-password" />
+            <input id="acc-new-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)..." autocomplete="new-password" />
+            <input id="acc-confirm-password" class="text-input" type="password" maxlength="64" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" />
+            <div class="acc-changepw-actions">
+              <button type="button" id="btn-acc-cancel-pw" class="btn btn-secondary acc-mini-btn">Hủy</button>
+              <button type="submit" id="btn-acc-save-pw" class="btn btn-primary acc-mini-btn">Lưu mật khẩu</button>
+            </div>
+          </form>
 
           <form id="acc-redeem-form" class="acc-redeem-row" novalidate>
             <input id="acc-code-input" class="text-input" type="text" maxlength="32" placeholder="Nhập mã kích hoạt..." autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;" />
@@ -28789,6 +28838,89 @@
         }
       }
 
+      function toggleChangePwForm(show) {
+        const form = document.getElementById('acc-changepw-form');
+        const oldEl = document.getElementById('acc-old-password');
+        const newEl = document.getElementById('acc-new-password');
+        const cfmEl = document.getElementById('acc-confirm-password');
+        if (!form) return;
+        const willOpen = typeof show === 'boolean' ? show : form.classList.contains('hidden');
+        form.classList.toggle('hidden', !willOpen);
+        if (!willOpen) {
+          if (oldEl) oldEl.value = '';
+          if (newEl) newEl.value = '';
+          if (cfmEl) cfmEl.value = '';
+        } else if (oldEl) {
+          setTimeout(() => oldEl.focus(), 60);
+        }
+      }
+
+      async function handleChangePasswordSubmit(ev) {
+        ev.preventDefault();
+        if (!session) {
+          setFeedback('Hãy đăng nhập trước khi đổi mật khẩu.', true);
+          return;
+        }
+        const oldEl = document.getElementById('acc-old-password');
+        const newEl = document.getElementById('acc-new-password');
+        const cfmEl = document.getElementById('acc-confirm-password');
+        const btn = document.getElementById('btn-acc-save-pw');
+
+        const oldPassword = String(oldEl ? oldEl.value : '');
+        const newPassword = String(newEl ? newEl.value : '');
+        const confirmPassword = String(cfmEl ? cfmEl.value : '');
+
+        if (!oldPassword) {
+          setFeedback('Hãy nhập mật khẩu hiện tại.', true);
+          return;
+        }
+        if (newPassword.length < 4) {
+          setFeedback('Mật khẩu mới cần ít nhất 4 ký tự.', true);
+          return;
+        }
+        if (newPassword !== confirmPassword) {
+          setFeedback('Mật khẩu nhập lại chưa khớp.', true);
+          return;
+        }
+        if (newPassword === oldPassword) {
+          setFeedback('Mật khẩu mới phải khác mật khẩu hiện tại.', true);
+          return;
+        }
+
+        if (btn) btn.disabled = true;
+        setFeedback('Đang cập nhật mật khẩu…');
+
+        const res = await callRpc('moyun_change_password', {
+          p_username: session.username,
+          p_token: session.token,
+          p_old_password: oldPassword,
+          p_new_password: newPassword,
+        });
+
+        if (btn) btn.disabled = false;
+
+        if (!res || !res.ok) {
+          const errMsg = String((res && res.error) || '');
+          if (/moyun_change_password|could not find the function/i.test(errMsg)) {
+            setFeedback('Chưa cài hàm moyun_change_password trên Supabase SQL Editor.', true);
+          } else {
+            setFeedback(errMsg || 'Đổi mật khẩu thất bại. Kiểm tra lại mật khẩu cũ.', true);
+          }
+          return;
+        }
+
+        if (res.session_token) {
+          saveSession({
+            username: session.username,
+            display_name: session.display_name,
+            role: session.role,
+            token: res.session_token,
+          });
+        }
+        toggleChangePwForm(false);
+        setFeedback('Đã đổi mật khẩu thành công!');
+      }
+
       function bindUi() {
         const tabLogin = document.getElementById('btn-acc-tab-login');
         const tabReg = document.getElementById('btn-acc-tab-reg');
@@ -28809,9 +28941,17 @@
         const redeemForm = document.getElementById('acc-redeem-form');
         if (redeemForm) redeemForm.addEventListener('submit', handleRedeemSubmit);
 
+        const togglePwBtn = document.getElementById('btn-acc-toggle-pw');
+        const cancelPwBtn = document.getElementById('btn-acc-cancel-pw');
+        const changePwForm = document.getElementById('acc-changepw-form');
+        if (togglePwBtn) togglePwBtn.addEventListener('click', () => toggleChangePwForm());
+        if (cancelPwBtn) cancelPwBtn.addEventListener('click', () => toggleChangePwForm(false));
+        if (changePwForm) changePwForm.addEventListener('submit', handleChangePasswordSubmit);
+
         const logoutBtn = document.getElementById('btn-acc-logout');
         if (logoutBtn) {
           logoutBtn.addEventListener('click', () => {
+            toggleChangePwForm(false);
             saveSession(null);
             if (window.__moyunBridge && window.__moyunBridge.resetLocalUserData) {
               window.__moyunBridge.resetLocalUserData();
