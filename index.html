@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="墨韵练字" />
   <meta name="application-name" content="墨韵练字" />
-  <meta name="theme-color" id="meta-theme-color" content="#f7f4ec" />
+  <meta name="theme-color" id="meta-theme-color" content="#f6f0de" />
   <title>墨韵练字 · Học Từ Vựng HSK 3.0 Qua Bài Hát & Văn Bản</title>
   <meta name="description" content="Hệ thống học viết từ vựng tiếng Trung HSK 3.0 (Cấp 1–3) qua bài hát & văn bản phong cách thủy mặc giấy tuyên, tích hợp kho từ & ví dụ chuẩn HSK 3.0, viết tay giữ nét thật, Playlist MP3 và SoundCloud/YouTube." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ec'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%232c2620' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Crect x='9' y='9' width='46' height='46' rx='7' fill='none' stroke='%232c2620' stroke-opacity='0.14' stroke-width='1'/%3E%3Ctext x='30' y='44' text-anchor='middle' font-family='KaiTi,STKaiti,serif' font-size='36' font-weight='700' fill='%2324201c'%3E%E5%A2%A8%3C/text%3E%3Crect x='42' y='41' width='13' height='13' rx='2.4' fill='%23a83228'/%3E%3Ctext x='48.5' y='51' text-anchor='middle' font-family='serif' font-size='9' font-weight='700' fill='%23fbf6ec'%3E%E9%9F%B5%3C/text%3E%3C/svg%3E" />
@@ -194,6 +194,7 @@
       padding: 0;
       overflow-y: auto;
       overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -3615,12 +3616,12 @@
       box-shadow: var(--shadow-float);
       padding: 20px 24px 22px;
       opacity: 0;
-      transform: translateY(10px) scale(0.97);
-      filter: blur(10px);
+      transform: translate3d(0, 18px, 0) scale(0.945);
+      filter: blur(18px);
       transition:
-        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
-        filter 340ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 380ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .modal-backdrop.open .modal-dialog {
       opacity: 1;
@@ -4073,18 +4074,18 @@
     @keyframes motionBlurIn {
       0% {
         opacity: 0;
-        transform: translate3d(0, 10px, 0) scale(0.97);
-        filter: blur(10px);
+        transform: translate3d(0, 14px, 0) scale(0.955);
+        filter: blur(18px);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
-        filter: blur(0px);
+        filter: none;
       }
     }
 
     .motion-blur-in {
-      animation: motionBlurIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: motionBlurIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .lrc-item:active,
@@ -5118,8 +5119,15 @@
       background: #355876;
     }
 
+    /* Synced Roadmap width with Song/Article/Radicals/Starred (780px / 920px) for stutter-free switching */
     body[data-mode="roadmap"] .setup-container {
-      max-width: 1080px;
+      max-width: 780px;
+    }
+
+    @media (min-width: 1024px) {
+      body[data-mode="roadmap"] .setup-container {
+        max-width: 920px;
+      }
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -9263,6 +9271,7 @@
       right: 0;
       height: 44vh;
       pointer-events: none;
+      will-change: transform;
     }
 
     .starred-clouds-svg {
@@ -9278,6 +9287,7 @@
       bottom: clamp(-8px, 1.5vh, 20px);
       width: clamp(240px, 34vw, 440px);
       pointer-events: none;
+      will-change: transform;
     }
 
     .starred-book-svg {
@@ -9884,15 +9894,18 @@
     /* ============================================================
        SCROLL REVEAL PER BOX (IntersectionObserver 2-Way Fade + Rise, 60fps)
     ============================================================ */
-    .reveal-box {
+    :where(.reveal-box) {
       opacity: 0;
       transform: translate3d(0, 18px, 0) scale(0.985);
       transition:
         opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .reveal-box.is-revealed {
+    :where(.reveal-box.is-revealed) {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
@@ -10009,7 +10022,7 @@
     }
 
     .mode-hub-blur-in {
-      animation: modeHubBlurIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: modeHubBlurIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @keyframes modeSmoothFadeIn {
@@ -10026,13 +10039,13 @@
     @keyframes modeHubBlurIn {
       0% {
         opacity: 0;
-        transform: translate3d(0, 10px, 0) scale(0.97);
-        filter: blur(10px);
+        transform: translate3d(0, 14px, 0) scale(0.955);
+        filter: blur(18px);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
-        filter: blur(0px);
+        filter: none;
       }
     }
 
@@ -10075,9 +10088,639 @@
       }
       .box-corner path { stroke-dashoffset: 0 !important; }
     }
+  
+    /* ============================================================
+       V1.1 UX POLISH: MP3 SEEK BAR, VOLUME, RENAME, COLLAPSE,
+       5-MODE GPU LIVING BACKGROUNDS & BOOSTED BOX MOTION BLUR
+    ============================================================ */
+    .roadmap-hub-top {
+      gap: 10px;
+    }
+
+    /* Upgraded 2-Row Mini MP3 Player (Seek Bar + Mini Volume) */
+    .mini-player-bar {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 7px 12px 8px;
+      border-radius: 16px;
+      min-width: min(368px, 100%);
+    }
+
+    .mp-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .mp-row-seek {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      padding: 0 2px;
+    }
+
+    .mp-row-top .mp-track-title {
+      flex: 1 1 auto;
+      max-width: 180px;
+    }
+
+    .mp-seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1 1 auto;
+      min-width: 115px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--cinnabar, #b5382a) 0%,
+        var(--cinnabar, #b5382a) var(--seek-pct, 0%),
+        rgba(45, 38, 30, 0.16) var(--seek-pct, 0%),
+        rgba(45, 38, 30, 0.16) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+      touch-action: manipulation;
+    }
+
+    body[data-mode="article"] .mp-seek-bar {
+      background: linear-gradient(
+        to right,
+        #236e56 0%,
+        #236e56 var(--seek-pct, 0%),
+        rgba(34, 56, 45, 0.18) var(--seek-pct, 0%),
+        rgba(34, 56, 45, 0.18) 100%
+      );
+    }
+
+    body[data-mode="roadmap"] .mp-seek-bar {
+      background: linear-gradient(
+        to right,
+        #355876 0%,
+        #355876 var(--seek-pct, 0%),
+        rgba(53, 88, 118, 0.18) var(--seek-pct, 0%),
+        rgba(53, 88, 118, 0.18) 100%
+      );
+    }
+
+    body[data-mode="starred"] .mp-seek-bar,
+    body.mode-starred .mp-seek-bar {
+      background: linear-gradient(
+        to right,
+        #5B5FC7 0%,
+        #5B5FC7 var(--seek-pct, 0%),
+        rgba(91, 95, 199, 0.2) var(--seek-pct, 0%),
+        rgba(91, 95, 199, 0.2) 100%
+      );
+    }
+
+    .mp-seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-deep, #1a1714);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+
+    .mp-seek-bar::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-deep, #1a1714);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+
+    .mp-row-seek .mp-time {
+      display: inline-block !important;
+      font-size: 0.72rem;
+      min-width: 68px;
+      text-align: right;
+    }
+
+    .mp-vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mp-vol-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .mp-vol-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 56px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--ink-muted, #645b4e) 0%,
+        var(--ink-muted, #645b4e) var(--vol-pct, 85%),
+        rgba(45, 38, 30, 0.16) var(--vol-pct, 85%),
+        rgba(45, 38, 30, 0.16) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .mp-vol-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-deep, #1a1714);
+      cursor: pointer;
+    }
+
+    .mp-vol-bar::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ink-deep, #1a1714);
+      cursor: pointer;
+    }
+
+    /* Collapse / Expand Shared Music Box + Rename MP3 Button */
+    .btn-music-collapse {
+      border: 1px solid var(--border-subtle);
+      background: rgba(45, 38, 30, 0.05);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    #shared-music-card.is-collapsed {
+      padding-bottom: 12px;
+    }
+
+    #shared-music-card.is-collapsed .card-label-row {
+      margin-bottom: 0;
+    }
+
+    #shared-music-card.is-collapsed .music-subblock,
+    #shared-music-card.is-collapsed .music-divider {
+      display: none;
+    }
+
+    .playlist-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .playlist-rename-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      line-height: 1;
+    }
+
+    /* Boosted Motion Blur when opening boxes & drawers */
+    @keyframes boxBlurOpen {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.955);
+        filter: blur(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: none;
+      }
+    }
+
+    .box-blur-open {
+      animation: boxBlurOpen 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .word-popover:not(.open) {
+      filter: blur(16px);
+    }
+
+    .word-popover.open {
+      filter: none;
+    }
+
+    /* Smooth 60fps GPU-Only Living Background Animations across ALL 5 Modes */
+    @keyframes bgPlumBreeze {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(2.1deg) translate3d(4px, 3px, 0); }
+    }
+
+    @keyframes bgBambooBreeze {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(2.4deg) translate3d(5px, -2px, 0); }
+    }
+
+    @keyframes bgBambooBreezeRev {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(-2.2deg) translate3d(-5px, 3px, 0); }
+    }
+
+    @keyframes bgGlideSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-16px, -7px, 0); }
+    }
+
+    @keyframes bgFloatRight {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(18px, -5px, 0); }
+    }
+
+    @keyframes bgFloatLeft {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-18px, 6px, 0); }
+    }
+
+    @keyframes bgSoftBreathe {
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.032) translate3d(0, -4px, 0); }
+    }
+
+    @keyframes bgBookFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(-0.8deg); }
+    }
+
+    .art-plum-branch {
+      transform-origin: top left;
+      animation: bgPlumBreeze 9.5s ease-in-out infinite;
+    }
+
+    .slot-geese-mid .art-svg {
+      animation: bgGlideSlow 14s ease-in-out infinite;
+    }
+
+    .slot-moon-far .art-svg {
+      animation: bgSoftBreathe 12s ease-in-out infinite;
+    }
+
+    .art-bamboo-left {
+      transform-origin: bottom left;
+      animation: bgBambooBreeze 8.5s ease-in-out infinite;
+    }
+
+    .art-bamboo-top-right {
+      transform-origin: top right;
+      animation: bgBambooBreezeRev 9.8s ease-in-out infinite;
+    }
+
+    .slot-cranes-mid .art-svg {
+      animation: bgGlideSlow 15s ease-in-out infinite;
+    }
+
+    .slot-article-moon-far .art-svg {
+      animation: bgSoftBreathe 13s ease-in-out infinite;
+    }
+
+    .moongate-frame-svg {
+      animation: bgSoftBreathe 16s ease-in-out infinite;
+    }
+
+    .clouds-edge-tl .clouds-edge-svg,
+    .clouds-edge-bl .clouds-edge-svg {
+      animation: bgFloatRight 16s ease-in-out infinite;
+    }
+
+    .clouds-edge-tr .clouds-edge-svg,
+    .clouds-edge-br .clouds-edge-svg {
+      animation: bgFloatLeft 18s ease-in-out infinite;
+    }
+
+    .temple-brush-svg {
+      animation: bgFloatRight 17s ease-in-out infinite;
+    }
+
+    .temple-mountains-svg {
+      animation: bgSoftBreathe 20s ease-in-out infinite;
+    }
+
+    .starred-clouds-svg {
+      animation: bgFloatRight 16s ease-in-out infinite;
+    }
+
+    .starred-book-svg {
+      animation: bgBookFloat 10s ease-in-out infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mp-seek-bar:hover::-webkit-slider-thumb {
+        transform: scale(1.18);
+      }
+
+      .mp-vol-btn:hover {
+        color: var(--ink-deep);
+        background: rgba(45, 38, 30, 0.08);
+      }
+
+      .btn-music-collapse:hover {
+        color: var(--ink-deep);
+        border-color: var(--border-strong);
+        background: rgba(45, 38, 30, 0.09);
+      }
+
+      .playlist-rename-btn:hover {
+        color: var(--ink-deep);
+        background: rgba(45, 38, 30, 0.09);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mini-player-bar {
+        min-width: 0;
+        width: 100%;
+        padding: 7px 10px 8px;
+        border-radius: 14px;
+      }
+
+      .mp-row-top .mp-track-title {
+        max-width: none;
+      }
+
+      .mp-vol-wrap {
+        display: none;
+      }
+
+      .mp-seek-bar {
+        height: 6px;
+      }
+
+      .mp-seek-bar::-webkit-slider-thumb {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art-plum-branch,
+      .slot-geese-mid .art-svg,
+      .slot-moon-far .art-svg,
+      .art-bamboo-left,
+      .art-bamboo-top-right,
+      .slot-cranes-mid .art-svg,
+      .slot-article-moon-far .art-svg,
+      .moongate-frame-svg,
+      .clouds-edge-svg,
+      .temple-brush-svg,
+      .temple-mountains-svg,
+      .starred-clouds-svg,
+      .starred-book-svg,
+      .box-blur-open {
+        animation: none !important;
+      }
+
+      .word-popover,
+      .modal-dialog {
+        filter: none !important;
+      }
+    }
+
+  
+    /* ============================================================
+       V1.2 FINAL POLISH:
+       - Top-Row Mini Player MP3 (Above Phòng đấu)
+       - Always-Collapsed Full-Width Music Bar at Top (All 5 Modes)
+       - Max Motion Blur Pill Rail Containment
+       - Consistent Hover Lift on ALL Boxes & Cards
+       - Refined Gold & Obsidian Black Palette for Song Mode (歌曲)
+    ============================================================ */
+
+    /* 1. Song Mode (歌曲 Bài hát): Refined Gilded Gold & Obsidian Black */
+    body[data-mode="song"] {
+      --paper-bg: #f6f0de;
+      --paper-vignette: rgba(110, 82, 24, 0.09);
+      --paper-card: rgba(255, 253, 245, 0.93);
+      --paper-card-strong: rgba(255, 253, 246, 0.98);
+      --paper-surface: #fffef9;
+      --ink-deep: #181511;
+      --ink-body: #2c251b;
+      --ink-muted: #665840;
+      --ink-soft: #8d7d60;
+      --border-subtle: rgba(146, 110, 36, 0.22);
+      --border-strong: rgba(154, 112, 26, 0.48);
+      --accent-bracket: rgba(184, 134, 30, 0.78);
+      --spotlight-tint: rgba(255, 245, 212, 0.58);
+      --sig-color: #54411f;
+      --progress-ink: linear-gradient(90deg, #1b1712 0%, #c69222 100%);
+    }
+
+    .paper-tint-song {
+      background-color: #f6f0de;
+      background-image:
+        radial-gradient(ellipse at 20% 14%, rgba(255, 253, 242, 0.88) 0%, transparent 56%),
+        radial-gradient(ellipse at 82% 84%, rgba(218, 182, 102, 0.30) 0%, transparent 58%),
+        linear-gradient(180deg, #faf5e6 0%, #f5edd7 56%, #efe3c5 100%);
+    }
+
+    body[data-mode="song"] .sliding-pill {
+      background: linear-gradient(135deg, #171410 0%, #2b2215 100%);
+      box-shadow:
+        0 4px 14px rgba(184, 134, 30, 0.32),
+        inset 0 0 0 1px rgba(226, 182, 78, 0.58);
+    }
+
+    body[data-mode="song"] #btn-mode-song.active,
+    body[data-mode="song"] #btn-mode-song.active .zh-main {
+      color: #f7e1a4;
+    }
+
+    body[data-mode="song"] #btn-mode-song.active .vi-sub {
+      color: #f9ebc2;
+      opacity: 0.92;
+    }
+
+    body[data-mode="song"] .btn-primary {
+      background: linear-gradient(135deg, #181511 0%, #292116 100%);
+      color: #f7e6b5;
+      border-color: #9f731c;
+      box-shadow: 0 5px 16px rgba(24, 21, 17, 0.2), inset 0 0 0 1px rgba(226, 182, 78, 0.25);
+    }
+
+    body[data-mode="song"] .seal-stamp,
+    body[data-mode="song"] .mini-seal {
+      border-color: #a87718;
+      color: #9c6d12;
+      background: rgba(184, 134, 30, 0.09);
+      box-shadow: inset 0 0 0 1px rgba(184, 134, 30, 0.26);
+    }
+
+    body[data-mode="song"] .sig-seal-dot {
+      background: #b8861e;
+      box-shadow: 0 0 0 1px rgba(184, 134, 30, 0.42);
+    }
+
+    body[data-mode="song"] .mp-seek-bar {
+      background: linear-gradient(
+        to right,
+        #b8861e 0%,
+        #b8861e var(--seek-pct, 0%),
+        rgba(146, 110, 36, 0.2) var(--seek-pct, 0%),
+        rgba(146, 110, 36, 0.2) 100%
+      );
+    }
+
+    body[data-mode="song"] .click-ink-ripple {
+      border-color: rgba(184, 134, 30, 0.62);
+      background: radial-gradient(circle, rgba(204, 152, 42, 0.18) 0%, rgba(204, 152, 42, 0) 72%);
+    }
+
+    body[data-mode="song"] .btn-start {
+      letter-spacing: 0.02em;
+    }
+
+    /* 2. Mode Switcher Pill Rail: Horizontal-Only Motion Blur Containment (0 Vertical Blur) */
+    .mode-switch {
+      overflow: hidden;
+    }
+
+    .sliding-pill {
+      transform-origin: center center;
+      will-change: transform, width, opacity;
+    }
+
+    .mode-switch .mode-btn {
+      will-change: transform;
+    }
+
+    /* 4. Unified Full-Width Top Music Bar (All 5 Modes) & Full-Width Settings Box */
+    #music-slot-setup {
+      width: 100%;
+    }
+
+    #music-slot-roadmap,
+    #music-slot-radicals,
+    #music-slot-starred {
+      display: none !important;
+      margin: 0 !important;
+    }
+
+    #shared-music-card.is-collapsed {
+      padding: 12px 20px;
+    }
+
+    #shared-music-card .card-label-row {
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    #shared-music-card .btn-music-collapse {
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .setup-two-col {
+      grid-template-columns: 1fr !important;
+    }
+
+    @media (min-width: 769px) {
+      .setup-two-col .settings-stack {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+
+    /* 5. Unified Reliable Hover Lift & Mode-Matched Border Glow for ALL Boxes & Cards */
+    @media (hover: hover) and (pointer: fine) {
+      body[data-mode="song"] .btn-primary:hover:not(:disabled) {
+        background: linear-gradient(135deg, #251f17 0%, #3a2e1c 100%);
+        border-color: #c99422;
+        box-shadow: 0 7px 20px rgba(184, 134, 30, 0.28);
+      }
+
+      .ink-box:hover {
+        transform: translate3d(0, -3px, 0);
+        box-shadow: var(--shadow-card-hover);
+      }
+
+      body[data-mode="song"] .ink-box:hover {
+        border-color: rgba(184, 134, 30, 0.52);
+        box-shadow: 0 14px 34px rgba(146, 108, 28, 0.13), 0 3px 10px rgba(24, 21, 17, 0.05);
+      }
+
+      body[data-mode="article"] .ink-box:hover {
+        border-color: rgba(35, 110, 86, 0.44);
+      }
+
+      body[data-mode="roadmap"] .ink-box:hover {
+        border-color: rgba(53, 88, 118, 0.46);
+      }
+
+      body[data-mode="radicals"] .ink-box:hover {
+        border-color: rgba(166, 52, 52, 0.44);
+      }
+
+      body[data-mode="starred"] .ink-box:hover,
+      body.mode-starred .ink-box:hover {
+        border-color: rgba(91, 95, 199, 0.48);
+      }
+
+      .stage-card:hover,
+      .rm-word-card:hover,
+      .radical-card:hover,
+      .starred-card:hover {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
   </style>
 </head>
 <body data-mode="song">
+  <!-- Zero-footprint SVG Horizontal-Only Motion Blur Filters (stdDeviation="X 0", 0 Vertical Blur) -->
+  <svg id="moyun-fx-svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="moyun-hblur-pill" x="-30%" y="-15%" width="160%" height="130%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="moyun-hblur-pill-node" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+      <filter id="moyun-hblur-text" x="-25%" y="-15%" width="150%" height="130%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="moyun-hblur-text-node" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
   <!-- Top Ink Reading Progress Bar (Screen 2 Only, GPU scaleX) -->
   <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
 
@@ -10103,16 +10746,16 @@
       <svg class="art-svg" viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="sunDayGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#c63f31" stop-opacity="0.34"/>
-            <stop offset="62%" stop-color="#b5382a" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#b5382a" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#d49d28" stop-opacity="0.38"/>
+            <stop offset="62%" stop-color="#b8841a" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#b8841a" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <!-- Day: Antique Cinnabar Sun Disc -->
+        <!-- Day: Antique Gilded Gold Sun Disc -->
         <g class="song-sun-day">
           <circle cx="242" cy="76" r="66" fill="url(#sunDayGlow)"/>
-          <circle cx="242" cy="76" r="38" fill="#b83b2d" opacity="0.26"/>
-          <circle cx="242" cy="76" r="34" fill="#c74334" opacity="0.16"/>
+          <circle cx="242" cy="76" r="38" fill="#c7911f" opacity="0.28"/>
+          <circle cx="242" cy="76" r="34" fill="#dfa935" opacity="0.20"/>
         </g>
         <!-- Soft ink cloud wisps veiling sun/moon -->
         <path class="svg-ink-stroke" d="M168,88 C196,74 238,76 274,86 C296,92 316,90 332,82" stroke="#5b5145" stroke-width="8" stroke-linecap="round" opacity="0.14"/>
@@ -10146,8 +10789,8 @@
           <path d="M235,112 C265,92 304,80 356,74" stroke-width="2.8" opacity="0.54"/>
           <path d="M206,138 C192,162 178,178 158,196" stroke-width="2.2" opacity="0.48"/>
         </g>
-        <!-- Cinnabar-red plum blossoms & buds -->
-        <g class="svg-plum-blossom" fill="#b5382a" opacity="0.78">
+        <!-- Gilded golden winter plum blossoms (腊梅) & buds -->
+        <g class="svg-plum-blossom" fill="#c99320" opacity="0.82">
           <circle cx="145" cy="46" r="6"/><circle cx="154" cy="42" r="5.5"/><circle cx="150" cy="52" r="5.2"/><circle cx="141" cy="53" r="4.8"/>
           <circle cx="222" cy="25" r="5.5"/><circle cx="231" cy="22" r="5"/><circle cx="228" cy="30" r="5"/>
           <circle cx="268" cy="116" r="6.5"/><circle cx="277" cy="112" r="5.8"/><circle cx="274" cy="122" r="5.5"/><circle cx="263" cy="123" r="5"/>
@@ -10412,7 +11055,7 @@
   ============================================================ -->
   <div id="shui-mo-art-starred" class="shui-mo-art-starred" aria-hidden="true">
     <!-- Top swirling blue-violet clouds -->
-    <div class="starred-clouds-slot">
+    <div class="starred-clouds-slot" data-depth="mid">
       <svg class="starred-clouds-svg" viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
         <g stroke="#5B5FC7" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <path d="M-20 82 C 56 82, 84 44, 142 44 C 178 44, 194 68, 174 84 C 158 96, 136 86, 142 70 C 148 56, 174 62, 214 74 C 266 90, 326 84, 392 66" stroke-width="2.1" opacity="0.12" />
@@ -10429,7 +11072,7 @@
     </div>
 
     <!-- Bottom-right minimal fine-line open book -->
-    <div class="starred-book-slot">
+    <div class="starred-book-slot" data-depth="near">
       <svg class="starred-book-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g stroke="#4A4EB5" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <!-- Open book pages -->
@@ -10675,11 +11318,12 @@
               </button>
               <button type="button" id="btn-mode-starred" class="mode-btn magnetic-btn" role="tab" aria-selected="false">
                 <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
                 </svg>
                 <span class="bi-nowrap">
-                  <span class="zh-main">星集</span>
-                  <span class="vi-sub">Ôn sao</span>
+                  <span class="zh-main">温故</span>
+                  <span class="vi-sub">Ôn tập</span>
                 </span>
               </button>
             </div>
@@ -10696,6 +11340,95 @@
           <!-- Persistent Mini Player Slot on Screen 1 -->
           <div id="mini-player-slot-setup" class="setup-player-slot"></div>
         </header>
+
+        <!-- Shared Background Music Bar (Always Collapsed 1-Line Rectangle at Top for ALL 5 Modes) -->
+            <div id="music-slot-setup">
+              <section id="shared-music-card" class="mod-card ink-box stagger-item">
+                <div class="card-label-row">
+                  <span class="card-label">
+                    <span class="zh-main">背景音乐</span>
+                    <span class="vi-sub">Nhạc nền (SoundCloud · YouTube · .mp3)</span>
+                  </span>
+                </div>
+
+                <!-- Multi-file MP3 Playlist -->
+                <div class="music-subblock">
+                  <div class="audio-picker-row">
+                    <input id="audio-file-input" class="file-input-hidden" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/*" multiple />
+                    <button type="button" id="btn-pick-audio" class="btn btn-secondary">
+                      <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                      </svg>
+                      <span class="bi-nowrap">
+                        <span class="zh-main">选择音频</span>
+                        <span class="vi-sub">Chọn/Thêm file nhạc</span>
+                      </span>
+                    </button>
+                    <button type="button" id="btn-clear-playlist" class="btn btn-danger hidden" style="padding:7px 11px;font-size:0.82rem;">
+                      <span class="bi-nowrap"><span class="zh-main">清空列表</span><span class="vi-sub">Xóa</span></span>
+                    </button>
+                  </div>
+                  <div id="playlist-list" class="playlist-list hidden" aria-label="Danh sách phát nhạc nền"></div>
+                </div>
+
+                <div class="music-divider"></div>
+
+                <!-- SoundCloud (Recommended) & YouTube Link Embed + Saved Favorites/History -->
+                <div class="music-subblock">
+                  <div class="yt-input-row">
+                    <input
+                      id="yt-url-input"
+                      class="text-input"
+                      type="url"
+                      placeholder="Dán link SoundCloud (khuyên dùng) hoặc YouTube..."
+                      autocomplete="off"
+                    />
+                    <button type="button" id="btn-load-yt" class="btn btn-secondary" style="padding:0 13px;">
+                      <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                        <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+                      </svg>
+                      <span class="bi-nowrap"><span class="zh-main">加载</span><span class="vi-sub">Phát</span></span>
+                    </button>
+                  </div>
+                  <p id="yt-notice" class="yt-notice hidden" aria-live="polite"></p>
+
+                  <!-- Collapsible Favorites & Recent Music Library -->
+                  <div class="music-lib-toggle-row">
+                    <button type="button" id="btn-music-lib-toggle" class="btn-music-lib-toggle" aria-expanded="false">
+                      <svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                      <span class="bi-nowrap">
+                        <span class="zh-main">收藏与最近</span>
+                        <span class="vi-sub">Yêu thích &amp; Gần đây</span>
+                      </span>
+                      <span id="music-lib-count-badge" style="opacity:0.72;">(0)</span>
+                    </button>
+                  </div>
+                  <div id="music-lib-drawer" class="music-lib-drawer hidden" aria-label="Thư viện nhạc đã lưu">
+                    <div class="music-lib-tabs" role="tablist">
+                      <button type="button" id="btn-music-tab-fav" class="music-lib-tab active" data-music-tab="fav" role="tab" aria-selected="true" style="display:inline-flex;align-items:center;gap:4px;">
+                        <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>收藏 Yêu thích</span>
+                      </button>
+                      <button type="button" id="btn-music-tab-recent" class="music-lib-tab" data-music-tab="recent" role="tab" aria-selected="false" style="display:inline-flex;align-items:center;gap:4px;">
+                        <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9"></circle>
+                          <polyline points="12 7 12 12 15.5 14"></polyline>
+                        </svg>
+                        <span>最近 Gần đây</span>
+                      </button>
+                    </div>
+                    <div id="music-lib-list" class="music-lib-list"></div>
+                  </div>
+                </div>
+              </section>
+            </div>
 
         <!-- Modular Cards Form -->
         <form id="setup-form" class="setup-form-stack" novalidate>
@@ -10802,94 +11535,6 @@
               </div>
             </section>
 
-            <!-- BOX 5: Shared Background Music (Multi-MP3 Playlist + SoundCloud / YouTube + Favorites/History) -->
-            <div id="music-slot-setup">
-              <section id="shared-music-card" class="mod-card ink-box stagger-item">
-                <div class="card-label-row">
-                  <span class="card-label">
-                    <span class="zh-main">背景音乐</span>
-                    <span class="vi-sub">Nhạc nền (SoundCloud · YouTube · .mp3)</span>
-                  </span>
-                </div>
-
-                <!-- Multi-file MP3 Playlist -->
-                <div class="music-subblock">
-                  <div class="audio-picker-row">
-                    <input id="audio-file-input" class="file-input-hidden" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/*" multiple />
-                    <button type="button" id="btn-pick-audio" class="btn btn-secondary">
-                      <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 18V5l12-2v13"></path>
-                        <circle cx="6" cy="18" r="3"></circle>
-                        <circle cx="18" cy="16" r="3"></circle>
-                      </svg>
-                      <span class="bi-nowrap">
-                        <span class="zh-main">选择音频</span>
-                        <span class="vi-sub">Chọn/Thêm file nhạc</span>
-                      </span>
-                    </button>
-                    <button type="button" id="btn-clear-playlist" class="btn btn-danger hidden" style="padding:7px 11px;font-size:0.82rem;">
-                      <span class="bi-nowrap"><span class="zh-main">清空列表</span><span class="vi-sub">Xóa</span></span>
-                    </button>
-                  </div>
-                  <div id="playlist-list" class="playlist-list hidden" aria-label="Danh sách phát nhạc nền"></div>
-                </div>
-
-                <div class="music-divider"></div>
-
-                <!-- SoundCloud (Recommended) & YouTube Link Embed + Saved Favorites/History -->
-                <div class="music-subblock">
-                  <div class="yt-input-row">
-                    <input
-                      id="yt-url-input"
-                      class="text-input"
-                      type="url"
-                      placeholder="Dán link SoundCloud (khuyên dùng) hoặc YouTube..."
-                      autocomplete="off"
-                    />
-                    <button type="button" id="btn-load-yt" class="btn btn-secondary" style="padding:0 13px;">
-                      <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="5" width="20" height="14" rx="4"></rect>
-                        <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
-                      </svg>
-                      <span class="bi-nowrap"><span class="zh-main">加载</span><span class="vi-sub">Phát</span></span>
-                    </button>
-                  </div>
-                  <p id="yt-notice" class="yt-notice hidden" aria-live="polite"></p>
-
-                  <!-- Collapsible Favorites & Recent Music Library -->
-                  <div class="music-lib-toggle-row">
-                    <button type="button" id="btn-music-lib-toggle" class="btn-music-lib-toggle" aria-expanded="false">
-                      <svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                      </svg>
-                      <span class="bi-nowrap">
-                        <span class="zh-main">收藏与最近</span>
-                        <span class="vi-sub">Yêu thích &amp; Gần đây</span>
-                      </span>
-                      <span id="music-lib-count-badge" style="opacity:0.72;">(0)</span>
-                    </button>
-                  </div>
-                  <div id="music-lib-drawer" class="music-lib-drawer hidden" aria-label="Thư viện nhạc đã lưu">
-                    <div class="music-lib-tabs" role="tablist">
-                      <button type="button" id="btn-music-tab-fav" class="music-lib-tab active" data-music-tab="fav" role="tab" aria-selected="true" style="display:inline-flex;align-items:center;gap:4px;">
-                        <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                        <span>收藏 Yêu thích</span>
-                      </button>
-                      <button type="button" id="btn-music-tab-recent" class="music-lib-tab" data-music-tab="recent" role="tab" aria-selected="false" style="display:inline-flex;align-items:center;gap:4px;">
-                        <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <circle cx="12" cy="12" r="9"></circle>
-                          <polyline points="12 7 12 12 15.5 14"></polyline>
-                        </svg>
-                        <span>最近 Gần đây</span>
-                      </button>
-                    </div>
-                    <div id="music-lib-list" class="music-lib-list"></div>
-                  </div>
-                </div>
-              </section>
-            </div>
           </div>
 
           <!-- Standalone Primary CTA -->
@@ -11128,16 +11773,16 @@
         <!-- ============================================================
              MODE 5: STARRED REVIEW PANEL (星集 ÔN SAO · TÔNG XANH TÍM)
         ============================================================ -->
-        <section id="starred-panel" class="starred-panel hidden" aria-label="Chế độ Ôn sao — Từ đánh dấu & sai nhiều">
+        <section id="starred-panel" class="starred-panel hidden" aria-label="Chế độ Ôn tập — Từ đánh dấu & sai nhiều">
           <div class="starred-hub-card ink-box">
             <div class="starred-hub-top">
               <div class="starred-hub-title-wrap">
                 <h2 class="starred-hub-title">
-                  <span class="zh-main">星集</span>
-                  <span>Ôn sao</span>
+                  <span class="zh-main">温故</span>
+                  <span>Ôn tập</span>
                 </h2>
                 <div class="starred-stats-row">
-                  <span class="starred-stat-pill">Từ sao: <strong id="starred-total-count">0</strong></span>
+                  <span class="starred-stat-pill">Từ cần ôn: <strong id="starred-total-count">0</strong></span>
                   <span class="starred-stat-pill">Tổng lần sai: <strong id="starred-total-mistakes">0</strong></span>
                 </div>
               </div>
@@ -11152,7 +11797,7 @@
 
             <div class="starred-hub-controls">
               <div id="starred-filter-group" class="starred-filter-group" role="tablist" aria-label="Bộ lọc từ sao">
-                <button type="button" class="starred-filter-btn active" data-star-filter="all" role="tab" aria-selected="true">Tất cả sao</button>
+                <button type="button" class="starred-filter-btn active" data-star-filter="all" role="tab" aria-selected="true">Tất cả</button>
                 <button type="button" class="starred-filter-btn" data-star-filter="mistakes" role="tab" aria-selected="false">Sai nhiều</button>
                 <button type="button" class="starred-filter-btn" data-star-filter="unmastered" role="tab" aria-selected="false">Chưa thuộc</button>
               </div>
@@ -11944,14 +12589,14 @@
           <div id="profile-score-val" class="profile-score-val">0 SC</div>
           <div class="profile-rr-wrap">
             <div class="profile-rr-head">
-              <span id="profile-rr-label">0 / 100 RR</span>
-              <span id="profile-rr-next-label">Tiếp theo: 黑铁二/IRON 2</span>
+              <span id="profile-rr-label">0 / 100 SC</span>
+              <span id="profile-rr-next-label" style="display:none;"></span>
             </div>
             <div class="profile-rr-track">
               <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
             </div>
           </div>
-          <p id="profile-rank-next" class="profile-rank-next">Từ mới lần đầu: +10 SC · Luyện lại từ đã học: +1 SC</p>
+          <p id="profile-rank-next" class="profile-rank-next">Còn 100 SC để lên 黑铁二</p>
         </div>
       </div>
 
@@ -13199,7 +13844,7 @@
         if (state.mode === 'radicals') return '#F2F2EF';
         if (state.mode === 'roadmap') return '#e8eef3';
         if (state.mode === 'article') return '#e8f0ea';
-        return '#f7f4ec';
+        return '#f6f0de';
       }
 
       function syncMetaThemeColor() {
@@ -13461,6 +14106,31 @@
         // Native OS cursor preserved; global click feedback handled by spawnClickInkRipple on pointerdown
 
         // Unified GSAP Silk Ease-Out Sliding Ink Pill helper (0.64s expo.out with pure CSS fallback)
+        let modeHBlurTl = null;
+        let modeHBlurRaf = null;
+
+        function clearHorizontalModeBlur(pill, modeBtns) {
+          if (modeHBlurTl) {
+            modeHBlurTl.kill();
+            modeHBlurTl = null;
+          }
+          if (modeHBlurRaf) {
+            cancelAnimationFrame(modeHBlurRaf);
+            modeHBlurRaf = null;
+          }
+          const pillBlurNode = document.getElementById('moyun-hblur-pill-node');
+          const textBlurNode = document.getElementById('moyun-hblur-text-node');
+          if (pillBlurNode) pillBlurNode.setAttribute('stdDeviation', '0 0');
+          if (textBlurNode) textBlurNode.setAttribute('stdDeviation', '0 0');
+          if (pill) pill.style.filter = '';
+          if (modeBtns && modeBtns.length) {
+            modeBtns.forEach((b) => {
+              b.style.filter = '';
+              b.style.transform = '';
+            });
+          }
+        }
+
         function slideInkPill(pill, targetEl, instant = false) {
           if (!pill || !targetEl) return;
           const left = targetEl.offsetLeft;
@@ -13469,17 +14139,104 @@
 
           const firstSnap = !pill.dataset.pillReady;
           pill.dataset.pillReady = '1';
+          const prevLeft = Number.isFinite(parseFloat(pill.dataset.pillLeft)) ? parseFloat(pill.dataset.pillLeft) : left;
+          pill.dataset.pillLeft = String(left);
+
           const noAnim = instant || firstSnap || isReducedMotion();
           const lib = ensureGsap();
+          const isModePill = pill.id === 'mode-pill-indicator';
+          const delta = left - prevLeft;
+          const dist = Math.abs(delta);
+          const dir = delta >= 0 ? 1 : -1;
+          const modeBtns = isModePill && pill.parentElement ? Array.from(pill.parentElement.querySelectorAll('.mode-btn')) : [];
+          const pillBlurNode = document.getElementById('moyun-hblur-pill-node');
+          const textBlurNode = document.getElementById('moyun-hblur-text-node');
+
+          if (isModePill) {
+            clearHorizontalModeBlur(pill, modeBtns);
+          }
 
           if (lib && lib.gsap) {
-            if (noAnim) {
-              lib.gsap.set(pill, { x: left, width: w });
+            const gsap = lib.gsap;
+            if (noAnim || dist < 1) {
+              gsap.killTweensOf(pill);
+              if (modeBtns.length) gsap.killTweensOf(modeBtns);
+              gsap.set(pill, { x: left, width: w, scaleX: 1, scaleY: 1, opacity: 1, clearProps: 'filter' });
+              if (modeBtns.length) gsap.set(modeBtns, { x: 0, clearProps: 'filter,transform' });
+            } else if (isModePill && pillBlurNode && textBlurNode) {
+              gsap.killTweensOf(pill);
+              if (modeBtns.length) gsap.killTweensOf(modeBtns);
+
+              const peakPillX = Math.min(30, 16 + dist / 24);
+              const peakTextX = Math.min(18, 9 + dist / 38);
+              const stretchX = Math.min(1.24, 1.09 + dist / 880);
+              const kickX = dir * Math.min(7, 3.5 + dist / 140);
+              const travelDur = 0.52;
+              const peakAt = 0.075;
+              const blurProxy = { px: 0, tx: 0 };
+
+              pill.style.filter = 'url(#moyun-hblur-pill)';
+              modeBtns.forEach((b) => {
+                b.style.filter = 'url(#moyun-hblur-text)';
+              });
+
+              const tl = gsap.timeline({
+                onComplete: () => {
+                  modeHBlurTl = null;
+                  pillBlurNode.setAttribute('stdDeviation', '0 0');
+                  textBlurNode.setAttribute('stdDeviation', '0 0');
+                  gsap.set(pill, { scaleX: 1, scaleY: 1, opacity: 1, clearProps: 'filter' });
+                  if (modeBtns.length) gsap.set(modeBtns, { x: 0, clearProps: 'filter,transform' });
+                },
+              });
+              modeHBlurTl = tl;
+
+              // Pill horizontal travel + horizontal-only stretch (scaleY locked at 1)
+              tl.to(pill, { x: left, width: w, duration: travelDur, ease: 'expo.out' }, 0);
+              tl.to(pill, { scaleX: stretchX, scaleY: 1, opacity: 0.86, duration: peakAt, ease: 'power2.out' }, 0);
+              tl.to(pill, { scaleX: 1, scaleY: 1, opacity: 1, duration: travelDur - peakAt, ease: 'expo.out' }, peakAt);
+
+              // Directional X-axis micro-kick on tab text/icons
+              if (modeBtns.length) {
+                tl.to(modeBtns, { x: kickX, duration: peakAt, ease: 'power2.out' }, 0);
+                tl.to(modeBtns, { x: 0, duration: travelDur - peakAt, ease: 'expo.out' }, peakAt);
+              }
+
+              // Pure horizontal SVG feGaussianBlur (stdDeviation="X 0" -> strictly 0 vertical blur!)
+              tl.to(
+                blurProxy,
+                {
+                  px: peakPillX,
+                  tx: peakTextX,
+                  duration: peakAt,
+                  ease: 'power2.out',
+                  onUpdate: () => {
+                    pillBlurNode.setAttribute('stdDeviation', `${blurProxy.px.toFixed(2)} 0`);
+                    textBlurNode.setAttribute('stdDeviation', `${blurProxy.tx.toFixed(2)} 0`);
+                  },
+                },
+                0
+              );
+              tl.to(
+                blurProxy,
+                {
+                  px: 0,
+                  tx: 0,
+                  duration: travelDur - peakAt,
+                  ease: 'expo.out',
+                  onUpdate: () => {
+                    pillBlurNode.setAttribute('stdDeviation', `${blurProxy.px.toFixed(2)} 0`);
+                    textBlurNode.setAttribute('stdDeviation', `${blurProxy.tx.toFixed(2)} 0`);
+                  },
+                },
+                peakAt
+              );
             } else {
-              lib.gsap.to(pill, {
+              gsap.killTweensOf(pill);
+              gsap.to(pill, {
                 x: left,
                 width: w,
-                duration: 0.64,
+                duration: 0.48,
                 ease: 'expo.out',
                 overwrite: 'auto',
               });
@@ -13487,6 +14244,28 @@
           } else {
             pill.style.width = `${w}px`;
             pill.style.transform = `translate3d(${left}px, 0, 0)`;
+            if (isModePill && !noAnim && dist >= 1 && pillBlurNode && textBlurNode) {
+              const peakPillX = Math.min(28, 15 + dist / 24);
+              const peakTextX = Math.min(16, 8 + dist / 40);
+              const startTime = performance.now();
+              const dur = 420;
+              pill.style.filter = 'url(#moyun-hblur-pill)';
+              modeBtns.forEach((b) => {
+                b.style.filter = 'url(#moyun-hblur-text)';
+              });
+              const step = (now) => {
+                const t = Math.min(1, (now - startTime) / dur);
+                const env = t < 0.2 ? t / 0.2 : Math.pow(1 - (t - 0.2) / 0.8, 2.2);
+                pillBlurNode.setAttribute('stdDeviation', `${(peakPillX * env).toFixed(2)} 0`);
+                textBlurNode.setAttribute('stdDeviation', `${(peakTextX * env).toFixed(2)} 0`);
+                if (t < 1) {
+                  modeHBlurRaf = requestAnimationFrame(step);
+                } else {
+                  clearHorizontalModeBlur(pill, modeBtns);
+                }
+              };
+              modeHBlurRaf = requestAnimationFrame(step);
+            }
           }
         }
 
@@ -13934,14 +14713,14 @@
           } else {
             gsap.fromTo(
               pop,
-              { yPercent: 0, y: 10, scale: 0.97, opacity: 0, filter: 'blur(10px)' },
+              { yPercent: 0, y: 14, scale: 0.945, opacity: 0, filter: 'blur(18px)' },
               {
                 y: 0,
                 scale: 1,
                 opacity: 1,
                 filter: 'blur(0px)',
-                duration: 0.34,
-                ease: 'power3.out',
+                duration: 0.38,
+                ease: 'expo.out',
                 overwrite: 'auto',
                 onComplete: () => {
                   gsap.set(pop, { clearProps: 'filter' });
@@ -15128,7 +15907,7 @@
             if (plumWeight > 0.02) {
               const s = f.plumSize;
               const a = f.baseAlpha * plumWeight;
-              ctx.fillStyle = `rgba(165, 52, 42, ${a.toFixed(3)})`;
+              ctx.fillStyle = `rgba(196, 146, 36, ${a.toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(0, -s * 0.55);
               ctx.bezierCurveTo(s * 0.72, -s * 0.5, s * 0.68, s * 0.48, 0, s * 0.65);
@@ -16476,16 +17255,12 @@
 
       function mountSharedMusicCard(mode) {
         if (!dom.sharedMusicCard) return;
-        const targetSlot =
-          mode === 'starred'
-            ? dom.musicSlotStarred
-            : mode === 'radicals'
-            ? dom.musicSlotRadicals
-            : mode === 'roadmap'
-            ? dom.musicSlotRoadmap
-            : dom.musicSlotSetup;
+        const targetSlot = dom.musicSlotSetup;
         if (targetSlot && dom.sharedMusicCard.parentElement !== targetSlot) {
           targetSlot.appendChild(dom.sharedMusicCard);
+        }
+        if (typeof window.__moyunFoldMusicCard === 'function') {
+          window.__moyunFoldMusicCard(true, false);
         }
       }
 
@@ -18478,6 +19253,7 @@
             isRadiant,
             rr,
             pct,
+            nextZh: nextInfo ? nextInfo.zh : null,
             nextName: nextInfo ? `${nextInfo.zh}/${nextInfo.en}` : null,
             smallIcon: icons.small || '',
             largeIcon: icons.large || '',
@@ -18702,13 +19478,12 @@
           }
           if (dom.profileRrLabel) {
             dom.profileRrLabel.textContent = rank.isRadiant
-              ? `${formattedScore} SC · 无畏战魂/RADIANT`
-              : `${rank.rr} / 100 RR`;
+              ? `${formattedScore} SC · 无畏战魂`
+              : `${rank.rr} / 100 SC`;
           }
           if (dom.profileRrNextLabel) {
-            dom.profileRrNextLabel.textContent = rank.nextName
-              ? `Tiếp theo: ${rank.nextName}`
-              : 'Bậc cao nhất';
+            dom.profileRrNextLabel.textContent = '';
+            dom.profileRrNextLabel.style.display = 'none';
           }
           if (dom.profileRrFill) {
             dom.profileRrFill.style.width = `${rank.pct}%`;
@@ -18716,8 +19491,8 @@
           }
           if (dom.profileRankNext) {
             dom.profileRankNext.textContent = rank.isRadiant
-              ? 'Đã đạt bậc 无畏战魂/RADIANT tối cao — từ mới +10 SC · luyện lại +1 SC'
-              : `Còn ${100 - rank.rr} SC để lên ${rank.nextName} · Từ mới +10 SC · Luyện lại +1 SC`;
+              ? 'Đã đạt bậc 无畏战魂 tối cao'
+              : `Còn ${100 - rank.rr} SC để lên ${rank.nextZh || ''}`;
           }
         }
 
@@ -19966,7 +20741,7 @@
               starredAt: Date.now(),
             });
             nowStarred = true;
-            showStarToast(`Đã gắn ★「${info.char}」vào Ôn sao`);
+            showStarToast(`Đã thêm「${info.char}」vào Ôn tập`);
           }
           persistList();
           starredDirty = true;
@@ -20069,7 +20844,7 @@
           const queue = buildReviewQueue(list);
           startWritingWithQueue(queue, {
             fromEl: dom.screenSetup,
-            title: titleLabel || `星集 · Ôn sao (${queue.length} từ)`,
+            title: titleLabel || `温故 · Ôn tập (${queue.length} từ)`,
             sealChar: '星',
             sourceMode: 'starred',
             roadmapStageIdx: null,
@@ -20201,7 +20976,7 @@
           if (dom.btnStarredStart) {
             dom.btnStarredStart.addEventListener('click', () => {
               const list = getFilteredList();
-              startReviewList(list, `星集 · Ôn sao (${list.length} từ)`);
+              startReviewList(list, `温故 · Ôn tập (${list.length} từ)`);
             });
           }
           if (dom.starredGrid) {
@@ -20225,7 +21000,7 @@
                 const key = pracBtn.dataset.starPractice || '';
                 const idx = findIndex(key);
                 if (idx !== -1) {
-                  startReviewList([starredList[idx]], `星集 · Ôn sao · ${starredList[idx].char}`);
+                  startReviewList([starredList[idx]], `温故 · Ôn tập · ${starredList[idx].char}`);
                 }
               }
             });
@@ -22643,7 +23418,10 @@
               isComposing = false;
             });
             dom.practiceTypeInput.addEventListener('keydown', (e) => {
-              // Prevent global app shortcuts while typing in the practice input
+              // Allow Escape and Alt+R / Alt+H global shortcuts even while focused in input
+              if (e.key === 'Escape' || (e.altKey && (e.code === 'KeyR' || e.code === 'KeyH'))) {
+                return;
+              }
               e.stopPropagation();
               if (e.key === 'Enter' && !isComposing && !e.isComposing && e.keyCode !== 229) {
                 e.preventDefault();
@@ -23204,7 +23982,7 @@
           vi = 'Rời phòng';
         } else if (src.sourceMode === 'starred') {
           zh = '返回星标';
-          vi = 'Về Ôn sao';
+          vi = 'Về Ôn tập';
         } else if (src.sourceMode === 'radicals') {
           zh = '返回部首';
           vi = 'Về bộ thủ';
@@ -24604,14 +25382,86 @@
         });
 
         document.addEventListener('keydown', (e) => {
+          if (dom.accessLockOverlay && dom.accessLockOverlay.classList.contains('open')) return;
+
+          const clickVisible = (el) => {
+            if (el && !el.disabled && !el.classList.contains('hidden')) {
+              el.click();
+              return true;
+            }
+            return false;
+          };
+
           if (e.key === 'Escape') {
-            if (dom.rankupOverlay && !dom.rankupOverlay.classList.contains('hidden')) ValorantRanks.dismissRankUp();
-            else if (dom.spokenModal && dom.spokenModal.classList.contains('open')) SpokenGuide.closeModal();
-            else if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) LiveLeaderboard.closeModal();
-            else if (dom.duelModal && dom.duelModal.classList.contains('open')) DuelEngine.closeLobbyModal(false);
-            else if (dom.profileModal && dom.profileModal.classList.contains('open')) UserProfile.closeModal();
-            else if (dom.progressModal.classList.contains('open')) closeProgressModal();
-            else if (dom.wordPopover.classList.contains('open')) closeWordPopover();
+            if (dom.rankupOverlay && !dom.rankupOverlay.classList.contains('hidden')) {
+              e.preventDefault();
+              ValorantRanks.dismissRankUp();
+            } else if (dom.duelSummaryModal && dom.duelSummaryModal.classList.contains('open')) {
+              e.preventDefault();
+              clickVisible(dom.btnDuelExit);
+            } else if (dom.spokenModal && dom.spokenModal.classList.contains('open')) {
+              e.preventDefault();
+              SpokenGuide.closeModal();
+            } else if (dom.leaderboardModal && dom.leaderboardModal.classList.contains('open')) {
+              e.preventDefault();
+              LiveLeaderboard.closeModal();
+            } else if (dom.duelModal && dom.duelModal.classList.contains('open')) {
+              e.preventDefault();
+              DuelEngine.closeLobbyModal(false);
+            } else if (dom.profileModal && dom.profileModal.classList.contains('open')) {
+              e.preventDefault();
+              UserProfile.closeModal();
+            } else if (dom.progressModal && dom.progressModal.classList.contains('open')) {
+              e.preventDefault();
+              closeProgressModal();
+            } else if (dom.wordPopover && dom.wordPopover.classList.contains('open')) {
+              e.preventDefault();
+              closeWordPopover();
+            } else if (dom.lrcDropdown && !dom.lrcDropdown.classList.contains('hidden')) {
+              e.preventDefault();
+              hideLrcDropdown();
+            } else if (dom.screenPractice && !dom.screenPractice.classList.contains('hidden')) {
+              e.preventDefault();
+              returnToMapFromPractice();
+            } else if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden')) {
+              e.preventDefault();
+              clickVisible(dom.btnTypingBack);
+            } else if (dom.screenMap && !dom.screenMap.classList.contains('hidden')) {
+              e.preventDefault();
+              clickVisible(dom.btnBackSetup);
+            } else if (
+              dom.screenSetup &&
+              !dom.screenSetup.classList.contains('hidden') &&
+              dom.roadmapDetailView &&
+              !dom.roadmapDetailView.classList.contains('hidden')
+            ) {
+              e.preventDefault();
+              clickVisible(dom.btnRoadmapBackStages);
+            }
+            return;
+          }
+
+          if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyR') {
+            if (dom.wordPopover && dom.wordPopover.classList.contains('open') && clickVisible(dom.btnPopTts)) {
+              e.preventDefault();
+            } else if (dom.screenPractice && !dom.screenPractice.classList.contains('hidden') && clickVisible(dom.btnPracticeTts)) {
+              e.preventDefault();
+            } else if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden') && clickVisible(dom.btnTypingTts)) {
+              e.preventDefault();
+            }
+            return;
+          }
+
+          if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyH') {
+            if (dom.screenPractice && !dom.screenPractice.classList.contains('hidden')) {
+              if (dom.practiceTypingPane && !dom.practiceTypingPane.classList.contains('hidden')) {
+                if (clickVisible(dom.btnPtypeHint)) e.preventDefault();
+              } else if (clickVisible(dom.btnStage3Hint) || clickVisible(dom.btnDemoStroke)) {
+                e.preventDefault();
+              }
+            } else if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden')) {
+              if (clickVisible(dom.btnTypingHintPy)) e.preventDefault();
+            }
           }
         });
 
@@ -24656,5 +25506,350 @@
       loadHSKDictionary(false);
     })();
   </script>
+
+  <script id="moyun-v11-enhancements">
+    (() => {
+      'use strict';
+
+      const miniPlayer = document.getElementById('mini-player');
+      const songAudio = document.getElementById('song-audio');
+      const audioTimeEl = document.getElementById('audio-time');
+      const mpTitleEl = document.getElementById('mp-track-title');
+      const playlistList = document.getElementById('playlist-list');
+      const musicCard = document.getElementById('shared-music-card');
+
+      function fmtSec(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function triggerBoxBlur(el) {
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.classList.remove('box-blur-open');
+        requestAnimationFrame(() => {
+          el.classList.add('box-blur-open');
+        });
+        const cleanup = (ev) => {
+          if (ev && ev.target !== el) return;
+          el.classList.remove('box-blur-open');
+          el.removeEventListener('animationend', cleanup);
+        };
+        el.addEventListener('animationend', cleanup);
+      }
+
+      // 1. Upgraded 2-Row MP3 Player: Seek Bar + Mini Volume
+      if (miniPlayer && songAudio && !document.getElementById('mp-seek-bar')) {
+        const rowTop = document.createElement('div');
+        rowTop.className = 'mp-row-top';
+        const rowSeek = document.createElement('div');
+        rowSeek.className = 'mp-row-seek';
+
+        Array.from(miniPlayer.childNodes).forEach((node) => {
+          if (node === audioTimeEl) return;
+          if (node.nodeType === 1) rowTop.appendChild(node);
+        });
+
+        const seekBar = document.createElement('input');
+        seekBar.type = 'range';
+        seekBar.id = 'mp-seek-bar';
+        seekBar.className = 'mp-seek-bar';
+        seekBar.min = '0';
+        seekBar.max = '1000';
+        seekBar.step = '1';
+        seekBar.value = '0';
+        seekBar.setAttribute('aria-label', 'Tua thời gian bài hát');
+        rowSeek.appendChild(seekBar);
+
+        if (audioTimeEl) rowSeek.appendChild(audioTimeEl);
+
+        const VOL_KEY = 'moyun_audio_vol_v1';
+        const volWrap = document.createElement('div');
+        volWrap.className = 'mp-vol-wrap';
+
+        const volBtn = document.createElement('button');
+        volBtn.type = 'button';
+        volBtn.className = 'mp-vol-btn';
+        volBtn.title = 'Tắt / Bật tiếng nhạc nền';
+        volBtn.setAttribute('aria-label', 'Tắt hoặc bật tiếng nhạc nền');
+
+        const volBar = document.createElement('input');
+        volBar.type = 'range';
+        volBar.className = 'mp-vol-bar';
+        volBar.min = '0';
+        volBar.max = '1';
+        volBar.step = '0.02';
+        volBar.setAttribute('aria-label', 'Âm lượng nhạc nền');
+
+        let savedVol = 0.85;
+        try {
+          const parsed = parseFloat(localStorage.getItem(VOL_KEY));
+          if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) savedVol = parsed;
+        } catch (_) {}
+        let lastNonZeroVol = savedVol > 0 ? savedVol : 0.7;
+
+        function renderVolUI(v) {
+          const clamped = Math.max(0, Math.min(1, v));
+          songAudio.volume = clamped;
+          volBar.value = String(clamped);
+          volBar.style.setProperty('--vol-pct', Math.round(clamped * 100) + '%');
+          volBtn.innerHTML =
+            clamped === 0
+              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>'
+              : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+        }
+        renderVolUI(savedVol);
+
+        volBar.addEventListener('input', () => {
+          const v = parseFloat(volBar.value);
+          if (v > 0) lastNonZeroVol = v;
+          renderVolUI(v);
+          try {
+            localStorage.setItem(VOL_KEY, String(v));
+          } catch (_) {}
+        });
+
+        volBtn.addEventListener('click', () => {
+          const next = songAudio.volume > 0 ? 0 : lastNonZeroVol;
+          renderVolUI(next);
+          try {
+            localStorage.setItem(VOL_KEY, String(next));
+          } catch (_) {}
+        });
+
+        volWrap.appendChild(volBtn);
+        volWrap.appendChild(volBar);
+        rowSeek.appendChild(volWrap);
+
+        miniPlayer.textContent = '';
+        miniPlayer.appendChild(rowTop);
+        miniPlayer.appendChild(rowSeek);
+
+        let isSeeking = false;
+
+        function syncSeekFromAudio() {
+          if (isSeeking) return;
+          const dur = songAudio.duration;
+          if (!Number.isFinite(dur) || dur <= 0) {
+            seekBar.value = '0';
+            seekBar.style.setProperty('--seek-pct', '0%');
+            return;
+          }
+          const pct = Math.max(0, Math.min(100, (songAudio.currentTime / dur) * 100));
+          seekBar.value = String(Math.round(pct * 10));
+          seekBar.style.setProperty('--seek-pct', pct.toFixed(2) + '%');
+        }
+
+        seekBar.addEventListener('pointerdown', () => {
+          isSeeking = true;
+        });
+        seekBar.addEventListener(
+          'touchstart',
+          () => {
+            isSeeking = true;
+          },
+          { passive: true }
+        );
+
+        seekBar.addEventListener('input', () => {
+          isSeeking = true;
+          const pct = Math.max(0, Math.min(100, Number(seekBar.value) / 10));
+          seekBar.style.setProperty('--seek-pct', pct.toFixed(2) + '%');
+          const dur = songAudio.duration;
+          if (audioTimeEl && Number.isFinite(dur) && dur > 0) {
+            audioTimeEl.textContent = fmtSec((dur * pct) / 100) + ' / ' + fmtSec(dur);
+          }
+        });
+
+        function commitSeek() {
+          const dur = songAudio.duration;
+          if (Number.isFinite(dur) && dur > 0) {
+            const pct = Math.max(0, Math.min(100, Number(seekBar.value) / 10));
+            songAudio.currentTime = (dur * pct) / 100;
+          }
+          isSeeking = false;
+        }
+
+        seekBar.addEventListener('change', commitSeek);
+        seekBar.addEventListener('pointerup', () => {
+          if (isSeeking) commitSeek();
+        });
+        seekBar.addEventListener('touchend', () => {
+          if (isSeeking) commitSeek();
+        });
+        seekBar.addEventListener('blur', () => {
+          isSeeking = false;
+        });
+
+        songAudio.addEventListener('timeupdate', syncSeekFromAudio);
+        songAudio.addEventListener('loadedmetadata', syncSeekFromAudio);
+        songAudio.addEventListener('durationchange', syncSeekFromAudio);
+        songAudio.addEventListener('ended', syncSeekFromAudio);
+        syncSeekFromAudio();
+      }
+
+      // 2. Collapse / Expand Shared Music Card (ALWAYS collapsed by default across all 5 modes)
+      if (musicCard) {
+        const labelRow = musicCard.querySelector('.card-label-row');
+        if (labelRow && !document.getElementById('btn-toggle-music-card')) {
+          const foldBtn = document.createElement('button');
+          foldBtn.type = 'button';
+          foldBtn.id = 'btn-toggle-music-card';
+          foldBtn.className = 'btn-music-collapse';
+
+          let folded = true;
+
+          function applyFold(state, animate) {
+            folded = Boolean(state);
+            musicCard.classList.toggle('is-collapsed', folded);
+            foldBtn.textContent = folded ? 'Mở rộng ▾' : 'Thu gọn ▴';
+            foldBtn.setAttribute('aria-expanded', String(!folded));
+            if (animate && !folded) triggerBoxBlur(musicCard);
+          }
+
+          window.__moyunFoldMusicCard = applyFold;
+
+          foldBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            applyFold(!folded, true);
+          });
+
+          labelRow.style.cursor = 'pointer';
+          labelRow.addEventListener('click', (ev) => {
+            if (ev.target && ev.target.closest('button')) return;
+            applyFold(!folded, true);
+          });
+
+          labelRow.appendChild(foldBtn);
+          applyFold(true, false);
+        }
+      }
+
+      // 3. Rename Local MP3 Tracks (saved by original filename in localStorage)
+      const RENAME_KEY = 'moyun_mp3_aliases_v1';
+      let renameMap = {};
+      try {
+        renameMap = JSON.parse(localStorage.getItem(RENAME_KEY) || '{}') || {};
+      } catch (_) {
+        renameMap = {};
+      }
+
+      function saveRenameMap() {
+        try {
+          localStorage.setItem(RENAME_KEY, JSON.stringify(renameMap));
+        } catch (_) {}
+      }
+
+      let syncingNames = false;
+
+      function applyTitleAlias() {
+        if (!mpTitleEl || syncingNames) return;
+        const txt = (mpTitleEl.textContent || '').trim();
+        if (!txt) return;
+        const raw =
+          mpTitleEl.dataset.rawName && renameMap[mpTitleEl.dataset.rawName] === txt
+            ? mpTitleEl.dataset.rawName
+            : txt;
+        mpTitleEl.dataset.rawName = raw;
+        if (renameMap[raw] && mpTitleEl.textContent !== renameMap[raw]) {
+          syncingNames = true;
+          mpTitleEl.textContent = renameMap[raw];
+          mpTitleEl.title = renameMap[raw];
+          syncingNames = false;
+        }
+      }
+
+      function enhancePlaylistRows() {
+        if (!playlistList || syncingNames) return;
+        syncingNames = true;
+        try {
+          playlistList.querySelectorAll('.playlist-row').forEach((row) => {
+            const nameEl = row.querySelector('.playlist-row-name');
+            if (!nameEl) return;
+            const raw = row.dataset.rawName || (nameEl.textContent || '').trim();
+            if (!raw) return;
+            row.dataset.rawName = raw;
+
+            const display = renameMap[raw] || raw;
+            if (nameEl.textContent !== display) {
+              nameEl.textContent = display;
+              nameEl.title = display;
+            }
+
+            if (!row.querySelector('.playlist-rename-btn')) {
+              const editBtn = document.createElement('button');
+              editBtn.type = 'button';
+              editBtn.className = 'playlist-rename-btn';
+              editBtn.title = 'Đổi tên hiển thị bài nhạc';
+              editBtn.setAttribute('aria-label', 'Đổi tên bài nhạc');
+              editBtn.textContent = '✎';
+              editBtn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                const cur = renameMap[raw] || raw;
+                const next = window.prompt('Đổi tên hiển thị cho bài nhạc:', cur);
+                if (next === null) return;
+                const cleaned = next.trim();
+                if (cleaned && cleaned !== raw) {
+                  renameMap[raw] = cleaned;
+                } else {
+                  delete renameMap[raw];
+                }
+                saveRenameMap();
+                const updated = renameMap[raw] || raw;
+                nameEl.textContent = updated;
+                nameEl.title = updated;
+                if (mpTitleEl && mpTitleEl.dataset.rawName === raw) {
+                  mpTitleEl.textContent = updated;
+                  mpTitleEl.title = updated;
+                }
+              });
+
+              const delBtn = row.querySelector('.playlist-del-btn');
+              if (delBtn && delBtn.parentNode === row) {
+                const wrap = document.createElement('span');
+                wrap.className = 'playlist-row-actions';
+                row.insertBefore(wrap, delBtn);
+                wrap.appendChild(editBtn);
+                wrap.appendChild(delBtn);
+              } else {
+                row.appendChild(editBtn);
+              }
+            }
+          });
+        } finally {
+          syncingNames = false;
+        }
+      }
+
+      if (playlistList) {
+        new MutationObserver(() => enhancePlaylistRows()).observe(playlistList, { childList: true });
+        enhancePlaylistRows();
+      }
+      if (mpTitleEl) {
+        new MutationObserver(() => applyTitleAlias()).observe(mpTitleEl, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+        applyTitleAlias();
+      }
+
+      // 4. Extra Boosted Motion Blur when revealing key interactive boxes
+      ['roadmap-detail-view', 'music-lib-drawer', 'lrc-dropdown', 'practice-typing-pane', 'article-trans-card'].forEach(
+        (id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          let wasHidden = el.classList.contains('hidden');
+          new MutationObserver(() => {
+            const isHidden = el.classList.contains('hidden');
+            if (wasHidden && !isHidden) triggerBoxBlur(el);
+            wasHidden = isHidden;
+          }).observe(el, { attributes: true, attributeFilter: ['class'] });
+        }
+      );
+    })();
+  </script>
+
 </body>
 </html>
