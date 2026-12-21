@@ -14404,6 +14404,172 @@
       }
     }
 
+
+    /* ============================================================
+       V2.6: LDM (LOW DETAIL MODE · NO MOTION BLUR, KEEP FADE)
+             & MOBILE DRAGGABLE MASCOT (BIGGER MASCOT + COMPACT BUBBLE)
+    ============================================================ */
+    .bg-fx-popover {
+      min-width: 244px;
+    }
+
+    .bg-fx-popover .bg-fx-seg {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    /* LDM Mode: strip ALL motion blur filters, keep smooth fade transitions intact */
+    @keyframes ldmCleanFadeIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    body.ldm-mode .modal-dialog {
+      filter: none !important;
+      transform: translate3d(0, 10px, 0);
+      transition:
+        opacity 260ms ease-out,
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.ldm-mode .modal-backdrop.open .modal-dialog {
+      filter: none !important;
+      transform: translate3d(0, 0, 0);
+    }
+
+    body.ldm-mode .word-popover,
+    body.ldm-mode .word-popover:not(.open),
+    body.ldm-mode .word-popover.open {
+      filter: none !important;
+    }
+
+    body.ldm-mode .mode-hub-blur-in,
+    body.ldm-mode .motion-blur-in,
+    body.ldm-mode .box-blur-open,
+    body.ldm-mode .duel-pane-anim-right,
+    body.ldm-mode .duel-pane-anim-left {
+      filter: none !important;
+      animation: ldmCleanFadeIn 260ms ease-out both !important;
+    }
+
+    body.ldm-mode .sliding-pill {
+      filter: none !important;
+    }
+
+    body.ldm-mode .listen-lyric-line,
+    body.ldm-mode .listen-lyric-line.past,
+    body.ldm-mode .listen-lyric-line.active {
+      filter: none !important;
+    }
+
+    /* Mobile Mascot V2.6: Bigger Mascot + Smaller Chat Bubble + Free Drag & Auto-Flip Bubble */
+    @media (max-width: 768px) {
+      .study-buddy-dock {
+        max-width: min(182px, calc(100vw - 20px));
+        touch-action: auto;
+      }
+
+      .study-buddy-dock.mobile-custom-pos {
+        right: auto !important;
+        bottom: auto !important;
+        transition: opacity 240ms ease;
+      }
+
+      .study-buddy-dock.mobile-dragging {
+        transition: none !important;
+        z-index: 75;
+      }
+
+      .study-buddy-dock.mobile-dragging .buddy-svg-wrap {
+        transform: scale(1.06);
+      }
+
+      .buddy-avatar-frameless {
+        touch-action: none;
+        cursor: grab;
+      }
+
+      .study-buddy-dock.mobile-dragging .buddy-avatar-frameless {
+        cursor: grabbing;
+      }
+
+      /* Bigger mascot on mobile */
+      .buddy-svg-wrap {
+        width: 78px;
+        height: 78px;
+      }
+
+      .study-buddy-dock.mobile-practice-compact .buddy-svg-wrap {
+        width: 66px;
+        height: 66px;
+      }
+
+      .buddy-nameplate {
+        font-size: 0.76rem;
+      }
+
+      /* Smaller, tighter chat bubble on mobile */
+      .buddy-bubble {
+        padding: 6px 9px;
+        border-radius: 12px 12px 4px 12px;
+        gap: 1.5px;
+        max-width: 176px;
+        margin-bottom: 3px;
+      }
+
+      .buddy-bubble::after {
+        right: 22px;
+        bottom: -5px;
+        width: 9px;
+        height: 9px;
+      }
+
+      .buddy-msg-zh { font-size: 0.84rem; line-height: 1.24; }
+      .buddy-msg-py { font-size: 0.66rem; line-height: 1.18; }
+      .buddy-msg-vi { font-size: 0.64rem; line-height: 1.26; }
+
+      /* Auto-flip bubble to left alignment when mascot is dragged to left half */
+      .study-buddy-dock.mobile-align-left {
+        align-items: flex-start;
+      }
+
+      .study-buddy-dock.mobile-align-left .buddy-bubble {
+        border-radius: 12px 12px 12px 4px;
+        transform-origin: 14% 100%;
+      }
+
+      .study-buddy-dock.mobile-align-left .buddy-bubble::after {
+        right: auto;
+        left: 22px;
+      }
+
+      /* Auto-flip bubble below mascot when dragged near top of screen */
+      .study-buddy-dock.mobile-bubble-below {
+        flex-direction: column-reverse;
+      }
+
+      .study-buddy-dock.mobile-bubble-below .buddy-bubble {
+        margin-bottom: 0;
+        margin-top: 5px;
+        transform-origin: 86% 0%;
+      }
+
+      .study-buddy-dock.mobile-bubble-below.mobile-align-left .buddy-bubble {
+        transform-origin: 14% 0%;
+      }
+
+      .study-buddy-dock.mobile-bubble-below .buddy-bubble::after {
+        bottom: auto;
+        top: -5px;
+        transform: rotate(-135deg);
+      }
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -14963,6 +15129,7 @@
                   </div>
                   <div id="bg-fx-bar" class="bg-fx-bar" aria-label="Chất lượng hiệu ứng nền thủy mặc">
                     <div class="bg-fx-seg" role="group" aria-label="Chọn mức chi tiết nền">
+                      <button type="button" class="bg-fx-btn" data-bg-quality="ldm" aria-pressed="false" title="Low Detail Mode: tắt motion blur & lá bay nền">LDM</button>
                       <button type="button" class="bg-fx-btn active" data-bg-quality="standard" aria-pressed="true">Tiêu chuẩn</button>
                       <button type="button" class="bg-fx-btn" data-bg-quality="high" aria-pressed="false">Cao</button>
                     </div>
@@ -18325,7 +18492,7 @@
             if (noAnim || dist < 1) {
               gsap.killTweensOf(pill);
               gsap.set(pill, { x: left, width: w, scaleX: 1, scaleY: 1, opacity: 1, clearProps: 'filter' });
-            } else if (isModePill && pillBlurNode) {
+            } else if (isModePill && pillBlurNode && !document.body.classList.contains('ldm-mode')) {
               gsap.killTweensOf(pill);
 
               const peakPillX = Math.min(30, 16 + dist / 24);
@@ -19848,6 +20015,18 @@
         };
 
         const QUALITY_PROFILES = {
+          ldm: {
+            id: 'ldm',
+            maxDpr: 1,
+            branchDepth: 2,
+            desktopParticles: 0,
+            mobileParticles: 0,
+            godRays: false,
+            waterMirror: false,
+            bokehForeground: false,
+            doubleStroke: false,
+            ldm: true,
+          },
           standard: {
             id: 'standard',
             maxDpr: 1.25,
@@ -21224,8 +21403,10 @@
           }
 
           drawWaterAndRipples();
-          drawCreatures(elapsed);
-          drawParticles(elapsed);
+          if (!quality.ldm) {
+            drawCreatures(elapsed);
+            drawParticles(elapsed);
+          }
           drawTransitionAndBursts(now);
         }
 
@@ -21276,7 +21457,7 @@
               el.style.transform = '';
             });
           }
-          if (MotionSystem.isReducedMotion()) {
+          if (quality.ldm || MotionSystem.isReducedMotion()) {
             sceneTime = 4;
             renderFrame(performance.now());
           }
@@ -21290,20 +21471,37 @@
           });
         }
 
+        function syncLdmClass() {
+          if (document.body) {
+            document.body.classList.toggle('ldm-mode', Boolean(quality.ldm));
+          }
+        }
+
         function setQuality(qId) {
           if (!QUALITY_PROFILES[qId] || quality.id === qId) return;
           quality = QUALITY_PROFILES[qId];
           try {
             localStorage.setItem(QUALITY_STORAGE_KEY, qId);
           } catch (_) {}
+          syncLdmClass();
           syncQualityButtons();
           resize();
+          if (quality.ldm) {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            sceneTime = 4;
+            renderFrame(performance.now());
+          } else if (!MotionSystem.isReducedMotion()) {
+            startLoop();
+          }
         }
 
         function redraw() {
           generateScene(currentMode);
           resetCreatures(currentMode);
-          if (MotionSystem.isReducedMotion()) {
+          if (quality.ldm || MotionSystem.isReducedMotion()) {
             sceneTime = 4;
             renderFrame(performance.now());
           }
@@ -21331,7 +21529,7 @@
           resetCreatures(next);
           syncParticleCount();
 
-          if (MotionSystem.isReducedMotion()) {
+          if (quality.ldm || MotionSystem.isReducedMotion()) {
             sceneTime = 4;
             renderFrame(performance.now());
           }
@@ -21402,7 +21600,8 @@
             setTimeout(resize, 240);
           });
 
-          if (MotionSystem.isReducedMotion()) {
+          syncLdmClass();
+          if (quality.ldm || MotionSystem.isReducedMotion()) {
             sceneTime = 4;
             renderFrame(performance.now());
           } else {
@@ -35377,14 +35576,71 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       const btnMobileMin = document.getElementById('btn-buddy-mobile-min');
+      const POS_STORAGE_KEY = 'moyun_study_buddy_pos_v1';
       let mobileMinimized = false;
+      let mobilePos = null; // { x, y } for left/top when user dragged mascot on mobile
+      let suppressNextAvatarClick = false;
+
+      try {
+        const rawPos = localStorage.getItem(POS_STORAGE_KEY);
+        if (rawPos) {
+          const parsedPos = JSON.parse(rawPos);
+          if (parsedPos && Number.isFinite(parsedPos.x) && Number.isFinite(parsedPos.y)) {
+            mobilePos = { x: parsedPos.x, y: parsedPos.y };
+          }
+        }
+      } catch (_) {}
+
+      function saveMobilePos() {
+        try {
+          if (mobilePos) localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(mobilePos));
+          else localStorage.removeItem(POS_STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      function clampMobilePos(x, y) {
+        const vw = window.innerWidth || 360;
+        const vh = window.innerHeight || 640;
+        const rect = dock ? dock.getBoundingClientRect() : { width: 96, height: 112 };
+        const w = Math.min(rect.width || 96, vw - 16);
+        const h = Math.min(rect.height || 112, vh - 16);
+        const minX = 8;
+        const maxX = Math.max(minX, vw - w - 8);
+        const minY = 8;
+        const maxY = Math.max(minY, vh - h - 8);
+        return {
+          x: Math.round(Math.min(maxX, Math.max(minX, x))),
+          y: Math.round(Math.min(maxY, Math.max(minY, y))),
+        };
+      }
+
+      function applyMobilePosition() {
+        if (!dock) return;
+        const isMob = window.innerWidth <= 768;
+        if (!isMob || !mobilePos) {
+          dock.classList.remove('mobile-custom-pos', 'mobile-align-left', 'mobile-bubble-below');
+          dock.style.left = '';
+          dock.style.top = '';
+          return;
+        }
+        const clamped = clampMobilePos(mobilePos.x, mobilePos.y);
+        mobilePos = clamped;
+        dock.classList.add('mobile-custom-pos');
+        dock.style.left = `${clamped.x}px`;
+        dock.style.top = `${clamped.y}px`;
+        const rect = dock.getBoundingClientRect();
+        const centerX = clamped.x + (rect.width || 90) / 2;
+        const centerY = clamped.y + (rect.height || 100) / 2;
+        dock.classList.toggle('mobile-align-left', centerX < window.innerWidth * 0.5);
+        dock.classList.toggle('mobile-bubble-below', centerY < window.innerHeight * 0.36);
+      }
 
       function syncMobileLayout() {
         if (!dock) return;
         const isMob = window.innerWidth <= 768;
         const screenMap = document.getElementById('screen-map');
         const screenPractice = document.getElementById('screen-practice');
-        const onMap = Boolean(isMob && screenMap && !screenMap.classList.contains('hidden'));
+        const onMap = Boolean(isMob && !mobilePos && screenMap && !screenMap.classList.contains('hidden'));
         const onPractice = Boolean(isMob && screenPractice && !screenPractice.classList.contains('hidden'));
         dock.classList.toggle('mobile-above-bar', onMap);
         dock.classList.toggle('mobile-practice-compact', onPractice);
@@ -35393,6 +35649,63 @@ function handleWordCompleted(item, opts = {}) {
           btnMobileMin.textContent = mobileMinimized ? '+' : '−';
           btnMobileMin.title = mobileMinimized ? 'Mở rộng linh vật' : 'Thu gọn linh vật';
         }
+        applyMobilePosition();
+      }
+
+      // Free Pointer Dragging on Mobile (distinguishes tap vs drag cleanly)
+      if (avatarCard && dock) {
+        let dragActive = false;
+        let dragMoved = false;
+        let dragPointerId = null;
+        let startClientX = 0;
+        let startClientY = 0;
+        let originLeft = 0;
+        let originTop = 0;
+
+        avatarCard.addEventListener('pointerdown', (e) => {
+          if (window.innerWidth > 768 || !isActive()) return;
+          if (e.button !== undefined && e.button !== 0) return;
+          dragActive = true;
+          dragMoved = false;
+          dragPointerId = e.pointerId;
+          const rect = dock.getBoundingClientRect();
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          originLeft = rect.left;
+          originTop = rect.top;
+          try { avatarCard.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        avatarCard.addEventListener('pointermove', (e) => {
+          if (!dragActive || e.pointerId !== dragPointerId) return;
+          const dx = e.clientX - startClientX;
+          const dy = e.clientY - startClientY;
+          if (!dragMoved && Math.hypot(dx, dy) > 7) {
+            dragMoved = true;
+            dock.classList.add('mobile-dragging');
+            hideBubble();
+          }
+          if (!dragMoved) return;
+          mobilePos = clampMobilePos(originLeft + dx, originTop + dy);
+          applyMobilePosition();
+        });
+
+        function finishDrag(e) {
+          if (!dragActive || (e && dragPointerId !== null && e.pointerId !== dragPointerId)) return;
+          dragActive = false;
+          try { if (dragPointerId !== null) avatarCard.releasePointerCapture(dragPointerId); } catch (_) {}
+          dragPointerId = null;
+          dock.classList.remove('mobile-dragging');
+          if (dragMoved) {
+            suppressNextAvatarClick = true;
+            setTimeout(() => { suppressNextAvatarClick = false; }, 120);
+            saveMobilePos();
+            applyMobilePosition();
+          }
+        }
+
+        avatarCard.addEventListener('pointerup', finishDrag);
+        avatarCard.addEventListener('pointercancel', finishDrag);
       }
 
       if (btnMobileMin) {
@@ -35414,6 +35727,10 @@ function handleWordCompleted(item, opts = {}) {
       function syncDockOffset() {
         if (!dock) return;
         syncMobileLayout();
+        if (window.innerWidth <= 768 && mobilePos) {
+          dock.style.bottom = '';
+          return;
+        }
         if (ytDock && !ytDock.classList.contains('hidden')) {
           const h = ytDock.getBoundingClientRect().height || 0;
           dock.style.bottom = `${Math.round(h + 24)}px`;
@@ -35740,7 +36057,7 @@ function handleWordCompleted(item, opts = {}) {
       }
       if (avatarCard) {
         avatarCard.addEventListener('click', () => {
-          if (!isActive()) return;
+          if (!isActive() || suppressNextAvatarClick) return;
           if (window.innerWidth <= 768 && mobileMinimized) {
             mobileMinimized = false;
             syncMobileLayout();
