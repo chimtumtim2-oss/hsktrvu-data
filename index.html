@@ -637,16 +637,26 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: #f6f0df;
-      background-image:
-        radial-gradient(ellipse at 50% 44%, #fcf8ec 0%, #f1e6cc 64%, #e5d6b5 100%);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
       opacity: 1;
-      transition: opacity 860ms cubic-bezier(0.22, 1, 0.36, 1), visibility 860ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-paper-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: #f6f0df;
+      background-image:
+        radial-gradient(ellipse at 50% 44%, #fcf8ec 0%, #f1e6cc 64%, #e5d6b5 100%);
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 1950ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .intro-overlay.fade-out {
@@ -656,31 +666,37 @@
       transition: opacity 320ms ease, visibility 320ms ease;
     }
 
+    /* Leaf-carried seamless fade-out: paper, landscape & title fade out smoothly WHILE foreground leaves keep sweeping over main UI */
     .intro-overlay.mist-dissolve {
-      opacity: 0;
-      visibility: hidden;
       pointer-events: none;
+      cursor: default;
     }
 
-    /* Autumn Shui-Mo Painting Backdrop (Branch + Misty Peaks + Pale Autumn Sun) */
+    .intro-overlay.mist-dissolve .intro-paper-bg {
+      opacity: 0;
+    }
+
+    /* Autumn Shui-Mo Painting Backdrop (disabled, drawn on intro-bg-canvas) */
     .intro-painting-svg {
+      display: none !important;
+    }
+
+    /* Background Shui-Mo Landscape & Branch Canvas (strictly behind calligraphy title) */
+    .intro-bg-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0;
-      animation: introPaintFade 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: opacity 820ms cubic-bezier(0.22, 1, 0.36, 1), filter 820ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1850ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .intro-overlay.mist-dissolve .intro-painting-svg {
+    .intro-overlay.mist-dissolve .intro-bg-canvas {
       opacity: 0;
-      filter: blur(10px);
     }
 
-    /* Falling & Foreground Sweeping Ginkgo Leaves Canvas */
+    /* Foreground Falling & Sweeping Ginkgo Leaves Canvas (stays full opacity until offscreen; fades ONLY if user switches mode) */
     .intro-ginkgo-canvas {
       position: absolute;
       inset: 0;
@@ -688,14 +704,15 @@
       height: 100%;
       pointer-events: none;
       z-index: 3;
-      transition: opacity 780ms ease;
+      opacity: 1;
+      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .intro-overlay.mist-dissolve .intro-ginkgo-canvas {
+    .intro-ginkgo-canvas.leaves-fade-out {
       opacity: 0;
     }
 
-    /* Center Calligraphy & Ghost Subtitle Stage (No red seal stamp) */
+    /* Center Calligraphy & Ghost Subtitle Stage */
     .intro-stage {
       position: relative;
       z-index: 2;
@@ -704,54 +721,74 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px 28px;
+      padding: 24px 20px;
       will-change: transform, opacity, filter;
       transition:
-        opacity 820ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 860ms cubic-bezier(0.22, 1, 0.36, 1),
-        filter 820ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 1550ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1650ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1550ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .intro-overlay.mist-dissolve .intro-stage {
       opacity: 0;
-      transform: translate3d(0, -14px, 0) scale(1.04);
-      filter: blur(16px);
+      transform: translate3d(0, -14px, 0) scale(1.03);
+      filter: blur(12px);
     }
 
     .intro-ink-bloom {
       position: absolute;
-      width: clamp(260px, 44vw, 420px);
-      height: clamp(140px, 24vw, 220px);
+      width: clamp(300px, 54vw, 560px);
+      height: clamp(160px, 26vw, 250px);
       border-radius: 54% 46% 58% 42% / 48% 54% 46% 52%;
-      background: radial-gradient(ellipse at center, rgba(186, 140, 44, 0.14) 0%, rgba(44, 36, 26, 0.05) 48%, rgba(44, 36, 26, 0) 74%);
-      transform: scale(0.55);
+      background: radial-gradient(ellipse at center, rgba(206, 154, 42, 0.22) 0%, rgba(44, 36, 26, 0.06) 48%, rgba(44, 36, 26, 0) 74%);
+      transform: scale(0.5);
       opacity: 0;
       pointer-events: none;
-      animation: introInkSpread 1350ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+      animation: introInkSpread 1350ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
     }
 
     .intro-title {
       position: relative;
       z-index: 2;
       margin: 0;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.14em;
       font-family: var(--font-calligraphy);
-      font-size: clamp(3.2rem, 10.5vw, 5.4rem);
+      font-size: clamp(3.4rem, 11.2vw, 5.9rem);
       font-weight: 400;
-      color: #1c1813;
-      letter-spacing: 0.16em;
+      color: #1a1510;
       line-height: 1.08;
-      text-shadow: 0 2px 24px rgba(252, 247, 234, 0.85);
+      text-shadow: 0 2px 26px rgba(252, 247, 234, 0.92), 0 0 12px rgba(218, 174, 72, 0.28);
+    }
+
+    .intro-char {
+      display: inline-block;
       opacity: 0;
-      filter: blur(14px);
-      transform: translate3d(0, 14px, 0) scale(0.95);
+      filter: blur(15px);
+      transform: translate3d(0, 18px, 0) scale(0.92);
       will-change: transform, opacity, filter;
-      animation: introGhostTitle 1120ms cubic-bezier(0.16, 1, 0.3, 1) 620ms forwards;
+      animation: introCharGhostIn 980ms cubic-bezier(0.16, 1, 0.3, 1) calc(800ms + var(--ci, 0) * 230ms) forwards;
+    }
+
+    @keyframes introCharGhostIn {
+      0% {
+        opacity: 0;
+        filter: blur(15px);
+        transform: translate3d(0, 18px, 0) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .intro-credit {
       position: relative;
       z-index: 2;
-      margin: 14px 0 0;
+      margin: 16px 0 0;
       display: inline-flex;
       align-items: baseline;
       gap: 0.48em;
@@ -760,7 +797,7 @@
       filter: blur(8px);
       transform: translate3d(0, 10px, 0);
       will-change: transform, opacity, filter;
-      animation: introGhostCredit 980ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms forwards;
+      animation: introGhostCredit 920ms cubic-bezier(0.16, 1, 0.3, 1) 2020ms forwards;
       user-select: none;
     }
 
@@ -797,7 +834,7 @@
     }
 
     .intro-overlay.mist-dissolve .intro-mist-veil {
-      opacity: 0.96;
+      opacity: 0;
       transform: translate3d(5%, -3%, 0) scale(1.08);
     }
 
@@ -7056,6 +7093,7 @@
     }
 
     .duel-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
@@ -7065,7 +7103,29 @@
       border: 1px solid rgba(45, 38, 30, 0.1);
     }
 
+    .duel-tab-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 7px);
+      border-radius: 7px;
+      background: var(--paper-surface);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      box-shadow: 0 2px 8px rgba(45, 38, 30, 0.09);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .duel-tabs.is-guest .duel-tab-pill {
+      transform: translate3d(calc(100% + 6px), 0, 0);
+    }
+
     .duel-tab-btn {
+      position: relative;
+      z-index: 1;
       min-height: 38px;
       border-radius: 7px;
       border: 1px solid transparent;
@@ -7080,15 +7140,54 @@
       justify-content: center;
       gap: 6px;
       padding: 6px 10px;
-      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+      transition: color 240ms ease, transform 140ms ease;
     }
 
     .duel-tab-btn.active {
-      background: var(--paper-surface);
+      background: transparent;
       color: var(--ink-deep);
-      border-color: rgba(45, 38, 30, 0.16);
-      box-shadow: 0 2px 6px rgba(45, 38, 30, 0.08);
+      border-color: transparent;
+      box-shadow: none;
       font-weight: 600;
+    }
+
+    .duel-panes-stage {
+      overflow: hidden;
+      transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes duelPaneEnterRight {
+      0% {
+        opacity: 0;
+        transform: translate3d(18px, 0, 0);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: none;
+      }
+    }
+
+    @keyframes duelPaneEnterLeft {
+      0% {
+        opacity: 0;
+        transform: translate3d(-18px, 0, 0);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: none;
+      }
+    }
+
+    .duel-pane-anim-right {
+      animation: duelPaneEnterRight 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .duel-pane-anim-left {
+      animation: duelPaneEnterLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .duel-form-grid {
@@ -11778,14 +11877,49 @@
     .listen-hsk-btn[data-lhsk="2"].active { color: var(--hsk2-fg); background: var(--hsk2-bg); border-color: var(--hsk2-fg); }
     .listen-hsk-btn[data-lhsk="3"].active { color: var(--hsk3-fg); background: var(--hsk3-bg); border-color: var(--hsk3-fg); }
 
-    /* Expandable Wide Study-Sized Listen UI (matches Screen 2 .workspace-screen 1200px) */
-    body.listen-expanded .setup-container {
-      max-width: 1200px !important;
-      transition: max-width 360ms cubic-bezier(0.33, 1, 0.68, 1);
+    /* Smooth bidirectional Expand / Collapse for Listen Mode (480ms silk ease-out) */
+    .setup-container {
+      transition: max-width 480ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    body.listen-expanded .listen-setup-grid {
-      display: none !important;
+    .listen-setup-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      margin-bottom: 0;
+      transition:
+        grid-template-rows 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin-bottom 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .listen-setup-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding: 4px;
+      margin: -4px;
+    }
+
+    body.listen-expanded .setup-container {
+      max-width: 1200px !important;
+    }
+
+    body.listen-expanded .listen-setup-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale(0.985);
+      margin-bottom: -15px;
+      pointer-events: none;
+    }
+
+    .listen-player-card {
+      transition:
+        padding 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.listen-expanded .listen-player-card {
@@ -11795,6 +11929,10 @@
     body.listen-expanded .listen-lyrics-stage {
       height: clamp(390px, 50vh, 450px);
       padding: 180px 28px 180px;
+    }
+
+    .listen-ruby-row {
+      transition: font-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.listen-expanded .listen-ruby-row {
@@ -11818,7 +11956,9 @@
       text-align: center;
       scrollbar-width: thin;
       scrollbar-color: rgba(184, 134, 30, 0.36) transparent;
-      transition: height 360ms cubic-bezier(0.33, 1, 0.68, 1);
+      transition:
+        height 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 460ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .listen-lyrics-track {
@@ -13797,18 +13937,24 @@
       </g>
     </svg>
 
-    <!-- Animated Golden Ginkgo Leaves Canvas (Ambient Fall + Foreground Sweep) -->
-    <canvas id="intro-ginkgo-canvas" class="intro-ginkgo-canvas" aria-hidden="true"></canvas>
+    <!-- Dedicated Paper Backdrop Layer (fades out while leaves sweep over main UI) -->
+    <div class="intro-paper-bg" aria-hidden="true"></div>
 
-    <!-- Center Ghost Calligraphy Title & Credit -->
+    <!-- Background Shui-Mo Landscape & Branch Canvas (Behind Text) -->
+    <canvas id="intro-bg-canvas" class="intro-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Center Per-Character Ghost Fade-In Calligraphy Title & Credit -->
     <div class="intro-stage">
       <div class="intro-ink-bloom" aria-hidden="true"></div>
-      <div class="intro-title">墨韵练字</div>
+      <div class="intro-title" aria-label="墨韵练字"><span class="intro-char" style="--ci:0">墨</span><span class="intro-char" style="--ci:1">韵</span><span class="intro-char" style="--ci:2">练</span><span class="intro-char" style="--ci:3">字</span></div>
       <div class="intro-credit">
         <span class="intro-credit-latin">vcode</span>
         <span class="intro-credit-zh">陈武、海洋</span>
       </div>
     </div>
+
+    <!-- Foreground Falling & Sweeping Autumn Wind Ginkgo Leaves Canvas (In Front of Text) -->
+    <canvas id="intro-ginkgo-canvas" class="intro-ginkgo-canvas" aria-hidden="true"></canvas>
 
     <!-- Soft Mist Veil for Final Dissolve -->
     <div class="intro-mist-veil" aria-hidden="true"></div>
@@ -14153,7 +14299,9 @@
 
         <!-- Synced Lyrics Music Player Panel (PRO & ADMIN, previewable by Free) -->
         <section id="song-listen-panel" class="song-listen-panel hidden" aria-label="Chế độ nghe nhạc chạy lời đồng bộ">
-          <div class="mod-card ink-box listen-setup-grid">
+          <div class="listen-setup-collapse">
+            <div class="listen-setup-collapse-inner">
+              <div class="mod-card ink-box listen-setup-grid">
             <div class="card-label-row" style="margin-bottom:0;">
               <span class="card-label">
                 <span class="zh-main">选歌配词</span>
@@ -14189,6 +14337,8 @@
               </button>
             </div>
             <div id="listen-lrc-dropdown" class="lrc-dropdown hidden" role="listbox" aria-label="Kết quả lời bài hát đồng bộ"></div>
+              </div>
+            </div>
           </div>
 
           <div class="mod-card ink-box listen-player-card">
@@ -15676,7 +15826,8 @@
 
       <!-- Setup View (Create Room / Join Room tabs) -->
       <div id="duel-setup-view">
-        <div class="duel-tabs" role="tablist" aria-label="Tạo hoặc vào phòng đấu">
+        <div id="duel-tabs-bar" class="duel-tabs" role="tablist" aria-label="Tạo hoặc vào phòng đấu">
+          <div class="duel-tab-pill" aria-hidden="true"></div>
           <button type="button" id="btn-duel-tab-host" class="duel-tab-btn active" role="tab" aria-selected="true">
             <span class="zh-main">创建房间</span>
             <span class="vi-sub">Tạo phòng</span>
@@ -15687,6 +15838,7 @@
           </button>
         </div>
 
+        <div id="duel-panes-stage" class="duel-panes-stage">
         <!-- HOST FORM -->
         <div id="duel-host-pane" class="duel-form-grid">
           <div class="duel-field">
@@ -15728,8 +15880,8 @@
           </div>
 
           <div class="duel-field">
-            <label for="duel-host-name" class="duel-field-label">Tên hiển thị của bạn</label>
-            <input id="duel-host-name" class="text-input" type="text" maxlength="24" placeholder="Nhập tên của bạn..." autocomplete="nickname" />
+            <label for="duel-host-name" class="duel-field-label">Tên hiển thị (theo tài khoản)</label>
+            <input id="duel-host-name" class="text-input" type="text" maxlength="24" placeholder="Chưa đặt tên tài khoản" readonly aria-readonly="true" style="background:rgba(45,38,30,0.055);color:var(--ink-muted);cursor:not-allowed;" />
           </div>
 
           <button type="button" id="btn-duel-create" class="btn btn-primary magnetic-btn" style="width:100%;justify-content:center;">
@@ -15745,13 +15897,14 @@
           </div>
 
           <div class="duel-field">
-            <label for="duel-guest-name" class="duel-field-label">Tên hiển thị của bạn</label>
-            <input id="duel-guest-name" class="text-input" type="text" maxlength="24" placeholder="Nhập tên của bạn..." autocomplete="nickname" />
+            <label for="duel-guest-name" class="duel-field-label">Tên hiển thị (theo tài khoản)</label>
+            <input id="duel-guest-name" class="text-input" type="text" maxlength="24" placeholder="Chưa đặt tên tài khoản" readonly aria-readonly="true" style="background:rgba(45,38,30,0.055);color:var(--ink-muted);cursor:not-allowed;" />
           </div>
 
           <button type="button" id="btn-duel-join" class="btn btn-primary magnetic-btn" style="width:100%;justify-content:center;">
             <span class="bi-nowrap"><span class="zh-main">进入房间</span><span class="vi-sub">Vào phòng đấu</span></span>
           </button>
+        </div>
         </div>
 
         <p id="duel-setup-feedback" class="duel-conn-note" aria-live="polite"></p>
@@ -18158,6 +18311,8 @@
       const IntroController = (() => {
         const SESSION_KEY = 'moyun_intro_seen_v2';
         let dismissed = false;
+        let uiRevealed = false;
+        let fadingLeavesForMode = false;
         let dissolveTimer = null;
         let finishTimer = null;
         let rafId = null;
@@ -18170,6 +18325,13 @@
           try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) { return false; }
         }
 
+        function revealMainUiOnce() {
+          if (uiRevealed) return;
+          uiRevealed = true;
+          MotionSystem.triggerStaggeredEntrance(dom.screenSetup);
+          requestAnimationFrame(() => MotionSystem.updateModePill());
+        }
+
         function stopGinkgoAnim() {
           if (rafId) {
             cancelAnimationFrame(rafId);
@@ -18179,12 +18341,12 @@
 
         function finishHide() {
           stopGinkgoAnim();
+          clearTimeout(finishTimer);
           if (dom.introOverlay) {
             dom.introOverlay.style.display = 'none';
             dom.introOverlay.style.pointerEvents = 'none';
           }
-          MotionSystem.triggerStaggeredEntrance(dom.screenSetup);
-          requestAnimationFrame(() => MotionSystem.updateModePill());
+          revealMainUiOnce();
         }
 
         function dismiss(instantSkip = false) {
@@ -18201,9 +18363,26 @@
             dom.introOverlay.classList.add('fade-out');
             finishTimer = setTimeout(finishHide, 320);
           } else {
+            // Fade paper/landscape/title smoothly; leaves keep full opacity until every leaf naturally exits screen
             dom.introOverlay.classList.add('mist-dissolve');
-            finishTimer = setTimeout(finishHide, 880);
+            revealMainUiOnce();
+            finishTimer = setTimeout(finishHide, 12000);
           }
+        }
+
+        function fadeLeavesNow() {
+          if (!dom.introOverlay || dom.introOverlay.style.display === 'none') return;
+          if (fadingLeavesForMode) return;
+          fadingLeavesForMode = true;
+          dismissed = true;
+          clearTimeout(dissolveTimer);
+          clearTimeout(finishTimer);
+          markSeen();
+          revealMainUiOnce();
+          dom.introOverlay.classList.add('mist-dissolve');
+          const fgCanvas = document.getElementById('intro-ginkgo-canvas');
+          if (fgCanvas) fgCanvas.classList.add('leaves-fade-out');
+          finishTimer = setTimeout(finishHide, 400);
         }
 
         function drawGinkgoLeaf(ctx, x, y, size, rot, tilt, alpha, tone) {
@@ -18257,99 +18436,303 @@
         }
 
         function startGinkgoCanvas() {
-          const canvas = document.getElementById('intro-ginkgo-canvas');
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
+          const bgCanvas = document.getElementById('intro-bg-canvas');
+          const fgCanvas = document.getElementById('intro-ginkgo-canvas');
+          if (!bgCanvas || !fgCanvas) return;
+          const bgCtx = bgCanvas.getContext('2d');
+          const fgCtx = fgCanvas.getContext('2d');
+          if (!bgCtx || !fgCtx) return;
 
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           let w = window.innerWidth;
           let h = window.innerHeight;
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          const palettes = [
-            ['#f7df82', '#e4b233', '#c68816'],
-            ['#fae696', '#deb032', '#b97b14'],
-            ['#f3cf68', '#d6991f', '#a96d11'],
-          ];
+          bgCanvas.width = Math.round(w * dpr);
+          bgCanvas.height = Math.round(h * dpr);
+          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          fgCanvas.width = Math.round(w * dpr);
+          fgCanvas.height = Math.round(h * dpr);
+          fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
           const isMobile = w < 768;
-          const ambientCount = isMobile ? 9 : 16;
-          const leaves = [];
+          const easeOutCubic = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+          const easeInOut = (x) => {
+            const c = Math.max(0, Math.min(1, x));
+            return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+          };
+
+          const palettes = [
+            ['#f8e28c', '#e5b232', '#c48614'],
+            ['#fae89e', '#dea92a', '#b47612'],
+            ['#f3cf68', '#d4941c', '#a3660f'],
+          ];
+
+          // Procedural gnarled branch strictly framing top-left corner (NEVER overlaps center calligraphy)
+          const branches = [];
+          function buildBranch(x, y, ang, len, thick, depth, startT) {
+            const segs = 7;
+            const pts = [{ x, y }];
+            let cx = x;
+            let cy = y;
+            let a = ang;
+            for (let i = 1; i <= segs; i++) {
+              a += Math.sin(i * 1.4 + depth * 2.1) * 0.08 + (depth === 0 ? 0.015 : -0.025);
+              cx += Math.cos(a) * (len / segs);
+              cy += Math.sin(a) * (len / segs);
+              pts.push({ x: cx, y: cy });
+            }
+            const dur = 0.52 + depth * 0.12;
+            const leavesOnBranch = [];
+            for (let i = 2; i < pts.length; i++) {
+              if (depth > 0 || i >= 4) {
+                leavesOnBranch.push({
+                  x: pts[i].x + (Math.random() - 0.5) * 12,
+                  y: pts[i].y + (Math.random() - 0.5) * 12,
+                  size: (isMobile ? 11 : 15) + Math.random() * 9,
+                  rot: a + (Math.random() - 0.5) * 1.5,
+                  appearAt: startT + (i / pts.length) * dur + 0.14,
+                  tone: palettes[(i + depth) % palettes.length],
+                });
+              }
+            }
+            branches.push({ pts, thick, startT, dur, leaves: leavesOnBranch });
+            if (depth < 2) {
+              const pMid = pts[Math.floor(segs * 0.5)];
+              const pEnd = pts[segs];
+              buildBranch(pMid.x, pMid.y, ang - 0.36, len * 0.52, thick * 0.54, depth + 1, startT + dur * 0.45);
+              buildBranch(pEnd.x, pEnd.y, ang + 0.24, len * 0.48, thick * 0.48, depth + 1, startT + dur * 0.74);
+            }
+          }
+          const branchLen = isMobile ? Math.min(w * 0.34, 175) : Math.min(w * 0.28, 330);
+          buildBranch(-14, h * 0.075, 0.16, branchLen, isMobile ? 6.5 : 9.5, 0, 0.55);
 
           // Ambient falling ginkgo leaves
+          const leaves = [];
+          const ambientCount = isMobile ? 12 : 22;
           for (let i = 0; i < ambientCount; i++) {
             leaves.push({
               hero: false,
               x: Math.random() * (w + 160) - 80,
-              y: Math.random() * (h * 0.72) - h * 0.28,
-              vx: 18 + Math.random() * 28,
-              vy: 42 + Math.random() * 44,
-              size: (isMobile ? 14 : 18) + Math.random() * 14,
+              y: Math.random() * (h * 0.85) - h * 0.25,
+              vx: 16 + Math.random() * 26,
+              vy: 26 + Math.random() * 34,
+              size: (isMobile ? 13 : 16) + Math.random() * 12,
               rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 1.4,
+              vrot: (Math.random() - 0.5) * 1.35,
               tilt: Math.random() * Math.PI,
-              vtilt: 1.2 + Math.random() * 1.5,
-              swayAmp: 18 + Math.random() * 22,
-              swaySpd: 1.5 + Math.random() * 1.4,
+              vtilt: 1.1 + Math.random() * 1.4,
+              swayAmp: 18 + Math.random() * 24,
+              swaySpd: 1.4 + Math.random() * 1.3,
               phase: Math.random() * Math.PI * 2,
-              alpha: 0.48 + Math.random() * 0.34,
+              alpha: 0.42 + Math.random() * 0.34,
               tone: palettes[i % palettes.length],
             });
           }
 
-          // 3 Foreground Hero Ginkgo Leaves sweeping gracefully across screen (0.05s -> 1.3s)
-          const heroConfigs = [
-            { delay: 0.04, startX: -60, startY: h * 0.22, vx: w * 0.96, vy: h * 0.34, size: isMobile ? 34 : 48, rot: -0.5, vrot: 2.1, alpha: 0.92 },
-            { delay: 0.24, startX: w * 0.14, startY: -50, vx: w * 0.78, vy: h * 0.68, size: isMobile ? 28 : 40, rot: 0.4, vrot: -1.9, alpha: 0.86 },
-            { delay: 0.48, startX: -50, startY: h * 0.56, vx: w * 1.05, vy: h * 0.14, size: isMobile ? 26 : 36, rot: 0.8, vrot: 2.4, alpha: 0.8 },
-          ];
-          heroConfigs.forEach((hc, idx) => {
+          // Long Autumn Wind (2.65s -> 6.4s): 22 staggered leaves gliding slowly across screen as background fades into main UI
+          const heroCount = isMobile ? 14 : 22;
+          for (let i = 0; i < heroCount; i++) {
+            const lane = i / heroCount;
+            const fromTop = i % 4 === 2;
+            const sizeBase = (i % 3 === 0 ? (isMobile ? 36 : 52) : i % 3 === 1 ? (isMobile ? 26 : 38) : (isMobile ? 19 : 28));
             leaves.push({
               hero: true,
-              delay: hc.delay,
-              x: hc.startX,
-              y: hc.startY,
-              vx: hc.vx,
-              vy: hc.vy,
-              size: hc.size,
-              rot: hc.rot,
-              vrot: hc.vrot,
-              tilt: idx * 0.7,
-              vtilt: 2.6,
-              swayAmp: 24,
-              swaySpd: 3.1,
-              phase: idx * 1.3,
-              alpha: hc.alpha,
-              tone: palettes[idx % palettes.length],
+              delay: 2.65 + i * 0.13,
+              x: fromTop ? w * (0.04 + lane * 0.42) : -65 - (i % 3) * 26,
+              y: fromTop ? -55 : h * (0.08 + ((i * 0.21) % 0.84)),
+              vx: w * (0.38 + (i % 4) * 0.075),
+              vy: fromTop ? h * (0.28 + (i % 3) * 0.06) : h * (-0.12 + ((i * 0.15) % 0.32)),
+              size: sizeBase,
+              rot: -0.6 + (i % 5) * 0.35,
+              vrot: (i % 2 === 0 ? 1 : -1) * (1.35 + (i % 3) * 0.38),
+              tilt: i * 0.65,
+              vtilt: 1.85 + (i % 3) * 0.38,
+              swayAmp: 22 + (i % 3) * 11,
+              swaySpd: 1.9 + (i % 3) * 0.4,
+              phase: i * 1.15,
+              alpha: i % 3 === 0 ? 0.9 : 0.76,
+              tone: palettes[i % palettes.length],
             });
-          });
+          }
+
+          const dust = [];
+          const dustCount = isMobile ? 18 : 36;
+          for (let i = 0; i < dustCount; i++) {
+            dust.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.1 + Math.random() * 2.2,
+              vy: -(10 + Math.random() * 18),
+              vx: 5 + Math.random() * 12,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.22 + Math.random() * 0.45,
+            });
+          }
+
+          function drawMountain(ctx, yBase, amp, freq, phase, fill, liftPx) {
+            ctx.beginPath();
+            ctx.moveTo(0, h + 40);
+            for (let x = 0; x <= w + 36; x += 36) {
+              const y =
+                yBase +
+                liftPx +
+                Math.sin(x * freq + phase) * amp +
+                Math.cos(x * freq * 0.54 - phase * 0.8) * (amp * 0.48);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h + 40);
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
 
           const startTs = performance.now();
           let lastTs = startTs;
 
           function tick(now) {
             const dt = Math.min(0.05, (now - lastTs) / 1000);
-            const elapsed = (now - startTs) / 1000;
+            const t = (now - startTs) / 1000;
             lastTs = now;
 
-            ctx.clearRect(0, 0, w, h);
+            bgCtx.clearRect(0, 0, w, h);
+            fgCtx.clearRect(0, 0, w, h);
 
+            // Beat 1 (0.0s -> 1.3s): Rising Autumn Sun + Diagonal God Rays (on bgCanvas behind text)
+            const sunProg = easeOutCubic(t / 1.35);
+            const sunX = w * 0.8;
+            const sunY = h * (0.36 - sunProg * 0.14);
+            const sunR = Math.min(w, h) * 0.26;
+            const sunG = bgCtx.createRadialGradient(sunX, sunY, sunR * 0.08, sunX, sunY, sunR);
+            sunG.addColorStop(0, `rgba(232,182,58,${0.4 * sunProg})`);
+            sunG.addColorStop(0.55, `rgba(210,156,38,${0.16 * sunProg})`);
+            sunG.addColorStop(1, 'rgba(210,156,38,0)');
+            bgCtx.fillStyle = sunG;
+            bgCtx.beginPath();
+            bgCtx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+            bgCtx.fill();
+
+            bgCtx.fillStyle = `rgba(222,168,46,${0.22 * sunProg})`;
+            bgCtx.beginPath();
+            bgCtx.arc(sunX, sunY, sunR * 0.32, 0, Math.PI * 2);
+            bgCtx.fill();
+
+            // Soft diagonal golden god-rays
+            bgCtx.save();
+            const rayAlpha = easeOutCubic((t - 0.3) / 1.1) * 0.13;
+            if (rayAlpha > 0.005) {
+              for (let r = 0; r < 3; r++) {
+                const rx = sunX - r * (w * 0.14) + Math.sin(t * 0.6 + r) * 18;
+                const grad = bgCtx.createLinearGradient(rx, 0, rx - h * 0.45, h);
+                grad.addColorStop(0, `rgba(255,238,176,${rayAlpha})`);
+                grad.addColorStop(0.7, `rgba(244,206,108,${rayAlpha * 0.35})`);
+                grad.addColorStop(1, 'rgba(244,206,108,0)');
+                bgCtx.fillStyle = grad;
+                bgCtx.beginPath();
+                bgCtx.moveTo(rx - 32, 0);
+                bgCtx.lineTo(rx + 68, 0);
+                bgCtx.lineTo(rx - h * 0.38 + 90, h);
+                bgCtx.lineTo(rx - h * 0.38 - 55, h);
+                bgCtx.closePath();
+                bgCtx.fill();
+              }
+            }
+            bgCtx.restore();
+
+            // 3-Layer Shui-Mo Mountains rising smoothly from bottom
+            const m1 = (1 - easeOutCubic(t / 1.1)) * 70;
+            const m2 = (1 - easeOutCubic((t - 0.16) / 1.15)) * 85;
+            const m3 = (1 - easeOutCubic((t - 0.32) / 1.2)) * 95;
+            drawMountain(bgCtx, h * 0.72, 42, 0.0036, 0.6 + t * 0.05, `rgba(116,104,84,${0.14 * sunProg})`, m1);
+            drawMountain(bgCtx, h * 0.79, 34, 0.005, 2.0 - t * 0.06, `rgba(82,72,56,${0.18 * sunProg})`, m2);
+            drawMountain(bgCtx, h * 0.87, 26, 0.0068, 3.6 + t * 0.07, `rgba(52,44,34,${0.22 * sunProg})`, m3);
+
+            // Beat 2 (0.55s -> 2.1s): Corner Ink Branch Growing & Blooming (strictly on bgCanvas behind text)
+            bgCtx.save();
+            bgCtx.lineCap = 'round';
+            bgCtx.lineJoin = 'round';
+            for (let b = 0; b < branches.length; b++) {
+              const br = branches[b];
+              const p = easeOutCubic((t - br.startT) / br.dur);
+              if (p <= 0) continue;
+              const maxSeg = p * (br.pts.length - 1);
+              const fullSegs = Math.floor(maxSeg);
+              const frac = maxSeg - fullSegs;
+              for (let s = 0; s < fullSegs; s++) {
+                const segRatio = 1 - (s / br.pts.length) * 0.62;
+                bgCtx.strokeStyle = 'rgba(46,38,28,0.58)';
+                bgCtx.lineWidth = Math.max(1.2, br.thick * segRatio);
+                bgCtx.beginPath();
+                bgCtx.moveTo(br.pts[s].x, br.pts[s].y);
+                bgCtx.lineTo(br.pts[s + 1].x, br.pts[s + 1].y);
+                bgCtx.stroke();
+              }
+              if (fullSegs < br.pts.length - 1 && frac > 0) {
+                const p0 = br.pts[fullSegs];
+                const p1 = br.pts[fullSegs + 1];
+                const segRatio = 1 - (fullSegs / br.pts.length) * 0.62;
+                bgCtx.strokeStyle = 'rgba(46,38,28,0.58)';
+                bgCtx.lineWidth = Math.max(1.2, br.thick * segRatio);
+                bgCtx.beginPath();
+                bgCtx.moveTo(p0.x, p0.y);
+                bgCtx.lineTo(p0.x + (p1.x - p0.x) * frac, p0.y + (p1.y - p0.y) * frac);
+                bgCtx.stroke();
+              }
+              for (let k = 0; k < br.leaves.length; k++) {
+                const bl = br.leaves[k];
+                const lp = easeOutCubic((t - bl.appearAt) / 0.52);
+                if (lp <= 0) continue;
+                const sway = Math.sin(t * 2.1 + k) * 0.08;
+                drawGinkgoLeaf(bgCtx, bl.x, bl.y, bl.size * lp, bl.rot + sway, 0.3, 0.76 * lp, bl.tone);
+              }
+            }
+            bgCtx.restore();
+
+            // Subtle golden shimmer behind calligraphy right as fast brush completes (1.85s -> 3.05s)
+            if (t > 1.85 && t < 3.05) {
+              const sp = easeInOut((t - 1.85) / 1.2);
+              const sx = w * (0.16 + sp * 0.68);
+              const sg = bgCtx.createRadialGradient(sx, h * 0.48, 8, sx, h * 0.48, 130);
+              sg.addColorStop(0, `rgba(255,244,196,${Math.sin(sp * Math.PI) * 0.36})`);
+              sg.addColorStop(1, 'rgba(255,244,196,0)');
+              bgCtx.fillStyle = sg;
+              bgCtx.beginPath();
+              bgCtx.arc(sx, h * 0.48, 130, 0, Math.PI * 2);
+              bgCtx.fill();
+            }
+
+            // Sustained autumn wind gust from 2.65s onward
+            const windBoost = t > 2.65 ? 1 + easeOutCubic((t - 2.65) / 1.35) * 2.35 : 1;
+
+            // Rising golden ink dust (swirls faster during wind)
+            const dustFade = easeOutCubic((t - 0.45) / 0.9);
+            for (let i = 0; i < dust.length; i++) {
+              const d = dust[i];
+              d.x = (d.x + d.vx * dt * windBoost + w) % w;
+              d.y = (d.y + d.vy * dt + h) % h;
+              const tw = 0.55 + 0.45 * Math.sin(t * 3.1 + d.phase);
+              bgCtx.fillStyle = `rgba(218,164,34,${d.alpha * tw * dustFade})`;
+              bgCtx.beginPath();
+              bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              bgCtx.fill();
+            }
+
+            // Foreground Falling & Long Sweeping Autumn-Wind Ginkgo Leaves (NO fade-out — let every leaf finish falling off-screen)
+            let activeLeaves = 0;
             for (let i = 0; i < leaves.length; i++) {
               const lf = leaves[i];
-              if (lf.hero && elapsed < lf.delay) continue;
+              if (lf.hero && t < lf.delay) {
+                activeLeaves++;
+                continue;
+              }
 
-              lf.x += lf.vx * dt;
+              lf.x += lf.vx * dt * (lf.hero ? 1 : windBoost);
               lf.y += lf.vy * dt;
-              lf.rot += lf.vrot * dt;
+              lf.rot += lf.vrot * dt * (lf.hero ? 1 : windBoost * 0.85);
               lf.tilt += lf.vtilt * dt;
 
-              const drawX = lf.x + Math.sin(elapsed * lf.swaySpd + lf.phase) * lf.swayAmp;
-              const drawY = lf.y + (lf.hero ? Math.cos(elapsed * 2.4 + lf.phase) * 14 : 0);
+              const drawX = lf.x + Math.sin(t * lf.swaySpd + lf.phase) * lf.swayAmp;
+              const drawY = lf.y + (lf.hero ? Math.cos(t * 2.1 + lf.phase) * 22 : 0);
 
-              if (!lf.hero) {
+              if (!lf.hero && !dismissed) {
                 if (lf.y > h + 50) {
                   lf.y = -40;
                   lf.x = Math.random() * w - 40;
@@ -18357,7 +18740,17 @@
                 if (lf.x > w + 70) lf.x = -50;
               }
 
-              drawGinkgoLeaf(ctx, drawX, drawY, lf.size, lf.rot, lf.tilt, lf.alpha, lf.tone);
+              const pad = lf.size * 2.4 + 40;
+              const exited = drawX > w + pad || drawY > h + pad || (lf.vy < 0 && drawY < -pad);
+              if (!exited) {
+                activeLeaves++;
+                drawGinkgoLeaf(fgCtx, drawX, drawY, lf.size, lf.rot, lf.tilt, lf.alpha * sunProg, lf.tone);
+              }
+            }
+
+            if (dismissed && !fadingLeavesForMode && activeLeaves === 0) {
+              finishHide();
+              return;
             }
 
             if (!dismissed || (dom.introOverlay && dom.introOverlay.style.display !== 'none')) {
@@ -18389,11 +18782,11 @@
             if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') skipNow();
           });
 
-          // ~2.25s display + ~0.88s mist dissolve = ~3.13s total cinematic intro
-          dissolveTimer = setTimeout(() => dismiss(false), 2250);
+          // Start smooth paper/title fade-out at 3.25s while the autumn leaf wave sweeps across; leaves fly completely off-screen naturally
+          dissolveTimer = setTimeout(() => dismiss(false), 3250);
         }
 
-        return { init, dismiss };
+        return { init, dismiss, fadeLeavesNow };
       })();
 
       // ============================================================
@@ -18867,13 +19260,13 @@
           const maxDepth = mob ? Math.min(quality.branchDepth, 2) : quality.branchDepth;
 
           if (modeId === 'song') {
-            // Ancient gnarled winter plum from top-left + delicate sprig on lower-right margin
+            // Ancient gnarled winter plum positioned cleanly below "Phòng đấu" (0.31-0.37) + sprig on lower-right
             growBranchTree(
               -14,
-              height * rand(0.10, 0.22),
-              rand(0.18, 0.38),
-              minDim * rand(0.25, 0.31) * scaleLen,
-              minDim * 0.017 * scaleLen,
+              height * rand(0.31, 0.37),
+              rand(0.16, 0.30),
+              minDim * rand(0.21, 0.26) * scaleLen,
+              minDim * 0.0155 * scaleLen,
               0,
               maxDepth,
               0.04,
@@ -22144,6 +22537,9 @@
         const shouldAnimate = modeInitialized && changed;
         modeInitialized = true;
         state.mode = nextMode;
+        if (shouldAnimate && typeof IntroController !== 'undefined' && IntroController.fadeLeavesNow) {
+          IntroController.fadeLeavesNow();
+        }
 
         const isSong = state.mode === 'song';
         const isArticle = state.mode === 'article';
@@ -26309,12 +26705,9 @@
           }
 
           teardownTransports();
-          const hostName = (dom.duelHostName ? dom.duelHostName.value.trim() : '') || state.userProfile.name || 'Chủ phòng';
-          if (dom.duelHostName && !state.userProfile.name && hostName !== 'Chủ phòng') {
-            state.userProfile.name = hostName;
-            UserProfile.save();
-            UserProfile.render();
-          }
+          const accSessHost = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+          const hostName = String((accSessHost && accSessHost.display_name) || state.userProfile.name || '').trim() || 'Chủ phòng';
+          if (dom.duelHostName) dom.duelHostName.value = hostName;
 
           duel.role = 'host';
           duel.roomCode = generateRoomCode();
@@ -26364,12 +26757,9 @@
           }
 
           teardownTransports();
-          const guestName = (dom.duelGuestName ? dom.duelGuestName.value.trim() : '') || state.userProfile.name || 'Khách';
-          if (dom.duelGuestName && !state.userProfile.name && guestName !== 'Khách') {
-            state.userProfile.name = guestName;
-            UserProfile.save();
-            UserProfile.render();
-          }
+          const accSessGuest = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+          const guestName = String((accSessGuest && accSessGuest.display_name) || state.userProfile.name || '').trim() || 'Khách';
+          if (dom.duelGuestName) dom.duelGuestName.value = guestName;
 
           duel.role = 'guest';
           duel.roomCode = code;
@@ -26491,9 +26881,16 @@
           }
         }
 
+        let duelPaneTimer = null;
         function setDuelTab(tab) {
           const isHost = tab !== 'guest';
+          const prevTab = duel.hostTab;
+          const changed = prevTab && prevTab !== (isHost ? 'host' : 'guest');
           duel.hostTab = isHost ? 'host' : 'guest';
+
+          const tabsBar = document.getElementById('duel-tabs-bar');
+          if (tabsBar) tabsBar.classList.toggle('is-guest', !isHost);
+
           if (dom.btnDuelTabHost) {
             dom.btnDuelTabHost.classList.toggle('active', isHost);
             dom.btnDuelTabHost.setAttribute('aria-selected', String(isHost));
@@ -26502,16 +26899,51 @@
             dom.btnDuelTabGuest.classList.toggle('active', !isHost);
             dom.btnDuelTabGuest.setAttribute('aria-selected', String(!isHost));
           }
-          if (dom.duelHostPane) dom.duelHostPane.classList.toggle('hidden', !isHost);
-          if (dom.duelGuestPane) dom.duelGuestPane.classList.toggle('hidden', isHost);
+
+          const stage = document.getElementById('duel-panes-stage');
+          const nextPane = isHost ? dom.duelHostPane : dom.duelGuestPane;
+          const prevPane = isHost ? dom.duelGuestPane : dom.duelHostPane;
+
+          if (stage && changed) {
+            clearTimeout(duelPaneTimer);
+            const fromH = stage.getBoundingClientRect().height;
+            stage.style.height = fromH + 'px';
+            if (prevPane) {
+              prevPane.classList.add('hidden');
+              prevPane.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+            if (nextPane) {
+              nextPane.classList.remove('hidden', 'duel-pane-anim-left', 'duel-pane-anim-right');
+              void nextPane.offsetWidth;
+              nextPane.classList.add(isHost ? 'duel-pane-anim-left' : 'duel-pane-anim-right');
+            }
+            const toH = nextPane ? nextPane.scrollHeight + 12 : 0;
+            requestAnimationFrame(() => {
+              stage.style.height = toH + 'px';
+            });
+            duelPaneTimer = setTimeout(() => {
+              stage.style.height = '';
+            }, 400);
+          } else {
+            if (dom.duelHostPane) {
+              dom.duelHostPane.classList.toggle('hidden', !isHost);
+              dom.duelHostPane.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+            if (dom.duelGuestPane) {
+              dom.duelGuestPane.classList.toggle('hidden', isHost);
+              dom.duelGuestPane.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+            if (stage) stage.style.height = '';
+          }
           setSetupFeedback('');
         }
 
         function openLobbyModal(stayInRoom = false) {
           if (!dom.duelModal) return;
-          const savedName = state.userProfile.name || '';
-          if (dom.duelHostName && !dom.duelHostName.value) dom.duelHostName.value = savedName;
-          if (dom.duelGuestName && !dom.duelGuestName.value) dom.duelGuestName.value = savedName;
+          const accSessOpen = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+          const savedName = String((accSessOpen && accSessOpen.display_name) || state.userProfile.name || '').trim();
+          if (dom.duelHostName) dom.duelHostName.value = savedName;
+          if (dom.duelGuestName) dom.duelGuestName.value = savedName;
 
           const hasMapWords = state.extractedWords && state.extractedWords.size > 0;
           if (dom.btnDuelSrcMap) {
@@ -28165,7 +28597,21 @@
         if (durationMs > 0) setTimeout(() => dom.stageBanner.classList.add('hidden'), durationMs);
       }
 
-      function handleWordCompleted(item, opts = {}) {
+      const stageCreditCounts = Object.create(null);
+function awardStagePracticeCredits(word, stageNum) {
+  if (!word) return 0;
+  const key = `${stageNum}:${word}`;
+  const prev = stageCreditCounts[key] || 0;
+  const next = prev + 1;
+  stageCreditCounts[key] = next;
+  const delta = next === 1 ? 5 : next === 2 ? 1 : 0;
+  if (delta > 0 && typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+    UserProfile.awardCredits(delta);
+  }
+  return delta;
+}
+
+function handleWordCompleted(item, opts = {}) {
         clearPeekTimer();
         SoundFX.playWordSuccess();
 
@@ -28213,6 +28659,10 @@
             }
           }, fromTyping ? 520 : 820);
           return;
+        }
+
+        if (state.stage === 1 || state.stage === 2) {
+          awardStagePracticeCredits(item.word, state.stage);
         }
 
         if (state.stage === 3) {
@@ -30146,6 +30596,13 @@
         setMode: (m) => setMode(m, false),
         syncNameLockUi: () => UserProfile.syncNameLockUi && UserProfile.syncNameLockUi(),
         setLocalLastNameChange: (iso) => UserProfile.setLocalLastNameChange && UserProfile.setLocalLastNameChange(iso),
+        setSocialCreditsSilent: (nextSc) => {
+          const val = Math.max(0, Math.floor(Number(nextSc) || 0));
+          state.userProfile.socialCredits = val;
+          safeSetJson(STORAGE_KEYS.userProfile, state.userProfile);
+          if (UserProfile && UserProfile.renderProfileButton) UserProfile.renderProfileButton();
+          if (UserProfile && UserProfile.renderProfileModal) UserProfile.renderProfileModal();
+        },
         refreshLeaderboard: () => LiveLeaderboard && LiveLeaderboard.fetchLeaderboard && LiveLeaderboard.fetchLeaderboard(),
         getRankTiers: () => (typeof ValorantRanks !== 'undefined' && ValorantRanks.getAllTiers ? ValorantRanks.getAllTiers() : []),
         previewRankUp: (targetIdx) => {
@@ -30969,6 +31426,15 @@
           if (isProOrAdmin() && res.progress_json && window.__moyunBridge) {
             window.__moyunBridge.applyCloudSnapshot(res.progress_json);
           }
+          const cloudSc =
+            res.social_credits != null && !Number.isNaN(Number(res.social_credits))
+              ? Math.max(0, Math.floor(Number(res.social_credits)))
+              : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
+              ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
+              : null;
+          if (cloudSc !== null && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
+            window.__moyunBridge.setSocialCreditsSilent(cloudSc);
+          }
           renderAccountUi();
           if (isAdmin()) loadAdminCodes();
         } else if (res && res.invalid_session) {
@@ -31387,7 +31853,21 @@
             if (lockChanged && window.__moyunBridge && window.__moyunBridge.setLocalLastNameChange) {
               window.__moyunBridge.setLocalLastNameChange(nextLock);
             }
-            if (roleChanged || lockChanged) {
+            const cloudSc =
+              res.social_credits != null && !Number.isNaN(Number(res.social_credits))
+                ? Math.max(0, Math.floor(Number(res.social_credits)))
+                : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
+                ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
+                : null;
+            const localSc =
+              window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile
+                ? Math.max(0, Math.floor(Number(window.__moyunBridge.state.userProfile.socialCredits) || 0))
+                : null;
+            const scChanged = cloudSc !== null && localSc !== null && cloudSc !== localSc;
+            if (scChanged && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
+              window.__moyunBridge.setSocialCreditsSilent(cloudSc);
+            }
+            if (roleChanged || lockChanged || scChanged) {
               renderAccountUi();
               if (roleChanged && nextRole === 'free') {
                 // If downgraded while inside a PRO-only mode, return safely to Song mode
@@ -32834,7 +33314,7 @@
                   <button type="button" class="dev-btn" data-act="reset-pw" data-u="${esc(uname)}">Đặt lại MK</button>
                   <button type="button" class="dev-btn" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
                   ${
-                    isSelf
+                    isSelf || role === 'admin'
                       ? ''
                       : `<button type="button" class="dev-btn dev-btn-danger" data-act="delete-user" data-u="${esc(uname)}">${
                           isConfirmDel ? 'Bấm lần nữa để XÓA!' : 'Xóa user'
@@ -33115,6 +33595,12 @@
               setFb(`Đang cập nhật SC của @${u} → ${nextSc}…`);
               const res = await adminRpc('moyun_admin_set_sc', { p_target_username: u, p_social_credits: nextSc });
               if (res && res.ok) {
+                const me = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+                if (me && String(me.username || '').toLowerCase() === String(u || '').toLowerCase()) {
+                  if (window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
+                    window.__moyunBridge.setSocialCreditsSilent(nextSc);
+                  }
+                }
                 setFb(`Đã cập nhật SC của @${u} thành ${nextSc}.`, 'ok');
                 loadUsers();
                 loadLeaderboardRows();
@@ -33122,6 +33608,11 @@
                 setFb((res && res.error) || 'Cập nhật SC thất bại.', 'err');
               }
             } else if (act === 'delete-user') {
+              const targetRow = usersCache.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
+              if (targetRow && targetRow.role === 'admin') {
+                setFb('Không thể xóa tài khoản ADMIN.', 'err');
+                return;
+              }
               if (pendingDeleteUser !== u) {
                 pendingDeleteUser = u;
                 renderUsers();
