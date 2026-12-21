@@ -14570,6 +14570,214 @@
       }
     }
 
+
+    /* ============================================================
+       V2.7: PROFILE 2-TAB SLIDING SWITCHER (档案 Hồ sơ | 账号 Tài khoản)
+             & REALTIME ADMIN MESSAGE (💬)
+    ============================================================ */
+    .profile-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px solid rgba(45, 38, 30, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .profile-tab-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 7px);
+      border-radius: 7px;
+      background: var(--paper-surface);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      box-shadow: 0 2px 8px rgba(45, 38, 30, 0.09);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-tabs.is-account .profile-tab-pill {
+      transform: translate3d(calc(100% + 6px), 0, 0);
+    }
+
+    .profile-tab-btn {
+      position: relative;
+      z-index: 1;
+      min-height: 38px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      transition: color 220ms ease, transform 140ms ease;
+    }
+
+    .profile-tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .profile-tab-btn.active {
+      color: var(--ink-deep);
+      font-weight: 600;
+    }
+
+    .profile-panes-stage {
+      overflow: hidden;
+      will-change: height;
+      transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-pane {
+      display: flow-root;
+    }
+
+    .profile-pane.hidden,
+    #acc-redeem-form.hidden {
+      display: none !important;
+    }
+
+    /* Admin Realtime Message Button (💬) next to Poke (👆) */
+    .lb-msg-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(53, 88, 118, 0.36);
+      background: linear-gradient(135deg, rgba(242, 248, 253, 0.96) 0%, rgba(229, 240, 250, 0.92) 100%);
+      color: #2b4c68;
+      font-size: 0.86rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(35, 62, 86, 0.12);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .lb-msg-btn:active {
+      transform: scale(0.86);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .profile-tab-btn:hover:not(.active) {
+        color: var(--ink-deep);
+      }
+      .lb-msg-btn:hover {
+        transform: translateY(-1px) scale(1.08);
+        border-color: #2b4c68;
+        background: #eaf4fc;
+      }
+    }
+
+    /* Compact Inline Admin Message Composer inside Leaderboard Modal */
+    .lb-admin-msg-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1.3px solid rgba(53, 88, 118, 0.34);
+      background: rgba(244, 249, 253, 0.96);
+      animation: fadeRise 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lb-admin-msg-bar.hidden {
+      display: none !important;
+    }
+
+    .lb-admin-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2b4c68;
+    }
+
+    .lb-admin-msg-close {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .lb-admin-msg-form {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lb-admin-msg-form .text-input {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.88rem;
+      padding: 8px 11px;
+    }
+
+    .admin-poke-toast.is-msg {
+      border-color: #82b4d9;
+      background: linear-gradient(135deg, #162636 0%, #233c54 100%);
+      color: #f3f9ff;
+      align-items: flex-start;
+    }
+
+    .admin-msg-toast-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .admin-msg-toast-from {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #a9d6f8;
+      letter-spacing: 0.02em;
+    }
+
+    .admin-msg-toast-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.38;
+    }
+
+    @media (max-width: 768px) {
+      .lb-msg-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 0.76rem;
+      }
+      .lb-admin-msg-form .text-input {
+        font-size: 16px;
+      }
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -16768,125 +16976,145 @@
         </button>
       </div>
 
-      <div class="modal-section">
-        <div class="profile-score-card">
-          <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
-            <span>社会信用分 · Social Credits</span>
-            <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
-          </div>
-          <div class="profile-rank-hero">
-            <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
-            <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
-          </div>
-          <div id="profile-score-val" class="profile-score-val">0 SC</div>
-          <div class="profile-rr-wrap">
-            <div class="profile-rr-head">
-              <span id="profile-rr-label">0 / 100 SC</span>
-              <span id="profile-rr-next-label" style="display:none;"></span>
-            </div>
-            <div class="profile-rr-track">
-              <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
-            </div>
-          </div>
-          <p id="profile-rank-next" class="profile-rank-next">Còn 100 SC để lên 黑铁二</p>
-        </div>
+      <div id="profile-tabs" class="profile-tabs" role="tablist" aria-label="Chuyển mục Hồ sơ và Tài khoản">
+        <span class="profile-tab-pill" aria-hidden="true"></span>
+        <button type="button" id="btn-profile-tab-info" class="profile-tab-btn active" role="tab" aria-selected="true">
+          <span class="zh-main">档案</span>
+          <span class="vi-sub">Hồ sơ</span>
+        </button>
+        <button type="button" id="btn-profile-tab-account" class="profile-tab-btn" role="tab" aria-selected="false">
+          <span class="zh-main">账号</span>
+          <span class="vi-sub">Tài khoản</span>
+        </button>
       </div>
 
-      <div class="modal-section" id="account-pro-section">
-        <div class="acc-sec-head">
-          <h3 class="modal-sec-title" style="margin:0;">
-            <span class="zh-main">账号与会员</span>
-            <span class="vi-sub">Tài khoản</span>
-          </h3>
-          <span id="acc-tier-pill" class="acc-tier-pill tier-free">FREE</span>
-        </div>
-
-        <!-- Logged-Out View: Login / Register -->
-        <div id="acc-auth-box" class="acc-box">
-          <div class="acc-tabs" role="tablist">
-            <button type="button" id="btn-acc-tab-login" class="acc-tab active" data-acc-tab="login" aria-selected="true">Đăng nhập</button>
-            <button type="button" id="btn-acc-tab-reg" class="acc-tab" data-acc-tab="register" aria-selected="false">Đăng ký mới</button>
-          </div>
-          <form id="acc-auth-form" class="acc-form" novalidate>
-            <input id="acc-username" class="text-input" type="text" maxlength="24" placeholder="Tên đăng nhập (vd: minhvu123)..." autocomplete="username" />
-            <input id="acc-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu (tối thiểu 4 ký tự)..." autocomplete="current-password" />
-            <button type="submit" id="btn-acc-submit" class="btn btn-primary" style="width:100%;">
-              <span>Đăng nhập tài khoản</span>
-            </button>
-          </form>
-          <p class="acc-hint">Tạo tài khoản để nhập mã kích hoạt và đồng bộ tiến trình học trên mọi thiết bị.</p>
-        </div>
-
-        <!-- Logged-In View: Account Info + Redeem Code + Cloud Sync -->
-        <div id="acc-signed-box" class="acc-box hidden">
-          <div class="acc-signed-bar">
-            <div class="acc-signed-info">
-              <strong id="acc-signed-user">@user</strong>
-              <span id="acc-cloud-status" class="acc-cloud-status">Bản Free · Lưu tạm trên máy</span>
-            </div>
-            <div class="acc-signed-btns">
-              <button type="button" id="btn-acc-sync-now" class="btn btn-secondary acc-mini-btn hidden" title="Đồng bộ lên Cloud ngay">↻ Sync</button>
-              <button type="button" id="btn-acc-toggle-pw" class="btn btn-secondary acc-mini-btn" title="Đổi mật khẩu tài khoản">Đổi MK</button>
-              <button type="button" id="btn-acc-logout" class="btn btn-danger acc-mini-btn">Đăng xuất</button>
+      <div id="profile-panes-stage" class="profile-panes-stage">
+        <!-- TAB 1: HỒ SƠ (Rank, Social Credits & Display Name) -->
+        <div id="profile-pane-info" class="profile-pane">
+          <div class="modal-section">
+            <div class="profile-score-card">
+              <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
+                <span>社会信用分 · Social Credits</span>
+                <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
+              </div>
+              <div class="profile-rank-hero">
+                <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
+                <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
+              </div>
+              <div id="profile-score-val" class="profile-score-val">0 SC</div>
+              <div class="profile-rr-wrap">
+                <div class="profile-rr-head">
+                  <span id="profile-rr-label">0 / 100 SC</span>
+                  <span id="profile-rr-next-label" style="display:none;"></span>
+                </div>
+                <div class="profile-rr-track">
+                  <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
+                </div>
+              </div>
+              <p id="profile-rank-next" class="profile-rank-next">Còn 100 SC để lên 黑铁二</p>
             </div>
           </div>
 
-          <form id="acc-changepw-form" class="acc-changepw-form hidden" novalidate>
-            <div class="acc-changepw-title">Đổi mật khẩu tài khoản</div>
-            <input id="acc-old-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu hiện tại..." autocomplete="current-password" />
-            <input id="acc-new-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)..." autocomplete="new-password" />
-            <input id="acc-confirm-password" class="text-input" type="password" maxlength="64" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" />
-            <div class="acc-changepw-actions">
-              <button type="button" id="btn-acc-cancel-pw" class="btn btn-secondary acc-mini-btn">Hủy</button>
-              <button type="submit" id="btn-acc-save-pw" class="btn btn-primary acc-mini-btn">Lưu mật khẩu</button>
-            </div>
-          </form>
-
-          <form id="acc-redeem-form" class="acc-redeem-row" novalidate>
-            <input id="acc-code-input" class="text-input" type="text" maxlength="32" placeholder="Nhập mã kích hoạt..." autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;" />
-            <button type="submit" id="btn-acc-redeem" class="btn btn-primary">
-              <span>Kích hoạt</span>
-            </button>
-          </form>
-
-          <!-- ADMIN ONLY: Code Generator & Manager -->
-          <div id="acc-admin-panel" class="acc-admin-panel hidden">
-            <div class="acc-admin-head">
-              <span class="role-badge role-admin role-sm">ADMIN</span>
-              <strong>Kho mã kích hoạt PRO</strong>
-            </div>
-            <div class="acc-admin-actions">
-              <button type="button" id="btn-admin-gen-1" class="btn btn-secondary acc-mini-btn">+ Tạo 1 mã</button>
-              <button type="button" id="btn-admin-gen-5" class="btn btn-primary acc-mini-btn">+ Tạo 5 mã</button>
-              <button type="button" id="btn-admin-refresh" class="btn btn-secondary acc-mini-btn">↻ Tải kho</button>
-            </div>
-            <div id="acc-admin-code-list" class="acc-admin-code-list"></div>
+          <div class="modal-section" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+            <h3 class="modal-sec-title">
+              <span class="zh-main">雅号昵称</span>
+              <span class="vi-sub">Tên hiển thị của bạn</span>
+            </h3>
+            <form id="profile-name-form" class="profile-form-row" novalidate>
+              <input
+                id="profile-name-input"
+                class="text-input"
+                type="text"
+                maxlength="32"
+                placeholder="Nhập tên của bạn..."
+                autocomplete="nickname"
+              />
+              <button type="submit" id="btn-profile-save" class="btn btn-primary magnetic-btn">
+                <span class="bi-nowrap"><span class="zh-main">保存</span><span class="vi-sub">Lưu</span></span>
+              </button>
+            </form>
+            <p id="profile-name-lock-note" class="profile-name-lock-note">Sau khi đổi tên hiển thị, bạn cần chờ 7 ngày cho lần đổi tiếp theo. Tên đăng nhập (@username) cố định không thể đổi.</p>
+            <p id="profile-feedback" class="modal-feedback" aria-live="polite"></p>
           </div>
         </div>
 
-        <p id="acc-feedback" class="modal-feedback" aria-live="polite"></p>
-      </div>
+        <!-- TAB 2: TÀI KHOẢN (Login/Register, Cloud Sync, Change PW, Redeem Code for Free, Admin Panel) -->
+        <div id="profile-pane-account" class="profile-pane hidden">
+          <div class="modal-section" id="account-pro-section" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+            <div class="acc-sec-head">
+              <h3 class="modal-sec-title" style="margin:0;">
+                <span class="zh-main">账号与会员</span>
+                <span class="vi-sub">Tài khoản</span>
+              </h3>
+              <span id="acc-tier-pill" class="acc-tier-pill tier-free">FREE</span>
+            </div>
 
-      <div class="modal-section">
-        <h3 class="modal-sec-title">
-          <span class="zh-main">雅号昵称</span>
-          <span class="vi-sub">Tên hiển thị của bạn</span>
-        </h3>
-        <form id="profile-name-form" class="profile-form-row" novalidate>
-          <input
-            id="profile-name-input"
-            class="text-input"
-            type="text"
-            maxlength="32"
-            placeholder="Nhập tên của bạn..."
-            autocomplete="nickname"
-          />
-          <button type="submit" id="btn-profile-save" class="btn btn-primary magnetic-btn">
-            <span class="bi-nowrap"><span class="zh-main">保存</span><span class="vi-sub">Lưu</span></span>
-          </button>
-        </form>
-        <p id="profile-name-lock-note" class="profile-name-lock-note">Sau khi đổi tên hiển thị, bạn cần chờ 7 ngày cho lần đổi tiếp theo. Tên đăng nhập (@username) cố định không thể đổi.</p>
-        <p id="profile-feedback" class="modal-feedback" aria-live="polite"></p>
+            <!-- Logged-Out View: Login / Register -->
+            <div id="acc-auth-box" class="acc-box">
+              <div class="acc-tabs" role="tablist">
+                <button type="button" id="btn-acc-tab-login" class="acc-tab active" data-acc-tab="login" aria-selected="true">Đăng nhập</button>
+                <button type="button" id="btn-acc-tab-reg" class="acc-tab" data-acc-tab="register" aria-selected="false">Đăng ký mới</button>
+              </div>
+              <form id="acc-auth-form" class="acc-form" novalidate>
+                <input id="acc-username" class="text-input" type="text" maxlength="24" placeholder="Tên đăng nhập (vd: minhvu123)..." autocomplete="username" />
+                <input id="acc-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu (tối thiểu 4 ký tự)..." autocomplete="current-password" />
+                <button type="submit" id="btn-acc-submit" class="btn btn-primary" style="width:100%;">
+                  <span>Đăng nhập tài khoản</span>
+                </button>
+              </form>
+              <p class="acc-hint">Tạo tài khoản để nhập mã kích hoạt và đồng bộ tiến trình học trên mọi thiết bị.</p>
+            </div>
+
+            <!-- Logged-In View: Account Info + Redeem Code (Free Only) + Cloud Sync -->
+            <div id="acc-signed-box" class="acc-box hidden">
+              <div class="acc-signed-bar">
+                <div class="acc-signed-info">
+                  <strong id="acc-signed-user">@user</strong>
+                  <span id="acc-cloud-status" class="acc-cloud-status">Bản Free · Lưu tạm trên máy</span>
+                </div>
+                <div class="acc-signed-btns">
+                  <button type="button" id="btn-acc-sync-now" class="btn btn-secondary acc-mini-btn hidden" title="Đồng bộ lên Cloud ngay">↻ Sync</button>
+                  <button type="button" id="btn-acc-toggle-pw" class="btn btn-secondary acc-mini-btn" title="Đổi mật khẩu tài khoản">Đổi MK</button>
+                  <button type="button" id="btn-acc-logout" class="btn btn-danger acc-mini-btn">Đăng xuất</button>
+                </div>
+              </div>
+
+              <form id="acc-changepw-form" class="acc-changepw-form hidden" novalidate>
+                <div class="acc-changepw-title">Đổi mật khẩu tài khoản</div>
+                <input id="acc-old-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu hiện tại..." autocomplete="current-password" />
+                <input id="acc-new-password" class="text-input" type="password" maxlength="64" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)..." autocomplete="new-password" />
+                <input id="acc-confirm-password" class="text-input" type="password" maxlength="64" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" />
+                <div class="acc-changepw-actions">
+                  <button type="button" id="btn-acc-cancel-pw" class="btn btn-secondary acc-mini-btn">Hủy</button>
+                  <button type="submit" id="btn-acc-save-pw" class="btn btn-primary acc-mini-btn">Lưu mật khẩu</button>
+                </div>
+              </form>
+
+              <form id="acc-redeem-form" class="acc-redeem-row" novalidate>
+                <input id="acc-code-input" class="text-input" type="text" maxlength="32" placeholder="Nhập mã kích hoạt..." autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;" />
+                <button type="submit" id="btn-acc-redeem" class="btn btn-primary">
+                  <span>Kích hoạt</span>
+                </button>
+              </form>
+
+              <!-- ADMIN ONLY: Code Generator & Manager -->
+              <div id="acc-admin-panel" class="acc-admin-panel hidden">
+                <div class="acc-admin-head">
+                  <span class="role-badge role-admin role-sm">ADMIN</span>
+                  <strong>Kho mã kích hoạt PRO</strong>
+                </div>
+                <div class="acc-admin-actions">
+                  <button type="button" id="btn-admin-gen-1" class="btn btn-secondary acc-mini-btn">+ Tạo 1 mã</button>
+                  <button type="button" id="btn-admin-gen-5" class="btn btn-primary acc-mini-btn">+ Tạo 5 mã</button>
+                  <button type="button" id="btn-admin-refresh" class="btn btn-secondary acc-mini-btn">↻ Tải kho</button>
+                </div>
+                <div id="acc-admin-code-list" class="acc-admin-code-list"></div>
+              </div>
+            </div>
+
+            <p id="acc-feedback" class="modal-feedback" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -17140,6 +17368,19 @@
             </svg>
           </button>
         </div>
+      </div>
+
+      <div id="lb-admin-msg-bar" class="lb-admin-msg-bar hidden">
+        <div class="lb-admin-msg-head">
+          <span id="lb-admin-msg-target">💬 Nhắn tới Admin</span>
+          <button type="button" id="btn-lb-admin-msg-close" class="lb-admin-msg-close" aria-label="Đóng khung nhắn">×</button>
+        </div>
+        <form id="lb-admin-msg-form" class="lb-admin-msg-form" novalidate>
+          <input id="lb-admin-msg-input" class="text-input" type="text" maxlength="160" placeholder="Nhập tin nhắn gửi realtime..." autocomplete="off" />
+          <button type="submit" id="btn-lb-admin-msg-send" class="btn btn-primary" style="padding:7px 14px;min-height:36px;">
+            <span>Gửi</span>
+          </button>
+        </form>
       </div>
 
       <div id="lb-unnamed-banner" class="lb-unnamed-banner hidden">
@@ -25632,8 +25873,80 @@
           }
         }
 
-        function openModal() {
+        let activeProfileTab = 'info';
+        let profilePaneTimer = null;
+
+        function switchProfileTab(tabName, animate = true) {
+          const isAcc = tabName === 'account';
+          const changed = activeProfileTab !== (isAcc ? 'account' : 'info');
+          activeProfileTab = isAcc ? 'account' : 'info';
+
+          const tabsWrap = document.getElementById('profile-tabs');
+          const btnInfo = document.getElementById('btn-profile-tab-info');
+          const btnAcc = document.getElementById('btn-profile-tab-account');
+          const paneInfo = document.getElementById('profile-pane-info');
+          const paneAcc = document.getElementById('profile-pane-account');
+          const stage = document.getElementById('profile-panes-stage');
+
+          if (tabsWrap) tabsWrap.classList.toggle('is-account', isAcc);
+          if (btnInfo) {
+            btnInfo.classList.toggle('active', !isAcc);
+            btnInfo.setAttribute('aria-selected', String(!isAcc));
+          }
+          if (btnAcc) {
+            btnAcc.classList.toggle('active', isAcc);
+            btnAcc.setAttribute('aria-selected', String(isAcc));
+          }
+
+          const nextPane = isAcc ? paneAcc : paneInfo;
+          const prevPane = isAcc ? paneInfo : paneAcc;
+
+          if (stage && animate && changed) {
+            clearTimeout(profilePaneTimer);
+            const fromH = Math.ceil(stage.getBoundingClientRect().height);
+            stage.style.transition = 'none';
+            stage.style.height = fromH + 'px';
+            if (prevPane) {
+              prevPane.classList.add('hidden');
+              prevPane.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+            if (nextPane) {
+              nextPane.classList.remove('hidden', 'duel-pane-anim-left', 'duel-pane-anim-right');
+              void nextPane.offsetWidth;
+              nextPane.classList.add(isAcc ? 'duel-pane-anim-right' : 'duel-pane-anim-left');
+            }
+            const toH = nextPane ? Math.ceil(nextPane.getBoundingClientRect().height) : 0;
+            void stage.offsetHeight;
+            stage.style.transition = '';
+            requestAnimationFrame(() => {
+              stage.style.height = toH + 'px';
+            });
+            profilePaneTimer = setTimeout(() => {
+              stage.style.height = '';
+              if (nextPane) nextPane.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }, 420);
+          } else {
+            if (stage) stage.style.height = '';
+            if (paneInfo) {
+              paneInfo.classList.toggle('hidden', isAcc);
+              paneInfo.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+            if (paneAcc) {
+              paneAcc.classList.toggle('hidden', !isAcc);
+              paneAcc.classList.remove('duel-pane-anim-left', 'duel-pane-anim-right');
+            }
+          }
+        }
+
+        const btnProfTabInfo = document.getElementById('btn-profile-tab-info');
+        const btnProfTabAcc = document.getElementById('btn-profile-tab-account');
+        if (btnProfTabInfo) btnProfTabInfo.addEventListener('click', () => switchProfileTab('info', true));
+        if (btnProfTabAcc) btnProfTabAcc.addEventListener('click', () => switchProfileTab('account', true));
+        window.__moyunSwitchProfileTab = switchProfileTab;
+
+        function openModal(initialTab = 'info') {
           if (!dom.profileModal) return;
+          switchProfileTab(initialTab === 'account' ? 'account' : 'info', false);
           render();
           if (dom.profileNameInput) {
             dom.profileNameInput.value = state.userProfile.name || '';
@@ -25854,7 +26167,8 @@
               const targetName = String(r.display_name || r.id || 'Admin');
               const pokeBtnHtml =
                 viewerIsAdmin && rowRole === 'admin' && !isSelf && rowId
-                  ? `<button type="button" class="lb-poke-btn" data-poke-id="${escapeHtml(rowId)}" data-poke-name="${escapeHtml(targetName)}" title="Chọt Admin ${escapeHtml(targetName)}" aria-label="Chọt Admin ${escapeHtml(targetName)}">👆</button>`
+                  ? `<button type="button" class="lb-poke-btn" data-poke-id="${escapeHtml(rowId)}" data-poke-name="${escapeHtml(targetName)}" title="Chọt Admin ${escapeHtml(targetName)}" aria-label="Chọt Admin ${escapeHtml(targetName)}">👆</button>` +
+                    `<button type="button" class="lb-msg-btn" data-msg-id="${escapeHtml(rowId)}" data-msg-name="${escapeHtml(targetName)}" title="Gửi tin nhắn realtime tới ${escapeHtml(targetName)}" aria-label="Gửi tin nhắn tới ${escapeHtml(targetName)}">💬</button>`
                   : '';
               return (
                 `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}">` +
@@ -26080,7 +26394,7 @@
           if (dom.btnLbSetName) {
             dom.btnLbSetName.addEventListener('click', () => {
               closeModal();
-              UserProfile.openModal();
+              UserProfile.openModal('account');
             });
           }
           if (dom.leaderboardModal) {
@@ -26180,6 +26494,19 @@
                 playPokeSfx();
                 showPokeToast(`Bạn đã bị "${fromName}" chọt =))`, false);
               })
+              .on('broadcast', { event: 'admin_msg' }, (msg) => {
+                const payload = msg && msg.payload ? msg.payload : null;
+                if (!payload) return;
+                const myId = getSelfId();
+                const isStillAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+                if (!isStillAdmin || !myId) return;
+                if (String(payload.toId || '').toLowerCase() !== myId) return;
+                const fromName = String(payload.fromName || payload.fromId || 'Admin').trim();
+                const bodyText = String(payload.text || '').trim().slice(0, 160);
+                if (!bodyText) return;
+                playPokeSfx();
+                showAdminMsgToast(fromName, bodyText);
+              })
               .subscribe((status) => {
                 pokeReady = status === 'SUBSCRIBED';
               });
@@ -26232,14 +26559,110 @@
           }
         }
 
+        function showAdminMsgToast(fromName, bodyText) {
+          const layer = document.getElementById('admin-poke-toast-layer');
+          if (!layer) return;
+          const toast = document.createElement('div');
+          toast.className = 'admin-poke-toast is-msg';
+          toast.innerHTML =
+            `<span class="admin-poke-finger" aria-hidden="true">💬</span>` +
+            `<div class="admin-msg-toast-body">` +
+              `<span class="admin-msg-toast-from">${escapeHtml(fromName)} nhắn:</span>` +
+              `<span class="admin-msg-toast-text">${escapeHtml(bodyText)}</span>` +
+            `</div>`;
+          const dismiss = () => {
+            if (!toast.parentNode) return;
+            toast.classList.add('leaving');
+            setTimeout(() => { if (toast.parentNode) toast.remove(); }, 280);
+          };
+          toast.addEventListener('click', dismiss);
+          layer.appendChild(toast);
+          setTimeout(dismiss, 7000);
+        }
+
+        const msgBar = document.getElementById('lb-admin-msg-bar');
+        const msgTargetEl = document.getElementById('lb-admin-msg-target');
+        const msgForm = document.getElementById('lb-admin-msg-form');
+        const msgInput = document.getElementById('lb-admin-msg-input');
+        const msgCloseBtn = document.getElementById('btn-lb-admin-msg-close');
+        let activeMsgTarget = null;
+
+        function closeAdminMsgBar() {
+          activeMsgTarget = null;
+          if (msgBar) msgBar.classList.add('hidden');
+          if (msgInput) msgInput.value = '';
+        }
+
+        function openAdminMsgBar(targetId, targetName) {
+          const isAdminNow = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+          if (!isAdminNow || !targetId) return;
+          activeMsgTarget = { id: String(targetId).toLowerCase(), name: targetName || targetId };
+          if (msgTargetEl) msgTargetEl.textContent = `💬 Gửi tin tới "${activeMsgTarget.name}"`;
+          if (msgBar) msgBar.classList.remove('hidden');
+          if (msgInput) {
+            msgInput.value = '';
+            setTimeout(() => {
+              try { msgInput.focus({ preventScroll: true }); } catch (_) { msgInput.focus(); }
+            }, 40);
+          }
+        }
+
+        async function sendAdminMsg(ev) {
+          if (ev) ev.preventDefault();
+          const isAdminNow = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+          const myId = getSelfId();
+          if (!isAdminNow || !myId || !activeMsgTarget) return;
+          const text = msgInput ? msgInput.value.trim().slice(0, 160) : '';
+          if (!text) return;
+
+          if (!pokeChannel) syncPokeChannel();
+          const fromName = String(state.userProfile.name || '').trim() || myId;
+          const target = activeMsgTarget;
+
+          if (pokeChannel) {
+            try {
+              await pokeChannel.send({
+                type: 'broadcast',
+                event: 'admin_msg',
+                payload: {
+                  fromId: myId,
+                  fromName,
+                  toId: target.id,
+                  toName: target.name,
+                  text,
+                  ts: Date.now(),
+                },
+              });
+              closeAdminMsgBar();
+              showPokeToast(`Đã gửi tin tới "${target.name}"`, true);
+            } catch (_) {
+              showPokeToast('Không gửi được tin nhắn, thử lại nhé!', true);
+            }
+          } else {
+            showPokeToast('Chưa kết nối Supabase Realtime để gửi tin!', true);
+          }
+        }
+
+        if (msgCloseBtn) msgCloseBtn.addEventListener('click', closeAdminMsgBar);
+        if (msgForm) msgForm.addEventListener('submit', sendAdminMsg);
+
         if (dom.lbList) {
           dom.lbList.addEventListener('click', (e) => {
             const pokeBtn = e.target.closest('.lb-poke-btn');
-            if (!pokeBtn) return;
-            e.stopPropagation();
-            const tid = pokeBtn.getAttribute('data-poke-id') || '';
-            const tname = pokeBtn.getAttribute('data-poke-name') || '';
-            sendAdminPoke(tid, tname, pokeBtn);
+            if (pokeBtn) {
+              e.stopPropagation();
+              const tid = pokeBtn.getAttribute('data-poke-id') || '';
+              const tname = pokeBtn.getAttribute('data-poke-name') || '';
+              sendAdminPoke(tid, tname, pokeBtn);
+              return;
+            }
+            const msgBtn = e.target.closest('.lb-msg-btn');
+            if (msgBtn) {
+              e.stopPropagation();
+              const tid = msgBtn.getAttribute('data-msg-id') || '';
+              const tname = msgBtn.getAttribute('data-msg-name') || '';
+              openAdminMsgBar(tid, tname);
+            }
           });
         }
 
@@ -32706,6 +33129,8 @@ function handleWordCompleted(item, opts = {}) {
               cloudEl.classList.remove('synced');
             }
           }
+          const redeemFormEl = document.getElementById('acc-redeem-form');
+          if (redeemFormEl) redeemFormEl.classList.toggle('hidden', isProOrAdmin());
           if (syncBtn) syncBtn.classList.toggle('hidden', !isProOrAdmin());
           if (adminPanel) adminPanel.classList.toggle('hidden', !isAdmin());
         } else {
@@ -33000,18 +33425,40 @@ function handleWordCompleted(item, opts = {}) {
 
       function toggleChangePwForm(show) {
         const form = document.getElementById('acc-changepw-form');
+        const stage = document.getElementById('profile-panes-stage');
+        const paneAcc = document.getElementById('profile-pane-account');
         const oldEl = document.getElementById('acc-old-password');
         const newEl = document.getElementById('acc-new-password');
         const cfmEl = document.getElementById('acc-confirm-password');
         if (!form) return;
         const willOpen = typeof show === 'boolean' ? show : form.classList.contains('hidden');
+        const canAnimStage = Boolean(stage && paneAcc && !paneAcc.classList.contains('hidden'));
+        const fromH = canAnimStage ? Math.ceil(stage.getBoundingClientRect().height) : 0;
+
+        if (canAnimStage) {
+          stage.style.transition = 'none';
+          stage.style.height = fromH + 'px';
+        }
+
         form.classList.toggle('hidden', !willOpen);
         if (!willOpen) {
           if (oldEl) oldEl.value = '';
           if (newEl) newEl.value = '';
           if (cfmEl) cfmEl.value = '';
         } else if (oldEl) {
-          setTimeout(() => oldEl.focus(), 60);
+          setTimeout(() => oldEl.focus(), 80);
+        }
+
+        if (canAnimStage) {
+          const toH = Math.ceil(paneAcc.getBoundingClientRect().height);
+          void stage.offsetHeight;
+          stage.style.transition = '';
+          requestAnimationFrame(() => {
+            stage.style.height = toH + 'px';
+          });
+          setTimeout(() => {
+            if (stage.style.height === toH + 'px') stage.style.height = '';
+          }, 400);
         }
       }
 
