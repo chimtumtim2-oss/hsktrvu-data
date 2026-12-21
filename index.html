@@ -13496,6 +13496,914 @@
       }
     }
 
+
+    /* ============================================================
+       V2.3: 5-TIER HEADER (竞技 / 辅助 + [?][⚙]) & FRAMELESS RIGHT-SIDE MASCOT (灵宠)
+    ============================================================ */
+    .hero-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .hero-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 38, 30, 0.22);
+      background: rgba(255, 254, 250, 0.95);
+      color: #3a3228;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(26, 22, 16, 0.05);
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .hero-icon-btn[aria-expanded="true"] {
+      background: #1a1714;
+      border-color: #1a1714;
+      color: #faf5e8;
+    }
+
+    .hero-settings-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bg-fx-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 80;
+      min-width: 196px;
+      padding: 10px 12px 11px;
+      border-radius: 12px;
+      background: rgba(255, 254, 248, 0.98);
+      border: 1.3px solid rgba(45, 38, 30, 0.24);
+      box-shadow: 0 14px 32px rgba(24, 19, 13, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeRise 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bg-fx-popover.hidden {
+      display: none !important;
+    }
+
+    .bg-fx-pop-title {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #1a1714;
+    }
+
+    .bg-fx-popover .bg-fx-bar {
+      width: 100%;
+      padding: 2px;
+      box-shadow: none;
+    }
+
+    .bg-fx-popover .bg-fx-seg {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .bg-fx-popover .bg-fx-btn {
+      justify-content: center;
+      padding: 6px 10px;
+    }
+
+    /* Tier 2 (竞技) & Tier 3 (辅助) */
+    .setup-hero-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hero-tier-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .hero-tier-tag {
+      position: relative;
+      flex-shrink: 0;
+      width: 54px;
+      font-family: var(--font-hanzi);
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 7px;
+      user-select: none;
+      line-height: 1.15;
+    }
+
+    .hero-tier-tag::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 18px;
+      background: rgba(45, 38, 30, 0.18);
+    }
+
+    .hero-tier-tag.tier-comp {
+      color: #a83226;
+      background: rgba(181, 56, 42, 0.09);
+      border: 1px solid rgba(181, 56, 42, 0.24);
+    }
+
+    .hero-tier-tag.tier-util {
+      color: #4a4337;
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+    }
+
+    .hero-utility-group .buddy-pill-btn {
+      background: rgba(164, 108, 32, 0.09);
+      border-color: rgba(164, 108, 32, 0.36);
+      color: #6e4610;
+    }
+
+    .hero-utility-group .buddy-pill-btn .zh-main,
+    .hero-utility-group .buddy-pill-btn .vi-sub {
+      color: #6e4610;
+    }
+
+    .hero-utility-group .buddy-pill-btn.buddy-on {
+      background: linear-gradient(135deg, #214536 0%, #2d624d 100%);
+      border-color: #214536;
+      color: #f6fcf9;
+      box-shadow: 0 3px 10px rgba(33, 69, 54, 0.24);
+    }
+
+    .hero-utility-group .buddy-pill-btn.buddy-on .zh-main,
+    .hero-utility-group .buddy-pill-btn.buddy-on .vi-sub {
+      color: #f6fcf9;
+      opacity: 0.96;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-icon-btn:hover {
+        background: #ffffff;
+        border-color: #1a1714;
+        color: #1a1714;
+        transform: translateY(-1px);
+      }
+      .hero-icon-btn[aria-expanded="true"]:hover {
+        background: #2b2621;
+        color: #faf5e8;
+      }
+      .hero-utility-group .buddy-pill-btn:hover {
+        background: rgba(164, 108, 32, 0.16);
+        border-color: rgba(164, 108, 32, 0.56);
+      }
+      .hero-utility-group .buddy-pill-btn.buddy-on:hover {
+        background: linear-gradient(135deg, #1b3a2d 0%, #265441 100%);
+        border-color: #1b3a2d;
+      }
+    }
+
+    /* Frameless Right-Side Mascot Dock */
+    .study-buddy-dock {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: auto;
+      z-index: 62;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+      max-width: min(330px, calc(100vw - 24px));
+      transition: bottom 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+
+    .study-buddy-dock.hidden {
+      display: none !important;
+    }
+
+    /* Chat Bubble (Hán + Pinyin + Việt, anchored bottom-right with whimsical bounce & pointer tail) */
+    .buddy-bubble {
+      position: relative;
+      background: rgba(255, 253, 246, 0.98);
+      border: 1.5px solid rgba(72, 56, 36, 0.28);
+      border-radius: 16px 16px 5px 16px;
+      box-shadow: 0 12px 28px rgba(24, 19, 13, 0.14), 0 2px 6px rgba(24, 19, 13, 0.06);
+      padding: 10px 14px 10px;
+      margin-bottom: 4px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.84);
+      transform-origin: 86% 100%;
+      pointer-events: none;
+      transition:
+        opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .buddy-bubble::after {
+      content: "";
+      position: absolute;
+      right: 26px;
+      bottom: -7px;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-right: 1.5px solid rgba(72, 56, 36, 0.28);
+      border-bottom: 1.5px solid rgba(72, 56, 36, 0.28);
+      border-color: inherit;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .buddy-bubble.open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    @keyframes buddyBubblePop {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale(0.68) rotate(-3.5deg);
+      }
+      52% {
+        opacity: 1;
+        transform: translate3d(0, -4px, 0) scale(1.06) rotate(1.6deg);
+      }
+      76% {
+        transform: translate3d(0, 1px, 0) scale(0.98) rotate(-0.8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes buddyBubbleTeaseWobble {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.74) rotate(4deg);
+      }
+      40% {
+        opacity: 1;
+        transform: translate3d(-4px, -3px, 0) scale(1.05) rotate(-2.8deg);
+      }
+      66% {
+        transform: translate3d(3px, 0, 0) scale(0.99) rotate(1.8deg);
+      }
+      84% {
+        transform: translate3d(-1.5px, 0, 0) scale(1.01) rotate(-0.7deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes buddyOutfitSwap {
+      0% { transform: scale(1) rotate(0deg); }
+      38% { transform: scale(0.84) rotate(-8deg); filter: brightness(1.08); }
+      74% { transform: scale(1.08) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); filter: none; }
+    }
+
+    .buddy-bubble.anim-pop {
+      animation: buddyBubblePop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .buddy-bubble.anim-wobble {
+      animation: buddyBubbleTeaseWobble 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .study-buddy-dock.react-outfit .buddy-svg-wrap {
+      animation: buddyOutfitSwap 460ms cubic-bezier(0.22, 1, 0.36, 1) 1, buddyFloat 3.6s ease-in-out 460ms infinite;
+    }
+
+    .buddy-bubble.mood-tease {
+      border-color: rgba(181, 56, 42, 0.45);
+      background: rgba(255, 250, 245, 0.98);
+    }
+
+    .buddy-bubble.mood-praise {
+      border-color: rgba(35, 110, 86, 0.45);
+      background: rgba(249, 254, 251, 0.98);
+    }
+
+    .buddy-bubble.mood-word {
+      border-color: rgba(184, 134, 30, 0.48);
+      background: rgba(255, 253, 244, 0.98);
+    }
+
+    .buddy-msg-zh {
+      font-family: var(--font-hanzi);
+      font-size: 1.12rem;
+      line-height: 1.32;
+      color: #1a1612;
+      word-break: break-word;
+    }
+
+    .buddy-msg-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a63226;
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    .buddy-bubble.mood-praise .buddy-msg-py {
+      color: #1f6b53;
+    }
+
+    .buddy-bubble.mood-word .buddy-msg-py {
+      color: #8f6214;
+    }
+
+    .buddy-msg-vi {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: #5a5042;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    /* Frameless Mascot Container (No card box, only mascot + nameplate + 2 tiny buttons below) */
+    .buddy-frameless-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+    }
+
+    .buddy-avatar-frameless {
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .buddy-avatar-frameless:active {
+      transform: scale(0.95);
+    }
+
+    .buddy-svg-wrap {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+      filter: drop-shadow(0 8px 14px rgba(30, 24, 16, 0.14));
+      animation: buddyFloat 3.6s ease-in-out infinite;
+    }
+
+    .buddy-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .buddy-nameplate {
+      font-family: var(--font-hanzi);
+      font-size: 1rem;
+      line-height: 1.15;
+      color: #1e1914;
+      letter-spacing: 0.1em;
+      text-shadow: 0 1px 6px rgba(255, 253, 246, 0.96), 0 0 10px rgba(255, 253, 246, 0.9);
+      white-space: nowrap;
+    }
+
+    .buddy-bottom-controls {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 1px;
+    }
+
+    .buddy-ctrl-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 38, 30, 0.22);
+      background: rgba(255, 253, 248, 0.94);
+      color: #4b4236;
+      font-family: var(--font-hanzi);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow: 0 3px 8px rgba(24, 19, 13, 0.08);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+
+    .buddy-ctrl-btn:active {
+      transform: scale(0.9);
+    }
+
+    .buddy-ctrl-btn.muted {
+      opacity: 0.56;
+      color: #8f3a2c;
+      border-color: rgba(181, 56, 42, 0.36);
+    }
+
+    /* Mascot Motion & Expression Keyframes */
+    @keyframes buddyFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+
+    @keyframes buddyBounceHappy {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      28% { transform: translate3d(0, -12px, 0) scale(1.06) rotate(-3deg); }
+      58% { transform: translate3d(0, -3px, 0) scale(0.98) rotate(3deg); }
+      80% { transform: translate3d(0, -6px, 0) scale(1.02); }
+    }
+
+    @keyframes buddyShakeTease {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      20% { transform: translate3d(-5px, 0, 0) rotate(-6deg); }
+      45% { transform: translate3d(5px, 0, 0) rotate(6deg); }
+      70% { transform: translate3d(-3px, 0, 0) rotate(-4deg); }
+    }
+
+    @keyframes buddySleepyNod {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      45% { transform: translate3d(0, 4px, 0) rotate(5deg); }
+      75% { transform: translate3d(0, 1px, 0) rotate(-2deg); }
+    }
+
+    @keyframes buddyBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+
+    @keyframes buddyBadgeFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.95; }
+      50% { transform: translate3d(0, -4px, 0); opacity: 1; }
+    }
+
+    @keyframes buddyTearDrop {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.95; }
+      100% { transform: translate3d(0, 12px, 0); opacity: 0.25; }
+    }
+
+    .study-buddy-dock.react-praise .buddy-svg-wrap {
+      animation: buddyBounceHappy 580ms cubic-bezier(0.22, 1, 0.36, 1) 1, buddyFloat 3.6s ease-in-out 580ms infinite;
+    }
+
+    .study-buddy-dock.react-tease .buddy-svg-wrap {
+      animation: buddyShakeTease 500ms ease-in-out 1, buddyFloat 3.6s ease-in-out 500ms infinite;
+    }
+
+    .study-buddy-dock.react-sleepy .buddy-svg-wrap {
+      animation: buddySleepyNod 1400ms ease-in-out 2, buddyFloat 3.6s ease-in-out 2800ms infinite;
+    }
+
+    .buddy-eye-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: buddyBlink 4.6s ease-in-out infinite;
+    }
+
+    .buddy-fx-float {
+      animation: buddyBadgeFloat 1.5s ease-in-out infinite;
+    }
+
+    .buddy-tear-anim {
+      animation: buddyTearDrop 1.1s ease-in infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .buddy-avatar-frameless:hover {
+        transform: translate3d(0, -3px, 0) scale(1.03);
+      }
+      .buddy-ctrl-btn:hover {
+        color: #181511;
+        border-color: #181511;
+        background: #ffffff;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-top-right {
+        gap: 6px;
+      }
+      .hero-icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .hero-tier-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      .hero-tier-tag {
+        width: auto;
+        align-self: flex-start;
+        font-size: 0.82rem;
+        padding: 2px 9px;
+      }
+      .hero-tier-tag::after {
+        display: none;
+      }
+      .hero-tier-row .hero-utility-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 6px;
+        width: 100%;
+      }
+      .hero-tier-row .hero-utility-group .btn-pill-util {
+        width: auto;
+        flex: 1 1 auto;
+        min-height: 36px;
+        padding: 5px 10px;
+      }
+
+      .study-buddy-dock {
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(8px, env(safe-area-inset-bottom));
+        max-width: min(260px, calc(100vw - 16px));
+      }
+      .buddy-svg-wrap {
+        width: 74px;
+        height: 74px;
+      }
+      .buddy-nameplate {
+        font-size: 0.82rem;
+      }
+      .buddy-bubble {
+        padding: 8px 10px;
+      }
+      .buddy-msg-zh { font-size: 0.98rem; }
+      .buddy-msg-py { font-size: 0.76rem; }
+      .buddy-msg-vi { font-size: 0.72rem; }
+      .buddy-ctrl-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 0.74rem;
+      }
+    }
+
+    /* ============================================================
+       V2.4: MOBILE MASCOT OPTIMIZATION & ADMIN REALTIME POKE (👆)
+    ============================================================ */
+    .lb-poke-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(166, 29, 23, 0.36);
+      background: linear-gradient(135deg, rgba(255, 246, 236, 0.96) 0%, rgba(252, 233, 224, 0.92) 100%);
+      color: #a61d17;
+      font-size: 0.94rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(166, 29, 23, 0.14);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .lb-poke-btn:active,
+    .lb-poke-btn.poking {
+      transform: scale(0.84) rotate(-14deg);
+    }
+
+    .lb-poke-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lb-poke-btn:hover:not(:disabled) {
+        transform: translateY(-1px) scale(1.08);
+        border-color: #a61d17;
+        background: #fff3eb;
+      }
+    }
+
+    /* Realtime Admin Poke Floating Notification Toast */
+    .admin-poke-toast-layer {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9995;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: min(92vw, 420px);
+    }
+
+    .admin-poke-toast {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1.6px solid #e3b24c;
+      background: linear-gradient(135deg, #241914 0%, #3d241b 100%);
+      color: #fff6dc;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.38;
+      box-shadow: 0 14px 34px rgba(24, 15, 10, 0.34), inset 0 0 0 1px rgba(255, 235, 179, 0.24);
+      cursor: pointer;
+      animation: pokeToastBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .admin-poke-toast.is-sender {
+      border-color: rgba(181, 56, 42, 0.48);
+      background: linear-gradient(135deg, #fffaf0 0%, #f8eed8 100%);
+      color: #5c2218;
+      box-shadow: 0 10px 26px rgba(36, 24, 16, 0.16);
+    }
+
+    .admin-poke-toast.leaving {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0) scale(0.95);
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .admin-poke-finger {
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-block;
+      animation: pokeFingerJab 520ms ease-in-out 2;
+    }
+
+    @keyframes pokeToastBounce {
+      0% { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.86); }
+      55% { opacity: 1; transform: translate3d(0, 4px, 0) scale(1.04); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes pokeFingerJab {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      35% { transform: translateX(5px) rotate(12deg); }
+      70% { transform: translateX(-2px) rotate(-6deg); }
+    }
+
+    /* Mobile Mascot Optimization (<= 768px): unobtrusive, clear of sticky bars & HanziWriter, tap-to-peek */
+    .btn-buddy-mobile-min {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .btn-buddy-mobile-min {
+        display: inline-flex;
+      }
+
+      .study-buddy-dock {
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        max-width: min(226px, calc(100vw - 18px));
+        gap: 4px;
+        z-index: 58;
+      }
+
+      .study-buddy-dock.mobile-above-bar {
+        bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+
+      .study-buddy-dock.mobile-practice-compact {
+        right: max(6px, env(safe-area-inset-right));
+        bottom: max(6px, env(safe-area-inset-bottom));
+        opacity: 0.92;
+      }
+
+      .study-buddy-dock.mobile-practice-compact .buddy-svg-wrap {
+        width: 52px;
+        height: 52px;
+      }
+
+      .buddy-svg-wrap {
+        width: 60px;
+        height: 60px;
+        filter: drop-shadow(0 4px 8px rgba(30, 24, 16, 0.14));
+      }
+
+      .buddy-nameplate {
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+      }
+
+      .buddy-bottom-controls {
+        gap: 5px;
+      }
+
+      .buddy-ctrl-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+      }
+
+      .buddy-bubble {
+        padding: 7px 10px;
+        border-radius: 13px 13px 4px 13px;
+        gap: 2px;
+      }
+
+      .buddy-bubble::after {
+        right: 18px;
+        bottom: -6px;
+        width: 10px;
+        height: 10px;
+      }
+
+      .buddy-msg-zh { font-size: 0.9rem; line-height: 1.28; }
+      .buddy-msg-py { font-size: 0.7rem; line-height: 1.2; }
+      .buddy-msg-vi { font-size: 0.68rem; line-height: 1.3; }
+
+      /* Mobile minimized state: ultra-compact floating badge tucked at corner */
+      .study-buddy-dock.mobile-minimized .buddy-bubble {
+        display: none !important;
+      }
+
+      .study-buddy-dock.mobile-minimized .buddy-svg-wrap {
+        width: 40px;
+        height: 40px;
+      }
+
+      .study-buddy-dock.mobile-minimized .buddy-nameplate,
+      .study-buddy-dock.mobile-minimized #btn-buddy-switch,
+      .study-buddy-dock.mobile-minimized #btn-buddy-voice {
+        display: none;
+      }
+
+      .study-buddy-dock.mobile-minimized .buddy-frameless-wrap {
+        flex-direction: row;
+        align-items: center;
+        gap: 3px;
+        padding: 3px 6px 3px 4px;
+        border-radius: 999px;
+        background: rgba(255, 253, 246, 0.92);
+        border: 1px solid rgba(45, 38, 30, 0.2);
+        box-shadow: 0 4px 12px rgba(24, 19, 13, 0.14);
+      }
+
+      .lb-poke-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.98rem;
+      }
+    }
+
+
+    /* ============================================================
+       V2.5: MOBILE LEADERBOARD OPTIMIZATION (ZERO NAME CLIPPING)
+    ============================================================ */
+    .lb-name-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .lb-name-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      #leaderboard-modal .modal-dialog {
+        padding: 15px 13px 16px;
+      }
+
+      .lb-row {
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
+        padding: 10px 10px;
+      }
+
+      .lb-rank-badge {
+        width: 28px;
+        height: 28px;
+        font-size: 0.74rem;
+        margin-top: 1px;
+      }
+
+      .lb-info {
+        min-width: 0;
+        overflow: hidden;
+        gap: 4px;
+      }
+
+      .lb-name-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        width: 100%;
+      }
+
+      .lb-name-primary {
+        width: 100%;
+        gap: 5px;
+      }
+
+      .lb-name {
+        font-size: 0.9rem;
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+
+      .lb-name-badges {
+        flex-wrap: wrap;
+        gap: 4px;
+        max-width: 100%;
+      }
+
+      .lb-name-badges .role-badge.role-sm {
+        margin-right: 0;
+        font-size: 0.58rem;
+        padding: 2px 5px;
+      }
+
+      .lb-rank-pill {
+        font-size: 0.7rem;
+      }
+
+      .lb-rank-pill .val-rank-ico-sm {
+        width: 17px;
+        height: 17px;
+      }
+
+      .lb-sub {
+        font-size: 0.71rem;
+        gap: 4px;
+      }
+
+      .lb-score-col {
+        align-self: flex-start;
+        padding-top: 1px;
+      }
+
+      .lb-score-val {
+        font-size: 0.86rem;
+        gap: 4px;
+      }
+
+      .lb-time-ago {
+        font-size: 0.68rem;
+      }
+
+      .lb-poke-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 0.82rem;
+      }
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -13888,6 +14796,7 @@
   <div id="tts-toast" class="tts-toast" role="status" aria-live="polite"></div>
   <div id="star-toast" class="star-toast" role="status" aria-live="polite"></div>
   <div id="sc-toast-layer" class="sc-toast-layer" aria-live="polite" aria-atomic="true"></div>
+  <div id="admin-poke-toast-layer" class="admin-poke-toast-layer" aria-live="assertive" aria-atomic="true"></div>
 
   <!-- ============================================================
        INTRO ANIMATION OVERLAY (AUTUMN GINKGO · GHOST FADE & MIST DISSOLVE)
@@ -13964,6 +14873,31 @@
   <!-- Shared Local Audio Element (Playlist plays seamlessly across all screens) -->
   <audio id="song-audio" preload="metadata"></audio>
 
+  <!-- Virtual Mascot Floating Dock (灵宠 · 白眉猫仙 & 鼠道友 · Frameless Right Side · PRO/ADMIN) -->
+  <aside id="study-buddy-dock" class="study-buddy-dock hidden" aria-label="Linh vật">
+    <div id="buddy-bubble" class="buddy-bubble" role="status" aria-live="polite" title="Bấm để đóng bong bóng chat">
+      <div id="buddy-msg-zh" class="buddy-msg-zh"></div>
+      <div id="buddy-msg-py" class="buddy-msg-py"></div>
+      <div id="buddy-msg-vi" class="buddy-msg-vi"></div>
+    </div>
+    <div class="buddy-frameless-wrap">
+      <button type="button" id="buddy-avatar-card" class="buddy-avatar-frameless" title="Bấm để chọc linh vật">
+        <span id="buddy-svg-wrap" class="buddy-svg-wrap" aria-hidden="true"></span>
+        <span id="buddy-nameplate" class="buddy-nameplate">白眉猫仙</span>
+      </button>
+      <div class="buddy-bottom-controls">
+        <button type="button" id="btn-buddy-switch" class="buddy-ctrl-btn" title="Đổi linh vật (白眉猫仙 ↔ 鼠道友)" aria-label="Đổi linh vật">换</button>
+        <button type="button" id="btn-buddy-voice" class="buddy-ctrl-btn" title="Bật / Tắt đọc phát âm từ" aria-label="Bật tắt đọc phát âm từ">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+        <button type="button" id="btn-buddy-mobile-min" class="buddy-ctrl-btn btn-buddy-mobile-min" title="Thu gọn / Mở linh vật" aria-label="Thu gọn linh vật">−</button>
+      </div>
+    </div>
+  </aside>
+
   <!-- Floating Persistent Media Dock (SoundCloud & YouTube — antique paper shell, pill collapse) -->
   <div id="yt-dock" class="yt-dock hidden" aria-label="Trình phát nhạc SoundCloud / YouTube">
     <div class="yt-dock-head">
@@ -13999,92 +14933,138 @@
       <div class="setup-container">
         <!-- Floating Title & Navigation Header (Directly on Shui-Mo painting) -->
         <header class="setup-hero-bar stagger-item">
+          <!-- Tầng 1: Logo + [?] [⚙] + Profile Card -->
           <div class="setup-hero-top">
             <div class="brand-lockup">
               <h1 id="app-main-title" class="brand-title">墨韵练字</h1>
               <div class="seal-stamp" aria-hidden="true">词<br />墨</div>
             </div>
 
-            <!-- Detached Antique-Paper Profile Card (Top-Right Corner) -->
-            <button type="button" id="btn-open-profile" class="profile-card-box magnetic-btn" title="Hồ sơ &amp; Social Credits">
-              <span id="profile-btn-label" class="profile-card-inner">
-                <span class="profile-card-rank-ico"><span class="val-rank-fallback val-rank-ico-sm" style="--rank-color:#6b7075;">I1</span></span>
-                <span class="profile-card-meta">
-                  <span class="profile-card-row1">
-                    <span class="profile-card-name">Đặt tên</span>
-                    <span class="profile-card-sc"><svg class="cn-flag-svg" width="15" height="10" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
-                  </span>
-                  <span class="profile-card-row2" style="--rank-color:#6b7075;"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></span>
-                </span>
-              </span>
-            </button>
-          </div>
-
-          <div class="setup-hero-tools">
-            <div class="hero-utility-group">
-              <button type="button" id="btn-open-duel" class="btn btn-pill-util duel-pill-btn magnetic-btn" title="Phòng đấu song song 1v1 (PeerJS)">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path>
-                  <path d="M13 19l6-6"></path>
-                  <path d="M16 16l4 4"></path>
-                  <path d="M9.5 17.5 21 6V3h-3L6.5 14.5"></path>
-                  <path d="M11 19l-6-6"></path>
-                  <path d="M8 16l-4 4"></path>
-                </svg>
-                <span class="bi-nowrap">
-                  <span class="zh-main">对决</span>
-                  <span class="vi-sub">Phòng đấu</span>
-                </span>
-              </button>
-              <button type="button" id="btn-open-leaderboard" class="btn btn-pill-util lb-pill-btn magnetic-btn" title="Bảng xếp hạng trực tiếp (Supabase Live)">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                  <path d="M4 22h16"></path>
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-                </svg>
-                <span class="bi-nowrap">
-                  <span class="zh-main">榜</span>
-                  <span class="vi-sub">Bảng xếp hạng</span>
-                </span>
-              </button>
-              <button type="button" id="btn-open-spoken" class="btn btn-pill-util spoken-pill-btn magnetic-btn" title="Sổ tay khẩu ngữ tra cứu (Trong sách vs Thực tế)">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                  <path d="M8 9h8"></path>
-                  <path d="M8 13h5"></path>
-                </svg>
-                <span class="bi-nowrap">
-                  <span class="zh-main">口语</span>
-                  <span class="vi-sub">Khẩu ngữ</span>
-                </span>
-              </button>
-              <button type="button" id="btn-open-progress" class="btn btn-pill-util magnetic-btn">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                  <path d="m9 9.5 2 2 4-4"></path>
-                </svg>
-                <span id="progress-btn-label" class="bi-nowrap">
-                  <span class="zh-main">词库进度</span>
-                  <span class="vi-sub">0 từ</span>
-                </span>
-              </button>
-              <button type="button" id="btn-open-guide" class="btn btn-pill-util guide-pill-btn magnetic-btn" title="Hướng dẫn sử dụng trực quan từng chế độ">
-                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="hero-top-right">
+              <button type="button" id="btn-open-guide" class="hero-icon-btn magnetic-btn" title="指南 · Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="9.5"></circle>
                   <path d="M9.4 9.5a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9"></path>
-                  <circle cx="12" cy="17.5" r="0.8" fill="currentColor" stroke="none"></circle>
+                  <circle cx="12" cy="17.5" r="0.85" fill="currentColor" stroke="none"></circle>
                 </svg>
-                <span class="bi-nowrap">
-                  <span class="zh-main">指南</span>
-                  <span class="vi-sub">HDSD</span>
+              </button>
+
+              <div class="hero-settings-wrap">
+                <button type="button" id="btn-open-bg-settings" class="hero-icon-btn magnetic-btn" title="设置 · Cài đặt chất lượng nền" aria-label="Cài đặt chất lượng nền" aria-expanded="false" aria-controls="bg-fx-popover">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </button>
+                <div id="bg-fx-popover" class="bg-fx-popover hidden" role="dialog" aria-label="Cài đặt hiệu ứng nền">
+                  <div class="bg-fx-pop-title">
+                    <span class="zh-main">水墨画质</span>
+                    <span class="vi-sub">Chất lượng nền</span>
+                  </div>
+                  <div id="bg-fx-bar" class="bg-fx-bar" aria-label="Chất lượng hiệu ứng nền thủy mặc">
+                    <div class="bg-fx-seg" role="group" aria-label="Chọn mức chi tiết nền">
+                      <button type="button" class="bg-fx-btn active" data-bg-quality="standard" aria-pressed="true">Tiêu chuẩn</button>
+                      <button type="button" class="bg-fx-btn" data-bg-quality="high" aria-pressed="false">Cao</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detached Antique-Paper Profile Card (Top-Right Corner) -->
+              <button type="button" id="btn-open-profile" class="profile-card-box magnetic-btn" title="Hồ sơ &amp; Social Credits">
+                <span id="profile-btn-label" class="profile-card-inner">
+                  <span class="profile-card-rank-ico"><span class="val-rank-fallback val-rank-ico-sm" style="--rank-color:#6b7075;">I1</span></span>
+                  <span class="profile-card-meta">
+                    <span class="profile-card-row1">
+                      <span class="profile-card-name">Guest</span>
+                      <span class="profile-card-sc"><svg class="cn-flag-svg" width="15" height="10" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg><span>0 SC</span></span>
+                    </span>
+                    <span class="profile-card-row2" style="--rank-color:#6b7075;"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></span>
+                  </span>
                 </span>
               </button>
             </div>
           </div>
 
+          <!-- Tầng 2 (竞技) & Tầng 3 (辅助) -->
+          <div class="setup-hero-tiers">
+            <div class="hero-tier-row">
+              <span class="hero-tier-tag tier-comp" aria-hidden="true">竞技</span>
+              <div class="hero-utility-group">
+                <button type="button" id="btn-open-duel" class="btn btn-pill-util duel-pill-btn magnetic-btn" title="Phòng đấu song song 1v1 (PeerJS)">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path>
+                    <path d="M13 19l6-6"></path>
+                    <path d="M16 16l4 4"></path>
+                    <path d="M9.5 17.5 21 6V3h-3L6.5 14.5"></path>
+                    <path d="M11 19l-6-6"></path>
+                    <path d="M8 16l-4 4"></path>
+                  </svg>
+                  <span class="bi-nowrap">
+                    <span class="zh-main">对决</span>
+                    <span class="vi-sub">Phòng đấu</span>
+                  </span>
+                </button>
+                <button type="button" id="btn-open-leaderboard" class="btn btn-pill-util lb-pill-btn magnetic-btn" title="Bảng xếp hạng trực tiếp (Supabase Live)">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                  </svg>
+                  <span class="bi-nowrap">
+                    <span class="zh-main">榜</span>
+                    <span class="vi-sub">Bảng xếp hạng</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-tier-row">
+              <span class="hero-tier-tag tier-util" aria-hidden="true">辅助</span>
+              <div class="hero-utility-group">
+                <button type="button" id="btn-open-spoken" class="btn btn-pill-util spoken-pill-btn magnetic-btn" title="Sổ tay khẩu ngữ tra cứu (Trong sách vs Thực tế)">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    <path d="M8 9h8"></path>
+                    <path d="M8 13h5"></path>
+                  </svg>
+                  <span class="bi-nowrap">
+                    <span class="zh-main">口语</span>
+                    <span class="vi-sub">Khẩu ngữ</span>
+                  </span>
+                </button>
+                <button type="button" id="btn-open-progress" class="btn btn-pill-util magnetic-btn">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                    <path d="m9 9.5 2 2 4-4"></path>
+                  </svg>
+                  <span id="progress-btn-label" class="bi-nowrap">
+                    <span class="zh-main">词库进度</span>
+                    <span class="vi-sub">0 từ</span>
+                  </span>
+                </button>
+                <button type="button" id="btn-toggle-buddy" class="btn btn-pill-util buddy-pill-btn magnetic-btn" title="Bật / Tắt linh vật đồng hành (PRO &amp; ADMIN)">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 10c0-3.5 3-6 7-6s7 2.5 7 6v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-4Z"></path>
+                    <path d="M6 7 4 3l4 2"></path>
+                    <path d="m18 7 2-4-4 2"></path>
+                    <circle cx="9.5" cy="12" r="0.9" fill="currentColor" stroke="none"></circle>
+                    <circle cx="14.5" cy="12" r="0.9" fill="currentColor" stroke="none"></circle>
+                    <path d="M10 15.2c.8.7 3.2.7 4 0"></path>
+                  </svg>
+                  <span class="bi-nowrap">
+                    <span class="zh-main">灵宠</span>
+                    <span class="vi-sub">Linh vật</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tầng 4: 6 Chế độ học -->
           <div class="setup-hero-nav">
             <div class="mode-switch" role="tablist" aria-label="Chọn chế độ học">
               <div id="mode-pill-indicator" class="sliding-pill ink-pill" aria-hidden="true"></div>
@@ -14155,21 +15135,10 @@
               </button>
             </div>
 
-            <div class="setup-status-strip">
-              <div id="dict-status-pill" class="dict-status-pill" aria-live="polite">
-                <span id="dict-dot" class="dict-dot loading"></span>
-                <span id="dict-status-text" class="bi-inline">
-                  <span class="zh-main">加载 HSK 3.0 词典中…</span>
-                  <span class="vi-sub">Đang tải từ điển…</span>
-                </span>
-              </div>
-
-              <div id="bg-fx-bar" class="bg-fx-bar" aria-label="Chất lượng hiệu ứng nền thủy mặc">
-                <div class="bg-fx-seg" role="group" aria-label="Chọn mức chi tiết nền">
-                  <button type="button" class="bg-fx-btn active" data-bg-quality="standard" aria-pressed="true">Tiêu chuẩn</button>
-                  <button type="button" class="bg-fx-btn" data-bg-quality="high" aria-pressed="false">Cao</button>
-                </div>
-              </div>
+            <!-- Hidden dict status anchor (keeps JS status updates safe without cluttering UI) -->
+            <div id="dict-status-pill" class="dict-status-pill" style="display:none;" aria-hidden="true">
+              <span id="dict-dot" class="dict-dot loading"></span>
+              <span id="dict-status-text" class="bi-inline"></span>
             </div>
           </div>
 
@@ -16007,9 +16976,9 @@
       </div>
 
       <div id="lb-unnamed-banner" class="lb-unnamed-banner hidden">
-        <span>Đặt tên hiển thị trong Hồ sơ để điểm Social Credits của bạn xuất hiện trên Bảng xếp hạng.</span>
+        <span>Chế độ Guest không hiển thị trên Bảng xếp hạng. Đăng nhập tài khoản trong Hồ sơ để đặt tên và đua top!</span>
         <button type="button" id="btn-lb-set-name" class="btn btn-primary" style="flex-shrink:0;padding:6px 12px;min-height:34px;">
-          <span class="bi-nowrap"><span class="zh-main">设名</span><span class="vi-sub">Đặt tên ngay</span></span>
+          <span class="bi-nowrap"><span class="zh-main">登录</span><span class="vi-sub">Đăng nhập ngay</span></span>
         </button>
       </div>
 
@@ -24244,11 +25213,20 @@
           if (window.MoyunAccount) window.MoyunAccount.scheduleCloudSync();
         }
 
+        function isLoggedInAccount() {
+          return Boolean(
+            window.MoyunAccount &&
+            typeof window.MoyunAccount.getUsername === 'function' &&
+            window.MoyunAccount.getUsername()
+          );
+        }
+
         function render() {
-          const name = String(state.userProfile.name || '').trim();
+          const loggedIn = isLoggedInAccount();
+          const name = loggedIn ? String(state.userProfile.name || '').trim() : '';
           const score = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0));
           const formattedScore = score.toLocaleString('vi-VN');
-          const displayName = name || 'Đặt tên';
+          const displayName = loggedIn ? (name || window.MoyunAccount.getUsername()) : 'Guest';
           const rank = ValorantRanks.getRankForCredits(score);
 
           const roleBadgeSm = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(window.MoyunAccount.getRole(), 'sm') : '';
@@ -24422,9 +25400,27 @@
         }
 
         function syncNameLockUi() {
+          const loggedIn = isLoggedInAccount();
+          if (!loggedIn) {
+            if (dom.profileNameInput) {
+              dom.profileNameInput.value = 'Guest';
+              dom.profileNameInput.disabled = true;
+            }
+            if (dom.btnProfileSave) dom.btnProfileSave.disabled = true;
+            if (dom.profileNameLockNote) {
+              dom.profileNameLockNote.textContent = 'Chế độ Khách (Guest) · Đăng nhập tài khoản bên dưới để đặt tên hiển thị và lên Bảng xếp hạng.';
+              dom.profileNameLockNote.classList.add('is-locked');
+            }
+            return;
+          }
           const rem = getRemainingLockMs();
           const locked = rem > 0;
-          if (dom.profileNameInput) dom.profileNameInput.disabled = locked;
+          if (dom.profileNameInput) {
+            dom.profileNameInput.disabled = locked;
+            if (dom.profileNameInput.value === 'Guest' && state.userProfile.name !== 'Guest') {
+              dom.profileNameInput.value = state.userProfile.name || '';
+            }
+          }
           if (dom.btnProfileSave) dom.btnProfileSave.disabled = locked;
           if (dom.profileNameLockNote) {
             if (locked) {
@@ -24465,6 +25461,13 @@
 
         async function saveNameFromInput(ev) {
           if (ev) ev.preventDefault();
+          if (!isLoggedInAccount()) {
+            syncNameLockUi();
+            if (dom.profileFeedback) {
+              setModalFeedback(dom.profileFeedback, 'Vui lòng đăng nhập tài khoản để đặt tên hiển thị.', true);
+            }
+            return;
+          }
           const nextName = dom.profileNameInput ? dom.profileNameInput.value.trim().slice(0, 32) : '';
           const prevName = String(state.userProfile.name || '').trim();
 
@@ -24588,9 +25591,7 @@
             window.MoyunAccount && typeof window.MoyunAccount.getUsername === 'function'
               ? window.MoyunAccount.getUsername()
               : '';
-          if (accUser) return accUser.toLowerCase();
-          const name = String(state.userProfile.name || '').trim();
-          return name ? name.toLowerCase() : '';
+          return accUser ? accUser.toLowerCase() : '';
         }
 
         function syncUnnamedBanner() {
@@ -24637,10 +25638,12 @@
 
           sortRows();
           const selfId = getSelfId();
+          const viewerIsAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
           dom.lbList.innerHTML = rows
             .map((r, idx) => {
               const rank = idx + 1;
-              const isSelf = Boolean(selfId && String(r.id || '').toLowerCase() === selfId);
+              const rowId = String(r.id || '').toLowerCase();
+              const isSelf = Boolean(selfId && rowId === selfId);
               const rankClass = rank === 1 ? ' rank-1' : rank === 2 ? ' rank-2' : rank === 3 ? ' rank-3' : '';
               const sc = Math.max(0, Math.floor(Number(r.social_credits) || 0));
               const words = Math.max(0, Math.floor(Number(r.words_learned) || 0));
@@ -24649,15 +25652,25 @@
               const valRank = ValorantRanks.getRankForCredits(sc);
               const rowRole = String(r.role || 'free').toLowerCase();
               const roleBadge = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(rowRole, 'sm') : '';
+              const targetName = String(r.display_name || r.id || 'Admin');
+              const pokeBtnHtml =
+                viewerIsAdmin && rowRole === 'admin' && !isSelf && rowId
+                  ? `<button type="button" class="lb-poke-btn" data-poke-id="${escapeHtml(rowId)}" data-poke-name="${escapeHtml(targetName)}" title="Chọt Admin ${escapeHtml(targetName)}" aria-label="Chọt Admin ${escapeHtml(targetName)}">👆</button>`
+                  : '';
               return (
                 `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}">` +
                 `<span class="lb-rank-badge">#${rank}</span>` +
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
+                `<div class="lb-name-primary">` +
                 `<span class="lb-name">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
+                pokeBtnHtml +
+                `</div>` +
+                `<div class="lb-name-badges">` +
                 roleBadge +
                 `<span class="lb-rank-pill" style="--rank-color:${valRank.color};">${ValorantRanks.renderIconHtml(valRank, 'sm')}${ValorantRanks.renderNameHtml(valRank)}</span>` +
-                (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
+                `</div>` +
                 `</div>` +
                 `<div class="lb-sub">` +
                 `<span>${words.toLocaleString('vi-VN')} từ đã học</span>` +
@@ -24682,9 +25695,9 @@
         }
 
         async function syncProfile() {
-          const displayName = String(state.userProfile.name || '').trim();
           const selfId = getSelfId();
-          if (!displayName || !selfId) return false;
+          if (!selfId) return false;
+          const displayName = String(state.userProfile.name || '').trim() || selfId;
           const sb = getClient();
           if (!sb) return false;
 
@@ -24883,14 +25896,163 @@
             ensureRealtime();
             if (getSelfId()) syncProfile();
           };
-          if (document.readyState === 'complete') {
+          const bootAll = () => {
             bootConnect();
+            syncPokeChannel();
+          };
+          if (document.readyState === 'complete') {
+            bootAll();
           } else {
-            window.addEventListener('load', bootConnect, { once: true });
+            window.addEventListener('load', bootAll, { once: true });
           }
         }
 
-        return { init, openModal, closeModal, syncProfile, fetchList, renderIfOpen, syncUnnamedBanner, cleanup };
+        // ---- ADMIN REALTIME POKE CHANNEL (Broadcast between Admins) ----
+        let pokeChannel = null;
+        let pokeReady = false;
+        const pokeCooldownMap = Object.create(null);
+
+        function playPokeSfx() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const ctx = new AC();
+            const now = ctx.currentTime;
+            const playPop = (freq, delay, dur) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + delay);
+              osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + delay + dur);
+              gain.gain.setValueAtTime(0.0001, now + delay);
+              gain.gain.linearRampToValueAtTime(0.075, now + delay + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + delay);
+              osc.stop(now + delay + dur + 0.02);
+            };
+            playPop(520, 0, 0.09);
+            playPop(680, 0.09, 0.11);
+          } catch (_) {}
+        }
+
+        function showPokeToast(message, isSender = false) {
+          const layer = document.getElementById('admin-poke-toast-layer');
+          if (!layer) return;
+          const toast = document.createElement('div');
+          toast.className = `admin-poke-toast${isSender ? ' is-sender' : ''}`;
+          toast.innerHTML = `<span class="admin-poke-finger" aria-hidden="true">👆</span><span>${escapeHtml(message)}</span>`;
+          const dismiss = () => {
+            if (!toast.parentNode) return;
+            toast.classList.add('leaving');
+            setTimeout(() => { if (toast.parentNode) toast.remove(); }, 280);
+          };
+          toast.addEventListener('click', dismiss);
+          layer.appendChild(toast);
+          setTimeout(dismiss, isSender ? 2800 : 5600);
+        }
+
+        function syncPokeChannel() {
+          const sb = getClient();
+          const isAdminNow = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+          if (!sb || !isAdminNow) {
+            if (pokeChannel && sb) {
+              try { sb.removeChannel(pokeChannel); } catch (_) {}
+            }
+            pokeChannel = null;
+            pokeReady = false;
+            return;
+          }
+          if (pokeChannel) return;
+          try {
+            pokeChannel = sb.channel('moyun-admin-poke-v1', {
+              config: { broadcast: { self: false } },
+            });
+            pokeChannel
+              .on('broadcast', { event: 'admin_poke' }, (msg) => {
+                const payload = msg && msg.payload ? msg.payload : null;
+                if (!payload) return;
+                const myId = getSelfId();
+                const isStillAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+                if (!isStillAdmin || !myId) return;
+                if (String(payload.toId || '').toLowerCase() !== myId) return;
+                const fromName = String(payload.fromName || payload.fromId || 'Admin').trim();
+                playPokeSfx();
+                showPokeToast(`Bạn đã bị "${fromName}" chọt =))`, false);
+              })
+              .subscribe((status) => {
+                pokeReady = status === 'SUBSCRIBED';
+              });
+          } catch (_) {
+            pokeChannel = null;
+            pokeReady = false;
+          }
+        }
+
+        async function sendAdminPoke(targetId, targetName, btnEl) {
+          const isAdminNow = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+          const myId = getSelfId();
+          if (!isAdminNow || !myId || !targetId || targetId === myId) return;
+
+          const now = Date.now();
+          if (pokeCooldownMap[targetId] && now - pokeCooldownMap[targetId] < 1600) return;
+          pokeCooldownMap[targetId] = now;
+
+          if (!pokeChannel) syncPokeChannel();
+          const fromName = String(state.userProfile.name || '').trim() || myId;
+
+          if (btnEl) {
+            btnEl.classList.add('poking');
+            btnEl.disabled = true;
+            setTimeout(() => {
+              btnEl.classList.remove('poking');
+              btnEl.disabled = false;
+            }, 900);
+          }
+
+          if (pokeChannel) {
+            try {
+              await pokeChannel.send({
+                type: 'broadcast',
+                event: 'admin_poke',
+                payload: {
+                  fromId: myId,
+                  fromName,
+                  toId: String(targetId).toLowerCase(),
+                  toName: targetName || targetId,
+                  ts: now,
+                },
+              });
+              showPokeToast(`Đã chọt "${targetName || targetId}" =))`, true);
+            } catch (_) {
+              showPokeToast('Không gửi được lượt chọt, thử lại nhé!', true);
+            }
+          } else {
+            showPokeToast('Chưa kết nối Supabase Realtime để chọt!', true);
+          }
+        }
+
+        if (dom.lbList) {
+          dom.lbList.addEventListener('click', (e) => {
+            const pokeBtn = e.target.closest('.lb-poke-btn');
+            if (!pokeBtn) return;
+            e.stopPropagation();
+            const tid = pokeBtn.getAttribute('data-poke-id') || '';
+            const tname = pokeBtn.getAttribute('data-poke-name') || '';
+            sendAdminPoke(tid, tname, pokeBtn);
+          });
+        }
+
+        window.__moyunAuthRefresh = () => {
+          UserProfile.render();
+          UserProfile.syncNameLockUi();
+          syncUnnamedBanner();
+          renderIfOpen();
+          syncPokeChannel();
+        };
+
+        return { init, openModal, closeModal, syncProfile, fetchList, renderIfOpen, syncUnnamedBanner, syncPokeChannel, cleanup };
       })();
 
       // ============================================================
@@ -27700,6 +28862,8 @@
         }
       }
 
+      window.__moyunSpeak = speakChinese;
+
       async function openWordPopover(word, anchorEl, origin = 'map', directItem = null) {
         const entry = getWordEntryForPopover(word, directItem);
         if (!entry) return;
@@ -27713,6 +28877,13 @@
 
         refreshPopoverMeaning(word, entry);
         updatePopoverActionButtons(word);
+        if (window.StudyBuddy && window.StudyBuddy.onWordLookup) {
+          window.StudyBuddy.onWordLookup(
+            word,
+            (entry.pinyin || getFallbackPinyin(word)).normalize('NFC'),
+            entry.vi || entry.en || ''
+          );
+        }
 
         if (window.innerWidth > 768 && anchorEl) {
           const rect = anchorEl.getBoundingClientRect();
@@ -28434,6 +29605,7 @@
           } else {
             state.totalStrokesMistakes += 1;
             SoundFX.playMistake();
+            if (window.StudyBuddy && window.StudyBuddy.onMistake) window.StudyBuddy.onMistake();
             recordWordMistake(item, currentPracticeTurnToken);
             const ans = item.radicalMeta ? `${item.radicalMeta.radical} (${item.pinyin})` : `${item.word} (${item.pinyin})`;
             triggerWrongShake(`Chưa khớp · Đáp án: ${ans}`);
@@ -28543,6 +29715,7 @@
           onMistake() {
             state.totalStrokesMistakes += 1;
             SoundFX.playMistake();
+            if (window.StudyBuddy && window.StudyBuddy.onMistake) window.StudyBuddy.onMistake();
             // Record mistake at most ONCE per practice turn for Auto-Star tracking (personal practice only, not 1v1)
             if (!DuelEngine.isPlaying()) recordWordMistake(item, currentPracticeTurnToken);
 
@@ -28614,6 +29787,9 @@ function awardStagePracticeCredits(word, stageNum) {
 function handleWordCompleted(item, opts = {}) {
         clearPeekTimer();
         SoundFX.playWordSuccess();
+        if (window.StudyBuddy && window.StudyBuddy.onWordCorrect) {
+          window.StudyBuddy.onWordCorrect(item && item.word, { delayVoiceMs: opts && opts.fromTyping ? 700 : 180 });
+        }
 
         const fromTyping = Boolean(opts && opts.fromTyping);
         const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
@@ -29079,13 +30255,25 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
+      function shuffleWordsRandomly(list) {
+        const arr = Array.isArray(list) ? list.slice() : [];
+        for (let i = arr.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
       function startWritingWithQueue(queue, opts = {}) {
         if (!queue || queue.length === 0) return;
 
         const isDuel = opts.sourceMode === 'duel';
         const isRadicals = opts.sourceMode === 'radicals';
         const isStarredReview = opts.sourceMode === 'starred';
-        state.practiceQueue = queue;
+        // Automatically randomize selected multi-word queues across HSK 1, 2, 3 (keep 1v1 duel strictly synced)
+        state.practiceQueue = !isDuel && !isRadicals && queue.length > 1 ? shuffleWordsRandomly(queue) : queue;
         state.practiceSource = {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
           roadmapLevel: opts.roadmapLevel || state.roadmapLevel || 1,
@@ -29592,6 +30780,9 @@ function handleWordCompleted(item, opts = {}) {
             incrementWordPracticeCount(item.word, item.level);
 
             SoundFX.playWordSuccess();
+            if (window.StudyBuddy && window.StudyBuddy.onWordCorrect) {
+              window.StudyBuddy.onWordCorrect(item && item.word, { delayVoiceMs: 700 });
+            }
             dom.typingHanziInput.classList.remove('wrong');
             dom.typingHanziInput.classList.add('correct');
 
@@ -29629,6 +30820,7 @@ function handleWordCompleted(item, opts = {}) {
             }, 720);
           } else {
             SoundFX.playMistake();
+            if (window.StudyBuddy && window.StudyBuddy.onMistake) window.StudyBuddy.onMistake();
             dom.typingHanziInput.classList.remove('wrong');
             void dom.typingHanziInput.offsetWidth;
             dom.typingHanziInput.classList.add('wrong');
@@ -29785,7 +30977,7 @@ function handleWordCompleted(item, opts = {}) {
             dom.duelLiveBar.classList.add('hidden');
           }
 
-          state.typingQueue = queue;
+          state.typingQueue = !isDuel && queue.length > 1 ? shuffleWordsRandomly(queue) : queue;
           state.typingIdx = 0;
           state.typingCorrect = 0;
           state.typingAttempts = 0;
@@ -31263,6 +32455,7 @@ function handleWordCompleted(item, opts = {}) {
           document.querySelector('.hsk-toggle-btn[data-level="2"]'),
           document.querySelector('.hsk-toggle-btn[data-level="3"]'),
           document.getElementById('btn-song-sub-listen'),
+          document.getElementById('btn-toggle-buddy'),
         ];
         targets.forEach((btn) => {
           if (!btn) return;
@@ -31278,6 +32471,12 @@ function handleWordCompleted(item, opts = {}) {
             chip.remove();
           }
         });
+        if (window.StudyBuddy && typeof window.StudyBuddy.syncAccess === 'function') {
+          window.StudyBuddy.syncAccess();
+        }
+        if (typeof window.__moyunAuthRefresh === 'function') {
+          window.__moyunAuthRefresh();
+        }
       }
 
       function renderAccountUi() {
@@ -33702,6 +34901,872 @@ function handleWordCompleted(item, opts = {}) {
       }, { passive: true });
     })();
 
+    // ============================================================
+    // V2.3: HEADER SETTINGS POPOVER ([⚙]) + FRAMELESS RIGHT-SIDE MASCOT (灵宠 · 8 EXPRESSIONS)
+    // ============================================================
+    (function () {
+      // 1. Settings Gear Popover ([⚙] Tiêu chuẩn / Cao)
+      const btnBgSettings = document.getElementById('btn-open-bg-settings');
+      const bgPopover = document.getElementById('bg-fx-popover');
+      if (btnBgSettings && bgPopover) {
+        function closeBgPop() {
+          bgPopover.classList.add('hidden');
+          btnBgSettings.setAttribute('aria-expanded', 'false');
+        }
+        btnBgSettings.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = bgPopover.classList.contains('hidden');
+          bgPopover.classList.toggle('hidden', !willOpen);
+          btnBgSettings.setAttribute('aria-expanded', String(willOpen));
+        });
+        bgPopover.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', closeBgPop);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeBgPop();
+        });
+      }
+
+      // 2. Virtual Mascot Engine (灵宠 · 白眉猫仙 & 鼠道友 · PRO/ADMIN)
+      const STORAGE_KEY = 'moyun_study_buddy_v1';
+
+      function getFaceSvg(mascot, expr) {
+        const isCat = mascot === 'cat';
+        const eyeY = 49;
+        const leftX = isCat ? 44 : 44.5;
+        const rightX = isCat ? 66 : 65.5;
+        const noseHtml = isCat
+          ? '<polygon points="55,54.5 52.4,51.8 57.6,51.8" fill="#d97b72"/>'
+          : '<ellipse cx="55" cy="54" rx="3.4" ry="2.4" fill="#d97b72"/>';
+
+        const normalMouth = isCat
+          ? '<path d="M50.5 57 Q53 59.5 55 56.5 Q57 59.5 59.5 57" stroke="#241f1a" stroke-width="1.8" stroke-linecap="round" fill="none"/>'
+          : '<path d="M49.5 58.5 Q55 62.5 60.5 58.5" stroke="#211d18" stroke-width="1.9" stroke-linecap="round" fill="none"/><rect x="53.3" y="59.4" width="3.4" height="3.2" rx="0.8" fill="#ffffff" stroke="#211d18" stroke-width="1.1"/>';
+
+        if (expr === 'sad') {
+          return `
+            <path d="M38 43 L48 45.5 M72 43 L62 45.5" stroke="#5b5044" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="${leftX}" cy="${eyeY + 1}" r="3.6" fill="#1d1814"/>
+            <circle cx="${leftX - 1}" cy="${eyeY - 0.3}" r="1.4" fill="#ffffff"/>
+            <circle cx="${leftX + 1.1}" cy="${eyeY + 2}" r="1.1" fill="#8fd3ff"/>
+            <circle cx="${rightX}" cy="${eyeY + 1}" r="3.6" fill="#1d1814"/>
+            <circle cx="${rightX - 1}" cy="${eyeY - 0.3}" r="1.4" fill="#ffffff"/>
+            <circle cx="${rightX + 1.1}" cy="${eyeY + 2}" r="1.1" fill="#8fd3ff"/>
+            <path class="buddy-tear-anim" d="M${leftX - 1} 54 C${leftX - 2.5} 58 ${leftX + 0.5} 58 ${leftX - 1} 54 Z" fill="#6ec6ff"/>
+            <path class="buddy-tear-anim" d="M${rightX + 1} 54 C${rightX - 0.5} 58 ${rightX + 2.5} 58 ${rightX + 1} 54 Z" fill="#6ec6ff"/>
+            ${noseHtml}
+            <path d="M50.5 60 Q55 56.5 59.5 60" stroke="#241f1a" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          `;
+        }
+
+        if (expr === 'angry') {
+          return `
+            <ellipse cx="36" cy="56" rx="5.5" ry="3.2" fill="#e05246" opacity="0.65"/>
+            <ellipse cx="74" cy="56" rx="5.5" ry="3.2" fill="#e05246" opacity="0.65"/>
+            <path d="M39 44 L49 48 M71 44 L61 48" stroke="#241f1a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="${leftX}" cy="${eyeY + 1}" r="3.2" fill="#1d1814"/>
+            <circle cx="${rightX}" cy="${eyeY + 1}" r="3.2" fill="#1d1814"/>
+            ${noseHtml}
+            <path d="M49.5 59.5 Q52.5 56.5 55 59 Q57.5 56.5 60.5 59.5" stroke="#241f1a" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- Red anger vein mark 💢 -->
+            <g class="buddy-fx-float" stroke="#cf3226" stroke-width="2.2" stroke-linecap="round" fill="none">
+              <path d="M84 22 L87 25 L84 28"/>
+              <path d="M93 22 L90 25 L93 28"/>
+              <path d="M86 19 L88.5 22 L91 19"/>
+              <path d="M86 31 L88.5 28 L91 31"/>
+            </g>
+          `;
+        }
+
+        if (expr === 'confused') {
+          return `
+            <path d="M39 43 Q44 40 49 43.5" stroke="#4a4035" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M61 45 L71 43" stroke="#4a4035" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="${leftX}" cy="${eyeY}" r="4.2" fill="#ffffff" stroke="#1d1814" stroke-width="1.8"/>
+            <circle cx="${leftX}" cy="${eyeY}" r="1.7" fill="#1d1814"/>
+            <circle cx="${rightX}" cy="${eyeY + 1}" r="2.6" fill="#1d1814"/>
+            <circle cx="${rightX + 0.8}" cy="${eyeY}" r="0.9" fill="#ffffff"/>
+            ${noseHtml}
+            <path d="M51 59 Q55 57.5 59 59.5" stroke="#241f1a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <!-- Floating ??? -->
+            <text class="buddy-fx-float" x="80" y="29" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800" fill="#b5382a">???</text>
+          `;
+        }
+
+        if (expr === 'sleepy') {
+          return `
+            <path d="M39 50 Q44 52.5 49 50" stroke="#241f1a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M61 50 Q66 52.5 71 50" stroke="#241f1a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            ${noseHtml}
+            <ellipse cx="55" cy="59" rx="2.6" ry="3.1" fill="#d97b72" stroke="#241f1a" stroke-width="1.4"/>
+            <!-- Floating Zzz -->
+            <g class="buddy-fx-float" font-family="Be Vietnam Pro, sans-serif" font-weight="800" fill="#466885">
+              <text x="80" y="30" font-size="11">Z</text>
+              <text x="88" y="23" font-size="9" opacity="0.82">z</text>
+              <text x="94" y="17" font-size="7.5" opacity="0.64">z</text>
+            </g>
+          `;
+        }
+
+        if (expr === 'happy') {
+          return `
+            <ellipse cx="35" cy="55.5" rx="5.5" ry="3.2" fill="#ea8a7e" opacity="0.65"/>
+            <ellipse cx="75" cy="55.5" rx="5.5" ry="3.2" fill="#ea8a7e" opacity="0.65"/>
+            <path d="M39 50 Q44 44.5 49 50" stroke="#1d1814" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M61 50 Q66 44.5 71 50" stroke="#1d1814" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            ${noseHtml}
+            <path d="M49.5 57 Q55 64 60.5 57 Z" fill="#e07c72" stroke="#241f1a" stroke-width="1.6" stroke-linejoin="round"/>
+          `;
+        }
+
+        if (expr === 'sparkle') {
+          return `
+            <ellipse cx="35" cy="55.5" rx="5.2" ry="3" fill="#ea8a7e" opacity="0.6"/>
+            <ellipse cx="75" cy="55.5" rx="5.2" ry="3" fill="#ea8a7e" opacity="0.6"/>
+            <!-- Golden Star Eyes ★ ★ -->
+            <polygon points="${leftX},43.5 ${leftX + 1.6},47.4 ${leftX + 5.6},47.8 ${leftX + 2.5},50.3 ${leftX + 3.4},54.2 ${leftX},52 ${leftX - 3.4},54.2 ${leftX - 2.5},50.3 ${leftX - 5.6},47.8 ${leftX - 1.6},47.4" fill="#eab326" stroke="#241f1a" stroke-width="1.1"/>
+            <polygon points="${rightX},43.5 ${rightX + 1.6},47.4 ${rightX + 5.6},47.8 ${rightX + 2.5},50.3 ${rightX + 3.4},54.2 ${rightX},52 ${rightX - 3.4},54.2 ${rightX - 2.5},50.3 ${rightX - 5.6},47.8 ${rightX - 1.6},47.4" fill="#eab326" stroke="#241f1a" stroke-width="1.1"/>
+            ${noseHtml}
+            <path d="M49 57.5 Q55 64.5 61 57.5 Z" fill="#e07c72" stroke="#241f1a" stroke-width="1.6" stroke-linejoin="round"/>
+            <text class="buddy-fx-float" x="82" y="27" font-size="13" fill="#d99b18">✦</text>
+          `;
+        }
+
+        if (expr === 'tears_joy') {
+          return `
+            <ellipse cx="35" cy="56" rx="5.4" ry="3.2" fill="#ea8a7e" opacity="0.64"/>
+            <ellipse cx="75" cy="56" rx="5.4" ry="3.2" fill="#ea8a7e" opacity="0.64"/>
+            <!-- Laughing > < eyes -->
+            <path d="M39 46.5 L48 49.5 L39 52.5" stroke="#1d1814" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M71 46.5 L62 49.5 L71 52.5" stroke="#1d1814" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Twin shimmering tears of joy -->
+            <path class="buddy-tear-anim" d="M37 51 C33 56 35 61 38 58 C40 56 39 53 37 51 Z" fill="#63c5ff" stroke="#2986cc" stroke-width="0.9"/>
+            <path class="buddy-tear-anim" d="M73 51 C77 56 75 61 72 58 C70 56 71 53 73 51 Z" fill="#63c5ff" stroke="#2986cc" stroke-width="0.9"/>
+            ${noseHtml}
+            <path d="M49 57.5 Q55 65 61 57.5 Z" fill="#e07c72" stroke="#241f1a" stroke-width="1.6" stroke-linejoin="round"/>
+          `;
+        }
+
+        if (expr === 'smug') {
+          return `
+            <circle cx="${leftX}" cy="${eyeY}" r="3.4" fill="#1d1814"/>
+            <circle cx="${leftX + 1.1}" cy="${eyeY - 1.2}" r="1.2" fill="#ffffff"/>
+            <path d="M61 49.5 Q66 46 71 49.5" stroke="#1d1814" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            ${noseHtml}
+            <path d="M51 58.5 Q56 60.5 61.5 56.5" stroke="#241f1a" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+          `;
+        }
+
+        // Default normal blinking face
+        return `
+          <g class="buddy-eye-group">
+            <circle cx="${leftX}" cy="${eyeY}" r="${isCat ? 3.4 : 3.7}" fill="#1d1814"/>
+            <circle cx="${leftX + 1.2}" cy="${eyeY - 1.3}" r="${isCat ? 1.2 : 1.35}" fill="#ffffff"/>
+            <circle cx="${rightX}" cy="${eyeY}" r="${isCat ? 3.4 : 3.7}" fill="#1d1814"/>
+            <circle cx="${rightX + 1.2}" cy="${eyeY - 1.3}" r="${isCat ? 1.2 : 1.35}" fill="#ffffff"/>
+          </g>
+          ${noseHtml}
+          ${normalMouth}
+        `;
+      }
+
+      const MODE_OUTFITS = {
+        song: {
+          shadow: '#d9c596',
+          catRobe: '#f5e4b8', catTrim: '#c8942a', catSash: '#b5382a', catKnot: '#f0c44d',
+          catCrown: '#e5b33d', catPin: '#c8942a', catDot: '#b5382a',
+          mouseRobe: '#d8b464', mouseLapel: '#fffaf0', mouseTrim: '#2b2215',
+          mouseBelt: '#2b2215', mouseBuckle: '#f0c44d', mouseCap: '#241d15',
+          mouseCapTrim: '#e5b33d', mouseFan: '#fff5d6', mouseFanRib: '#b8861e',
+          glasses: false,
+        },
+        article: {
+          shadow: '#b8d1c2',
+          catRobe: '#cce3d4', catTrim: '#2a6b52', catSash: '#1f5440', catKnot: '#e5c158',
+          catCrown: '#3d8c6d', catPin: '#214536', catDot: '#d4a63a',
+          mouseRobe: '#447962', mouseLapel: '#f3fbf6', mouseTrim: '#214536',
+          mouseBelt: '#1d4032', mouseBuckle: '#d9b44a', mouseCap: '#214536',
+          mouseCapTrim: '#8fd1b5', mouseFan: '#e8f7ee', mouseFanRib: '#2d6e53',
+          glasses: false,
+        },
+        roadmap: {
+          shadow: '#bccdde',
+          catRobe: '#d2e2f0', catTrim: '#355876', catSash: '#27445e', catKnot: '#e5b84b',
+          catCrown: '#5b8ab3', catPin: '#355876', catDot: '#c9932c',
+          mouseRobe: '#4f7494', mouseLapel: '#f4f9fd', mouseTrim: '#d49e2d',
+          mouseBelt: '#2b455c', mouseBuckle: '#e5b84b', mouseCap: '#2d4861',
+          mouseCapTrim: '#e2ae3b', mouseFan: '#eef5fc', mouseFanRib: '#4c7394',
+          glasses: false,
+        },
+        radicals: {
+          shadow: '#cfcfc7',
+          catRobe: '#e3e2db', catTrim: '#A63434', catSash: '#A63434', catKnot: '#262626',
+          catCrown: '#4a4a46', catPin: '#A63434', catDot: '#A63434',
+          mouseRobe: '#6c6c66', mouseLapel: '#fafaf7', mouseTrim: '#A63434',
+          mouseBelt: '#262626', mouseBuckle: '#c44545', mouseCap: '#2e2e2b',
+          mouseCapTrim: '#c94c4c', mouseFan: '#f7f7f2', mouseFanRib: '#A63434',
+          glasses: false,
+        },
+        starred: {
+          shadow: '#c8cbe8',
+          catRobe: '#dfe2fa', catTrim: '#5B5FC7', catSash: '#3d4196', catKnot: '#f2c94c',
+          catCrown: '#7378db', catPin: '#4A4EB5', catDot: '#f2c94c',
+          mouseRobe: '#5f64bd', mouseLapel: '#f5f6ff', mouseTrim: '#f2c94c',
+          mouseBelt: '#2f3266', mouseBuckle: '#f2c94c', mouseCap: '#2f3266',
+          mouseCapTrim: '#a8acf5', mouseFan: '#eef0ff', mouseFanRib: '#5B5FC7',
+          glasses: false,
+        },
+        dev: {
+          shadow: '#d4d4d8',
+          catRobe: '#e4e4e7', catTrim: '#18181b', catSash: '#27272a', catKnot: '#fafafa',
+          catCrown: '#3f3f46', catPin: '#18181b', catDot: '#71717a',
+          mouseRobe: '#3f3f46', mouseLapel: '#ffffff', mouseTrim: '#18181b',
+          mouseBelt: '#18181b', mouseBuckle: '#e4e4e7', mouseCap: '#18181b',
+          mouseCapTrim: '#a1a1aa', mouseFan: '#f4f4f5', mouseFanRib: '#27272a',
+          glasses: true,
+        },
+      };
+
+      function getCurrentModeKey() {
+        const m = (document.body && document.body.getAttribute('data-mode')) || 'song';
+        return MODE_OUTFITS[m] ? m : 'song';
+      }
+
+      function buildMascotSvg(mascot, expr = 'normal') {
+        const face = getFaceSvg(mascot, expr);
+        const pal = MODE_OUTFITS[getCurrentModeKey()] || MODE_OUTFITS.song;
+        const devGlasses = pal.glasses
+          ? `<g stroke="#18181b" stroke-width="1.8" fill="rgba(255,255,255,0.28)">
+               <rect x="36.5" y="43.5" width="14.5" height="10.5" rx="2.5"/>
+               <rect x="59" y="43.5" width="14.5" height="10.5" rx="2.5"/>
+               <line x1="51" y1="48.5" x2="59" y2="48.5"/>
+             </g>`
+          : '';
+
+        if (mascot === 'mouse') {
+          return `
+            <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="55" cy="97" rx="34" ry="7" fill="${pal.shadow}" opacity="0.5"/>
+              <!-- Mode-matched Ancient Chinese Hanfu Robe -->
+              <path d="M25 95 C26 74 37 66 55 66 C73 66 84 74 85 95 Z" fill="${pal.mouseRobe}" stroke="#211d18" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M40 67 L58 84 L70 67" fill="${pal.mouseLapel}" stroke="#211d18" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M43 67 L58 81" stroke="${pal.mouseTrim}" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M31 86 Q55 91 79 86" stroke="${pal.mouseBelt}" stroke-width="4" stroke-linecap="round"/>
+              <rect x="51" y="85" width="8" height="6" rx="2" fill="${pal.mouseBuckle}" stroke="#211d18" stroke-width="1.3"/>
+              <!-- Mode-matched Folding Fan -->
+              <path d="M77 83 L95 72 A18 18 0 0 0 80 58 Z" fill="${pal.mouseFan}" stroke="#211d18" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M77 83 L88 64 M77 83 L92 68" stroke="${pal.mouseFanRib}" stroke-width="1.05" stroke-linecap="round"/>
+              <!-- Round Mouse Ears -->
+              <circle cx="29" cy="34" r="13.5" fill="#e9e2d4" stroke="#211d18" stroke-width="2.5"/>
+              <circle cx="29" cy="34" r="7.5" fill="#f0bfb4" opacity="0.78"/>
+              <circle cx="81" cy="34" r="13.5" fill="#e9e2d4" stroke="#211d18" stroke-width="2.5"/>
+              <circle cx="81" cy="34" r="7.5" fill="#f0bfb4" opacity="0.78"/>
+              <!-- Mode-matched Ancient Scholar Cap -->
+              <path d="M39 30 C41 19 48 16 55 16 C62 16 69 19 71 30 Z" fill="${pal.mouseCap}" stroke="#211d18" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M37 30 Q55 26 73 30" stroke="${pal.mouseCapTrim}" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="55" cy="23.5" r="2.6" fill="${pal.mouseCapTrim}"/>
+              <!-- Chubby Mouse Head -->
+              <ellipse cx="55" cy="52" rx="26.5" ry="22.5" fill="#f5efe2" stroke="#211d18" stroke-width="2.5"/>
+              <ellipse cx="36" cy="56" rx="4.6" ry="2.8" fill="#ea9b8e" opacity="0.45"/>
+              <ellipse cx="74" cy="56" rx="4.6" ry="2.8" fill="#ea9b8e" opacity="0.45"/>
+              ${face}
+              ${devGlasses}
+              <path d="M31 53 L20 51 M31 58 L21 60 M79 53 L90 51 M79 58 L89 60" stroke="#4a4035" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="97" rx="34" ry="7" fill="${pal.shadow}" opacity="0.5"/>
+            <!-- Mode-matched Immortal Daoist Robe -->
+            <path d="M26 95 C26 74 37 66 55 66 C73 66 84 74 84 95 Z" fill="${pal.catRobe}" stroke="#241f1a" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M41 68 L55 83 L69 68" stroke="#241f1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M44 68 L55 80 L66 68" stroke="${pal.catTrim}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+            <path d="M33 86 Q55 91 77 86" stroke="${pal.catSash}" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="55" cy="88.5" r="3" fill="${pal.catKnot}" stroke="#241f1a" stroke-width="1.3"/>
+            <!-- Horsetail Whisk (拂尘) -->
+            <path d="M81 84 L92 60" stroke="#7c5329" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M92 60 C96 51 102 52 99 61 C97 65 92 64 92 60 Z" fill="#fffdf7" stroke="#241f1a" stroke-width="1.7"/>
+            <path d="M94 59 C96 55 98 56 97 59" stroke="#9e9484" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- Cat Ears -->
+            <path d="M30 40 L25 18 L43 29 Z" fill="#fffdf7" stroke="#241f1a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M31 35 L29 24 L39 30 Z" fill="#f0c8ba" opacity="0.72"/>
+            <path d="M80 40 L85 18 L67 29 Z" fill="#fffdf7" stroke="#241f1a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M79 35 L81 24 L71 30 Z" fill="#f0c8ba" opacity="0.72"/>
+            <!-- Mode-matched Daoist Hairpin Crown -->
+            <ellipse cx="55" cy="24" rx="8.5" ry="6" fill="#2c2620"/>
+            <path d="M47 25 Q55 18 63 25 L61 29 Q55 26 49 29 Z" fill="${pal.catCrown}" stroke="#241f1a" stroke-width="1.6"/>
+            <line x1="40" y1="22" x2="70" y2="22" stroke="${pal.catPin}" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="40" cy="22" r="2.1" fill="${pal.catDot}"/>
+            <circle cx="70" cy="22" r="2.1" fill="${pal.catDot}"/>
+            <!-- Round Cat Face -->
+            <ellipse cx="55" cy="51" rx="28" ry="23.5" fill="#fffdf7" stroke="#241f1a" stroke-width="2.5"/>
+            <ellipse cx="36" cy="56" rx="4.6" ry="2.7" fill="#e69a8d" opacity="0.42"/>
+            <ellipse cx="74" cy="56" rx="4.6" ry="2.7" fill="#e69a8d" opacity="0.42"/>
+            ${face}
+            ${devGlasses}
+            <!-- Long White Immortal Eyebrows -->
+            <path d="M49 42.5 C42 37.5 32 38.5 24 43.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M49 42.5 C42 37.5 32 38.5 24 43.5" stroke="#7d7466" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M61 42.5 C68 37.5 78 38.5 86 43.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M61 42.5 C68 37.5 78 38.5 86 43.5" stroke="#7d7466" stroke-width="1.25" stroke-linecap="round"/>
+            <!-- Long White Immortal Beard -->
+            <path d="M47 61 C46 72 49 82 55 86 C61 82 64 72 63 61 Q55 65 47 61 Z" fill="#ffffff" stroke="#787062" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M52 65 Q53 74 55 82 M58 65 Q57 74 55 82" stroke="#b8b0a0" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M29 53 L19 51 M29 57 L20 59 M81 53 L91 51 M81 57 L90 59" stroke="#4a4035" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      const MASCOT_DATA = {
+        cat: {
+          name: '白眉猫仙',
+          greet: [
+            { zh: '贫道白眉猫仙，今日陪你修习汉字！', py: 'Píndào Báiméi Māoxiān, jīnrì péi nǐ xiūxí Hànzì!', vi: 'Bần đạo Bạch Mi Miêu Tiên, hôm nay cùng ngươi tu luyện chữ Hán!' },
+            { zh: '小友来啦？先静心，再落笔！', py: 'Xiǎoyǒu lái la? Xiān jìngxīn, zài luòbǐ!', vi: 'Tiểu hữu tới rồi à? Tĩnh tâm trước rồi hãy hạ bút!' },
+            { zh: '喵哈哈，本仙刚泡好茶，开始练字吧！', py: 'Miāo hāhā, běn xiān gāng pào hǎo chá, kāishǐ liànzì ba!', vi: 'Meo haha, bổn tiên vừa pha xong trà, bắt đầu luyện chữ nào!' },
+            { zh: '笔墨纸砚已备齐，小友请赐教！', py: 'Bǐ mò zhǐ yàn yǐ bèi qí, xiǎoyǒu qǐng cìjiào!', vi: 'Bút mực giấy nghiên đã đủ cả, mời tiểu hữu ra chiêu!' },
+            { zh: '今日灵气不错，定能连破数关！', py: 'Jīnrì língqì búcuò, dìng néng lián pò shù guān!', vi: 'Hôm nay linh khí rất tốt, nhất định vượt liền mấy ải!' },
+          ],
+          tease: [
+            { zh: '哎呀小友，手抖得像在画符呀！', py: 'Āiyā xiǎoyǒu, shǒu dǒu de xiàng zài huà fú ya!', vi: 'Ối tiểu hữu ơi, tay run như đang vẽ bùa thế kia!' },
+            { zh: '喵？这笔画是去游山玩水了吗？', py: 'Miāo? Zhè bǐhuà shì qù yóushān-wánshuǐ le ma?', vi: 'Meo? Nét chữ này đi du sơn ngoạn thủy mất rồi à?' },
+            { zh: '心静自然稳，深呼吸再来一笔！', py: 'Xīn jìng zìrán wěn, shēnhūxī zài lái yī bǐ!', vi: 'Tâm tĩnh tay tự vững, hít sâu rồi viết lại một nét nào!' },
+            { zh: '再错下去，本仙的白胡子都要气翘了！', py: 'Zài cuò xiàqù, běn xiān de báihúzi dōu yào qì qiào le!', vi: 'Sai nữa là râu trắng của bổn tiên dựng ngược lên vì tức đấy!' },
+            { zh: '别急别急，慢工出细活嘛！', py: 'Bié jí bié jí, màngōng chū xìhuó ma!', vi: 'Đừng vội đừng vội, chậm mà chắc mới đẹp chứ!' },
+            { zh: '哈哈，这字写得很有仙气……就是不太对！', py: 'Hāhā, zhè zì xiě de hěn yǒu xiānqì... jiùshì bú tài duì!', vi: 'Haha, chữ này viết rất có tiên khí... mỗi tội chưa đúng lắm!' },
+            { zh: '小友莫慌，先看看笔顺再出手！', py: 'Xiǎoyǒu mò huāng, xiān kànkan bǐshùn zài chūshǒu!', vi: 'Tiểu hữu chớ hoảng, ngó qua thứ tự nét rồi hãy ra tay!' },
+            { zh: '差一点点啦，集中灵力再来一次！', py: 'Chà yīdiǎndiǎn la, jízhōng línglì zài lái yī cì!', vi: 'Thiếu xíu nữa thôi, tập trung linh lực thử lại lần nữa nào!' },
+            { zh: '喵呜，是不是昨晚熬夜修仙没睡好？', py: 'Miāowū, shì búshì zuówǎn áoyè xiūxiān méi shuì hǎo?', vi: 'Meo ư, có phải tối qua thức khuya tu tiên nên thiếu ngủ không?' },
+            { zh: '这笔拐弯太猛，差点甩出纸外啦！', py: 'Zhè bǐ guǎiwān tài měng, chàdiǎn shuǎi chū zhǐ wài la!', vi: 'Nét này bẻ cua gắt quá, suýt văng ra ngoài tờ giấy rồi!' },
+            { zh: '不怕错，错了十次就成大师了！', py: 'Bú pà cuò, cuò le shí cì jiù chéng dàshī le!', vi: 'Đừng sợ sai, sai chục lần là thành đại sư ngay!' },
+            { zh: '喝口乌龙茶压压惊，下一笔必中！', py: 'Hē kǒu wūlóngchá yāyājīng, xià yī bǐ bì zhòng!', vi: 'Làm ngụm trà ô long cho bình tĩnh, nét sau chắc chắn trúng!' },
+            { zh: '稳住小友，本仙相信你下一秒就开窍！', py: 'Wěnzhù xiǎoyǒu, běn xiān xiāngxìn nǐ xià yī miǎo jiù kāiqiào!', vi: 'Giữ vững nhé tiểu hữu, bổn tiên tin giây sau ngươi sẽ khai sáng!' },
+            { zh: '哎哟，差点把本仙的茶杯震翻了！', py: 'Āiyō, chàdiǎn bǎ běn xiān de chábēi zhèn fān le!', vi: 'Ối giời, suýt làm đổ chén trà của bổn tiên rồi!' },
+            { zh: '这字有点调皮，咱们慢慢驯服它！', py: 'Zhè zì yǒudiǎn tiáopí, zánmen mànmàn xùnfú tā!', vi: 'Chữ này hơi nghịch ngợm, ta cứ từ từ thu phục nó!' },
+          ],
+          praise: [
+            { zh: '妙哉妙哉！小友悟性真高！', py: 'Miàozāi miàozāi! Xiǎoyǒu wùxìng zhēn gāo!', vi: 'Tuyệt diệu! Ngộ tính của tiểu hữu cao thật đấy!' },
+            { zh: '漂亮！这一手行云流水啊！', py: 'Piàoliang! Zhè yīshǒu xíngyún-liúshuǐ a!', vi: 'Đẹp quá! Đường bút trôi chảy như mây trôi nước chảy!' },
+            { zh: '好极了！离飞升又近了一步！', py: 'Hǎo jíle! Lí fēishēng yòu jìn le yī bù!', vi: 'Tuyệt đỉnh! Lại gần ngày phi thăng thêm một bước rồi!' },
+            { zh: '喵哈哈，本仙果然没看错人！', py: 'Miāo hāhā, běn xiān guǒrán méi kàncuò rén!', vi: 'Meo haha, bổn tiên quả nhiên không nhìn nhầm người!' },
+            { zh: '稳如泰山，笔笔精准！', py: 'Wěn rú Tàishān, bǐbǐ jīngzhǔn!', vi: 'Vững như núi Thái Sơn, nét nào chuẩn nét đó!' },
+            { zh: '太厉害了，连本仙都感动得落泪了！', py: 'Tài lìhai le, lián běn xiān dōu gǎndòng de luòlèi le!', vi: 'Đỉnh quá đi mất, đến bổn tiên cũng cảm động rưng rưng nước mắt!' },
+            { zh: '这手字写得真有大家风范！', py: 'Zhè shǒu zì xiě de zhēn yǒu dàjiā fēngfàn!', vi: 'Nét chữ này viết thật có phong thái bậc đại gia!' },
+            { zh: '修为大涨！继续保持这股气势！', py: 'Xiūwéi dà zhǎng! Jìxù bǎochí zhè gǔ qìshì!', vi: 'Tu vi tăng vọt! Giữ nguyên khí thế này nhé!' },
+            { zh: '干净利落，赏你一朵小红花！', py: 'Gānjìng lìluo, shǎng nǐ yī duǒ xiǎohónghuā!', vi: 'Gọn gàng dứt khoát, thưởng ngươi một bông hoa đỏ!' },
+            { zh: '厉害厉害，简直是天选练字人！', py: 'Lìhai lìhai, jiǎnzhí shì tiānxuǎn liànzìrén!', vi: 'Quá đỉnh, đúng chuẩn người được trời chọn để luyện chữ!' },
+            { zh: '好字！本仙捋着胡子表示很满意！', py: 'Hǎo zì! Běn xiān lǚzhe húzi biǎoshì hěn mǎnyì!', vi: 'Chữ đẹp! Bổn tiên vuốt râu tỏ vẻ cực kỳ hài lòng!' },
+            { zh: '一气呵成，帅呆了小友！', py: 'Yīqì-hēchéng, shuàidāi le xiǎoyǒu!', vi: 'Viết liền một mạch, ngầu đét luôn tiểu hữu ơi!' },
+            { zh: '功力深厚，汉语界未来可期！', py: 'Gōnglì shēnhòu, Hànyǔ jiè wèilái kěqī!', vi: 'Công lực thâm hậu, tương lai giới Hán ngữ rất đáng mong chờ!' },
+            { zh: '完美收官！本仙给你点个大大的赞！', py: 'Wánměi shōuguān! Běn xiān gěi nǐ diǎn ge dàdà de zàn!', vi: 'Kết thúc hoàn mỹ! Bổn tiên thả cho ngươi một like to đùng!' },
+            { zh: '如此神速，今天必上大分！', py: 'Rúcǐ shénsù, jīntiān bì shàng dàfēn!', vi: 'Thần tốc thế này, hôm nay chắc chắn lên điểm ầm ầm!' },
+          ],
+          pet: [
+            { zh: '别摸本仙的胡子，会掉灵气的！', py: 'Bié mō běn xiān de húzi, huì diào língqì de!', vi: 'Đừng vuốt râu bổn tiên, rơi mất linh khí bây giờ!' },
+            { zh: '喵～摸头可以，记得好好练字哦！', py: 'Miāo~ Mōtóu kěyǐ, jìde hǎohǎo liànzì o!', vi: 'Meo~ Xoa đầu thì được, nhớ chăm chỉ luyện chữ đấy!' },
+            { zh: '本仙正在打坐，顺便监督你！', py: 'Běn xiān zhèngzài dǎzuò, shùnbiàn jiāndū nǐ!', vi: 'Bổn tiên đang ngồi thiền, tiện thể giám sát ngươi luôn!' },
+            { zh: '累了就歇会儿，喝杯茶再战！', py: 'Lèi le jiù xiē huìr, hē bēi chá zài zhàn!', vi: 'Mệt thì nghỉ lát, làm chén trà rồi chiến tiếp!' },
+            { zh: '每天练十个字，今年肯定过关！', py: 'Měitiān liàn shí ge zì, jīnnián kěndìng guòguān!', vi: 'Mỗi ngày luyện mười chữ, năm nay chắc chắn qua ải!' },
+            { zh: '小友，你点我这么勤快，是想偷懒吗？', py: 'Xiǎoyǒu, nǐ diǎn wǒ zhème qínkuài, shì xiǎng tōulǎn ma?', vi: 'Tiểu hữu bấm ta chăm thế, định lười học đúng không?' },
+            { zh: '喵呜，今天也要元气满满哦！', py: 'Miāowū, jīntiān yě yào yuánqì mǎnmǎn o!', vi: 'Meo ư, hôm nay cũng phải tràn đầy năng lượng nhé!' },
+            { zh: '本仙掐指一算，你今天必成学霸！', py: 'Běn xiān qiāzhǐ yī suàn, nǐ jīntiān bì chéng xuébà!', vi: 'Bổn tiên bấm đốt ngón tay tính rồi, hôm nay ngươi chắc chắn thành học bá!' },
+          ],
+        },
+        mouse: {
+          name: '鼠道友',
+          greet: [
+            { zh: '道友有礼了！在下鼠道友，一起上分吧！', py: 'Dàoyǒu yǒulǐ le! Zàixià Shǔ Dàoyǒu, yīqǐ shàngfēn ba!', vi: 'Đạo hữu đa lễ! Tại hạ Thử Đạo Hữu, cùng nhau leo điểm nào!' },
+            { zh: '吱吱！道友今天气色极佳，开练开练！', py: 'Zhīzhī! Dàoyǒu jīntiān qìsè jíjiā, kāiliàn kāiliàn!', vi: 'Chít chít! Hôm nay khí sắc đạo hữu cực tốt, mở bát luyện thôi!' },
+            { zh: '扇子一摇，汉字全会！道友请！', py: 'Shànzi yī yáo, Hànzì quán huì! Dàoyǒu qǐng!', vi: 'Quạt phe phẩy một cái, chữ Hán thuộc làu! Mời đạo hữu!' },
+            { zh: '同门相见，今天咱们多拿下几个词！', py: 'Tóngmén xiāngjiàn, jīntiān zánmen duō náxià jǐ ge cí!', vi: 'Đồng môn tương ngộ, hôm nay ta hốt thêm thật nhiều từ mới nhé!' },
+            { zh: '在下已备好瓜子，坐看道友大显身手！', py: 'Zàixià yǐ bèi hǎo guāzǐ, zuò kàn dàoyǒu dàxiǎn-shēnshǒu!', vi: 'Tại hạ đã chuẩn bị sẵn hạt dưa, ngồi xem đạo hữu trổ tài!' },
+          ],
+          tease: [
+            { zh: '道友，手滑了吗？这笔飞太远啦！', py: 'Dàoyǒu, shǒu huá le ma? Zhè bǐ fēi tài yuǎn la!', vi: 'Đạo hữu trượt tay à? Nét này bay hơi xa rồi đấy!' },
+            { zh: '吱呀！这字是不是跟你有仇呀？', py: 'Zhīyā! Zhè zì shì búshì gēn nǐ yǒu chóu ya?', vi: 'Chít chít! Chữ này có thù với đạo hữu hay sao thế?' },
+            { zh: '哈哈道友别急，我在旁边给你扇风冷静一下！', py: 'Hāhā dàoyǒu bié jí, wǒ zài pángbiān gěi nǐ shānfēng lěngjìng yīxià!', vi: 'Haha đạo hữu bình tĩnh, để tại hạ quạt mát bên cạnh cho hạ hỏa!' },
+            { zh: '差点就对了！就差那么一丢丢！', py: 'Chàdiǎn jiù duì le! Jiù chà nàme yī diūdiū!', vi: 'Suýt thì đúng rồi! Chỉ thiếu đúng một xíu xiu thôi!' },
+            { zh: '道友莫慌，这招没中咱们换个姿势再来！', py: 'Dàoyǒu mò huāng, zhè zhāo méi zhòng zánmen huàn ge zīshì zài lái!', vi: 'Đạo hữu chớ hoảng, chiêu này trượt ta đổi thế đánh lại!' },
+            { zh: '再错一次，我的瓜子都要吓掉了！', py: 'Zài cuò yī cì, wǒ de guāzǐ dōu yào xià diào le!', vi: 'Sai thêm phát nữa là rơi hết hạt dưa của tại hạ luôn đấy!' },
+            { zh: '哎哟喂，这笔法颇有抽象大师之风！', py: 'Āiyō wèi, zhè bǐfǎ pō yǒu chōuxiàng dàshī zhī fēng!', vi: 'Ối giời ơi, bút pháp này đậm chất đại sư trường phái trừu tượng!' },
+            { zh: '稳住稳住！看清字形再出招！', py: 'Wěnzhù wěnzhù! Kànqīng zìxíng zài chūzhāo!', vi: 'Bình tĩnh bình tĩnh! Nhìn rõ mặt chữ rồi hãy ra chiêu!' },
+            { zh: '道友，你的键盘和鼠标是不是在闹脾气？', py: 'Dàoyǒu, nǐ de jiànpán hé shǔbiāo shì búshì zài nào píqi?', vi: 'Đạo hữu ơi, bàn phím với chuột đang dỗi bạn à?' },
+            { zh: '小失误不算啥，英雄都是从手滑开始的！', py: 'Xiǎo shīwù bú suàn shá, yīngxióng dōu shì cóng shǒuhuá kāishǐ de!', vi: 'Lỗi nhỏ không sao, anh hùng nào chẳng bắt đầu từ trượt tay!' },
+            { zh: '吱吱，要不要偷瞄一下提示呀？', py: 'Zhīzhī, yào búyào tōumiáo yīxià tíshì ya?', vi: 'Chít chít, có muốn liếc trộm gợi ý một tẹo không?' },
+            { zh: '慢一点，慢一点，咱们不赶时间！', py: 'Màn yīdiǎn, màn yīdiǎn, zánmen bù gǎn shíjiān!', vi: 'Chậm chút thôi, chậm chút thôi, ta không vội đâu!' },
+            { zh: '道友加油，把这只拦路虎拿下！', py: 'Dàoyǒu jiāyóu, bǎ zhè zhī lánlùhǔ náxià!', vi: 'Cố lên đạo hữu, hạ gục con hổ chắn đường này đi!' },
+            { zh: '哈哈，这叫战略性试探，下一次必过！', py: 'Hāhā, zhè jiào zhànlüèxìng shìtàn, xià yī cì bì guò!', vi: 'Haha, đây gọi là thăm dò chiến lược, lần tới chắc chắn qua!' },
+            { zh: '别气馁，吃颗精神瓜子继续冲！', py: 'Bié qìněi, chī kē jīngshén guāzǐ jìxù chōng!', vi: 'Đừng nản, ăn hạt dưa tinh thần rồi xông lên tiếp nào!' },
+          ],
+          praise: [
+            { zh: '厉害了道友！这波操作满分！', py: 'Lìhai le dàoyǒu! Zhè bō cāozuò mǎnfēn!', vi: 'Đỉnh quá đạo hữu ơi! Pha xử lý này 10 điểm!' },
+            { zh: '绝了绝了！道友真乃神人也！', py: 'Jué le jué le! Dàoyǒu zhēn nǎi shénrén yě!', vi: 'Đỉnh của chóp! Đạo hữu đúng là thần nhân!' },
+            { zh: '吱吱！这速度，我扇子都跟不上了！', py: 'Zhīzhī! Zhè sùdù, wǒ shànzi dōu gēn bú shàng le!', vi: 'Chít chít! Tốc độ này quạt của tại hạ theo không kịp luôn!' },
+            { zh: '太丝滑了！道友今天手感火热！', py: 'Tài sīhuá le! Dàoyǒu jīntiān shǒugǎn huǒrè!', vi: 'Mượt quá trời! Hôm nay tay đạo hữu đang cực kỳ vào form!' },
+            { zh: '佩服佩服！在下感动得热泪盈眶！', py: 'Pèifú pèifú! Zàixià gǎndòng de rèlèi-yíngkuàng!', vi: 'Bái phục bái phục! Tại hạ cảm động rưng rưng nước mắt!' },
+            { zh: '牛啊道友！这都能一遍过！', py: 'Niú a dàoyǒu! Zhè dōu néng yībiàn guò!', vi: 'Đỉnh ghê đạo hữu! Từ này mà cũng qua một phát ăn ngay!' },
+            { zh: '稳稳拿下！离高分越来越近啦！', py: 'Wěnwěn náxià! Lí gāofēn yuèláiyuè jìn la!', vi: 'Chốt đơn gọn gàng! Càng ngày càng gần điểm cao rồi!' },
+            { zh: '好一个妙笔生花，在下佩服！', py: 'Hǎo yī ge miàobǐ-shēnghuā, zàixià pèifú!', vi: 'Đúng là diệu bút sinh hoa, tại hạ bái phục!' },
+            { zh: '连击不断，道友今天无敌啦！', py: 'Liánjī búduàn, dàoyǒu jīntiān wúdí la!', vi: 'Combo liên tù tì, hôm nay đạo hữu vô đối rồi!' },
+            { zh: '太帅了！给你疯狂打call！', py: 'Tài shuài le! Gěi nǐ fēngkuáng dǎ call!', vi: 'Quá ngầu! Cổ vũ nhiệt tình cho đạo hữu luôn!' },
+            { zh: '这波细节拉满，必须加鸡腿！', py: 'Zhè bō xìjié lāmǎn, bìxū jiā jītuǐ!', vi: 'Pha này chuẩn từng milimet, phải thưởng thêm đùi gà!' },
+            { zh: '高！实在是高！继续冲刺！', py: 'Gāo! Shízài shì gāo! Jìxù chōngcì!', vi: 'Cao thủ! Quá cao thủ! Tăng tốc tiếp nào!' },
+            { zh: '道友这记忆力，简直过目不忘！', py: 'Dàoyǒu zhè jìyìlì, jiǎnzhí guòmù-búwàng!', vi: 'Trí nhớ của đạo hữu đúng chuẩn nhìn qua là nhớ mãi!' },
+            { zh: '优雅，太优雅了！满分通过！', py: 'Yōuyǎ, tài yōuyǎ le! Mǎnfēn tōngguò!', vi: 'Thanh lịch, quá thanh lịch! Qua ải điểm tuyệt đối!' },
+            { zh: '吱哈哈，照这样下去很快就能登顶榜首！', py: 'Zhī hāhā, zhào zhèyàng xiàqù hěn kuài jiù néng dēngdǐng bǎngshǒu!', vi: 'Chít haha, cứ đà này chẳng mấy chốc đứng top 1 bảng xếp hạng!' },
+          ],
+          pet: [
+            { zh: '吱吱！道友戳我干嘛，痒痒的！', py: 'Zhīzhī! Dàoyǒu chuō wǒ gànmá, yǎngyǎng de!', vi: 'Chít chít! Đạo hữu chọc tại hạ làm gì, nhột quá!' },
+            { zh: '别光顾着逗我，快去多学两个词！', py: 'Bié guānggùzhe dòu wǒ, kuài qù duō xué liǎng ge cí!', vi: 'Đừng mải trêu tại hạ nữa, mau đi học thêm vài từ đi!' },
+            { zh: '这身古装帅不帅？特地为你穿的！', py: 'Zhè shēn gǔzhuāng shuài bú shuài? Tèdì wèi nǐ chuān de!', vi: 'Bộ cổ trang này đẹp không? Mặc riêng cho đạo hữu ngắm đấy!' },
+            { zh: '累了就听听歌，咱们劳逸结合！', py: 'Lèi le jiù tīngting gē, zánmen láoyì-jiéhé!', vi: 'Mệt thì nghe chút nhạc, học đi đôi với nghỉ ngơi!' },
+            { zh: '道友，要不要比比今天谁记得多？', py: 'Dàoyǒu, yào búyào bǐbi jīntiān shéi jìde duō?', vi: 'Đạo hữu có muốn thi xem hôm nay ai nhớ nhiều từ hơn không?' },
+            { zh: '我藏了一兜瓜子，练完分你一半！', py: 'Wǒ cáng le yī dōu guāzǐ, liànwán fēn nǐ yībàn!', vi: 'Tại hạ giấu một túi hạt dưa, luyện xong chia đạo hữu một nửa!' },
+            { zh: '有鼠道友陪着，背单词绝不无聊！', py: 'Yǒu Shǔ Dàoyǒu péizhe, bèi dāncí juébù wúliáo!', vi: 'Có Thử Đạo Hữu đồng hành, học từ vựng không bao giờ chán!' },
+            { zh: '今日宜练字，宜上分，忌摸鱼！', py: 'Jīnrì yí liànzì, yí shàngfēn, jì mōyú!', vi: 'Hôm nay hợp luyện chữ, hợp leo điểm, kỵ lười biếng!' },
+          ],
+        },
+      };
+
+      const dock = document.getElementById('study-buddy-dock');
+      const ytDock = document.getElementById('yt-dock');
+      const bubble = document.getElementById('buddy-bubble');
+      const msgZh = document.getElementById('buddy-msg-zh');
+      const msgPy = document.getElementById('buddy-msg-py');
+      const msgVi = document.getElementById('buddy-msg-vi');
+      const avatarCard = document.getElementById('buddy-avatar-card');
+      const svgWrap = document.getElementById('buddy-svg-wrap');
+      const nameplate = document.getElementById('buddy-nameplate');
+      const btnToggle = document.getElementById('btn-toggle-buddy');
+      const btnSwitch = document.getElementById('btn-buddy-switch');
+      const btnVoice = document.getElementById('btn-buddy-voice');
+
+      let cfg = { enabled: false, mascot: 'cat', voice: true };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cfg.enabled = Boolean(parsed.enabled);
+          cfg.mascot = parsed.mascot === 'mouse' ? 'mouse' : 'cat';
+          cfg.voice = parsed.voice !== false;
+        }
+      } catch (_) {}
+
+      let currentExpr = 'normal';
+      let mistakeStreak = 0;
+      let mistakeTarget = Math.random() < 0.5 ? 2 : 3;
+      let correctStreak = 0;
+      let praiseTarget = Math.random() < 0.5 ? 2 : 3;
+      let totalCorrectRun = 0;
+      let lastLineMap = Object.create(null);
+      let bubbleTimer = null;
+      let exprResetTimer = null;
+      let reactTimer = null;
+      let lastBubbleAt = 0;
+
+      function saveCfg() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+      }
+
+      function hasAccess() {
+        return Boolean(window.MoyunAccount && window.MoyunAccount.isProOrAdmin && window.MoyunAccount.isProOrAdmin());
+      }
+
+      function isActive() {
+        return cfg.enabled && hasAccess();
+      }
+
+      const btnMobileMin = document.getElementById('btn-buddy-mobile-min');
+      let mobileMinimized = false;
+
+      function syncMobileLayout() {
+        if (!dock) return;
+        const isMob = window.innerWidth <= 768;
+        const screenMap = document.getElementById('screen-map');
+        const screenPractice = document.getElementById('screen-practice');
+        const onMap = Boolean(isMob && screenMap && !screenMap.classList.contains('hidden'));
+        const onPractice = Boolean(isMob && screenPractice && !screenPractice.classList.contains('hidden'));
+        dock.classList.toggle('mobile-above-bar', onMap);
+        dock.classList.toggle('mobile-practice-compact', onPractice);
+        dock.classList.toggle('mobile-minimized', Boolean(isMob && mobileMinimized));
+        if (btnMobileMin) {
+          btnMobileMin.textContent = mobileMinimized ? '+' : '−';
+          btnMobileMin.title = mobileMinimized ? 'Mở rộng linh vật' : 'Thu gọn linh vật';
+        }
+      }
+
+      if (btnMobileMin) {
+        btnMobileMin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mobileMinimized = !mobileMinimized;
+          if (mobileMinimized) hideBubble();
+          syncMobileLayout();
+        });
+      }
+
+      // Observe screen switches on mobile to keep mascot clear of sticky bars & writing boxes
+      const appShellEl = document.querySelector('.app-shell');
+      if (appShellEl && typeof MutationObserver !== 'undefined') {
+        const screenObs = new MutationObserver(() => requestAnimationFrame(syncMobileLayout));
+        screenObs.observe(appShellEl, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      }
+
+      function syncDockOffset() {
+        if (!dock) return;
+        syncMobileLayout();
+        if (ytDock && !ytDock.classList.contains('hidden')) {
+          const h = ytDock.getBoundingClientRect().height || 0;
+          dock.style.bottom = `${Math.round(h + 24)}px`;
+        } else {
+          dock.style.bottom = '';
+        }
+      }
+
+      if (ytDock && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => requestAnimationFrame(syncDockOffset));
+        obs.observe(ytDock, { attributes: true, attributeFilter: ['class', 'style'] });
+      }
+      window.addEventListener('resize', syncDockOffset, { passive: true });
+
+      function pickLine(category) {
+        const m = MASCOT_DATA[cfg.mascot] || MASCOT_DATA.cat;
+        const pool = m[category] || m.pet;
+        if (!pool || !pool.length) return null;
+        const key = `${cfg.mascot}:${category}`;
+        const lastIdx = lastLineMap[key];
+        let idx = Math.floor(Math.random() * pool.length);
+        if (pool.length > 1 && idx === lastIdx) {
+          idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+        }
+        lastLineMap[key] = idx;
+        return pool[idx];
+      }
+
+      function renderMascot(expr = currentExpr) {
+        currentExpr = expr || 'normal';
+        const m = MASCOT_DATA[cfg.mascot] || MASCOT_DATA.cat;
+        if (svgWrap) svgWrap.innerHTML = buildMascotSvg(cfg.mascot, currentExpr);
+        if (nameplate) nameplate.textContent = m.name;
+        if (btnVoice) {
+          btnVoice.classList.toggle('muted', !cfg.voice);
+          btnVoice.title = cfg.voice ? 'Tắt đọc phát âm từ' : 'Bật đọc phát âm từ';
+          btnVoice.innerHTML = cfg.voice
+            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>'
+            : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+        }
+      }
+
+      function setExpression(expr, resetAfterMs = 5200) {
+        clearTimeout(exprResetTimer);
+        renderMascot(expr);
+        if (expr !== 'normal' && resetAfterMs > 0) {
+          exprResetTimer = setTimeout(() => {
+            renderMascot('normal');
+          }, resetAfterMs);
+        }
+      }
+
+      function syncAccess() {
+        const active = isActive();
+        if (dock) dock.classList.toggle('hidden', !active);
+        if (btnToggle) {
+          btnToggle.classList.toggle('buddy-on', active);
+          btnToggle.setAttribute('aria-pressed', String(active));
+        }
+        if (active) {
+          renderMascot('normal');
+          syncDockOffset();
+        }
+      }
+
+      function triggerReactionAnim(kind) {
+        if (!dock) return;
+        clearTimeout(reactTimer);
+        dock.classList.remove('react-praise', 'react-tease', 'react-sleepy');
+        void dock.offsetWidth;
+        if (kind === 'sleepy') dock.classList.add('react-sleepy');
+        else if (kind === 'tease') dock.classList.add('react-tease');
+        else dock.classList.add('react-praise');
+        reactTimer = setTimeout(() => {
+          dock.classList.remove('react-praise', 'react-tease', 'react-sleepy');
+        }, kind === 'sleepy' ? 2800 : 620);
+      }
+
+      function hideBubble() {
+        clearTimeout(bubbleTimer);
+        if (bubble) bubble.classList.remove('open');
+      }
+
+      let sfxCtx = null;
+      function getSfxCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!sfxCtx) sfxCtx = new AC();
+        if (sfxCtx.state === 'suspended') {
+          try { sfxCtx.resume(); } catch (_) {}
+        }
+        return sfxCtx;
+      }
+
+      function playTone(ctx, type, f0, f1, delay, dur, peakGain) {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f0, now);
+        if (f1 !== f0) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), now + dur);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.025, dur * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function playExprSfx(expr) {
+        if (!cfg.voice || !isActive()) return;
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        try {
+          switch (expr) {
+            case 'happy':
+              // Soft cheerful 2-note chime
+              playTone(ctx, 'sine', 659, 659, 0, 0.12, 0.05);
+              playTone(ctx, 'sine', 880, 900, 0.085, 0.16, 0.055);
+              break;
+            case 'sparkle':
+              // Delicate 3-note fairy twinkle
+              playTone(ctx, 'sine', 880, 880, 0, 0.11, 0.042);
+              playTone(ctx, 'sine', 1108, 1108, 0.07, 0.12, 0.046);
+              playTone(ctx, 'sine', 1318, 1340, 0.14, 0.18, 0.048);
+              break;
+            case 'tears_joy':
+              // Warm shimmering emotional swell
+              playTone(ctx, 'triangle', 587, 587, 0, 0.16, 0.045);
+              playTone(ctx, 'sine', 740, 740, 0.08, 0.18, 0.048);
+              playTone(ctx, 'sine', 1174, 1185, 0.16, 0.24, 0.05);
+              break;
+            case 'sad':
+              // Gentle descending soft sigh
+              playTone(ctx, 'triangle', 494, 415, 0, 0.16, 0.048);
+              playTone(ctx, 'sine', 392, 311, 0.12, 0.24, 0.044);
+              break;
+            case 'angry':
+              // Comical tiny grumpy double-bonk
+              playTone(ctx, 'triangle', 235, 175, 0, 0.09, 0.062);
+              playTone(ctx, 'triangle', 205, 145, 0.1, 0.11, 0.062);
+              break;
+            case 'confused':
+              // Playful upward "huh?!" pitch slide
+              playTone(ctx, 'sine', 370, 620, 0, 0.19, 0.052);
+              break;
+            case 'sleepy':
+              // Soft dreamy yawn hum
+              playTone(ctx, 'sine', 420, 290, 0, 0.34, 0.042);
+              break;
+            case 'smug':
+              // Cheeky playful chirp
+              playTone(ctx, 'sine', 520, 640, 0, 0.09, 0.048);
+              playTone(ctx, 'sine', 640, 740, 0.08, 0.11, 0.048);
+              break;
+            default:
+              break;
+          }
+        } catch (_) {}
+      }
+
+      function speakWordOnly(wordText) {
+        if (!cfg.voice || !wordText || !isActive()) return;
+        if (typeof window.__moyunSpeak === 'function') {
+          window.__moyunSpeak(wordText, null, { silentFail: true });
+        }
+      }
+
+      function showLine(line, mood = 'praise', opts = {}) {
+        if (!isActive() || !line || !bubble) return;
+        const now = Date.now();
+        if (!opts.bypassCooldown && now - lastBubbleAt < 1100) return;
+        lastBubbleAt = now;
+
+        if (msgZh) msgZh.textContent = line.zh || '';
+        if (msgPy) msgPy.textContent = line.py || '';
+        if (msgVi) msgVi.textContent = line.vi || '';
+
+        bubble.classList.remove('mood-tease', 'mood-praise', 'mood-word', 'anim-pop', 'anim-wobble');
+        if (mood === 'tease') bubble.classList.add('mood-tease');
+        else if (mood === 'word') bubble.classList.add('mood-word');
+        else bubble.classList.add('mood-praise');
+        void bubble.offsetWidth;
+        bubble.classList.add('open', mood === 'tease' ? 'anim-wobble' : 'anim-pop');
+
+        const expr = opts.expr || (mood === 'tease' ? 'confused' : 'happy');
+        setExpression(expr, opts.durationMs || 5600);
+        triggerReactionAnim(expr === 'sleepy' ? 'sleepy' : mood === 'tease' ? 'tease' : 'praise');
+
+        // Voice is ONLY played for single-word pronunciation lookups; expression SFX plays softly for emotions
+        if (opts.speakWord) {
+          speakWordOnly(opts.speakWord);
+        } else if (opts.sfx !== false) {
+          playExprSfx(expr);
+        }
+
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => {
+          bubble.classList.remove('open', 'anim-pop', 'anim-wobble');
+        }, opts.durationMs || 5800);
+      }
+
+      function toggleEnabled(forceState) {
+        if (!hasAccess()) {
+          if (window.MoyunAccount && window.MoyunAccount.openUpgradeModal) {
+            window.MoyunAccount.openUpgradeModal('Linh vật đồng hành (灵宠 · 白眉猫仙 & 鼠道友) chỉ dành cho tài khoản PRO & ADMIN.');
+          }
+          return;
+        }
+        cfg.enabled = typeof forceState === 'boolean' ? forceState : !cfg.enabled;
+        saveCfg();
+        syncAccess();
+        if (cfg.enabled) {
+          const line = pickLine('greet');
+          showLine(line, 'praise', { bypassCooldown: true, expr: 'happy', durationMs: 5200 });
+        } else {
+          hideBubble();
+        }
+      }
+
+      function switchMascot() {
+        if (!isActive()) return;
+        cfg.mascot = cfg.mascot === 'cat' ? 'mouse' : 'cat';
+        saveCfg();
+        renderMascot('happy');
+        const line = pickLine('greet');
+        showLine(line, 'praise', { bypassCooldown: true, expr: 'happy', durationMs: 5000 });
+      }
+
+      function toggleVoice() {
+        cfg.voice = !cfg.voice;
+        saveCfg();
+        renderMascot(currentExpr);
+      }
+
+      const NEGATIVE_EXPRS = ['sad', 'angry', 'confused', 'sleepy'];
+      function onMistake() {
+        if (!isActive()) return;
+        correctStreak = 0;
+        totalCorrectRun = 0;
+        mistakeStreak += 1;
+        if (mistakeStreak >= mistakeTarget) {
+          mistakeStreak = 0;
+          mistakeTarget = Math.random() < 0.5 ? 2 : 3;
+          const expr = NEGATIVE_EXPRS[Math.floor(Math.random() * NEGATIVE_EXPRS.length)];
+          const line = pickLine('tease');
+          showLine(line, 'tease', { expr, durationMs: 6000 });
+        }
+      }
+
+      function onWordCorrect() {
+        if (!isActive()) return;
+        mistakeStreak = 0;
+        totalCorrectRun += 1;
+        // Praise EVERY correct word! Higher chance of tears of joy on long streaks (>= 4)
+        let expr = 'happy';
+        if (totalCorrectRun >= 4 && Math.random() < 0.55) {
+          expr = 'tears_joy';
+        } else {
+          const roll = Math.random();
+          expr = roll < 0.45 ? 'happy' : roll < 0.80 ? 'sparkle' : 'tears_joy';
+        }
+        const line = pickLine('praise');
+        showLine(line, 'praise', { bypassCooldown: true, expr, durationMs: 5400 });
+      }
+
+      // Live Mode-Adaptive Outfit Observer (switches mascot outfit automatically with body[data-mode])
+      let lastRenderedMode = getCurrentModeKey();
+      let outfitTimer = null;
+      if (document.body && typeof MutationObserver !== 'undefined') {
+        const modeObs = new MutationObserver(() => {
+          const nextMode = getCurrentModeKey();
+          if (nextMode === lastRenderedMode) return;
+          lastRenderedMode = nextMode;
+          if (!isActive()) return;
+          renderMascot(currentExpr);
+          if (dock) {
+            clearTimeout(outfitTimer);
+            dock.classList.remove('react-outfit');
+            void dock.offsetWidth;
+            dock.classList.add('react-outfit');
+            outfitTimer = setTimeout(() => dock.classList.remove('react-outfit'), 500);
+          }
+        });
+        modeObs.observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+      }
+
+      function onWordLookup(word, pinyin, vi) {
+        if (!isActive() || !word) return;
+        const cleanVi = String(vi || '').trim();
+        showLine(
+          {
+            zh: word,
+            py: pinyin || '',
+            vi: cleanVi || 'Đang tra nghĩa từ này…',
+          },
+          'word',
+          {
+            bypassCooldown: true,
+            expr: 'happy',
+            speakWord: word,
+            durationMs: 4600,
+          }
+        );
+      }
+
+      if (btnToggle) {
+        btnToggle.addEventListener('click', () => toggleEnabled());
+      }
+      if (btnSwitch) {
+        btnSwitch.addEventListener('click', (e) => {
+          e.stopPropagation();
+          switchMascot();
+        });
+      }
+      if (btnVoice) {
+        btnVoice.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleVoice();
+        });
+      }
+      if (avatarCard) {
+        avatarCard.addEventListener('click', () => {
+          if (!isActive()) return;
+          if (window.innerWidth <= 768 && mobileMinimized) {
+            mobileMinimized = false;
+            syncMobileLayout();
+            return;
+          }
+          const line = pickLine('pet');
+          const expr = Math.random() < 0.55 ? 'smug' : 'happy';
+          showLine(line, 'praise', { bypassCooldown: true, expr, durationMs: 5200 });
+        });
+      }
+      if (bubble) {
+        bubble.addEventListener('click', hideBubble);
+      }
+
+      window.StudyBuddy = {
+        syncAccess,
+        toggleEnabled,
+        switchMascot,
+        onMistake,
+        onWordCorrect,
+        onWordLookup,
+      };
+
+      renderMascot('normal');
+      syncAccess();
+    })();
   </script>
 </body>
 </html>
