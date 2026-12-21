@@ -160,6 +160,29 @@
       --progress-ink: linear-gradient(90deg, #3b3b37 0%, #A63434 100%);
     }
 
+    /* Starred Review Mode Palette: Blue-Violet Indigo (星集 Ôn sao) */
+    body[data-mode="starred"],
+    body.mode-starred {
+      --paper-bg: #eef0fb;
+      --paper-vignette: rgba(39, 41, 74, 0.08);
+      --paper-card: rgba(244, 245, 252, 0.94);
+      --paper-card-strong: rgba(249, 250, 254, 0.98);
+      --paper-surface: #F4F5FC;
+      --ink-deep: #27294A;
+      --ink-body: #32355c;
+      --ink-muted: #5a5d84;
+      --ink-soft: #7f83a8;
+      --cinnabar: #5B5FC7;
+      --cinnabar-bright: #4A4EB5;
+      --cinnabar-soft: rgba(91, 95, 199, 0.12);
+      --border-subtle: #D4D7EE;
+      --border-strong: rgba(91, 95, 199, 0.45);
+      --accent-bracket: rgba(91, 95, 199, 0.62);
+      --spotlight-tint: rgba(242, 243, 255, 0.58);
+      --sig-color: #3f4380;
+      --progress-ink: linear-gradient(90deg, #5B5FC7 0%, #7f83e0 100%);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -192,8 +215,8 @@
     }
 
     /* ============================================================
-       4 CRISP LIGHT SHUI-MO BACKGROUNDS (GPU-ONLY OPACITY CROSSFADE)
-       Song #f7f4ec | Article #e8f0ea | Roadmap #e8eef3 | Radicals #F2F2EF->#E7E7E2
+       5 CRISP LIGHT SHUI-MO BACKGROUNDS (GPU-ONLY OPACITY CROSSFADE)
+       Song #f7f4ec | Article #e8f0ea | Roadmap #e8eef3 | Radicals #F2F2EF | Starred #F4F5FC
     ============================================================ */
     .paper-tint-layer {
       position: fixed;
@@ -237,20 +260,42 @@
       opacity: 0;
     }
 
+    .paper-tint-starred {
+      background-color: #eef0fb;
+      background-image:
+        radial-gradient(ellipse at 20% 14%, rgba(255, 255, 255, 0.88) 0%, transparent 56%),
+        linear-gradient(180deg, #F6F7FD 0%, #EEF0FB 54%, #E6E8F7 100%);
+      opacity: 0;
+    }
+
     body[data-mode="article"] .paper-tint-song { opacity: 0; }
     body[data-mode="article"] .paper-tint-article { opacity: 1; }
     body[data-mode="article"] .paper-tint-roadmap { opacity: 0; }
     body[data-mode="article"] .paper-tint-radicals { opacity: 0; }
+    body[data-mode="article"] .paper-tint-starred { opacity: 0; }
 
     body[data-mode="roadmap"] .paper-tint-song { opacity: 0; }
     body[data-mode="roadmap"] .paper-tint-article { opacity: 0; }
     body[data-mode="roadmap"] .paper-tint-roadmap { opacity: 1; }
     body[data-mode="roadmap"] .paper-tint-radicals { opacity: 0; }
+    body[data-mode="roadmap"] .paper-tint-starred { opacity: 0; }
 
     body[data-mode="radicals"] .paper-tint-song { opacity: 0; }
     body[data-mode="radicals"] .paper-tint-article { opacity: 0; }
     body[data-mode="radicals"] .paper-tint-roadmap { opacity: 0; }
     body[data-mode="radicals"] .paper-tint-radicals { opacity: 1; }
+    body[data-mode="radicals"] .paper-tint-starred { opacity: 0; }
+
+    body[data-mode="starred"] .paper-tint-song,
+    body.mode-starred .paper-tint-song { opacity: 0; }
+    body[data-mode="starred"] .paper-tint-article,
+    body.mode-starred .paper-tint-article { opacity: 0; }
+    body[data-mode="starred"] .paper-tint-roadmap,
+    body.mode-starred .paper-tint-roadmap { opacity: 0; }
+    body[data-mode="starred"] .paper-tint-radicals,
+    body.mode-starred .paper-tint-radicals { opacity: 0; }
+    body[data-mode="starred"] .paper-tint-starred,
+    body.mode-starred .paper-tint-starred { opacity: 1; }
 
     /* One-time Canvas 128x128 Xuan Paper Grain Tile (Neutral subtle texture, zero yellow cast) */
     .xuan-grain-layer {
@@ -343,13 +388,21 @@
     body[data-mode="roadmap"] .shui-mo-art-article { opacity: 0; }
     body[data-mode="roadmap"] .shui-mo-art-roadmap { opacity: 1; }
 
-    /* Radicals Mode: GPU-only opacity 0 on Song/Article/Roadmap layers (zero display toggle / repaint) */
+    /* Radicals & Starred Modes: GPU-only opacity 0 on other SVG art layers (zero display toggle / repaint) */
     body[data-mode="radicals"] .shui-mo-art-song,
     body[data-mode="radicals"] .shui-mo-art-article,
     body[data-mode="radicals"] .shui-mo-art-roadmap,
     body.mode-radicals .shui-mo-art-song,
     body.mode-radicals .shui-mo-art-article,
-    body.mode-radicals .shui-mo-art-roadmap {
+    body.mode-radicals .shui-mo-art-roadmap,
+    body[data-mode="starred"] .shui-mo-art-song,
+    body[data-mode="starred"] .shui-mo-art-article,
+    body[data-mode="starred"] .shui-mo-art-roadmap,
+    body[data-mode="starred"] .shui-mo-art-radicals,
+    body.mode-starred .shui-mo-art-song,
+    body.mode-starred .shui-mo-art-article,
+    body.mode-starred .shui-mo-art-roadmap,
+    body.mode-starred .shui-mo-art-radicals {
       opacity: 0;
     }
 
@@ -1163,15 +1216,15 @@
       flex-wrap: wrap;
     }
 
-    /* Prominent 4-Mode Switcher with GSAP Expo Sliding Ink Pill */
+    /* Prominent 5-Mode Switcher with GSAP Expo Sliding Ink Pill */
     .mode-switch {
       position: relative;
       display: inline-grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: center;
       gap: 2px;
       width: 100%;
-      max-width: 680px;
+      max-width: 780px;
       padding: 4px;
       background: var(--paper-card-strong);
       border: 1px solid var(--border-subtle);
@@ -1217,6 +1270,12 @@
     body[data-mode="radicals"] .sliding-pill {
       background: #A63434;
       box-shadow: 0 4px 12px rgba(166, 52, 52, 0.24);
+    }
+
+    body[data-mode="starred"] .sliding-pill,
+    body.mode-starred .sliding-pill {
+      background: #5B5FC7;
+      box-shadow: 0 4px 12px rgba(91, 95, 199, 0.28);
     }
 
     .mode-btn {
@@ -1412,7 +1471,7 @@
       }
     }
 
-    /* Individual Modular Paper Card (layout/style isolated, zero backdrop-filter lag) */
+    /* Individual Modular Paper Card (layout/style isolated, zero backdrop blur lag) */
     .mod-card {
       background: var(--paper-card);
       border: 1px solid rgba(45, 38, 30, 0.19);
@@ -3556,17 +3615,17 @@
       box-shadow: var(--shadow-float);
       padding: 20px 24px 22px;
       opacity: 0;
-      transform: translateY(8px) scale(0.975);
-      filter: blur(3px);
+      transform: translateY(10px) scale(0.97);
+      filter: blur(10px);
       transition:
-        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        filter 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 340ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-backdrop.open .modal-dialog {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
+      filter: none;
     }
 
     .modal-header {
@@ -4012,12 +4071,20 @@
     }
 
     @keyframes motionBlurIn {
-      0% { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.97);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
+      }
     }
 
     .motion-blur-in {
-      animation: motionBlurIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: motionBlurIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .lrc-item:active,
@@ -7812,7 +7879,7 @@
       flex-shrink: 0;
     }
 
-    /* Full-Screen Opaque Pastel Valorant RANK UP Overlay (Zero backdrop-filter, 1.2s Reveal Phase) */
+    /* Full-Screen Opaque Pastel Valorant RANK UP Overlay (Zero backdrop blur, 1.2s Reveal Phase) */
     .rankup-overlay {
       position: fixed;
       inset: 0;
@@ -9139,12 +9206,794 @@
         width: 100%;
         justify-content: center;
       }
+
+      /* 5-Tab Mode Switcher crisp fit on <= 480px */
+      .mode-btn {
+        padding: 6px 2px;
+      }
+      .mode-btn .zh-main {
+        font-size: 0.88rem;
+      }
+      .mode-btn .vi-sub {
+        font-size: 0.62rem;
+      }
     }
 
     /* ============================================================
-       GPU-COMPOSITOR MODE TRANSITIONS (260ms cubic-bezier(0.22, 1, 0.36, 1))
-       Long lists (Roadmap / Radicals): pure opacity + translate3d (ZERO full-list blur)
-       Compact top hub cards only: optional light blur(5px -> 0)
+       MODE 5: STARRED REVIEW (星集 ÔN SAO · BLUE-VIOLET #5B5FC7 & BOOK+CLOUDS GPU LAYER)
+    ============================================================ */
+    body[data-mode="starred"] .click-ink-ripple,
+    body.mode-starred .click-ink-ripple {
+      border-color: rgba(91, 95, 199, 0.56);
+      background: radial-gradient(circle, rgba(91, 95, 199, 0.14) 0%, rgba(91, 95, 199, 0) 72%);
+    }
+
+    body[data-mode="starred"] .btn-primary,
+    body.mode-starred .btn-primary {
+      background: #5B5FC7;
+      border-color: #5B5FC7;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(91, 95, 199, 0.24);
+    }
+
+    .shui-mo-art-starred {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      contain: strict;
+      overflow: hidden;
+      opacity: 0;
+      will-change: opacity;
+      transform: translateZ(0);
+      transition: opacity 260ms ease-out;
+    }
+
+    body[data-mode="starred"] .shui-mo-art-starred,
+    body.mode-starred .shui-mo-art-starred {
+      opacity: 1;
+    }
+
+    .starred-clouds-slot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44vh;
+      pointer-events: none;
+    }
+
+    .starred-clouds-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .starred-book-slot {
+      position: absolute;
+      right: clamp(-12px, 2vw, 34px);
+      bottom: clamp(-8px, 1.5vh, 20px);
+      width: clamp(240px, 34vw, 440px);
+      pointer-events: none;
+    }
+
+    .starred-book-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .starred-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .starred-panel.hidden {
+      display: none !important;
+    }
+
+    .starred-hub-card {
+      background: #F4F5FC;
+      border: 1px solid #D4D7EE;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 20px rgba(39, 41, 74, 0.06);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #27294A;
+      contain: layout style;
+    }
+
+    .starred-hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .starred-hub-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .starred-hub-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #27294A;
+    }
+
+    .starred-hub-title .zh-main {
+      color: #5B5FC7;
+      font-size: 1.32rem;
+    }
+
+    .starred-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .starred-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(91, 95, 199, 0.1);
+      border: 1px solid #D4D7EE;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #27294A;
+      white-space: nowrap;
+    }
+
+    .starred-stat-pill strong {
+      color: #5B5FC7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .starred-hub-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed #D4D7EE;
+    }
+
+    .starred-filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .starred-filter-btn {
+      border: 1px solid #D4D7EE;
+      background: #ffffff;
+      color: #5a5d84;
+      border-radius: 999px;
+      padding: 6px 13px;
+      min-height: 34px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-release);
+    }
+
+    .starred-filter-btn:active {
+      transform: scale(0.965);
+      transition-duration: 80ms;
+    }
+
+    .starred-filter-btn.active {
+      background: #5B5FC7;
+      border-color: #5B5FC7;
+      color: #ffffff;
+    }
+
+    .autostar-switch-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #27294A;
+    }
+
+    .autostar-switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .autostar-switch-track {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: #cfd3eb;
+      border: 1px solid #b9bfdf;
+      flex-shrink: 0;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .autostar-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(39, 41, 74, 0.24);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .autostar-switch-input:checked + .autostar-switch-track {
+      background: #5B5FC7;
+      border-color: #4A4EB5;
+    }
+
+    .autostar-switch-input:checked + .autostar-switch-track .autostar-switch-thumb {
+      transform: translateX(16px);
+    }
+
+    .starred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .starred-card {
+      position: relative;
+      background: #F4F5FC;
+      border: 1px solid #D4D7EE;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 14px rgba(39, 41, 74, 0.05);
+      padding: 13px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: #27294A;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 110px;
+      transition: border-color var(--t-hover), transform var(--t-hover), box-shadow var(--t-hover);
+    }
+
+    .starred-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .starred-word-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .starred-char {
+      font-family: var(--font-hanzi);
+      font-size: 1.72rem;
+      line-height: 1.15;
+      color: #27294A;
+    }
+
+    .starred-pinyin {
+      font-family: var(--font-pinyin);
+      font-size: 0.94rem;
+      color: #5B5FC7;
+      font-weight: 600;
+    }
+
+    .starred-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .starred-meaning {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      color: #3a3d66;
+      line-height: 1.4;
+    }
+
+    .starred-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed #D4D7EE;
+    }
+
+    .starred-badges-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .starred-wrong-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(181, 56, 42, 0.11);
+      border: 1px solid rgba(181, 56, 42, 0.28);
+      color: #a93226;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .starred-pass-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(91, 95, 199, 0.12);
+      border: 1px solid rgba(91, 95, 199, 0.28);
+      color: #4A4EB5;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .starred-practice-one-btn {
+      padding: 5px 11px;
+      min-height: 32px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .starred-empty-box {
+      grid-column: 1 / -1;
+      background: #F4F5FC;
+      border: 1.5px dashed #C7CBE8;
+      border-radius: var(--radius-lg);
+      padding: 30px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #27294A;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    .starred-empty-ico {
+      font-size: 2rem;
+      color: #5B5FC7;
+      line-height: 1;
+    }
+
+    .starred-empty-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #27294A;
+    }
+
+    .starred-empty-desc {
+      max-width: 440px;
+      font-size: 0.85rem;
+      color: #5a5d84;
+      line-height: 1.5;
+    }
+
+    /* Unified Compact Star Toggle Button (Practice Frame & Roadmap Cards) */
+    .btn-star-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--paper-surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), transform var(--t-release);
+    }
+
+    .btn-star-toggle:active {
+      transform: scale(0.9);
+      transition-duration: 80ms;
+    }
+
+    .btn-star-toggle.is-starred {
+      color: #d99316;
+      border-color: rgba(217, 147, 22, 0.5);
+      background: rgba(250, 224, 152, 0.24);
+    }
+
+    .btn-star-toggle.is-starred svg {
+      fill: #e8a317;
+      stroke: #c4840e;
+    }
+
+    /* Short Floating Star Notification Toast */
+    .star-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, calc(16px + env(safe-area-inset-bottom)));
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 950;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #27294A;
+      color: #ffffff;
+      border: 1px solid rgba(155, 160, 240, 0.45);
+      box-shadow: 0 10px 26px rgba(24, 26, 54, 0.28);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 240ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .star-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* ============================================================
+       SHARED INPUT MODE SWITCH (✍ Viết nét <-> ⌨ Gõ phím) INSIDE #screen-practice
+    ============================================================ */
+    .practice-input-mode-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.07);
+      border: 1px solid var(--border-subtle);
+      margin: 0 auto 8px;
+    }
+
+    .practice-input-mode-bar.hidden {
+      display: none !important;
+    }
+
+    .input-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 6px 14px;
+      min-height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-release);
+    }
+
+    .input-mode-btn:active {
+      transform: scale(0.96);
+      transition-duration: 80ms;
+    }
+
+    .input-mode-btn.active {
+      background: var(--ink-deep);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(26, 22, 16, 0.16);
+    }
+
+    body[data-mode="starred"] .input-mode-btn.active,
+    body.mode-starred .input-mode-btn.active {
+      background: #5B5FC7;
+    }
+
+    body[data-mode="radicals"] .input-mode-btn.active,
+    body.mode-radicals .input-mode-btn.active {
+      background: #A63434;
+    }
+
+    body[data-mode="roadmap"] .input-mode-btn.active {
+      background: #355876;
+    }
+
+    body[data-mode="article"] .input-mode-btn.active {
+      background: #214536;
+    }
+
+    /* Hide HanziWriter via CSS when Typing Mode is active (keeps word queue & state untouched) */
+    .practice-stage-shell.input-mode-type .writer-stage-wrap {
+      display: none;
+    }
+
+    .practice-stage-shell.input-mode-type .prompt-actions-row {
+      display: none;
+    }
+
+    .practice-typing-pane {
+      width: 100%;
+      max-width: 560px;
+      margin: 4px auto 0;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--paper-card-strong);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .practice-typing-pane.hidden {
+      display: none !important;
+    }
+
+    .ptype-hint-strip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px dashed var(--border-strong);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-deep);
+    }
+
+    .ptype-hint-strip.hidden {
+      display: none;
+    }
+
+    .ptype-hint-zh {
+      font-family: var(--font-hanzi);
+      font-size: 1.32rem;
+      color: var(--cinnabar);
+    }
+
+    .ptype-hint-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .ptype-input-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    .ptype-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.8px solid var(--border-strong);
+      background: var(--paper-surface);
+      color: var(--ink-deep);
+      text-align: center;
+      font-family: var(--font-hanzi), 'Be Vietnam Pro', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .ptype-input::placeholder {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    .ptype-input:focus {
+      border-color: var(--cinnabar);
+      box-shadow: 0 0 0 3px var(--cinnabar-soft);
+    }
+
+    .ptype-input.ptype-correct {
+      border-color: #1f8f5f;
+      background: rgba(31, 143, 95, 0.11);
+      color: #155c3d;
+    }
+
+    .ptype-input.ptype-wrong {
+      border-color: #c6382b;
+      background: rgba(198, 56, 43, 0.08);
+      animation: ptypeShake 340ms ease;
+    }
+
+    @keyframes ptypeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .ptype-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .ptype-actions .btn {
+      min-height: 40px;
+      padding: 7px 14px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .ptype-feedback {
+      min-height: 20px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .ptype-feedback.ok { color: #1b7a52; }
+    .ptype-feedback.err { color: #b5382a; }
+
+    /* ============================================================
+       SCROLL REVEAL PER BOX (IntersectionObserver 2-Way Fade + Rise, 60fps)
+    ============================================================ */
+    .reveal-box {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      transition:
+        opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-box.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body[data-mode="starred"] .btn-primary:hover:not(:disabled),
+      body.mode-starred .btn-primary:hover:not(:disabled) {
+        background: #4A4EB5;
+        border-color: #4A4EB5;
+      }
+
+      .starred-filter-btn:hover:not(.active) {
+        border-color: #5B5FC7;
+        color: #27294A;
+      }
+
+      .starred-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(91, 95, 199, 0.55);
+        box-shadow: 0 10px 24px rgba(39, 41, 74, 0.1);
+      }
+
+      .btn-star-toggle:hover {
+        border-color: rgba(217, 147, 22, 0.6);
+        color: #d99316;
+      }
+
+      .input-mode-btn:hover:not(.active) {
+        color: var(--ink-deep);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .starred-hub-card {
+        padding: 13px 12px 15px;
+      }
+
+      .starred-filter-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+      }
+
+      .starred-filter-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .starred-filter-btn {
+        flex-shrink: 0;
+        min-height: 38px;
+      }
+
+      .starred-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .starred-card {
+        padding: 10px 10px 10px;
+        gap: 5px;
+      }
+
+      .starred-char {
+        font-size: 1.48rem;
+      }
+
+      .starred-meaning {
+        font-size: 0.77rem;
+      }
+
+      .practice-typing-pane {
+        padding: 13px 12px 12px;
+        gap: 9px;
+      }
+
+      .ptype-input {
+        font-size: 18px;
+        padding: 11px 12px;
+      }
+
+      .ptype-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .ptype-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 7px 6px;
+        font-size: 0.78rem;
+        min-height: 40px;
+      }
+    }
+
+    /* ============================================================
+       GPU-COMPOSITOR MODE TRANSITIONS & BOOSTED INTERACTION MOTION BLUR (10px -> 0)
+       Long lists (Roadmap / Radicals / Starred): pure opacity + translate3d (ZERO full-list blur)
+       Compact top hub cards & interactive controls: crisp 10px -> 0 motion blur (340ms)
     ============================================================ */
     .tab-animating {
       will-change: transform, opacity;
@@ -9160,7 +10009,7 @@
     }
 
     .mode-hub-blur-in {
-      animation: modeHubBlurIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: modeHubBlurIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes modeSmoothFadeIn {
@@ -9177,12 +10026,12 @@
     @keyframes modeHubBlurIn {
       0% {
         opacity: 0;
-        transform: translate3d(0, 8px, 0);
-        filter: blur(5px);
+        transform: translate3d(0, 10px, 0) scale(0.97);
+        filter: blur(10px);
       }
       100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
         filter: blur(0px);
       }
     }
@@ -9196,6 +10045,12 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      .reveal-box,
+      .reveal-box.is-revealed {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
       .modal-dialog,
       .motion-blur-in,
@@ -9226,11 +10081,12 @@
   <!-- Top Ink Reading Progress Bar (Screen 2 Only, GPU scaleX) -->
   <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
 
-  <!-- Smooth Crossfading Paper Tint Layers (4 Light Palettes: Song / Article / Roadmap / Radicals) -->
+  <!-- Smooth Crossfading Paper Tint Layers (5 Light Palettes: Song / Article / Roadmap / Radicals / Starred) -->
   <div class="paper-tint-layer paper-tint-song" aria-hidden="true"></div>
   <div class="paper-tint-layer paper-tint-article" aria-hidden="true"></div>
   <div class="paper-tint-layer paper-tint-roadmap" aria-hidden="true"></div>
   <div class="paper-tint-layer paper-tint-radicals" aria-hidden="true"></div>
+  <div class="paper-tint-layer paper-tint-starred" aria-hidden="true"></div>
   <!-- One-time 128x128 Xuan Paper Grain Tile & Pure-CSS Frame Vignette -->
   <div id="xuan-grain-layer" class="xuan-grain-layer" aria-hidden="true"></div>
   <div class="paper-vignette-layer" aria-hidden="true"></div>
@@ -9551,12 +10407,56 @@
     </div>
   </div>
 
+  <!-- ============================================================
+       6E. STARRED MODE SVG ART (星集 ÔN SAO · CLOUDS & OPEN BOOK, GPU LAYER, OPACITY 0.08-0.14)
+  ============================================================ -->
+  <div id="shui-mo-art-starred" class="shui-mo-art-starred" aria-hidden="true">
+    <!-- Top swirling blue-violet clouds -->
+    <div class="starred-clouds-slot">
+      <svg class="starred-clouds-svg" viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+        <g stroke="#5B5FC7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M-20 82 C 56 82, 84 44, 142 44 C 178 44, 194 68, 174 84 C 158 96, 136 86, 142 70 C 148 56, 174 62, 214 74 C 266 90, 326 84, 392 66" stroke-width="2.1" opacity="0.12" />
+          <path d="M24 120 C 98 118, 146 96, 212 100 C 264 104, 318 100, 378 90" stroke-width="1.4" opacity="0.09" />
+          <path d="M1460 72 C 1384 72, 1352 38, 1296 38 C 1262 38, 1246 60, 1266 76 C 1282 88, 1304 78, 1298 62 C 1292 48, 1264 54, 1226 68 C 1172 86, 1112 80, 1048 64" stroke-width="2.1" opacity="0.12" />
+          <path d="M1412 114 C 1336 112, 1286 92, 1224 96 C 1176 100, 1124 96, 1068 86" stroke-width="1.4" opacity="0.09" />
+          <!-- Subtle minimal star sparkles -->
+          <path d="M268 44 L268 56 M262 50 L274 50" stroke-width="1.5" opacity="0.14" />
+          <path d="M1168 42 L1168 54 M1162 48 L1174 48" stroke-width="1.5" opacity="0.14" />
+          <circle cx="316" cy="36" r="2.2" fill="#5B5FC7" opacity="0.12" />
+          <circle cx="1116" cy="36" r="2.2" fill="#5B5FC7" opacity="0.12" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bottom-right minimal fine-line open book -->
+    <div class="starred-book-slot">
+      <svg class="starred-book-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#4A4EB5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Open book pages -->
+          <path d="M230 124 C 186 102, 118 96, 52 112 L 32 252 C 102 238, 174 244, 230 270" stroke-width="2.2" opacity="0.13" />
+          <path d="M230 124 C 274 102, 342 96, 408 112 L 428 252 C 358 238, 286 244, 230 270" stroke-width="2.2" opacity="0.13" />
+          <path d="M230 124 L 230 270" stroke-width="2" opacity="0.14" />
+          <!-- Stacked paper edges beneath -->
+          <path d="M40 264 C 110 250, 178 256, 230 282 C 282 256, 350 250, 420 264" stroke-width="1.6" opacity="0.11" />
+          <path d="M48 276 C 116 262, 180 268, 230 294 C 280 268, 344 262, 412 276" stroke-width="1.3" opacity="0.09" />
+          <!-- Delicate text lines on open pages -->
+          <path d="M84 142 C 124 134, 166 138, 202 150 M78 166 C 120 158, 164 162, 202 174 M74 190 C 116 182, 160 186, 200 198 M70 214 C 112 206, 152 210, 188 220" stroke-width="1.3" opacity="0.1" />
+          <path d="M376 142 C 336 134, 294 138, 258 150 M382 166 C 340 158, 296 162, 258 174 M386 190 C 344 182, 300 186, 260 198 M390 214 C 348 206, 308 210, 272 220" stroke-width="1.3" opacity="0.1" />
+          <!-- Floating bookmark ribbon & star seal -->
+          <path d="M250 116 L 264 62 L 284 74 L 270 118" stroke-width="1.5" opacity="0.12" />
+          <path d="M230 62 L 234 73 L 246 73 L 236 80 L 240 92 L 230 84 L 220 92 L 224 80 L 214 73 L 226 73 Z" stroke-width="1.5" fill="#5B5FC7" fill-opacity="0.08" opacity="0.14" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
   <!-- Dynamic Shui-Mo Canvas: Subtle Ink Drops & Falling Petals/Bamboo Leaves (Song & Article) -->
   <canvas id="ink-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- Shared Mobile-Friendly TTS Audio Element & Notice Toast -->
   <audio id="tts-audio" playsinline preload="none"></audio>
   <div id="tts-toast" class="tts-toast" role="status" aria-live="polite"></div>
+  <div id="star-toast" class="star-toast" role="status" aria-live="polite"></div>
   <div id="sc-toast-layer" class="sc-toast-layer" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ============================================================
@@ -9771,6 +10671,15 @@
                 <span class="bi-nowrap">
                   <span class="zh-main">部</span>
                   <span class="vi-sub">Bộ thủ</span>
+                </span>
+              </button>
+              <button type="button" id="btn-mode-starred" class="mode-btn magnetic-btn" role="tab" aria-selected="false">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="bi-nowrap">
+                  <span class="zh-main">星集</span>
+                  <span class="vi-sub">Ôn sao</span>
                 </span>
               </button>
             </div>
@@ -10215,6 +11124,55 @@
           <!-- 50-Radical Card Grid -->
           <div id="radicals-grid" class="radicals-grid" aria-label="Danh sách 50 bộ thủ"></div>
         </section>
+
+        <!-- ============================================================
+             MODE 5: STARRED REVIEW PANEL (星集 ÔN SAO · TÔNG XANH TÍM)
+        ============================================================ -->
+        <section id="starred-panel" class="starred-panel hidden" aria-label="Chế độ Ôn sao — Từ đánh dấu & sai nhiều">
+          <div class="starred-hub-card ink-box">
+            <div class="starred-hub-top">
+              <div class="starred-hub-title-wrap">
+                <h2 class="starred-hub-title">
+                  <span class="zh-main">星集</span>
+                  <span>Ôn sao</span>
+                </h2>
+                <div class="starred-stats-row">
+                  <span class="starred-stat-pill">Từ sao: <strong id="starred-total-count">0</strong></span>
+                  <span class="starred-stat-pill">Tổng lần sai: <strong id="starred-total-mistakes">0</strong></span>
+                </div>
+              </div>
+
+              <button type="button" id="btn-starred-start" class="btn btn-primary magnetic-btn">
+                <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Bắt đầu ôn chuỗi</span>
+              </button>
+            </div>
+
+            <div class="starred-hub-controls">
+              <div id="starred-filter-group" class="starred-filter-group" role="tablist" aria-label="Bộ lọc từ sao">
+                <button type="button" class="starred-filter-btn active" data-star-filter="all" role="tab" aria-selected="true">Tất cả sao</button>
+                <button type="button" class="starred-filter-btn" data-star-filter="mistakes" role="tab" aria-selected="false">Sai nhiều</button>
+                <button type="button" class="starred-filter-btn" data-star-filter="unmastered" role="tab" aria-selected="false">Chưa thuộc</button>
+              </div>
+
+              <label class="autostar-switch-lbl" for="chk-autostar-toggle" title="Tự động gắn ★ khi viết/gõ sai từ ≥ 3 lần">
+                <input type="checkbox" id="chk-autostar-toggle" class="autostar-switch-input" checked />
+                <span class="autostar-switch-track" aria-hidden="true">
+                  <span class="autostar-switch-thumb"></span>
+                </span>
+                <span>Tự gắn sao (sai ≥ 3)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Shared Persistent Music Box Slot (mounted here when in Starred Mode) -->
+          <div id="music-slot-starred" class="radicals-music-slot"></div>
+
+          <!-- Starred Word Cards Grid -->
+          <div id="starred-grid" class="starred-grid" aria-label="Danh sách từ đã gắn sao"></div>
+        </section>
       </div>
     </main>
 
@@ -10388,11 +11346,34 @@
 
       <!-- Active Practice Stage -->
       <div id="practice-stage-shell" class="practice-stage-shell">
+        <!-- Shared Input Mode Switch (✍ Viết nét <-> ⌨ Gõ phím) across all 5 modes -->
+        <div id="practice-input-mode-bar" class="practice-input-mode-bar" role="group" aria-label="Chế độ luyện tập viết hoặc gõ phím">
+          <button type="button" id="btn-input-write" class="input-mode-btn active" data-input-mode="write" aria-pressed="true">
+            <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            </svg>
+            <span>Viết nét</span>
+          </button>
+          <button type="button" id="btn-input-type" class="input-mode-btn" data-input-mode="type" aria-pressed="false">
+            <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+            </svg>
+            <span>Gõ phím</span>
+          </button>
+        </div>
+
         <div class="word-prompt-card ink-box stagger-item">
           <div class="prompt-meta-row">
             <span id="prompt-hsk-badge" class="hsk-badge lv-1">HSK 1</span>
             <span id="prompt-char-count" class="vi-sub"></span>
             <span id="mistake-counter-badge" class="mistake-counter-badge hidden"></span>
+            <button type="button" id="btn-practice-star" class="btn-star-toggle" title="Gắn sao từ này để ôn lại" aria-label="Gắn sao từ này" aria-pressed="false">
+              <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
           </div>
 
           <div id="prompt-pinyin-row" class="prompt-pinyin-row">
@@ -10470,6 +11451,51 @@
           <div id="writer-stage" class="writer-stage stagger-item" aria-label="Ô luyện viết chữ Hán"></div>
           <div id="stamp-overlay" class="stamp-overlay" aria-hidden="true"></div>
         </div>
+
+        <!-- Shared Typing Pane (⌨ Gõ phím — IME Chinese or Toneless Pinyin across all 5 modes) -->
+        <div id="practice-typing-pane" class="practice-typing-pane hidden" aria-label="Khung luyện gõ phím tiếng Trung hoặc Pinyin">
+          <div id="ptype-hint-strip" class="ptype-hint-strip hidden" aria-live="polite">
+            <span id="ptype-hint-zh" class="ptype-hint-zh"></span>
+            <span id="ptype-hint-py" class="ptype-hint-py"></span>
+          </div>
+          <div class="ptype-input-wrap">
+            <input
+              type="text"
+              id="practice-type-input"
+              class="ptype-input"
+              placeholder="Gõ chữ Hán (IME) hoặc Pinyin không dấu..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="done"
+            />
+          </div>
+          <div class="ptype-actions">
+            <button type="button" id="btn-ptype-hint" class="btn btn-secondary">
+              <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Gợi ý</span>
+            </button>
+            <button type="button" id="btn-ptype-check" class="btn btn-primary">
+              <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Kiểm tra</span>
+            </button>
+            <button type="button" id="btn-ptype-skip" class="btn btn-secondary">
+              <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+              <span>Bỏ qua</span>
+            </button>
+          </div>
+          <div id="practice-type-feedback" class="ptype-feedback" aria-live="polite"></div>
+        </div>
+
         <div id="stage-banner" class="stage-banner hidden" aria-live="polite"></div>
       </div>
 
@@ -11289,6 +12315,9 @@
         userProfile: 'moyun_user_profile_v2',
         valRanksCache: 'moyun_val_ranks_v1',
         radicals: 'moyun_radicals_v1',
+        starredWords: 'moyun_starred_words_v1',
+        autoStar: 'moyun_autostar_v1',
+        inputMode: 'moyun_input_mode_v1',
       };
 
       const LEGACY_PROFILE_KEY = 'moyun_user_profile_v1';
@@ -11852,7 +12881,31 @@
         btnModeArticle: document.getElementById('btn-mode-article'),
         btnModeRoadmap: document.getElementById('btn-mode-roadmap'),
         btnModeRadicals: document.getElementById('btn-mode-radicals'),
+        btnModeStarred: document.getElementById('btn-mode-starred'),
         shuiMoArtRadicals: document.getElementById('shui-mo-art-radicals'),
+        shuiMoArtStarred: document.getElementById('shui-mo-art-starred'),
+        starToast: document.getElementById('star-toast'),
+        starredPanel: document.getElementById('starred-panel'),
+        starredTotalCount: document.getElementById('starred-total-count'),
+        starredTotalMistakes: document.getElementById('starred-total-mistakes'),
+        btnStarredStart: document.getElementById('btn-starred-start'),
+        starredFilterGroup: document.getElementById('starred-filter-group'),
+        chkAutostarToggle: document.getElementById('chk-autostar-toggle'),
+        musicSlotStarred: document.getElementById('music-slot-starred'),
+        starredGrid: document.getElementById('starred-grid'),
+        btnPracticeStar: document.getElementById('btn-practice-star'),
+        practiceInputModeBar: document.getElementById('practice-input-mode-bar'),
+        btnInputWrite: document.getElementById('btn-input-write'),
+        btnInputType: document.getElementById('btn-input-type'),
+        practiceTypingPane: document.getElementById('practice-typing-pane'),
+        ptypeHintStrip: document.getElementById('ptype-hint-strip'),
+        ptypeHintZh: document.getElementById('ptype-hint-zh'),
+        ptypeHintPy: document.getElementById('ptype-hint-py'),
+        practiceTypeInput: document.getElementById('practice-type-input'),
+        btnPtypeHint: document.getElementById('btn-ptype-hint'),
+        btnPtypeCheck: document.getElementById('btn-ptype-check'),
+        btnPtypeSkip: document.getElementById('btn-ptype-skip'),
+        practiceTypeFeedback: document.getElementById('practice-type-feedback'),
         radicalsPanel: document.getElementById('radicals-panel'),
         radicalsProgText: document.getElementById('radicals-prog-text'),
         radicalsProgPct: document.getElementById('radicals-prog-pct'),
@@ -12142,6 +13195,7 @@
       }
 
       function getThemeColorForState() {
+        if (state.mode === 'starred') return '#EEF0FB';
         if (state.mode === 'radicals') return '#F2F2EF';
         if (state.mode === 'roadmap') return '#e8eef3';
         if (state.mode === 'article') return '#e8f0ea';
@@ -12436,10 +13490,12 @@
           }
         }
 
-        // Sliding Ink Pill for 4-Mode Switcher (歌曲 ⇄ 文章 ⇄ 修习 ⇄ 部)
+        // Sliding Ink Pill for 5-Mode Switcher (歌曲 ⇄ 文章 ⇄ 修习 ⇄ 部 ⇄ ★)
         function updateModePill(instant = false) {
           const activeBtn =
-            state.mode === 'radicals'
+            state.mode === 'starred'
+              ? dom.btnModeStarred
+              : state.mode === 'radicals'
               ? dom.btnModeRadicals
               : state.mode === 'roadmap'
               ? dom.btnModeRoadmap
@@ -12582,7 +13638,7 @@
           }
         }
 
-        // Staggered Entrance with 240ms Motion Blur (8px -> 0, blur 3px -> 0, mandatory clearProps)
+        // Staggered Entrance with Boosted Interaction Motion Blur (10px -> 0, scale 0.97 -> 1, 340ms, mandatory clearProps)
         function triggerStaggeredEntrance(screenEl) {
           if (!screenEl) return;
           const items = Array.from(screenEl.querySelectorAll('.stagger-item')).filter((el) => {
@@ -12597,13 +13653,14 @@
             lib.gsap.killTweensOf(items);
             lib.gsap.fromTo(
               items,
-              { y: 8, opacity: 0, filter: 'blur(3px)' },
+              { y: 10, scale: 0.97, opacity: 0, filter: 'blur(10px)' },
               {
                 y: 0,
+                scale: 1,
                 opacity: 1,
                 filter: 'blur(0px)',
-                duration: 0.24,
-                stagger: 0.025,
+                duration: 0.34,
+                stagger: 0.03,
                 ease: 'power3.out',
                 overwrite: 'auto',
                 onComplete: () => {
@@ -12615,27 +13672,29 @@
             return;
           }
 
-          // Pure CSS offline fallback (240ms Motion Blur)
+          // Pure CSS offline fallback (340ms Motion Blur staged via rAF)
           items.forEach((el, idx) => {
             if (el._staggerCleanupTimer) {
               clearTimeout(el._staggerCleanupTimer);
               el._staggerCleanupTimer = null;
             }
             el.classList.remove('motion-blur-in');
-            el.style.animationDelay = `${idx * 24}ms`;
+            el.style.animationDelay = `${idx * 26}ms`;
           });
-          void screenEl.offsetWidth;
-          items.forEach((el, idx) => {
-            el.classList.add('motion-blur-in');
-            const finishCleanup = () => {
-              el.classList.remove('motion-blur-in');
-              el.style.animationDelay = '';
-              if (el._staggerCleanupTimer) {
-                clearTimeout(el._staggerCleanupTimer);
-                el._staggerCleanupTimer = null;
-              }
-            };
-            el._staggerCleanupTimer = setTimeout(finishCleanup, idx * 24 + 280);
+          requestAnimationFrame(() => {
+            items.forEach((el, idx) => {
+              el.classList.add('motion-blur-in');
+              const finishCleanup = () => {
+                el.classList.remove('motion-blur-in');
+                el.style.animationDelay = '';
+                el.style.filter = '';
+                if (el._staggerCleanupTimer) {
+                  clearTimeout(el._staggerCleanupTimer);
+                  el._staggerCleanupTimer = null;
+                }
+              };
+              el._staggerCleanupTimer = setTimeout(finishCleanup, idx * 26 + 380);
+            });
           });
           pulseBoxCorners(items);
         }
@@ -12875,8 +13934,19 @@
           } else {
             gsap.fromTo(
               pop,
-              { yPercent: 0, y: 8, scale: 0.98, opacity: 0 },
-              { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out', overwrite: 'auto' }
+              { yPercent: 0, y: 10, scale: 0.97, opacity: 0, filter: 'blur(10px)' },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.34,
+                ease: 'power3.out',
+                overwrite: 'auto',
+                onComplete: () => {
+                  gsap.set(pop, { clearProps: 'filter' });
+                },
+              }
             );
           }
         }
@@ -12890,7 +13960,7 @@
           if (!lib || !lib.gsap || isReducedMotion() || !pop.classList.contains('open')) {
             backdrop.classList.remove('open');
             pop.classList.remove('open');
-            if (lib && lib.gsap) lib.gsap.set(pop, { clearProps: 'transform,opacity' });
+            if (lib && lib.gsap) lib.gsap.set(pop, { clearProps: 'transform,opacity,filter' });
             return;
           }
 
@@ -12904,96 +13974,97 @@
             y: isMobileSheet ? 0 : 6,
             scale: isMobileSheet ? 1 : 0.98,
             opacity: 0,
-            duration: 0.3,
+            duration: 0.24,
             ease: 'power2.inOut',
             overwrite: 'auto',
             onComplete: () => {
               backdrop.classList.remove('open');
               pop.classList.remove('open');
               pop.style.pointerEvents = '';
-              gsap.set(pop, { clearProps: 'transform,opacity' });
+              gsap.set(pop, { clearProps: 'transform,opacity,filter' });
             },
           });
         }
 
-        // Scroll-Driven Motion: Reading Progress Bar + PC Bg Parallax + Lightweight Scroll Motion Blur (0.5-1.5px, 80ms settle)
-        let lastScrollY = window.scrollY || 0;
-        let lastScrollTs = performance.now();
-        let scrollBlurResetTimer = null;
-        let activeBlurTarget = null;
+        // ============================================================
+        // 2-WAY SCROLL REVEAL PER BOX (IntersectionObserver: Fade + Rise, 60fps, Zero Scroll Blur)
+        // ============================================================
+        let windowBoxRevealObserver = null;
+        const scopedRevealObservers = new WeakMap();
 
-        function getScrollBlurTarget() {
-          if (dom.screenSetup && !dom.screenSetup.classList.contains('hidden')) {
-            if (state.mode === 'radicals') {
-              return dom.radicalsGrid || dom.radicalsPanel;
+        function ensureBoxRevealObserver(scrollRoot = null) {
+          if (typeof IntersectionObserver === 'undefined') return null;
+          if (!scrollRoot) {
+            if (!windowBoxRevealObserver) {
+              windowBoxRevealObserver = new IntersectionObserver(
+                (entries) => {
+                  entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                      entry.target.classList.add('is-revealed');
+                    } else {
+                      entry.target.classList.remove('is-revealed');
+                    }
+                  });
+                },
+                { threshold: 0.01, rootMargin: '40px 0px -10px 0px' }
+              );
             }
-            if (state.mode === 'roadmap') {
-              if (dom.roadmapDetailView && !dom.roadmapDetailView.classList.contains('hidden')) {
-                return dom.roadmapWordGrid || dom.roadmapDetailView;
-              }
-              return dom.roadmapTopicsList || dom.roadmapOverviewView;
-            }
-            return dom.setupForm;
+            return windowBoxRevealObserver;
           }
-          if (dom.screenMap && !dom.screenMap.classList.contains('hidden')) {
-            return dom.textMapContainer;
+          if (!scopedRevealObservers.has(scrollRoot)) {
+            const obs = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                  } else {
+                    entry.target.classList.remove('is-revealed');
+                  }
+                });
+              },
+              { root: scrollRoot, threshold: 0.01, rootMargin: '40px 0px -10px 0px' }
+            );
+            scopedRevealObservers.set(scrollRoot, obs);
           }
-          if (dom.screenPractice && !dom.screenPractice.classList.contains('hidden')) {
-            return dom.practiceStageShell;
-          }
-          if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden')) {
-            return dom.typingStageShell;
-          }
-          return null;
+          return scopedRevealObservers.get(scrollRoot);
         }
 
-        function clearScrollMotionBlur() {
-          if (scrollBlurResetTimer) {
-            clearTimeout(scrollBlurResetTimer);
-            scrollBlurResetTimer = null;
-          }
-          if (activeBlurTarget) {
-            activeBlurTarget.style.filter = '';
-            activeBlurTarget = null;
-          }
+        function forceRevealInViewport(boxes, scrollRoot = null) {
+          const vpTop = scrollRoot ? scrollRoot.getBoundingClientRect().top : 0;
+          const vpBottom = scrollRoot ? scrollRoot.getBoundingClientRect().bottom : (window.innerHeight || 800);
+          boxes.forEach((box) => {
+            const rect = box.getBoundingClientRect();
+            if (rect.height > 0 && rect.bottom > vpTop - 40 && rect.top < vpBottom + 40) {
+              box.classList.add('is-revealed');
+            }
+          });
         }
 
-        function applyScrollVelocityBlur(scrollY) {
-          const now = performance.now();
-          const dt = Math.max(8, now - lastScrollTs);
-          const dy = Math.abs(scrollY - lastScrollY);
-          lastScrollY = scrollY;
-          lastScrollTs = now;
+        function observeRevealBoxes(container = document, scrollRoot = null) {
+          const scope = container || document;
+          const boxes = Array.from(scope.querySelectorAll('.reveal-box'));
+          if (boxes.length === 0) return;
 
-          if (isReducedMotion()) {
-            clearScrollMotionBlur();
+          if (isReducedMotion() || typeof IntersectionObserver === 'undefined') {
+            boxes.forEach((box) => box.classList.add('is-revealed'));
             return;
           }
 
-          const speed = dy / dt; // px per ms
-          if (speed > 1.1 && dy > 14) {
-            const target = getScrollBlurTarget();
-            if (target) {
-              if (activeBlurTarget && activeBlurTarget !== target) {
-                activeBlurTarget.style.filter = '';
-              }
-              const blurPx = Math.min(1.5, Math.max(0.5, (speed - 1.0) * 0.45));
-              target.style.filter = `blur(${blurPx.toFixed(2)}px)`;
-              activeBlurTarget = target;
-              if (scrollBlurResetTimer) clearTimeout(scrollBlurResetTimer);
-              scrollBlurResetTimer = setTimeout(clearScrollMotionBlur, 80);
-            }
-          } else if (activeBlurTarget) {
-            if (scrollBlurResetTimer) clearTimeout(scrollBlurResetTimer);
-            scrollBlurResetTimer = setTimeout(clearScrollMotionBlur, 80);
-          }
+          const obs = ensureBoxRevealObserver(scrollRoot);
+          boxes.forEach((box) => {
+            if (obs) obs.observe(box);
+          });
+
+          // Immediately reveal boxes already inside viewport (+ rAF safety pass to prevent stuck invisible on PC/iOS)
+          forceRevealInViewport(boxes, scrollRoot);
+          requestAnimationFrame(() => forceRevealInViewport(boxes, scrollRoot));
         }
 
+        // Scroll-Driven Reading Progress Bar & PC Bg Parallax (ZERO scroll blur!)
         function updateScrollMotionFrame() {
           scrollRafId = null;
           const docEl = document.documentElement;
           const scrollY = Math.max(0, window.scrollY || docEl.scrollTop || 0);
-          applyScrollVelocityBlur(scrollY);
 
           const isMapVisible = dom.screenMap && !dom.screenMap.classList.contains('hidden');
           if (!isMapVisible) {
@@ -13104,7 +14175,43 @@
           scheduleScrollMotion();
         }
 
-        // Masked Reveal for Screen 3/4 prompt text updates (GSAP Silk expo.out or CSS fallback)
+        // Boosted Interaction Motion Blur for prompt/word updates & interactive panes (10px -> 0, 340ms, clears filter cleanly)
+        function playInteractionBlur(el) {
+          if (!el || isReducedMotion()) return;
+          if (el._interBlurRaf) {
+            cancelAnimationFrame(el._interBlurRaf);
+            el._interBlurRaf = null;
+          }
+          if (el._interBlurTimer) {
+            clearTimeout(el._interBlurTimer);
+            el._interBlurTimer = null;
+          }
+          el.classList.remove('motion-blur-in', 'tab-animating');
+          el.classList.add('tab-animating');
+          el._interBlurRaf = requestAnimationFrame(() => {
+            el._interBlurRaf = null;
+            el.classList.add('motion-blur-in');
+            const done = () => {
+              if (el._interBlurTimer) {
+                clearTimeout(el._interBlurTimer);
+                el._interBlurTimer = null;
+              }
+              el.classList.remove('motion-blur-in', 'tab-animating');
+              el.style.filter = '';
+            };
+            const onEnd = (ev) => {
+              if (ev.target !== el) return;
+              el.removeEventListener('animationend', onEnd);
+              done();
+            };
+            el.addEventListener('animationend', onEnd);
+            el._interBlurTimer = setTimeout(() => {
+              el.removeEventListener('animationend', onEnd);
+              done();
+            }, 390);
+          });
+        }
+
         function triggerMaskedReveal(elements) {
           if (isReducedMotion()) return;
           const list = (Array.isArray(elements) ? elements : [elements]).filter(Boolean);
@@ -13114,27 +14221,25 @@
           if (lib && lib.gsap) {
             lib.gsap.fromTo(
               list,
-              { y: 8, opacity: 0 },
+              { y: 10, scale: 0.97, opacity: 0, filter: 'blur(10px)' },
               {
                 y: 0,
+                scale: 1,
                 opacity: 1,
-                duration: 0.5,
+                filter: 'blur(0px)',
+                duration: 0.34,
                 stagger: 0.03,
-                ease: 'expo.out',
+                ease: 'power3.out',
                 overwrite: 'auto',
                 onComplete: () => {
-                  lib.gsap.set(list, { clearProps: 'transform,opacity' });
+                  lib.gsap.set(list, { clearProps: 'transform,opacity,filter' });
                 },
               }
             );
             return;
           }
 
-          list.forEach((el) => {
-            el.classList.remove('masked-reveal');
-            void el.offsetWidth;
-            el.classList.add('masked-reveal');
-          });
+          list.forEach((el) => playInteractionBlur(el));
         }
 
         // GPU-only 260ms compositor reveal for Roadmap topic blocks & stage detail cards (no tall-container blur)
@@ -13193,6 +14298,12 @@
           initBoxCornersAndSpotlight();
           initMagneticButtons();
 
+          // Tag main Song & Article modular cards with Scroll Reveal (.reveal-box)
+          if (dom.setupForm) {
+            dom.setupForm.querySelectorAll('.mod-card').forEach((card) => card.classList.add('reveal-box'));
+            observeRevealBoxes(dom.setupForm);
+          }
+
           const syncPills = () => {
             ensureGsap();
             updateModePill(true);
@@ -13234,6 +14345,8 @@
           animatePopoverOpen,
           animatePopoverClose,
           setupMapScrollReveal,
+          observeRevealBoxes,
+          playInteractionBlur,
           syncReadingProgressVisibility,
           triggerMaskedReveal,
           pulseBoxCorners,
@@ -13657,12 +14770,12 @@
 
         function setMode(mode) {
           if (canvas) {
-            canvas.style.opacity = mode === 'radicals' ? '0' : '1';
+            canvas.style.opacity = mode === 'radicals' || mode === 'starred' ? '0' : '1';
           }
           if (mode === 'roadmap') {
             targetRoadmapBlend = 1;
             if (roadmapMotes.length === 0) syncRoadmapAmbientPool(true);
-          } else if (mode === 'radicals') {
+          } else if (mode === 'radicals' || mode === 'starred') {
             targetRoadmapBlend = 1;
           } else {
             targetRoadmapBlend = 0;
@@ -15364,7 +16477,9 @@
       function mountSharedMusicCard(mode) {
         if (!dom.sharedMusicCard) return;
         const targetSlot =
-          mode === 'radicals'
+          mode === 'starred'
+            ? dom.musicSlotStarred
+            : mode === 'radicals'
             ? dom.musicSlotRadicals
             : mode === 'roadmap'
             ? dom.musicSlotRoadmap
@@ -16307,7 +17422,9 @@
 
       function setMode(mode, clearOldInputs = false) {
         const nextMode =
-          mode === 'radicals'
+          mode === 'starred'
+            ? 'starred'
+            : mode === 'radicals'
             ? 'radicals'
             : mode === 'roadmap'
             ? 'roadmap'
@@ -16327,11 +17444,13 @@
         const isArticle = state.mode === 'article';
         const isRoadmap = state.mode === 'roadmap';
         const isRadicals = state.mode === 'radicals';
+        const isStarred = state.mode === 'starred';
         const wasSetupTextMode = prevMode === 'song' || prevMode === 'article';
 
-        // 1. Update 4-mode palette, body class, Sliding Ink Pill, meta theme color & background scene
+        // 1. Update 5-mode palette, body classes, Sliding Ink Pill, meta theme color & background scene
         document.body.setAttribute('data-mode', state.mode);
         document.body.classList.toggle('mode-radicals', isRadicals);
+        document.body.classList.toggle('mode-starred', isStarred);
         syncMetaThemeColor();
         ShuiMoBackground.setMode(state.mode);
         dom.btnModeSong.classList.toggle('active', isSong);
@@ -16346,6 +17465,10 @@
           dom.btnModeRadicals.classList.toggle('active', isRadicals);
           dom.btnModeRadicals.setAttribute('aria-selected', String(isRadicals));
         }
+        if (dom.btnModeStarred) {
+          dom.btnModeStarred.classList.toggle('active', isStarred);
+          dom.btnModeStarred.setAttribute('aria-selected', String(isStarred));
+        }
         MotionSystem.updateModePill();
 
         if (modeCollapseRaf) {
@@ -16356,37 +17479,57 @@
         // Cleanly reset any active fade/blur class before switching (rapid-click safe)
         const rmHub = dom.roadmapPanel ? dom.roadmapPanel.querySelector('.roadmap-hub-card') : null;
         const radHub = dom.radicalsPanel ? dom.radicalsPanel.querySelector('.radicals-hub-card') : null;
-        clearModeFadeClasses([dom.setupForm, dom.roadmapPanel, dom.radicalsPanel, rmHub, radHub]);
+        const starHub = dom.starredPanel ? dom.starredPanel.querySelector('.starred-hub-card') : null;
+        clearModeFadeClasses([dom.setupForm, dom.roadmapPanel, dom.radicalsPanel, dom.starredPanel, rmHub, radHub, starHub]);
         closeWordPopover();
 
-        // 2. Mode 4: Radicals (部 Bộ thủ — cached DOM + GPU-only 260ms list slide + compact hub blur)
+        // 2. Mode 5: Starred Review (星集 Ôn sao — cached DOM + GPU-only 260ms list slide + compact hub 10px blur)
+        if (isStarred) {
+          mountSharedMusicCard('starred');
+          if (dom.setupForm) dom.setupForm.classList.add('hidden');
+          if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
+          if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
+          if (dom.starredPanel) dom.starredPanel.classList.remove('hidden');
+          StarredEngine.onEnterMode();
+          if (shouldAnimate) {
+            playModeFade(dom.starredPanel, { animClass: 'mode-fade-in', hubEl: starHub });
+          }
+          MotionSystem.observeRevealBoxes(dom.starredPanel);
+          return;
+        }
+
+        // 3. Mode 4: Radicals (部 Bộ thủ — cached DOM + GPU-only 260ms list slide + compact hub 10px blur)
         if (isRadicals) {
           mountSharedMusicCard('radicals');
           if (dom.setupForm) dom.setupForm.classList.add('hidden');
           if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
+          if (dom.starredPanel) dom.starredPanel.classList.add('hidden');
           if (dom.radicalsPanel) dom.radicalsPanel.classList.remove('hidden');
           RadicalsEngine.onEnterMode();
           if (shouldAnimate) {
             playModeFade(dom.radicalsPanel, { animClass: 'mode-fade-in', hubEl: radHub });
           }
+          MotionSystem.observeRevealBoxes(dom.radicalsPanel);
           return;
         }
 
-        // 3. Mode 3: Roadmap (修习 Lộ trình — cached DOM + GPU-only 260ms list slide + compact hub blur)
+        // 4. Mode 3: Roadmap (修习 Lộ trình — cached DOM + GPU-only 260ms list slide + compact hub 10px blur)
         if (isRoadmap) {
           mountSharedMusicCard('roadmap');
           if (dom.setupForm) dom.setupForm.classList.add('hidden');
           if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
+          if (dom.starredPanel) dom.starredPanel.classList.add('hidden');
           if (dom.roadmapPanel) dom.roadmapPanel.classList.remove('hidden');
           RoadmapEngine.onEnterMode(false);
           if (shouldAnimate) {
             playModeFade(dom.roadmapPanel, { animClass: 'mode-fade-in', hubEl: rmHub });
           }
+          MotionSystem.observeRevealBoxes(dom.roadmapPanel);
           requestAnimationFrame(() => MotionSystem.updateRoadmapHskPill(true));
           return;
         }
 
-        // 4. Modes 1 & 2: Song & Article — preserve smooth Motion Blur on compact form via rAF
+        // 5. Modes 1 & 2: Song & Article — boosted Motion Blur on compact form via rAF + Scroll Reveal
         if (clearOldInputs && changed && wasSetupTextMode) {
           dom.lrcSearchInput.value = '';
           dom.lrcDropdown.innerHTML = '';
@@ -16415,9 +17558,11 @@
         mountSharedMusicCard(state.mode);
         if (dom.roadmapPanel) dom.roadmapPanel.classList.add('hidden');
         if (dom.radicalsPanel) dom.radicalsPanel.classList.add('hidden');
+        if (dom.starredPanel) dom.starredPanel.classList.add('hidden');
         if (dom.setupForm) dom.setupForm.classList.remove('hidden');
 
         if (shouldAnimate) playModeFade(dom.setupForm, { animClass: 'motion-blur-in' });
+        MotionSystem.observeRevealBoxes(dom.setupForm);
       }
 
       // ============================================================
@@ -16568,7 +17713,7 @@
           const selected = showSelect && state.roadmapSelectedWords.has(item.word);
 
           const card = document.createElement('div');
-          card.className = `rm-word-card${count >= 1 ? ' practiced' : ''}${selected ? ' selected' : ''}`;
+          card.className = `rm-word-card reveal-box${count >= 1 ? ' practiced' : ''}${selected ? ' selected' : ''}`;
           card.dataset.word = item.word;
           card.setAttribute('role', 'button');
           card.setAttribute('tabindex', '0');
@@ -16591,6 +17736,21 @@
             badge.title = `Đã luyện ${count} lượt`;
             topRight.appendChild(badge);
           }
+
+          const starredNow = typeof isStarred === 'function' && isStarred(item.word);
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.className = `btn-star-toggle${starredNow ? ' is-starred' : ''}`;
+          starBtn.dataset.starWord = item.word;
+          starBtn.dataset.starPinyin = item.pinyin || '';
+          starBtn.dataset.starMeaning = item.vi || item.en || '';
+          starBtn.dataset.starLevel = String(item.level || state.roadmapLevel || 1);
+          starBtn.title = starredNow ? 'Bỏ gắn sao từ này' : 'Gắn sao từ này để ôn lại';
+          starBtn.setAttribute('aria-label', `Gắn sao ${item.word}`);
+          starBtn.setAttribute('aria-pressed', String(starredNow));
+          starBtn.innerHTML =
+            '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+          topRight.appendChild(starBtn);
 
           const ttsBtn = document.createElement('button');
           ttsBtn.type = 'button';
@@ -16730,6 +17890,7 @@
             );
           });
           dom.roadmapSearchGrid.appendChild(frag);
+          MotionSystem.observeRevealBoxes(dom.roadmapSearchGrid);
         }
 
         function renderOverview(animate = false) {
@@ -16799,7 +17960,7 @@
 
               const btn = document.createElement('button');
               btn.type = 'button';
-              btn.className = `stage-card${cleared ? ' cleared' : ''}`;
+              btn.className = `stage-card reveal-box${cleared ? ' cleared' : ''}`;
               btn.dataset.stageIdx = String(st.globalIdx);
               btn.innerHTML = `
                 ${cleared ? '<span class="stage-cleared-seal" aria-label="Thông quan">通关</span>' : ''}
@@ -16865,6 +18026,7 @@
           overviewDirty = false;
           lastOverviewKey = `${state.roadmapLevel}|${state.dictReady ? 1 : 0}|${words.length}`;
           renderSearchResults();
+          MotionSystem.observeRevealBoxes(dom.roadmapTopicsList);
 
           if (animate) {
             MotionSystem.animateRoadmapReveal(dom.roadmapTopicsList, hasTopics ? '.roadmap-topic-group' : '.stage-card');
@@ -16997,8 +18159,11 @@
           hasRenderedDetail = true;
           detailDirty = false;
           lastDetailKey = `${state.roadmapLevel}|${idx}|${state.roadmapFilter}|${state.rmPracticeMode}`;
+          MotionSystem.observeRevealBoxes(dom.roadmapWordGrid);
 
           if (animate) {
+            const detailHead = dom.roadmapDetailView ? dom.roadmapDetailView.querySelector('.roadmap-detail-head') : null;
+            if (detailHead) MotionSystem.playInteractionBlur(detailHead);
             MotionSystem.animateRoadmapReveal(dom.roadmapWordGrid, '.rm-word-card');
           }
           if (celebrateNewlyCleared && cleared) {
@@ -17166,9 +18331,33 @@
                 dom.roadmapDetailView.classList.add('hidden');
                 dom.roadmapOverviewView.classList.remove('hidden');
                 syncPracticeModeUI();
+                MotionSystem.observeRevealBoxes(dom.roadmapTopicsList);
               }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             });
+          }
+
+          // Event delegation for compact Star button (.btn-star-toggle) on Roadmap cards
+          const handleDelegatedStarClick = (e) => {
+            const btn = e.target && e.target.closest ? e.target.closest('.btn-star-toggle') : null;
+            if (!btn) return;
+            e.stopPropagation();
+            e.preventDefault();
+            const wordStr = btn.dataset.starWord || '';
+            if (!wordStr) return;
+            toggleStarWord({
+              key: wordStr,
+              char: wordStr,
+              pinyin: btn.dataset.starPinyin || getFallbackPinyin(wordStr),
+              meaning: btn.dataset.starMeaning || getWordViMeaning(wordStr) || '',
+              hskLevel: Number(btn.dataset.starLevel || state.roadmapLevel || 1),
+            });
+          };
+          if (dom.roadmapWordGrid) {
+            dom.roadmapWordGrid.addEventListener('click', handleDelegatedStarClick, true);
+          }
+          if (dom.roadmapSearchGrid) {
+            dom.roadmapSearchGrid.addEventListener('click', handleDelegatedStarClick, true);
           }
 
           dom.roadmapFilterBtns.forEach((btn) => {
@@ -18180,7 +19369,7 @@
 
             matched.forEach((it) => {
               const card = document.createElement('article');
-              card.className = 'spoken-card';
+              card.className = 'spoken-card reveal-box';
               card.innerHTML =
                 `<div class="spoken-cols">` +
                 `<div class="spoken-col spoken-col-book">` +
@@ -18213,6 +19402,7 @@
               '<div class="spoken-empty">Không tìm thấy mẫu khẩu ngữ nào khớp từ khóa. Thử từ khóa khác hoặc chọn "Tất cả".</div>';
           } else {
             dom.spokenList.appendChild(frag);
+            MotionSystem.observeRevealBoxes(dom.spokenList, dom.spokenList);
           }
 
           if (dom.spokenCountMeta) {
@@ -18225,6 +19415,7 @@
           dom.spokenModal.classList.add('open');
           dom.spokenModal.setAttribute('aria-hidden', 'false');
           ensureData();
+          MotionSystem.observeRevealBoxes(dom.spokenList, dom.spokenList);
         }
 
         function closeModal() {
@@ -18500,7 +19691,7 @@
           items.forEach((r) => {
             const c = getCount(r.id);
             const card = document.createElement('article');
-            card.className = `radical-card${c >= 1 ? ' learned' : ''}`;
+            card.className = `radical-card reveal-box${c >= 1 ? ' learned' : ''}`;
             const exHtml = r.examples
               .map(
                 (ex) =>
@@ -18536,6 +19727,7 @@
           hasRendered = true;
           isDirty = false;
           lastRenderKey = `${activeGroup}|${activeStatus}`;
+          MotionSystem.observeRevealBoxes(dom.radicalsGrid);
         }
 
         function onEnterMode() {
@@ -18602,6 +19794,472 @@
 
         return { init, onEnterMode, markDirty, render, recordCompleted, getCount };
       })();
+
+      // ============================================================
+      // 3C-5. MODE 5: STARRED REVIEW ENGINE (星集 ÔN SAO) + 4 CENTRALIZED HELPERS
+      // Storage: moyun_starred_words_v1 (array), moyun_autostar_v1 (boolean, default true)
+      // ============================================================
+      let starredDirty = true;
+
+      const StarredEngine = (() => {
+        let starredList = []; // Array<{ key, char, pinyin, meaning, hskLevel, wrongCount, reviewCount, starredAt }>
+        let mistakeTracker = Object.create(null); // key -> cumulative wrongCount even before starring
+        let autoStarEnabled = true;
+        let activeFilter = 'all'; // 'all' | 'mistakes' | 'unmastered'
+        let hasRendered = false;
+        let lastRenderKey = '';
+        let toastTimer = null;
+        let turnMistakeToken = ''; // Prevents counting repeated stroke misses in a single word turn
+
+        function showStarToast(msg) {
+          if (!dom.starToast || !msg) return;
+          if (toastTimer) {
+            clearTimeout(toastTimer);
+            toastTimer = null;
+          }
+          dom.starToast.textContent = msg;
+          dom.starToast.classList.add('show');
+          toastTimer = setTimeout(() => {
+            if (dom.starToast) dom.starToast.classList.remove('show');
+            toastTimer = null;
+          }, 2300);
+        }
+
+        function load() {
+          starredList = [];
+          mistakeTracker = Object.create(null);
+          try {
+            const raw = localStorage.getItem(STORAGE_KEYS.starredWords);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) {
+                const seen = new Set();
+                parsed.forEach((it) => {
+                  const char = String(it?.char || it?.key || '').trim();
+                  if (!char || seen.has(char)) return;
+                  seen.add(char);
+                  const entry = {
+                    key: char,
+                    char,
+                    pinyin: String(it?.pinyin || '').normalize('NFC'),
+                    meaning: String(it?.meaning || ''),
+                    hskLevel: Number(it?.hskLevel) >= 1 && Number(it?.hskLevel) <= 9 ? Math.floor(Number(it.hskLevel)) : 1,
+                    wrongCount: Math.max(0, Math.floor(Number(it?.wrongCount) || 0)),
+                    reviewCount: Math.max(0, Math.floor(Number(it?.reviewCount) || 0)),
+                    starredAt: Number(it?.starredAt) || Date.now(),
+                  };
+                  starredList.push(entry);
+                  mistakeTracker[char] = entry.wrongCount;
+                });
+              }
+            }
+          } catch (_) {}
+
+          try {
+            const rawAuto = localStorage.getItem(STORAGE_KEYS.autoStar);
+            if (rawAuto === null) {
+              autoStarEnabled = true;
+            } else {
+              autoStarEnabled = rawAuto !== 'false' && rawAuto !== '0';
+            }
+          } catch (_) {
+            autoStarEnabled = true;
+          }
+
+          if (dom.chkAutostarToggle) {
+            dom.chkAutostarToggle.checked = autoStarEnabled;
+          }
+          starredDirty = true;
+        }
+
+        function persistList() {
+          try {
+            localStorage.setItem(STORAGE_KEYS.starredWords, JSON.stringify(starredList));
+          } catch (_) {}
+        }
+
+        function persistAutoStar() {
+          try {
+            localStorage.setItem(STORAGE_KEYS.autoStar, String(autoStarEnabled));
+          } catch (_) {}
+        }
+
+        function normalizeWordPayload(wordObj) {
+          if (!wordObj) return null;
+          const char = String(wordObj.char || wordObj.word || wordObj.key || '').trim();
+          if (!char) return null;
+          const dictEntry = state.dictMap.get(char);
+          const py = String(wordObj.pinyin || dictEntry?.pinyin || getFallbackPinyin(char) || '').normalize('NFC');
+          const meaning = String(
+            wordObj.meaning || wordObj.vi || (typeof getWordViMeaning === 'function' ? getWordViMeaning(char) : '') || dictEntry?.en || ''
+          ).trim();
+          const hskLevel = Number(wordObj.hskLevel || wordObj.level || dictEntry?.level || 1);
+          return {
+            key: char,
+            char,
+            pinyin: py,
+            meaning,
+            hskLevel: hskLevel >= 1 && hskLevel <= 9 ? Math.floor(hskLevel) : 1,
+          };
+        }
+
+        function findIndex(key) {
+          const k = String(key || '').trim();
+          if (!k) return -1;
+          return starredList.findIndex((it) => it.key === k || it.char === k);
+        }
+
+        function syncVisibleStarButtons(key = null) {
+          // 1. Practice screen active star button
+          if (dom.btnPracticeStar) {
+            const curItem = state.practiceQueue && state.practiceQueue[state.wordIdx];
+            const curKey = curItem ? String(curItem.word || '') : '';
+            const active = Boolean(curKey && isStarred(curKey));
+            dom.btnPracticeStar.classList.toggle('is-starred', active);
+            dom.btnPracticeStar.setAttribute('aria-pressed', String(active));
+            dom.btnPracticeStar.title = active ? 'Bỏ gắn sao từ này' : 'Gắn sao từ này để ôn lại';
+          }
+          // 2. Roadmap cards (or any DOM element carrying data-star-word)
+          const selector = key ? `.btn-star-toggle[data-star-word="${CSS.escape ? CSS.escape(key) : key}"]` : '.btn-star-toggle[data-star-word]';
+          try {
+            document.querySelectorAll(selector).forEach((btn) => {
+              const w = btn.dataset.starWord || '';
+              const active = Boolean(w && isStarred(w));
+              btn.classList.toggle('is-starred', active);
+              btn.setAttribute('aria-pressed', String(active));
+              btn.title = active ? 'Bỏ gắn sao từ này' : 'Gắn sao từ này để ôn lại';
+            });
+          } catch (_) {}
+        }
+
+        function resetTurnMistakeGuard(turnToken) {
+          turnMistakeToken = String(turnToken || '');
+        }
+
+        function hasRecordedMistakeThisTurn(turnToken) {
+          return Boolean(turnToken && turnMistakeToken === String(turnToken));
+        }
+
+        function isStarredImpl(key) {
+          return findIndex(key) !== -1;
+        }
+
+        function toggleStarWordImpl(wordObj) {
+          const info = normalizeWordPayload(wordObj);
+          if (!info) return false;
+          const idx = findIndex(info.key);
+          let nowStarred = false;
+          if (idx !== -1) {
+            starredList.splice(idx, 1);
+            nowStarred = false;
+            showStarToast(`Đã bỏ ★「${info.char}」`);
+          } else {
+            const prevWrong = Math.max(0, Number(mistakeTracker[info.key] || 0));
+            starredList.unshift({
+              key: info.key,
+              char: info.char,
+              pinyin: info.pinyin,
+              meaning: info.meaning,
+              hskLevel: info.hskLevel,
+              wrongCount: prevWrong,
+              reviewCount: 0,
+              starredAt: Date.now(),
+            });
+            nowStarred = true;
+            showStarToast(`Đã gắn ★「${info.char}」vào Ôn sao`);
+          }
+          persistList();
+          starredDirty = true;
+          syncVisibleStarButtons(info.key);
+          if (state.mode === 'starred') {
+            render();
+          }
+          return nowStarred;
+        }
+
+        function recordWordMistakeImpl(wordObj, turnToken = '') {
+          const info = normalizeWordPayload(wordObj);
+          if (!info) return 0;
+          const token = String(turnToken || `${state.stage}|${state.wordIdx}|${info.key}`);
+          // Increment at most ONCE per practice turn of this word
+          if (turnMistakeToken === token) {
+            return Number(mistakeTracker[info.key] || 0);
+          }
+          turnMistakeToken = token;
+
+          const idx = findIndex(info.key);
+          const nextWrong = (idx !== -1 ? starredList[idx].wrongCount : Number(mistakeTracker[info.key] || 0)) + 1;
+          mistakeTracker[info.key] = nextWrong;
+
+          if (idx !== -1) {
+            starredList[idx].wrongCount = nextWrong;
+            if (!starredList[idx].meaning && info.meaning) starredList[idx].meaning = info.meaning;
+            if (!starredList[idx].pinyin && info.pinyin) starredList[idx].pinyin = info.pinyin;
+            persistList();
+            starredDirty = true;
+          } else if (autoStarEnabled && nextWrong >= 3) {
+            starredList.unshift({
+              key: info.key,
+              char: info.char,
+              pinyin: info.pinyin,
+              meaning: info.meaning,
+              hskLevel: info.hskLevel,
+              wrongCount: nextWrong,
+              reviewCount: 0,
+              starredAt: Date.now(),
+            });
+            persistList();
+            starredDirty = true;
+            syncVisibleStarButtons(info.key);
+            showStarToast(`Tự gắn ★「${info.char}」(sai ${nextWrong} lần)`);
+          }
+
+          if (state.mode === 'starred') {
+            render();
+          }
+          return nextWrong;
+        }
+
+        function recordStarReviewPassImpl(key, cleanPass = true) {
+          const idx = findIndex(key);
+          if (idx === -1) return;
+          const entry = starredList[idx];
+          entry.reviewCount = Math.max(0, Number(entry.reviewCount || 0)) + 1;
+          if (cleanPass && entry.wrongCount > 0) {
+            entry.wrongCount = Math.max(0, entry.wrongCount - 1);
+            mistakeTracker[entry.key] = entry.wrongCount;
+          }
+          persistList();
+          starredDirty = true;
+          if (state.mode === 'starred') {
+            render();
+          }
+        }
+
+        function getFilteredList() {
+          return starredList.filter((it) => {
+            if (activeFilter === 'mistakes') return it.wrongCount >= 2;
+            if (activeFilter === 'unmastered') return it.reviewCount === 0 || it.wrongCount > 0;
+            return true;
+          });
+        }
+
+        function buildReviewQueue(list) {
+          return list.map((it) => {
+            const dictRec = state.dictMap.get(it.char);
+            const staticRec = state.staticDataMap.get(it.char);
+            return {
+              word: it.char,
+              level: it.hskLevel || dictRec?.level || 1,
+              pinyin: (it.pinyin || dictRec?.pinyin || getFallbackPinyin(it.char)).normalize('NFC'),
+              vi: it.meaning || staticRec?.vi || (typeof getWordViMeaning === 'function' ? getWordViMeaning(it.char) : '') || '',
+              en: dictRec?.en || '',
+              ex: staticRec?.ex || '',
+              exVi: staticRec?.exVi || '',
+              context: staticRec?.ex || '',
+            };
+          });
+        }
+
+        function startReviewList(list, titleLabel) {
+          if (!list || list.length === 0) {
+            showStarToast('Danh sách lọc hiện đang trống — hãy gắn ★ hoặc đổi bộ lọc.');
+            return;
+          }
+          const queue = buildReviewQueue(list);
+          startWritingWithQueue(queue, {
+            fromEl: dom.screenSetup,
+            title: titleLabel || `星集 · Ôn sao (${queue.length} từ)`,
+            sealChar: '星',
+            sourceMode: 'starred',
+            roadmapStageIdx: null,
+            wasStageClearedBefore: false,
+          });
+        }
+
+        function speakerSvg() {
+          return (
+            '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            '</svg>'
+          );
+        }
+
+        function starFilledSvg() {
+          return (
+            '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>' +
+            '</svg>'
+          );
+        }
+
+        function render() {
+          if (!dom.starredGrid) return;
+          const totalCount = starredList.length;
+          const totalMistakes = starredList.reduce((acc, it) => acc + Math.max(0, Number(it.wrongCount || 0)), 0);
+
+          if (dom.starredTotalCount) dom.starredTotalCount.textContent = String(totalCount);
+          if (dom.starredTotalMistakes) dom.starredTotalMistakes.textContent = String(totalMistakes);
+          if (dom.chkAutostarToggle) dom.chkAutostarToggle.checked = autoStarEnabled;
+
+          if (dom.starredFilterGroup) {
+            dom.starredFilterGroup.querySelectorAll('.starred-filter-btn').forEach((btn) => {
+              const act = btn.dataset.starFilter === activeFilter;
+              btn.classList.toggle('active', act);
+              btn.setAttribute('aria-selected', String(act));
+            });
+          }
+
+          const items = getFilteredList();
+          if (dom.btnStarredStart) {
+            dom.btnStarredStart.disabled = items.length === 0;
+          }
+
+          dom.starredGrid.innerHTML = '';
+          if (items.length === 0) {
+            const emptyMsg =
+              totalCount === 0
+                ? `<div class="starred-empty-box reveal-box">` +
+                  `<div class="starred-empty-ico" aria-hidden="true">★</div>` +
+                  `<div class="starred-empty-title">Chưa có từ nào được gắn sao</div>` +
+                  `<div class="starred-empty-desc">Khi luyện viết/gõ hoặc xem từ trong <strong>Lộ trình</strong>, bấm biểu tượng <strong>★</strong> để lưu lại từ khó. Ngoài ra, nếu bật <em>Tự gắn sao (sai ≥ 3)</em>, các từ hay viết sai sẽ tự động xuất hiện ở đây!</div>` +
+                  `</div>`
+                : `<div class="starred-empty-box reveal-box">` +
+                  `<div class="starred-empty-ico" aria-hidden="true">★</div>` +
+                  `<div class="starred-empty-title">Không có từ sao nào khớp bộ lọc này</div>` +
+                  `<div class="starred-empty-desc">Chuyển sang <strong>Tất cả sao</strong> để xem toàn bộ ${totalCount} từ đã lưu.</div>` +
+                  `</div>`;
+            dom.starredGrid.innerHTML = emptyMsg;
+            hasRendered = true;
+            starredDirty = false;
+            lastRenderKey = activeFilter;
+            MotionSystem.observeRevealBoxes(dom.starredGrid);
+            return;
+          }
+
+          const frag = document.createDocumentFragment();
+          items.forEach((it) => {
+            const card = document.createElement('article');
+            card.className = 'starred-card reveal-box';
+            const meaningTxt = it.meaning || (typeof getWordViMeaning === 'function' ? getWordViMeaning(it.char) : '') || 'Từ đã đánh dấu';
+            card.innerHTML =
+              `<div class="starred-card-head">` +
+              `<div class="starred-word-main">` +
+              `<span class="starred-char">${escapeHtml(it.char)}</span>` +
+              `<span class="starred-pinyin">${escapeHtml((it.pinyin || getFallbackPinyin(it.char)).normalize('NFC'))}</span>` +
+              `</div>` +
+              `<div class="starred-head-actions">` +
+              `<button type="button" class="icon-circle-btn tts-btn star-tts-btn" data-star-speak="${escapeHtml(it.char)}" title="Nghe phát âm" aria-label="Nghe phát âm ${escapeHtml(it.char)}">${speakerSvg()}</button>` +
+              `<button type="button" class="btn-star-toggle is-starred star-remove-btn" data-star-unstar="${escapeHtml(it.key)}" title="Bỏ gắn sao" aria-label="Bỏ gắn sao ${escapeHtml(it.char)}" aria-pressed="true">${starFilledSvg()}</button>` +
+              `</div>` +
+              `</div>` +
+              `<div class="starred-meaning">${escapeHtml(meaningTxt)}</div>` +
+              `<div class="starred-card-foot">` +
+              `<div class="starred-badges-wrap">` +
+              `<span class="hsk-badge lv-${Math.min(3, Math.max(1, it.hskLevel || 1))}">HSK ${it.hskLevel || 1}</span>` +
+              (it.wrongCount > 0 ? `<span class="starred-wrong-badge">Sai ${it.wrongCount} lần</span>` : '') +
+              (it.reviewCount > 0 ? `<span class="starred-pass-badge">Ôn ×${it.reviewCount}</span>` : '') +
+              `</div>` +
+              `<button type="button" class="btn btn-primary starred-practice-one-btn" data-star-practice="${escapeHtml(it.key)}">Ôn ngay</button>` +
+              `</div>`;
+            frag.appendChild(card);
+          });
+          dom.starredGrid.appendChild(frag);
+          hasRendered = true;
+          starredDirty = false;
+          lastRenderKey = activeFilter;
+          MotionSystem.observeRevealBoxes(dom.starredGrid);
+        }
+
+        function onEnterMode() {
+          if (!hasRendered || starredDirty || lastRenderKey !== activeFilter) {
+            render();
+          }
+        }
+
+        function init() {
+          load();
+          if (dom.starredFilterGroup) {
+            dom.starredFilterGroup.addEventListener('click', (e) => {
+              const btn = e.target && e.target.closest ? e.target.closest('.starred-filter-btn') : null;
+              if (!btn) return;
+              const next = btn.dataset.starFilter || 'all';
+              if (next === activeFilter && hasRendered && !starredDirty) return;
+              activeFilter = next;
+              starredDirty = true;
+              render();
+            });
+          }
+          if (dom.chkAutostarToggle) {
+            dom.chkAutostarToggle.addEventListener('change', () => {
+              autoStarEnabled = Boolean(dom.chkAutostarToggle.checked);
+              persistAutoStar();
+              showStarToast(autoStarEnabled ? 'Đã bật Tự gắn sao (sai ≥ 3 lần)' : 'Đã tắt Tự gắn sao tự động');
+            });
+          }
+          if (dom.btnStarredStart) {
+            dom.btnStarredStart.addEventListener('click', () => {
+              const list = getFilteredList();
+              startReviewList(list, `星集 · Ôn sao (${list.length} từ)`);
+            });
+          }
+          if (dom.starredGrid) {
+            dom.starredGrid.addEventListener('click', (e) => {
+              const ttsBtn = e.target && e.target.closest ? e.target.closest('.star-tts-btn') : null;
+              if (ttsBtn) {
+                e.stopPropagation();
+                const ch = ttsBtn.dataset.starSpeak || '';
+                if (ch) speakChinese(ch, ttsBtn);
+                return;
+              }
+              const unstarBtn = e.target && e.target.closest ? e.target.closest('.star-remove-btn') : null;
+              if (unstarBtn) {
+                e.stopPropagation();
+                const key = unstarBtn.dataset.starUnstar || '';
+                if (key) toggleStarWordImpl({ key, char: key });
+                return;
+              }
+              const pracBtn = e.target && e.target.closest ? e.target.closest('.starred-practice-one-btn') : null;
+              if (pracBtn) {
+                const key = pracBtn.dataset.starPractice || '';
+                const idx = findIndex(key);
+                if (idx !== -1) {
+                  startReviewList([starredList[idx]], `星集 · Ôn sao · ${starredList[idx].char}`);
+                }
+              }
+            });
+          }
+        }
+
+        return {
+          init,
+          onEnterMode,
+          render,
+          isStarred: isStarredImpl,
+          toggleStarWord: toggleStarWordImpl,
+          recordWordMistake: recordWordMistakeImpl,
+          recordStarReviewPass: recordStarReviewPassImpl,
+          syncVisibleStarButtons,
+          resetTurnMistakeGuard,
+          hasRecordedMistakeThisTurn,
+          showStarToast,
+        };
+      })();
+
+      // 4 Centralized Starred Review Helper Functions (Shared across all 5 Modes)
+      function isStarred(key) {
+        return StarredEngine.isStarred(key);
+      }
+      function toggleStarWord(wordObj) {
+        return StarredEngine.toggleStarWord(wordObj);
+      }
+      function recordWordMistake(wordObj, turnToken = '') {
+        return StarredEngine.recordWordMistake(wordObj, turnToken);
+      }
+      function recordStarReviewPass(key, cleanPass = true) {
+        return StarredEngine.recordStarReviewPass(key, cleanPass);
+      }
 
       // ============================================================
       // 3D. PARALLEL DUEL MODE (对决模式 · PeerJS / WebRTC + BroadcastChannel)
@@ -20753,12 +22411,259 @@
         }, 1800);
       }
 
-      // Stage 3 "跳过 Bỏ qua": skips current word cleanly WITHOUT incrementing practiceCount
-      function skipCurrentWord() {
-        if (state.stage !== 3) return;
+      let practiceTurnSeq = 0;
+      let currentPracticeTurnToken = '';
+
+      // ============================================================
+      // SHARED INPUT MODE CONTROLLER (✍ Viết nét <-> ⌨ Gõ phím) FOR ALL 5 MODES
+      // Persists choice in localStorage (moyun_input_mode_v1); disabled during 1v1 Duel
+      // ============================================================
+      const PracticeInputMode = (() => {
+        let mode = 'write'; // 'write' | 'type'
+        let isComposing = false;
+        let locked = false;
+        let hintVisible = false;
+
+        function normalizePinyinForMatch(str) {
+          return String(str || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/ü/gi, 'u')
+            .replace(/v/gi, 'u')
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '');
+        }
+
+        function matchesAnswer(rawVal, item) {
+          if (!item) return false;
+          const clean = String(rawVal || '').trim();
+          if (!clean) return false;
+
+          // 1. Exact Hanzi match (and Radical variants if practicing Radicals)
+          if (clean === String(item.word || '').trim()) return true;
+          if (item.radicalMeta) {
+            const variants = String(item.radicalMeta.radical || '')
+              .split(/[\/·,\s]+/)
+              .map((s) => s.trim())
+              .filter(Boolean);
+            if (item.radicalMeta.writeChar) variants.push(item.radicalMeta.writeChar);
+            if (item.radicalMeta.fallbackChar) variants.push(item.radicalMeta.fallbackChar);
+            if (variants.includes(clean)) return true;
+          }
+
+          // 2. Toneless Pinyin match (NFD diacritics stripped, ü/v/u unified)
+          const normUser = normalizePinyinForMatch(clean);
+          const normTarget = normalizePinyinForMatch(item.pinyin || getFallbackPinyin(item.word));
+          if (normUser && normTarget && normUser === normTarget) return true;
+
+          return false;
+        }
+
+        function load() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEYS.inputMode);
+            mode = saved === 'type' ? 'type' : 'write';
+          } catch (_) {
+            mode = 'write';
+          }
+        }
+
+        function save() {
+          try {
+            localStorage.setItem(STORAGE_KEYS.inputMode, mode);
+          } catch (_) {}
+        }
+
+        function isTypingActive() {
+          return mode === 'type' && !DuelEngine.isPlaying();
+        }
+
+        function applyUI(animate = false) {
+          const isDuel = DuelEngine.isPlaying();
+          const typing = !isDuel && mode === 'type';
+          const srcMode = state.practiceSource ? state.practiceSource.sourceMode : '';
+          const isSinglePass = isDuel || srcMode === 'radicals' || srcMode === 'starred';
+
+          if (dom.practiceInputModeBar) {
+            dom.practiceInputModeBar.classList.toggle('hidden', isDuel);
+          }
+          if (dom.btnInputWrite) {
+            dom.btnInputWrite.classList.toggle('active', !typing);
+            dom.btnInputWrite.setAttribute('aria-pressed', String(!typing));
+          }
+          if (dom.btnInputType) {
+            dom.btnInputType.classList.toggle('active', typing);
+            dom.btnInputType.setAttribute('aria-pressed', String(typing));
+          }
+          if (dom.practiceStageShell) {
+            dom.practiceStageShell.classList.toggle('input-mode-type', typing);
+          }
+          if (dom.practiceTypingPane) {
+            dom.practiceTypingPane.classList.toggle('hidden', !typing);
+          }
+          if (dom.practiceStageStepper) {
+            dom.practiceStageStepper.classList.toggle('hidden', isSinglePass || typing);
+          }
+
+          if (animate) {
+            const targetPane = typing ? dom.practiceTypingPane : dom.writerStage;
+            if (targetPane) MotionSystem.playInteractionBlur(targetPane);
+          }
+
+          if (typing && dom.practiceTypeInput && dom.screenPractice && !dom.screenPractice.classList.contains('hidden')) {
+            requestAnimationFrame(() => {
+              try { dom.practiceTypeInput.focus({ preventScroll: true }); } catch (_) {}
+            });
+          } else if (!typing && dom.practiceTypeInput && document.activeElement === dom.practiceTypeInput) {
+            dom.practiceTypeInput.blur();
+          }
+        }
+
+        function setMode(nextMode, animate = true) {
+          const clean = nextMode === 'type' ? 'type' : 'write';
+          if (clean === mode && !animate) {
+            applyUI(false);
+            return;
+          }
+          mode = clean;
+          save();
+          applyUI(animate);
+          const item = state.practiceQueue && state.practiceQueue[state.wordIdx];
+          if (item && isTypingActive()) {
+            syncForCurrentWord(item);
+          }
+        }
+
+        function syncForCurrentWord(item) {
+          locked = false;
+          hintVisible = false;
+          if (!item) return;
+          if (dom.practiceTypeInput) {
+            dom.practiceTypeInput.value = '';
+            dom.practiceTypeInput.classList.remove('ptype-correct', 'ptype-wrong');
+          }
+          if (dom.practiceTypeFeedback) {
+            dom.practiceTypeFeedback.textContent = '';
+            dom.practiceTypeFeedback.className = 'ptype-feedback';
+          }
+          if (dom.ptypeHintStrip) {
+            dom.ptypeHintStrip.classList.add('hidden');
+          }
+          if (dom.ptypeHintZh) {
+            dom.ptypeHintZh.textContent = item.radicalMeta ? item.radicalMeta.radical : item.word;
+          }
+          if (dom.ptypeHintPy) {
+            dom.ptypeHintPy.textContent = (item.pinyin || getFallbackPinyin(item.word)).normalize('NFC');
+          }
+          if (dom.btnPtypeHint) {
+            dom.btnPtypeHint.setAttribute('aria-pressed', 'false');
+          }
+          applyUI(false);
+        }
+
+        function toggleHint() {
+          if (!dom.ptypeHintStrip) return;
+          hintVisible = !hintVisible;
+          dom.ptypeHintStrip.classList.toggle('hidden', !hintVisible);
+          if (dom.btnPtypeHint) dom.btnPtypeHint.setAttribute('aria-pressed', String(hintVisible));
+          if (hintVisible) {
+            MotionSystem.playInteractionBlur(dom.ptypeHintStrip);
+          }
+        }
+
+        function triggerWrongShake(msg) {
+          if (dom.practiceTypeInput) {
+            dom.practiceTypeInput.classList.remove('ptype-wrong', 'ptype-correct');
+            requestAnimationFrame(() => {
+              if (dom.practiceTypeInput) dom.practiceTypeInput.classList.add('ptype-wrong');
+            });
+          }
+          if (dom.practiceTypeFeedback) {
+            dom.practiceTypeFeedback.textContent = msg;
+            dom.practiceTypeFeedback.className = 'ptype-feedback err';
+          }
+        }
+
+        function submitCheck() {
+          if (isComposing || locked || !isTypingActive()) return;
+          const item = state.practiceQueue && state.practiceQueue[state.wordIdx];
+          if (!item || !dom.practiceTypeInput) return;
+
+          const raw = dom.practiceTypeInput.value;
+          if (!raw.trim()) {
+            triggerWrongShake('Vui lòng gõ chữ Hán hoặc Pinyin không dấu.');
+            return;
+          }
+
+          if (matchesAnswer(raw, item)) {
+            locked = true;
+            state.totalStrokesCorrect += 1;
+            dom.practiceTypeInput.classList.remove('ptype-wrong');
+            dom.practiceTypeInput.classList.add('ptype-correct');
+            if (dom.practiceTypeFeedback) {
+              dom.practiceTypeFeedback.textContent = `Chính xác! ${item.word} (${item.pinyin})`;
+              dom.practiceTypeFeedback.className = 'ptype-feedback ok';
+            }
+            speakChinese(item.word);
+            setTimeout(() => {
+              handleWordCompleted(item, { fromTyping: true });
+            }, 260);
+          } else {
+            state.totalStrokesMistakes += 1;
+            SoundFX.playMistake();
+            recordWordMistake(item, currentPracticeTurnToken);
+            const ans = item.radicalMeta ? `${item.radicalMeta.radical} (${item.pinyin})` : `${item.word} (${item.pinyin})`;
+            triggerWrongShake(`Chưa khớp · Đáp án: ${ans}`);
+            dom.practiceTypeInput.select();
+          }
+        }
+
+        function init() {
+          load();
+          if (dom.btnInputWrite) {
+            dom.btnInputWrite.addEventListener('click', () => setMode('write', true));
+          }
+          if (dom.btnInputType) {
+            dom.btnInputType.addEventListener('click', () => setMode('type', true));
+          }
+          if (dom.btnPtypeHint) {
+            dom.btnPtypeHint.addEventListener('click', toggleHint);
+          }
+          if (dom.btnPtypeCheck) {
+            dom.btnPtypeCheck.addEventListener('click', submitCheck);
+          }
+          if (dom.btnPtypeSkip) {
+            dom.btnPtypeSkip.addEventListener('click', () => skipCurrentWord(true));
+          }
+          if (dom.practiceTypeInput) {
+            dom.practiceTypeInput.addEventListener('compositionstart', () => {
+              isComposing = true;
+            });
+            dom.practiceTypeInput.addEventListener('compositionend', () => {
+              isComposing = false;
+            });
+            dom.practiceTypeInput.addEventListener('keydown', (e) => {
+              // Prevent global app shortcuts while typing in the practice input
+              e.stopPropagation();
+              if (e.key === 'Enter' && !isComposing && !e.isComposing && e.keyCode !== 229) {
+                e.preventDefault();
+                submitCheck();
+              }
+            });
+          }
+        }
+
+        return { init, setMode, applyUI, syncForCurrentWord, isTypingActive };
+      })();
+
+      // "跳过 Bỏ qua": skips current word cleanly WITHOUT incrementing practiceCount (records mistake for Auto-Star)
+      function skipCurrentWord(forceAllow = false) {
+        const isStarredMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'starred');
+        if (!forceAllow && state.stage !== 3 && !isStarredMode && !PracticeInputMode.isTypingActive()) return;
         const item = state.practiceQueue[state.wordIdx];
         if (!item) return;
 
+        if (!DuelEngine.isPlaying()) recordWordMistake(item, currentPracticeTurnToken);
         clearPeekTimer();
         cancelActiveWriters();
         stopTts();
@@ -20812,6 +22717,8 @@
           onMistake() {
             state.totalStrokesMistakes += 1;
             SoundFX.playMistake();
+            // Record mistake at most ONCE per practice turn for Auto-Star tracking (personal practice only, not 1v1)
+            if (!DuelEngine.isPlaying()) recordWordMistake(item, currentPracticeTurnToken);
 
             if (isDualLayer) {
               handLayer.rejectMistakeStroke();
@@ -20864,17 +22771,24 @@
         if (durationMs > 0) setTimeout(() => dom.stageBanner.classList.add('hidden'), durationMs);
       }
 
-      function handleWordCompleted(item) {
+      function handleWordCompleted(item, opts = {}) {
         clearPeekTimer();
         SoundFX.playWordSuccess();
 
+        const fromTyping = Boolean(opts && opts.fromTyping);
         const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
-        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3 || isRadicalsMode);
+        const isStarredMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'starred');
+        const hadMistakeThisTurn = StarredEngine.hasRecordedMistakeThisTurn(currentPracticeTurnToken);
+
+        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3 || isRadicalsMode || isStarredMode || fromTyping);
 
         if (isRadicalsMode) {
           state.stage3CompletedWords.push(item);
           if (item.radicalMeta && item.radicalMeta.id) {
             RadicalsEngine.recordCompleted(item.radicalMeta.id);
+          }
+          if (isStarred(item.word)) {
+            recordStarReviewPass(item.word, !hadMistakeThisTurn);
           }
           const isLastRad = state.wordIdx >= state.practiceQueue.length - 1;
           setTimeout(() => {
@@ -20884,7 +22798,26 @@
             } else {
               showPracticeSummary();
             }
-          }, 820);
+          }, fromTyping ? 520 : 820);
+          return;
+        }
+
+        if (isStarredMode || fromTyping) {
+          state.stage3CompletedWords.push(item);
+          // Reuse exact existing Social Credits progression (+10 new / +1 review) -> syncs Profile, Valorant Rank, Supabase Leaderboard
+          incrementWordPracticeCount(item.word, item.level);
+          if (isStarredMode || isStarred(item.word)) {
+            recordStarReviewPass(item.word, !hadMistakeThisTurn);
+          }
+          const isLastWord = state.wordIdx >= state.practiceQueue.length - 1;
+          setTimeout(() => {
+            if (!isLastWord) {
+              state.wordIdx += 1;
+              renderCurrentPracticeWord();
+            } else {
+              showPracticeSummary();
+            }
+          }, fromTyping ? 520 : 820);
           return;
         }
 
@@ -20898,6 +22831,9 @@
           // Auto-increment practice count (+1) upon completing Stage 3 of this word
           state.stage3CompletedWords.push(item);
           incrementWordPracticeCount(item.word, item.level);
+          if (isStarred(item.word)) {
+            recordStarReviewPass(item.word, !hadMistakeThisTurn);
+          }
           if (DuelEngine.isPlaying()) {
             const totalAtt = state.totalStrokesCorrect + state.totalStrokesMistakes;
             const acc = totalAtt > 0 ? Math.round((state.totalStrokesCorrect / totalAtt) * 100) : 100;
@@ -20932,12 +22868,23 @@
         stopTts();
         if (dom.stampOverlay) dom.stampOverlay.innerHTML = '';
 
+        // Fresh turn token for per-turn mistake de-duplication
+        currentPracticeTurnToken = `${++practiceTurnSeq}|${item.word}`;
+        StarredEngine.resetTurnMistakeGuard('');
+        StarredEngine.syncVisibleStarButtons(item.word);
+
         const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
+        const isStarredMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'starred');
         const radMeta = isRadicalsMode ? item.radicalMeta : null;
         if (isRadicalsMode) {
           dom.practiceStagePill.innerHTML = '';
           dom.practiceStagePill.appendChild(
             makeBilingualFragment(`部首 ${state.wordIdx + 1}/${state.practiceQueue.length}`, 'Tập viết bộ thủ')
+          );
+        } else if (isStarredMode) {
+          dom.practiceStagePill.innerHTML = '';
+          dom.practiceStagePill.appendChild(
+            makeBilingualFragment(`星标 ${state.wordIdx + 1}/${state.practiceQueue.length}`, 'Ôn từ gắn sao')
           );
         } else {
           updateStageHeaderUI();
@@ -20992,9 +22939,9 @@
           dom.promptMeaningEn.textContent = '';
         } else {
           const viNow = getWordViMeaning(item.word);
-          dom.promptMeaning.textContent = viNow || item.en || 'Đang tải nghĩa tiếng Việt…';
+          dom.promptMeaning.textContent = viNow || item.vi || item.en || 'Đang tải nghĩa tiếng Việt…';
           dom.promptMeaningEn.textContent = '';
-          if (!viNow) {
+          if (!viNow && !item.vi) {
             translateFallbackViaGtx(item.word, true).then((vi) => {
               const cur = state.practiceQueue[state.wordIdx];
               if (vi && cur && cur.word === item.word) {
@@ -21005,14 +22952,14 @@
         }
 
         // Stage-specific prompt & helper buttons
-        if (state.stage === 1 || isRadicalsMode) {
+        if (state.stage === 1 || isRadicalsMode || isStarredMode) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.promptContextWrap.classList.add('hidden');
           dom.btnDemoStroke.classList.remove('hidden');
           dom.btnStage3Hint.classList.add('hidden');
           dom.btnStage3Peek.classList.add('hidden');
-          dom.btnStage3Skip.classList.add('hidden');
+          dom.btnStage3Skip.classList.toggle('hidden', !isStarredMode);
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow, dom.promptMeaning]);
         } else if (state.stage === 2) {
           dom.promptPinyin.textContent = item.pinyin;
@@ -21048,11 +22995,17 @@
           MotionSystem.triggerMaskedReveal([dom.promptMeaning, dom.promptContextWrap]);
         }
 
-        // Build multi-character boxes (Stage 1 / Radicals: standard HanziWriter with outline ON; Stage 2 & 3: Dual-layer real brush canvas)
+        // Sync Shared Typing Pane state & focus if ⌨ Gõ phím is active
+        PracticeInputMode.syncForCurrentWord(item);
+        if (PracticeInputMode.isTypingActive()) {
+          MotionSystem.playInteractionBlur(dom.practiceTypingPane);
+        }
+
+        // Build multi-character boxes (Stage 1 / Radicals / Starred: standard HanziWriter with outline ON; Stage 2 & 3: Dual-layer real brush canvas)
         dom.writerStage.innerHTML = '';
         const boxSize = computeWriterBoxSize(chars.length);
         const pad = Math.max(12, Math.round(boxSize * 0.08));
-        const isStage1 = state.stage === 1 || isRadicalsMode;
+        const isStage1 = state.stage === 1 || isRadicalsMode || isStarredMode;
 
         if (!window.HanziWriter) {
           const msg = document.createElement('div');
@@ -21249,6 +23202,9 @@
         if (src.sourceMode === 'duel') {
           zh = '退出对决';
           vi = 'Rời phòng';
+        } else if (src.sourceMode === 'starred') {
+          zh = '返回星标';
+          vi = 'Về Ôn sao';
         } else if (src.sourceMode === 'radicals') {
           zh = '返回部首';
           vi = 'Về bộ thủ';
@@ -21284,6 +23240,7 @@
 
         const isDuel = opts.sourceMode === 'duel';
         const isRadicals = opts.sourceMode === 'radicals';
+        const isStarredReview = opts.sourceMode === 'starred';
         state.practiceQueue = queue;
         state.practiceSource = {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
@@ -21299,7 +23256,7 @@
         state.totalStrokesMistakes = 0;
 
         if (dom.practiceStageStepper) {
-          dom.practiceStageStepper.classList.toggle('hidden', isDuel || isRadicals);
+          dom.practiceStageStepper.classList.toggle('hidden', isDuel || isRadicals || isStarredReview || PracticeInputMode.isTypingActive());
         }
         if (!isDuel && dom.duelLiveBar) {
           dom.duelLiveBar.classList.add('hidden');
@@ -21312,6 +23269,7 @@
         dom.summaryCard.classList.add('hidden');
         dom.stageBanner.classList.add('hidden');
         updatePracticeBackButtonLabels();
+        PracticeInputMode.applyUI(false);
 
         closeWordPopover();
         const fromEl = opts.fromEl || dom.screenMap;
@@ -21837,6 +23795,8 @@
               const mistakes = Math.max(0, state.typingAttempts - state.typingCorrect);
               const acc = state.typingAttempts > 0 ? Math.min(100, Math.round((state.typingCorrect / state.typingAttempts) * 100)) : 100;
               DuelEngine.recordMistake(mistakes, acc);
+            } else {
+              recordWordMistake(item, `typing|${state.typingIdx}|${item.word}`);
             }
             dom.typingHanziInput.focus();
             dom.typingHanziInput.select();
@@ -22150,6 +24110,24 @@
           });
           return;
         }
+        if (src.sourceMode === 'starred') {
+          MotionSystem.transitionScreens(dom.screenPractice, dom.screenSetup, () => {
+            dom.screenPractice.classList.add('hidden');
+            if (dom.screenTyping) dom.screenTyping.classList.add('hidden');
+            dom.screenMap.classList.add('hidden');
+            dom.screenSetup.classList.remove('hidden');
+            if (state.mode !== 'starred') {
+              setMode('starred', false);
+            } else {
+              StarredEngine.render();
+            }
+            mountMiniPlayerToActiveScreen();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            MotionSystem.observeRevealBoxes(dom.starredPanel);
+            requestAnimationFrame(() => MotionSystem.updateModePill(true));
+          });
+          return;
+        }
         if (src.sourceMode === 'roadmap') {
           state.roadmapLevel = src.roadmapLevel || state.roadmapLevel || 1;
           state.roadmapStageIdx =
@@ -22206,6 +24184,12 @@
           window.scrollTo({ top: 0, behavior: 'auto' });
           if (state.mode === 'roadmap') {
             RoadmapEngine.refresh(false);
+          } else if (state.mode === 'radicals') {
+            RadicalsEngine.onEnterMode();
+            MotionSystem.observeRevealBoxes(dom.radicalsPanel);
+          } else if (state.mode === 'starred') {
+            StarredEngine.onEnterMode();
+            MotionSystem.observeRevealBoxes(dom.starredPanel);
           }
         });
       }
@@ -22220,12 +24204,17 @@
         if (dom.btnModeRadicals) {
           dom.btnModeRadicals.addEventListener('click', () => setMode('radicals', false));
         }
+        if (dom.btnModeStarred) {
+          dom.btnModeStarred.addEventListener('click', () => setMode('starred', false));
+        }
         RoadmapEngine.initEvents();
         TypingEngine.initEvents();
         DuelEngine.initEvents();
         LiveLeaderboard.init();
         SpokenGuide.init();
         RadicalsEngine.init();
+        StarredEngine.init();
+        PracticeInputMode.init();
 
         // Live content counter
         dom.contentInput.addEventListener('input', updateContentCounter);
@@ -22489,7 +24478,23 @@
         });
 
         dom.btnStage3Peek.addEventListener('click', peekCurrentCharacter);
-        dom.btnStage3Skip.addEventListener('click', skipCurrentWord);
+        dom.btnStage3Skip.addEventListener('click', () => skipCurrentWord(false));
+
+        // Shared ☆/★ star toggle on practice screen (all 5 modes)
+        if (dom.btnPracticeStar) {
+          dom.btnPracticeStar.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const item = state.practiceQueue[state.wordIdx];
+            if (!item) return;
+            toggleStarWord({
+              word: item.word,
+              pinyin: item.pinyin,
+              meaning: item.vi || '',
+              level: item.level,
+            });
+            StarredEngine.syncVisibleStarButtons(item.word);
+          });
+        }
 
         // Global Shui-Mo ink ripple at exact click/tap coordinate anywhere on the page
         document.addEventListener(
