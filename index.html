@@ -2705,8 +2705,7 @@
       flex-direction: column;
       gap: 10px;
       padding-right: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(74, 112, 88, 0.35) transparent;
+      /* Styled globally by V79 macOS scrollbar */
     }
 
     .trans-body::-webkit-scrollbar,
@@ -11959,8 +11958,7 @@
       background: linear-gradient(180deg, rgba(253, 249, 238, 0.86) 0%, rgba(255, 254, 249, 0.98) 50%, rgba(253, 249, 238, 0.86) 100%);
       border: 1px solid rgba(146, 110, 36, 0.24);
       text-align: center;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(184, 134, 30, 0.36) transparent;
+      /* Styled globally by V79 macOS scrollbar */
       transition:
         height 460ms cubic-bezier(0.22, 1, 0.36, 1),
         padding 460ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -15048,7 +15046,6 @@
       gap: 6px;
       overflow-x: auto;
       padding: 2px 1px 6px;
-      scrollbar-width: thin;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -15347,8 +15344,8 @@
       --edge-col: rgba(255, 252, 224, 0.98);
     }
     .profile-score-card[data-pframe="admin"] {
-      --glare-col: rgba(255, 168, 102, 0.32);
-      --edge-col: rgba(255, 198, 118, 0.95);
+      --glare-col: rgba(56, 152, 236, 0.34);
+      --edge-col: rgba(96, 184, 255, 0.96);
     }
     .profile-score-card[data-pframe="dev"] {
       --glare-col: rgba(226, 232, 240, 0.28);
@@ -16089,11 +16086,11 @@
       padding: 5px 15px;
       margin-bottom: 4px;
       border-radius: 999px;
-      background: linear-gradient(120deg, rgba(31, 52, 72, 0.95) 0%, rgba(53, 88, 118, 0.97) 50%, rgba(28, 47, 66, 0.95) 100%);
-      border: 1.3px solid rgba(165, 198, 224, 0.72);
+      background: linear-gradient(120deg, rgba(16, 36, 58, 0.96) 0%, rgba(29, 68, 108, 0.98) 50%, rgba(14, 31, 52, 0.96) 100%);
+      border: 1.3px solid rgba(116, 184, 242, 0.82);
       box-shadow:
-        0 0 16px rgba(92, 141, 182, 0.28),
-        inset 0 0 10px rgba(214, 230, 242, 0.16);
+        0 0 18px rgba(37, 137, 245, 0.34),
+        inset 0 0 10px rgba(186, 230, 253, 0.18);
       overflow: hidden;
       user-select: none;
     }
@@ -16110,8 +16107,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #9ec3df;
-      box-shadow: 0 0 8px #9ec3df, 0 0 14px #5c8db6;
+      background: #60b8ff;
+      box-shadow: 0 0 8px #60b8ff, 0 0 15px #2589f5;
       flex-shrink: 0;
       margin-right: 3px;
       animation: devDotPulse 2s ease-in-out infinite;
@@ -16137,15 +16134,15 @@
     }
     .profile-score-card[data-pframe="admin"] {
       background:
-        radial-gradient(circle at 50% 0%, rgba(122, 166, 202, 0.24) 0%, transparent 56%),
-        radial-gradient(circle at 85% 95%, rgba(71, 117, 156, 0.22) 0%, transparent 52%),
-        linear-gradient(145deg, #21374c 0%, #355876 52%, #1d3245 100%) !important;
-      border: 1.8px solid rgba(158, 195, 223, 0.72) !important;
+        radial-gradient(circle at 50% 0%, rgba(56, 142, 228, 0.28) 0%, transparent 56%),
+        radial-gradient(circle at 85% 95%, rgba(28, 96, 178, 0.26) 0%, transparent 52%),
+        linear-gradient(145deg, #102136 0%, #1d3d61 52%, #0c1a2c 100%) !important;
+      border: 1.8px solid rgba(92, 168, 238, 0.84) !important;
       box-shadow:
-        0 0 0 1px rgba(92, 141, 182, 0.30),
-        0 14px 36px rgba(24, 42, 60, 0.50),
-        0 0 24px rgba(92, 141, 182, 0.22),
-        inset 0 0 26px rgba(214, 230, 242, 0.09) !important;
+        0 0 0 1px rgba(37, 137, 245, 0.36),
+        0 14px 36px rgba(10, 22, 38, 0.62),
+        0 0 28px rgba(37, 137, 245, 0.30),
+        inset 0 0 26px rgba(147, 206, 255, 0.11) !important;
     }
     body.ldm-mode .profile-score-card[data-pframe="admin"] .adm-creator-banner::after,
     body.ldm-mode .adm-creator-dot {
@@ -16345,13 +16342,13 @@
     }
     .dev-login-intro.dissolving {
       opacity: 0;
-      filter: blur(18px);
-      transform: scale(1.03);
+      filter: blur(20px);
+      transform: scale(1.035);
       pointer-events: none;
       transition:
-        opacity 1150ms cubic-bezier(0.22, 1, 0.36, 1),
-        filter 1100ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1150ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 1480ms cubic-bezier(0.36, 0, 0.22, 1),
+        filter 1480ms cubic-bezier(0.36, 0, 0.22, 1),
+        transform 1480ms cubic-bezier(0.36, 0, 0.22, 1);
     }
     body.ldm-mode .dev-login-intro.dissolving {
       filter: none !important;
@@ -16445,7 +16442,7 @@
       box-shadow: 0 6px 18px rgba(22, 24, 62, 0.22), 0 0 14px rgba(91, 95, 199, 0.22), inset 0 0 18px rgba(126, 130, 232, 0.08) !important;
     }
     #profile-modal .profile-score-card[data-pframe="admin"] {
-      box-shadow: 0 6px 18px rgba(28, 50, 72, 0.20), 0 0 12px rgba(92, 141, 182, 0.18), inset 0 0 18px rgba(214, 230, 242, 0.08) !important;
+      box-shadow: 0 6px 20px rgba(12, 28, 48, 0.32), 0 0 16px rgba(37, 137, 245, 0.28), inset 0 0 20px rgba(147, 206, 255, 0.10) !important;
     }
     #profile-modal .profile-score-card[data-pframe="pro"] {
       box-shadow: 0 6px 18px rgba(42, 30, 10, 0.20), 0 0 12px rgba(212, 155, 36, 0.20), inset 0 0 0 1px rgba(243, 210, 116, 0.26) !important;
@@ -16753,17 +16750,474 @@
     }
 
 
-    /* V71: PITCH-BLACK FLASH RIGHT BEFORE DEV INK-SHOCKWAVE BLAST */
-    .dev-login-intro.blackout-flash {
-      background: #000000 !important;
-      transition: none !important;
+    /* V74: PROGRESSIVE RAPID BLACKOUT STROBE RIGHT BEFORE DEV INK-SHOCKWAVE BLAST */
+    .dev-login-intro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
     }
-    .dev-login-intro.blackout-flash .dev-intro-canvas,
-    .dev-login-intro.blackout-flash .dev-intro-text-stage {
-      opacity: 0 !important;
-      transition: none !important;
+    @keyframes devBlackoutStrobe {
+      0%   { opacity: 0; }
+      8%   { opacity: 0.36; }
+      14%  { opacity: 0.04; }
+      22%  { opacity: 0.52; }
+      29%  { opacity: 0.10; }
+      38%  { opacity: 0.68; }
+      45%  { opacity: 0.16; }
+      54%  { opacity: 0.80; }
+      61%  { opacity: 0.26; }
+      70%  { opacity: 0.90; }
+      77%  { opacity: 0.42; }
+      85%  { opacity: 0.97; }
+      92%  { opacity: 0.62; }
+      96%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    .dev-login-intro.blackout-strobe::after {
+      animation: devBlackoutStrobe 1450ms linear forwards;
     }
 
+    /* V74: SETTINGS DIVIDER & FULL 中文 (纯中文) UI CHROME MODE */
+    .bg-fx-pop-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 2px 0;
+    }
+    .bg-fx-popover .ui-lang-seg {
+      grid-template-columns: 1fr 1fr;
+    }
+    body.lang-zh-only .vi-sub {
+      display: none !important;
+    }
+    body.lang-zh-only .bi-nowrap,
+    body.lang-zh-only .bi-inline {
+      gap: 0;
+    }
+    body.lang-zh-only .starred-hub-title > span:not(.zh-main),
+    body.lang-zh-only .radicals-hub-title > span:not(.zh-main) {
+      display: none !important;
+    }
+    body.lang-zh-only .rank-sep,
+    body.lang-zh-only .rank-en {
+      display: none !important;
+    }
+
+
+    /* ============================================================
+       V73: ZERO-SCROLL VIEWPORT UX/UI FOR ALL STUDY & PLAY MODES (PC + MOBILE)
+    ============================================================ */
+    body.in-study-screen .app-shell {
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    body.in-study-screen #bg-signature {
+      display: none !important;
+    }
+
+    /* LOCKED 100dvh FALLING-WORD ARENA (ZERO MANUAL SCROLL ON PC & MOBILE) */
+    html.fg-viewport-lock,
+    body.in-fg-screen {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    body.in-fg-screen .app-shell {
+      height: 100dvh;
+      min-height: 0;
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+    #screen-falling-game {
+      height: 100%;
+      max-height: 100dvh;
+      overflow: hidden;
+      padding: max(8px, env(safe-area-inset-top)) 18px max(10px, env(safe-area-inset-bottom)) !important;
+      display: flex;
+      flex-direction: column;
+    }
+    #screen-falling-game .top-bar {
+      flex-shrink: 0;
+      padding: 0 0 8px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    #screen-falling-game .fg-arena-shell {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
+      gap: 8px;
+      overflow: hidden;
+    }
+    #screen-falling-game #fg-pregame-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      justify-content: center;
+      padding: 16px 18px;
+      gap: 12px;
+    }
+    #screen-falling-game #fg-play-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    #screen-falling-game .fg-hud {
+      flex-shrink: 0;
+      margin-bottom: 0;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+    }
+    #screen-falling-game .fg-sky-wide {
+      flex: 1 1 56% !important;
+      min-height: 164px !important;
+      height: auto !important;
+      margin-bottom: 0 !important;
+    }
+    #screen-falling-game .fg-input-deck-wide {
+      flex: 0 0 auto;
+      padding: 10px 14px 12px;
+      border-radius: var(--radius-md);
+    }
+    #screen-falling-game .fg-write-deck {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #screen-falling-game .fg-freehand-pad {
+      height: clamp(160px, 31dvh, 236px);
+    }
+    #screen-falling-game .fg-type-row {
+      max-width: 520px;
+    }
+
+    /* Hide redundant title & mode-picker pills in Falling Game header while actively playing */
+    body.in-fg-playing #screen-falling-game .song-title-wrap,
+    body.in-fg-playing #screen-falling-game #fg-diff-seg,
+    body.in-fg-playing #screen-falling-game #fg-input-seg {
+      display: none !important;
+    }
+    body.in-fg-playing #screen-falling-game .top-bar {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    body.in-fg-playing #screen-falling-game .top-left {
+      width: auto !important;
+    }
+
+    /* COMPACT ZERO-SCROLL #screen-practice & #screen-typing (PC + MOBILE) */
+    #screen-practice,
+    #screen-typing {
+      min-height: 100dvh;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    #screen-practice .top-bar,
+    #screen-typing .top-bar {
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    #screen-practice .stage-stepper {
+      margin-bottom: 10px;
+    }
+    #screen-practice .step-item {
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+    #screen-practice .practice-input-mode-bar {
+      margin: 0 auto 7px;
+    }
+    #screen-practice .word-prompt-card {
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      gap: 5px;
+    }
+    #screen-practice .prompt-pinyin {
+      font-size: clamp(1.42rem, 3.6vw, 2.02rem);
+    }
+    #screen-practice .prompt-meaning {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      line-height: 1.38;
+    }
+    #screen-practice .prompt-context-wrap {
+      margin-top: 3px;
+      padding: 7px 14px;
+      gap: 2px;
+    }
+    #screen-practice .prompt-context-zh {
+      font-size: clamp(1.16rem, 2.6vw, 1.48rem);
+    }
+    #screen-practice .prompt-actions-row {
+      margin-top: 4px;
+      gap: 7px;
+    }
+    #screen-practice .writer-stage {
+      padding: 2px 0 4px;
+      gap: 14px;
+    }
+    #screen-typing .typing-card {
+      padding: 18px 22px 20px;
+      gap: 12px;
+    }
+    #screen-typing .typing-meaning-vi {
+      font-size: clamp(1.22rem, 2.8vw, 1.72rem);
+    }
+
+    @media (max-width: 768px) {
+      #screen-falling-game {
+        padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) !important;
+      }
+      #screen-falling-game .top-bar {
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+        gap: 6px;
+      }
+      #screen-falling-game .btn-top,
+      #screen-falling-game #btn-fg-restart {
+        min-height: 34px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+      }
+      #screen-falling-game .fg-hud {
+        padding: 3px 8px;
+        font-size: 0.75rem;
+      }
+      #screen-falling-game .fg-sky-wide {
+        flex: 1 1 54% !important;
+        min-height: 148px !important;
+      }
+      #screen-falling-game .fg-sky-wide .fg-word-chip {
+        min-width: 112px;
+        max-width: 220px;
+        padding: 7px 11px;
+      }
+      #screen-falling-game .fg-sky-wide .fg-chip-hz { font-size: 1.48rem; }
+      #screen-falling-game .fg-sky-wide .fg-chip-py { font-size: 0.84rem; }
+      #screen-falling-game .fg-sky-wide .fg-chip-vi { font-size: 0.8rem; }
+      #screen-falling-game .fg-mascot-floor svg {
+        width: 48px;
+        height: 48px;
+      }
+      #screen-falling-game .fg-input-deck-wide {
+        padding: 8px 10px 10px;
+      }
+      #screen-falling-game .fg-write-prompt-bar {
+        font-size: 0.76rem;
+        gap: 6px;
+      }
+      #screen-falling-game .fg-freehand-pad {
+        height: clamp(150px, 31dvh, 212px);
+      }
+      #screen-falling-game #fg-pregame-card {
+        padding: 12px 12px;
+        gap: 10px;
+      }
+      #screen-falling-game .fg-pregame-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      #screen-falling-game .fg-choice-btn {
+        padding: 9px 10px;
+      }
+
+      /* Mobile #screen-practice & #screen-typing zero-scroll compaction */
+      #screen-practice .top-bar,
+      #screen-typing .top-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+      }
+      #screen-practice .top-left,
+      #screen-typing .top-left {
+        flex-wrap: nowrap;
+        gap: 6px;
+        min-width: 0;
+      }
+      #screen-practice .song-title-display,
+      #screen-typing .typing-title-display {
+        font-size: 1rem;
+        max-width: 34vw;
+      }
+      #screen-practice .stage-stepper {
+        margin-bottom: 6px;
+        gap: 5px;
+      }
+      #screen-practice .step-item {
+        padding: 6px 4px;
+      }
+      #screen-practice .practice-input-mode-bar {
+        margin: 0 auto 5px;
+      }
+      #screen-practice .input-mode-btn {
+        min-height: 30px;
+        padding: 4px 11px;
+        font-size: 0.78rem;
+      }
+      #screen-practice .word-prompt-card {
+        padding: 9px 11px;
+        margin-bottom: 7px;
+        gap: 4px;
+      }
+      #screen-practice .prompt-pinyin-row {
+        min-height: 28px;
+      }
+      #screen-practice .prompt-pinyin {
+        font-size: clamp(1.26rem, 5.2vw, 1.62rem);
+      }
+      #screen-practice .prompt-meaning {
+        font-size: 0.9rem;
+        line-height: 1.32;
+      }
+      #screen-practice .prompt-context-wrap {
+        padding: 6px 9px;
+      }
+      #screen-practice .prompt-context-zh {
+        font-size: clamp(1.06rem, 4vw, 1.28rem);
+      }
+      #screen-practice .prompt-context-vi {
+        font-size: 0.78rem;
+      }
+      #screen-practice .prompt-actions-row .btn {
+        min-height: 34px;
+        padding: 4px 10px;
+        font-size: 0.76rem;
+      }
+      #screen-practice .writer-stage {
+        gap: 8px;
+        padding: 2px 0 4px;
+      }
+      #screen-typing .typing-card {
+        padding: 14px 12px 16px;
+        gap: 10px;
+      }
+      #screen-typing .typing-context-box {
+        padding: 9px 11px;
+      }
+      #screen-typing .typing-hanzi-input {
+        padding: 10px 12px;
+        font-size: 1.38rem;
+      }
+    }
+
+  
+    /* ============================================================
+       V79: MINIMALIST MACOS-STYLE SCROLLBARS (GLOBAL · ZERO ARROWS · MODE-REACTIVE)
+    ============================================================ */
+    :root {
+      --sb-thumb: rgba(45, 38, 30, 0.24);
+      --sb-thumb-hover: rgba(45, 38, 30, 0.46);
+    }
+    body[data-mode="song"] {
+      --sb-thumb: rgba(146, 110, 36, 0.30);
+      --sb-thumb-hover: rgba(146, 110, 36, 0.54);
+    }
+    body[data-mode="article"] {
+      --sb-thumb: rgba(35, 110, 86, 0.28);
+      --sb-thumb-hover: rgba(35, 110, 86, 0.52);
+    }
+    body[data-mode="roadmap"] {
+      --sb-thumb: rgba(53, 88, 118, 0.30);
+      --sb-thumb-hover: rgba(53, 88, 118, 0.54);
+    }
+    body[data-mode="radicals"],
+    body.mode-radicals {
+      --sb-thumb: rgba(166, 52, 52, 0.28);
+      --sb-thumb-hover: rgba(166, 52, 52, 0.52);
+    }
+    body[data-mode="starred"],
+    body.mode-starred {
+      --sb-thumb: rgba(91, 95, 199, 0.30);
+      --sb-thumb-hover: rgba(91, 95, 199, 0.54);
+    }
+    body[data-mode="dev"],
+    body.mode-dev {
+      --sb-thumb: rgba(39, 39, 42, 0.28);
+      --sb-thumb-hover: rgba(39, 39, 42, 0.54);
+    }
+
+    /* WebKit / Chromium / Edge / Safari: Floating translucent pill, zero track, zero arrows */
+    html::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 8px;
+    }
+    html::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-corner,
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    html::-webkit-scrollbar-button,
+    *::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    html::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+      background-color: var(--sb-thumb);
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      transition: background-color 200ms ease;
+    }
+    html::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover,
+    html::-webkit-scrollbar-thumb:active,
+    *::-webkit-scrollbar-thumb:active {
+      background-color: var(--sb-thumb-hover);
+      border: 2.5px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* Modals & compact panels: extra-refined inset so thumb never pokes into rounded corners */
+    .modal-dialog::-webkit-scrollbar {
+      width: 10px;
+    }
+    .modal-dialog::-webkit-scrollbar-track {
+      margin: 10px 0;
+    }
+    .frame-picker-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+    .frame-picker-strip::-webkit-scrollbar-thumb {
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* Firefox-only fallback (ignored by Chromium/Safari so ::-webkit-scrollbar stays active) */
+    @supports not selector(::-webkit-scrollbar) {
+      html,
+      .modal-dialog,
+      .lb-list,
+      .spoken-list,
+      .dev-list,
+      .listen-lyrics-stage,
+      .trans-body,
+      .article-trans-body,
+      .frame-picker-strip {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sb-thumb) transparent;
+      }
+    }
   </style>
 </head>
 <body data-mode="song">
@@ -17259,6 +17713,17 @@
                       <button type="button" class="bg-fx-btn" data-bg-quality="ldm" aria-pressed="false" title="Low Detail Mode: tắt motion blur & lá bay nền">LDM</button>
                       <button type="button" class="bg-fx-btn active" data-bg-quality="standard" aria-pressed="true">Tiêu chuẩn</button>
                       <button type="button" class="bg-fx-btn" data-bg-quality="high" aria-pressed="false">Cao</button>
+                    </div>
+                  </div>
+                  <div class="bg-fx-pop-divider" aria-hidden="true"></div>
+                  <div class="bg-fx-pop-title">
+                    <span class="zh-main">界面语言</span>
+                    <span class="vi-sub">Ngôn ngữ giao diện</span>
+                  </div>
+                  <div id="ui-lang-bar" class="bg-fx-bar" aria-label="Chế độ ngôn ngữ giao diện">
+                    <div class="bg-fx-seg ui-lang-seg" role="group" aria-label="Chọn ngôn ngữ giao diện">
+                      <button type="button" class="bg-fx-btn active" data-ui-lang="bi" aria-pressed="true">双语 · Việt</button>
+                      <button type="button" class="bg-fx-btn" data-ui-lang="zh" aria-pressed="false">纯中文</button>
                     </div>
                   </div>
                 </div>
@@ -26226,7 +26691,7 @@
           if (dom.starredPanel) dom.starredPanel.classList.remove('hidden');
           StarredEngine.onEnterMode();
           if (shouldAnimate) {
-            const starTargets = collectVisibleBlurTargets(dom.starredPanel, starHub, '.starred-card, .starred-empty-box', 6);
+            const starTargets = collectVisibleBlurTargets(dom.starredPanel, starHub, '#starred-fg-pickbar, .starred-card, .starred-empty-box', 7);
             playModeFade(dom.starredPanel, { animClass: 'mode-fade-in', blurEls: starTargets });
           }
           MotionSystem.observeRevealBoxes(dom.starredPanel);
@@ -32583,42 +33048,54 @@
       // 2. Scaled-up Desktop box sizing + Mobile Touch sizing (min(82vw, 300px) for 1 char)
       function computeWriterBoxSize(charCount) {
         const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
         const isLandscapeShort = vh <= 540 && vw > vh;
 
+        // Measure actual remaining viewport height below the prompt card so writing box NEVER pushes off-screen
+        let availH = Math.floor(vh * 0.44);
+        const promptCard = document.getElementById('word-prompt-card');
+        if (promptCard && promptCard.offsetHeight > 0) {
+          const rect = promptCard.getBoundingClientRect();
+          const measured = Math.floor(vh - rect.bottom - 24);
+          if (measured >= 116) availH = measured;
+        }
+
         if (isLandscapeShort) {
-          const maxH = Math.max(120, Math.floor(vh * 0.44));
+          const maxH = Math.max(108, Math.min(180, availH));
           const maxW = Math.floor((vw * 0.9 - (charCount - 1) * 10) / Math.min(charCount, 4));
-          return Math.max(112, Math.min(180, maxH, maxW));
+          return Math.max(104, Math.min(180, maxH, maxW));
         }
 
         if (vw >= 1024) {
           const availW = Math.min(1040, vw - 72);
-          const gap = 22;
-          const perRow = charCount <= 3 ? charCount : 2;
+          const gap = 18;
+          const perRow = charCount <= 4 ? charCount : 3;
+          const rows = Math.ceil(charCount / perRow);
           const maxByWidth = Math.floor((availW - (perRow - 1) * gap) / perRow);
-          const ideal = charCount === 1 ? 290 : 244;
-          return Math.max(180, Math.min(ideal, maxByWidth));
+          const maxByHeight = Math.floor((availH - (rows - 1) * gap) / rows);
+          const ideal = charCount === 1 ? 268 : charCount === 2 ? 236 : 204;
+          return Math.max(146, Math.min(ideal, maxByWidth, maxByHeight));
         }
 
         if (vw <= 768) {
-          if (charCount === 1) {
-            return Math.max(180, Math.min(Math.floor(vw * 0.82), 300));
-          }
-          const availW = vw - 28;
-          const gap = 10;
-          const perRow = 2;
-          const maxByWidth = Math.floor((availW - gap) / perRow);
-          const ideal = charCount === 2 ? 184 : 164;
-          return Math.max(126, Math.min(ideal, maxByWidth));
+          const availW = vw - 24;
+          const gap = 8;
+          const perRow = charCount === 1 ? 1 : charCount <= 3 ? charCount : 2;
+          const rows = Math.ceil(charCount / perRow);
+          const maxByWidth = Math.floor((availW - (perRow - 1) * gap) / perRow);
+          const maxByHeight = Math.floor((availH - (rows - 1) * gap) / rows);
+          const ideal = charCount === 1 ? Math.min(Math.floor(vw * 0.72), 252) : charCount === 2 ? 176 : 148;
+          return Math.max(106, Math.min(ideal, maxByWidth, maxByHeight));
         }
 
         const availW = Math.min(820, vw - 28);
-        const gap = 16;
+        const gap = 14;
         const perRow = charCount <= 3 ? charCount : 2;
+        const rows = Math.ceil(charCount / perRow);
         const maxByWidth = Math.floor((availW - (perRow - 1) * gap) / perRow);
-        const ideal = charCount === 1 ? 260 : charCount === 2 ? 216 : 182;
-        return Math.max(130, Math.min(ideal, maxByWidth));
+        const maxByHeight = Math.floor((availH - (rows - 1) * gap) / rows);
+        const ideal = charCount === 1 ? 248 : charCount === 2 ? 208 : 178;
+        return Math.max(128, Math.min(ideal, maxByWidth, maxByHeight));
       }
 
       function updateStageHeaderUI() {
@@ -33526,7 +34003,7 @@ function handleWordCompleted(item, opts = {}) {
             height: boxSize,
             padding: pad,
             showCharacter: false,
-            showOutline: isStage1,
+            showOutline: isStage1 && !(window.MoyunV51 && window.MoyunV51.isBlindModeOn && window.MoyunV51.isBlindModeOn()),
             // In Stage 2 & 3, make HanziWriter's own strokes completely transparent so real brush strokes stay untouched!
             strokeColor: isStage1 ? pal.strokeColor : 'rgba(0,0,0,0)',
             radicalColor: isStage1 ? pal.radicalColor : 'rgba(0,0,0,0)',
@@ -35217,6 +35694,7 @@ function handleWordCompleted(item, opts = {}) {
           musicLibrary: safeGetJson(STORAGE_KEYS.musicLibrary, []),
           adminCloudTracks: safeGetJson('moyun_admin_cloud_mp3_v1', []),
           rankMoments: safeGetJson('moyun_rank_moments_v1', []),
+          dailyQuests: safeGetJson('moyun_daily_quests_v1', null),
         }),
         getAudioElement: () => dom.songAudio,
         setMode: (m) => setMode(m, false),
@@ -35278,6 +35756,30 @@ function handleWordCompleted(item, opts = {}) {
             safeSetJson('moyun_rank_moments_v1', snap.rankMoments);
             if (window.MoyunV51 && window.MoyunV51.renderRankMoments) window.MoyunV51.renderRankMoments();
           }
+          if (snap.dailyQuests && typeof snap.dailyQuests === 'object' && snap.dailyQuests.date) {
+            const locQ = safeGetJson('moyun_daily_quests_v1', null);
+            const cQ = snap.dailyQuests;
+            if (locQ && locQ.date === cQ.date) {
+              const merged = {
+                date: cQ.date,
+                noHintWrites: Math.max(Number(locQ.noHintWrites) || 0, Number(cQ.noHintWrites) || 0),
+                lrcCompleted: Math.max(Number(locQ.lrcCompleted) || 0, Number(cQ.lrcCompleted) || 0),
+                duelWon: Math.max(Number(locQ.duelWon) || 0, Number(cQ.duelWon) || 0),
+                claimed: {
+                  noHintWrites: Boolean((locQ.claimed && locQ.claimed.noHintWrites) || (cQ.claimed && cQ.claimed.noHintWrites)),
+                  lrcCompleted: Boolean((locQ.claimed && locQ.claimed.lrcCompleted) || (cQ.claimed && cQ.claimed.lrcCompleted)),
+                  duelWon: Boolean((locQ.claimed && locQ.claimed.duelWon) || (cQ.claimed && cQ.claimed.duelWon)),
+                  chest: Boolean((locQ.claimed && locQ.claimed.chest) || (cQ.claimed && cQ.claimed.chest)),
+                },
+              };
+              safeSetJson('moyun_daily_quests_v1', merged);
+            } else {
+              safeSetJson('moyun_daily_quests_v1', cQ);
+            }
+          } else {
+            safeRemoveKey('moyun_daily_quests_v1');
+          }
+          if (window.MoyunV51 && window.MoyunV51.refreshDailyQuests) window.MoyunV51.refreshDailyQuests();
           // 1. Merge UserProfile (max SC & duelWins, adopt cloud name if local empty)
           if (snap.userProfile && typeof snap.userProfile === 'object') {
             const cName = String(snap.userProfile.name || '').trim();
@@ -35455,6 +35957,8 @@ function handleWordCompleted(item, opts = {}) {
 
           safeRemoveKey('moyun_admin_cloud_mp3_v1');
           if (window.MoyunAdminCloudMp3) window.MoyunAdminCloudMp3.render();
+          safeRemoveKey('moyun_daily_quests_v1');
+          if (window.MoyunV51 && window.MoyunV51.refreshDailyQuests) window.MoyunV51.refreshDailyQuests();
           safeRemoveKey(STORAGE_KEYS.starredWords);
           if (typeof StarredEngine !== 'undefined' && StarredEngine.reload) {
             try { StarredEngine.reload(); } catch (_) {}
@@ -39719,7 +40223,7 @@ function handleWordCompleted(item, opts = {}) {
     (function initProfileFrameAndExtras() {
       const FRAMES = [
         { id: 'pro', name: '鎏金牡丹', kind: 'role', reqRole: 'pro', dot: '#d49b24', ink: '#c9911a', inkSoft: 'rgba(246,214,122,0.34)', accent: '#f6d67a', petal: '#ffebb0', style: 'pro' },
-        { id: 'admin', name: '青岚御印', kind: 'role', reqRole: 'admin', dot: '#355876', ink: '#5c8db6', inkSoft: 'rgba(92,141,182,0.32)', accent: '#9ec3df', petal: '#e4eff7', style: 'admin' },
+        { id: 'admin', name: '青岚御印', kind: 'role', reqRole: 'admin', dot: '#1d4f82', ink: '#3b82d6', inkSoft: 'rgba(37,137,245,0.34)', accent: '#6bb4f8', petal: '#dceeff', style: 'admin' },
         { id: 'dev', name: '紫微星轨', kind: 'role', reqRole: 'dev', dot: '#5B5FC7', ink: '#6e72db', inkSoft: 'rgba(91,95,199,0.34)', accent: '#9ea2ff', petal: '#e0e2ff', style: 'dev' },
         { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
         { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
@@ -40516,7 +41020,7 @@ function handleWordCompleted(item, opts = {}) {
               def.style === 'radiant'
                 ? { count: 4, speed: 210, tail: 68, steps: 20, colTail: '#f5b82e', colHead: '#ffffff', glow: '#ffdf6b', width: 2.8 }
                 : def.style === 'admin'
-                ? { count: 2, speed: 185, tail: 74, steps: 20, colTail: '#ff5238', colHead: '#ffe694', glow: '#ff6444', width: 2.6 }
+                ? { count: 2, speed: 185, tail: 78, steps: 20, colTail: '#1d74d8', colHead: '#bae6fd', glow: '#2589f5', width: 2.9 }
                 : def.style === 'dev'
                 ? { count: 2, speed: 225, tail: 62, steps: 18, colTail: '#a1a1aa', colHead: '#ffffff', glow: '#ffffff', width: 2.2 }
                 : { count: 2, speed: 175, tail: 70, steps: 20, colTail: '#e6b235', colHead: '#fff7cc', glow: '#f6d67a', width: 2.5 };
@@ -40826,7 +41330,7 @@ function handleWordCompleted(item, opts = {}) {
             }
           } else if (def.style === 'admin') {
             sealFlash = 1;
-            fxQueue.push({ type: 'ring', x: w - 28, y: h - 68, maxR: 46, col: '#ffd67a', age: 0, life: 0.55 });
+            fxQueue.push({ type: 'ring', x: w - 28, y: h - 68, maxR: 46, col: '#7cc4ff', age: 0, life: 0.55 });
             for (let i = 0; i < 12; i++) {
               const fromSeal = i < 5;
               fxQueue.push({
@@ -40836,7 +41340,7 @@ function handleWordCompleted(item, opts = {}) {
                 vx: (Math.random() - 0.5) * 32,
                 vy: -48 - Math.random() * 58,
                 size: 2.6 + Math.random() * 2.4,
-                col: i % 2 === 0 ? '#ffd67a' : '#ff6444',
+                col: i % 2 === 0 ? '#7cc4ff' : '#2589f5',
                 phase: Math.random() * 6,
                 age: 0,
                 life: 0.9 + Math.random() * 0.4,
@@ -42025,9 +42529,9 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       const QUEST_DEFS = [
-        { id: 'noHintWrites', title: 'Viết 15 chữ không gợi ý', target: 15, baseSc: 30 },
-        { id: 'lrcCompleted', title: 'Nghe hết 1 bài LRC', target: 1, baseSc: 20 },
-        { id: 'duelWon', title: 'Thắng 1 ván phòng đấu', target: 1, baseSc: 40 },
+        { id: 'noHintWrites', title: 'Viết 15 chữ không gợi ý', titleZh: '无提示书写 15 字', target: 15, baseSc: 30 },
+        { id: 'lrcCompleted', title: 'Nghe hết 1 bài LRC', titleZh: '听完 1 首同步歌词歌曲', target: 1, baseSc: 20 },
+        { id: 'duelWon', title: 'Thắng 1 ván phòng đấu', titleZh: '赢得 1 场对决', target: 1, baseSc: 40 },
       ];
 
       function updateDailyQuestBadge() {
@@ -42045,18 +42549,26 @@ function handleWordCompleted(item, opts = {}) {
         q[id] = (q[id] || 0) + delta;
         saveJson(QUESTS_KEY, q);
         updateDailyQuestBadge();
+        if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+          window.MoyunAccount.scheduleCloudSync();
+        }
       }
 
       function renderDailyQuestsModal() {
         const q = getDailyQuestState();
         const golden = isGoldenHour();
+        const isZh = document.body.classList.contains('lang-zh-only');
         const mult = golden ? 1.5 : 1;
         const banner = document.getElementById('dq-golden-banner');
         if (banner) {
           banner.classList.toggle('is-golden', golden);
           banner.innerHTML = golden
-            ? `<span>✨ <strong>Giờ vàng HSK đang mở (07:00–09:00 &amp; 19:00–21:00)</strong></span><span>Thưởng ×1.5 SC</span>`
-            : `<span>🕒 Giờ vàng HSK: <strong>07:00–09:00</strong> &amp; <strong>19:00–21:00</strong> (nhân 1.5× SC thưởng)</span>`;
+            ? (isZh
+                ? `<span>✨ <strong>HSK 黄金时段已开启 (07:00–09:00 &amp; 19:00–21:00)</strong></span><span>奖励 ×1.5 SC</span>`
+                : `<span>✨ <strong>Giờ vàng HSK đang mở (07:00–09:00 &amp; 19:00–21:00)</strong></span><span>Thưởng ×1.5 SC</span>`)
+            : (isZh
+                ? `<span>🕒 HSK 黄金时段：<strong>07:00–09:00</strong> &amp; <strong>19:00–21:00</strong>（奖励 ×1.5 SC）</span>`
+                : `<span>🕒 Giờ vàng HSK: <strong>07:00–09:00</strong> &amp; <strong>19:00–21:00</strong> (nhân 1.5× SC thưởng)</span>`);
         }
         const listEl = document.getElementById('dq-list');
         if (listEl) {
@@ -42066,13 +42578,14 @@ function handleWordCompleted(item, opts = {}) {
             const done = cur >= d.target;
             const claimed = !!q.claimed[d.id];
             const reward = Math.round(d.baseSc * mult);
+            const qTitle = isZh ? (d.titleZh || d.title) : d.title;
             return `<div class="dq-row ${done ? 'done' : ''}">` +
               `<div class="dq-info">` +
-                `<div class="dq-title">${esc(d.title)} <span style="color:var(--ink-muted);font-weight:500;">(${cur}/${d.target})</span></div>` +
+                `<div class="dq-title">${esc(qTitle)} <span style="color:var(--ink-muted);font-weight:500;">(${cur}/${d.target})</span></div>` +
                 `<div class="dq-bar"><div class="dq-bar-fill" style="width:${pct}%"></div></div>` +
               `</div>` +
               `<button type="button" class="btn ${done && !claimed ? 'btn-primary' : 'btn-secondary'} acc-mini-btn dq-claim-btn" data-qid="${d.id}" ${!done || claimed ? 'disabled' : ''}>` +
-                `${claimed ? 'Đã nhận' : `+${reward} SC`}` +
+                `${claimed ? (isZh ? '已领取' : 'Đã nhận') : `+${reward} SC`}` +
               `</button>` +
             `</div>`;
           }).join('');
@@ -42087,6 +42600,9 @@ function handleWordCompleted(item, opts = {}) {
               saveJson(QUESTS_KEY, curQ);
               const reward = Math.round(def.baseSc * (isGoldenHour() ? 1.5 : 1));
               awardSc(reward);
+              if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+                window.MoyunAccount.scheduleCloudSync();
+              }
               renderDailyQuestsModal();
               updateDailyQuestBadge();
             });
@@ -42099,9 +42615,11 @@ function handleWordCompleted(item, opts = {}) {
         const chestBox = document.getElementById('dq-chest-box');
         if (chestBox) {
           chestBox.innerHTML =
-            `<div><strong>🎁 Rương hoàn thành 3/3 nhiệm vụ</strong><div style="font-size:0.76rem;color:var(--ink-muted);">Thưởng thêm +${chestReward} SC mỗi ngày</div></div>` +
+            (isZh
+              ? `<div><strong>🎁 完成 3/3 每日任务宝箱</strong><div style="font-size:0.76rem;color:var(--ink-muted);">每日额外奖励 +${chestReward} SC</div></div>`
+              : `<div><strong>🎁 Rương hoàn thành 3/3 nhiệm vụ</strong><div style="font-size:0.76rem;color:var(--ink-muted);">Thưởng thêm +${chestReward} SC mỗi ngày</div></div>`) +
             `<button type="button" id="btn-dq-claim-chest" class="btn ${allDone && !chestClaimed ? 'btn-primary' : 'btn-secondary'} acc-mini-btn" ${!allDone || chestClaimed ? 'disabled' : ''}>` +
-              `${chestClaimed ? 'Đã mở rương' : allDone ? 'Mở rương ngay' : 'Chưa đủ 3/3'}` +
+              `${chestClaimed ? (isZh ? '已开启' : 'Đã mở rương') : allDone ? (isZh ? '立即开启' : 'Mở rương ngay') : (isZh ? '未满 3/3' : 'Chưa đủ 3/3')}` +
             `</button>`;
           const chestBtn = document.getElementById('btn-dq-claim-chest');
           if (chestBtn) {
@@ -42111,6 +42629,9 @@ function handleWordCompleted(item, opts = {}) {
               curQ.claimed.chest = true;
               saveJson(QUESTS_KEY, curQ);
               awardSc(Math.round(60 * (isGoldenHour() ? 1.5 : 1)));
+              if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+                window.MoyunAccount.scheduleCloudSync();
+              }
               renderDailyQuestsModal();
               updateDailyQuestBadge();
             });
@@ -42160,10 +42681,10 @@ function handleWordCompleted(item, opts = {}) {
           blindModeOn = !blindModeOn;
           btnBlind.classList.toggle('active', blindModeOn);
           const writers = br.state.activeWriters || [];
-          const w = writers[br.state.charIdx || 0];
-          if (w) {
+          writers.forEach((w) => {
+            if (!w) return;
             try { if (blindModeOn) w.hideOutline(); else w.showOutline(); } catch (_) {}
-          }
+          });
           const curItem = (br.state.practiceQueue || [])[br.state.wordIdx || 0];
           if (blindModeOn && curItem && typeof window.speechSynthesis !== 'undefined') {
             try {
@@ -42192,8 +42713,9 @@ function handleWordCompleted(item, opts = {}) {
           refreshStrokeFocusUI(ch);
           if (blindModeOn) {
             setTimeout(() => {
-              const w = (br.state.activeWriters || [])[br.state.charIdx || 0];
-              if (w && typeof w.hideOutline === 'function') { try { w.hideOutline(); } catch (_) {} }
+              (br.state.activeWriters || []).forEach((w) => {
+                if (w && typeof w.hideOutline === 'function') { try { w.hideOutline(); } catch (_) {} }
+              });
             }, 180);
           }
         }).observe(promptPinyinEl, { childList: true, characterData: true, subtree: true });
@@ -43198,7 +43720,12 @@ function handleWordCompleted(item, opts = {}) {
         document.getElementById('fg-pregame-card')?.classList.add('hidden');
         document.getElementById('fg-play-wrap')?.classList.remove('hidden');
         setFgModeLocked(true);
-        startFallingRun();
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0);
+          startFallingRun();
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        });
       });
 
       function normPy(s) {
@@ -43411,6 +43938,7 @@ function handleWordCompleted(item, opts = {}) {
         recordStrokeMistake,
         getNormalizedMedians: getFgNormalizedMedians,
         verifyFreehandStroke: verifyFgFreehandStroke,
+        isBlindModeOn: () => blindModeOn,
         disableBlindMode: () => {
           blindModeOn = false;
           if (btnBlind) btnBlind.classList.remove('active');
@@ -43420,6 +43948,11 @@ function handleWordCompleted(item, opts = {}) {
         closeFallingGame,
         resetRankMoments,
         isGoldenHour,
+        refreshDailyQuests: () => {
+          updateDailyQuestBadge();
+          const m = document.getElementById('daily-quests-modal');
+          if (m && m.classList.contains('open')) renderDailyQuestsModal();
+        },
       };
     })();
   </script>
@@ -43527,12 +44060,10 @@ function handleWordCompleted(item, opts = {}) {
         zhEl.textContent = `欢迎回来，开发者 "${safeName}"`;
         enEl.textContent = `Welcome back, Developer "${safeName}"`;
 
-        // Phase 0: Subtle UI shake, then dim into deep obsidian-indigo
+        // Phase 0: Smooth entry into deep obsidian-indigo (no screen shake)
         document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
-        void document.body.offsetWidth;
-        document.body.classList.add('dev-intro-shake');
 
-        overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-flash');
+        overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-strobe');
         overlay.setAttribute('aria-hidden', 'false');
 
         // Auto-shrink Chinese line so it strictly stays on 1 single line across PC & Mobile
@@ -43561,15 +44092,7 @@ function handleWordCompleted(item, opts = {}) {
 
         const runes = ['墨', '韵', '练', '字', '枢', '机', '星', '轨'];
 
-        // Explosive ink-splatter & shockwave droplets radiating outward on detonation
-        const inkBlobCount = isMob ? 26 : 44;
-        const inkBlobs = Array.from({ length: inkBlobCount }, (_, i) => ({
-          ang: (i / inkBlobCount) * Math.PI * 2 + (i % 5) * 0.09,
-          distMul: 0.45 + (i % 7) * 0.14,
-          rad: 6 + (i % 6) * 6.5,
-          isLight: i % 4 === 0,
-          isIndigo: i % 3 === 0,
-        }));
+        // V77: No shockwave / splatter — smooth fade motion out after blackout + text flicker
 
         const startAt = performance.now();
         let dissolving = false;
@@ -43584,34 +44107,22 @@ function handleWordCompleted(item, opts = {}) {
           return c === 1 ? 1 : 1 - Math.pow(2, -10 * c);
         };
 
-        const beginDissolve = () => {
+        const triggerBlackoutThenBlast = () => {
           if (dissolving) return;
           dissolving = true;
           dissolveStartAt = performance.now();
-          overlay.classList.remove('blackout-flash');
-          overlay.classList.add('blast-shake');
-          document.body.classList.add('dev-blast-app-shake');
-          devIntroTimers.push(setTimeout(() => {
-            overlay.classList.add('dissolving');
-          }, 160));
+          // V78: Run text flicker + blackout strobe + fade motion out simultaneously from the first frame
+          overlay.classList.add('flicker-text', 'blackout-strobe', 'dissolving');
           devIntroTimers.push(setTimeout(() => {
             clearIntroTimers();
-            overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-flash');
+            overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-strobe');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
-          }, 1480));
-        };
-
-        const triggerBlackoutThenBlast = () => {
-          if (dissolving) return;
-          overlay.classList.add('blackout-flash');
-          devIntroTimers.push(setTimeout(() => {
-            beginDissolve();
-          }, 210));
+          }, 1540));
         };
 
         const onClickSkip = () => {
-          if (performance.now() - startAt > 2200) triggerBlackoutThenBlast();
+          if (performance.now() - startAt > 2200) triggerBlackoutThenBlast(true);
         };
         overlay.addEventListener('click', onClickSkip, { once: true });
 
@@ -43632,15 +44143,10 @@ function handleWordCompleted(item, opts = {}) {
           overlay.classList.add('show-en');
         }, 2350));
 
-        // Phase 3: Dying-bulb flicker (3.95s -> 5.28s)
+        // Phase 3 & 4 combined: Dying-bulb text flicker + progressive blackout strobe together (3.95s -> 5.31s), then immediate ink-shockwave blast!
         devIntroTimers.push(setTimeout(() => {
-          overlay.classList.add('flicker-text');
+          triggerBlackoutThenBlast(false);
         }, 3950));
-
-        // Phase 4: Pitch-black flash (210ms) -> Ink-wash shockwave blast + strong shake + ghost fade
-        devIntroTimers.push(setTimeout(() => {
-          triggerBlackoutThenBlast();
-        }, 5300));
 
         const render = (now) => {
           const t = (now - startAt) / 1000;
@@ -43663,7 +44169,7 @@ function handleWordCompleted(item, opts = {}) {
           const ringP = easeOutCubic((t - 0.55) / 1.5);
           if (ringP > 0.01) {
             const ringScale = 0.90 + ringP * 0.10;
-            const ringAlpha = ringP * (dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 550) : 0.44);
+            const ringAlpha = ringP * (dissolving ? Math.max(0, 0.44 * (1 - (now - dissolveStartAt) / 1400)) : 0.44);
             ctx.save();
             ctx.translate(cx, cy);
             ctx.scale(ringScale, ringScale);
@@ -43762,60 +44268,7 @@ function handleWordCompleted(item, opts = {}) {
           }
           ctx.restore();
 
-          // Phase 4: EXPLOSIVE INK-WASH SHOCKWAVE BLAST
-          if (dissolving) {
-            const dt = (now - dissolveStartAt) / 1000;
-            const bp = easeOutExpo(dt / 1.15);
-            const maxR = Math.hypot(W, H) * 0.72;
-            const r = Math.max(20, bp * maxR);
-
-            const inkG = ctx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r);
-            inkG.addColorStop(0, `rgba(247, 244, 236, ${(0.76 * bp).toFixed(3)})`);
-            inkG.addColorStop(0.42, `rgba(91, 95, 199, ${(0.42 * (1 - bp * 0.35)).toFixed(3)})`);
-            inkG.addColorStop(0.76, `rgba(10, 11, 24, ${(0.88 * (1 - bp * 0.42)).toFixed(3)})`);
-            inkG.addColorStop(0.92, `rgba(4, 4, 10, ${(0.65 * (1 - bp * 0.5)).toFixed(3)})`);
-            inkG.addColorStop(1, 'rgba(4, 4, 10, 0)');
-            ctx.fillStyle = inkG;
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fill();
-
-            const blobA = Math.max(0, 1 - dt / 1.1);
-            if (blobA > 0.01) {
-              for (let i = 0; i < inkBlobs.length; i++) {
-                const ib = inkBlobs[i];
-                const dist = r * ib.distMul;
-                const bx = cx + Math.cos(ib.ang) * dist;
-                const by = cy + Math.sin(ib.ang) * dist;
-                const br = ib.rad * (0.65 + bp * 1.35);
-                ctx.fillStyle = ib.isLight
-                  ? `rgba(235, 237, 255, ${(blobA * 0.78).toFixed(3)})`
-                  : ib.isIndigo
-                  ? `rgba(91, 95, 199, ${(blobA * 0.74).toFixed(3)})`
-                  : `rgba(8, 9, 18, ${(blobA * 0.85).toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(bx, by, br, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-
-            const waveA = Math.max(0, 1 - dt / 0.85);
-            if (waveA > 0.01) {
-              ctx.save();
-              ctx.strokeStyle = `rgba(220, 224, 255, ${(waveA * 0.88).toFixed(3)})`;
-              ctx.lineWidth = 4.2 * waveA + 1;
-              ctx.beginPath();
-              ctx.arc(cx, cy, r * 0.88, 0, Math.PI * 2);
-              ctx.stroke();
-
-              ctx.strokeStyle = `rgba(8, 9, 20, ${(waveA * 0.85).toFixed(3)})`;
-              ctx.lineWidth = 9 * waveA;
-              ctx.beginPath();
-              ctx.arc(cx, cy, r * 0.82, 0, Math.PI * 2);
-              ctx.stroke();
-              ctx.restore();
-            }
-          }
+          // V77: Smooth fade motion out handled cleanly by CSS .dissolving (no shockwave)
 
           devIntroRaf = requestAnimationFrame(render);
         };
@@ -43838,6 +44291,406 @@ function handleWordCompleted(item, opts = {}) {
           adminIntroRaf = null;
         }
       }
+
+
+
+      // V75: COMPREHENSIVE UI LANGUAGE MODE (双语 · Có Tiếng Việt <-> 纯中文 · Full 中文)
+      // Preserves learning content: topics (Chủ đề 01...), vocabulary meanings, translations, radicals, spoken notes.
+      (function initUiLangMode() {
+        const LANG_KEY = 'moyun_ui_lang_v1';
+        let curLang = 'bi';
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === 'zh' || saved === 'bi') curLang = saved;
+        } catch (_) {}
+
+        const staticSwaps = [
+          // Starred Mode
+          ['#btn-starred-start > span:last-child', 'Bắt đầu ôn chuỗi', '开始连练'],
+          ['[data-star-filter="all"]', 'Tất cả', '全部'],
+          ['[data-star-filter="mistakes"]', 'Sai nhiều', '常错'],
+          ['[data-star-filter="unmastered"]', 'Chưa thuộc', '未熟'],
+          ['.autostar-switch-lbl > span:last-child', 'Tự gắn sao (sai ≥ 3)', '自动收藏 (错 ≥ 3)'],
+          ['#btn-starred-pick-all', 'Chọn tất cả', '全选'],
+          ['#btn-starred-pick-clear', 'Bỏ chọn', '取消'],
+          // Settings
+          ['[data-bg-quality="standard"]', 'Tiêu chuẩn', '标准'],
+          ['[data-bg-quality="high"]', 'Cao', '高画质'],
+          // Profile Account Tab & PRO Unlock Modal
+          ['#btn-acc-tab-login', 'Đăng nhập', '登录'],
+          ['#btn-acc-tab-reg', 'Đăng ký mới', '注册新账号'],
+          ['#acc-auth-box .acc-hint', 'Tạo tài khoản để nhập mã kích hoạt và đồng bộ tiến trình học trên mọi thiết bị.', '创建账号即可输入激活码，并在所有设备间同步学习进度。'],
+          ['#pro-modal-title > span:last-child', 'Mở khóa tính năng', '解锁功能'],
+          ['#btn-pro-go-activate > span', 'Đăng nhập / Nhập mã kích hoạt', '登录 / 输入激活码'],
+          // Roadmap Write/Type toggle & filters
+          ['[data-pm-btn="write"] > span', '手写 Viết tay', '手写'],
+          ['[data-pm-btn="typing"] > span', '打字 Gõ phím', '打字'],
+          ['[data-rm-filter="all"]', 'Tất cả', '全部'],
+          ['[data-rm-filter="unlearned"]', 'Chưa học', '未学'],
+          ['[data-rm-filter="learned"]', 'Đã học', '已学'],
+          // Radicals status filters
+          ['[data-rad-status="all"]', 'Tất cả', '全部'],
+          ['[data-rad-status="unlearned"]', 'Chưa học', '未学'],
+          ['[data-rad-status="learned"]', 'Đã học', '已学'],
+          // Listen Mode (听歌)
+          ['#btn-listen-pick-mp3 > span', 'Chọn file .mp3', '选择 .mp3'],
+          ['#btn-listen-toggle-py', '拼音 Pinyin', '拼音'],
+          ['#btn-listen-toggle-vi', '译文 Nghĩa Việt', '译文'],
+          ['#btn-listen-loop', 'Lặp 1 bài', '单曲循环'],
+          ['.listen-hsk-group > span', 'Đánh dấu từ:', '标注词汇：'],
+          // Practice & Falling Game controls
+          ['#btn-fg-pause', 'Tạm dừng', '暂停'],
+          ['#btn-fg-restart', 'Chơi lại', '重玩'],
+          ['#btn-fg-clear-char', 'Viết lại', '重写'],
+          ['#btn-fg-type-submit', 'Bắn', '提交'],
+          ['#btn-fg-pregame-start', 'Bắt đầu chơi (3-2-1)', '开始游戏 (3-2-1)'],
+          ['#btn-input-mode-write', '✍ Viết nét', '✍ 手写'],
+          ['#btn-input-mode-type', '⌨ Gõ phím', '⌨ 打字'],
+          ['[data-diff="easy"]', 'Dễ', '简单'],
+          ['[data-diff="medium"]', 'Trung bình', '中等'],
+          ['[data-diff="hard"]', 'Khó', '困难'],
+          ['[data-in="write"]', '✍ Vẽ tự do', '✍ 自由手写'],
+          ['[data-in="type"]', '⌨ Gõ phím', '⌨ 键盘输入'],
+        ];
+
+        const placeholderSwaps = [
+          ['#yt-url-input', 'Dán link SoundCloud (khuyên dùng) hoặc YouTube...', '粘贴 SoundCloud（推荐）或 YouTube 链接...'],
+          ['#listen-lrc-input', 'Tìm bài hát trên LRCLIB để chạy lời đồng bộ (VD: 后来, 晴天, 左转灯)...', '在 LRCLIB 搜索歌曲以同步歌词（如：后来、晴天、左转灯）...'],
+          ['#lrc-search-input', 'Nhập tên bài hát hoặc ca sĩ (VD: 后来, 晴天, 稻香)...', '输入歌名或歌手（如：后来、晴天、稻香）...'],
+          ['#content-title-input', 'Ví dụ: 后来', '例如：后来'],
+          ['#content-input', 'Dán lời bài hát tiếng Trung vào đây (hoặc tìm ở ô trên)...', '在此粘贴中文歌词或文章（或在上方搜索）...'],
+          ['#roadmap-search-input', 'Tìm nhanh chữ Hán, Pinyin không dấu (vd: airen, xuexi) hoặc nghĩa tiếng Việt...', '快速搜索汉字、无声调拼音（如：airen、xuexi）或释义...'],
+          ['#dev-user-search', 'Tìm @username, tên hiển thị hoặc gói (free/pro/admin)...', '搜索 @用户名、昵称或套餐（free/pro/admin）...'],
+          ['#practice-type-input', 'Gõ chữ Hán (IME) hoặc Pinyin không dấu...', '输入汉字（IME）或无声调拼音...'],
+          ['#typing-hanzi-input', 'Nhập chữ Hán...', '输入汉字...'],
+          ['#fg-type-input', 'Gõ chữ Hán hoặc Pinyin rồi Enter...', '输入汉字或拼音后按 Enter...'],
+          ['#import-code-input', 'Dán mã sao lưu JSON vào đây...', '在此粘贴 JSON 备份代码...'],
+          ['#profile-name-input', 'Nhập tên của bạn...', '输入你的昵称...'],
+          ['#acc-username', 'Tên đăng nhập (vd: minhvu123)...', '用户名（如：minhvu123）...'],
+          ['#acc-password', 'Mật khẩu (tối thiểu 4 ký tự)...', '密码（至少 4 位）...'],
+          ['#acc-old-password', 'Mật khẩu hiện tại...', '当前密码...'],
+          ['#acc-new-password', 'Mật khẩu mới (tối thiểu 4 ký tự)...', '新密码（至少 4 位）...'],
+          ['#acc-confirm-password', 'Nhập lại mật khẩu mới...', '再次输入新密码...'],
+          ['#acc-code-input', 'Nhập mã kích hoạt...', '输入激活码...'],
+          ['#acc-dev-code-input', 'Nhập mã bí mật Developer...', '输入 Developer 密钥...'],
+          ['#duel-join-code', 'Nhập mã phòng (VD: MOYUN-4X9)...', '输入房间码（如：MOYUN-4X9）...'],
+          ['#lb-admin-msg-input', 'Nhập tin nhắn gửi realtime...', '输入实时通知消息...'],
+          ['#spoken-search-input', 'Tìm chữ Hán, Pinyin (vd: qingjin, kun) hoặc nghĩa tiếng Việt...', '搜索汉字、拼音（如：qingjin、kun）或释义...'],
+        ];
+
+        const LISTEN_EMPTY_VI = `<strong>Chế độ nghe nhạc xem lời song ngữ</strong><br/>1. Chọn file <strong>.mp3</strong> trên máy (hoặc chọn từ Playlist).<br/>2. Tìm bài trên <strong>LRCLIB</strong> (ưu tiên bản có nhãn <strong>SYNC</strong>).<br/>3. Bấm phát — chạm vào bất kỳ câu hát nào để tua đúng đoạn đó.`;
+        const LISTEN_EMPTY_ZH = `<strong>同步歌词听歌模式</strong><br/>1. 选择本地 <strong>.mp3</strong> 音频（或从播放列表选取）。<br/>2. 在 <strong>LRCLIB</strong> 搜索歌曲（优先选择带 <strong>SYNC</strong> 标签）。<br/>3. 点击播放，轻触任意歌词行即可跳转至对应片段。`;
+
+        function swapDynamicChrome(isZh) {
+          // 1. Music bar collapse/expand button (actual ID: #btn-toggle-music-card)
+          const musicBtn = document.getElementById('btn-toggle-music-card');
+          if (musicBtn) {
+            const t = musicBtn.textContent.trim();
+            if (isZh) {
+              if (t.includes('Mở rộng')) musicBtn.textContent = '展开 ▾';
+              else if (t.includes('Thu gọn')) musicBtn.textContent = '收起 ▴';
+            } else {
+              if (t.includes('展开')) musicBtn.textContent = 'Mở rộng ▾';
+              else if (t.includes('收起')) musicBtn.textContent = 'Thu gọn ▴';
+            }
+          }
+
+          // 2. Listen Mode dynamic labels (default placeholders & offset/expand buttons)
+          const pickedAudio = document.getElementById('listen-picked-audio-name');
+          if (pickedAudio) {
+            const t = pickedAudio.textContent.trim();
+            if (isZh && t === 'Chưa chọn file nhạc') pickedAudio.textContent = '未选择音频';
+            else if (!isZh && t === '未选择音频') pickedAudio.textContent = 'Chưa chọn file nhạc';
+          }
+          const nowTitle = document.getElementById('listen-now-title');
+          if (nowTitle) {
+            const t = nowTitle.textContent.trim();
+            if (isZh && t === 'Chưa chọn bài hát') nowTitle.textContent = '未选择歌曲';
+            else if (!isZh && t === '未选择歌曲') nowTitle.textContent = 'Chưa chọn bài hát';
+          }
+          const nowSub = document.getElementById('listen-now-sub');
+          if (nowSub) {
+            const t = nowSub.textContent.trim();
+            const viDef = 'Chọn file .mp3 + tìm lời trên LRCLIB để chạy đồng bộ Hán · Pinyin · Nghĩa Việt';
+            const zhDef = '选择 .mp3 音频并在 LRCLIB 搜索歌词以同步显示';
+            if (isZh && t === viDef) nowSub.textContent = zhDef;
+            else if (!isZh && t === zhDef) nowSub.textContent = viDef;
+          }
+          const expandLbl = document.getElementById('listen-expand-lbl');
+          if (expandLbl) {
+            const t = expandLbl.textContent.trim();
+            if (isZh) {
+              if (t === 'Phóng to') expandLbl.textContent = '放大';
+              else if (t === 'Thu nhỏ') expandLbl.textContent = '还原';
+            } else {
+              if (t === '放大') expandLbl.textContent = 'Phóng to';
+              else if (t === '还原') expandLbl.textContent = 'Thu nhỏ';
+            }
+          }
+          const offBtn = document.getElementById('btn-listen-offset-reset');
+          if (offBtn) {
+            const t = offBtn.textContent.trim();
+            if (isZh && t.startsWith('Lệch:')) offBtn.textContent = t.replace('Lệch:', '偏移:');
+            else if (!isZh && t.startsWith('偏移:')) offBtn.textContent = t.replace('偏移:', 'Lệch:');
+          }
+          const listenEmpty = document.querySelector('#listen-lyrics-stage .listen-empty-state');
+          if (listenEmpty) {
+            const targetHtml = isZh ? LISTEN_EMPTY_ZH : LISTEN_EMPTY_VI;
+            if (listenEmpty.innerHTML.trim() !== targetHtml) listenEmpty.innerHTML = targetHtml;
+          }
+
+          // 3. Roadmap dynamic stats (KEEP Chủ đề 01 & topic titles intact!)
+          const rmProg = document.getElementById('roadmap-prog-text');
+          if (rmProg) {
+            const h = rmProg.innerHTML;
+            if (isZh) {
+              const nh = h
+                .replace(/Đã luyện\s*/g, '已练 ')
+                .replace(/\s*từ\s*\(/g, ' 词 (')
+                .replace(/Đang tải dữ liệu từ vựng…/g, '正在加载词库…');
+              if (nh !== h) rmProg.innerHTML = nh;
+            } else {
+              const nh = h
+                .replace(/已练\s*/g, 'Đã luyện ')
+                .replace(/\s*词\s*\(/g, ' từ (')
+                .replace(/正在加载词库…/g, 'Đang tải dữ liệu từ vựng…');
+              if (nh !== h) rmProg.innerHTML = nh;
+            }
+          }
+          const rmCleared = document.getElementById('roadmap-cleared-pill');
+          if (rmCleared) {
+            const t = rmCleared.textContent.trim();
+            if (isZh && t.includes('ải thông quan')) {
+              rmCleared.textContent = t.replace(/ải thông quan/g, '关已通关');
+            } else if (!isZh && t.includes('关已通关')) {
+              rmCleared.textContent = t.replace(/关已通关/g, 'ải thông quan');
+            }
+          }
+          document.querySelectorAll('.roadmap-topic-stats').forEach((el) => {
+            const t = el.textContent;
+            if (isZh && (t.includes('từ') || t.includes('ải thông quan'))) {
+              el.textContent = t.replace(/từ/g, '词').replace(/ải thông quan/g, '关已通关');
+            } else if (!isZh && (t.includes('词') || t.includes('关已通关'))) {
+              el.textContent = t.replace(/词/g, 'từ').replace(/关已通关/g, 'ải thông quan');
+            }
+          });
+          const rmDetProg = document.getElementById('roadmap-detail-progress');
+          if (rmDetProg) {
+            const t = rmDetProg.textContent;
+            if (isZh && t.includes('từ đã luyện')) {
+              rmDetProg.textContent = t.replace('từ đã luyện', '词已练');
+            } else if (!isZh && t.includes('词已练')) {
+              rmDetProg.textContent = t.replace('词已练', 'từ đã luyện');
+            }
+          }
+
+          // 4. Radicals hub progress text (KEEP all radical cards & meanings intact!)
+          const radProg = document.getElementById('radicals-prog-text');
+          if (radProg) {
+            const h = radProg.innerHTML;
+            if (isZh && h.includes('Đã làm quen')) {
+              radProg.innerHTML = h.replace('Đã làm quen', '已掌握').replace(/\s*bộ/, ' 部');
+            } else if (!isZh && h.includes('已掌握')) {
+              radProg.innerHTML = h.replace('已掌握', 'Đã làm quen').replace(/\s*部/, ' bộ');
+            }
+          }
+
+          // 5. Starred stats pills & pickbar (preserve strong numbers)
+          const stPills = document.querySelectorAll('#starred-panel .starred-stat-pill');
+          if (stPills.length >= 2) {
+            const n1 = stPills[0].firstChild;
+            const n2 = stPills[1].firstChild;
+            if (n1 && n1.nodeType === 3) n1.nodeValue = isZh ? '待复习：' : 'Từ cần ôn: ';
+            if (n2 && n2.nodeType === 3) n2.nodeValue = isZh ? '累计错误：' : 'Tổng lần sai: ';
+          }
+
+          const pickEl = document.getElementById('starred-fg-pick-count');
+          if (pickEl) {
+            const strong = pickEl.querySelector('strong');
+            const cnt = strong ? strong.textContent : '0';
+            const expected = isZh
+              ? `点击词卡选择落字游戏词库 (需选 > 10 词 · 已选 ${cnt})`
+              : `Chạm vào thẻ từ để chọn chơi Game rơi chữ (cần chọn > 10 từ · đã chọn ${cnt})`;
+            if (pickEl.textContent !== expected) {
+              pickEl.innerHTML = isZh
+                ? `点击词卡选择落字游戏词库 (需选 &gt; 10 词 · 已选 <strong>${cnt}</strong>)`
+                : `Chạm vào thẻ từ để chọn chơi Game rơi chữ (cần chọn &gt; 10 từ · đã chọn <strong>${cnt}</strong>)`;
+            }
+          }
+
+          document.querySelectorAll('.starred-practice-one-btn').forEach((b) => {
+            const target = isZh ? '复习' : 'Ôn ngay';
+            if (b.textContent.trim() !== target) b.textContent = target;
+          });
+
+          // 6. Profile Account Tab dynamic texts
+          const accSubSpan = document.querySelector('#btn-acc-submit > span');
+          if (accSubSpan) {
+            const t = accSubSpan.textContent.trim();
+            if (isZh) {
+              if (t === 'Đăng nhập tài khoản') accSubSpan.textContent = '登录账号';
+              else if (t === 'Tạo tài khoản mới') accSubSpan.textContent = '创建新账号';
+            } else {
+              if (t === '登录账号') accSubSpan.textContent = 'Đăng nhập tài khoản';
+              else if (t === '创建新账号') accSubSpan.textContent = 'Tạo tài khoản mới';
+            }
+          }
+          const nameNote = document.getElementById('profile-name-lock-note');
+          if (nameNote) {
+            const t = nameNote.textContent.trim();
+            const viGuest = 'Chế độ Khách (Guest) · Đăng nhập tài khoản bên dưới để đặt tên hiển thị và lên Bảng xếp hạng.';
+            const zhGuest = '访客模式 (Guest) · 请在下方登录账号以设置昵称并参与排行榜。';
+            const viRule = 'Sau khi đổi tên hiển thị, bạn cần chờ 7 ngày cho lần đổi tiếp theo. Tên đăng nhập (@username) cố định không thể đổi.';
+            const zhRule = '修改昵称后需等待 7 天方可再次修改，用户名 (@username) 固定不可更改。';
+            if (isZh) {
+              if (t === viGuest) nameNote.textContent = zhGuest;
+              else if (t === viRule) nameNote.textContent = zhRule;
+            } else {
+              if (t === zhGuest) nameNote.textContent = viGuest;
+              else if (t === zhRule) nameNote.textContent = viRule;
+            }
+          }
+          const accFb = document.getElementById('acc-feedback');
+          if (accFb) {
+            const t = accFb.textContent.trim();
+            if (isZh && t === 'Đã đăng xuất và đặt lại dữ liệu tạm về 0.') {
+              accFb.textContent = '已退出登录并重置本地临时数据。';
+            } else if (!isZh && t === '已退出登录并重置本地临时数据。') {
+              accFb.textContent = 'Đã đăng xuất và đặt lại dữ liệu tạm về 0.';
+            }
+          }
+
+          // 7. PRO Unlock Modal dynamic reason text
+          const proReason = document.getElementById('pro-locked-reason');
+          if (proReason) {
+            const t = proReason.textContent.trim();
+            if (isZh) {
+              if (t === 'Tính năng này cần tài khoản PRO để sử dụng.') {
+                proReason.textContent = '此功能需要 PRO 账号方可使用。';
+              } else if (t.includes('cần tài khoản PRO để sử dụng.')) {
+                let nt = t.replace('cần tài khoản PRO để sử dụng.', '需要 PRO 账号方可使用。');
+                nt = nt.replace('Linh vật đồng hành (灵宠 · 白眉猫仙 & 鼠道友) chỉ dành cho tài khoản PRO & ADMIN.', '灵宠伴学（白眉猫仙 & 鼠道友）仅限 PRO 与 ADMIN 账号使用。');
+                proReason.textContent = nt;
+              }
+            } else {
+              if (t === '此功能需要 PRO 账号方可使用。') {
+                proReason.textContent = 'Tính năng này cần tài khoản PRO để sử dụng.';
+              } else if (t.includes('需要 PRO 账号方可使用。')) {
+                let nt = t.replace('需要 PRO 账号方可使用。', 'cần tài khoản PRO để sử dụng.');
+                nt = nt.replace('灵宠伴学（白眉猫仙 & 鼠道友）仅限 PRO 与 ADMIN 账号使用。', 'Linh vật đồng hành (灵宠 · 白眉猫仙 & 鼠道友) chỉ dành cho tài khoản PRO & ADMIN.');
+                proReason.textContent = nt;
+              }
+            }
+          }
+
+          // 8. Re-render Daily Quests modal if currently open
+          if (window.MoyunV51 && window.MoyunV51.refreshDailyQuests) {
+            window.MoyunV51.refreshDailyQuests();
+          }
+        }
+
+        function applyUiLang(lang) {
+          curLang = lang === 'zh' ? 'zh' : 'bi';
+          const isZh = curLang === 'zh';
+          document.body.classList.toggle('lang-zh-only', isZh);
+          try { localStorage.setItem(LANG_KEY, curLang); } catch (_) {}
+
+          document.querySelectorAll('#ui-lang-bar [data-ui-lang]').forEach((btn) => {
+            const active = btn.dataset.uiLang === curLang;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+
+          staticSwaps.forEach(([sel, viTxt, zhTxt]) => {
+            document.querySelectorAll(sel).forEach((el) => {
+              if (el.children.length === 0) {
+                el.textContent = isZh ? zhTxt : viTxt;
+              }
+            });
+          });
+
+          placeholderSwaps.forEach(([sel, viPh, zhPh]) => {
+            const el = document.querySelector(sel);
+            if (el) el.setAttribute('placeholder', isZh ? zhPh : viPh);
+          });
+
+          swapDynamicChrome(isZh);
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }
+
+        document.querySelectorAll('#ui-lang-bar [data-ui-lang]').forEach((btn) => {
+          btn.addEventListener('click', () => applyUiLang(btn.dataset.uiLang));
+        });
+
+        // Keep dynamically re-rendered chrome synced in 纯中文 mode
+        let syncScheduled = false;
+        const scheduleDynSync = () => {
+          if (curLang !== 'zh' || syncScheduled) return;
+          syncScheduled = true;
+          requestAnimationFrame(() => {
+            syncScheduled = false;
+            if (curLang === 'zh') swapDynamicChrome(true);
+          });
+        };
+
+        const dynTargets = [
+          document.getElementById('starred-grid'),
+          document.getElementById('starred-fg-pick-count'),
+          document.getElementById('shared-music-card'),
+          document.getElementById('song-listen-panel'),
+          document.getElementById('roadmap-panel'),
+          document.getElementById('radicals-prog-text'),
+          document.getElementById('profile-pane-account'),
+          document.getElementById('pro-locked-reason'),
+        ].filter(Boolean);
+        const dynMo = new MutationObserver(scheduleDynSync);
+        dynTargets.forEach((el) => dynMo.observe(el, { childList: true, characterData: true, subtree: true }));
+
+        applyUiLang(curLang);
+        // Re-run once after defer/init scripts mount #btn-toggle-music-card & roadmap overview
+        setTimeout(() => { if (curLang === 'zh') swapDynamicChrome(true); }, 350);
+      })();
+
+      // V73: AUTOMATIC ZERO-SCROLL VIEWPORT SYNC ACROSS ALL STUDY & PLAY SCREENS (PC + MOBILE)
+      (function initViewportZeroScrollSync() {
+        const ids = ['screen-practice', 'screen-typing', 'screen-falling-game', 'fg-play-wrap'];
+        let prevKey = '';
+        const sync = () => {
+          const sPrac = document.getElementById('screen-practice');
+          const sType = document.getElementById('screen-typing');
+          const sFg = document.getElementById('screen-falling-game');
+          const fgPlay = document.getElementById('fg-play-wrap');
+          const onPrac = Boolean(sPrac && !sPrac.classList.contains('hidden'));
+          const onType = Boolean(sType && !sType.classList.contains('hidden'));
+          const onFg = Boolean(sFg && !sFg.classList.contains('hidden'));
+          const onFgPlay = Boolean(onFg && fgPlay && !fgPlay.classList.contains('hidden'));
+
+          document.body.classList.toggle('in-study-screen', onPrac || onType || onFg);
+          document.body.classList.toggle('in-fg-screen', onFg);
+          document.body.classList.toggle('in-fg-playing', onFgPlay);
+          document.documentElement.classList.toggle('fg-viewport-lock', onFg);
+
+          const key = `${onPrac ? 1 : 0}${onType ? 1 : 0}${onFg ? 1 : 0}${onFgPlay ? 1 : 0}`;
+          if (key !== prevKey) {
+            prevKey = key;
+            if (onPrac || onType || onFg) {
+              window.scrollTo(0, 0);
+              document.documentElement.scrollTop = 0;
+              document.body.scrollTop = 0;
+              if (onFgPlay) {
+                requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+              }
+            }
+          }
+        };
+
+        const mo = new MutationObserver(sync);
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+        sync();
+      })();
 
       window.playAdminLoginIntro = function playAdminLoginIntro(displayName) {
         const overlay = document.getElementById('admin-login-intro');
