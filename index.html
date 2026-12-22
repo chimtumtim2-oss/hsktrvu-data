@@ -34228,6 +34228,10 @@ function handleWordCompleted(item, opts = {}) {
             safeSetJson('moyun_admin_cloud_mp3_v1', snap.adminCloudTracks);
             if (window.MoyunAdminCloudMp3) window.MoyunAdminCloudMp3.render();
           }
+          if (Array.isArray(snap.rankMoments)) {
+            safeSetJson('moyun_rank_moments_v1', snap.rankMoments);
+            if (window.MoyunV51 && window.MoyunV51.renderRankMoments) window.MoyunV51.renderRankMoments();
+          }
           // 1. Merge UserProfile (max SC & duelWins, adopt cloud name if local empty)
           if (snap.userProfile && typeof snap.userProfile === 'object') {
             const cName = String(snap.userProfile.name || '').trim();
@@ -40405,11 +40409,25 @@ function handleWordCompleted(item, opts = {}) {
         });
         saveJson(MOMENTS_KEY, list.slice(0, 40));
         renderRankMoments();
+        if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+          window.MoyunAccount.scheduleCloudSync();
+        }
       }
 
-      function resetRankMoments() {
+      async function resetRankMoments(syncCloud = true) {
         saveJson(MOMENTS_KEY, []);
         renderRankMoments();
+        if (!syncCloud) return { ok: true, cloud: false };
+        const hasSession = Boolean(window.MoyunAccount && window.MoyunAccount.getSession && window.MoyunAccount.getSession());
+        if (hasSession && window.MoyunAccount.saveCloudNow) {
+          try {
+            const ok = await window.MoyunAccount.saveCloudNow(true);
+            return { ok: Boolean(ok), cloud: true };
+          } catch (_) {
+            return { ok: false, cloud: true };
+          }
+        }
+        return { ok: true, cloud: false };
       }
 
       function renderRankMoments() {
@@ -40435,11 +40453,20 @@ function handleWordCompleted(item, opts = {}) {
         }).join('');
       }
 
-      document.getElementById('btn-admin-reset-moments')?.addEventListener('click', () => {
+      document.getElementById('btn-admin-reset-moments')?.addEventListener('click', async (e) => {
         const isAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.getRole && window.MoyunAccount.getRole() === 'admin');
         if (!isAdmin) return;
-        if (confirm('Xóa toàn bộ Tủ khoảnh khắc lên rank?')) {
-          resetRankMoments();
+        if (!confirm('Xóa toàn bộ Tủ khoảnh khắc lên rank (và đồng bộ lên Supabase nếu đang đăng nhập)?')) return;
+        const btn = e.currentTarget;
+        const fb = document.getElementById('profile-feedback');
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang đồng bộ…'; }
+        const res = await resetRankMoments(true);
+        if (btn) { btn.disabled = false; btn.textContent = 'Reset (Admin)'; }
+        if (fb) {
+          fb.classList.toggle('error', res.cloud && !res.ok);
+          fb.textContent = res.cloud
+            ? (res.ok ? 'Đã reset khoảnh khắc lên rank & đồng bộ lên Supabase!' : 'Đã xóa trên máy nhưng chưa đồng bộ được Supabase.')
+            : 'Đã reset khoảnh khắc lên rank trên máy (chưa đăng nhập Cloud).';
         }
       });
 
