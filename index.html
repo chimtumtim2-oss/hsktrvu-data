@@ -35201,6 +35201,7 @@ function handleWordCompleted(item, opts = {}) {
         getLocalSnapshot: () => ({
           version: 1,
           updatedAt: new Date().toISOString(),
+          isDevOwner: Boolean(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev()),
           userProfile: {
             name: String(state.userProfile.name || ''),
             socialCredits: Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0)),
@@ -35937,9 +35938,13 @@ function handleWordCompleted(item, opts = {}) {
         return Boolean(o && uname && o === String(uname).trim().toLowerCase());
       }
 
-      function normalizeRole(rawRole, uname) {
+      function normalizeRole(rawRole, uname, cloudProgress) {
         const r = String(rawRole || 'free').toLowerCase();
-        if (r === 'dev' || isLocalDevOwner(uname)) return 'dev';
+        const cloudIsDev = Boolean(cloudProgress && cloudProgress.isDevOwner === true && (r === 'admin' || r === 'dev'));
+        if (r === 'dev' || cloudIsDev || isLocalDevOwner(uname)) {
+          if (uname && (r === 'dev' || cloudIsDev)) setLocalDevOwner(uname);
+          return 'dev';
+        }
         if (r === 'admin') return 'admin';
         if (r === 'pro') return 'pro';
         return 'free';
@@ -36258,10 +36263,13 @@ function handleWordCompleted(item, opts = {}) {
           saveSession({
             username: res.username,
             display_name: res.display_name || session.display_name,
-            role: normalizeRole(res.role, res.username || session.username),
+            role: normalizeRole(res.role, res.username || session.username, res.progress_json),
             token: session.token,
             last_name_change_at: res.last_name_change_at || null,
           });
+          if (isDev() && !(res.progress_json && res.progress_json.isDevOwner)) {
+            saveCloudNow(true);
+          }
           if (window.__moyunBridge && window.__moyunBridge.setLocalLastNameChange) {
             window.__moyunBridge.setLocalLastNameChange(res.last_name_change_at || null);
           }
@@ -36322,7 +36330,7 @@ function handleWordCompleted(item, opts = {}) {
         saveSession({
           username: res.username,
           display_name: res.display_name || username,
-          role: normalizeRole(res.role, res.username),
+          role: normalizeRole(res.role, res.username, res.progress_json),
           token: res.session_token,
           last_name_change_at: res.last_name_change_at || null,
         });
@@ -36514,6 +36522,7 @@ function handleWordCompleted(item, opts = {}) {
               p_new_role: 'dev',
             });
           } catch (_) {}
+          try { await saveCloudNow(true); } catch (_) {}
           renderAccountUi();
           if (window.__moyunBridge && window.__moyunBridge.refreshProfileAndLeaderboard) {
             window.__moyunBridge.refreshProfileAndLeaderboard();
@@ -36803,7 +36812,7 @@ function handleWordCompleted(item, opts = {}) {
             p_token: session.token,
           });
           if (res && res.ok) {
-            const nextRole = normalizeRole(res.role, res.username);
+            const nextRole = normalizeRole(res.role, res.username, res.progress_json);
             const nextLock = res.last_name_change_at || null;
             const roleChanged = nextRole !== prevRole;
             const lockChanged = nextLock !== prevLock;
