@@ -14778,6 +14778,614 @@
       }
     }
 
+
+    /* ============================================================
+       V2.9: FULL-BLEED DISCORD PROFILE FRAMES (12 CHINESE THEMES),
+             DISTINCT RANK BOTANICALS, SVG ICONS & LRCLIB FAV PICKER
+    ============================================================ */
+    .profile-score-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 20px 24px 20px;
+      transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .profile-frame-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      display: block;
+    }
+
+    .profile-score-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Full-bleed Leaderboard Popout Modal (no cream outer frame) */
+    .popout-full-card {
+      max-width: 400px !important;
+      padding: 18px 22px 22px !important;
+      border-radius: 16px !important;
+    }
+
+    .popout-full-card .modal-header {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(45, 38, 30, 0.14);
+    }
+
+    .popout-full-card .modal-title {
+      font-size: 1.02rem;
+    }
+
+    .popout-full-card .modal-close-x {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      color: var(--ink-deep);
+    }
+
+    /* 12 Frame Theme Palettes (strictly synced to Rank & Role colors) */
+    .profile-score-card[data-pframe="iron"] {
+      background: linear-gradient(155deg, #f4f5f6 0%, #e4e6e9 100%);
+      border-color: rgba(107, 112, 117, 0.44);
+    }
+    .profile-score-card[data-pframe="bronze"] {
+      background: linear-gradient(155deg, #fbf4ec 0%, #edd9c4 100%);
+      border-color: rgba(156, 107, 67, 0.52);
+    }
+    .profile-score-card[data-pframe="silver"] {
+      background: linear-gradient(155deg, #f3f7fb 0%, #dde6f0 100%);
+      border-color: rgba(110, 124, 138, 0.5);
+    }
+    .profile-score-card[data-pframe="gold"] {
+      background: linear-gradient(155deg, #fffcf0 0%, #f5e2ad 100%);
+      border-color: rgba(196, 141, 22, 0.56);
+    }
+    .profile-score-card[data-pframe="platinum"] {
+      background: linear-gradient(155deg, #effbfc 0%, #cdecf0 100%);
+      border-color: rgba(33, 148, 160, 0.54);
+    }
+    .profile-score-card[data-pframe="diamond"] {
+      background: linear-gradient(155deg, #faf3fe 0%, #e5cef5 100%);
+      border-color: rgba(156, 82, 190, 0.52);
+    }
+    .profile-score-card[data-pframe="ascendant"] {
+      background: linear-gradient(155deg, #edfaf4 0%, #c7ecd9 100%);
+      border-color: rgba(26, 146, 94, 0.54);
+    }
+    .profile-score-card[data-pframe="immortal"] {
+      background: linear-gradient(155deg, #fff2f5 0%, #f4cad6 100%);
+      border-color: rgba(181, 44, 74, 0.56);
+    }
+    @keyframes radiantCardGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 1.5px rgba(255, 224, 112, 0.72), 0 10px 28px rgba(212, 152, 20, 0.30), inset 0 0 22px rgba(255, 240, 170, 0.42);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(255, 242, 168, 0.96), 0 12px 36px rgba(224, 164, 24, 0.46), inset 0 0 32px rgba(255, 246, 196, 0.62);
+      }
+    }
+    .profile-score-card[data-pframe="radiant"] {
+      background: radial-gradient(circle at 50% 28%, #fffef7 0%, #fdf0be 48%, #f5d36c 84%, #eab93b 100%);
+      border: 1.8px solid #d49b1a;
+      animation: radiantCardGlow 3.2s ease-in-out infinite;
+    }
+    body.ldm-mode .profile-score-card[data-pframe="radiant"] {
+      animation: none;
+    }
+    .profile-score-card[data-pframe="pro"] {
+      background: linear-gradient(145deg, #17130d 0%, #2b2112 54%, #15110b 100%);
+      border: 1.6px solid #d49b24;
+      box-shadow: 0 12px 30px rgba(20, 14, 6, 0.42), inset 0 0 0 1px rgba(243, 210, 116, 0.34);
+    }
+    .profile-score-card[data-pframe="admin"] {
+      background: linear-gradient(145deg, #2a0e0d 0%, #4d1614 55%, #230b0a 100%);
+      border: 1.6px solid #e3b24c;
+      box-shadow: 0 12px 30px rgba(118, 18, 14, 0.44), inset 0 0 0 1px rgba(255, 220, 140, 0.3);
+    }
+    .profile-score-card[data-pframe="dev"] {
+      background: linear-gradient(155deg, #0d0d10 0%, #1b1b20 55%, #0f0f13 100%);
+      border: 1.6px solid #63636e;
+      box-shadow: 0 12px 30px rgba(6, 6, 10, 0.46), inset 0 0 0 1px rgba(250, 250, 250, 0.16);
+    }
+
+    /* High-contrast text & header overrides for dark role frames (PRO / ADMIN / DEV) */
+    .profile-score-card[data-pframe="pro"] .modal-header,
+    .profile-score-card[data-pframe="admin"] .modal-header,
+    .profile-score-card[data-pframe="dev"] .modal-header {
+      border-bottom-color: rgba(255, 248, 232, 0.16);
+    }
+    .profile-score-card[data-pframe="pro"] .modal-title,
+    .profile-score-card[data-pframe="admin"] .modal-title,
+    .profile-score-card[data-pframe="dev"] .modal-title {
+      color: #fffaf0;
+    }
+    .profile-score-card[data-pframe="pro"] .modal-close-x,
+    .profile-score-card[data-pframe="admin"] .modal-close-x,
+    .profile-score-card[data-pframe="dev"] .modal-close-x {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fffaf0;
+    }
+    .profile-score-card[data-pframe="pro"] .profile-score-label,
+    .profile-score-card[data-pframe="admin"] .profile-score-label,
+    .profile-score-card[data-pframe="dev"] .profile-score-label {
+      color: rgba(255, 248, 232, 0.84);
+    }
+    .profile-score-card[data-pframe="pro"] .profile-score-val { color: #f7d97e; }
+    .profile-score-card[data-pframe="admin"] .profile-score-val { color: #ffd97d; }
+    .profile-score-card[data-pframe="dev"] .profile-score-val { color: #ffffff; }
+
+    .profile-score-card[data-pframe="pro"] .profile-rr-head,
+    .profile-score-card[data-pframe="pro"] .profile-rank-next,
+    .profile-score-card[data-pframe="admin"] .profile-rr-head,
+    .profile-score-card[data-pframe="admin"] .profile-rank-next,
+    .profile-score-card[data-pframe="dev"] .profile-rr-head,
+    .profile-score-card[data-pframe="dev"] .profile-rank-next {
+      color: rgba(250, 245, 235, 0.82);
+    }
+    .profile-score-card[data-pframe="pro"] .profile-rr-track,
+    .profile-score-card[data-pframe="admin"] .profile-rr-track,
+    .profile-score-card[data-pframe="dev"] .profile-rr-track {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .profile-score-card[data-pframe="pro"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="admin"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="dev"] .profile-rank-tier-name {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Recent Activity & LRCLIB-Style Favorite Song inside Profile Card */
+    .profile-meta-chips {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .profile-recent-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(45, 38, 30, 0.12);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.76rem;
+      color: var(--ink-body);
+      line-height: 1.35;
+    }
+
+    .profile-recent-box.hidden,
+    .profile-favsong-box.hidden {
+      display: none !important;
+    }
+
+    .profile-favsong-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(45, 38, 30, 0.13);
+      min-width: 0;
+    }
+
+    .profile-meta-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: currentColor;
+      opacity: 0.82;
+    }
+
+    .profile-favsong-box .lrc-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-favsong-box .lrc-track {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.24;
+    }
+
+    .profile-favsong-box .lrc-artist {
+      font-size: 0.76rem;
+      margin-top: 1px;
+    }
+
+    /* Dark role frames contrast for Recent Activity & Fav Song */
+    .profile-score-card[data-pframe="pro"] .profile-recent-box,
+    .profile-score-card[data-pframe="admin"] .profile-recent-box,
+    .profile-score-card[data-pframe="dev"] .profile-recent-box,
+    .profile-score-card[data-pframe="pro"] .profile-favsong-box,
+    .profile-score-card[data-pframe="admin"] .profile-favsong-box,
+    .profile-score-card[data-pframe="dev"] .profile-favsong-box {
+      background: rgba(18, 18, 22, 0.56);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f6f2e8;
+    }
+
+    .profile-score-card[data-pframe="pro"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="admin"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="dev"] .profile-favsong-box .lrc-track {
+      color: #ffffff;
+    }
+
+    .profile-score-card[data-pframe="pro"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="admin"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="dev"] .profile-favsong-box .lrc-artist {
+      color: rgba(255, 248, 232, 0.74);
+    }
+
+    /* Frame Picker Strip */
+    .frame-picker-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 1px 6px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .frame-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(45, 38, 30, 0.2);
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--ink-deep);
+      font-family: var(--font-hanzi), 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 150ms ease, border-color 180ms ease, background-color 180ms ease, opacity 180ms ease;
+    }
+
+    .frame-chip:active { transform: scale(0.95); }
+
+    .frame-chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+
+    .frame-chip.active {
+      border-color: var(--ink-deep);
+      background: var(--ink-deep);
+      color: #faf5e8;
+      box-shadow: 0 2px 8px rgba(26, 22, 16, 0.16);
+    }
+
+    .frame-chip.locked {
+      opacity: 0.56;
+      border-style: dashed;
+    }
+
+    .frame-chip.previewing {
+      border-color: #c48d16;
+      background: rgba(252, 242, 208, 0.96);
+      color: #6b4a0c;
+      opacity: 1;
+    }
+
+    .frame-picker-note {
+      margin: 4px 0 0;
+      font-family: 'Be Vietnam Pro', var(--font-hanzi), sans-serif;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      min-height: 1.1em;
+    }
+
+    /* LRCLIB-Only Favorite Song Picker inside Profile */
+    .profile-song-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .profile-song-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .profile-song-qchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.2px solid rgba(197, 145, 44, 0.38);
+      background: rgba(255, 251, 240, 0.94);
+      color: var(--ink-deep);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: 'Be Vietnam Pro', var(--font-hanzi), sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      max-width: 100%;
+      text-align: left;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 140ms ease;
+    }
+
+    .profile-song-qchip:active { transform: scale(0.96); }
+
+    .profile-song-qchip.active {
+      background: var(--ink-deep);
+      border-color: var(--ink-deep);
+      color: #faf5e8;
+    }
+
+    .profile-song-qchip-sub {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .profile-song-empty {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .profile-song-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Leaderboard clickable rows + Popout stats */
+    .lb-row {
+      cursor: pointer;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lb-row:hover {
+        border-color: rgba(181, 56, 42, 0.42);
+        background: rgba(255, 253, 247, 0.98);
+      }
+      .profile-song-qchip:not(.active):hover {
+        border-color: #b8861e;
+        background: #fff7df;
+      }
+    }
+
+    .popout-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-score-card[data-pframe="pro"] .popout-stats-row,
+    .profile-score-card[data-pframe="admin"] .popout-stats-row,
+    .profile-score-card[data-pframe="dev"] .popout-stats-row {
+      color: rgba(255, 248, 232, 0.82);
+    }
+
+    .popout-player-name {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+
+    .profile-score-card[data-pframe="pro"] .popout-player-name,
+    .profile-score-card[data-pframe="admin"] .popout-player-name,
+    .profile-score-card[data-pframe="dev"] .popout-player-name {
+      color: #ffffff;
+    }
+
+
+    /* ============================================================
+       V3.0: TEXT LEGIBILITY SHADOW + 3D FOIL CARD COMBO (PRO/ADMIN/DEV/RADIANT)
+    ============================================================ */
+    /* Crisp subtle dark text-shadow so text never blends into branches */
+    .profile-score-card[data-pframe="pro"] .modal-title,
+    .profile-score-card[data-pframe="admin"] .modal-title,
+    .profile-score-card[data-pframe="dev"] .modal-title,
+    .profile-score-card[data-pframe="pro"] .popout-player-name,
+    .profile-score-card[data-pframe="admin"] .popout-player-name,
+    .profile-score-card[data-pframe="dev"] .popout-player-name,
+    .profile-score-card[data-pframe="pro"] .profile-score-label,
+    .profile-score-card[data-pframe="admin"] .profile-score-label,
+    .profile-score-card[data-pframe="dev"] .profile-score-label,
+    .profile-score-card[data-pframe="pro"] .profile-score-val,
+    .profile-score-card[data-pframe="admin"] .profile-score-val,
+    .profile-score-card[data-pframe="dev"] .profile-score-val,
+    .profile-score-card[data-pframe="pro"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="admin"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="dev"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="pro"] .popout-stats-row,
+    .profile-score-card[data-pframe="admin"] .popout-stats-row,
+    .profile-score-card[data-pframe="dev"] .popout-stats-row,
+    .profile-score-card[data-pframe="pro"] .profile-rr-head,
+    .profile-score-card[data-pframe="admin"] .profile-rr-head,
+    .profile-score-card[data-pframe="dev"] .profile-rr-head,
+    .profile-score-card[data-pframe="pro"] .profile-rank-next,
+    .profile-score-card[data-pframe="admin"] .profile-rank-next,
+    .profile-score-card[data-pframe="dev"] .profile-rank-next,
+    .profile-score-card[data-pframe="pro"] .profile-recent-box,
+    .profile-score-card[data-pframe="admin"] .profile-recent-box,
+    .profile-score-card[data-pframe="dev"] .profile-recent-box,
+    .profile-score-card[data-pframe="pro"] .profile-favsong-box,
+    .profile-score-card[data-pframe="admin"] .profile-favsong-box,
+    .profile-score-card[data-pframe="dev"] .profile-favsong-box {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Slightly denser dark backdrop on Recent/FavSong chips so branches never cut through text */
+    .profile-score-card[data-pframe="pro"] .profile-recent-box,
+    .profile-score-card[data-pframe="admin"] .profile-recent-box,
+    .profile-score-card[data-pframe="dev"] .profile-recent-box,
+    .profile-score-card[data-pframe="pro"] .profile-favsong-box,
+    .profile-score-card[data-pframe="admin"] .profile-favsong-box,
+    .profile-score-card[data-pframe="dev"] .profile-favsong-box {
+      background: rgba(14, 12, 14, 0.72);
+      border-color: rgba(255, 245, 225, 0.24);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Subtle dark shadow on light/radiant text for extra pop over bright golden blooms */
+    .profile-score-card[data-pframe="radiant"] .profile-score-val,
+    .profile-score-card[data-pframe="radiant"] .popout-player-name,
+    .profile-score-card[data-pframe="radiant"] .profile-rank-tier-name,
+    .profile-score-card[data-pframe="radiant"] .popout-stats-row,
+    .profile-score-card[data-pframe="radiant"] .profile-score-label {
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8), 0 1px 4px rgba(56, 36, 4, 0.24);
+    }
+
+    .profile-score-card .profile-recent-box,
+    .profile-score-card .profile-favsong-box {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* 3D Foil Tilt & Multi-Layer Parallax (PRO / ADMIN / DEV / RADIANT only) */
+    .profile-score-card.is-elite-3d {
+      will-change: transform;
+      transform: perspective(880px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .profile-score-card.is-elite-3d.is-tilting {
+      transition: transform 70ms linear, background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    /* Popout modal dialog override so open state respects 3D tilt variables */
+    .modal-backdrop.open .popout-full-card.is-elite-3d {
+      transform: perspective(880px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1);
+    }
+
+    /* Holographic Glare Layer (glides opposite to cursor) */
+    .profile-score-card.is-elite-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: var(--glare-op, 0);
+      background: radial-gradient(
+        circle 210px at var(--gx, 50%) var(--gy, 50%),
+        var(--glare-col, rgba(255, 240, 175, 0.34)) 0%,
+        rgba(255, 255, 255, 0.08) 42%,
+        rgba(255, 255, 255, 0) 74%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 280ms ease;
+    }
+
+    /* Metallic Edge Catch-Light following cursor proximity */
+    .profile-score-card.is-elite-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      border-radius: inherit;
+      padding: 2px;
+      pointer-events: none;
+      opacity: var(--edge-op, 0);
+      background: radial-gradient(
+        circle 160px at var(--px, 50%) var(--py, 50%),
+        var(--edge-col, rgba(255, 238, 160, 0.92)) 0%,
+        rgba(255, 255, 255, 0) 72%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: opacity 280ms ease;
+    }
+
+    .profile-score-card[data-pframe="pro"] {
+      --glare-col: rgba(255, 228, 128, 0.34);
+      --edge-col: rgba(255, 232, 138, 0.96);
+    }
+    .profile-score-card[data-pframe="radiant"] {
+      --glare-col: rgba(255, 250, 210, 0.48);
+      --edge-col: rgba(255, 252, 224, 0.98);
+    }
+    .profile-score-card[data-pframe="admin"] {
+      --glare-col: rgba(255, 168, 102, 0.32);
+      --edge-col: rgba(255, 198, 118, 0.95);
+    }
+    .profile-score-card[data-pframe="dev"] {
+      --glare-col: rgba(226, 232, 240, 0.28);
+      --edge-col: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Multi-Layer Parallax Pop-out on Rank Emblem, Player Name & Score */
+    .profile-score-card.is-elite-3d .profile-rank-hero,
+    .profile-score-card.is-elite-3d .popout-player-name,
+    .profile-score-card.is-elite-3d .profile-score-val {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .profile-score-card.is-elite-3d.is-tilting .profile-rank-hero,
+    .profile-score-card.is-elite-3d.is-tilting .popout-player-name,
+    .profile-score-card.is-elite-3d.is-tilting .profile-score-val {
+      transition: transform 70ms linear;
+    }
+
+    .profile-score-card.is-elite-3d .profile-rank-hero {
+      transform: translate3d(calc(var(--px-shift, 0px) * 1.45), calc(var(--py-shift, 0px) * 1.45), 0);
+    }
+    .profile-score-card.is-elite-3d .popout-player-name,
+    .profile-score-card.is-elite-3d .profile-score-val {
+      transform: translate3d(calc(var(--px-shift, 0px) * 0.9), calc(var(--py-shift, 0px) * 0.9), 0);
+    }
+
+    /* Disable 3D tilt/glare/parallax cleanly in LDM */
+    body.ldm-mode .profile-score-card.is-elite-3d,
+    body.ldm-mode .modal-backdrop.open .popout-full-card.is-elite-3d {
+      transform: none !important;
+    }
+    body.ldm-mode .profile-score-card.is-elite-3d::before,
+    body.ldm-mode .profile-score-card.is-elite-3d::after {
+      display: none !important;
+    }
+    body.ldm-mode .profile-score-card.is-elite-3d .profile-rank-hero,
+    body.ldm-mode .profile-score-card.is-elite-3d .popout-player-name,
+    body.ldm-mode .profile-score-card.is-elite-3d .profile-score-val {
+      transform: none !important;
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -16989,29 +17597,69 @@
       </div>
 
       <div id="profile-panes-stage" class="profile-panes-stage">
-        <!-- TAB 1: HỒ SƠ (Rank, Social Credits & Display Name) -->
+        <!-- TAB 1: HỒ SƠ (Animated Frame, Rank, Recent Activity, Fav Song & Display Name) -->
         <div id="profile-pane-info" class="profile-pane">
           <div class="modal-section">
-            <div class="profile-score-card">
-              <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
-                <span>社会信用分 · Social Credits</span>
-                <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
-              </div>
-              <div class="profile-rank-hero">
-                <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
-                <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
-              </div>
-              <div id="profile-score-val" class="profile-score-val">0 SC</div>
-              <div class="profile-rr-wrap">
-                <div class="profile-rr-head">
-                  <span id="profile-rr-label">0 / 100 SC</span>
-                  <span id="profile-rr-next-label" style="display:none;"></span>
+            <div id="profile-score-card" class="profile-score-card" data-pframe="iron">
+              <canvas id="profile-frame-canvas" class="profile-frame-canvas" aria-hidden="true"></canvas>
+              <div class="profile-score-inner">
+                <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
+                  <span>社会信用分 · Social Credits</span>
+                  <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
                 </div>
-                <div class="profile-rr-track">
-                  <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
+                <div class="profile-rank-hero">
+                  <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
+                  <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
+                </div>
+                <div id="profile-score-val" class="profile-score-val">0 SC</div>
+                <div class="profile-rr-wrap">
+                  <div class="profile-rr-head">
+                    <span id="profile-rr-label">0 / 100 SC</span>
+                    <span id="profile-rr-next-label" style="display:none;"></span>
+                  </div>
+                  <div class="profile-rr-track">
+                    <div id="profile-rr-fill" class="profile-rr-fill" style="width:0%"></div>
+                  </div>
+                </div>
+                <p id="profile-rank-next" class="profile-rank-next">Còn 100 SC để lên 黑铁二</p>
+
+                <div class="profile-meta-chips">
+                  <div id="profile-recent-box" class="profile-recent-box hidden">
+                    <svg class="profile-meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span id="profile-recent-text"></span>
+                  </div>
+                  <div id="profile-favsong-box" class="profile-favsong-box hidden">
+                    <svg class="profile-meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <div class="lrc-item-main">
+                      <div id="profile-favsong-track" class="lrc-track"></div>
+                      <div id="profile-favsong-artist" class="lrc-artist"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p id="profile-rank-next" class="profile-rank-next">Còn 100 SC để lên 黑铁二</p>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-sec-title">
+              <span class="zh-main">名帖画框</span>
+              <span class="vi-sub">Khung nền động (mở theo Rank)</span>
+            </h3>
+            <div id="profile-frame-picker" class="frame-picker-strip" role="listbox" aria-label="Chọn khung nền động hồ sơ"></div>
+            <p id="profile-frame-note" class="frame-picker-note"></p>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-sec-title">
+              <span class="zh-main">心爱乐曲</span>
+              <span class="vi-sub">Chọn từ danh sách bài yêu thích (LRCLIB)</span>
+            </h3>
+            <div class="profile-song-picker">
+              <div id="profile-song-quick" class="profile-song-list"></div>
+              <div class="profile-song-actions">
+                <button type="button" id="btn-profile-song-clear" class="btn btn-secondary acc-mini-btn hidden">Gỡ bài khỏi hồ sơ</button>
+              </div>
+              <p id="profile-song-feedback" class="modal-feedback" aria-live="polite" style="margin-top:2px;"></p>
             </div>
           </div>
 
@@ -17119,6 +17767,50 @@
     </div>
   </div>
 
+
+
+  <!-- ============================================================
+       LEADERBOARD PLAYER PROFILE POPOUT MODAL (FULL-BLEED DISCORD CARD)
+  ============================================================ -->
+  <div id="lb-profile-popout" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lb-popout-title" aria-hidden="true" style="z-index:96;">
+    <div id="popout-score-card" class="modal-dialog profile-score-card popout-full-card" data-pframe="iron">
+      <canvas id="popout-frame-canvas" class="profile-frame-canvas" aria-hidden="true"></canvas>
+      <div class="modal-header">
+        <h2 id="lb-popout-title" class="modal-title bi-inline">
+          <span class="zh-main">名帖</span>
+          <span class="vi-sub">Hồ sơ kỳ thủ</span>
+        </h2>
+        <button type="button" id="btn-lb-popout-close" class="modal-close-x" aria-label="Đóng">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="profile-score-inner">
+        <div id="popout-player-name" class="popout-player-name"></div>
+        <div class="profile-rank-hero">
+          <div id="popout-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
+          <div id="popout-rank-badge" class="profile-rank-tier-name"></div>
+        </div>
+        <div id="popout-score-val" class="profile-score-val">0 SC</div>
+        <div id="popout-stats-row" class="popout-stats-row"></div>
+        <div class="profile-meta-chips">
+          <div id="popout-recent-box" class="profile-recent-box hidden">
+            <svg class="profile-meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span id="popout-recent-text"></span>
+          </div>
+          <div id="popout-favsong-box" class="profile-favsong-box hidden">
+            <svg class="profile-meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <div class="lrc-item-main">
+              <div id="popout-favsong-track" class="lrc-track"></div>
+              <div id="popout-favsong-artist" class="lrc-artist"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ============================================================
        PRO UPGRADE MODAL (20K TRỌN ĐỜI · FREE VS PRO GATE)
@@ -17885,7 +18577,7 @@
         viCache: {}, // Fallback Google GTX cache for any rare word absent from GitHub JSON
         articlePrefs: { showPinyin: true, showTrans: true },
         favSongs: [], // Array<{ key, id, trackName, artistName, duration, plainLyrics, savedAt }>
-        userProfile: { name: '', socialCredits: 0 },
+        userProfile: { name: '', socialCredits: 0, duelWins: 0, frame: 'iron', recent: null, favSong: null },
 
         // Multi-file MP3 Playlist
         playlist: [], // Array<{ id, name, url }>
@@ -25649,6 +26341,9 @@
             name: state.userProfile.name,
             socialCredits: state.userProfile.socialCredits,
             duelWins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
+            frame: state.userProfile.frame || 'iron',
+            recent: state.userProfile.recent || null,
+            favSong: state.userProfile.favSong || null,
           });
           if (window.MoyunAccount) window.MoyunAccount.scheduleCloudSync();
         }
@@ -25727,10 +26422,22 @@
               typeof savedV2.duelWins === 'number' && Number.isFinite(savedV2.duelWins)
                 ? Math.max(0, Math.floor(savedV2.duelWins))
                 : 0;
+            const frame = typeof savedV2.frame === 'string' && savedV2.frame ? savedV2.frame : 'iron';
+            const recent =
+              savedV2.recent && typeof savedV2.recent === 'object' && typeof savedV2.recent.text === 'string'
+                ? { text: savedV2.recent.text.slice(0, 90), at: String(savedV2.recent.at || '') }
+                : null;
+            const favSong =
+              savedV2.favSong && typeof savedV2.favSong === 'object' && typeof savedV2.favSong.title === 'string' && savedV2.favSong.title.trim()
+                ? { title: savedV2.favSong.title.trim().slice(0, 60), artist: String(savedV2.favSong.artist || '').trim().slice(0, 48) }
+                : null;
             state.userProfile = {
               name,
               socialCredits: Math.max(0, Math.floor(savedV2.socialCredits)),
               duelWins,
+              frame,
+              recent,
+              favSong,
             };
           } else {
             const carriedName =
@@ -25739,6 +26446,9 @@
               name: carriedName,
               socialCredits: 0,
               duelWins: 0,
+              frame: 'iron',
+              recent: null,
+              favSong: null,
             };
             save();
           }
@@ -25940,8 +26650,14 @@
 
         const btnProfTabInfo = document.getElementById('btn-profile-tab-info');
         const btnProfTabAcc = document.getElementById('btn-profile-tab-account');
-        if (btnProfTabInfo) btnProfTabInfo.addEventListener('click', () => switchProfileTab('info', true));
-        if (btnProfTabAcc) btnProfTabAcc.addEventListener('click', () => switchProfileTab('account', true));
+        if (btnProfTabInfo) btnProfTabInfo.addEventListener('click', () => {
+          switchProfileTab('info', true);
+          if (window.ProfileFrameEngine) requestAnimationFrame(() => window.ProfileFrameEngine.startOwn());
+        });
+        if (btnProfTabAcc) btnProfTabAcc.addEventListener('click', () => {
+          switchProfileTab('account', true);
+          if (window.ProfileFrameEngine) window.ProfileFrameEngine.stopOwn();
+        });
         window.__moyunSwitchProfileTab = switchProfileTab;
 
         function openModal(initialTab = 'info') {
@@ -25958,6 +26674,12 @@
           }
           dom.profileModal.classList.add('open');
           dom.profileModal.setAttribute('aria-hidden', 'false');
+          if (window.ProfileFrameEngine) {
+            window.ProfileFrameEngine.syncOwnProfileUi();
+            if (activeProfileTab === 'info') {
+              requestAnimationFrame(() => window.ProfileFrameEngine.startOwn());
+            }
+          }
           setTimeout(() => {
             if (dom.profileNameInput && !dom.profileNameInput.disabled && dom.profileModal.classList.contains('open')) {
               try { dom.profileNameInput.focus({ preventScroll: true }); } catch (_) { dom.profileNameInput.focus(); }
@@ -25969,6 +26691,7 @@
           if (!dom.profileModal) return;
           dom.profileModal.classList.remove('open');
           dom.profileModal.setAttribute('aria-hidden', 'true');
+          if (window.ProfileFrameEngine) window.ProfileFrameEngine.stopOwn();
         }
 
         async function saveNameFromInput(ev) {
@@ -26042,12 +26765,22 @@
           }
         }
 
+        function recordRecent(activityText) {
+          const clean = String(activityText || '').trim().slice(0, 90);
+          if (!clean) return;
+          state.userProfile.recent = { text: clean, at: new Date().toISOString() };
+          save();
+          if (window.ProfileFrameEngine) window.ProfileFrameEngine.syncOwnProfileUi();
+          LiveLeaderboard.syncProfile();
+        }
+
         return {
           load,
           save,
           render,
           awardCredits,
           incrementDuelWins,
+          recordRecent,
           openModal,
           closeModal,
           saveNameFromInput,
@@ -26171,7 +26904,7 @@
                     `<button type="button" class="lb-msg-btn" data-msg-id="${escapeHtml(rowId)}" data-msg-name="${escapeHtml(targetName)}" title="Gửi tin nhắn realtime tới ${escapeHtml(targetName)}" aria-label="Gửi tin nhắn tới ${escapeHtml(targetName)}">💬</button>`
                   : '';
               return (
-                `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}">` +
+                `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}" data-lb-id="${escapeHtml(rowId)}" title="Bấm để xem hồ sơ">` +
                 `<span class="lb-rank-badge">#${rank}</span>` +
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
@@ -26222,14 +26955,20 @@
             words_learned: getWordsLearnedCount(),
             duel_wins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
             role: userRole,
+            profile_meta: {
+              frame: state.userProfile.frame || 'iron',
+              recent: state.userProfile.recent || null,
+              favSong: state.userProfile.favSong || null,
+            },
             updated_at: new Date().toISOString(),
           };
 
           try {
             let { error } = await sb.from('leaderboard').upsert(payload, { onConflict: 'id' });
-            if (error && String(error.message || '').toLowerCase().includes('role')) {
+            if (error && (String(error.message || '').toLowerCase().includes('profile_meta') || String(error.message || '').toLowerCase().includes('role'))) {
               const fallbackPayload = { ...payload };
-              delete fallbackPayload.role;
+              if (String(error.message || '').toLowerCase().includes('profile_meta')) delete fallbackPayload.profile_meta;
+              if (String(error.message || '').toLowerCase().includes('role')) delete fallbackPayload.role;
               ({ error } = await sb.from('leaderboard').upsert(fallbackPayload, { onConflict: 'id' }));
             }
             if (!error) {
@@ -26264,10 +27003,17 @@
           try {
             let { data, error } = await sb
               .from('leaderboard')
-              .select('id, display_name, social_credits, words_learned, duel_wins, role, updated_at')
+              .select('id, display_name, social_credits, words_learned, duel_wins, role, profile_meta, updated_at')
               .order('social_credits', { ascending: false })
               .limit(50);
 
+            if (error && String(error.message || '').toLowerCase().includes('profile_meta')) {
+              ({ data, error } = await sb
+                .from('leaderboard')
+                .select('id, display_name, social_credits, words_learned, duel_wins, role, updated_at')
+                .order('social_credits', { ascending: false })
+                .limit(50));
+            }
             if (error && String(error.message || '').toLowerCase().includes('role')) {
               ({ data, error } = await sb
                 .from('leaderboard')
@@ -26662,13 +27408,30 @@
               const tid = msgBtn.getAttribute('data-msg-id') || '';
               const tname = msgBtn.getAttribute('data-msg-name') || '';
               openAdminMsgBar(tid, tname);
+              return;
+            }
+            const rowEl = e.target.closest('.lb-row');
+            if (rowEl && window.ProfileFrameEngine) {
+              const rid = String(rowEl.getAttribute('data-lb-id') || '').toLowerCase();
+              const found = rows.find((item) => String(item.id || '').toLowerCase() === rid);
+              if (found) window.ProfileFrameEngine.openPopout(found, formatRelativeTime);
             }
           });
         }
 
+        window.__moyunSyncLbNow = () => syncProfile();
+        window.__moyunRenderRankForPopout = (scVal, iconEl, badgeEl) => {
+          const r = ValorantRanks.getRankForCredits(scVal);
+          if (iconEl) iconEl.innerHTML = ValorantRanks.renderIconHtml(r, 'lg');
+          if (badgeEl) {
+            badgeEl.innerHTML = ValorantRanks.renderNameHtml(r);
+            badgeEl.style.setProperty('--rank-color', r.color);
+          }
+        };
         window.__moyunAuthRefresh = () => {
           UserProfile.render();
           UserProfile.syncNameLockUi();
+          if (window.ProfileFrameEngine) window.ProfileFrameEngine.syncOwnProfileUi();
           syncUnnamedBanner();
           renderIfOpen();
           syncPokeChannel();
@@ -30896,6 +31659,18 @@ function handleWordCompleted(item, opts = {}) {
         const isStarredReview = opts.sourceMode === 'starred';
         // Automatically randomize selected multi-word queues across HSK 1, 2, 3 (keep 1v1 duel strictly synced)
         state.practiceQueue = !isDuel && !isRadicals && queue.length > 1 ? shuffleWordsRandomly(queue) : queue;
+        if (UserProfile.recordRecent) {
+          const actLabel = isDuel
+            ? `Đấu 1v1 · ${opts.title || 'HSK'}`
+            : isRadicals
+            ? `Luyện bộ thủ · ${opts.title || queue.length + ' bộ'}`
+            : isStarredReview
+            ? `Ôn tập ${queue.length} từ gắn sao`
+            : opts.sourceMode === 'roadmap'
+            ? `Luyện viết · ${opts.title || 'HSK ' + (opts.roadmapLevel || 1)}`
+            : `${state.mode === 'article' ? 'Văn bản' : 'Bài hát'}: ${opts.title || state.currentTitle || 'HSK'}`;
+          UserProfile.recordRecent(actLabel);
+        }
         state.practiceSource = {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
           roadmapLevel: opts.roadmapLevel || state.roadmapLevel || 1,
@@ -31600,6 +32375,9 @@ function handleWordCompleted(item, opts = {}) {
           }
 
           state.typingQueue = !isDuel && queue.length > 1 ? shuffleWordsRandomly(queue) : queue;
+          if (UserProfile.recordRecent) {
+            UserProfile.recordRecent(isDuel ? `Đấu gõ 1v1 · ${options.title || 'HSK'}` : `Gõ phím · ${options.title || 'HSK ' + (options.roadmapLevel || 1)}`);
+          }
           state.typingIdx = 0;
           state.typingCorrect = 0;
           state.typingAttempts = 0;
@@ -32400,6 +33178,9 @@ function handleWordCompleted(item, opts = {}) {
             name: String(state.userProfile.name || ''),
             socialCredits: Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0)),
             duelWins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
+            frame: state.userProfile.frame || 'iron',
+            recent: state.userProfile.recent || null,
+            favSong: state.userProfile.favSong || null,
           },
           practiceMap: state.practiceMap || {},
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
@@ -32470,10 +33251,22 @@ function handleWordCompleted(item, opts = {}) {
             const cWins = Math.max(0, Math.floor(Number(snap.userProfile.duelWins) || 0));
             if (cSc > (Number(state.userProfile.socialCredits) || 0)) state.userProfile.socialCredits = cSc;
             if (cWins > (Number(state.userProfile.duelWins) || 0)) state.userProfile.duelWins = cWins;
+            if (typeof snap.userProfile.frame === 'string' && snap.userProfile.frame) {
+              state.userProfile.frame = snap.userProfile.frame;
+            }
+            if (snap.userProfile.recent && typeof snap.userProfile.recent.text === 'string') {
+              state.userProfile.recent = { text: snap.userProfile.recent.text.slice(0, 90), at: String(snap.userProfile.recent.at || '') };
+            }
+            if (snap.userProfile.favSong && typeof snap.userProfile.favSong.title === 'string' && snap.userProfile.favSong.title.trim()) {
+              state.userProfile.favSong = { title: snap.userProfile.favSong.title.trim().slice(0, 60), artist: String(snap.userProfile.favSong.artist || '').trim().slice(0, 48) };
+            }
             safeSetJson(STORAGE_KEYS.userProfile, {
               name: state.userProfile.name,
               socialCredits: state.userProfile.socialCredits,
               duelWins: state.userProfile.duelWins,
+              frame: state.userProfile.frame || 'iron',
+              recent: state.userProfile.recent || null,
+              favSong: state.userProfile.favSong || null,
             });
           }
           // 2. Merge practiceMap (keep max count per word)
@@ -36530,6 +37323,1468 @@ function handleWordCompleted(item, opts = {}) {
 
       renderMascot('normal');
       syncAccess();
+    })();
+  </script>
+
+  <script>
+    (function initProfileFrameAndExtras() {
+      const FRAMES = [
+        { id: 'pro', name: '鎏金牡丹', kind: 'role', reqRole: 'pro', dot: '#d49b24', ink: '#c9911a', inkSoft: 'rgba(246,214,122,0.34)', accent: '#f6d67a', petal: '#ffebb0', style: 'pro' },
+        { id: 'admin', name: '朱砂御印', kind: 'role', reqRole: 'admin', dot: '#c62828', ink: '#d9a43d', inkSoft: 'rgba(242,87,73,0.32)', accent: '#f25749', petal: '#ffd67a', style: 'admin' },
+        { id: 'dev', name: '墨码星轨', kind: 'role', reqRole: 'admin', dot: '#18181b', ink: '#9ca3af', inkSoft: 'rgba(255,255,255,0.22)', accent: '#ffffff', petal: '#d4d4d8', style: 'dev' },
+        { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
+        { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
+        { id: 'silver', name: '银雪寒梅', kind: 'rank', minSc: 600, reqLabel: '白银一 (600 SC)', dot: '#6e7c8a', ink: '#435363', inkSoft: 'rgba(110,124,138,0.28)', accent: '#d8e4f0', petal: '#ffffff', style: 'silver' },
+        { id: 'gold', name: '金秋银杏', kind: 'rank', minSc: 900, reqLabel: '黄金一 (900 SC)', dot: '#c48d16', ink: '#664612', inkSoft: 'rgba(196,141,22,0.30)', accent: '#e3a81e', petal: '#f7cf54', style: 'gold' },
+        { id: 'platinum', name: '碧水青莲', kind: 'rank', minSc: 1200, reqLabel: '铂金一 (1200 SC)', dot: '#2194a0', ink: '#14626b', inkSoft: 'rgba(33,148,160,0.28)', accent: '#2cb3c2', petal: '#8ae8f0', style: 'platinum' },
+        { id: 'diamond', name: '紫晶垂藤', kind: 'rank', minSc: 1500, reqLabel: '钻石一 (1500 SC)', dot: '#9c52be', ink: '#572870', inkSoft: 'rgba(156,82,190,0.30)', accent: '#b167d4', petal: '#e0b8f7', style: 'diamond' },
+        { id: 'ascendant', name: '翡翠幽兰', kind: 'rank', minSc: 1800, reqLabel: '超凡一 (1800 SC)', dot: '#1a925e', ink: '#146341', inkSoft: 'rgba(26,146,94,0.28)', accent: '#22b374', petal: '#7bf0ba', style: 'ascendant' },
+        { id: 'immortal', name: '赤焰丹枫', kind: 'rank', minSc: 2100, reqLabel: '神话一 (2100 SC)', dot: '#b52c4a', ink: '#691527', inkSoft: 'rgba(181,44,74,0.30)', accent: '#d63659', petal: '#ff708d', style: 'immortal' },
+        { id: 'radiant', name: '金曜盛华', kind: 'rank', minSc: 2400, reqLabel: '无畏战魂 (2400 SC)', dot: '#cfa126', ink: '#946509', inkSoft: 'rgba(240,184,41,0.36)', accent: '#f0b829', petal: '#fff0a8', style: 'radiant' },
+      ];
+
+      const FRAME_MAP = Object.create(null);
+      FRAMES.forEach((f) => { FRAME_MAP[f.id] = f; });
+
+      const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeOutBack = (t) => {
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      };
+      const cubicPt = (p0, p1, p2, p3, t) => {
+        const u = 1 - t, tt = t * t, uu = u * u, uuu = uu * u, ttt = tt * t;
+        return {
+          x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+          y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y,
+        };
+      };
+
+      // Deterministic PRNG so each frame's tree layout is always balanced & edge-hugging
+      function makeRng(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ---- Pre-rendered High-Detail Offscreen Shui-Mo Sprites (matched to #ink-bg-canvas quality) ----
+      let SPRITES = null;
+      function getSprites() {
+        if (SPRITES) return SPRITES;
+        const mk = (s) => { const c = document.createElement('canvas'); c.width = s; c.height = s; return c; };
+
+        const makePlum = (cOuter, cInner, cCore) => {
+          const s = 48, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s / 2);
+          for (let i = 0; i < 5; i++) {
+            g.save();
+            g.rotate((i * Math.PI * 2) / 5);
+            const gr = g.createRadialGradient(0, -6, 1, 0, -10, 11);
+            gr.addColorStop(0, cInner);
+            gr.addColorStop(1, cOuter);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, -1.5);
+            g.bezierCurveTo(6.8, -5.5, 7.2, -16, 0, -18.5);
+            g.bezierCurveTo(-7.2, -16, -6.8, -5.5, 0, -1.5);
+            g.fill();
+            g.restore();
+          }
+          g.fillStyle = cCore;
+          g.beginPath(); g.arc(0, 0, 2.8, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = cCore; g.lineWidth = 0.9;
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI * 2) / 6;
+            g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 6, Math.sin(a) * 6); g.stroke();
+            g.beginPath(); g.arc(Math.cos(a) * 6.4, Math.sin(a) * 6.4, 1.1, 0, Math.PI * 2); g.fill();
+          }
+          return c;
+        };
+
+        const makePeony = (cOut, cMid, cIn, cCore) => {
+          const s = 56, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s / 2);
+          for (let i = 0; i < 8; i++) {
+            g.save();
+            g.rotate((i * Math.PI * 2) / 8);
+            const gr = g.createRadialGradient(0, -8, 1, 0, -13, 14);
+            gr.addColorStop(0, cMid);
+            gr.addColorStop(1, cOut);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, -2);
+            g.bezierCurveTo(9, -6, 11, -20, 0, -24);
+            g.bezierCurveTo(-11, -20, -9, -6, 0, -2);
+            g.fill();
+            g.restore();
+          }
+          for (let i = 0; i < 6; i++) {
+            g.save();
+            g.rotate((i * Math.PI * 2) / 6 + 0.35);
+            const gr = g.createRadialGradient(0, -4, 1, 0, -8, 10);
+            gr.addColorStop(0, cIn);
+            gr.addColorStop(1, cMid);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, -1);
+            g.bezierCurveTo(6.5, -4, 7.5, -13, 0, -16);
+            g.bezierCurveTo(-7.5, -13, -6.5, -4, 0, -1);
+            g.fill();
+            g.restore();
+          }
+          g.fillStyle = cCore;
+          g.beginPath(); g.arc(0, 0, 3.6, 0, Math.PI * 2); g.fill();
+          return c;
+        };
+
+        const makeGinkgo = (c1, c2, cVein) => {
+          const s = 48, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s * 0.78);
+          const gr = g.createLinearGradient(0, 0, 0, -30);
+          gr.addColorStop(0, c1);
+          gr.addColorStop(1, c2);
+          g.fillStyle = gr;
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.bezierCurveTo(-18, -10, -21, -26, -8, -31);
+          g.quadraticCurveTo(-2, -28, 0, -23);
+          g.quadraticCurveTo(2, -28, 8, -31);
+          g.bezierCurveTo(21, -26, 18, -10, 0, 0);
+          g.closePath();
+          g.fill();
+          g.strokeStyle = cVein;
+          g.lineWidth = 0.7;
+          g.globalAlpha = 0.45;
+          for (let a = -0.52; a <= 0.52; a += 0.26) {
+            g.beginPath(); g.moveTo(0, -2); g.lineTo(Math.sin(a) * 23, -Math.cos(a) * 25); g.stroke();
+          }
+          return c;
+        };
+
+        const makeMaple = (c1, c2) => {
+          const s = 48, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s * 0.56);
+          const gr = g.createRadialGradient(0, -3, 2, 0, -4, 21);
+          gr.addColorStop(0, c2);
+          gr.addColorStop(1, c1);
+          g.fillStyle = gr;
+          const lobes = [-1.45, -0.78, 0, 0.78, 1.45];
+          const lens = [13, 18.5, 22, 18.5, 13];
+          g.beginPath();
+          g.moveTo(0, 7);
+          lobes.forEach((ang, idx) => {
+            const tx = Math.sin(ang) * lens[idx];
+            const ty = -Math.cos(ang) * lens[idx];
+            g.lineTo(tx, ty);
+            if (idx < lobes.length - 1) {
+              const mid = (ang + lobes[idx + 1]) / 2;
+              g.lineTo(Math.sin(mid) * 7.5, -Math.cos(mid) * 7.5);
+            }
+          });
+          g.closePath();
+          g.fill();
+          return c;
+        };
+
+        const makeLotus = (cOut, cIn, cCore) => {
+          const s = 54, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s * 0.76);
+          [-0.96, -0.48, 0, 0.48, 0.96].forEach((ang, i) => {
+            g.save();
+            g.rotate(ang);
+            const hL = i === 2 ? 32 : i === 1 || i === 3 ? 27 : 22;
+            const gr = g.createLinearGradient(0, 0, 0, -hL);
+            gr.addColorStop(0, cOut);
+            gr.addColorStop(1, cIn);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, 0);
+            g.bezierCurveTo(-9, -hL * 0.42, -6, -hL * 0.85, 0, -hL);
+            g.bezierCurveTo(6, -hL * 0.85, 9, -hL * 0.42, 0, 0);
+            g.fill();
+            g.restore();
+          });
+          g.fillStyle = cCore;
+          g.beginPath(); g.arc(0, -5, 3, 0, Math.PI * 2); g.fill();
+          return c;
+        };
+
+        const makeBambooLeaf = (c1, c2) => {
+          const s = 44, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s / 2);
+          const gr = g.createLinearGradient(-19, 0, 19, 0);
+          gr.addColorStop(0, c1);
+          gr.addColorStop(1, c2);
+          g.fillStyle = gr;
+          g.beginPath();
+          g.moveTo(-19, 0);
+          g.quadraticCurveTo(0, -6.2, 19, 0);
+          g.quadraticCurveTo(0, 6.2, -19, 0);
+          g.fill();
+          return c;
+        };
+
+        const makeReedPlume = (c1, c2) => {
+          const s = 48, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s * 0.86);
+          g.strokeStyle = c1;
+          g.lineWidth = 1.4;
+          g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(3, -18, 6, -34); g.stroke();
+          for (let i = 0; i < 12; i++) {
+            const t = i / 11;
+            const y = -6 - t * 28;
+            const x = t * 5;
+            const len = (1 - t * 0.45) * 10;
+            g.strokeStyle = i % 2 === 0 ? c2 : c1;
+            g.lineWidth = 1.3;
+            g.globalAlpha = 0.85 - t * 0.25;
+            g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - len * 0.6, y - 5, x - len, y - 8); g.stroke();
+            g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + len * 0.6, y - 4, x + len * 0.85, y - 7); g.stroke();
+          }
+          return c;
+        };
+
+        const makeSnowflake = () => {
+          const s = 28, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s / 2);
+          g.strokeStyle = 'rgba(255,255,255,0.92)';
+          g.lineWidth = 1.3;
+          g.lineCap = 'round';
+          for (let i = 0; i < 6; i++) {
+            g.save();
+            g.rotate((i * Math.PI) / 3);
+            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -10); g.stroke();
+            g.beginPath(); g.moveTo(0, -6); g.lineTo(-3, -8.5); g.moveTo(0, -6); g.lineTo(3, -8.5); g.stroke();
+            g.restore();
+          }
+          return c;
+        };
+
+        const makeStar4 = (col) => {
+          const s = 32, c = mk(s), g = c.getContext('2d');
+          g.translate(s / 2, s / 2);
+          const gr = g.createRadialGradient(0, 0, 1, 0, 0, 13);
+          gr.addColorStop(0, '#ffffff');
+          gr.addColorStop(0.45, col);
+          gr.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = gr;
+          g.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? 13 : 3.4;
+            const a = (i * Math.PI) / 4;
+            if (i === 0) g.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else g.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          g.closePath();
+          g.fill();
+          return c;
+        };
+
+        SPRITES = {
+          plumSilver: makePlum('#d6e3f0', '#ffffff', '#7e93a8'),
+          plumAdmin: makePlum('#d93829', '#ff9885', '#ffe184'),
+          peonyGold: makePeony('#c98c16', '#f2c144', '#fff2b2', '#ffffff'),
+          peonyPro: makePeony('#a6720c', '#e6b235', '#fff0a8', '#ffffff'),
+          ginkgoGold: makeGinkgo('#d19117', '#fce074', '#8f5d08'),
+          mapleCrimson: makeMaple('#a31f3b', '#ff6e8a'),
+          lotusTeal: makeLotus('#1e8e9c', '#aef2f7', '#ffe285'),
+          orchidJade: makeLotus('#188a58', '#8cf5c4', '#fff5b8'),
+          bambooLeaf: makeBambooLeaf('#156e47', '#35b87e'),
+          reedPlume: makeReedPlume('#9c6b43', '#e5c199'),
+          snowflake: makeSnowflake(),
+          starPurple: makeStar4('#d8a6f7'),
+          starGold: makeStar4('#ffe07a'),
+        };
+        return SPRITES;
+      }
+
+      function getBridge() { return window.__moyunBridge || null; }
+      function getRoleNow() {
+        return window.MoyunAccount && window.MoyunAccount.getRole ? String(window.MoyunAccount.getRole()).toLowerCase() : 'free';
+      }
+      function isUnlocked(frameDef, sc, role) {
+        if (!frameDef) return false;
+        if (frameDef.kind === 'role') {
+          if (frameDef.reqRole === 'admin') return role === 'admin';
+          if (frameDef.reqRole === 'pro') return role === 'pro' || role === 'admin';
+          return false;
+        }
+        return sc >= (frameDef.minSc || 0);
+      }
+      function isVisibleInPicker(frameDef, role) {
+        if (frameDef.kind === 'rank') return true;
+        if (frameDef.id === 'pro') return role === 'pro' || role === 'admin';
+        return role === 'admin';
+      }
+      function sanitizeFrameForPlayer(frameId, sc, role) {
+        const def = FRAME_MAP[frameId];
+        return def && isUnlocked(def, sc, role) ? def.id : 'iron';
+      }
+      function formatRelShort(iso) {
+        if (!iso) return '';
+        const ts = Date.parse(iso);
+        if (!Number.isFinite(ts)) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 60) return 'vừa xong';
+        const m = Math.floor(diffSec / 60);
+        if (m < 60) return `${m} phút trước`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `${h} giờ trước`;
+        return `${Math.floor(h / 24)} ngày trước`;
+      }
+
+      // ---- High-Craft Background-Grade Perimeter Canvas Renderer ----
+      function createFrameRenderer(cardEl, canvasEl) {
+        let rafId = null;
+        let activeFrame = 'iron';
+        let lastTs = 0;
+        let elapsed = 0;
+        let sceneTime = 0;
+        let w = 360;
+        let h = 300;
+        let branches = [];
+        let blossoms = [];
+        let bambooStalks = [];
+        let wisteriaStrands = [];
+        let circuits = [];
+        let particles = [];
+        let fxQueue = [];
+        let windBoost = 0;
+        let sealFlash = 0;
+        let isHovering = false;
+        let lastTrailTs = 0;
+
+        function growTree(rng, x, y, angle, length, thickness, depth, maxDepth, startDelay, spriteKey, blossomScale) {
+          const endX = x + Math.cos(angle) * length;
+          const endY = y + Math.sin(angle) * length;
+          const perp = angle + Math.PI / 2;
+          const curve = length * (0.16 + rng() * 0.16) * (rng() > 0.5 ? 1 : -1);
+          const cp1 = { x: lerp(x, endX, 0.35) + Math.cos(perp) * curve * 0.6, y: lerp(y, endY, 0.35) + Math.sin(perp) * curve * 0.6 };
+          const cp2 = { x: lerp(x, endX, 0.72) - Math.cos(perp) * curve * 0.4, y: lerp(y, endY, 0.72) - Math.sin(perp) * curve * 0.4 };
+          const duration = 0.36 + rng() * 0.18;
+          const br = {
+            p0: { x, y }, p1: cp1, p2: cp2, p3: { x: endX, y: endY },
+            thickStart: thickness,
+            thickEnd: Math.max(0.9, thickness * 0.55),
+            depth, startDelay, duration,
+            phase: rng() * Math.PI * 2,
+            swayAmp: (depth + 1) * 1.9,
+          };
+          branches.push(br);
+
+          if (spriteKey && depth >= 1) {
+            const count = depth === maxDepth ? 3 + Math.floor(rng() * 3) : 2 + Math.floor(rng() * 2);
+            for (let i = 0; i < count; i++) {
+              const t = 0.28 + rng() * 0.72;
+              blossoms.push({
+                branch: br, t,
+                spriteKey,
+                size: (11 + rng() * 8) * (blossomScale || 1),
+                rot: rng() * Math.PI * 2,
+                popDelay: startDelay + duration * t + 0.05 + rng() * 0.12,
+              });
+            }
+          }
+          if (depth >= maxDepth) return;
+
+          const subCount = depth === 0 ? 2 : 1 + (rng() > 0.45 ? 1 : 0);
+          for (let i = 0; i < subCount; i++) {
+            const splitT = depth === 0 ? (i === 0 ? 0.52 : 0.96) : (0.62 + rng() * 0.35);
+            const pt = cubicPt(br.p0, br.p1, br.p2, br.p3, splitT);
+            const spread = (i % 2 === 0 ? 1 : -1) * (0.28 + rng() * 0.34);
+            growTree(
+              rng, pt.x, pt.y, angle + spread,
+              length * (0.62 + rng() * 0.16),
+              Math.max(1.1, thickness * 0.62),
+              depth + 1, maxDepth,
+              startDelay + duration * splitT * 0.82,
+              spriteKey, blossomScale
+            );
+          }
+        }
+
+        function buildScene(style) {
+          sceneTime = 0;
+          elapsed = 0;
+          branches = [];
+          blossoms = [];
+          bambooStalks = [];
+          wisteriaStrands = [];
+          circuits = [];
+          particles = [];
+          fxQueue = [];
+          windBoost = 0;
+          sealFlash = 0;
+
+          let seed = 1337;
+          for (let i = 0; i < style.length; i++) seed = (seed * 31 + style.charCodeAt(i)) >>> 0;
+          const rng = makeRng(seed);
+          const minDim = Math.min(w, h);
+
+          if (style === 'iron') {
+            growTree(rng, -6, 28, 0.22, minDim * 0.24, 3.6, 0, 1, 0.04, null, 1);
+            growTree(rng, w + 6, h - 26, Math.PI + 0.22, minDim * 0.24, 3.4, 0, 1, 0.16, null, 1);
+          } else if (style === 'bronze') {
+            const xs = [12, 24, w - 12, w - 24];
+            xs.forEach((sx, idx) => {
+              const dir = idx < 2 ? 1 : -1;
+              const segs = 5;
+              const topY = idx % 2 === 0 ? h * 0.24 : h * 0.44;
+              const nodes = [];
+              for (let i = 0; i <= segs; i++) {
+                const t = i / segs;
+                nodes.push({ x: sx + dir * Math.pow(t, 1.5) * 18, y: lerp(h + 4, topY, t) });
+              }
+              bambooStalks.push({ nodes, thickness: idx % 2 === 0 ? 2.6 : 1.9, startDelay: 0.05 + idx * 0.08, duration: 0.65, phase: rng() * 6, isReed: true, dir });
+            });
+          } else if (style === 'silver') {
+            growTree(rng, -8, 28, 0.28, minDim * 0.28, 4.4, 0, 2, 0.04, 'plumSilver', 0.95);
+            growTree(rng, w + 8, 30, Math.PI - 0.28, minDim * 0.26, 4.0, 0, 2, 0.14, 'plumSilver', 0.9);
+          } else if (style === 'gold') {
+            growTree(rng, -8, 24, 0.26, minDim * 0.30, 4.8, 0, 2, 0.04, 'ginkgoGold', 1.05);
+            growTree(rng, w + 8, h - 24, Math.PI + 0.24, minDim * 0.29, 4.4, 0, 2, 0.14, 'ginkgoGold', 1.0);
+          } else if (style === 'platinum') {
+            growTree(rng, -6, h - 18, -0.35, minDim * 0.22, 3.2, 0, 1, 0.06, 'lotusTeal', 1.35);
+            growTree(rng, w + 6, h - 18, Math.PI + 0.35, minDim * 0.22, 3.2, 0, 1, 0.14, 'lotusTeal', 1.35);
+          } else if (style === 'diamond') {
+            growTree(rng, -8, 16, 0.12, w * 0.28, 3.8, 0, 1, 0.04, null, 1);
+            growTree(rng, w + 8, 16, Math.PI - 0.12, w * 0.28, 3.8, 0, 1, 0.10, null, 1);
+            [18, 38, 60, 82, w - 18, w - 38, w - 60, w - 82].forEach((vx, idx) => {
+              wisteriaStrands.push({
+                x: vx,
+                y0: 14 + (idx % 3) * 4,
+                count: 4 + (idx % 4),
+                delay: 0.18 + idx * 0.05,
+                phase: rng() * Math.PI * 2,
+              });
+            });
+          } else if (style === 'ascendant') {
+            const xs = [11, 22, w - 11, w - 22];
+            xs.forEach((sx, idx) => {
+              const dir = idx < 2 ? 1 : -1;
+              const segs = 6;
+              const nodes = [];
+              for (let i = 0; i <= segs; i++) {
+                const t = i / segs;
+                nodes.push({ x: sx + dir * Math.sin(t * 1.4) * 7, y: lerp(h + 4, idx % 2 === 0 ? 18 : 64, t) });
+              }
+              bambooStalks.push({ nodes, thickness: idx % 2 === 0 ? 3.4 : 2.3, startDelay: 0.04 + idx * 0.07, duration: 0.62, phase: rng() * 6, isReed: false, dir });
+            });
+            growTree(rng, -4, h - 14, -0.58, minDim * 0.22, 2.8, 0, 1, 0.22, 'orchidJade', 1.25);
+            growTree(rng, w + 4, h - 14, Math.PI + 0.58, minDim * 0.22, 2.8, 0, 1, 0.28, 'orchidJade', 1.25);
+          } else if (style === 'immortal') {
+            growTree(rng, -8, 22, 0.30, minDim * 0.29, 4.8, 0, 2, 0.03, 'mapleCrimson', 1.05);
+            growTree(rng, w + 8, 22, Math.PI - 0.30, minDim * 0.29, 4.8, 0, 2, 0.10, 'mapleCrimson', 1.05);
+            growTree(rng, -8, h - 22, -0.32, minDim * 0.26, 4.2, 0, 2, 0.18, 'mapleCrimson', 0.98);
+            growTree(rng, w + 8, h - 22, Math.PI + 0.32, minDim * 0.26, 4.2, 0, 2, 0.24, 'mapleCrimson', 0.98);
+          } else if (style === 'radiant') {
+            growTree(rng, -8, 18, 0.30, minDim * 0.33, 5.4, 0, 2, 0.02, 'peonyGold', 1.32);
+            growTree(rng, w + 8, 18, Math.PI - 0.30, minDim * 0.33, 5.4, 0, 2, 0.07, 'peonyGold', 1.32);
+            growTree(rng, -8, h - 18, -0.32, minDim * 0.31, 4.8, 0, 2, 0.12, 'peonyGold', 1.24);
+            growTree(rng, w + 8, h - 18, Math.PI + 0.32, minDim * 0.31, 4.8, 0, 2, 0.17, 'peonyGold', 1.24);
+            // Extra delicate golden side sprigs framing the middle edges
+            growTree(rng, -6, h * 0.52, -0.18, minDim * 0.19, 3.0, 0, 1, 0.24, 'peonyGold', 0.96);
+            growTree(rng, w + 6, h * 0.52, Math.PI + 0.18, minDim * 0.19, 3.0, 0, 1, 0.28, 'peonyGold', 0.96);
+          } else if (style === 'pro') {
+            growTree(rng, -8, 24, 0.30, minDim * 0.31, 5.0, 0, 2, 0.04, 'peonyPro', 1.22);
+            growTree(rng, w + 8, h - 24, Math.PI + 0.30, minDim * 0.31, 5.0, 0, 2, 0.14, 'peonyPro', 1.22);
+          } else if (style === 'admin') {
+            growTree(rng, -8, 24, 0.30, minDim * 0.29, 4.8, 0, 2, 0.03, 'plumAdmin', 1.1);
+            growTree(rng, w + 8, 24, Math.PI - 0.30, minDim * 0.29, 4.8, 0, 2, 0.10, 'plumAdmin', 1.1);
+            growTree(rng, -8, h - 24, -0.28, minDim * 0.26, 4.4, 0, 2, 0.18, 'plumAdmin', 1.02);
+            growTree(rng, w + 8, h - 24, Math.PI + 0.28, minDim * 0.26, 4.4, 0, 2, 0.24, 'plumAdmin', 1.02);
+          } else if (style === 'dev') {
+            const cPts = [
+              [[8, 8], [58, 8], [72, 22], [96, 22]],
+              [[8, 8], [8, 52], [22, 66]],
+              [[w - 8, 8], [w - 58, 8], [w - 72, 22], [w - 96, 22]],
+              [[w - 8, 8], [w - 8, 52], [w - 22, 66]],
+              [[8, h - 8], [56, h - 8], [70, h - 22]],
+              [[8, h - 8], [8, h - 54], [22, h - 68]],
+              [[w - 8, h - 8], [w - 56, h - 8], [w - 70, h - 22]],
+              [[w - 8, h - 8], [w - 8, h - 54], [w - 22, h - 68]],
+            ];
+            cPts.forEach((pts, idx) => {
+              let total = 0;
+              for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+              circuits.push({ pts, total, delay: 0.04 + (idx % 4) * 0.07, duration: 0.55, pulseOff: idx * 0.18 });
+            });
+          }
+
+          // Ambient particles
+          const pCount = style === 'radiant' ? 28 : style === 'pro' || style === 'admin' || style === 'immortal' ? 18 : style === 'iron' ? 6 : 12;
+          const rises = style === 'platinum' || style === 'ascendant' || style === 'admin' || style === 'pro';
+          for (let i = 0; i < pCount; i++) {
+            const onLeft = i % 2 === 0;
+            particles.push({
+              x: onLeft ? rng() * 0.22 : 0.78 + rng() * 0.22,
+              y: rng(),
+              vx: (rng() - 0.5) * 0.025,
+              vy: (rises ? -1 : 1) * (0.04 + rng() * 0.065),
+              size: 5 + rng() * 7,
+              rot: rng() * Math.PI * 2,
+              vrot: (rng() - 0.5) * 1.4,
+              phase: rng() * Math.PI * 2,
+            });
+          }
+        }
+
+        function resizeCanvas() {
+          if (!cardEl || !canvasEl) return false;
+          const rect = cardEl.getBoundingClientRect();
+          if (rect.width < 20 || rect.height < 20) return false;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.round(rect.width);
+          h = Math.round(rect.height);
+          canvasEl.width = Math.round(w * dpr);
+          canvasEl.height = Math.round(h * dpr);
+          const ctx = canvasEl.getContext('2d');
+          if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return true;
+        }
+
+        function drawSmoothBranches(ctx, def, t) {
+          const sprites = getSprites();
+          ctx.lineCap = 'round';
+          for (const br of branches) {
+            const localT = clamp((sceneTime - br.startDelay) / br.duration, 0, 1);
+            if (localT <= 0) continue;
+            const prog = easeOutCubic(localT);
+            const sway = Math.sin(t * 1.35 + br.phase) * br.swayAmp + windBoost * (br.depth + 1) * 0.45;
+            const segs = 16;
+            const exact = prog * segs;
+            const full = Math.floor(exact);
+
+            const evalPt = (u) => {
+              const p = cubicPt(br.p0, br.p1, br.p2, br.p3, u);
+              const bend = u * u;
+              return { x: p.x + sway * bend, y: p.y + Math.abs(sway) * 0.14 * bend };
+            };
+
+            let prev = br.p0;
+            for (let i = 1; i <= segs; i++) {
+              const u = i <= full ? i / segs : prog;
+              if (i > full + 1) break;
+              if (i === full + 1 && exact - full < 0.002) break;
+              const cur = evalPt(u);
+              const lw = lerp(br.thickStart, br.thickEnd, u);
+
+              // Soft shui-mo outer ink wash
+              ctx.strokeStyle = def.inkSoft;
+              ctx.lineWidth = lw * 1.45;
+              ctx.beginPath(); ctx.moveTo(prev.x + 0.6, prev.y + 0.6); ctx.lineTo(cur.x + 0.6, cur.y + 0.6); ctx.stroke();
+
+              // Crisp tapered main ink stroke
+              ctx.strokeStyle = def.ink;
+              ctx.lineWidth = lw;
+              ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(cur.x, cur.y); ctx.stroke();
+              prev = cur;
+            }
+          }
+
+          for (const bl of blossoms) {
+            const localT = clamp((sceneTime - bl.popDelay) / 0.44, 0, 1);
+            if (localT <= 0) continue;
+            const sc = easeOutBack(localT);
+            const br = bl.branch;
+            const sway = Math.sin(t * 1.35 + br.phase) * br.swayAmp + windBoost * (br.depth + 1) * 0.45;
+            const p = cubicPt(br.p0, br.p1, br.p2, br.p3, bl.t);
+            const bend = bl.t * bl.t;
+            const img = sprites[bl.spriteKey];
+            if (!img) continue;
+            const sz = bl.size * sc;
+            ctx.save();
+            ctx.translate(p.x + sway * bend, p.y + Math.abs(sway) * 0.14 * bend);
+            ctx.rotate(bl.rot + Math.sin(t * 1.6 + br.phase) * 0.09);
+            ctx.globalAlpha = clamp(localT * 1.4, 0, 0.96);
+            ctx.drawImage(img, -sz / 2, -sz / 2, sz, sz);
+            ctx.restore();
+          }
+        }
+
+        function drawBambooOrReeds(ctx, def, t) {
+          const sprites = getSprites();
+          ctx.lineCap = 'round';
+          for (const st of bambooStalks) {
+            const localT = clamp((sceneTime - st.startDelay) / st.duration, 0, 1);
+            if (localT <= 0) continue;
+            const prog = easeOutCubic(localT);
+            const sway = Math.sin(t * 1.15 + st.phase) * (st.isReed ? 6.5 : 4.2);
+            const totalSegs = st.nodes.length - 1;
+            const exact = prog * totalSegs;
+            const getP = (idx) => {
+              const u = idx / totalSegs;
+              const n = st.nodes[idx];
+              return { x: n.x + sway * u * u, y: n.y };
+            };
+
+            for (let i = 0; i < totalSegs; i++) {
+              const sp = clamp(exact - i, 0, 1);
+              if (sp <= 0) break;
+              const a = getP(i), b = getP(i + 1);
+              const cur = { x: lerp(a.x, b.x, sp), y: lerp(a.y, b.y, sp) };
+              ctx.strokeStyle = def.ink;
+              ctx.lineWidth = lerp(st.thickness, st.thickness * 0.5, i / totalSegs);
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(cur.x, cur.y); ctx.stroke();
+
+              if (!st.isReed && sp >= 0.98) {
+                // Crisp bamboo joint & swaying leaf cluster
+                ctx.strokeStyle = def.ink;
+                ctx.lineWidth = 1.8;
+                ctx.beginPath(); ctx.moveTo(b.x - 3, b.y); ctx.lineTo(b.x + 3, b.y); ctx.stroke();
+                if (i >= 1 && i < totalSegs) {
+                  const lf = sprites.bambooLeaf;
+                  const lPop = easeOutBack(clamp((sceneTime - (st.startDelay + st.duration * ((i + 1) / totalSegs))) / 0.36, 0, 1));
+                  if (lf && lPop > 0.05) {
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate((st.dir > 0 ? -0.45 : Math.PI + 0.45) + Math.sin(t * 1.7 + i) * 0.08);
+                    ctx.drawImage(lf, 0, -8 * lPop, 24 * lPop, 16 * lPop);
+                    ctx.restore();
+                  }
+                }
+              }
+            }
+
+            if (st.isReed && prog > 0.72) {
+              const tip = getP(totalSegs);
+              const plPop = easeOutBack(clamp((prog - 0.72) / 0.28, 0, 1));
+              const pl = sprites.reedPlume;
+              if (pl && plPop > 0.05) {
+                ctx.save();
+                ctx.translate(tip.x, tip.y);
+                ctx.rotate((st.dir > 0 ? 0.16 : -0.16) + Math.sin(t * 1.4 + st.phase) * 0.12);
+                const sz = 36 * plPop;
+                ctx.drawImage(pl, -sz / 2, -sz * 0.85, sz, sz);
+                ctx.restore();
+              }
+            }
+          }
+        }
+
+        function drawFrameScene(now) {
+          if (!canvasEl) return;
+          const ctx = canvasEl.getContext('2d');
+          if (!ctx) return;
+          const def = FRAME_MAP[activeFrame] || FRAME_MAP.iron;
+          const sprites = getSprites();
+          const isLdm = document.body && document.body.classList.contains('ldm-mode');
+
+          const dt = isLdm ? 0 : Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+          lastTs = now;
+          if (isLdm) {
+            sceneTime = 4;
+            elapsed = 2;
+          } else {
+            sceneTime += dt;
+            elapsed += dt;
+            if (windBoost !== 0) windBoost *= Math.pow(0.06, dt);
+            if (Math.abs(windBoost) < 0.02) windBoost = 0;
+            if (sealFlash > 0) sealFlash = Math.max(0, sealFlash - dt * 1.6);
+          }
+          const t = elapsed;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Delicate hairline inner border
+          ctx.save();
+          ctx.strokeStyle = def.accent;
+          ctx.globalAlpha = def.style === 'radiant' || def.style === 'pro' || def.style === 'admin' ? 0.34 : 0.2;
+          ctx.lineWidth = 1.3;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.restore();
+
+          // Special per-tier background atmospheric ribbons / water / shimmer (under branches)
+          if (def.style === 'platinum') {
+            ctx.save();
+            ctx.strokeStyle = def.accent;
+            ctx.lineWidth = 1.25;
+            for (let r = 0; r < 3; r++) {
+              ctx.globalAlpha = (0.26 - r * 0.06) * clamp(sceneTime / 0.7, 0, 1);
+              const ry = h - 10 - r * 7;
+              ctx.beginPath();
+              for (let x = 10; x <= w - 10; x += 8) {
+                const wy = ry + Math.sin(x * 0.045 + t * 2.1 + r * 1.3) * 2.2;
+                if (x === 10) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          } else if (def.style === 'radiant') {
+            // 1. Radiant Sunburst Halo rotating behind Rank Emblem
+            const cx = w * 0.5, cy = Math.min(h * 0.30, 96);
+            const haloFade = clamp(sceneTime / 0.55, 0, 1);
+            ctx.save();
+            const radGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(w, h) * 0.46);
+            radGlow.addColorStop(0, 'rgba(255, 255, 240, 0.58)');
+            radGlow.addColorStop(0.36, 'rgba(255, 224, 112, 0.24)');
+            radGlow.addColorStop(1, 'rgba(255, 210, 72, 0)');
+            ctx.fillStyle = radGlow;
+            ctx.globalAlpha = haloFade;
+            ctx.fillRect(0, 0, w, h);
+
+            // Rotating Sunburst Rays
+            ctx.translate(cx, cy);
+            ctx.rotate(isLdm ? 0.2 : t * 0.16);
+            const rayCount = 12;
+            const rayLen = Math.max(w, h) * 0.62;
+            for (let i = 0; i < rayCount; i++) {
+              ctx.save();
+              ctx.rotate((i * Math.PI * 2) / rayCount);
+              const rg = ctx.createLinearGradient(0, 0, 0, -rayLen);
+              rg.addColorStop(0, 'rgba(255, 248, 200, 0.34)');
+              rg.addColorStop(0.55, 'rgba(246, 200, 68, 0.12)');
+              rg.addColorStop(1, 'rgba(246, 200, 68, 0)');
+              ctx.fillStyle = rg;
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(-12, -rayLen);
+              ctx.lineTo(12, -rayLen);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.restore();
+
+            // 2. Opening Shockwave Burst Ring on open (0 -> 0.95s)
+            if (!isLdm && sceneTime < 0.98) {
+              const p = easeOutCubic(clamp(sceneTime / 0.95, 0, 1));
+              ctx.save();
+              ctx.strokeStyle = '#fff5c2';
+              ctx.lineWidth = lerp(4.2, 0.8, p);
+              ctx.globalAlpha = (1 - p) * 0.85;
+              ctx.beginPath();
+              ctx.arc(cx, cy, 18 + p * Math.max(w, h) * 0.58, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // 3. Diagonal Prism Shimmer Sweep
+            if (!isLdm) {
+              const sweepPos = ((t * 160) % (w + h + 200)) - 100;
+              ctx.save();
+              const gr = ctx.createLinearGradient(sweepPos - 64, 0, sweepPos + 64, h * 0.78);
+              gr.addColorStop(0, 'rgba(255,255,255,0)');
+              gr.addColorStop(0.5, 'rgba(255,254,240,0.44)');
+              gr.addColorStop(1, 'rgba(255,255,255,0)');
+              ctx.fillStyle = gr;
+              ctx.fillRect(0, 0, w, h);
+              ctx.restore();
+            }
+
+            // 4. Dual Undulating Golden Silk Ribbons on edges
+            ctx.save();
+            ctx.strokeStyle = def.accent;
+            ctx.globalAlpha = 0.48 * haloFade;
+            ctx.lineWidth = 2.0;
+            for (let s = 0; s < 2; s++) {
+              const bx = s === 0 ? 13 : w - 13;
+              ctx.beginPath();
+              for (let y = 20; y <= h - 20; y += 7) {
+                const sx = bx + Math.sin(y * 0.042 + t * 2.4 + s * 2.4) * 5.2;
+                if (y === 20) ctx.moveTo(sx, y); else ctx.lineTo(sx, y);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Smooth Tapered Chasing Perimeter LED Beams for PRO, ADMIN, DEV, and RADIANT
+          if (!isLdm && (def.style === 'pro' || def.style === 'admin' || def.style === 'dev' || def.style === 'radiant')) {
+            const pad = 4;
+            const topL = Math.max(10, w - pad * 2);
+            const rightL = Math.max(10, h - pad * 2);
+            const perim = 2 * (topL + rightL);
+            const ledCfg =
+              def.style === 'radiant'
+                ? { count: 4, speed: 210, tail: 68, steps: 20, colTail: '#f5b82e', colHead: '#ffffff', glow: '#ffdf6b', width: 2.8 }
+                : def.style === 'admin'
+                ? { count: 2, speed: 185, tail: 74, steps: 20, colTail: '#ff5238', colHead: '#ffe694', glow: '#ff6444', width: 2.6 }
+                : def.style === 'dev'
+                ? { count: 2, speed: 225, tail: 62, steps: 18, colTail: '#a1a1aa', colHead: '#ffffff', glow: '#ffffff', width: 2.2 }
+                : { count: 2, speed: 175, tail: 70, steps: 20, colTail: '#e6b235', colHead: '#fff7cc', glow: '#f6d67a', width: 2.5 };
+
+            const pointOnPerim = (d) => {
+              const dd = ((d % perim) + perim) % perim;
+              if (dd < topL) return [pad + dd, pad];
+              if (dd < topL + rightL) return [w - pad, pad + (dd - topL)];
+              if (dd < 2 * topL + rightL) return [w - pad - (dd - topL - rightL), h - pad];
+              return [pad, h - pad - (dd - 2 * topL - rightL)];
+            };
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            for (let s = 0; s < ledCfg.count; s++) {
+              const headDist = (t * ledCfg.speed + s * (perim / ledCfg.count)) % perim;
+              const segStep = ledCfg.tail / ledCfg.steps;
+              let prevPt = pointOnPerim(headDist - ledCfg.tail);
+              for (let k = 1; k <= ledCfg.steps; k++) {
+                const frac = k / ledCfg.steps;
+                const curPt = pointOnPerim(headDist - ledCfg.tail + k * segStep);
+                ctx.strokeStyle = frac > 0.72 ? ledCfg.colHead : ledCfg.colTail;
+                ctx.lineWidth = lerp(0.7, ledCfg.width, frac);
+                ctx.globalAlpha = frac * frac * 0.95;
+                ctx.shadowColor = ledCfg.glow;
+                ctx.shadowBlur = frac > 0.75 ? 10 : 4;
+                ctx.beginPath();
+                ctx.moveTo(prevPt[0], prevPt[1]);
+                ctx.lineTo(curPt[0], curPt[1]);
+                ctx.stroke();
+                prevPt = curPt;
+              }
+              // Bright glowing comet tip
+              ctx.fillStyle = ledCfg.colHead;
+              ctx.globalAlpha = 0.98;
+              ctx.shadowColor = ledCfg.glow;
+              ctx.shadowBlur = 12;
+              ctx.beginPath();
+              ctx.arc(prevPt[0], prevPt[1], ledCfg.width * 0.82, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // Main Botanical / Circuit Layers
+          if (branches.length > 0) drawSmoothBranches(ctx, def, t);
+          if (bambooStalks.length > 0) drawBambooOrReeds(ctx, def, t);
+
+          if (def.style === 'diamond' && wisteriaStrands.length > 0) {
+            for (const st of wisteriaStrands) {
+              const lp = easeOutCubic(clamp((sceneTime - st.delay) / 0.65, 0, 1));
+              if (lp <= 0) continue;
+              const sw = Math.sin(t * 1.5 + st.phase) * 3.2;
+              ctx.save();
+              for (let k = 0; k < st.count; k++) {
+                const u = k / st.count;
+                if (u > lp) break;
+                const px = st.x + sw * u * u;
+                const py = st.y0 + k * 10.5 * lp;
+                const rad = Math.max(2.0, 4.8 - k * 0.52);
+                const gr = ctx.createRadialGradient(px - 1, py - 1, 0.5, px, py, rad);
+                gr.addColorStop(0, '#f7e8ff');
+                gr.addColorStop(1, k % 2 === 0 ? def.accent : '#9348b8');
+                ctx.fillStyle = gr;
+                ctx.globalAlpha = (0.9 - k * 0.09) * lp;
+                ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.restore();
+            }
+          }
+
+          if (def.style === 'admin' && sceneTime > 0.35) {
+            const sealPop = easeOutBack(clamp((sceneTime - 0.35) / 0.45, 0, 1));
+            const flashScale = 1 + sealFlash * 0.38;
+            const sealA = Math.min(1, (0.24 + (isLdm ? 0.08 : Math.sin(t * 2.4) * 0.1) + sealFlash * 0.72) * clamp(sealPop, 0, 1));
+            ctx.save();
+            ctx.translate(w - 28, h - 68);
+            ctx.rotate(-0.12 + sealFlash * 0.08);
+            ctx.scale(sealPop * flashScale, sealPop * flashScale);
+            if (sealFlash > 0.05) {
+              ctx.shadowColor = '#ffd67a';
+              ctx.shadowBlur = 16 * sealFlash;
+            }
+            ctx.strokeStyle = sealFlash > 0.1 ? '#fff4cc' : def.petal;
+            ctx.fillStyle = sealFlash > 0.1 ? '#fff4cc' : def.petal;
+            ctx.globalAlpha = sealA;
+            ctx.lineWidth = 1.6 + sealFlash * 0.9;
+            ctx.strokeRect(-12, -12, 24, 24);
+            ctx.font = '700 14px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('御', 0, 1);
+            ctx.restore();
+          }
+
+          if (def.style === 'dev' && circuits.length > 0) {
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            for (const c of circuits) {
+              const lp = easeOutCubic(clamp((sceneTime - c.delay) / c.duration, 0, 1));
+              if (lp <= 0) continue;
+              let rem = c.total * lp;
+              ctx.strokeStyle = def.ink;
+              ctx.globalAlpha = 0.52;
+              ctx.lineWidth = 1.35;
+              ctx.beginPath();
+              ctx.moveTo(c.pts[0][0], c.pts[0][1]);
+              let endPt = c.pts[0];
+              for (let i = 1; i < c.pts.length; i++) {
+                const segL = Math.hypot(c.pts[i][0] - c.pts[i - 1][0], c.pts[i][1] - c.pts[i - 1][1]);
+                if (rem >= segL) {
+                  ctx.lineTo(c.pts[i][0], c.pts[i][1]);
+                  endPt = c.pts[i];
+                  rem -= segL;
+                } else {
+                  const u = segL > 0 ? rem / segL : 0;
+                  endPt = [lerp(c.pts[i - 1][0], c.pts[i][0], u), lerp(c.pts[i - 1][1], c.pts[i][1], u)];
+                  ctx.lineTo(endPt[0], endPt[1]);
+                  break;
+                }
+              }
+              ctx.stroke();
+
+              if (lp > 0.92) {
+                const tip = c.pts[c.pts.length - 1];
+                ctx.fillStyle = '#ffffff';
+                ctx.globalAlpha = 0.85;
+                ctx.fillRect(tip[0] - 2, tip[1] - 2, 4, 4);
+
+                if (!isLdm) {
+                  const ptPhase = (t * (isHovering ? 1.55 : 0.72) + c.pulseOff) % 1;
+                  let dist = c.total * ptPhase;
+                  let sx = c.pts[0][0], sy = c.pts[0][1];
+                  for (let i = 1; i < c.pts.length; i++) {
+                    const segL = Math.hypot(c.pts[i][0] - c.pts[i - 1][0], c.pts[i][1] - c.pts[i - 1][1]);
+                    if (dist <= segL) {
+                      const u = segL > 0 ? dist / segL : 0;
+                      sx = lerp(c.pts[i - 1][0], c.pts[i][0], u);
+                      sy = lerp(c.pts[i - 1][1], c.pts[i][1], u);
+                      break;
+                    }
+                    dist -= segL;
+                  }
+                  ctx.fillStyle = '#ffffff';
+                  ctx.globalAlpha = 0.95;
+                  ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI * 2); ctx.fill();
+                  if (ptPhase > 0.86) {
+                    const ping = (ptPhase - 0.86) / 0.14;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.globalAlpha = (1 - ping) * 0.72;
+                    const sz = 4 + ping * 12;
+                    ctx.strokeRect(tip[0] - sz / 2, tip[1] - sz / 2, sz, sz);
+                  }
+                }
+              }
+            }
+            if (!isLdm) {
+              ctx.fillStyle = '#d4d4d8';
+              ctx.font = '10px ui-monospace, monospace';
+              ctx.globalAlpha = 0.2;
+              const hex = '01A7F9C3E5';
+              const off = Math.floor(t * 5);
+              for (let r = 0; r < 6; r++) {
+                const y = 78 + r * 24;
+                if (y < h - 68) {
+                  ctx.fillText(hex[(r + off) % hex.length], 10, y);
+                  ctx.fillText(hex[(r + off + 4) % hex.length], w - 18, y);
+                }
+              }
+            }
+            ctx.restore();
+          }
+
+          // Ambient Floating Sprites / Bokeh (dimmed inside center safe-zone; disabled in LDM)
+          if (!isLdm) {
+            for (const p of particles) {
+              p.x += (p.vx + Math.sin(t * 1.4 + p.phase) * 0.014) * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+              if (p.y > 1.06) { p.y = -0.05; p.x = Math.random() < 0.5 ? Math.random() * 0.22 : 0.78 + Math.random() * 0.22; }
+              if (p.y < -0.06) { p.y = 1.05; p.x = Math.random() < 0.5 ? Math.random() * 0.22 : 0.78 + Math.random() * 0.22; }
+              const px = p.x * w, py = p.y * h;
+              const inCenter = p.x > 0.22 && p.x < 0.78;
+              const alpha = (0.55 + Math.sin(t * 2.6 + p.phase) * 0.22) * (inCenter ? 0.14 : 1);
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(p.rot);
+              ctx.globalAlpha = alpha;
+              if (def.style === 'silver') {
+                ctx.drawImage(sprites.snowflake, -p.size, -p.size, p.size * 2, p.size * 2);
+              } else if (def.style === 'gold') {
+                ctx.drawImage(sprites.ginkgoGold, -p.size, -p.size, p.size * 2, p.size * 2);
+              } else if (def.style === 'immortal') {
+                ctx.drawImage(sprites.mapleCrimson, -p.size, -p.size, p.size * 2, p.size * 2);
+              } else if (def.style === 'diamond') {
+                ctx.drawImage(sprites.starPurple, -p.size, -p.size, p.size * 2, p.size * 2);
+              } else if (def.style === 'radiant' || def.style === 'pro') {
+                ctx.drawImage(sprites.starGold, -p.size, -p.size, p.size * 2, p.size * 2);
+              } else {
+                ctx.fillStyle = def.petal;
+                ctx.beginPath(); ctx.arc(0, 0, p.size * 0.36, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.restore();
+            }
+            // Render transient signature hover/click FX (shockwaves, stardust, petals, embers, dev radar)
+            if (fxQueue.length > 0) {
+              for (let i = fxQueue.length - 1; i >= 0; i--) {
+                const fx = fxQueue[i];
+                fx.age += dt;
+                if (fx.age >= fx.life) { fxQueue.splice(i, 1); continue; }
+                const p = fx.age / fx.life;
+                const inv = 1 - p;
+                ctx.save();
+                if (fx.type === 'ring') {
+                  ctx.strokeStyle = fx.col;
+                  ctx.lineWidth = lerp(3.0, 0.7, p);
+                  ctx.globalAlpha = inv * 0.9;
+                  ctx.beginPath();
+                  ctx.arc(fx.x, fx.y, 6 + easeOutCubic(p) * fx.maxR, 0, Math.PI * 2);
+                  ctx.stroke();
+                } else if (fx.type === 'radar') {
+                  const sz = 8 + easeOutCubic(p) * fx.maxR;
+                  ctx.strokeStyle = '#ffffff';
+                  ctx.lineWidth = lerp(2.0, 0.7, p);
+                  ctx.globalAlpha = inv * 0.88;
+                  ctx.strokeRect(fx.x - sz / 2, fx.y - sz / 2, sz, sz);
+                } else if (fx.type === 'hex') {
+                  fx.y += fx.vy * dt;
+                  ctx.fillStyle = '#ffffff';
+                  ctx.font = '700 11px ui-monospace, monospace';
+                  ctx.globalAlpha = inv * 0.85;
+                  ctx.fillText(fx.ch, fx.x, fx.y);
+                } else if (fx.type === 'star') {
+                  fx.x += fx.vx * dt;
+                  fx.y += fx.vy * dt;
+                  fx.rot += fx.vrot * dt;
+                  ctx.translate(fx.x, fx.y);
+                  ctx.rotate(fx.rot);
+                  ctx.globalAlpha = inv * 0.95;
+                  const s = fx.size * (0.6 + inv * 0.6);
+                  ctx.drawImage(sprites.starGold, -s, -s, s * 2, s * 2);
+                } else if (fx.type === 'petal') {
+                  fx.x += fx.vx * dt;
+                  fx.y += fx.vy * dt;
+                  fx.vy += 42 * dt;
+                  fx.rot += fx.vrot * dt;
+                  ctx.translate(fx.x, fx.y);
+                  ctx.rotate(fx.rot);
+                  ctx.globalAlpha = inv * 0.92;
+                  const s = fx.size;
+                  ctx.drawImage(sprites.peonyPro, -s, -s, s * 2, s * 2);
+                } else if (fx.type === 'ember') {
+                  fx.x += (fx.vx + Math.sin(t * 8 + fx.phase) * 14) * dt;
+                  fx.y += fx.vy * dt;
+                  ctx.fillStyle = fx.col;
+                  ctx.globalAlpha = inv * 0.92;
+                  ctx.beginPath();
+                  ctx.arc(fx.x, fx.y, fx.size * inv, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                ctx.restore();
+              }
+            }
+
+            rafId = requestAnimationFrame(drawFrameScene);
+          }
+        }
+
+        function onMove(x, y, vx) {
+          const def = FRAME_MAP[activeFrame];
+          if (!def || (document.body && document.body.classList.contains('ldm-mode'))) return;
+          isHovering = true;
+          const nowMs = performance.now();
+          if (def.style === 'radiant' && nowMs - lastTrailTs > 42 && fxQueue.length < 48) {
+            lastTrailTs = nowMs;
+            fxQueue.push({ type: 'star', x, y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28 - 10, size: 5 + Math.random() * 5, rot: Math.random() * 6, vrot: 3, age: 0, life: 0.65 });
+          } else if (def.style === 'pro') {
+            windBoost = clamp(windBoost + clamp(vx * 0.25, -5, 5), -14, 14);
+            if (Math.abs(vx) > 4 && nowMs - lastTrailTs > 75 && fxQueue.length < 44) {
+              lastTrailTs = nowMs;
+              fxQueue.push({ type: 'petal', x, y, vx: vx * 2.2 + (Math.random() - 0.5) * 30, vy: -18 - Math.random() * 24, size: 6 + Math.random() * 4, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 5, age: 0, life: 0.95 });
+            }
+          }
+        }
+
+        function onLeave() {
+          isHovering = false;
+        }
+
+        function onClick(x, y) {
+          const def = FRAME_MAP[activeFrame];
+          if (!def || (document.body && document.body.classList.contains('ldm-mode'))) return;
+          if (def.style === 'radiant') {
+            fxQueue.push({ type: 'ring', x, y, maxR: 72, col: '#fff7c4', age: 0, life: 0.62 });
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI * 2) / 8 + Math.random() * 0.3;
+              const sp = 42 + Math.random() * 48;
+              fxQueue.push({ type: 'star', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size: 6 + Math.random() * 4, rot: a, vrot: 4, age: 0, life: 0.72 });
+            }
+          } else if (def.style === 'pro') {
+            windBoost = (Math.random() > 0.5 ? 1 : -1) * 12;
+            for (let i = 0; i < 7; i++) {
+              const a = (i * Math.PI * 2) / 7 + Math.random() * 0.4;
+              const sp = 35 + Math.random() * 42;
+              fxQueue.push({ type: 'petal', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 28, size: 7 + Math.random() * 4, rot: a, vrot: (Math.random() - 0.5) * 6, age: 0, life: 1.05 });
+            }
+          } else if (def.style === 'admin') {
+            sealFlash = 1;
+            fxQueue.push({ type: 'ring', x: w - 28, y: h - 68, maxR: 46, col: '#ffd67a', age: 0, life: 0.55 });
+            for (let i = 0; i < 12; i++) {
+              const fromSeal = i < 5;
+              fxQueue.push({
+                type: 'ember',
+                x: fromSeal ? w - 28 + (Math.random() - 0.5) * 18 : x + (Math.random() - 0.5) * 26,
+                y: fromSeal ? h - 68 + (Math.random() - 0.5) * 14 : y + (Math.random() - 0.5) * 16,
+                vx: (Math.random() - 0.5) * 32,
+                vy: -48 - Math.random() * 58,
+                size: 2.6 + Math.random() * 2.4,
+                col: i % 2 === 0 ? '#ffd67a' : '#ff6444',
+                phase: Math.random() * 6,
+                age: 0,
+                life: 0.9 + Math.random() * 0.4,
+              });
+            }
+          } else if (def.style === 'dev') {
+            fxQueue.push({ type: 'radar', x, y, maxR: 68, age: 0, life: 0.52 });
+            const hex = '01A7F9C3E5';
+            for (let i = 0; i < 6; i++) {
+              fxQueue.push({ type: 'hex', x: x + (Math.random() - 0.5) * 44, y: y + (Math.random() - 0.5) * 24, vy: -26 - Math.random() * 24, ch: hex[Math.floor(Math.random() * hex.length)], age: 0, life: 0.65 });
+            }
+          }
+        }
+
+        function stop() {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          isHovering = false;
+        }
+
+        function start(frameId) {
+          stop();
+          activeFrame = FRAME_MAP[frameId] ? frameId : 'iron';
+          const isElite = activeFrame === 'pro' || activeFrame === 'admin' || activeFrame === 'dev' || activeFrame === 'radiant';
+          if (cardEl) {
+            cardEl.setAttribute('data-pframe', activeFrame);
+            cardEl.classList.toggle('is-elite-3d', isElite);
+            if (!isElite) {
+              cardEl.classList.remove('is-tilting');
+              cardEl.style.removeProperty('--rx');
+              cardEl.style.removeProperty('--ry');
+              cardEl.style.removeProperty('--glare-op');
+              cardEl.style.removeProperty('--edge-op');
+              cardEl.style.removeProperty('--px-shift');
+              cardEl.style.removeProperty('--py-shift');
+            }
+          }
+          if (!resizeCanvas()) return;
+          buildScene(FRAME_MAP[activeFrame].style);
+          lastTs = performance.now();
+          drawFrameScene(lastTs);
+        }
+
+        return { start, stop, onMove, onLeave, onClick };
+      }
+
+      const ownCard = document.getElementById('profile-score-card');
+      const ownCanvas = document.getElementById('profile-frame-canvas');
+      const ownRenderer = createFrameRenderer(ownCard, ownCanvas);
+
+      const popoutModal = document.getElementById('lb-profile-popout');
+      const popoutCard = document.getElementById('popout-score-card');
+      const popoutCanvas = document.getElementById('popout-frame-canvas');
+      const popoutRenderer = createFrameRenderer(popoutCard, popoutCanvas);
+
+      function bindElite3DCard(cardEl, renderer) {
+        if (!cardEl || !renderer) return;
+        let lastX = null;
+
+        cardEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          if (!cardEl.classList.contains('is-elite-3d')) return;
+          if (document.body && document.body.classList.contains('ldm-mode')) return;
+          const rect = cardEl.getBoundingClientRect();
+          if (rect.width < 20 || rect.height < 20) return;
+          const x = clamp(e.clientX - rect.left, 0, rect.width);
+          const y = clamp(e.clientY - rect.top, 0, rect.height);
+          const nx = x / rect.width - 0.5;
+          const ny = y / rect.height - 0.5;
+          const vx = lastX === null ? 0 : x - lastX;
+          lastX = x;
+
+          cardEl.classList.add('is-tilting');
+          cardEl.style.setProperty('--rx', `${(-ny * 13).toFixed(2)}deg`);
+          cardEl.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+          cardEl.style.setProperty('--px', `${((x / rect.width) * 100).toFixed(1)}%`);
+          cardEl.style.setProperty('--py', `${((y / rect.height) * 100).toFixed(1)}%`);
+          cardEl.style.setProperty('--gx', `${((1 - x / rect.width) * 100).toFixed(1)}%`);
+          cardEl.style.setProperty('--gy', `${((1 - y / rect.height) * 100).toFixed(1)}%`);
+          const edgeFactor = clamp((Math.hypot(nx, ny) - 0.22) / 0.36, 0, 1);
+          cardEl.style.setProperty('--glare-op', (edgeFactor * edgeFactor * 0.85).toFixed(2));
+          cardEl.style.setProperty('--edge-op', '1');
+          cardEl.style.setProperty('--px-shift', `${(nx * 10).toFixed(2)}px`);
+          cardEl.style.setProperty('--py-shift', `${(ny * 8).toFixed(2)}px`);
+          renderer.onMove(x, y, vx);
+        });
+
+        cardEl.addEventListener('pointerleave', () => {
+          lastX = null;
+          cardEl.classList.remove('is-tilting');
+          cardEl.style.setProperty('--rx', '0deg');
+          cardEl.style.setProperty('--ry', '0deg');
+          cardEl.style.setProperty('--glare-op', '0');
+          cardEl.style.setProperty('--edge-op', '0');
+          cardEl.style.setProperty('--px-shift', '0px');
+          cardEl.style.setProperty('--py-shift', '0px');
+          renderer.onLeave();
+        });
+
+        cardEl.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          if (!cardEl.classList.contains('is-elite-3d')) return;
+          if (document.body && document.body.classList.contains('ldm-mode')) return;
+          const rect = cardEl.getBoundingClientRect();
+          const x = clamp(e.clientX - rect.left, 0, rect.width);
+          const y = clamp(e.clientY - rect.top, 0, rect.height);
+          renderer.onClick(x, y);
+        });
+      }
+
+      bindElite3DCard(ownCard, ownRenderer);
+      bindElite3DCard(popoutCard, popoutRenderer);
+
+      let previewTimer = null;
+      let previewFrameId = null;
+      let songFbTimer = null;
+
+      function setSongFeedback(msg) {
+        const fb = document.getElementById('profile-song-feedback');
+        if (!fb) return;
+        fb.textContent = msg || '';
+        fb.classList.remove('error');
+        clearTimeout(songFbTimer);
+        if (msg) songFbTimer = setTimeout(() => { fb.textContent = ''; }, 3200);
+      }
+
+      function renderOwnMetaUi() {
+        const br = getBridge();
+        if (!br) return;
+        const up = br.state.userProfile || {};
+        const sc = Math.max(0, Math.floor(Number(up.socialCredits) || 0));
+        const role = getRoleNow();
+        const safeFrame = sanitizeFrameForPlayer(up.frame || 'iron', sc, role);
+        if (up.frame !== safeFrame && !previewFrameId) up.frame = safeFrame;
+        if (ownCard) ownCard.setAttribute('data-pframe', previewFrameId || safeFrame);
+
+        const recBox = document.getElementById('profile-recent-box');
+        const recTxt = document.getElementById('profile-recent-text');
+        if (recBox && recTxt) {
+          if (up.recent && up.recent.text) {
+            const rel = formatRelShort(up.recent.at);
+            recTxt.textContent = rel ? `${up.recent.text} · ${rel}` : up.recent.text;
+            recBox.classList.remove('hidden');
+          } else {
+            recBox.classList.add('hidden');
+          }
+        }
+
+        const songBox = document.getElementById('profile-favsong-box');
+        const songTrack = document.getElementById('profile-favsong-track');
+        const songArtist = document.getElementById('profile-favsong-artist');
+        const songClearBtn = document.getElementById('btn-profile-song-clear');
+        const curSong = up.favSong && up.favSong.title ? up.favSong : null;
+
+        if (songBox && songTrack && songArtist) {
+          if (curSong) {
+            songTrack.textContent = curSong.title;
+            songArtist.textContent = curSong.artist || 'Nghệ sĩ chưa rõ';
+            songBox.classList.remove('hidden');
+          } else {
+            songBox.classList.add('hidden');
+          }
+        }
+        if (songClearBtn) songClearBtn.classList.toggle('hidden', !curSong);
+
+        const quickWrap = document.getElementById('profile-song-quick');
+        if (quickWrap) {
+          const favs = Array.isArray(br.state.favSongs) ? br.state.favSongs : [];
+          if (favs.length > 0) {
+            quickWrap.innerHTML = favs
+              .map((s, idx) => {
+                const t = String(s.trackName || '').trim();
+                const a = String(s.artistName || '').trim();
+                const isAct = Boolean(curSong && curSong.title === t && (curSong.artist || '') === a);
+                const safeT = t.replace(/</g, '&lt;');
+                const safeA = a.replace(/</g, '&lt;');
+                return (
+                  `<button type="button" class="profile-song-qchip${isAct ? ' active' : ''}" data-qsong-idx="${idx}">` +
+                  `<span>${isAct ? '✓ ' : '♪ '}${safeT}</span>` +
+                  (safeA ? `<span class="profile-song-qchip-sub">· ${safeA}</span>` : '') +
+                  `</button>`
+                );
+              })
+              .join('');
+          } else {
+            quickWrap.innerHTML = '<p class="profile-song-empty">Chưa có bài hát yêu thích nào. Hãy tìm bài ở mục LRCLIB rồi bấm ★ yêu thích trước nhé!</p>';
+          }
+        }
+
+        const picker = document.getElementById('profile-frame-picker');
+        const noteEl = document.getElementById('profile-frame-note');
+        if (picker) {
+          picker.innerHTML = FRAMES.filter((f) => isVisibleInPicker(f, role))
+            .map((f) => {
+              const unlocked = isUnlocked(f, sc, role);
+              const isAct = !previewFrameId && f.id === safeFrame;
+              const isPrev = previewFrameId === f.id;
+              return (
+                `<button type="button" class="frame-chip${isAct ? ' active' : ''}${!unlocked ? ' locked' : ''}${isPrev ? ' previewing' : ''}" data-frame-id="${f.id}">` +
+                `<span class="frame-chip-dot" style="background:${f.dot};"></span>` +
+                `<span>${unlocked ? '' : '🔒 '}${f.name}</span>` +
+                `</button>`
+              );
+            })
+            .join('');
+          if (noteEl && !previewFrameId) {
+            const cur = FRAME_MAP[safeFrame];
+            noteEl.textContent = cur ? `Đang đeo: ${cur.name} · Cày rank để mở thêm khung miễn phí!` : '';
+          }
+        }
+      }
+
+      const pickerEl = document.getElementById('profile-frame-picker');
+      if (pickerEl) {
+        pickerEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.frame-chip');
+          if (!btn) return;
+          const fid = btn.getAttribute('data-frame-id');
+          const def = FRAME_MAP[fid];
+          const br = getBridge();
+          if (!def || !br) return;
+          const sc = Math.max(0, Math.floor(Number(br.state.userProfile.socialCredits) || 0));
+          const role = getRoleNow();
+          const noteEl = document.getElementById('profile-frame-note');
+
+          clearTimeout(previewTimer);
+          if (isUnlocked(def, sc, role)) {
+            previewFrameId = null;
+            br.state.userProfile.frame = def.id;
+            try { localStorage.setItem(br.STORAGE_KEYS.userProfile, JSON.stringify(br.state.userProfile)); } catch (_) {}
+            if (window.MoyunAccount) window.MoyunAccount.scheduleCloudSync();
+            if (window.__moyunSyncLbNow) window.__moyunSyncLbNow();
+            renderOwnMetaUi();
+            ownRenderer.start(def.id);
+          } else {
+            previewFrameId = def.id;
+            if (noteEl) noteEl.textContent = `Đang xem thử "${def.name}" (5 giây) · Đạt ${def.reqLabel} để mở khóa!`;
+            renderOwnMetaUi();
+            ownRenderer.start(def.id);
+            previewTimer = setTimeout(() => {
+              previewFrameId = null;
+              const fallback = sanitizeFrameForPlayer(br.state.userProfile.frame || 'iron', sc, role);
+              renderOwnMetaUi();
+              ownRenderer.start(fallback);
+            }, 5000);
+          }
+        });
+      }
+
+      const songClearBtn = document.getElementById('btn-profile-song-clear');
+      const songQuickEl = document.getElementById('profile-song-quick');
+
+      function commitFavSong(title, artist) {
+        const br = getBridge();
+        if (!br) return;
+        const cleanTitle = String(title || '').trim().slice(0, 60);
+        const cleanArtist = String(artist || '').trim().slice(0, 48);
+        br.state.userProfile.favSong = cleanTitle ? { title: cleanTitle, artist: cleanArtist } : null;
+        try { localStorage.setItem(br.STORAGE_KEYS.userProfile, JSON.stringify(br.state.userProfile)); } catch (_) {}
+        if (window.MoyunAccount) window.MoyunAccount.scheduleCloudSync();
+        if (window.__moyunSyncLbNow) window.__moyunSyncLbNow();
+        renderOwnMetaUi();
+        setSongFeedback(cleanTitle ? `Đã lưu "${cleanTitle}" lên hồ sơ!` : 'Đã gỡ bài nhạc khỏi hồ sơ.');
+      }
+
+      if (songClearBtn) songClearBtn.addEventListener('click', () => commitFavSong('', ''));
+      if (songQuickEl) {
+        songQuickEl.addEventListener('click', (e) => {
+          const chip = e.target.closest('.profile-song-qchip');
+          if (!chip) return;
+          const br = getBridge();
+          const idx = Number(chip.getAttribute('data-qsong-idx'));
+          const item = br && Array.isArray(br.state.favSongs) ? br.state.favSongs[idx] : null;
+          if (!item) return;
+          commitFavSong(item.trackName, item.artistName);
+        });
+      }
+
+      function closePopout() {
+        if (!popoutModal) return;
+        popoutModal.classList.remove('open');
+        popoutModal.setAttribute('aria-hidden', 'true');
+        popoutRenderer.stop();
+      }
+
+      const btnPopoutClose = document.getElementById('btn-lb-popout-close');
+      if (btnPopoutClose) btnPopoutClose.addEventListener('click', closePopout);
+      if (popoutModal) {
+        popoutModal.addEventListener('click', (e) => { if (e.target === popoutModal) closePopout(); });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popoutModal && popoutModal.classList.contains('open')) closePopout();
+      });
+
+      function openPopout(row, relTimeFn) {
+        if (!popoutModal || !row) return;
+        const sc = Math.max(0, Math.floor(Number(row.social_credits) || 0));
+        const words = Math.max(0, Math.floor(Number(row.words_learned) || 0));
+        const wins = Math.max(0, Math.floor(Number(row.duel_wins) || 0));
+        const rowRole = String(row.role || 'free').toLowerCase();
+        const meta = row.profile_meta && typeof row.profile_meta === 'object' ? row.profile_meta : {};
+        const frameId = sanitizeFrameForPlayer(meta.frame || 'iron', sc, rowRole);
+        const nameStr = String(row.display_name || row.id || 'Ẩn danh');
+
+        const nameEl = document.getElementById('popout-player-name');
+        const iconWrap = document.getElementById('popout-rank-icon-wrap');
+        const badgeEl = document.getElementById('popout-rank-badge');
+        const scEl = document.getElementById('popout-score-val');
+        const statsEl = document.getElementById('popout-stats-row');
+        const recBox = document.getElementById('popout-recent-box');
+        const recTxt = document.getElementById('popout-recent-text');
+        const songBox = document.getElementById('popout-favsong-box');
+        const songTrack = document.getElementById('popout-favsong-track');
+        const songArtist = document.getElementById('popout-favsong-artist');
+
+        const roleBadge = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(rowRole, 'md') : '';
+        if (nameEl) nameEl.innerHTML = `${roleBadge}<span>${nameStr.replace(/</g, '&lt;')}</span>`;
+        if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
+        if (scEl) scEl.textContent = `${sc.toLocaleString('vi-VN')} SC`;
+        if (statsEl) statsEl.textContent = `${words.toLocaleString('vi-VN')} từ đã học · ${wins} thắng 1v1`;
+        if (recBox && recTxt) {
+          if (meta.recent && meta.recent.text) {
+            const rel = typeof relTimeFn === 'function' ? relTimeFn(meta.recent.at) : formatRelShort(meta.recent.at);
+            recTxt.textContent = rel ? `${meta.recent.text} · ${rel}` : meta.recent.text;
+            recBox.classList.remove('hidden');
+          } else {
+            recBox.classList.add('hidden');
+          }
+        }
+        if (songBox && songTrack && songArtist) {
+          if (meta.favSong && meta.favSong.title) {
+            songTrack.textContent = meta.favSong.title;
+            songArtist.textContent = meta.favSong.artist || 'Nghệ sĩ chưa rõ';
+            songBox.classList.remove('hidden');
+          } else {
+            songBox.classList.add('hidden');
+          }
+        }
+
+        popoutModal.classList.add('open');
+        popoutModal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => popoutRenderer.start(frameId));
+      }
+
+      window.ProfileFrameEngine = {
+        syncOwnProfileUi: renderOwnMetaUi,
+        startOwn: () => {
+          const br = getBridge();
+          if (!br) return;
+          const sc = Math.max(0, Math.floor(Number(br.state.userProfile.socialCredits) || 0));
+          const frameId = previewFrameId || sanitizeFrameForPlayer(br.state.userProfile.frame || 'iron', sc, getRoleNow());
+          ownRenderer.start(frameId);
+        },
+        stopOwn: () => {
+          clearTimeout(previewTimer);
+          previewFrameId = null;
+          ownRenderer.stop();
+        },
+        openPopout,
+        closePopout,
+      };
     })();
   </script>
 </body>
