@@ -5052,16 +5052,7 @@
       display: inline-block;
     }
 
-    /* Dark Mode Surfaces,
-    Cards,
-    Inputs,
-    Buttons,
-    Popover,
-    Modals {
-      background: var(--paper-card);
-      border-color: var(--border-subtle);
-      color: var(--ink-body);
-    }
+    /* (Cleaned obsolete Dark Mode stub) */
 
     /* ============================================================
        GSAP + EXPO EASE-OUT MICRO-INTERACTIONS & SCROLL MOTION
@@ -8451,12 +8442,7 @@
       100% { opacity: 0; transform: scale(3.25); }
     }
 
-    @keyframes ruRadiantOuterSpin {
-      0% { opacity: 0; transform: scale(0.85) rotate(0deg); }
-      15% { opacity: 0.62; transform: scale(1.52) rotate(45deg); }
-      85% { opacity: 0.45; transform: scale(1.62) rotate(315deg); }
-      100% { opacity: 0; transform: scale(1.85) rotate(360deg); }
-    }
+
 
     @keyframes ruRadiantTitleGlow {
       0%, 100% { text-shadow: 0 2px 16px rgba(245, 196, 62, 0.55), 0 0 2px rgba(255, 255, 255, 0.85); }
@@ -16386,19 +16372,21 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 24px 20px;
-      max-width: min(92vw, 760px);
+      padding: 24px 16px;
+      width: 100%;
+      max-width: 96vw;
       gap: 14px;
       pointer-events: none;
     }
     .dev-intro-zh {
       margin: 0;
-      font-family: var(--font-hanzi);
-      font-style: italic;
-      font-size: clamp(2.05rem, 6vw, 3.55rem);
-      font-weight: 500;
-      line-height: 1.25;
-      letter-spacing: 0.06em;
+      font-family: 'Be Vietnam Pro', var(--font-ui), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-style: normal;
+      font-size: clamp(1.35rem, 4.4vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
       color: #ffffff;
       text-shadow: 0 0 24px rgba(133, 137, 242, 0.55), 0 2px 14px rgba(0, 0, 0, 0.72);
       opacity: 0;
@@ -16498,6 +16486,284 @@
       filter: none !important;
     }
 
+
+    /* V70: STRONGER EXPLOSION SHAKE FOR DEV INK-SHOCKWAVE BLAST */
+    @keyframes devBlastShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      10% { transform: translate3d(-11px, 7px, 0) rotate(-0.6deg); }
+      22% { transform: translate3d(10px, -8px, 0) rotate(0.6deg); }
+      35% { transform: translate3d(-9px, -6px, 0) rotate(-0.45deg); }
+      48% { transform: translate3d(8px, 6px, 0) rotate(0.4deg); }
+      62% { transform: translate3d(-6px, 4px, 0) rotate(-0.25deg); }
+      76% { transform: translate3d(4px, -3px, 0) rotate(0.15deg); }
+      90% { transform: translate3d(-2px, 2px, 0); }
+    }
+    .dev-login-intro.blast-shake {
+      animation: devBlastShake 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    body.dev-blast-app-shake .app-shell {
+      animation: devBlastShake 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* V70: EXCLUSIVE ADMIN LOGIN INTRO (SƠN LAM · BLUE PLUM · IMPERIAL 御 SEAL) */
+    .admin-login-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      background: radial-gradient(circle at 50% 42%, #294561 0%, #1b3045 52%, #0e1a28 100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), visibility 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .admin-login-intro.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .admin-login-intro.seal-impact {
+      animation: devUiRumble 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .admin-login-intro.dissolving {
+      opacity: 0;
+      filter: blur(16px);
+      transform: scale(1.025);
+      pointer-events: none;
+      transition:
+        opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1150ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.ldm-mode .admin-login-intro.dissolving {
+      filter: none !important;
+      transform: none !important;
+    }
+    .admin-intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .admin-intro-text-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px;
+      width: 100%;
+      max-width: 96vw;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .admin-intro-seal-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      border: 2.2px solid #b8d8f0;
+      background: linear-gradient(145deg, rgba(158, 197, 227, 0.22) 0%, rgba(28, 47, 66, 0.72) 100%);
+      box-shadow: 0 0 28px rgba(158, 197, 227, 0.42), inset 0 0 0 2px rgba(232, 243, 251, 0.24);
+      color: #f0f8ff;
+      font-family: var(--font-hanzi);
+      font-size: 2.25rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translate3d(0, -48px, 0) scale(2.1) rotate(-14deg);
+      will-change: transform, opacity;
+      transition:
+        opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .admin-login-intro.show-seal .admin-intro-seal-emblem {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(-4deg);
+    }
+    .admin-intro-zh {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', var(--font-ui), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-style: normal;
+      font-size: clamp(1.35rem, 4.4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      color: #f3f9ff;
+      text-shadow: 0 0 22px rgba(142, 192, 230, 0.52), 0 2px 14px rgba(10, 20, 32, 0.65);
+      opacity: 0;
+      filter: blur(14px);
+      transform: translate3d(0, 20px, 0) scale(0.96);
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .admin-intro-en {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', var(--font-ui), sans-serif;
+      font-size: clamp(0.95rem, 2.3vw, 1.18rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #bddcf2;
+      text-shadow: 0 0 12px rgba(92, 141, 182, 0.45);
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 950ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .admin-login-intro.show-zh .admin-intro-zh {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .admin-login-intro.show-en .admin-intro-en {
+      opacity: 0.94;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
+    body.ldm-mode .admin-intro-zh,
+    body.ldm-mode .admin-intro-en {
+      filter: none !important;
+    }
+
+    /* V70: 13 DISTINCT, NON-DUPLICATED ESCALATING RANK-UP ENTRANCE ANIMATIONS */
+    @keyframes ruIronDrop {
+      0% { opacity: 0; transform: translate3d(0, -34px, 0) scale(0.84); }
+      70% { opacity: 1; transform: translate3d(0, 4px, 0) scale(1.03); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes ruBronzeRise {
+      0% { opacity: 0; transform: translate3d(0, 34px, 0) rotate(-14deg) scale(0.76); }
+      72% { opacity: 1; transform: translate3d(0, -4px, 0) rotate(3deg) scale(1.05); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes ruSilverFlipX {
+      0% { opacity: 0; transform: rotateX(-160deg) scale(0.68); }
+      65% { opacity: 1; transform: rotateX(12deg) scale(1.07); }
+      100% { opacity: 1; transform: rotateX(0deg) scale(1); }
+    }
+    @keyframes ruGoldBloom {
+      0% { opacity: 0; transform: scale(0.35) rotate(-24deg); }
+      60% { opacity: 1; transform: scale(1.14) rotate(5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes ruPlatSnap {
+      0% { opacity: 0; transform: translate3d(-44px, 24px, 0) skewX(-12deg) scale(0.72); }
+      65% { opacity: 1; transform: translate3d(5px, -3px, 0) skewX(3deg) scale(1.06); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg) scale(1); }
+    }
+    @keyframes ruDiamondFacet {
+      0% { opacity: 0; transform: rotateY(-210deg) rotateZ(-22deg) scale(0.5); }
+      62% { opacity: 1; transform: rotateY(16deg) rotateZ(4deg) scale(1.13); }
+      100% { opacity: 1; transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+    }
+    @keyframes ruEmeraldUnfold {
+      0% { opacity: 0; transform: scaleY(0.18) scaleX(1.35) translate3d(0, 26px, 0); }
+      58% { opacity: 1; transform: scaleY(1.12) scaleX(0.94) translate3d(0, -6px, 0); }
+      100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+    @keyframes ruRubySlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(14deg); }
+      56% { opacity: 1; transform: scale(0.9) rotate(-4deg); }
+      82% { opacity: 1; transform: scale(1.06) rotate(1.5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes ruEmberSurge {
+      0% { opacity: 0; transform: translate3d(0, 52px, 0) scale(0.45); }
+      54% { opacity: 1; transform: translate3d(0, -10px, 0) scale(1.18); }
+      78% { opacity: 1; transform: translate3d(0, 3px, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes ruVanguardSlashIn {
+      0% { opacity: 0; transform: translate3d(68px, -42px, 0) rotate(22deg) scale(1.45); }
+      52% { opacity: 1; transform: translate3d(-6px, 5px, 0) rotate(-5deg) scale(0.94); }
+      78% { opacity: 1; transform: translate3d(2px, -2px, 0) rotate(2deg) scale(1.06); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes ruSovereignDescend {
+      0% { opacity: 0; transform: translate3d(0, -68px, 0) rotateY(180deg) scale(0.5); }
+      56% { opacity: 1; transform: translate3d(0, 6px, 0) rotateY(-12deg) scale(1.16); }
+      82% { opacity: 1; transform: translate3d(0, -2px, 0) rotateY(4deg) scale(0.98); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+    }
+    @keyframes ruApexEclipse {
+      0% { opacity: 0; transform: scale(0.22) rotateY(-540deg); }
+      52% { opacity: 1; transform: scale(1.24) rotateY(16deg); }
+      76% { opacity: 1; transform: scale(0.95) rotateY(-5deg); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+
+    .rankup-overlay[data-ru-family="iron"].open .rankup-new-icon {
+      animation: ruIronDrop 760ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+    }
+    .rankup-overlay[data-ru-family="bronze"].open .rankup-new-icon {
+      animation: ruBronzeRise 820ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+    }
+    .rankup-overlay[data-ru-family="silver"].open .rankup-new-icon {
+      animation: ruSilverFlipX 860ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 14px rgba(190, 212, 232, 0.72));
+    }
+    .rankup-overlay[data-ru-family="gold"].open .rankup-new-icon {
+      animation: ruGoldBloom 880ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 18px rgba(212, 152, 24, 0.58));
+    }
+    .rankup-overlay[data-ru-family="platinum"].open .rankup-new-icon {
+      animation: ruPlatSnap 840ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 18px rgba(33, 168, 182, 0.62));
+    }
+    .rankup-overlay[data-ru-family="diamond"].open .rankup-new-icon {
+      animation: ruDiamondFacet 940ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 22px rgba(168, 92, 212, 0.68));
+    }
+    .rankup-overlay[data-ru-family="ascendant"].open .rankup-new-icon {
+      animation: ruEmeraldUnfold 940ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 24px rgba(26, 168, 108, 0.72));
+    }
+    .rankup-overlay[data-ru-family="immortal"].open .rankup-new-icon {
+      animation: ruRubySlam 960ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+      filter: drop-shadow(0 0 26px rgba(214, 44, 82, 0.78));
+    }
+    .rankup-overlay[data-ru-family="radiant_ember"].open .rankup-new-icon {
+      animation: ruEmberSurge 1050ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards, ruRadiantFloat 2200ms ease-in-out 1320ms infinite;
+      filter: drop-shadow(0 0 28px rgba(245, 118, 28, 0.85)) drop-shadow(0 12px 24px rgba(140, 32, 8, 0.45));
+    }
+    .rankup-overlay[data-ru-family="vanguard"].open .rankup-new-icon {
+      animation: ruVanguardSlashIn 1040ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards, ruRadiantFloat 2100ms ease-in-out 1310ms infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 68, 56, 0.9)) drop-shadow(0 0 12px rgba(255, 214, 112, 0.8));
+    }
+    .rankup-overlay[data-ru-family="sovereign"].open .rankup-new-icon {
+      animation: ruSovereignDescend 1120ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards, ruRadiantFloat 2200ms ease-in-out 1390ms infinite;
+      filter: drop-shadow(0 0 32px rgba(212, 128, 255, 0.92)) drop-shadow(0 0 14px rgba(255, 224, 128, 0.85));
+    }
+    .rankup-overlay[data-ru-family="zenith"].open .rankup-new-icon {
+      animation: ruApexEclipse 1220ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards, ruRadiantFloat 2000ms ease-in-out 1470ms infinite;
+      filter: drop-shadow(0 0 34px rgba(255, 252, 232, 0.96)) drop-shadow(0 0 18px rgba(247, 215, 116, 0.92));
+    }
+
+
+    /* V71: PITCH-BLACK FLASH RIGHT BEFORE DEV INK-SHOCKWAVE BLAST */
+    .dev-login-intro.blackout-flash {
+      background: #000000 !important;
+      transition: none !important;
+    }
+    .dev-login-intro.blackout-flash .dev-intro-canvas,
+    .dev-login-intro.blackout-flash .dev-intro-text-stage {
+      opacity: 0 !important;
+      transition: none !important;
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -16565,36 +16831,6 @@
     </div>
 
     <!-- NEAR DEPTH: Ancient Gnarled Plum Blossom Branch (Top-Left, PC-only gentle sway) -->
-    <div class="parallax-slot slot-plum-branch" data-depth="near">
-      <svg class="art-svg art-plum-branch" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Main gnarled sumi-ink bough -->
-        <g class="svg-ink-stroke" stroke="#24201c" stroke-linecap="round">
-          <path d="M-15,32 C55,44 108,76 168,94 C216,108 265,112 322,126" stroke-width="9.5" opacity="0.68"/>
-          <path d="M-10,36 C56,48 112,80 172,96 C216,109 264,114 318,128" stroke-width="3.6" opacity="0.58"/>
-          <!-- Secondary twigs -->
-          <path d="M98,68 C134,42 182,28 242,24" stroke-width="4.4" opacity="0.6"/>
-          <path d="M174,94 C205,134 236,162 288,184" stroke-width="3.6" opacity="0.56"/>
-          <path d="M142,48 C154,28 168,16 190,10" stroke-width="2.4" opacity="0.54"/>
-          <path d="M235,112 C265,92 304,80 356,74" stroke-width="2.8" opacity="0.54"/>
-          <path d="M206,138 C192,162 178,178 158,196" stroke-width="2.2" opacity="0.48"/>
-        </g>
-        <!-- Gilded golden winter plum blossoms (腊梅) & buds -->
-        <g class="svg-plum-blossom" fill="#c99320" opacity="0.82">
-          <circle cx="145" cy="46" r="6"/><circle cx="154" cy="42" r="5.5"/><circle cx="150" cy="52" r="5.2"/><circle cx="141" cy="53" r="4.8"/>
-          <circle cx="222" cy="25" r="5.5"/><circle cx="231" cy="22" r="5"/><circle cx="228" cy="30" r="5"/>
-          <circle cx="268" cy="116" r="6.5"/><circle cx="277" cy="112" r="5.8"/><circle cx="274" cy="122" r="5.5"/><circle cx="263" cy="123" r="5"/>
-          <circle cx="332" cy="76" r="5"/><circle cx="340" cy="72" r="4.5"/><circle cx="337" cy="80" r="4.4"/>
-          <circle cx="248" cy="166" r="5.5"/><circle cx="256" cy="163" r="5"/><circle cx="252" cy="172" r="4.8"/>
-          <!-- Delicate unopened buds -->
-          <circle cx="192" cy="11" r="3.4"/><circle cx="358" cy="73" r="3.2"/><circle cx="290" cy="184" r="3.5"/>
-          <circle cx="160" cy="196" r="3.2"/><circle cx="318" cy="127" r="3.8"/><circle cx="105" cy="96" r="3.4"/>
-        </g>
-        <!-- Tiny ink stamens -->
-        <g class="svg-ink-fill" fill="#2b231d" opacity="0.6">
-          <circle cx="148" cy="48" r="1.8"/><circle cx="271" cy="118" r="2"/><circle cx="252" cy="167" r="1.6"/>
-        </g>
-      </svg>
-    </div>
   </div>
 
   <!-- ============================================================
@@ -16645,45 +16881,8 @@
     </div>
 
     <!-- NEAR DEPTH: Slender Ink Bamboo Stalks Rising from Bottom-Left -->
-    <div class="parallax-slot slot-bamboo-left" data-depth="near">
-      <svg class="art-svg art-bamboo-left" viewBox="0 0 300 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g class="svg-bamboo-stroke" stroke="#244638" stroke-linecap="round" opacity="0.68">
-          <path d="M46,470 C50,390 58,310 68,220 C75,155 86,95 102,38" stroke-width="5.5"/>
-          <path d="M52,372 L62,374 M58,288 L69,290 M66,204 L76,206 M78,128 L87,130" stroke-width="2.5"/>
-        </g>
-        <g class="svg-bamboo-stroke" stroke="#345c4b" stroke-linecap="round" opacity="0.52">
-          <path d="M98,475 C102,402 108,332 118,262 C126,205 138,154 152,102" stroke-width="3.8"/>
-          <path d="M104,386 L112,388 M111,302 L120,304 M122,220 L130,222" stroke-width="2"/>
-        </g>
-        <g class="svg-bamboo-fill" fill="#264a3b" opacity="0.66">
-          <path d="M74,186 Q116,162 152,172 Q112,182 74,186 Z"/>
-          <path d="M76,188 Q112,194 146,216 Q106,204 76,188 Z"/>
-          <path d="M74,185 Q98,142 126,124 Q102,158 74,185 Z"/>
-          <path d="M88,118 Q134,94 176,102 Q132,114 88,118 Z"/>
-          <path d="M88,118 Q126,124 160,148 Q120,134 88,118 Z"/>
-          <path d="M62,262 Q104,244 144,256 Q102,264 62,262 Z"/>
-          <path d="M62,264 Q96,274 128,300 Q90,282 62,264 Z"/>
-          <path d="M132,162 Q174,146 212,158 Q170,166 132,162 Z" opacity="0.78"/>
-          <path d="M132,164 Q168,176 196,202 Q160,184 132,164 Z" opacity="0.78"/>
-        </g>
-      </svg>
-    </div>
 
     <!-- NEAR DEPTH: Hanging Bamboo Foliage from Top-Right -->
-    <div class="parallax-slot slot-bamboo-top-right" data-depth="near">
-      <svg class="art-svg art-bamboo-top-right" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="svg-bamboo-stroke" d="M350,-8 C296,24 246,56 184,84" stroke="#244638" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>
-        <path class="svg-bamboo-stroke" d="M292,28 C258,64 232,98 206,142" stroke="#315847" stroke-width="2.4" stroke-linecap="round" opacity="0.52"/>
-        <g class="svg-bamboo-fill" fill="#25493a" opacity="0.64">
-          <path d="M242,58 Q194,68 156,96 Q198,82 242,58 Z"/>
-          <path d="M244,58 Q208,92 186,128 Q216,96 244,58 Z"/>
-          <path d="M242,56 Q196,42 152,52 Q196,58 242,56 Z"/>
-          <path d="M286,32 Q242,52 208,82 Q248,60 286,32 Z"/>
-          <path d="M214,116 Q170,130 136,158 Q176,142 214,116 Z" opacity="0.8"/>
-          <path d="M216,118 Q192,154 176,192 Q200,156 216,118 Z" opacity="0.8"/>
-        </g>
-      </svg>
-    </div>
   </div>
 
   <!-- PC-Only Counter-Drifting Mountain Mist / Clouds (Disabled on Mobile) -->
@@ -17921,6 +18120,8 @@
                 <option value="">Tự động (+1 bậc)</option>
               </select>
               <button type="button" id="btn-dev-test-rankup" class="dev-btn">▶ Test Rank Up</button>
+              <button type="button" id="btn-dev-test-dev-intro" class="dev-btn">▶ Test Dev Intro</button>
+              <button type="button" id="btn-dev-test-admin-intro" class="dev-btn">▶ Test Admin Intro</button>
               <button type="button" id="btn-dev-sync-cloud" class="dev-btn">↻ Sync Cloud ngay</button>
               <button type="button" id="btn-dev-clear-cache" class="dev-btn">🧹 Dọn cache tạm</button>
             </div>
@@ -27374,6 +27575,7 @@
           let family = 'gold';
           let particles = [];
           let ribbons = [];
+          let isMob = false;
 
           function getFamily(tier) {
             if (tier <= 5) return 'iron';
@@ -27393,9 +27595,10 @@
 
           function resize() {
             if (!canvas) return;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             w = window.innerWidth || 800;
             h = window.innerHeight || 600;
+            isMob = w < 768;
+            const dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
             canvas.width = Math.round(w * dpr);
             canvas.height = Math.round(h * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -27404,27 +27607,28 @@
           function seed() {
             particles = [];
             ribbons = [];
-            const count = w < 640 ? 22 : 38;
+            const highTier = ['radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith'].includes(family);
+            const count = isMob ? (highTier ? 28 : 18) : (highTier ? 52 : 34);
             for (let i = 0; i < count; i++) {
               particles.push({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                r: 2 + Math.random() * 5.5,
-                vx: (Math.random() - 0.5) * 0.7,
-                vy: (Math.random() - 0.5) * 0.7,
+                r: 1.8 + Math.random() * 4.8,
+                ang: (i / count) * Math.PI * 2,
+                speed: 70 + Math.random() * 160,
                 phase: Math.random() * Math.PI * 2,
                 rot: Math.random() * Math.PI * 2,
-                vrot: (Math.random() - 0.5) * 0.03,
-                alpha: 0.18 + Math.random() * 0.45,
+                vrot: (Math.random() - 0.5) * 0.04,
+                alpha: 0.24 + Math.random() * 0.55,
               });
             }
             for (let i = 0; i < 4; i++) {
               ribbons.push({
                 yRatio: 0.22 + i * 0.18,
-                amp: 18 + i * 11,
-                speed: 0.55 + i * 0.2,
+                amp: 16 + i * 10,
+                speed: 0.55 + i * 0.22,
                 phase: i * 1.4,
-                width: 1.4 + (i % 2) * 1.2,
+                width: 1.4 + (i % 2) * 1.1,
               });
             }
           }
@@ -27432,7 +27636,8 @@
           function drawMountain(yBase, amp, freq, phase, fill) {
             ctx.beginPath();
             ctx.moveTo(0, h);
-            for (let x = 0; x <= w + 40; x += 40) {
+            const step = isMob ? 56 : 36;
+            for (let x = 0; x <= w + step; x += step) {
               const y = yBase + Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.52 - phase) * (amp * 0.45);
               ctx.lineTo(x, y);
             }
@@ -27442,9 +27647,25 @@
             ctx.fill();
           }
 
+          function drawStar4(x, y, size, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x, y - size);
+            ctx.lineTo(x + size * 0.24, y - size * 0.24);
+            ctx.lineTo(x + size, y);
+            ctx.lineTo(x + size * 0.24, y + size * 0.24);
+            ctx.lineTo(x, y + size);
+            ctx.lineTo(x - size * 0.24, y + size * 0.24);
+            ctx.lineTo(x - size, y);
+            ctx.lineTo(x - size * 0.24, y - size * 0.24);
+            ctx.closePath();
+            ctx.fill();
+          }
+
           function drawFrame(now) {
             if (!ctx) return;
             const t = (now - startAt) * 0.001;
+            const isLdm = document.body.classList.contains('ldm-mode');
             ctx.clearRect(0, 0, w, h);
 
             const cx = w * 0.5;
@@ -27452,28 +27673,27 @@
             const minDim = Math.min(w, h);
 
             if (family === 'iron') {
-              // Iron: Ink stone peaks & quiet drifting charcoal mist
-              drawMountain(h * 0.72, 34, 0.0045, 0.6 + t * 0.08, 'rgba(61,68,78,0.11)');
-              drawMountain(h * 0.80, 26, 0.0065, 2.2 - t * 0.1, 'rgba(42,48,56,0.14)');
+              // 1. IRON: Quiet forged ink peaks & slow drifting ash motes
+              drawMountain(h * 0.72, 30, 0.0045, 0.6 + t * 0.07, 'rgba(61,68,78,0.12)');
+              drawMountain(h * 0.81, 22, 0.0065, 2.2 - t * 0.09, 'rgba(42,48,56,0.15)');
               particles.forEach((p) => {
-                p.x = (p.x + 0.35 + Math.sin(t + p.phase) * 0.2 + w) % w;
-                p.y = (p.y - 0.22 + h) % h;
-                ctx.fillStyle = `rgba(61,68,78,${p.alpha * 0.55})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * 0.8, 0, Math.PI * 2);
-                ctx.fill();
+                p.x = (p.x + 0.32 + Math.sin(t + p.phase) * 0.18 + w) % w;
+                p.y = (p.y - 0.2 + h) % h;
+                ctx.fillStyle = `rgba(61,68,78,${(p.alpha * 0.52).toFixed(3)})`;
+                ctx.fillRect(p.x, p.y, p.r * 1.1, p.r * 1.1);
               });
+
             } else if (family === 'bronze') {
-              // Bronze: Autumn bronze ginkgo leaves drifting diagonally
-              drawMountain(h * 0.78, 28, 0.004, 1.1 + t * 0.07, 'rgba(138,88,46,0.12)');
+              // 2. BRONZE: Warm autumn peaks & diagonal bronze ginkgo leaves
+              drawMountain(h * 0.78, 26, 0.004, 1.1 + t * 0.07, 'rgba(138,88,46,0.13)');
               particles.forEach((p) => {
-                p.x = (p.x + 0.85 + Math.sin(t * 1.4 + p.phase) * 0.5 + w) % w;
-                p.y = (p.y + 0.65 + h) % h;
+                p.x = (p.x + 0.85 + Math.sin(t * 1.3 + p.phase) * 0.45 + w) % w;
+                p.y = (p.y + 0.6 + h) % h;
                 p.rot += p.vrot;
                 ctx.save();
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.rot);
-                ctx.fillStyle = `rgba(156,107,67,${p.alpha * 0.72})`;
+                ctx.fillStyle = `rgba(156,107,67,${(p.alpha * 0.74).toFixed(3)})`;
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
                 ctx.quadraticCurveTo(-p.r * 1.4, -p.r * 1.6, 0, -p.r * 2.1);
@@ -27481,362 +27701,391 @@
                 ctx.fill();
                 ctx.restore();
               });
+
             } else if (family === 'silver') {
-              // Silver: Pale silver moon halo & flowing ink-cloud wisps
-              const moonG = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.42);
-              moonG.addColorStop(0, 'rgba(255,255,255,0.62)');
-              moonG.addColorStop(0.55, 'rgba(110,124,138,0.14)');
+              // 3. SILVER: Crisp lunar mirror halo, silver crescent arc & silk ink waves
+              const moonG = ctx.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.42);
+              moonG.addColorStop(0, 'rgba(255,255,255,0.72)');
+              moonG.addColorStop(0.55, 'rgba(110,124,138,0.16)');
               moonG.addColorStop(1, 'rgba(110,124,138,0)');
               ctx.fillStyle = moonG;
-              ctx.beginPath();
-              ctx.arc(cx, cy, minDim * 0.42, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.42, 0, Math.PI * 2); ctx.fill();
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(t * 0.25);
+              ctx.strokeStyle = 'rgba(72,94,116,0.34)';
+              ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.25, -0.4, Math.PI * 0.85); ctx.stroke();
+              ctx.restore();
               ribbons.forEach((r) => {
                 ctx.beginPath();
                 for (let x = 0; x <= w; x += 28) {
                   const y = h * r.yRatio + Math.sin(x * 0.0055 + t * r.speed + r.phase) * r.amp;
                   if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                 }
-                ctx.strokeStyle = 'rgba(67,86,105,0.16)';
-                ctx.lineWidth = r.width * 2.2;
+                ctx.strokeStyle = 'rgba(67,86,105,0.18)';
+                ctx.lineWidth = r.width * 2;
                 ctx.stroke();
               });
+
             } else if (family === 'gold') {
-              // Gold: Gilded plum blossoms & warm gold dust rising
-              ctx.save();
-              ctx.strokeStyle = 'rgba(120,84,22,0.22)';
-              ctx.lineWidth = 5;
-              ctx.lineCap = 'round';
-              ctx.beginPath();
-              ctx.moveTo(-20, h * 0.14);
-              ctx.bezierCurveTo(w * 0.16, h * 0.2, w * 0.28, h * 0.27 + Math.sin(t) * 6, w * 0.42, h * 0.22);
-              ctx.stroke();
-              ctx.restore();
-              particles.forEach((p) => {
-                p.x = (p.x + 0.55 + Math.sin(t * 1.2 + p.phase) * 0.6 + w) % w;
-                p.y = (p.y + 0.45 + h) % h;
-                ctx.fillStyle = p.phase > 3.1 ? `rgba(202,145,26,${p.alpha * 0.78})` : `rgba(255,244,205,${p.alpha * 0.85})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2);
-                ctx.fill();
-              });
-            } else if (family === 'platinum') {
-              // Platinum: Jade-teal bamboo ripples & swaying ink bamboo stalks
-              for (let k = 0; k < 3; k++) {
-                const rad = ((t * 58 + k * 95) % (minDim * 0.55)) + 40;
-                const a = Math.max(0, 1 - rad / (minDim * 0.55)) * 0.26;
-                ctx.strokeStyle = `rgba(27,107,120,${a})`;
-                ctx.lineWidth = 1.6;
-                ctx.beginPath();
-                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-                ctx.stroke();
-              }
-              particles.forEach((p) => {
-                p.x = (p.x - 0.7 + Math.sin(t + p.phase) * 0.4 + w) % w;
-                p.y = (p.y + 0.55 + h) % h;
-                p.rot += p.vrot * 0.8;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-                ctx.fillStyle = `rgba(33,148,160,${p.alpha * 0.62})`;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, p.r * 1.8, p.r * 0.45, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-              });
-            } else if (family === 'diamond') {
-              // Diamond: Amethyst prism facets & crystalline starlight
+              // 4. GOLD: Gilded calligraphy ink sweep, golden octagon seal & rising gold flakes
               ctx.save();
               ctx.translate(cx, cy);
-              ctx.rotate(t * 0.18);
-              for (let k = 0; k < 6; k++) {
-                ctx.rotate(Math.PI / 3);
-                ctx.strokeStyle = 'rgba(156,82,190,0.16)';
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.moveTo(minDim * 0.14, 0);
-                ctx.lineTo(minDim * 0.42, 0);
-                ctx.stroke();
-              }
-              ctx.restore();
-              particles.forEach((p) => {
-                p.y = (p.y - 0.5 + h) % h;
-                p.rot += p.vrot * 1.3;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-                ctx.fillStyle = `rgba(156,82,190,${p.alpha * 0.65})`;
-                ctx.beginPath();
-                ctx.moveTo(0, -p.r * 1.3);
-                ctx.lineTo(p.r * 0.9, 0);
-                ctx.lineTo(0, p.r * 1.3);
-                ctx.lineTo(-p.r * 0.9, 0);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-              });
-            } else if (family === 'ascendant') {
-              // Ascendant: Emerald Moon Gate rings & swirling auspicious silk waves
-              ctx.save();
-              ctx.strokeStyle = 'rgba(26,146,94,0.22)';
-              ctx.lineWidth = 2;
+              ctx.rotate(-t * 0.16);
+              ctx.strokeStyle = 'rgba(184,132,20,0.34)';
+              ctx.lineWidth = 1.8;
               ctx.beginPath();
-              ctx.arc(cx, cy, minDim * 0.34, 0, Math.PI * 2);
+              for (let k = 0; k < 8; k++) {
+                const a = (k / 8) * Math.PI * 2;
+                const ox = Math.cos(a) * minDim * 0.27;
+                const oy = Math.sin(a) * minDim * 0.27;
+                if (k === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
+              }
+              ctx.closePath();
               ctx.stroke();
-              ctx.setLineDash([12, 8]);
-              ctx.rotate(t * 0.08);
               ctx.restore();
-              ribbons.forEach((r) => {
-                ctx.beginPath();
-                for (let x = 0; x <= w; x += 24) {
-                  const y = h * r.yRatio + Math.sin(x * 0.007 + t * r.speed * 1.4 + r.phase) * (r.amp * 1.15);
-                  if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              particles.forEach((p, idx) => {
+                p.y = (p.y - 0.72 + h) % h;
+                p.x = (p.x + Math.sin(t * 1.4 + p.phase) * 0.55 + w) % w;
+                if (idx % 4 === 0) drawStar4(p.x, p.y, p.r * 1.4, `rgba(196,141,22,${(p.alpha * 0.85).toFixed(3)})`);
+                else {
+                  ctx.fillStyle = `rgba(218,164,34,${(p.alpha * 0.72).toFixed(3)})`;
+                  ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2); ctx.fill();
                 }
-                ctx.strokeStyle = 'rgba(26,146,94,0.20)';
-                ctx.lineWidth = r.width * 1.8;
-                ctx.stroke();
               });
-              particles.forEach((p) => {
-                p.y = (p.y - 0.65 + h) % h;
-                p.x = (p.x + Math.cos(t * 1.2 + p.phase) * 0.45 + w) % w;
-                ctx.fillStyle = `rgba(26,146,94,${p.alpha * 0.62})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
-                ctx.fill();
-              });
-            } else if (family === 'immortal') {
-              // Immortal: Crimson eclipse halo, sweeping calligraphic ink arcs & rising vermilion embers
-              const ecl = ctx.createRadialGradient(cx, cy, minDim * 0.06, cx, cy, minDim * 0.4);
-              ecl.addColorStop(0, 'rgba(196,46,72,0.24)');
-              ecl.addColorStop(0.55, 'rgba(158,34,56,0.10)');
-              ecl.addColorStop(1, 'rgba(158,34,56,0)');
-              ctx.fillStyle = ecl;
-              ctx.beginPath();
-              ctx.arc(cx, cy, minDim * 0.4, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(-t * 0.35);
-              ctx.strokeStyle = 'rgba(176,34,58,0.28)';
-              ctx.lineWidth = 3.2;
-              ctx.beginPath();
-              ctx.arc(0, 0, minDim * 0.27, 0.2, Math.PI * 1.45);
-              ctx.stroke();
-              ctx.restore();
-              particles.forEach((p) => {
-                p.y = (p.y - (0.9 + p.r * 0.14) + h) % h;
-                p.x = (p.x + Math.sin(t * 2 + p.phase) * 0.7 + w) % w;
-                ctx.fillStyle = `rgba(196,42,66,${p.alpha * 0.8})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * 0.68, 0, Math.PI * 2);
-                ctx.fill();
-              });
-            } else if (family === 'radiant_ember') {
-              const pulse = 1 + Math.sin(t * 3.1) * 0.08;
-              const g = ctx.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.62 * pulse);
-              g.addColorStop(0, 'rgba(255,244,210,0.92)');
-              g.addColorStop(0.32, 'rgba(245,126,32,0.44)');
-              g.addColorStop(0.7, 'rgba(186,38,18,0.18)');
-              g.addColorStop(1, 'rgba(186,38,18,0)');
-              ctx.fillStyle = g;
-              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.62 * pulse, 0, Math.PI * 2); ctx.fill();
-              for (let k = 0; k < 3; k++) {
-                const rad = ((t * 110 + k * (minDim * 0.2)) % (minDim * 0.64)) + 28;
-                const a = Math.max(0, 1 - rad / (minDim * 0.64)) * 0.55;
-                ctx.strokeStyle = `rgba(255,152,64,${a})`;
-                ctx.lineWidth = 2.4;
+
+            } else if (family === 'platinum') {
+              // 5. PLATINUM: Sharp jade-teal sonar rings, crisp diagonal light needles & bamboo leaves
+              for (let k = 0; k < 4; k++) {
+                const rad = ((t * 68 + k * (minDim * 0.14)) % (minDim * 0.56)) + 36;
+                const a = Math.max(0, 1 - rad / (minDim * 0.56)) * 0.36;
+                ctx.strokeStyle = `rgba(21,126,142,${a.toFixed(3)})`;
+                ctx.lineWidth = 1.8;
                 ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
               }
-              particles.forEach((p, idx) => {
-                p.y -= 1.5 + (idx % 3) * 0.5;
-                p.x += Math.sin(t * 2.5 + p.phase) * 0.9;
-                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
-                ctx.fillStyle = idx % 2 === 0 ? `rgba(255,214,120,${p.alpha})` : `rgba(235,72,36,${p.alpha})`;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2); ctx.fill();
+              particles.forEach((p) => {
+                p.x = (p.x - 1.1 + w) % w;
+                p.y = (p.y + 0.75 + h) % h;
+                p.rot += p.vrot;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = `rgba(27,148,162,${(p.alpha * 0.72).toFixed(3)})`;
+                ctx.beginPath(); ctx.ellipse(0, 0, p.r * 2.1, p.r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
               });
-            } else if (family === 'vanguard') {
-              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.66);
-              g.addColorStop(0, 'rgba(255,216,138,0.52)');
-              g.addColorStop(0.35, 'rgba(218,32,42,0.34)');
-              g.addColorStop(1, 'rgba(30,5,8,0)');
-              ctx.fillStyle = g;
-              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.66, 0, Math.PI * 2); ctx.fill();
+
+            } else if (family === 'diamond') {
+              // 6. DIAMOND: Razor amethyst crystal hex-prism, refracted light shards & floating diamonds
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(t * 0.24);
+              for (let k = 0; k < 6; k++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.strokeStyle = 'rgba(148,68,196,0.34)';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(minDim * 0.13, 0);
+                ctx.lineTo(minDim * 0.42, 0);
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(minDim * 0.22, -minDim * 0.04);
+                ctx.lineTo(minDim * 0.30, 0);
+                ctx.lineTo(minDim * 0.22, minDim * 0.04);
+                ctx.stroke();
+              }
+              ctx.restore();
+              particles.forEach((p) => {
+                p.y = (p.y - 0.75 + h) % h;
+                p.rot += p.vrot * 1.4;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = `rgba(156,82,190,${(p.alpha * 0.76).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(0, -p.r * 1.5); ctx.lineTo(p.r * 0.85, 0);
+                ctx.lineTo(0, p.r * 1.5); ctx.lineTo(-p.r * 0.85, 0);
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+              });
+
+            } else if (family === 'ascendant') {
+              // 7. EMERALD (翡翠): Crisp double jade Moon-Gate rings, lotus geometry & rising emerald wisps
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.strokeStyle = 'rgba(20,138,88,0.38)';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.31, 0, Math.PI * 2); ctx.stroke();
+              ctx.rotate(t * 0.26);
+              ctx.setLineDash([14, 10]);
+              ctx.strokeStyle = 'rgba(34,179,116,0.44)';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.36, 0, Math.PI * 2); ctx.stroke();
+              ctx.setLineDash([]);
+              for (let k = 0; k < 8; k++) {
+                ctx.rotate(Math.PI / 4);
+                ctx.strokeStyle = 'rgba(22,148,96,0.28)';
+                ctx.beginPath();
+                ctx.moveTo(minDim * 0.16, 0);
+                ctx.quadraticCurveTo(minDim * 0.24, minDim * 0.05, minDim * 0.31, 0);
+                ctx.quadraticCurveTo(minDim * 0.24, -minDim * 0.05, minDim * 0.16, 0);
+                ctx.stroke();
+              }
+              ctx.restore();
+              particles.forEach((p, idx) => {
+                p.y = (p.y - 0.95 + h) % h;
+                p.x = (p.x + Math.cos(t * 1.6 + p.phase) * 0.65 + w) % w;
+                if (idx % 3 === 0) drawStar4(p.x, p.y, p.r * 1.5, `rgba(26,168,108,${(p.alpha * 0.88).toFixed(3)})`);
+                else {
+                  ctx.fillStyle = `rgba(34,179,116,${(p.alpha * 0.72).toFixed(3)})`;
+                  ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2); ctx.fill();
+                }
+              });
+
+            } else if (family === 'immortal') {
+              // 8. RUBY (红宝): Crimson eclipse halo, twin razor ink-flame arcs & surging ruby sparks
+              const ecl = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.44);
+              ecl.addColorStop(0, 'rgba(214,42,74,0.32)');
+              ecl.addColorStop(0.55, 'rgba(158,28,52,0.12)');
+              ecl.addColorStop(1, 'rgba(158,28,52,0)');
+              ctx.fillStyle = ecl;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.44, 0, Math.PI * 2); ctx.fill();
               ctx.save();
               ctx.translate(cx, cy);
               for (let s = 0; s < 2; s++) {
                 ctx.save();
-                ctx.rotate(t * (s === 0 ? 1.4 : -1.1) + s * Math.PI);
-                const r = minDim * (0.24 + s * 0.08);
-                ctx.strokeStyle = s === 0 ? 'rgba(255,72,56,0.72)' : 'rgba(255,214,112,0.68)';
-                ctx.lineWidth = s === 0 ? 5 : 3;
+                ctx.rotate(t * (s === 0 ? -0.48 : 0.62) + s * Math.PI);
+                ctx.strokeStyle = s === 0 ? 'rgba(196,34,62,0.52)' : 'rgba(255,148,168,0.55)';
+                ctx.lineWidth = s === 0 ? 3.5 : 1.8;
                 ctx.lineCap = 'round';
-                ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 1.15); ctx.stroke();
+                ctx.beginPath(); ctx.arc(0, 0, minDim * (0.25 + s * 0.07), 0.15, Math.PI * 1.25); ctx.stroke();
                 ctx.restore();
               }
               ctx.restore();
               particles.forEach((p, idx) => {
-                p.y -= 2.1 + (idx % 3) * 0.6;
-                p.x += Math.cos(t * 2 + p.phase) * 1.1;
-                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
-                ctx.fillStyle = idx % 3 === 0 ? `rgba(255,220,122,${p.alpha})` : `rgba(255,66,58,${p.alpha})`;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.78, 0, Math.PI * 2); ctx.fill();
+                p.y = (p.y - (1.25 + (idx % 3) * 0.35) + h) % h;
+                p.x = (p.x + Math.sin(t * 2.2 + p.phase) * 0.9 + w) % w;
+                drawStar4(p.x, p.y, p.r * (idx % 3 === 0 ? 1.55 : 0.9), `rgba(214,44,76,${(p.alpha * 0.9).toFixed(3)})`);
               });
-            } else if (family === 'sovereign') {
-              const g = ctx.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.64);
-              g.addColorStop(0, 'rgba(255,240,196,0.62)');
-              g.addColorStop(0.36, 'rgba(168,67,214,0.34)');
-              g.addColorStop(1, 'rgba(24,8,38,0)');
-              ctx.fillStyle = g;
-              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.64, 0, Math.PI * 2); ctx.fill();
+
+            } else if (family === 'radiant') {
+              // 9. CITRINE (黄晶战魂): Grand celestial sun-wheel, golden shockwaves & orbiting light orbs
+              const pulse = 1 + Math.sin(t * 2.8) * 0.05;
+              const sun = ctx.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.56 * pulse);
+              sun.addColorStop(0, 'rgba(255,254,242,0.96)');
+              sun.addColorStop(0.28, 'rgba(252,222,120,0.46)');
+              sun.addColorStop(0.62, 'rgba(232,178,42,0.20)');
+              sun.addColorStop(1, 'rgba(232,178,42,0)');
+              ctx.fillStyle = sun;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.56 * pulse, 0, Math.PI * 2); ctx.fill();
+
+              if (t < 0.8) {
+                ctx.fillStyle = `rgba(255,250,224,${(Math.pow(1 - t / 0.8, 2) * 0.52).toFixed(3)})`;
+                ctx.fillRect(0, 0, w, h);
+              }
+              for (let k = 0; k < 4; k++) {
+                const rad = ((t * 96 + k * (minDim * 0.16)) % (minDim * 0.66)) + minDim * 0.08;
+                const a = Math.max(0, 1 - rad / (minDim * 0.68)) * 0.42;
+                ctx.strokeStyle = k % 2 === 0 ? `rgba(212,152,18,${a.toFixed(3)})` : `rgba(255,255,255,${(a * 1.4).toFixed(3)})`;
+                ctx.lineWidth = k % 2 === 0 ? 2.4 : 1.5;
+                ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+              }
               ctx.save();
               ctx.translate(cx, cy);
-              for (let k = 0; k < 2; k++) {
+              ctx.rotate(t * 0.24);
+              for (let k = 0; k < 16; k++) {
+                ctx.rotate(Math.PI / 8);
+                ctx.strokeStyle = k % 2 === 0 ? 'rgba(204,144,16,0.36)' : 'rgba(255,255,255,0.68)';
+                ctx.lineWidth = k % 2 === 0 ? 2.4 : 1.3;
+                ctx.beginPath(); ctx.moveTo(minDim * 0.11, 0); ctx.lineTo(minDim * (k % 2 === 0 ? 0.52 : 0.36), 0); ctx.stroke();
+              }
+              ctx.restore();
+              particles.forEach((p, idx) => {
+                p.y = (p.y - (1.15 + p.r * 0.16) + h) % h;
+                p.x = (p.x + Math.sin(t * 2 + p.phase) * 0.75 + w) % w;
+                const tw = 0.6 + 0.4 * Math.sin(t * 4.2 + p.phase);
+                drawStar4(p.x, p.y, p.r * (idx % 3 === 0 ? 1.65 : 0.95) * tw, `rgba(218,158,18,${(p.alpha * 0.95).toFixed(3)})`);
+              });
+
+            } else if (family === 'radiant_ember') {
+              // 10. CITRINE 1-3 (黄晶一–三): Blazing solar-flare ring, sharp flame needles & ember vortex
+              const pulse = 1 + Math.sin(t * 3.4) * 0.07;
+              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.62 * pulse);
+              g.addColorStop(0, 'rgba(255,248,218,0.94)');
+              g.addColorStop(0.32, 'rgba(245,126,32,0.52)');
+              g.addColorStop(0.68, 'rgba(186,38,18,0.22)');
+              g.addColorStop(1, 'rgba(186,38,18,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.62 * pulse, 0, Math.PI * 2); ctx.fill();
+              if (t < 0.75) {
+                ctx.fillStyle = `rgba(255,214,132,${(Math.pow(1 - t / 0.75, 2) * 0.48).toFixed(3)})`;
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(-t * 0.42);
+              for (let k = 0; k < 12; k++) {
+                ctx.rotate(Math.PI / 6);
+                ctx.strokeStyle = k % 2 === 0 ? 'rgba(255,142,46,0.62)' : 'rgba(255,232,162,0.72)';
+                ctx.lineWidth = k % 2 === 0 ? 2.6 : 1.4;
+                ctx.beginPath(); ctx.moveTo(minDim * 0.16, 0); ctx.lineTo(minDim * 0.48, 0); ctx.stroke();
+              }
+              ctx.restore();
+              for (let k = 0; k < 3; k++) {
+                const rad = ((t * 124 + k * (minDim * 0.2)) % (minDim * 0.66)) + 26;
+                const a = Math.max(0, 1 - rad / (minDim * 0.66)) * 0.64;
+                ctx.strokeStyle = `rgba(255,152,64,${a.toFixed(3)})`;
+                ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+              }
+              particles.forEach((p, idx) => {
+                p.y -= 1.85 + (idx % 3) * 0.55;
+                p.x += Math.sin(t * 2.8 + p.phase) * 1.1;
+                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+                drawStar4(p.x, p.y, p.r * 1.35, idx % 2 === 0 ? `rgba(255,222,128,${p.alpha.toFixed(3)})` : `rgba(240,78,34,${p.alpha.toFixed(3)})`);
+              });
+
+            } else if (family === 'vanguard') {
+              // 11. VANGUARD (赤霄 / 先锋): Razor crimson-gold dragon-blade cross-slashes & lightning arcs
+              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.66);
+              g.addColorStop(0, 'rgba(255,222,148,0.62)');
+              g.addColorStop(0.34, 'rgba(218,32,42,0.42)');
+              g.addColorStop(1, 'rgba(20,3,5,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.66, 0, Math.PI * 2); ctx.fill();
+              if (t < 0.65) {
+                ctx.fillStyle = `rgba(255,120,96,${(Math.pow(1 - t / 0.65, 2) * 0.45).toFixed(3)})`;
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.save();
+              ctx.translate(cx, cy);
+              if (!isLdm && !isMob) { ctx.shadowColor = '#ff4238'; ctx.shadowBlur = 16; }
+              for (let s = 0; s < 3; s++) {
                 ctx.save();
-                ctx.rotate(t * (k === 0 ? 0.55 : -0.45));
-                const sz = minDim * (0.24 + k * 0.06);
-                ctx.strokeStyle = k === 0 ? 'rgba(247,215,116,0.52)' : 'rgba(216,138,255,0.44)';
+                ctx.rotate(t * (s % 2 === 0 ? 1.15 : -0.95) + s * (Math.PI * 0.66));
+                const r = minDim * (0.21 + s * 0.075);
+                ctx.strokeStyle = s === 1 ? 'rgba(255,224,132,0.88)' : 'rgba(255,68,54,0.86)';
+                ctx.lineWidth = s === 0 ? 4.8 : 2.6;
+                ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 1.1); ctx.stroke();
+                ctx.restore();
+              }
+              // Crisp crossed blade beams
+              for (let b = 0; b < 2; b++) {
+                ctx.save();
+                ctx.rotate((b === 0 ? -0.45 : 0.45) + Math.sin(t * 2) * 0.02);
+                ctx.strokeStyle = 'rgba(255,232,168,0.52)';
                 ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(-minDim * 0.56, 0); ctx.lineTo(minDim * 0.56, 0); ctx.stroke();
+                ctx.restore();
+              }
+              ctx.restore();
+              particles.forEach((p, idx) => {
+                p.y -= 2.4 + (idx % 3) * 0.7;
+                p.x += Math.cos(t * 2.4 + p.phase) * 1.3;
+                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+                drawStar4(p.x, p.y, p.r * 1.45, idx % 3 === 0 ? `rgba(255,234,148,${p.alpha.toFixed(3)})` : `rgba(255,66,58,${p.alpha.toFixed(3)})`);
+              });
+
+            } else if (family === 'sovereign') {
+              // 12. SOVEREIGN (帝尊): Imperial violet-gold sacred mandala, counter-rotating squares & orbiting royal seals
+              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.68);
+              g.addColorStop(0, 'rgba(255,244,204,0.72)');
+              g.addColorStop(0.34, 'rgba(176,72,226,0.42)');
+              g.addColorStop(1, 'rgba(18,6,30,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.68, 0, Math.PI * 2); ctx.fill();
+              if (t < 0.7) {
+                ctx.fillStyle = `rgba(232,178,255,${(Math.pow(1 - t / 0.7, 2) * 0.42).toFixed(3)})`;
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.save();
+              ctx.translate(cx, cy);
+              if (!isLdm && !isMob) { ctx.shadowColor = '#f7d774'; ctx.shadowBlur = 14; }
+              for (let k = 0; k < 3; k++) {
+                ctx.save();
+                ctx.rotate(t * (k % 2 === 0 ? 0.42 : -0.36) + k * 0.52);
+                const sz = minDim * (0.20 + k * 0.065);
+                ctx.strokeStyle = k % 2 === 0 ? 'rgba(255,224,126,0.78)' : 'rgba(218,142,255,0.68)';
+                ctx.lineWidth = k === 0 ? 2.4 : 1.7;
                 ctx.strokeRect(-sz, -sz, sz * 2, sz * 2);
                 ctx.restore();
               }
-              ctx.restore();
-              particles.forEach((p, idx) => {
-                p.y -= 0.9; p.x += Math.sin(t * 1.8 + p.phase) * 0.8;
-                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
-                ctx.fillStyle = idx % 2 === 0 ? `rgba(255,224,130,${p.alpha})` : `rgba(220,146,255,${p.alpha})`;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2); ctx.fill();
-              });
-            } else if (family === 'zenith') {
-              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.68);
-              g.addColorStop(0, 'rgba(255,254,244,0.88)');
-              g.addColorStop(0.24, 'rgba(247,215,116,0.38)');
-              g.addColorStop(0.6, 'rgba(180,142,46,0.12)');
-              g.addColorStop(1, 'rgba(10,10,16,0)');
-              ctx.fillStyle = g;
-              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.68, 0, Math.PI * 2); ctx.fill();
-              ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(t * 0.22);
-              for (let r = 0; r < 12; r++) {
-                ctx.rotate(Math.PI / 6);
-                ctx.strokeStyle = r % 2 === 0 ? 'rgba(255,244,200,0.34)' : 'rgba(247,215,116,0.22)';
-                ctx.lineWidth = r % 2 === 0 ? 2 : 1.2;
-                ctx.beginPath(); ctx.moveTo(minDim * 0.14, 0); ctx.lineTo(minDim * 0.56, 0); ctx.stroke();
+              // Outer royal crown ring with 8 diamond nodes
+              ctx.rotate(t * 0.2);
+              ctx.strokeStyle = 'rgba(255,232,152,0.52)';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.42, 0, Math.PI * 2); ctx.stroke();
+              for (let k = 0; k < 8; k++) {
+                const a = (k / 8) * Math.PI * 2;
+                drawStar4(Math.cos(a) * minDim * 0.42, Math.sin(a) * minDim * 0.42, 7.5, '#ffe89c');
               }
               ctx.restore();
               particles.forEach((p, idx) => {
-                p.y -= 1.2; p.x += Math.sin(t * 2 + p.phase) * 0.7;
+                p.y -= 1.3 + (idx % 3) * 0.4;
+                p.x += Math.sin(t * 2.1 + p.phase) * 0.9;
                 if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
-                ctx.fillStyle = idx % 2 === 0 ? `rgba(255,255,255,${p.alpha})` : `rgba(247,215,116,${p.alpha})`;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2); ctx.fill();
+                drawStar4(p.x, p.y, p.r * 1.5, idx % 2 === 0 ? `rgba(255,230,138,${p.alpha.toFixed(3)})` : `rgba(226,156,255,${p.alpha.toFixed(3)})`);
               });
-            } else {
-              // Radiant: Grand celestial golden aura, dual counter-rotating sun wheels,
-              // pulsing golden shockwaves, orbiting light orbs & shimmering gold stardust
-              const pulse = 1 + Math.sin(t * 2.8) * 0.06;
-              const sun = ctx.createRadialGradient(cx, cy, minDim * 0.03, cx, cy, minDim * 0.56 * pulse);
-              sun.addColorStop(0, 'rgba(255,254,242,0.96)');
-              sun.addColorStop(0.28, 'rgba(252,222,120,0.42)');
-              sun.addColorStop(0.62, 'rgba(232,178,42,0.18)');
-              sun.addColorStop(1, 'rgba(232,178,42,0)');
-              ctx.fillStyle = sun;
-              ctx.beginPath();
-              ctx.arc(cx, cy, minDim * 0.56 * pulse, 0, Math.PI * 2);
-              ctx.fill();
 
-              // Initial golden starburst flash (first 0.9s)
-              if (t < 0.9) {
-                const fa = Math.pow(1 - t / 0.9, 2) * 0.55;
-                ctx.fillStyle = `rgba(255,250,224,${fa})`;
+            } else {
+              // 13. APEX (巅峰一–三): Pinnacle obsidian-platinum eclipse, 24 razor god-rays,
+              //     twin shockwaves, celestial starlight ribbon & sharp platinum starbursts
+              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.74);
+              g.addColorStop(0, 'rgba(255,255,248,0.96)');
+              g.addColorStop(0.22, 'rgba(255,228,138,0.48)');
+              g.addColorStop(0.55, 'rgba(180,142,46,0.16)');
+              g.addColorStop(1, 'rgba(8,8,14,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cx, cy, minDim * 0.74, 0, Math.PI * 2); ctx.fill();
+
+              // Crisp platinum detonation flash (first 0.75s)
+              if (t < 0.75) {
+                ctx.fillStyle = `rgba(255,254,244,${(Math.pow(1 - t / 0.75, 2) * 0.68).toFixed(3)})`;
                 ctx.fillRect(0, 0, w, h);
               }
 
-              // Expanding golden shockwave ripples
-              for (let k = 0; k < 4; k++) {
-                const rad = ((t * 92 + k * (minDim * 0.17)) % (minDim * 0.68)) + minDim * 0.08;
-                const a = Math.max(0, 1 - rad / (minDim * 0.72)) * 0.34;
-                ctx.strokeStyle = k % 2 === 0 ? `rgba(212,152,18,${a})` : `rgba(255,255,255,${a * 1.4})`;
-                ctx.lineWidth = k % 2 === 0 ? 2.2 : 1.5;
-                ctx.beginPath();
-                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-                ctx.stroke();
+              // Twin sharp expanding shockwave rings
+              for (let k = 0; k < 3; k++) {
+                const rad = ((t * 145 + k * (minDim * 0.24)) % (minDim * 0.74)) + minDim * 0.06;
+                const a = Math.max(0, 1 - rad / (minDim * 0.76)) * 0.72;
+                ctx.strokeStyle = k === 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(247,215,116,${(a * 0.85).toFixed(3)})`;
+                ctx.lineWidth = k === 0 ? 2.8 : 1.6;
+                ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
               }
 
-              // Outer celestial sun-ray wheel (clockwise, 16 rays)
+              // 24 razor-sharp celestial platinum & gold rays
               ctx.save();
               ctx.translate(cx, cy);
+              if (!isLdm && !isMob) { ctx.shadowColor = '#fff4cc'; ctx.shadowBlur = 16; }
               ctx.rotate(t * 0.22);
-              for (let k = 0; k < 16; k++) {
-                ctx.rotate(Math.PI / 8);
-                ctx.strokeStyle = k % 2 === 0 ? 'rgba(204,144,16,0.28)' : 'rgba(255,255,255,0.62)';
-                ctx.lineWidth = k % 2 === 0 ? 2.4 : 1.3;
+              for (let r = 0; r < 24; r++) {
+                ctx.rotate(Math.PI / 12);
+                ctx.strokeStyle = r % 3 === 0 ? 'rgba(255,255,255,0.64)' : 'rgba(247,215,116,0.34)';
+                ctx.lineWidth = r % 3 === 0 ? 2.2 : 1.1;
                 ctx.beginPath();
-                ctx.moveTo(minDim * 0.11, 0);
-                ctx.lineTo(minDim * (k % 2 === 0 ? 0.52 : 0.38), 0);
+                ctx.moveTo(minDim * 0.13, 0);
+                ctx.lineTo(minDim * (r % 3 === 0 ? 0.60 : 0.42), 0);
                 ctx.stroke();
               }
+              // Counter-rotating obsidian-platinum eclipse halo
+              ctx.rotate(-t * 0.52);
+              ctx.strokeStyle = 'rgba(255,248,220,0.82)';
+              ctx.lineWidth = 2.4;
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.27, 0.2, Math.PI * 1.15); ctx.stroke();
+              ctx.beginPath(); ctx.arc(0, 0, minDim * 0.27, Math.PI + 0.2, Math.PI * 2.15); ctx.stroke();
               ctx.restore();
 
-              // Inner sacred geometric halo wheel (counter-clockwise, 8 diamond petals)
-              ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(-t * 0.36);
-              ctx.strokeStyle = 'rgba(186,126,12,0.26)';
-              ctx.lineWidth = 1.6;
-              for (let k = 0; k < 8; k++) {
-                ctx.rotate(Math.PI / 4);
-                ctx.beginPath();
-                ctx.moveTo(minDim * 0.14, 0);
-                ctx.lineTo(minDim * 0.22, minDim * 0.032);
-                ctx.lineTo(minDim * 0.30, 0);
-                ctx.lineTo(minDim * 0.22, -minDim * 0.032);
-                ctx.closePath();
-                ctx.stroke();
-              }
-              ctx.restore();
-
-              // 3D-style orbiting golden light orbs
-              for (let k = 0; k < 6; k++) {
-                const ang = t * (1.25 + (k % 3) * 0.28) + (k * Math.PI) / 3;
-                const rx = minDim * (0.22 + (k % 2) * 0.09);
-                const ry = minDim * (0.09 + (k % 3) * 0.035);
-                const tilt = (k % 2 === 0 ? 0.42 : -0.42);
-                const ox = Math.cos(ang) * rx;
-                const oy = Math.sin(ang) * ry;
-                const px = cx + ox * Math.cos(tilt) - oy * Math.sin(tilt);
-                const py = cy + ox * Math.sin(tilt) + oy * Math.cos(tilt);
-                const orbR = 3.2 + (Math.sin(ang) + 1) * 2.2;
-                ctx.fillStyle = 'rgba(255,252,230,0.92)';
-                ctx.beginPath();
-                ctx.arc(px, py, orbR, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = 'rgba(226,166,24,0.34)';
-                ctx.beginPath();
-                ctx.arc(px, py, orbR * 2.4, 0, Math.PI * 2);
-                ctx.fill();
-              }
-
-              // Rising golden stardust & 4-point sparkles
+              // High-clarity platinum & gold 4-point starbursts
               particles.forEach((p, idx) => {
-                p.y = (p.y - (1.05 + p.r * 0.16) + h) % h;
-                p.x = (p.x + Math.sin(t * 1.9 + p.phase) * 0.75 + w) % w;
-                const tw = 0.55 + 0.45 * Math.sin(t * 4.2 + p.phase);
-                if (idx % 3 === 0) {
-                  const s = p.r * 1.35 * tw;
-                  ctx.strokeStyle = `rgba(214,152,18,${p.alpha * 0.95})`;
-                  ctx.lineWidth = 1.4;
-                  ctx.beginPath();
-                  ctx.moveTo(p.x - s, p.y);
-                  ctx.lineTo(p.x + s, p.y);
-                  ctx.moveTo(p.x, p.y - s);
-                  ctx.lineTo(p.x, p.y + s);
-                  ctx.stroke();
-                } else {
-                  ctx.fillStyle = `rgba(226,168,28,${p.alpha * tw})`;
-                  ctx.beginPath();
-                  ctx.arc(p.x, p.y, p.r * 0.78, 0, Math.PI * 2);
-                  ctx.fill();
-                }
+                p.y -= 1.65 + (idx % 3) * 0.45;
+                p.x += Math.sin(t * 2.4 + p.phase) * 0.9;
+                if (p.y < -14) { p.y = h + 14; p.x = Math.random() * w; }
+                const tw = 0.65 + 0.35 * Math.sin(t * 5 + p.phase);
+                drawStar4(p.x, p.y, p.r * 1.75 * tw, idx % 2 === 0 ? `rgba(255,255,255,${p.alpha.toFixed(3)})` : `rgba(247,215,116,${p.alpha.toFixed(3)})`);
               });
             }
 
@@ -27911,7 +28160,19 @@
           const tNum = Number(newRank.tier) || 0;
           const isRad = tNum === 27;
           const isPostRad = tNum >= 28;
-          const ruFam = tNum <= 27 ? (isRad ? 'radiant' : '') : tNum <= 30 ? 'radiant_ember' : tNum <= 33 ? 'vanguard' : tNum <= 36 ? 'sovereign' : 'zenith';
+          const ruFam =
+            tNum <= 5 ? 'iron' :
+            tNum <= 8 ? 'bronze' :
+            tNum <= 11 ? 'silver' :
+            tNum <= 14 ? 'gold' :
+            tNum <= 17 ? 'platinum' :
+            tNum <= 20 ? 'diamond' :
+            tNum <= 23 ? 'ascendant' :
+            tNum <= 26 ? 'immortal' :
+            tNum === 27 ? 'radiant' :
+            tNum <= 30 ? 'radiant_ember' :
+            tNum <= 33 ? 'vanguard' :
+            tNum <= 36 ? 'sovereign' : 'zenith';
           dom.rankupOverlay.classList.toggle('is-radiant', isRad);
           dom.rankupOverlay.classList.toggle('is-post-radiant', isPostRad);
           if (ruFam) dom.rankupOverlay.setAttribute('data-ru-family', ruFam);
@@ -36081,10 +36342,14 @@ function handleWordCompleted(item, opts = {}) {
             : `Chào mừng @${res.username} quay lại!`
         );
         if (isAdmin()) loadAdminCodes();
-        if (authMode === 'login' && isDev() && typeof window.playDevLoginIntro === 'function') {
+        if (authMode === 'login') {
           const dispName = (window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile && window.__moyunBridge.state.userProfile.name)
             || res.display_name || res.username;
-          window.playDevLoginIntro(dispName);
+          if (isDev() && typeof window.playDevLoginIntro === 'function') {
+            window.playDevLoginIntro(dispName);
+          } else if (getRole() === 'admin' && typeof window.playAdminLoginIntro === 'function') {
+            window.playAdminLoginIntro(dispName);
+          }
         }
       }
 
@@ -38222,6 +38487,26 @@ function handleWordCompleted(item, opts = {}) {
               const val = rankSelect ? rankSelect.value : '';
               window.__moyunBridge.previewRankUp(val);
             }
+          });
+        }
+
+        const btnTestDevIntro = document.getElementById('btn-dev-test-dev-intro');
+        if (btnTestDevIntro) {
+          btnTestDevIntro.addEventListener('click', () => {
+            const dispName = (window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile && window.__moyunBridge.state.userProfile.name)
+              || (window.MoyunAccount && window.MoyunAccount.getUsername && window.MoyunAccount.getUsername())
+              || 'Developer';
+            if (typeof window.playDevLoginIntro === 'function') window.playDevLoginIntro(dispName);
+          });
+        }
+
+        const btnTestAdminIntro = document.getElementById('btn-dev-test-admin-intro');
+        if (btnTestAdminIntro) {
+          btnTestAdminIntro.addEventListener('click', () => {
+            const dispName = (window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile && window.__moyunBridge.state.userProfile.name)
+              || (window.MoyunAccount && window.MoyunAccount.getUsername && window.MoyunAccount.getUsername())
+              || 'Admin';
+            if (typeof window.playAdminLoginIntro === 'function') window.playAdminLoginIntro(dispName);
           });
         }
 
@@ -43131,12 +43416,22 @@ function handleWordCompleted(item, opts = {}) {
   </script>
 
 
-  <!-- V67: EXCLUSIVE DEVELOPER LOGIN CINEMATIC INTRO -->
+  <!-- V67/V70: EXCLUSIVE DEVELOPER LOGIN CINEMATIC INTRO -->
   <div id="dev-login-intro" class="dev-login-intro" aria-hidden="true">
     <canvas id="dev-intro-canvas" class="dev-intro-canvas"></canvas>
     <div class="dev-intro-text-stage">
       <p id="dev-intro-zh" class="dev-intro-zh"></p>
       <p id="dev-intro-en" class="dev-intro-en"></p>
+    </div>
+  </div>
+
+  <!-- V70: EXCLUSIVE ADMIN LOGIN CINEMATIC INTRO (SƠN LAM · 御 SEAL · BLUE PLUM) -->
+  <div id="admin-login-intro" class="admin-login-intro" aria-hidden="true">
+    <canvas id="admin-intro-canvas" class="admin-intro-canvas"></canvas>
+    <div class="admin-intro-text-stage">
+      <div class="admin-intro-seal-emblem" aria-hidden="true">御</div>
+      <p id="admin-intro-zh" class="admin-intro-zh"></p>
+      <p id="admin-intro-en" class="admin-intro-en"></p>
     </div>
   </div>
 
@@ -43191,6 +43486,19 @@ function handleWordCompleted(item, opts = {}) {
         return branches;
       }
 
+      function fitIntroSingleLine(el, maxPx, minPx) {
+        if (!el) return;
+        const maxW = Math.max(220, (window.innerWidth || 800) - 36);
+        let size = Math.max(minPx, Math.min(maxPx, Math.round(maxW * 0.062)));
+        el.style.fontSize = size + 'px';
+        let guard = 0;
+        while (el.scrollWidth > maxW && size > minPx && guard < 40) {
+          size = Math.max(minPx, Math.floor(size * Math.min(0.94, maxW / el.scrollWidth)));
+          el.style.fontSize = size + 'px';
+          guard++;
+        }
+      }
+
       window.playDevLoginIntro = function playDevLoginIntro(displayName) {
         const overlay = document.getElementById('dev-login-intro');
         const canvas = document.getElementById('dev-intro-canvas');
@@ -43210,24 +43518,30 @@ function handleWordCompleted(item, opts = {}) {
         zhEl.textContent = `欢迎回来，开发者 "${safeName}"`;
         enEl.textContent = `Welcome back, Developer "${safeName}"`;
 
-        // Phase 0: Sudden subtle UI shake, then dim into deep obsidian-indigo
-        document.body.classList.remove('dev-intro-shake');
+        // Phase 0: Subtle UI shake, then dim into deep obsidian-indigo
+        document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
         void document.body.offsetWidth;
         document.body.classList.add('dev-intro-shake');
 
-        overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text');
+        overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-flash');
         overlay.setAttribute('aria-hidden', 'false');
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // Auto-shrink Chinese line so it strictly stays on 1 single line across PC & Mobile
+        fitIntroSingleLine(zhEl, 50, 15);
+
         const W = window.innerWidth;
         const H = window.innerHeight;
+        const isMob = W < 768;
+        const isLdm = document.body.classList.contains('ldm-mode');
+        const dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         const ctx = canvas.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const branches = buildTechBranches(W, H);
-        const sparks = Array.from({ length: 36 }, (_, i) => ({
+        const sparkCount = isMob ? 20 : 34;
+        const sparks = Array.from({ length: sparkCount }, (_, i) => ({
           x: ((i * 73) % 100) / 100 * W,
           y: ((i * 41) % 100) / 100 * H,
           r: 1.0 + (i % 3) * 0.7,
@@ -43236,21 +43550,17 @@ function handleWordCompleted(item, opts = {}) {
           phase: i * 0.7,
         }));
 
-        // Ancient Han Seal Glyphs orbiting the celestial tech ring
         const runes = ['墨', '韵', '练', '字', '枢', '机', '星', '轨'];
 
-        // Explosive burst particles (triggered right after dying-bulb flicker)
-        const burstSparks = Array.from({ length: 52 }, (_, i) => {
-          const ang = (i / 52) * Math.PI * 2 + (i % 5) * 0.06;
-          const speed = 170 + (i % 7) * 78;
-          return {
-            ang,
-            speed,
-            size: 1.5 + (i % 4) * 1.1,
-            isIndigo: i % 3 === 0,
-            isInk: i % 5 === 0,
-          };
-        });
+        // Explosive ink-splatter & shockwave droplets radiating outward on detonation
+        const inkBlobCount = isMob ? 26 : 44;
+        const inkBlobs = Array.from({ length: inkBlobCount }, (_, i) => ({
+          ang: (i / inkBlobCount) * Math.PI * 2 + (i % 5) * 0.09,
+          distMul: 0.45 + (i % 7) * 0.14,
+          rad: 6 + (i % 6) * 6.5,
+          isLight: i % 4 === 0,
+          isIndigo: i % 3 === 0,
+        }));
 
         const startAt = performance.now();
         let dissolving = false;
@@ -43269,17 +43579,30 @@ function handleWordCompleted(item, opts = {}) {
           if (dissolving) return;
           dissolving = true;
           dissolveStartAt = performance.now();
-          overlay.classList.add('dissolving');
+          overlay.classList.remove('blackout-flash');
+          overlay.classList.add('blast-shake');
+          document.body.classList.add('dev-blast-app-shake');
+          devIntroTimers.push(setTimeout(() => {
+            overlay.classList.add('dissolving');
+          }, 160));
           devIntroTimers.push(setTimeout(() => {
             clearIntroTimers();
-            overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text');
+            overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-flash');
             overlay.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('dev-intro-shake');
-          }, 1300));
+            document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
+          }, 1480));
+        };
+
+        const triggerBlackoutThenBlast = () => {
+          if (dissolving) return;
+          overlay.classList.add('blackout-flash');
+          devIntroTimers.push(setTimeout(() => {
+            beginDissolve();
+          }, 210));
         };
 
         const onClickSkip = () => {
-          if (performance.now() - startAt > 2200) beginDissolve();
+          if (performance.now() - startAt > 2200) triggerBlackoutThenBlast();
         };
         overlay.addEventListener('click', onClickSkip, { once: true });
 
@@ -43300,15 +43623,15 @@ function handleWordCompleted(item, opts = {}) {
           overlay.classList.add('show-en');
         }, 2350));
 
-        // Phase 3: Dying-bulb flicker & celestial tech-ring surge (3.95s -> 5.30s)
+        // Phase 3: Dying-bulb flicker (3.95s -> 5.28s)
         devIntroTimers.push(setTimeout(() => {
           overlay.classList.add('flicker-text');
         }, 3950));
 
-        // Phase 4: Explosive shockwave + center ink bloom + ghost fade & motion blur exit (5.35s -> 6.65s)
+        // Phase 4: Pitch-black flash (210ms) -> Ink-wash shockwave blast + strong shake + ghost fade
         devIntroTimers.push(setTimeout(() => {
-          beginDissolve();
-        }, 5350));
+          triggerBlackoutThenBlast();
+        }, 5300));
 
         const render = (now) => {
           const t = (now - startAt) / 1000;
@@ -43318,28 +43641,26 @@ function handleWordCompleted(item, opts = {}) {
           const cy = H * 0.5;
           const baseR = Math.min(W, H) * 0.27;
 
-          // Soft ambient indigo mist pulse behind text (surges during flicker phase 3.95s-5.35s)
-          const charge = t > 3.95 && !dissolving ? Math.min(1, (t - 3.95) / 1.35) : 0;
-          const mistA = easeOutCubic(t / 1.4) * (0.26 + charge * 0.24);
+          // Soft ambient indigo mist pulse behind text
+          const mistA = easeOutCubic(t / 1.4) * 0.28;
           const mg = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(W, H) * 0.58);
           mg.addColorStop(0, `rgba(91, 95, 199, ${mistA.toFixed(3)})`);
-          mg.addColorStop(0.55, `rgba(124, 128, 232, ${(mistA * 0.38).toFixed(3)})`);
+          mg.addColorStop(0.55, `rgba(124, 128, 232, ${(mistA * 0.36).toFixed(3)})`);
           mg.addColorStop(1, 'rgba(91, 95, 199, 0)');
           ctx.fillStyle = mg;
           ctx.fillRect(0, 0, W, H);
 
-          // Ancient Chinese Celestial Bagua-Tech Ring (rotating behind text)
+          // Ancient Chinese Celestial Bagua-Tech Ring (STEADY calm rotation speed)
           const ringP = easeOutCubic((t - 0.55) / 1.5);
           if (ringP > 0.01) {
-            const ringScale = 0.88 + ringP * 0.12 - charge * 0.08 + (dissolving ? easeOutExpo((now - dissolveStartAt) / 1000) * 0.55 : 0);
-            const ringAlpha = ringP * (dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 700) : 0.42 + charge * 0.34);
+            const ringScale = 0.90 + ringP * 0.10;
+            const ringAlpha = ringP * (dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 550) : 0.44);
             ctx.save();
             ctx.translate(cx, cy);
             ctx.scale(ringScale, ringScale);
 
-            // Outer tech-dashed ring
             ctx.save();
-            ctx.rotate(t * (0.14 + charge * 0.45));
+            ctx.rotate(t * 0.12);
             ctx.strokeStyle = `rgba(159, 163, 255, ${(ringAlpha * 0.85).toFixed(3)})`;
             ctx.lineWidth = 1.2;
             ctx.setLineDash([12, 10, 3, 10]);
@@ -43347,18 +43668,14 @@ function handleWordCompleted(item, opts = {}) {
             ctx.arc(0, 0, baseR * 1.16, 0, Math.PI * 2);
             ctx.stroke();
 
-            // 8 ancient compass ticks + orbiting Han glyphs
             ctx.setLineDash([]);
-            ctx.font = '500 13px "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.font = '500 13px "Be Vietnam Pro", "PingFang SC", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             for (let k = 0; k < 8; k++) {
               const a = (k / 8) * Math.PI * 2;
-              const rx = Math.cos(a) * baseR * 1.28;
-              const ry = Math.sin(a) * baseR * 1.28;
-              ctx.fillStyle = `rgba(224, 226, 255, ${(ringAlpha * 0.72).toFixed(3)})`;
-              ctx.fillText(runes[k], rx, ry);
-
+              ctx.fillStyle = `rgba(224, 226, 255, ${(ringAlpha * 0.74).toFixed(3)})`;
+              ctx.fillText(runes[k], Math.cos(a) * baseR * 1.28, Math.sin(a) * baseR * 1.28);
               ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.55).toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(Math.cos(a) * baseR * 1.07, Math.sin(a) * baseR * 1.07);
@@ -43367,23 +43684,20 @@ function handleWordCompleted(item, opts = {}) {
             }
             ctx.restore();
 
-            // Inner counter-rotating Bagua octagon + fine circle
             ctx.save();
-            ctx.rotate(-t * (0.18 + charge * 0.55));
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.45).toFixed(3)})`;
+            ctx.rotate(-t * 0.14);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.44).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             for (let k = 0; k < 8; k++) {
               const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
               const ox = Math.cos(a) * baseR * 0.94;
               const oy = Math.sin(a) * baseR * 0.94;
-              if (k === 0) ctx.moveTo(ox, oy);
-              else ctx.lineTo(ox, oy);
+              if (k === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
             }
             ctx.closePath();
             ctx.stroke();
             ctx.restore();
-
             ctx.restore();
           }
 
@@ -43392,7 +43706,7 @@ function handleWordCompleted(item, opts = {}) {
             const sp = sparks[i];
             const px = (sp.x + sp.vx * t + W * 2) % W;
             const py = (sp.y + sp.vy * t + H * 2) % H;
-            const a = 0.22 + 0.35 * Math.sin(t * 2.4 + sp.phase);
+            const a = 0.22 + 0.34 * Math.sin(t * 2.4 + sp.phase);
             ctx.fillStyle = i % 3 === 0 ? `rgba(143, 147, 245, ${a.toFixed(3)})` : `rgba(255, 255, 255, ${a.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(px, py, sp.r, 0, Math.PI * 2);
@@ -43403,6 +43717,7 @@ function handleWordCompleted(item, opts = {}) {
           ctx.save();
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
+          if (!isLdm && !isMob) { ctx.shadowColor = 'rgba(133, 137, 242, 0.72)'; ctx.shadowBlur = 10; }
           for (let b = 0; b < branches.length; b++) {
             const br = branches[b];
             const p = easeOutCubic((t - br.delay) / br.dur);
@@ -43427,75 +43742,69 @@ function handleWordCompleted(item, opts = {}) {
                 break;
               }
             }
-
-            ctx.shadowColor = 'rgba(133, 137, 242, 0.78)';
-            ctx.shadowBlur = 10 + charge * 8;
             ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 + 0.38 * p).toFixed(3)})`;
             ctx.lineWidth = br.width;
             ctx.stroke();
 
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.arc(tip[0], tip[1], br.width * (1.45 + charge * 0.45), 0, Math.PI * 2);
+            ctx.arc(tip[0], tip[1], br.width * 1.45, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
 
-          // Phase 4: Explosive Shockwave + Ink Wash Bloom + 52 Radial Sparks during dissolve
+          // Phase 4: EXPLOSIVE INK-WASH SHOCKWAVE BLAST
           if (dissolving) {
             const dt = (now - dissolveStartAt) / 1000;
-            const bp = easeOutExpo(dt / 1.05);
-            const maxR = Math.hypot(W, H) * 0.68;
-            const r = Math.max(16, bp * maxR);
+            const bp = easeOutExpo(dt / 1.15);
+            const maxR = Math.hypot(W, H) * 0.72;
+            const r = Math.max(20, bp * maxR);
 
-            // Expanding organic ink + indigo shockwave fill
-            const inkG = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
-            inkG.addColorStop(0, `rgba(247, 244, 236, ${(0.68 * bp).toFixed(3)})`);
-            inkG.addColorStop(0.52, `rgba(91, 95, 199, ${(0.46 * (1 - bp * 0.38)).toFixed(3)})`);
-            inkG.addColorStop(0.84, `rgba(14, 15, 34, ${(0.52 * (1 - bp * 0.45)).toFixed(3)})`);
-            inkG.addColorStop(1, 'rgba(14, 15, 34, 0)');
+            const inkG = ctx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r);
+            inkG.addColorStop(0, `rgba(247, 244, 236, ${(0.76 * bp).toFixed(3)})`);
+            inkG.addColorStop(0.42, `rgba(91, 95, 199, ${(0.42 * (1 - bp * 0.35)).toFixed(3)})`);
+            inkG.addColorStop(0.76, `rgba(10, 11, 24, ${(0.88 * (1 - bp * 0.42)).toFixed(3)})`);
+            inkG.addColorStop(0.92, `rgba(4, 4, 10, ${(0.65 * (1 - bp * 0.5)).toFixed(3)})`);
+            inkG.addColorStop(1, 'rgba(4, 4, 10, 0)');
             ctx.fillStyle = inkG;
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.fill();
 
-            // Crisp twin shockwave rings (white + indigo)
+            const blobA = Math.max(0, 1 - dt / 1.1);
+            if (blobA > 0.01) {
+              for (let i = 0; i < inkBlobs.length; i++) {
+                const ib = inkBlobs[i];
+                const dist = r * ib.distMul;
+                const bx = cx + Math.cos(ib.ang) * dist;
+                const by = cy + Math.sin(ib.ang) * dist;
+                const br = ib.rad * (0.65 + bp * 1.35);
+                ctx.fillStyle = ib.isLight
+                  ? `rgba(235, 237, 255, ${(blobA * 0.78).toFixed(3)})`
+                  : ib.isIndigo
+                  ? `rgba(91, 95, 199, ${(blobA * 0.74).toFixed(3)})`
+                  : `rgba(8, 9, 18, ${(blobA * 0.85).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
             const waveA = Math.max(0, 1 - dt / 0.85);
             if (waveA > 0.01) {
               ctx.save();
-              ctx.strokeStyle = `rgba(255, 255, 255, ${(waveA * 0.9).toFixed(3)})`;
-              ctx.lineWidth = 3 * waveA + 0.8;
-              ctx.shadowColor = '#8f93f5';
-              ctx.shadowBlur = 18;
+              ctx.strokeStyle = `rgba(220, 224, 255, ${(waveA * 0.88).toFixed(3)})`;
+              ctx.lineWidth = 4.2 * waveA + 1;
               ctx.beginPath();
-              ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+              ctx.arc(cx, cy, r * 0.88, 0, Math.PI * 2);
               ctx.stroke();
 
-              ctx.strokeStyle = `rgba(143, 147, 245, ${(waveA * 0.72).toFixed(3)})`;
-              ctx.lineWidth = 1.6;
+              ctx.strokeStyle = `rgba(8, 9, 20, ${(waveA * 0.85).toFixed(3)})`;
+              ctx.lineWidth = 9 * waveA;
               ctx.beginPath();
-              ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2);
+              ctx.arc(cx, cy, r * 0.82, 0, Math.PI * 2);
               ctx.stroke();
               ctx.restore();
-            }
-
-            // High-speed radial spark & ink droplets
-            const spAlpha = Math.max(0, 1 - dt / 1.0);
-            if (spAlpha > 0.01) {
-              for (let i = 0; i < burstSparks.length; i++) {
-                const bs = burstSparks[i];
-                const dist = easeOutCubic(dt / 0.95) * bs.speed * 1.45;
-                const sx = cx + Math.cos(bs.ang) * dist;
-                const sy = cy + Math.sin(bs.ang) * dist;
-                ctx.fillStyle = bs.isInk
-                  ? `rgba(18, 20, 44, ${(spAlpha * 0.88).toFixed(3)})`
-                  : bs.isIndigo
-                  ? `rgba(143, 147, 245, ${(spAlpha * 0.95).toFixed(3)})`
-                  : `rgba(255, 255, 255, ${(spAlpha * 0.96).toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(sx, sy, bs.size * (0.5 + 0.5 * spAlpha), 0, Math.PI * 2);
-                ctx.fill();
-              }
             }
           }
 
@@ -43503,6 +43812,218 @@ function handleWordCompleted(item, opts = {}) {
         };
 
         devIntroRaf = requestAnimationFrame(render);
+      };
+
+      // ============================================================
+      // V71: EXCLUSIVE ADMIN LOGIN CINEMATIC INTRO (~7.4s)
+      // Serene Sơn Lam Mist + Imperial 御 Seal Ripples + Gentle Falling Snowflakes
+      // ============================================================
+      let adminIntroRaf = null;
+      let adminIntroTimers = [];
+
+      function clearAdminIntroTimers() {
+        adminIntroTimers.forEach((id) => clearTimeout(id));
+        adminIntroTimers = [];
+        if (adminIntroRaf) {
+          cancelAnimationFrame(adminIntroRaf);
+          adminIntroRaf = null;
+        }
+      }
+
+      window.playAdminLoginIntro = function playAdminLoginIntro(displayName) {
+        const overlay = document.getElementById('admin-login-intro');
+        const canvas = document.getElementById('admin-intro-canvas');
+        const zhEl = document.getElementById('admin-intro-zh');
+        const enEl = document.getElementById('admin-intro-en');
+        if (!overlay || !canvas || !zhEl || !enEl) return;
+
+        clearAdminIntroTimers();
+
+        const profModal = document.getElementById('profile-modal');
+        if (profModal) {
+          profModal.classList.remove('open');
+          profModal.setAttribute('aria-hidden', 'true');
+        }
+
+        const safeName = String(displayName || 'Admin').trim();
+        zhEl.textContent = `欢迎回来，管理员 "${safeName}"`;
+        enEl.textContent = `Welcome back, Admin "${safeName}"`;
+
+        overlay.classList.remove('open', 'dissolving', 'show-seal', 'show-zh', 'show-en', 'seal-impact');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        // Auto-shrink Chinese line so it strictly stays on 1 single line across PC & Mobile
+        fitIntroSingleLine(zhEl, 48, 15);
+
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const isMob = W < 768;
+        const dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Gentle falling snowflakes (crisp 6-arm crystals + soft snow motes, zero gust/wind)
+        const flakeCount = isMob ? 16 : 26;
+        const flakes = Array.from({ length: flakeCount }, (_, i) => ({
+          x: ((i * 61 + 17) % 100) / 100 * W,
+          y: ((i * 37 + 9) % 100) / 100 * H,
+          r: i % 3 === 0 ? 4.8 + (i % 4) * 1.4 : 1.6 + (i % 3) * 0.9,
+          vy: 14 + (i % 5) * 5.5,
+          swayAmp: 10 + (i % 4) * 6,
+          swayFreq: 0.55 + (i % 4) * 0.2,
+          phase: i * 1.13,
+          rot: i * 0.6,
+          vrot: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.14),
+          alpha: 0.34 + (i % 4) * 0.13,
+          isCrystal: i % 3 === 0,
+        }));
+
+        const startAt = performance.now();
+        let sealSlamAt = 0;
+        let dissolving = false;
+        let dissolveStartAt = 0;
+
+        const easeOutCubic = (x) => {
+          const c = Math.max(0, Math.min(1, x));
+          return 1 - Math.pow(1 - c, 3);
+        };
+
+        const drawSnowCrystal = (x, y, rad, rot, alpha) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.strokeStyle = `rgba(228, 244, 255, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.05;
+          ctx.lineCap = 'round';
+          for (let a = 0; a < 3; a++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(-rad, 0);
+            ctx.lineTo(rad, 0);
+            ctx.stroke();
+          }
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+
+        const beginDissolve = () => {
+          if (dissolving) return;
+          dissolving = true;
+          dissolveStartAt = performance.now();
+          overlay.classList.add('dissolving');
+          adminIntroTimers.push(setTimeout(() => {
+            clearAdminIntroTimers();
+            overlay.classList.remove('open', 'dissolving', 'show-seal', 'show-zh', 'show-en', 'seal-impact');
+            overlay.setAttribute('aria-hidden', 'true');
+          }, 1260));
+        };
+
+        const onClickSkip = () => {
+          if (performance.now() - startAt > 2000) beginDissolve();
+        };
+        overlay.addEventListener('click', onClickSkip, { once: true });
+
+        adminIntroTimers.push(setTimeout(() => overlay.classList.add('open'), 60));
+
+        // Phase 2: 御 Seal slams down with Sơn Lam water-ink ripples
+        adminIntroTimers.push(setTimeout(() => {
+          sealSlamAt = performance.now();
+          overlay.classList.add('show-seal', 'seal-impact');
+        }, 1050));
+
+        adminIntroTimers.push(setTimeout(() => {
+          overlay.classList.remove('seal-impact');
+        }, 1450));
+
+        // Phase 3: Ghost fade up Chinese, then English subtitle
+        adminIntroTimers.push(setTimeout(() => overlay.classList.add('show-zh'), 1950));
+        adminIntroTimers.push(setTimeout(() => overlay.classList.add('show-en'), 2950));
+
+        // Phase 4: Longer serene hold, then gentle Sơn Lam mist dissolve (~6.15s -> 7.4s)
+        adminIntroTimers.push(setTimeout(() => beginDissolve(), 6150));
+
+        const render = (now) => {
+          const t = (now - startAt) / 1000;
+          ctx.clearRect(0, 0, W, H);
+
+          const cx = W * 0.5;
+          const cy = H * 0.45;
+
+          // Soft ambient Sơn Lam moonlight glow behind emblem & text
+          const glowA = easeOutCubic(t / 1.5) * 0.24;
+          const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.min(W, H) * 0.52);
+          glow.addColorStop(0, `rgba(158, 197, 227, ${glowA.toFixed(3)})`);
+          glow.addColorStop(0.55, `rgba(92, 141, 182, ${(glowA * 0.35).toFixed(3)})`);
+          glow.addColorStop(1, 'rgba(27, 48, 69, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          // Layered Sơn Lam mountain-mist silhouettes at bottom
+          ctx.fillStyle = 'rgba(130, 178, 214, 0.11)';
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          const step = isMob ? 56 : 40;
+          for (let x = 0; x <= W + step; x += step) {
+            ctx.lineTo(x, H * 0.79 + Math.sin(x * 0.004 + t * 0.22) * 26 + Math.cos(x * 0.0025 - t * 0.16) * 14);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Water-ink ripple rings expanding from 御 seal slam
+          if (sealSlamAt > 0) {
+            const st = (now - sealSlamAt) / 1000;
+            for (let k = 0; k < 3; k++) {
+              const rp = Math.max(0, (st - k * 0.22) / 1.8);
+              if (rp > 0 && rp < 1) {
+                const rad = 36 + easeOutCubic(rp) * Math.min(W, H) * 0.56;
+                const a = (1 - rp) * (k === 0 ? 0.56 : 0.32);
+                ctx.strokeStyle = k === 0 ? `rgba(220, 240, 255, ${a.toFixed(3)})` : `rgba(130, 184, 224, ${a.toFixed(3)})`;
+                ctx.lineWidth = k === 0 ? 2.4 : 1.4;
+                ctx.beginPath();
+                ctx.arc(cx, cy - 34, rad, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Gentle falling snowflakes (calm steady snowfall, no gust/wind)
+          for (let i = 0; i < flakes.length; i++) {
+            const fl = flakes[i];
+            const fy = (fl.y + fl.vy * t) % (H + 24) - 12;
+            const fx = fl.x + Math.sin(t * fl.swayFreq + fl.phase) * fl.swayAmp;
+            const tw = 0.72 + 0.28 * Math.sin(t * 1.8 + fl.phase);
+            if (fl.isCrystal) {
+              drawSnowCrystal(fx, fy, fl.r, fl.rot + fl.vrot * t, fl.alpha * tw);
+            } else {
+              ctx.fillStyle = `rgba(232, 246, 255, ${(fl.alpha * tw).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(fx, fy, fl.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Calm icy-mist veil during exit dissolve
+          if (dissolving) {
+            const dt = (now - dissolveStartAt) / 1000;
+            const ep = easeOutCubic(dt / 1.1);
+            const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.hypot(W, H) * 0.65 * ep + 20);
+            g.addColorStop(0, `rgba(232, 242, 250, ${(0.52 * ep).toFixed(3)})`);
+            g.addColorStop(0.6, `rgba(92, 141, 182, ${(0.28 * (1 - ep * 0.4)).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(20, 38, 56, 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          adminIntroRaf = requestAnimationFrame(render);
+        };
+
+        adminIntroRaf = requestAnimationFrame(render);
       };
     })();
   </script>
