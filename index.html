@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="墨韵练字" />
   <meta name="application-name" content="墨韵练字" />
   <meta name="theme-color" id="meta-theme-color" content="#f6f0de" />
-  <title>墨韵练字 · Học Từ Vựng HSK 3.0 Qua Bài Hát & Văn Bản</title>
+  <title>墨韵练字</title>
   <meta name="description" content="Hệ thống học viết từ vựng tiếng Trung HSK 3.0 (Cấp 1–3) qua bài hát & văn bản phong cách thủy mặc giấy tuyên, tích hợp kho từ & ví dụ chuẩn HSK 3.0, viết tay giữ nét thật, Playlist MP3 và SoundCloud/YouTube." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ec'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%232c2620' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Crect x='9' y='9' width='46' height='46' rx='7' fill='none' stroke='%232c2620' stroke-opacity='0.14' stroke-width='1'/%3E%3Ctext x='30' y='44' text-anchor='middle' font-family='KaiTi,STKaiti,serif' font-size='36' font-weight='700' fill='%2324201c'%3E%E5%A2%A8%3C/text%3E%3Crect x='42' y='41' width='13' height='13' rx='2.4' fill='%23a83228'/%3E%3Ctext x='48.5' y='51' text-anchor='middle' font-family='serif' font-size='9' font-weight='700' fill='%23fbf6ec'%3E%E9%9F%B5%3C/text%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
@@ -15962,6 +15962,293 @@
     }
     .fg-choice-btn.active strong { color: #3f4396; }
 
+
+    /* V57: LOCKED FALLING GAME MODE PILLS & WOW-FACTOR DEV OF 墨韵练字 FRAME */
+    .fg-seg.fg-seg-locked {
+      opacity: 0.64;
+      pointer-events: none;
+    }
+    .fg-seg.fg-seg-locked .fg-seg-btn {
+      cursor: not-allowed;
+    }
+
+    .dev-creator-banner {
+      display: none;
+    }
+    .profile-score-card[data-pframe="dev"] .dev-creator-banner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 5px 14px;
+      margin-bottom: 4px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.92) 0%, rgba(24, 24, 32, 0.96) 50%, rgba(12, 34, 52, 0.92) 100%);
+      border: 1.2px solid rgba(125, 211, 252, 0.65);
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.30),
+        inset 0 0 10px rgba(125, 211, 252, 0.16);
+      overflow: hidden;
+      user-select: none;
+    }
+    .profile-score-card[data-pframe="dev"] .dev-creator-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 48%, transparent 74%);
+      transform: translateX(-130%);
+      animation: devBannerSheen 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes devBannerSheen {
+      0%, 55% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+    .dev-creator-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8, 0 0 14px #7dd3fc;
+      flex-shrink: 0;
+      animation: devDotPulse 2s ease-in-out infinite;
+    }
+    @keyframes devDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .dev-creator-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #bae6fd;
+      text-transform: uppercase;
+    }
+    .dev-creator-zh {
+      font-family: var(--font-calligraphy);
+      font-size: 1.24rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 50%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
+    }
+    .dev-creator-ver {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #e0f2fe;
+    }
+
+    /* Elevated Obsidian-Cyan Holographic Glow on DEV Card */
+    .profile-score-card[data-pframe="dev"] {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 56%),
+        radial-gradient(circle at 85% 95%, rgba(253, 224, 71, 0.10) 0%, transparent 50%),
+        linear-gradient(155deg, #07080d 0%, #111420 52%, #08090f 100%) !important;
+      border: 1.8px solid rgba(125, 211, 252, 0.62) !important;
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.28),
+        0 14px 36px rgba(4, 10, 22, 0.62),
+        0 0 28px rgba(56, 189, 248, 0.20),
+        inset 0 0 28px rgba(56, 189, 248, 0.08) !important;
+    }
+    body.ldm-mode .profile-score-card[data-pframe="dev"] .dev-creator-banner::after,
+    body.ldm-mode .dev-creator-dot {
+      animation: none !important;
+    }
+
+
+    /* V58/V59: IMPERIAL ADM OF 墨韵练字 UPGRADE (DEV uses standard overflow inset like Sovereign) */
+
+    .adm-creator-banner {
+      display: none;
+    }
+    .profile-score-card[data-pframe="admin"] .adm-creator-banner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 5px 15px;
+      margin-bottom: 4px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(64, 14, 12, 0.94) 0%, rgba(112, 22, 18, 0.96) 50%, rgba(56, 12, 10, 0.94) 100%);
+      border: 1.3px solid rgba(227, 178, 76, 0.78);
+      box-shadow:
+        0 0 18px rgba(227, 178, 76, 0.32),
+        inset 0 0 10px rgba(255, 224, 130, 0.2);
+      overflow: hidden;
+      user-select: none;
+    }
+    .profile-score-card[data-pframe="admin"] .adm-creator-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 238, 178, 0.38) 48%, transparent 74%);
+      transform: translateX(-130%);
+      animation: devBannerSheen 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .adm-creator-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffd67a;
+      box-shadow: 0 0 8px #ffd67a, 0 0 14px #f59e0b;
+      flex-shrink: 0;
+      animation: devDotPulse 2s ease-in-out infinite;
+    }
+    .adm-creator-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+    .adm-creator-zh {
+      font-family: var(--font-calligraphy);
+      font-size: 1.24rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fffdf5 0%, #fde68a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+    }
+    .profile-score-card[data-pframe="admin"] {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(227, 178, 76, 0.20) 0%, transparent 56%),
+        radial-gradient(circle at 85% 95%, rgba(212, 56, 44, 0.22) 0%, transparent 52%),
+        linear-gradient(145deg, #240a09 0%, #4a1412 52%, #1d0807 100%) !important;
+      border: 1.8px solid rgba(227, 178, 76, 0.78) !important;
+      box-shadow:
+        0 0 0 1px rgba(227, 178, 76, 0.30),
+        0 14px 36px rgba(84, 12, 10, 0.56),
+        0 0 26px rgba(227, 178, 76, 0.22),
+        inset 0 0 26px rgba(255, 214, 122, 0.08) !important;
+    }
+    body.ldm-mode .profile-score-card[data-pframe="admin"] .adm-creator-banner::after,
+    body.ldm-mode .adm-creator-dot {
+      animation: none !important;
+    }
+
+
+    /* V60: FULL-BOX FREEHAND CANVAS FOR FALLING GAME */
+    .fg-write-prompt-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .fg-write-feedback {
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--jade);
+      min-height: 1em;
+    }
+    .fg-write-feedback.err {
+      color: var(--cinnabar);
+    }
+    .fg-freehand-stage {
+      width: 100%;
+    }
+    .fg-freehand-pad {
+      position: relative;
+      width: 100%;
+      height: 248px;
+      background-color: #fffef9;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 35px,
+          rgba(53, 88, 118, 0.14) 35px,
+          rgba(53, 88, 118, 0.14) 36px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(255, 254, 250, 0.96) 0%, rgba(248, 244, 234, 0.92) 100%);
+      background-position: 0 12px, 0 0;
+      border: 1.6px dashed rgba(45, 38, 30, 0.26);
+      border-radius: 12px;
+      box-shadow: inset 0 2px 12px rgba(40, 31, 20, 0.05);
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .fg-freehand-pad:active {
+      border-color: rgba(45, 38, 30, 0.45);
+    }
+    .fg-freehand-pad.shake {
+      border-color: #cf3d2e;
+      box-shadow: 0 0 0 2.5px rgba(207, 61, 46, 0.22), inset 0 2px 12px rgba(207, 61, 46, 0.08);
+      animation: frameShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .fg-freehand-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    @media (max-width: 640px) {
+      .fg-freehand-pad {
+        height: 210px;
+      }
+    }
+
+
+    /* V62: STARRED FALLING GAME WORD PICKER BAR */
+    .starred-fg-pickbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(244, 245, 252, 0.92);
+      border: 1px dashed #c1c6e8;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.8rem;
+      color: #4b4f7a;
+    }
+    .starred-fg-pick-count strong {
+      color: #5B5FC7;
+      font-variant-numeric: tabular-nums;
+    }
+    .starred-fg-pick-count.is-ready {
+      color: #1c624b;
+      font-weight: 600;
+    }
+    .starred-fg-pick-count.is-ready strong {
+      color: #1c624b;
+    }
+    .starred-fg-pick-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body data-mode="song">
@@ -17203,6 +17490,12 @@
                       <span class="vi-sub">Luyện cả 10 từ</span>
                     </span>
                   </button>
+                  <button type="button" id="btn-rm-falling-game" class="btn btn-secondary falling-cta-btn" title="Chơi Game rơi chữ toàn bộ ải này (full ải)">
+                    <span class="bi-nowrap">
+                      <span class="zh-main">落字</span>
+                      <span class="vi-sub">Game rơi chữ (Full ải)</span>
+                    </span>
+                  </button>
                   <button type="button" id="btn-rm-practice-selected" class="btn btn-secondary hidden">
                     <span id="btn-rm-practice-selected-label" class="bi-nowrap">
                       <span class="zh-main">练习已选</span>
@@ -17341,6 +17634,13 @@
           <div id="music-slot-starred" class="radicals-music-slot"></div>
 
           <!-- Starred Word Cards Grid -->
+          <div id="starred-fg-pickbar" class="starred-fg-pickbar">
+            <span id="starred-fg-pick-count" class="starred-fg-pick-count">Chạm vào thẻ từ để chọn chơi Game rơi chữ (cần chọn &gt; 10 từ · đã chọn <strong>0</strong>)</span>
+            <div class="starred-fg-pick-actions">
+              <button type="button" id="btn-starred-pick-all" class="btn btn-secondary acc-mini-btn">Chọn tất cả</button>
+              <button type="button" id="btn-starred-pick-clear" class="btn btn-secondary acc-mini-btn">Bỏ chọn</button>
+            </div>
+          </div>
           <div id="starred-grid" class="starred-grid" aria-label="Danh sách từ đã gắn sao"></div>
         </section>
         <!-- ============================================================
@@ -18009,9 +18309,11 @@
         <div id="fg-input-deck" class="fg-input-deck fg-input-deck-wide">
           <div id="fg-write-deck" class="fg-write-deck">
             <div class="fg-write-prompt-bar">
-              <span id="fg-write-hint-txt">Viết tự do theo đúng thứ tự nét (không có khuôn mờ)</span>
+              <span id="fg-write-hint-txt">Vẽ tự do trong toàn bộ khung (đúng thứ tự &amp; nét viết)</span>
+              <span id="fg-write-feedback" class="fg-write-feedback"></span>
+              <button type="button" id="btn-fg-clear-char" class="btn btn-secondary acc-mini-btn">Viết lại</button>
             </div>
-            <div id="fg-write-boxes" class="writer-stage"></div>
+            <div id="fg-write-boxes" class="fg-freehand-stage"></div>
           </div>
           <div id="fg-type-row" class="fg-type-row hidden">
             <input type="text" id="fg-type-input" class="text-input" placeholder="Gõ chữ Hán hoặc Pinyin rồi Enter..." autocomplete="off" />
@@ -18291,6 +18593,7 @@
             <div id="profile-score-card" class="profile-score-card" data-pframe="iron">
               <canvas id="profile-frame-canvas" class="profile-frame-canvas" aria-hidden="true"></canvas>
               <div class="profile-score-inner">
+                <div class="dev-creator-banner" aria-label="DEV OF 墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV OF</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADM OF 墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADM OF</span><span class="adm-creator-zh">墨韵练字</span></div>
                 <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
                   <span>社会信用分 · Social Credits</span>
                   <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
@@ -18351,7 +18654,22 @@
             </div>
           </div>
 
-          <div class="modal-section" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+          <div class="modal-section" id="rank-moments-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 class="modal-sec-title bi-inline" style="margin:0;">
+                <span class="zh-main">晋级印记</span>
+                <span class="vi-sub">Tủ khoảnh khắc lên rank</span>
+              </h3>
+              <button type="button" id="btn-admin-reset-moments" class="btn btn-danger acc-mini-btn hidden" title="Chỉ Admin: xóa toàn bộ lịch sử lên rank">Reset (Admin)</button>
+            </div>
+            <div id="rank-moments-list" class="rank-moments-list"></div>
+            <p id="rank-moments-feedback" class="modal-feedback" aria-live="polite" style="margin-top:6px;"></p>
+          </div>
+        </div>
+
+        <!-- TAB 2: TÀI KHOẢN (Login/Register, Cloud Sync, Change PW, Redeem Code for Free, Admin Panel) -->
+        <div id="profile-pane-account" class="profile-pane hidden">
+          <div class="modal-section">
             <h3 class="modal-sec-title">
               <span class="zh-main">雅号昵称</span>
               <span class="vi-sub">Tên hiển thị của bạn</span>
@@ -18373,20 +18691,6 @@
             <p id="profile-feedback" class="modal-feedback" aria-live="polite"></p>
           </div>
 
-          <div class="modal-section" id="rank-moments-section">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <h3 class="modal-sec-title bi-inline" style="margin:0;">
-                <span class="zh-main">晋级印记</span>
-                <span class="vi-sub">Tủ khoảnh khắc lên rank</span>
-              </h3>
-              <button type="button" id="btn-admin-reset-moments" class="btn btn-danger acc-mini-btn hidden" title="Chỉ Admin: xóa toàn bộ lịch sử lên rank">Reset (Admin)</button>
-            </div>
-            <div id="rank-moments-list" class="rank-moments-list"></div>
-          </div>
-        </div>
-
-        <!-- TAB 2: TÀI KHOẢN (Login/Register, Cloud Sync, Change PW, Redeem Code for Free, Admin Panel) -->
-        <div id="profile-pane-account" class="profile-pane hidden">
           <div class="modal-section" id="account-pro-section" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
             <div class="acc-sec-head">
               <h3 class="modal-sec-title" style="margin:0;">
@@ -18487,6 +18791,7 @@
         </button>
       </div>
       <div class="profile-score-inner">
+        <div class="dev-creator-banner" aria-label="DEV OF 墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV OF</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADM OF 墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADM OF</span><span class="adm-creator-zh">墨韵练字</span></div>
         <div id="popout-player-name" class="popout-player-name"></div>
         <div class="profile-rank-hero">
           <div id="popout-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
@@ -24490,6 +24795,9 @@
 
         function save() {
           safeSetJson(STORAGE_KEYS.musicLibrary, state.musicLibrary);
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
         }
 
         function pruneUnpinnedCap() {
@@ -24984,6 +25292,9 @@
 
         function save() {
           safeSetJson(STORAGE_KEYS.favSongs, state.favSongs);
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
         }
 
         function isFavorited(itemOrKey) {
@@ -26374,6 +26685,33 @@
               if (!st) return;
               const numStr = String(state.roadmapStageIdx + 1).padStart(2, '0');
               launchPracticeFromRoadmap(st.words, `HSK ${state.roadmapLevel} · 第 ${numStr} 关`, state.roadmapStageIdx);
+            });
+          }
+
+          const btnRmFallingGame = document.getElementById('btn-rm-falling-game');
+          if (btnRmFallingGame) {
+            btnRmFallingGame.addEventListener('click', () => {
+              if (state.roadmapLevel >= 2 && window.MoyunAccount && !window.MoyunAccount.isProOrAdmin()) {
+                window.MoyunAccount.openUpgradeModal(`Game rơi chữ Lộ trình HSK ${state.roadmapLevel}`);
+                return;
+              }
+              const stages = getStagesForLevel(state.roadmapLevel);
+              const st = stages[state.roadmapStageIdx];
+              if (!st || !Array.isArray(st.words) || st.words.length === 0) return;
+              const numStr = String(state.roadmapStageIdx + 1).padStart(2, '0');
+              // Always play the FULL stage (no partial word selection in Roadmap Falling Game)
+              const fullWords = st.words.map((w) => ({
+                word: w.word,
+                pinyin: w.pinyin || getFallbackPinyin(w.word),
+                vi: w.vi || '',
+              }));
+              if (window.MoyunV51 && window.MoyunV51.openFallingGame) {
+                window.MoyunV51.openFallingGame(fullWords, {
+                  source: 'roadmap',
+                  sourceLabel: `Lộ trình · HSK ${state.roadmapLevel} · Ải ${numStr} (Full ${fullWords.length} từ)`,
+                  minWords: 1,
+                });
+              }
             });
           }
 
@@ -29120,6 +29458,9 @@
           try {
             localStorage.setItem(STORAGE_KEYS.starredWords, JSON.stringify(starredList));
           } catch (_) {}
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
         }
 
         function persistAutoStar() {
@@ -29484,8 +29825,17 @@
           }
         }
 
+        function reload() {
+          load();
+          lastRenderKey = '';
+          if (state.mode === 'starred') {
+            render();
+          }
+        }
+
         return {
           init,
+          reload,
           onEnterMode,
           render,
           isStarred: isStarredImpl,
@@ -32066,6 +32416,7 @@
         const writer = state.activeWriters[cIndex];
         const boxEl = state.activeBoxEls[cIndex];
         const handLayer = state.activeHandLayers[cIndex]; // null in Stage 1; active in Stage 2 & 3
+        const ch = Array.from(item.word || '')[cIndex] || '';
         if (!writer) return;
 
         const isDualLayer = state.stage >= 2 && Boolean(handLayer);
@@ -34170,11 +34521,14 @@ function handleWordCompleted(item, opts = {}) {
           practiceMap: state.practiceMap || {},
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
           starredWords: safeGetJson(STORAGE_KEYS.starredWords, []),
+          favSongs: safeGetJson(STORAGE_KEYS.favSongs, []),
+          musicLibrary: safeGetJson(STORAGE_KEYS.musicLibrary, []),
           adminCloudTracks: safeGetJson('moyun_admin_cloud_mp3_v1', []),
           rankMoments: safeGetJson('moyun_rank_moments_v1', []),
         }),
         getAudioElement: () => dom.songAudio,
         setMode: (m) => setMode(m, false),
+        awardCredits: (delta) => UserProfile.awardCredits && UserProfile.awardCredits(delta),
         syncNameLockUi: () => UserProfile.syncNameLockUi && UserProfile.syncNameLockUi(),
         setLocalLastNameChange: (iso) => UserProfile.setLocalLastNameChange && UserProfile.setLocalLastNameChange(iso),
         setSocialCreditsSilent: (nextSc) => {
@@ -34299,7 +34653,7 @@ function handleWordCompleted(item, opts = {}) {
               try { RadicalsEngine.load(); } catch (_) {}
             }
           }
-          // 4. Merge starredWords
+          // 4. Merge starredWords (sync wrongCount / reviewCount & reload in-memory StarredEngine)
           if (Array.isArray(snap.starredWords) && snap.starredWords.length > 0) {
             const localStar = safeGetJson(STORAGE_KEYS.starredWords, []);
             const map = new Map();
@@ -34313,13 +34667,63 @@ function handleWordCompleted(item, opts = {}) {
                 map.set(k, it);
               } else {
                 const cur = map.get(k);
-                cur.mistakes = Math.max(Number(cur.mistakes) || 0, Number(it.mistakes) || 0);
-                cur.passes = Math.max(Number(cur.passes) || 0, Number(it.passes) || 0);
+                cur.wrongCount = Math.max(Number(cur.wrongCount) || 0, Number(it.wrongCount) || 0);
+                cur.reviewCount = Math.max(Number(cur.reviewCount) || 0, Number(it.reviewCount) || 0);
+                if (!cur.pinyin && it.pinyin) cur.pinyin = it.pinyin;
+                if (!cur.meaning && it.meaning) cur.meaning = it.meaning;
               }
             });
             safeSetJson(STORAGE_KEYS.starredWords, Array.from(map.values()));
             if (typeof StarredEngine !== 'undefined' && StarredEngine.reload) {
               try { StarredEngine.reload(); } catch (_) {}
+            }
+          }
+          // 5. Merge favSongs (LRCLIB favorite songs)
+          if (Array.isArray(snap.favSongs) && snap.favSongs.length > 0) {
+            const localFavs = safeGetJson(STORAGE_KEYS.favSongs, []);
+            const favMap = new Map();
+            (Array.isArray(localFavs) ? localFavs : []).forEach((it) => {
+              const k = (typeof FavSongs !== 'undefined' && FavSongs.getSongKey) ? FavSongs.getSongKey(it) : String(it && it.key || '');
+              if (k) favMap.set(k, it);
+            });
+            snap.favSongs.forEach((it) => {
+              const k = (typeof FavSongs !== 'undefined' && FavSongs.getSongKey) ? FavSongs.getSongKey(it) : String(it && it.key || '');
+              if (k && !favMap.has(k)) favMap.set(k, it);
+            });
+            safeSetJson(STORAGE_KEYS.favSongs, Array.from(favMap.values()).slice(0, 60));
+            if (typeof FavSongs !== 'undefined') {
+              try {
+                FavSongs.load();
+                FavSongs.renderChips();
+                FavSongs.syncDropdownStars();
+              } catch (_) {}
+            }
+          }
+          // 6. Merge musicLibrary (SoundCloud / YouTube favorites & history)
+          if (Array.isArray(snap.musicLibrary) && snap.musicLibrary.length > 0) {
+            const localLib = safeGetJson(STORAGE_KEYS.musicLibrary, []);
+            const libMap = new Map();
+            (Array.isArray(localLib) ? localLib : []).forEach((it) => {
+              if (it && typeof it.url === 'string' && it.url.trim()) libMap.set(it.url.trim(), it);
+            });
+            snap.musicLibrary.forEach((it) => {
+              const u = it && typeof it.url === 'string' ? it.url.trim() : '';
+              if (!u) return;
+              if (!libMap.has(u)) {
+                libMap.set(u, it);
+              } else {
+                const cur = libMap.get(u);
+                cur.fav = Boolean(cur.fav || it.fav);
+                cur.lastPlayed = Math.max(Number(cur.lastPlayed) || 0, Number(it.lastPlayed) || 0);
+                if (!cur.title && it.title) cur.title = it.title;
+              }
+            });
+            safeSetJson(STORAGE_KEYS.musicLibrary, Array.from(libMap.values()));
+            if (typeof MusicLibrary !== 'undefined') {
+              try {
+                MusicLibrary.load();
+                MusicLibrary.render();
+              } catch (_) {}
             }
           }
           UserProfile.render();
@@ -34362,6 +34766,14 @@ function handleWordCompleted(item, opts = {}) {
           safeRemoveKey(STORAGE_KEYS.starredWords);
           if (typeof StarredEngine !== 'undefined' && StarredEngine.reload) {
             try { StarredEngine.reload(); } catch (_) {}
+          }
+          safeRemoveKey(STORAGE_KEYS.favSongs);
+          if (typeof FavSongs !== 'undefined') {
+            try { FavSongs.load(); FavSongs.renderChips(); FavSongs.syncDropdownStars(); } catch (_) {}
+          }
+          safeRemoveKey(STORAGE_KEYS.musicLibrary);
+          if (typeof MusicLibrary !== 'undefined') {
+            try { MusicLibrary.load(); MusicLibrary.render(); } catch (_) {}
           }
 
           if (dom.profileNameInput) dom.profileNameInput.value = '';
@@ -39872,6 +40284,10 @@ function handleWordCompleted(item, opts = {}) {
     (function initMoyunV51() {
       const br = window.__moyunBridge;
       if (!br) return;
+      const awardSc = (delta) => {
+        if (br && typeof br.awardCredits === 'function') br.awardCredits(delta);
+        else if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) UserProfile.awardCredits(delta);
+      };
 
       const MOMENTS_KEY = 'moyun_rank_moments_v1';
       const QUESTS_KEY = 'moyun_daily_quests_v1';
@@ -40352,36 +40768,134 @@ function handleWordCompleted(item, opts = {}) {
               ctx.fillText('御', 0, 1);
               ctx.restore();
             }
+
+            // Imperial bottom-center plaque: ◈ ADM OF 墨韵练字 ◈
+            if (pSeal > 0.02) {
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 142, tagH = 19;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 3;
+              ctx.fillStyle = '#2d0a09';
+              ctx.strokeStyle = '#e3b24c';
+              ctx.lineWidth = 1.25;
+              ctx.beginPath();
+              ctx.roundRect(tx, ty, tagW, tagH, 9.5);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#ffe9a8';
+              ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('◈ ADM OF 墨韵练字 ◈', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
           }
 
           // ------------------------------------------------------------
-          // STYLE 6: DEV (墨码星轨) — Progressive Monochrome HUD Brackets & Extending PCB Bus Lines
+          // STYLE 6: DEV OF 墨韵练字 — Sovereign-Inspired Cyber-Tech Arch + Pulsing LED Nodes (Cyan/Obsidian)
           // ------------------------------------------------------------
           else if (frameId === 'dev') {
-            const pHud = easeOut3(t / 0.75);
-            const pBus = easeOut3((t - 0.35) / 0.65);
-            const brackets = [
-              [[pad - 5, pad + 32], [pad - 5, pad - 5], [pad + 32, pad - 5]],
-              [[w - pad + 5, pad + 32], [w - pad + 5, pad - 5], [w - pad - 32, pad - 5]],
-              [[pad - 5, h - pad - 32], [pad - 5, h - pad + 5], [pad + 32, h - pad + 5]],
-              [[w - pad + 5, h - pad - 32], [w - pad + 5, h - pad + 5], [w - pad - 32, h - pad + 5]],
-            ];
-            brackets.forEach((pts) => strokeGrowPoly(ctx, pts, pHud, 2.0, '#ffffff'));
+            const pTop = easeOut3(t / 0.82);
+            const pBot = easeOut3((t - 0.28) / 0.68);
+            const pNodes = easeOut3((t - 0.56) / 0.44);
+            const pulse = isLdm ? 0.90 : 0.62 + 0.38 * Math.sin(t * 3.0);
 
-            const buses = [
-              [[pad - 5, h * 0.42], [pad - 13, h * 0.42], [pad - 13, h * 0.58], [pad - 5, h * 0.58]],
-              [[w - pad + 5, h * 0.42], [w - pad + 13, h * 0.42], [w - pad + 13, h * 0.58], [w - pad + 5, h * 0.58]],
+            ctx.save();
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = isLdm ? 0 : 12;
+
+            // Top stepped 45° cyber-arch drawing outward from top-center (Sovereign silhouette, tech chamfer)
+            const topL = [
+              [w * 0.5, pad - 11],
+              [w * 0.37, pad - 11],
+              [w * 0.33, pad - 5],
+              [pad + 20, pad - 5],
+              [pad - 5, pad + 20],
+              [pad - 5, h * 0.40],
             ];
-            buses.forEach((pts, idx) => {
-              const tip = strokeGrowPoly(ctx, pts, pBus, 1.3, '#a1a1aa');
-              if (pBus > 0.85 && tip) {
-                const blink = isLdm ? 0.9 : 0.45 + 0.55 * Math.abs(Math.sin(t * 3.2 + idx * 1.5));
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 2.8, '#38bdf8');
+            strokeGrowPoly(ctx, topR, pTop, 2.8, '#38bdf8');
+            strokeGrowPoly(ctx, topL, pTop, 1.15, '#e0f2fe');
+            strokeGrowPoly(ctx, topR, pTop, 1.15, '#e0f2fe');
+
+            // Secondary fine tech chamfer accent lines at top corners
+            const tickTL = [[pad + 14, pad - 9], [pad - 9, pad + 14]];
+            const tickTR = tickTL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickTL, easeOut3((t - 0.38) / 0.42), 1.3, '#7dd3fc');
+            strokeGrowPoly(ctx, tickTR, easeOut3((t - 0.38) / 0.42), 1.3, '#7dd3fc');
+
+            // Bottom stepped 45° cyber-arch drawing outward from bottom-center
+            const botL = [
+              [w * 0.5, h - pad + 10],
+              [w * 0.36, h - pad + 10],
+              [w * 0.32, h - pad + 5],
+              [pad + 20, h - pad + 5],
+              [pad - 5, h - pad - 20],
+              [pad - 5, h * 0.60],
+            ];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 2.5, '#0284c7');
+            strokeGrowPoly(ctx, botR, pBot, 2.5, '#0284c7');
+            strokeGrowPoly(ctx, botL, pBot, 1.0, '#bae6fd');
+            strokeGrowPoly(ctx, botR, pBot, 1.0, '#bae6fd');
+
+            // Secondary fine tech chamfer accent lines at bottom corners
+            const tickBL = [[pad + 14, h - pad + 9], [pad - 9, h - pad - 14]];
+            const tickBR = tickBL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickBL, easeOut3((t - 0.48) / 0.42), 1.3, '#7dd3fc');
+            strokeGrowPoly(ctx, tickBR, easeOut3((t - 0.48) / 0.42), 1.3, '#7dd3fc');
+
+            // Cyber-tech LED nodes at Top-Center, Left-Mid & Right-Mid (replacing Sovereign jewels)
+            if (pNodes > 0.02) {
+              const drawTechNode = (cx, cy, rx, ry) => {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(pNodes, pNodes);
+                ctx.fillStyle = '#09090d';
+                ctx.strokeStyle = '#7dd3fc';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, -ry);
+                ctx.lineTo(rx, -ry * 0.45);
+                ctx.lineTo(rx, ry * 0.45);
+                ctx.lineTo(0, ry);
+                ctx.lineTo(-rx, ry * 0.45);
+                ctx.lineTo(-rx, -ry * 0.45);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.globalAlpha = pulse;
                 ctx.fillStyle = '#ffffff';
-                ctx.globalAlpha = blink;
-                ctx.beginPath(); ctx.arc(pts[1][0], (pts[1][1] + pts[2][1]) / 2, 2.6, 0, Math.PI * 2); ctx.fill();
-                ctx.globalAlpha = 1;
-              }
-            });
+                ctx.beginPath();
+                ctx.arc(0, 0, Math.min(rx, ry) * 0.42, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              };
+              drawTechNode(w * 0.5, pad - 11, 8.5, 6.5);
+              drawTechNode(pad - 5, h * 0.5, 5.0, 9.0);
+              drawTechNode(w - pad + 5, h * 0.5, 5.0, 9.0);
+
+              // Bottom-center holographic micro-tag: </> DEV OF 墨韵练字
+              ctx.save();
+              ctx.globalAlpha = pNodes;
+              const tagW = 142, tagH = 19;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 3;
+              ctx.fillStyle = '#09090d';
+              ctx.strokeStyle = '#7dd3fc';
+              ctx.lineWidth = 1.25;
+              ctx.beginPath();
+              ctx.roundRect(tx, ty, tagW, tagH, 9.5);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#f0f9ff';
+              ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('</> DEV OF 墨韵练字', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
+            ctx.restore();
           }
 
           if (!isLdm) inst.raf = requestAnimationFrame(draw);
@@ -40458,7 +40972,7 @@ function handleWordCompleted(item, opts = {}) {
         if (!isAdmin) return;
         if (!confirm('Xóa toàn bộ Tủ khoảnh khắc lên rank (và đồng bộ lên Supabase nếu đang đăng nhập)?')) return;
         const btn = e.currentTarget;
-        const fb = document.getElementById('profile-feedback');
+        const fb = document.getElementById('rank-moments-feedback') || document.getElementById('profile-feedback');
         if (btn) { btn.disabled = true; btn.textContent = 'Đang đồng bộ…'; }
         const res = await resetRankMoments(true);
         if (btn) { btn.disabled = false; btn.textContent = 'Reset (Admin)'; }
@@ -40553,7 +41067,7 @@ function handleWordCompleted(item, opts = {}) {
               curQ.claimed[qid] = true;
               saveJson(QUESTS_KEY, curQ);
               const reward = Math.round(def.baseSc * (isGoldenHour() ? 1.5 : 1));
-              if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) UserProfile.awardCredits(reward);
+              awardSc(reward);
               renderDailyQuestsModal();
               updateDailyQuestBadge();
             });
@@ -40577,9 +41091,7 @@ function handleWordCompleted(item, opts = {}) {
               if (curQ.claimed.chest || !QUEST_DEFS.every((d) => (curQ[d.id] || 0) >= d.target)) return;
               curQ.claimed.chest = true;
               saveJson(QUESTS_KEY, curQ);
-              if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
-                UserProfile.awardCredits(Math.round(60 * (isGoldenHour() ? 1.5 : 1)));
-              }
+              awardSc(Math.round(60 * (isGoldenHour() ? 1.5 : 1)));
               renderDailyQuestsModal();
               updateDailyQuestBadge();
             });
@@ -40732,9 +41244,7 @@ function handleWordCompleted(item, opts = {}) {
               if (ok) {
                 pairStreak += 1;
                 if (fbEl) { fbEl.style.color = '#1b6149'; fbEl.textContent = `Chuẩn xác! ${curPair.target} (${curPair.py})`; }
-                if (pairStreak % 3 === 0 && typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
-                  UserProfile.awardCredits(5);
-                }
+                if (pairStreak % 3 === 0) awardSc(5);
               } else {
                 pairStreak = 0;
                 if (fbEl) { fbEl.style.color = '#a12c20'; fbEl.textContent = `Nhầm rồi! Đáp án đúng là ${curPair.target} (${curPair.py})`; }
@@ -40786,7 +41296,7 @@ function handleWordCompleted(item, opts = {}) {
                 forgePicked.forEach((x) => { x.btn.classList.remove('picked'); x.btn.classList.add(ok ? 'ok' : 'bad'); });
                 if (ok) {
                   if (fbEl) fbEl.innerHTML = `<strong style="color:#1b6149;">Ghép thành: ${curForge.res} (${curForge.py})</strong> — ${esc(curForge.ex)}`;
-                  if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) UserProfile.awardCredits(3);
+                  awardSc(3);
                   setTimeout(loadNextForge, 1400);
                 } else {
                   if (fbEl) fbEl.innerHTML = `<span style="color:#a12c20;">Chưa đúng bộ thủ, thử lại nhé!</span>`;
@@ -40813,7 +41323,7 @@ function handleWordCompleted(item, opts = {}) {
 
       const fgState = {
         running: false, paused: false, diff: 'easy', inputMode: 'write',
-        isDuel: false,
+        isDuel: false, source: 'starred', sourceLabel: '',
         pool: [], queue: [], current: null,
         hp: 5, maxHp: 5, cleared: 0, total: 0, mistakes: 0,
         raf: null, lastTs: 0, activeWriters: [], cleanups: [],
@@ -40875,7 +41385,7 @@ function handleWordCompleted(item, opts = {}) {
         const srEl = document.getElementById('fg-source-label');
         if (hpEl) hpEl.textContent = '♥'.repeat(Math.max(0, fgState.hp)) + '♡'.repeat(Math.max(0, fgState.maxHp - fgState.hp));
         if (prEl) prEl.textContent = `Đã hạ: ${fgState.cleared} / ${fgState.total}`;
-        if (srEl) srEl.textContent = `Ôn tập (${fgState.total} từ)`;
+        if (srEl) srEl.textContent = fgState.sourceLabel || `Ôn tập (${fgState.total} từ)`;
       }
 
       function clearCurrentFgWord() {
@@ -40887,27 +41397,277 @@ function handleWordCompleted(item, opts = {}) {
         if (fgWriteBoxes) fgWriteBoxes.innerHTML = '';
       }
 
-      function attachFgBrushLayer(boxEl, canvasEl) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const size = boxEl.clientWidth || 220;
-        canvasEl.width = Math.round(size * dpr);
-        canvasEl.height = Math.round(size * dpr);
-        const ctx = canvasEl.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // ============================================================
+      // V60: FULL-BOX FREEHAND STROKE-ORDER & ANTI-WORM RECOGNIZER
+      // Position-independent & scale-independent using HanziWriter character medians
+      // ============================================================
+      const fgCharDataCache = Object.create(null);
 
-        const committed = [];
-        let active = null, pending = null, activePid = null;
+      async function getFgNormalizedMedians(ch) {
+        if (fgCharDataCache[ch]) return fgCharDataCache[ch];
+        if (!window.HanziWriter || typeof window.HanziWriter.loadCharacterData !== 'function') return null;
+        try {
+          const data = await window.HanziWriter.loadCharacterData(ch);
+          if (!data || !Array.isArray(data.medians) || data.medians.length === 0) return null;
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          const rawStrokes = data.medians.map((m) =>
+            m.map(([x, y]) => {
+              const sy = 900 - y;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (sy < minY) minY = sy;
+              if (sy > maxY) maxY = sy;
+              return { x, y: sy };
+            })
+          );
+          const span = Math.max(maxX - minX, maxY - minY, 320);
+          const cx = (minX + maxX) / 2;
+          const cy = (minY + maxY) / 2;
+          const norm = rawStrokes.map((pts) =>
+            pts.map((p) => ({ x: (p.x - cx) / span, y: (p.y - cy) / span }))
+          );
+          fgCharDataCache[ch] = norm;
+          return norm;
+        } catch (_) {
+          return null;
+        }
+      }
 
-        const drawStroke = (pts, col) => {
+      function fgDist(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function fgPathLen(pts) {
+        let len = 0;
+        for (let i = 1; i < pts.length; i++) len += fgDist(pts[i - 1], pts[i]);
+        return len;
+      }
+
+      function fgResample(pts, k) {
+        if (!pts || pts.length === 0) return [];
+        if (pts.length === 1) return Array.from({ length: k }, () => ({ x: pts[0].x, y: pts[0].y }));
+        const total = fgPathLen(pts);
+        if (total < 1e-6) return Array.from({ length: k }, () => ({ x: pts[0].x, y: pts[0].y }));
+        const step = total / (k - 1);
+        const out = [{ x: pts[0].x, y: pts[0].y }];
+        let acc = 0;
+        let prev = pts[0];
+        let i = 1;
+        while (i < pts.length && out.length < k) {
+          const d = fgDist(prev, pts[i]);
+          if (acc + d >= step) {
+            const t = (step - acc) / Math.max(d, 1e-6);
+            const np = { x: prev.x + t * (pts[i].x - prev.x), y: prev.y + t * (pts[i].y - prev.y) };
+            out.push(np);
+            prev = np;
+            acc = 0;
+          } else {
+            acc += d;
+            prev = pts[i];
+            i++;
+          }
+        }
+        while (out.length < k) {
+          const last = pts[pts.length - 1];
+          out.push({ x: last.x, y: last.y });
+        }
+        return out;
+      }
+
+      function fgTotalTurn(pts, m) {
+        const r = fgResample(pts, m);
+        let turn = 0;
+        for (let i = 1; i < r.length - 1; i++) {
+          const v1x = r[i].x - r[i - 1].x, v1y = r[i].y - r[i - 1].y;
+          const v2x = r[i + 1].x - r[i].x, v2y = r[i + 1].y - r[i].y;
+          const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+          if (l1 < 1e-5 || l2 < 1e-5) continue;
+          const c = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (l1 * l2)));
+          turn += Math.acos(c);
+        }
+        return turn;
+      }
+
+      function verifyFgFreehandStroke(userPts, tplPts, committedPairs, canvasH) {
+        const uLen = fgPathLen(userPts);
+        const tLen = fgPathLen(tplPts);
+        const isDot = tLen < 0.16;
+        if (uLen < (isDot ? 5 : 16)) return { ok: false, msg: 'Nét quá ngắn' };
+
+        const uChord = fgDist(userPts[0], userPts[userPts.length - 1]);
+        const tChord = fgDist(tplPts[0], tplPts[tplPts.length - 1]);
+        const K = 24;
+        const U = fgResample(userPts, K);
+        const T = fgResample(tplPts, K);
+
+        // 1. Overall start -> end direction (rejects reversed or perpendicular strokes)
+        if (tChord > 0.10) {
+          const uvx = U[K - 1].x - U[0].x, uvy = U[K - 1].y - U[0].y;
+          const tvx = T[K - 1].x - T[0].x, tvy = T[K - 1].y - T[0].y;
+          const ul = Math.hypot(uvx, uvy), tl = Math.hypot(tvx, tvy);
+          if (ul < 1e-3) return { ok: false, msg: 'Nét chưa rõ hướng' };
+          const overallCos = (uvx * tvx + uvy * tvy) / (ul * tl);
+          if (overallCos < 0.42) return { ok: false, msg: 'Sai hướng hoặc thứ tự nét' };
+        }
+
+        // 2. Segment-by-segment tangent correlation (catches wrong bends & wiggles)
+        let cosSum = 0, badSeg = 0, segCnt = 0;
+        for (let i = 0; i < K - 2; i++) {
+          const uvx = U[i + 2].x - U[i].x, uvy = U[i + 2].y - U[i].y;
+          const tvx = T[i + 2].x - T[i].x, tvy = T[i + 2].y - T[i].y;
+          const ul = Math.hypot(uvx, uvy), tl = Math.hypot(tvx, tvy);
+          if (ul < 1e-5 || tl < 1e-5) continue;
+          const c = (uvx * tvx + uvy * tvy) / (ul * tl);
+          cosSum += c;
+          if (c < 0.15) badSeg++;
+          segCnt++;
+        }
+        const avgCos = cosSum / Math.max(1, segCnt);
+        if (avgCos < (isDot ? 0.35 : 0.56)) return { ok: false, msg: 'Nét vẽ chưa khớp mẫu' };
+        if (!isDot && (badSeg / Math.max(1, segCnt)) > 0.35) return { ok: false, msg: 'Nét vẽ bị lệch hướng' };
+
+        // 3. Anti-worm smoothness check (tortuosity + excess turning angle)
+        const uTort = uLen / Math.max(1, uChord);
+        const tTort = tLen / Math.max(0.01, tChord);
+        if (!isDot) {
+          if (tTort < 1.18 && uTort > 1.28) return { ok: false, msg: 'Nét hơi ngoằn ngoèo, viết dứt khoát hơn nhé' };
+          if ((uTort / Math.max(1, tTort)) > 1.32) return { ok: false, msg: 'Nét hơi ngoằn ngoèo' };
+        }
+        const uTurn = fgTotalTurn(userPts, 12);
+        const tTurn = fgTotalTurn(tplPts, 12);
+        if ((uTurn - tTurn) > (isDot ? 1.85 : 1.38)) return { ok: false, msg: 'Nét bị run/ngoằn ngoèo quá mức' };
+
+        // 4. Normalized shape RMSE (position- & scale-invariant)
+        const normShape = (P) => {
+          let mx = 0, my = 0;
+          for (let i = 0; i < P.length; i++) { mx += P[i].x; my += P[i].y; }
+          mx /= P.length; my /= P.length;
+          let s2 = 0;
+          for (let i = 0; i < P.length; i++) s2 += (P[i].x - mx) ** 2 + (P[i].y - my) ** 2;
+          const rad = Math.max(Math.sqrt(s2 / P.length), 1e-4);
+          return P.map((p) => ({ x: (p.x - mx) / rad, y: (p.y - my) / rad }));
+        };
+        const Un = normShape(U), Tn = normShape(T);
+        let mse = 0;
+        for (let i = 0; i < K; i++) mse += (Un[i].x - Tn[i].x) ** 2 + (Un[i].y - Tn[i].y) ** 2;
+        const rmse = Math.sqrt(mse / K);
+        if (rmse > (isDot ? 0.74 : 0.60)) return { ok: false, msg: 'Hình dáng nét chưa chuẩn' };
+
+        // 5. Relative spatial placement & scale consistency against committed strokes
+        if (committedPairs.length > 0) {
+          let sumTx = 0, sumTy = 0, sumUx = 0, sumUy = 0, totalN = 0;
+          committedPairs.forEach((pair) => {
+            for (let i = 0; i < pair.tpl.length; i++) {
+              sumTx += pair.tpl[i].x; sumTy += pair.tpl[i].y;
+              sumUx += pair.usr[i].x; sumUy += pair.usr[i].y;
+              totalN++;
+            }
+          });
+          const mtX = sumTx / totalN, mtY = sumTy / totalN;
+          const muX = sumUx / totalN, muY = sumUy / totalN;
+          let varT = 0, dotUT = 0;
+          committedPairs.forEach((pair) => {
+            for (let i = 0; i < pair.tpl.length; i++) {
+              const dtx = pair.tpl[i].x - mtX, dty = pair.tpl[i].y - mtY;
+              const dux = pair.usr[i].x - muX, duy = pair.usr[i].y - muY;
+              varT += dtx * dtx + dty * dty;
+              dotUT += dux * dtx + duy * dty;
+            }
+          });
+
+          if (varT > 0.025) {
+            const scale = Math.max(36, Math.min(canvasH * 1.45, dotUT / varT));
+            const tx = muX - scale * mtX;
+            const ty = muY - scale * mtY;
+            let posSum = 0;
+            for (let i = 0; i < K; i++) {
+              posSum += fgDist(U[i], { x: T[i].x * scale + tx, y: T[i].y * scale + ty });
+            }
+            const posErr = posSum / (K * scale);
+            const maxPosErr = committedPairs.length === 1 ? 0.58 : 0.46;
+            if (posErr > maxPosErr) return { ok: false, msg: 'Vị trí nét bị lệch so với các nét trước' };
+
+            const predLen = tLen * scale;
+            const minR = committedPairs.length === 1 ? 0.28 : 0.36;
+            const maxR = committedPairs.length === 1 ? 2.65 : 2.35;
+            if (uLen < predLen * minR || uLen > predLen * maxR) {
+              return { ok: false, msg: 'Độ dài nét chưa cân đối với chữ đang viết' };
+            }
+          }
+        }
+
+        return { ok: true, U, T };
+      }
+
+      async function mountFreehandWriters(ent) {
+        if (!fgWriteBoxes) return;
+        fgWriteBoxes.innerHTML = '';
+        fgState.activeWriters = [];
+        const chars = Array.from(ent.item.word || '').filter((c) => /[一-鿿]/.test(c));
+        if (chars.length === 0) return;
+
+        const hintEl = document.getElementById('fg-write-hint-txt');
+        const fbEl = document.getElementById('fg-write-feedback');
+        const clearBtn = document.getElementById('btn-fg-clear-char');
+
+        const padWrap = document.createElement('div');
+        padWrap.className = 'fg-freehand-pad';
+        padWrap.innerHTML = `<canvas class="fg-freehand-canvas" aria-label="Khung viết tự do"></canvas>`;
+        fgWriteBoxes.appendChild(padWrap);
+        const canvasEl = padWrap.querySelector('.fg-freehand-canvas');
+
+        let charIdx = 0;
+        let strokeIdx = 0;
+        let curMedians = null;
+        let completedCharsStrokes = [];
+        let committedStrokes = [];
+        let committedPairs = [];
+        let activePts = null;
+        let activePid = null;
+        let errFlash = null;
+        let errTimer = null;
+        let successFlash = false;
+        let fbTimer = null;
+
+        const showFb = (txt, isErr) => {
+          if (!fbEl) return;
+          fbEl.textContent = txt || '';
+          fbEl.classList.toggle('err', Boolean(isErr));
+          if (fbTimer) clearTimeout(fbTimer);
+          if (txt) fbTimer = setTimeout(() => { if (fbEl) fbEl.textContent = ''; }, 1350);
+        };
+
+        const updatePrompt = () => {
+          if (!hintEl) return;
+          const totalS = curMedians ? curMedians.length : '?';
+          hintEl.textContent = chars.length > 1
+            ? `Vẽ tự do trong khung · Chữ ${charIdx + 1}/${chars.length} · Nét ${Math.min(strokeIdx + 1, totalS)}/${totalS}`
+            : `Vẽ tự do trong khung · Nét ${Math.min(strokeIdx + 1, totalS)}/${totalS}`;
+        };
+
+        let cW = 600, cH = 240;
+        const resizeCanvas = () => {
+          const r = padWrap.getBoundingClientRect();
+          cW = Math.max(240, Math.round(r.width || 600));
+          cH = Math.max(180, Math.round(r.height || 240));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvasEl.width = Math.round(cW * dpr);
+          canvasEl.height = Math.round(cH * dpr);
+          const ctx = canvasEl.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          redraw();
+        };
+
+        const drawStrokePath = (ctx, pts, col, width) => {
           if (!pts || pts.length === 0) return;
           ctx.save();
           ctx.strokeStyle = col;
           ctx.fillStyle = col;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          ctx.lineWidth = Math.max(7, size * 0.046);
+          ctx.lineWidth = width;
           if (pts.length === 1) {
-            ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, ctx.lineWidth * 0.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, width * 0.5, 0, Math.PI * 2); ctx.fill();
           } else {
             ctx.beginPath();
             ctx.moveTo(pts[0].x, pts[0].y);
@@ -40917,147 +41677,144 @@ function handleWordCompleted(item, opts = {}) {
           ctx.restore();
         };
 
-        const redraw = (errStroke = null) => {
-          ctx.clearRect(0, 0, size, size);
-          committed.forEach((s) => drawStroke(s, '#1a1714'));
-          if (pending) drawStroke(pending, '#1a1714');
-          if (active) drawStroke(active, '#1a1714');
-          if (errStroke) drawStroke(errStroke, '#cf3d2e');
+        const redraw = () => {
+          const ctx = canvasEl.getContext('2d');
+          ctx.clearRect(0, 0, cW, cH);
+          const strokeW = Math.max(6.5, Math.min(10, cH * 0.036));
+          completedCharsStrokes.forEach((charStrokes) => {
+            charStrokes.forEach((s) => drawStrokePath(ctx, s, 'rgba(27, 122, 82, 0.82)', strokeW));
+          });
+          const mainCol = successFlash ? '#1b7a52' : '#1a1714';
+          committedStrokes.forEach((s) => drawStrokePath(ctx, s, mainCol, strokeW));
+          if (activePts) drawStrokePath(ctx, activePts, '#2b251e', strokeW);
+          if (errFlash) drawStrokePath(ctx, errFlash, '#cf3d2e', strokeW);
         };
 
-        const ptOf = (e) => {
-          const r = boxEl.getBoundingClientRect();
-          return { x: e.clientX - r.left, y: e.clientY - r.top };
-        };
-
-        const onDown = (e) => {
-          if (activePid !== null) return;
-          activePid = e.pointerId;
-          active = [ptOf(e)];
-          redraw();
-        };
-        const onMove = (e) => {
-          if (e.pointerId !== activePid || !active) return;
-          active.push(ptOf(e));
-          redraw();
-        };
-        const onUp = (e) => {
-          if (e.pointerId !== activePid) return;
-          pending = active;
-          active = null;
-          activePid = null;
-          redraw();
-        };
-
-        boxEl.addEventListener('pointerdown', onDown, true);
-        window.addEventListener('pointermove', onMove, true);
-        window.addEventListener('pointerup', onUp, true);
-        window.addEventListener('pointercancel', onUp, true);
-
-        fgState.cleanups.push(() => {
-          boxEl.removeEventListener('pointerdown', onDown, true);
-          window.removeEventListener('pointermove', onMove, true);
-          window.removeEventListener('pointerup', onUp, true);
-          window.removeEventListener('pointercancel', onUp, true);
-        });
-
-        return {
-          commit() {
-            const st = pending || active;
-            if (st && st.length) committed.push(st);
-            pending = null; active = null;
-            redraw();
-          },
-          reject() {
-            const bad = pending || active;
-            pending = null; active = null;
-            redraw(bad);
-            if (bad) setTimeout(() => redraw(), 240);
-          },
-        };
-      }
-
-      function mountFreehandWriters(ent) {
-        if (!fgWriteBoxes || !window.HanziWriter) return;
-        fgWriteBoxes.innerHTML = '';
-        fgState.activeWriters = [];
-        const chars = Array.from(ent.item.word || '').filter((c) => /[一-鿿]/.test(c));
-        if (chars.length === 0) return;
-
-        const hintEl = document.getElementById('fg-write-hint-txt');
-        if (hintEl) {
-          hintEl.textContent = `Vẽ tự do theo thứ tự nét (không có khuôn mờ) · ${chars.length} chữ Hán`;
-        }
-
-        const boxSize = window.innerWidth <= 640 ? 158 : 224;
-        const pad = Math.round(boxSize * 0.08);
-        const layers = [];
-        const boxes = [];
-
-        const runChar = (idx) => {
+        const loadChar = async (idx) => {
           if (!fgState.running || !fgState.current || fgState.current !== ent) return;
           if (idx >= chars.length) {
             resolveCurrentFgWord(true);
             return;
           }
-          boxes.forEach((b, i) => b.classList.toggle('active', i === idx));
-          const w = fgState.activeWriters[idx];
-          const layer = layers[idx];
-          if (w) {
-            w.quiz({
-              leniency: 1.35,
-              highlightOnComplete: false,
-              showHintAfterMisses: false,
-              onCorrectStroke() { if (layer) layer.commit(); },
-              onMistake() {
-                if (layer) layer.reject();
-                if (boxes[idx]) {
-                  boxes[idx].classList.remove('shake');
-                  void boxes[idx].offsetWidth;
-                  boxes[idx].classList.add('shake');
-                }
-                if (typeof SoundFX !== 'undefined' && SoundFX.playMistake) SoundFX.playMistake();
-              },
-              onComplete() {
-                if (boxes[idx]) boxes[idx].classList.add('completed');
-                runChar(idx + 1);
-              },
-            });
+          charIdx = idx;
+          strokeIdx = 0;
+          committedStrokes = [];
+          committedPairs = [];
+          activePts = null;
+          errFlash = null;
+          successFlash = false;
+          curMedians = await getFgNormalizedMedians(chars[charIdx]);
+          if (!fgState.running || !fgState.current || fgState.current !== ent) return;
+          if (!curMedians || curMedians.length === 0) {
+            loadChar(charIdx + 1);
+            return;
+          }
+          updatePrompt();
+          redraw();
+        };
+
+        const ptOf = (e) => {
+          const r = padWrap.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+
+        const onDown = (e) => {
+          if (!fgState.running || fgState.paused || successFlash || !curMedians) return;
+          if (activePid !== null) return;
+          e.preventDefault();
+          activePid = e.pointerId;
+          try { padWrap.setPointerCapture(e.pointerId); } catch (_) {}
+          activePts = [ptOf(e)];
+          redraw();
+        };
+
+        const onMove = (e) => {
+          if (e.pointerId !== activePid || !activePts) return;
+          const p = ptOf(e);
+          const last = activePts[activePts.length - 1];
+          if (fgDist(last, p) >= 1.8) {
+            activePts.push(p);
+            redraw();
           }
         };
 
-        chars.forEach((ch) => {
-          const box = document.createElement('div');
-          box.className = 'fg-big-writer-box';
-          box.innerHTML =
-            `<svg class="mizige-svg" viewBox="0 0 100 100" aria-hidden="true">` +
-              `<line x1="0" y1="50" x2="100" y2="50" stroke="rgba(181,56,42,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>` +
-              `<line x1="50" y1="0" x2="50" y2="100" stroke="rgba(181,56,42,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>` +
-              `<line x1="0" y1="0" x2="100" y2="100" stroke="rgba(45,38,30,0.10)" stroke-width="0.8" stroke-dasharray="3 4"/>` +
-              `<line x1="100" y1="0" x2="0" y2="100" stroke="rgba(45,38,30,0.10)" stroke-width="0.8" stroke-dasharray="3 4"/>` +
-            `</svg>` +
-            `<canvas class="hand-canvas" aria-hidden="true"></canvas>` +
-            `<div class="writer-target"></div>`;
-          fgWriteBoxes.appendChild(box);
-          boxes.push(box);
-          const canvasEl = box.querySelector('.hand-canvas');
-          const targetEl = box.querySelector('.writer-target');
-          layers.push(attachFgBrushLayer(box, canvasEl));
+        const onUp = (e) => {
+          if (e.pointerId !== activePid) return;
+          const pts = activePts;
+          activePts = null;
+          activePid = null;
+          if (!pts || pts.length < 2 || !curMedians || !fgState.running || fgState.current !== ent) {
+            redraw();
+            return;
+          }
 
-          const writer = window.HanziWriter.create(targetEl, ch, {
-            width: boxSize, height: boxSize, padding: pad,
-            showCharacter: false,
-            showOutline: false,
-            strokeColor: 'rgba(0,0,0,0)',
-            radicalColor: 'rgba(0,0,0,0)',
-            outlineColor: 'rgba(0,0,0,0)',
-            drawingColor: 'rgba(0,0,0,0)',
-            highlightColor: 'rgba(0,0,0,0)',
-            highlightCompleteColor: 'rgba(0,0,0,0)',
-          });
-          fgState.activeWriters.push(writer);
+          const tplPts = curMedians[strokeIdx];
+          const res = verifyFgFreehandStroke(pts, tplPts, committedPairs, cH);
+          if (res.ok) {
+            committedStrokes.push(pts);
+            committedPairs.push({ tpl: res.T, usr: res.U });
+            strokeIdx += 1;
+            showFb('', false);
+            if (strokeIdx >= curMedians.length) {
+              successFlash = true;
+              redraw();
+              if (typeof SoundFX !== 'undefined' && SoundFX.playCharComplete) SoundFX.playCharComplete();
+              const finishedStrokes = committedStrokes.slice();
+              setTimeout(() => {
+                if (fgState.running && fgState.current === ent) {
+                  completedCharsStrokes.push(finishedStrokes);
+                  loadChar(charIdx + 1);
+                }
+              }, 210);
+            } else {
+              updatePrompt();
+              redraw();
+            }
+          } else {
+            errFlash = pts;
+            redraw();
+            if (errTimer) clearTimeout(errTimer);
+            errTimer = setTimeout(() => { errFlash = null; redraw(); }, 280);
+            padWrap.classList.remove('shake');
+            void padWrap.offsetWidth;
+            padWrap.classList.add('shake');
+            showFb(res.msg || 'Chưa đúng nét', true);
+            if (typeof SoundFX !== 'undefined' && SoundFX.playMistake) SoundFX.playMistake();
+          }
+        };
+
+        const onClearChar = () => {
+          if (!fgState.running || fgState.current !== ent || successFlash) return;
+          strokeIdx = 0;
+          committedStrokes = [];
+          committedPairs = [];
+          activePts = null;
+          errFlash = null;
+          showFb('Đã xóa nét, viết lại nhé', false);
+          updatePrompt();
+          redraw();
+        };
+
+        padWrap.addEventListener('pointerdown', onDown);
+        padWrap.addEventListener('pointermove', onMove);
+        padWrap.addEventListener('pointerup', onUp);
+        padWrap.addEventListener('pointercancel', onUp);
+        window.addEventListener('resize', resizeCanvas);
+        if (clearBtn) clearBtn.addEventListener('click', onClearChar);
+
+        fgState.cleanups.push(() => {
+          padWrap.removeEventListener('pointerdown', onDown);
+          padWrap.removeEventListener('pointermove', onMove);
+          padWrap.removeEventListener('pointerup', onUp);
+          padWrap.removeEventListener('pointercancel', onUp);
+          window.removeEventListener('resize', resizeCanvas);
+          if (clearBtn) clearBtn.removeEventListener('click', onClearChar);
+          if (errTimer) clearTimeout(errTimer);
+          if (fbTimer) clearTimeout(fbTimer);
         });
-        runChar(0);
+
+        resizeCanvas();
+        await loadChar(0);
       }
 
       async function spawnSingleFallingWord() {
@@ -41181,7 +41938,7 @@ function handleWordCompleted(item, opts = {}) {
           return;
         }
         const rew = computeFallingReward(pct, fgState.diff);
-        if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) UserProfile.awardCredits(rew.sc);
+        awardSc(rew.sc);
         if (fgResultBox) {
           fgResultBox.classList.remove('hidden');
           fgResultBox.innerHTML =
@@ -41256,6 +42013,15 @@ function handleWordCompleted(item, opts = {}) {
         runStep();
       }
 
+      function setFgModeLocked(locked) {
+        ['fg-diff-seg', 'fg-input-seg'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle('fg-seg-locked', Boolean(locked));
+          el.querySelectorAll('button').forEach((btn) => { btn.disabled = Boolean(locked); });
+        });
+      }
+
       function syncFgModeButtons() {
         document.querySelectorAll('#fg-diff-seg .fg-seg-btn, #fg-pre-diff .fg-choice-btn').forEach((x) => x.classList.toggle('active', x.dataset.diff === fgState.diff));
         document.querySelectorAll('#fg-input-seg .fg-seg-btn, #fg-pre-input .fg-choice-btn').forEach((x) => x.classList.toggle('active', x.dataset.in === fgState.inputMode));
@@ -41274,17 +42040,24 @@ function handleWordCompleted(item, opts = {}) {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      function openFallingGame(words) {
+      function openFallingGame(words, opts = {}) {
+        const source = opts.source === 'roadmap' ? 'roadmap' : 'starred';
+        const minWords = typeof opts.minWords === 'number' ? opts.minWords : (source === 'roadmap' ? 1 : 11);
         const clean = (words || []).map((w) => ({
           word: String(w.word || '').trim(),
           pinyin: String(w.pinyin || '').trim(),
           vi: String(w.vi || '').trim(),
         })).filter((w) => w.word);
-        if (clean.length < 10) {
-          alert(`Cần chọn ít nhất 10 từ trong Ôn tập để chơi Game rơi chữ (hiện có ${clean.length}/10 từ).`);
+        if (clean.length < minWords) {
+          const msg = source === 'starred'
+            ? `Mục Ôn tập cần chọn trên 10 từ (từ 11 từ trở lên) để chơi Game rơi chữ (đã chọn ${clean.length} từ).`
+            : `Ải này chưa đủ từ để chơi Game rơi chữ.`;
+          alert(msg);
           return;
         }
         fgState.isDuel = false;
+        fgState.source = source;
+        fgState.sourceLabel = opts.sourceLabel || (source === 'roadmap' ? `Lộ trình · Full ải (${clean.length} từ)` : `Ôn tập (${clean.length} từ đã chọn)`);
         fgState.pool = clean;
         fgState.mistakes = 0;
         clearFgCountdown();
@@ -41296,8 +42069,20 @@ function handleWordCompleted(item, opts = {}) {
         document.getElementById('btn-fg-pause')?.classList.remove('hidden');
         document.getElementById('fg-pregame-card')?.classList.remove('hidden');
         document.getElementById('fg-play-wrap')?.classList.add('hidden');
+        const backBtn = document.getElementById('btn-fg-back');
+        if (backBtn) {
+          const zh = backBtn.querySelector('.zh-main');
+          const vi = backBtn.querySelector('.vi-sub');
+          if (zh) zh.textContent = source === 'roadmap' ? '返回修习' : '返回温故';
+          if (vi) vi.textContent = source === 'roadmap' ? 'Về Lộ trình' : 'Về Ôn tập';
+        }
         const subEl = document.getElementById('fg-pregame-sub');
-        if (subEl) subEl.textContent = `Đã chọn ${clean.length} từ từ mục Ôn tập · Hãy chọn mức độ trước khi bắt đầu`;
+        if (subEl) {
+          subEl.textContent = source === 'roadmap'
+            ? `${fgState.sourceLabel} · Chơi toàn bộ ải · Chọn mức độ trước khi bắt đầu`
+            : `Đã chọn ${clean.length} từ từ mục Ôn tập · Hãy chọn mức độ trước khi bắt đầu`;
+        }
+        setFgModeLocked(false);
         syncFgModeButtons();
         showFgScreenShell();
       }
@@ -41371,6 +42156,7 @@ function handleWordCompleted(item, opts = {}) {
       document.getElementById('btn-fg-pregame-start')?.addEventListener('click', () => {
         document.getElementById('fg-pregame-card')?.classList.add('hidden');
         document.getElementById('fg-play-wrap')?.classList.remove('hidden');
+        setFgModeLocked(true);
         startFallingRun();
       });
 
@@ -41392,29 +42178,62 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       const starredGridEl = document.getElementById('starred-grid');
+      const updateStarredPickUi = () => {
+        const countEl = document.getElementById('starred-fg-pick-count');
+        if (!countEl) return;
+        const pickedN = document.querySelectorAll('#starred-grid .starred-card.fg-picked').length;
+        countEl.innerHTML = pickedN > 10
+          ? `Đã chọn <strong>${pickedN}</strong> từ · Đủ điều kiện chơi Game rơi chữ!`
+          : `Chạm vào thẻ từ để chọn chơi Game rơi chữ (cần chọn &gt; 10 từ · đã chọn <strong>${pickedN}</strong>)`;
+        countEl.classList.toggle('is-ready', pickedN > 10);
+      };
+
       if (starredGridEl) {
         starredGridEl.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
           const card = e.target.closest('.starred-card');
           if (!card) return;
           card.classList.toggle('fg-picked');
+          updateStarredPickUi();
         });
       }
 
+      document.getElementById('btn-starred-pick-all')?.addEventListener('click', () => {
+        document.querySelectorAll('#starred-grid .starred-card').forEach((c) => c.classList.add('fg-picked'));
+        updateStarredPickUi();
+      });
+
+      document.getElementById('btn-starred-pick-clear')?.addEventListener('click', () => {
+        document.querySelectorAll('#starred-grid .starred-card.fg-picked').forEach((c) => c.classList.remove('fg-picked'));
+        updateStarredPickUi();
+      });
+
       document.getElementById('btn-starred-falling-game')?.addEventListener('click', () => {
-        const allCards = Array.from(document.querySelectorAll('#starred-grid .starred-card'));
-        const pickedCards = allCards.filter((c) => c.classList.contains('fg-picked'));
-        const useCards = pickedCards.length > 0 ? pickedCards : allCards;
-        const words = useCards.map((c) => ({
+        const pickedCards = Array.from(document.querySelectorAll('#starred-grid .starred-card.fg-picked'));
+        if (pickedCards.length <= 10) {
+          alert(`Mục Ôn tập phải chọn trên 10 từ (từ 11 từ trở lên) để chơi Game rơi chữ! Hiện bạn mới chọn ${pickedCards.length} từ.`);
+          return;
+        }
+        const words = pickedCards.map((c) => ({
           word: (c.querySelector('.starred-char')?.textContent || '').trim(),
           pinyin: (c.querySelector('.starred-pinyin')?.textContent || '').trim(),
           vi: (c.querySelector('.starred-meaning')?.textContent || '').trim(),
         })).filter((x) => x.word);
-        openFallingGame(words);
+        openFallingGame(words, { source: 'starred', minWords: 11 });
       });
 
       document.getElementById('btn-fg-back')?.addEventListener('click', closeFallingGame);
-      document.getElementById('btn-fg-restart')?.addEventListener('click', startFallingRun);
+      document.getElementById('btn-fg-restart')?.addEventListener('click', () => {
+        if (fgState.isDuel) return;
+        clearFgCountdown();
+        fgState.running = false;
+        if (fgState.raf) { cancelAnimationFrame(fgState.raf); fgState.raf = null; }
+        clearCurrentFgWord();
+        setFgModeLocked(false);
+        document.getElementById('fg-pregame-card')?.classList.remove('hidden');
+        document.getElementById('fg-play-wrap')?.classList.add('hidden');
+        syncFgModeButtons();
+      });
       document.getElementById('btn-fg-pause')?.addEventListener('click', (e) => {
         fgState.paused = !fgState.paused;
         e.currentTarget.textContent = fgState.paused ? 'Tiếp tục' : 'Tạm dừng';
@@ -41424,16 +42243,16 @@ function handleWordCompleted(item, opts = {}) {
 
       document.querySelectorAll('#fg-diff-seg .fg-seg-btn').forEach((b) => {
         b.addEventListener('click', () => {
+          if (fgState.running || fgState.isDuel) return;
           fgState.diff = b.dataset.diff;
-          document.querySelectorAll('#fg-diff-seg .fg-seg-btn').forEach((x) => x.classList.toggle('active', x === b));
-          startFallingRun();
+          syncFgModeButtons();
         });
       });
       document.querySelectorAll('#fg-input-seg .fg-seg-btn').forEach((b) => {
         b.addEventListener('click', () => {
+          if (fgState.running || fgState.isDuel) return;
           fgState.inputMode = b.dataset.in;
-          document.querySelectorAll('#fg-input-seg .fg-seg-btn').forEach((x) => x.classList.toggle('active', x === b));
-          startFallingRun();
+          syncFgModeButtons();
         });
       });
 
