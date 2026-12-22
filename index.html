@@ -82,6 +82,7 @@
       --font-pinyin: 'Gentium Plus', Georgia, 'Times New Roman', serif;
       --font-ui: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-calligraphy: 'Ma Shan Zheng', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', cursive;
+      --font-brand: var(--font-calligraphy);
 
       --radius-sm: 7px;
       --radius-md: 11px;
@@ -2708,19 +2709,7 @@
       /* Styled globally by V79 macOS scrollbar */
     }
 
-    .trans-body::-webkit-scrollbar,
-    .article-trans-body::-webkit-scrollbar {
-      width: 5px;
-    }
-    .trans-body::-webkit-scrollbar-track,
-    .article-trans-body::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .trans-body::-webkit-scrollbar-thumb,
-    .article-trans-body::-webkit-scrollbar-thumb {
-      background: rgba(74, 112, 88, 0.35);
-      border-radius: 999px;
-    }
+    /* Legacy scrollbar override removed in V80 — unified with V79 macOS scrollbar */
 
     .trans-body *,
     .article-trans-body * {
@@ -18825,7 +18814,7 @@
           </button>
         </div>
 
-        <div class="word-prompt-card ink-box stagger-item">
+        <div id="word-prompt-card" class="word-prompt-card ink-box stagger-item">
           <div class="prompt-meta-row">
             <span id="prompt-hsk-badge" class="hsk-badge lv-1">HSK 1</span>
             <span id="prompt-char-count" class="vi-sub"></span>
@@ -35945,7 +35934,12 @@ function handleWordCompleted(item, opts = {}) {
           state.userProfile.name = '';
           state.userProfile.socialCredits = 0;
           state.userProfile.duelWins = 0;
+          state.userProfile.frame = 'iron';
+          state.userProfile.recent = null;
+          state.userProfile.favSong = null;
           safeRemoveKey(STORAGE_KEYS.userProfile);
+          safeRemoveKey('moyun_rank_moments_v1');
+          if (window.MoyunV51 && window.MoyunV51.renderRankMoments) window.MoyunV51.renderRankMoments();
 
           state.practiceMap = {};
           safeRemoveKey(STORAGE_KEYS.mastered);
@@ -44121,10 +44115,12 @@ function handleWordCompleted(item, opts = {}) {
           }, 1540));
         };
 
-        const onClickSkip = () => {
-          if (performance.now() - startAt > 2200) triggerBlackoutThenBlast(true);
+        overlay.onclick = () => {
+          if (performance.now() - startAt > 2200) {
+            overlay.onclick = null;
+            triggerBlackoutThenBlast();
+          }
         };
-        overlay.addEventListener('click', onClickSkip, { once: true });
 
         devIntroTimers.push(setTimeout(() => {
           overlay.classList.add('open');
@@ -44469,7 +44465,7 @@ function handleWordCompleted(item, opts = {}) {
           document.querySelectorAll('.roadmap-topic-stats').forEach((el) => {
             const t = el.textContent;
             if (isZh && (t.includes('từ') || t.includes('ải thông quan'))) {
-              el.textContent = t.replace(/từ/g, '词').replace(/ải thông quan/g, '关已通关');
+              el.textContent = t.replace(/\s*từ(?=\s|$|[·,.)])/g, ' 词').replace(/ải thông quan/g, '关已通关');
             } else if (!isZh && (t.includes('词') || t.includes('关已通关'))) {
               el.textContent = t.replace(/词/g, 'từ').replace(/关已通关/g, 'ải thông quan');
             }
@@ -44489,7 +44485,7 @@ function handleWordCompleted(item, opts = {}) {
           if (radProg) {
             const h = radProg.innerHTML;
             if (isZh && h.includes('Đã làm quen')) {
-              radProg.innerHTML = h.replace('Đã làm quen', '已掌握').replace(/\s*bộ/, ' 部');
+              radProg.innerHTML = h.replace('Đã làm quen', '已掌握').replace(/\s*bộ(?=\s|$|[<,.)])/, ' 部');
             } else if (!isZh && h.includes('已掌握')) {
               radProg.innerHTML = h.replace('已掌握', 'Đã làm quen').replace(/\s*部/, ' bộ');
             }
@@ -44785,10 +44781,12 @@ function handleWordCompleted(item, opts = {}) {
           }, 1260));
         };
 
-        const onClickSkip = () => {
-          if (performance.now() - startAt > 2000) beginDissolve();
+        overlay.onclick = () => {
+          if (performance.now() - startAt > 2000) {
+            overlay.onclick = null;
+            beginDissolve();
+          }
         };
-        overlay.addEventListener('click', onClickSkip, { once: true });
 
         adminIntroTimers.push(setTimeout(() => overlay.classList.add('open'), 60));
 
