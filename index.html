@@ -11111,6 +11111,14 @@
       margin-right: 6px;
     }
 
+    /* DEV Logo: Soft Indigo-Purple (#5B5FC7) matching Starred tab */
+    .role-badge.role-dev {
+      background: linear-gradient(135deg, #4b4fb5 0%, #6d71e0 100%);
+      color: #ffffff;
+      border: 1px solid #a5a8f8;
+      box-shadow: 0 2px 7px rgba(91, 95, 199, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
     /* ADMIN Logo: Cinnabar Crimson + Gold Seal */
     .role-badge.role-admin {
       background: linear-gradient(135deg, #a61d17 0%, #d4382c 100%);
@@ -11135,6 +11143,11 @@
 
     .profile-rank-tier-name {
       align-items: center;
+    }
+
+    .lb-row.is-dev-row {
+      border-color: rgba(91, 95, 199, 0.48);
+      background: linear-gradient(135deg, rgba(244, 245, 254, 0.96), rgba(235, 237, 252, 0.9));
     }
 
     .lb-row.is-admin-row {
@@ -11206,6 +11219,12 @@
       background: linear-gradient(135deg, #a61d17 0%, #d4382c 100%);
       color: #fff6dc;
       border: 1px solid #e3b24c;
+    }
+
+    .acc-tier-pill.tier-dev {
+      background: linear-gradient(135deg, #4b4fb5 0%, #6d71e0 100%);
+      color: #ffffff;
+      border: 1px solid #a5a8f8;
     }
 
     .acc-box {
@@ -14892,14 +14911,14 @@
       box-shadow: 0 12px 30px rgba(20, 14, 6, 0.42), inset 0 0 0 1px rgba(243, 210, 116, 0.34);
     }
     .profile-score-card[data-pframe="admin"] {
-      background: linear-gradient(145deg, #2a0e0d 0%, #4d1614 55%, #230b0a 100%);
-      border: 1.6px solid #e3b24c;
-      box-shadow: 0 12px 30px rgba(118, 18, 14, 0.44), inset 0 0 0 1px rgba(255, 220, 140, 0.3);
+      background: linear-gradient(145deg, #21374c 0%, #355876 55%, #1c2f42 100%);
+      border: 1.6px solid #8db3d1;
+      box-shadow: 0 12px 30px rgba(28, 50, 72, 0.42), inset 0 0 0 1px rgba(214, 230, 242, 0.26);
     }
     .profile-score-card[data-pframe="dev"] {
-      background: linear-gradient(155deg, #0d0d10 0%, #1b1b20 55%, #0f0f13 100%);
-      border: 1.6px solid #63636e;
-      box-shadow: 0 12px 30px rgba(6, 6, 10, 0.46), inset 0 0 0 1px rgba(250, 250, 250, 0.16);
+      background: linear-gradient(155deg, #070712 0%, #13142c 55%, #06060f 100%);
+      border: 1.8px solid #6e72db;
+      box-shadow: 0 12px 34px rgba(8, 9, 22, 0.78), 0 0 22px rgba(91, 95, 199, 0.34), inset 0 0 0 1px rgba(155, 159, 245, 0.26);
     }
 
     /* High-contrast text & header overrides for dark role frames (PRO / ADMIN / DEV) */
@@ -14926,8 +14945,8 @@
       color: rgba(255, 248, 232, 0.84);
     }
     .profile-score-card[data-pframe="pro"] .profile-score-val { color: #f7d97e; }
-    .profile-score-card[data-pframe="admin"] .profile-score-val { color: #ffd97d; }
-    .profile-score-card[data-pframe="dev"] .profile-score-val { color: #ffffff; }
+    .profile-score-card[data-pframe="admin"] .profile-score-val { color: #dcebf7; }
+    .profile-score-card[data-pframe="dev"] .profile-score-val { color: #c7cafc; }
 
     .profile-score-card[data-pframe="pro"] .profile-rr-head,
     .profile-score-card[data-pframe="pro"] .profile-rank-next,
@@ -15298,6 +15317,7 @@
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       z-index: 3;
       pointer-events: none;
       opacity: var(--glare-op, 0);
@@ -15963,7 +15983,7 @@
     .fg-choice-btn.active strong { color: #3f4396; }
 
 
-    /* V57: LOCKED FALLING GAME MODE PILLS & WOW-FACTOR DEV OF 墨韵练字 FRAME */
+    /* V57: LOCKED FALLING GAME MODE PILLS & WOW-FACTOR DEV墨韵练字 FRAME */
     .fg-seg.fg-seg-locked {
       opacity: 0.64;
       pointer-events: none;
@@ -15980,15 +16000,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 4px;
       padding: 5px 14px;
       margin-bottom: 4px;
       border-radius: 999px;
-      background: linear-gradient(120deg, rgba(15, 23, 42, 0.92) 0%, rgba(24, 24, 32, 0.96) 50%, rgba(12, 34, 52, 0.92) 100%);
-      border: 1.2px solid rgba(125, 211, 252, 0.65);
+      background: linear-gradient(120deg, rgba(11, 12, 28, 0.96) 0%, rgba(24, 26, 58, 0.98) 50%, rgba(10, 11, 24, 0.96) 100%);
+      border: 1.3px solid rgba(128, 132, 234, 0.78);
       box-shadow:
-        0 0 18px rgba(56, 189, 248, 0.30),
-        inset 0 0 10px rgba(125, 211, 252, 0.16);
+        0 0 20px rgba(91, 95, 199, 0.38),
+        inset 0 0 10px rgba(155, 159, 245, 0.18);
       overflow: hidden;
       user-select: none;
     }
@@ -15996,7 +16016,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 48%, transparent 74%);
+      background: linear-gradient(110deg, transparent 22%, rgba(224, 226, 255, 0.36) 48%, transparent 74%);
       transform: translateX(-130%);
       animation: devBannerSheen 3.6s ease-in-out infinite;
       pointer-events: none;
@@ -16009,9 +16029,10 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8, 0 0 14px #7dd3fc;
+      background: #8f93f5;
+      box-shadow: 0 0 8px #8f93f5, 0 0 16px #5B5FC7;
       flex-shrink: 0;
+      margin-right: 3px;
       animation: devDotPulse 2s ease-in-out infinite;
     }
     @keyframes devDotPulse {
@@ -16020,22 +16041,22 @@
     }
     .dev-creator-mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #bae6fd;
+      letter-spacing: 0.10em;
+      color: #c7cafc;
       text-transform: uppercase;
     }
     .dev-creator-zh {
       font-family: var(--font-calligraphy);
       font-size: 1.24rem;
       line-height: 1;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 50%, #fde68a 100%);
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #ffffff 0%, #d8dbff 52%, #8f93f5 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
+      filter: drop-shadow(0 0 9px rgba(91, 95, 199, 0.55));
     }
     .dev-creator-ver {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -16044,23 +16065,23 @@
       letter-spacing: 0.08em;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.42);
-      color: #e0f2fe;
+      background: rgba(91, 95, 199, 0.22);
+      border: 1px solid rgba(155, 159, 245, 0.42);
+      color: #e6e8ff;
     }
 
-    /* Elevated Obsidian-Cyan Holographic Glow on DEV Card */
+    /* V67: Deep Obsidian with Soft Indigo-Purple (#5B5FC7) Glow on DEV Card */
     .profile-score-card[data-pframe="dev"] {
       background:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 56%),
-        radial-gradient(circle at 85% 95%, rgba(253, 224, 71, 0.10) 0%, transparent 50%),
-        linear-gradient(155deg, #07080d 0%, #111420 52%, #08090f 100%) !important;
-      border: 1.8px solid rgba(125, 211, 252, 0.62) !important;
+        radial-gradient(circle at 50% 0%, rgba(91, 95, 199, 0.20) 0%, transparent 54%),
+        radial-gradient(circle at 85% 95%, rgba(124, 128, 232, 0.14) 0%, transparent 50%),
+        linear-gradient(155deg, #060610 0%, #101126 52%, #05050d 100%) !important;
+      border: 1.8px solid rgba(126, 130, 232, 0.78) !important;
       box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.28),
-        0 14px 36px rgba(4, 10, 22, 0.62),
-        0 0 28px rgba(56, 189, 248, 0.20),
-        inset 0 0 28px rgba(56, 189, 248, 0.08) !important;
+        0 0 0 1px rgba(91, 95, 199, 0.38),
+        0 16px 40px rgba(7, 8, 20, 0.84),
+        0 0 30px rgba(91, 95, 199, 0.30),
+        inset 0 0 24px rgba(126, 130, 232, 0.09) !important;
     }
     body.ldm-mode .profile-score-card[data-pframe="dev"] .dev-creator-banner::after,
     body.ldm-mode .dev-creator-dot {
@@ -16068,7 +16089,7 @@
     }
 
 
-    /* V58/V59: IMPERIAL ADM OF 墨韵练字 UPGRADE (DEV uses standard overflow inset like Sovereign) */
+    /* V65: SLATE-INDIGO (SƠN LAM #355876) ADMIN墨韵练字 UPGRADE */
 
     .adm-creator-banner {
       display: none;
@@ -16078,15 +16099,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 4px;
       padding: 5px 15px;
       margin-bottom: 4px;
       border-radius: 999px;
-      background: linear-gradient(120deg, rgba(64, 14, 12, 0.94) 0%, rgba(112, 22, 18, 0.96) 50%, rgba(56, 12, 10, 0.94) 100%);
-      border: 1.3px solid rgba(227, 178, 76, 0.78);
+      background: linear-gradient(120deg, rgba(31, 52, 72, 0.95) 0%, rgba(53, 88, 118, 0.97) 50%, rgba(28, 47, 66, 0.95) 100%);
+      border: 1.3px solid rgba(165, 198, 224, 0.72);
       box-shadow:
-        0 0 18px rgba(227, 178, 76, 0.32),
-        inset 0 0 10px rgba(255, 224, 130, 0.2);
+        0 0 16px rgba(92, 141, 182, 0.28),
+        inset 0 0 10px rgba(214, 230, 242, 0.16);
       overflow: hidden;
       user-select: none;
     }
@@ -16094,7 +16115,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 22%, rgba(255, 238, 178, 0.38) 48%, transparent 74%);
+      background: linear-gradient(110deg, transparent 22%, rgba(232, 242, 250, 0.34) 48%, transparent 74%);
       transform: translateX(-130%);
       animation: devBannerSheen 3.6s ease-in-out infinite;
       pointer-events: none;
@@ -16103,41 +16124,42 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #ffd67a;
-      box-shadow: 0 0 8px #ffd67a, 0 0 14px #f59e0b;
+      background: #9ec3df;
+      box-shadow: 0 0 8px #9ec3df, 0 0 14px #5c8db6;
       flex-shrink: 0;
+      margin-right: 3px;
       animation: devDotPulse 2s ease-in-out infinite;
     }
     .adm-creator-mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #fde68a;
+      letter-spacing: 0.10em;
+      color: #d6e6f2;
       text-transform: uppercase;
     }
     .adm-creator-zh {
       font-family: var(--font-calligraphy);
       font-size: 1.24rem;
       line-height: 1;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, #fffdf5 0%, #fde68a 52%, #f59e0b 100%);
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #f8fbfe 0%, #d6e6f2 52%, #9ec3df 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+      filter: drop-shadow(0 0 8px rgba(92, 141, 182, 0.4));
     }
     .profile-score-card[data-pframe="admin"] {
       background:
-        radial-gradient(circle at 50% 0%, rgba(227, 178, 76, 0.20) 0%, transparent 56%),
-        radial-gradient(circle at 85% 95%, rgba(212, 56, 44, 0.22) 0%, transparent 52%),
-        linear-gradient(145deg, #240a09 0%, #4a1412 52%, #1d0807 100%) !important;
-      border: 1.8px solid rgba(227, 178, 76, 0.78) !important;
+        radial-gradient(circle at 50% 0%, rgba(122, 166, 202, 0.24) 0%, transparent 56%),
+        radial-gradient(circle at 85% 95%, rgba(71, 117, 156, 0.22) 0%, transparent 52%),
+        linear-gradient(145deg, #21374c 0%, #355876 52%, #1d3245 100%) !important;
+      border: 1.8px solid rgba(158, 195, 223, 0.72) !important;
       box-shadow:
-        0 0 0 1px rgba(227, 178, 76, 0.30),
-        0 14px 36px rgba(84, 12, 10, 0.56),
-        0 0 26px rgba(227, 178, 76, 0.22),
-        inset 0 0 26px rgba(255, 214, 122, 0.08) !important;
+        0 0 0 1px rgba(92, 141, 182, 0.30),
+        0 14px 36px rgba(24, 42, 60, 0.50),
+        0 0 24px rgba(92, 141, 182, 0.22),
+        inset 0 0 26px rgba(214, 230, 242, 0.09) !important;
     }
     body.ldm-mode .profile-score-card[data-pframe="admin"] .adm-creator-banner::after,
     body.ldm-mode .adm-creator-dot {
@@ -16247,6 +16269,233 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+
+    /* V63: SMOOTH MOBILE TOUCH-HOLD 3D TILT ON LEADERBOARD POPOUT CARD */
+    .popout-full-card.is-elite-3d {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+
+    /* V67: DEVELOPER? REDEEM LINK & BOX */
+    .acc-dev-trigger-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+    .acc-dev-trigger-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      opacity: 0.78;
+      transition: color 180ms ease, opacity 180ms ease, background-color 180ms ease;
+    }
+    .acc-dev-trigger-btn:hover {
+      color: #5B5FC7;
+      opacity: 1;
+      background: rgba(91, 95, 199, 0.08);
+    }
+    .acc-dev-redeem-box {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1.2px dashed rgba(91, 95, 199, 0.45);
+      background: rgba(244, 245, 253, 0.94);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      animation: fadeRise 220ms cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+    .acc-dev-redeem-box.hidden,
+    .acc-dev-trigger-row.hidden {
+      display: none !important;
+    }
+    .acc-dev-redeem-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #4A4EB5;
+      letter-spacing: 0.05em;
+    }
+
+    /* V67: EXCLUSIVE DEVELOPER LOGIN CINEMATIC INTRO (~5.2s) */
+    @keyframes devUiRumble {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-4px, 2px, 0); }
+      30% { transform: translate3d(4px, -2px, 0); }
+      48% { transform: translate3d(-3px, -2px, 0); }
+      66% { transform: translate3d(3px, 2px, 0); }
+      84% { transform: translate3d(-2px, 1px, 0); }
+    }
+    body.dev-intro-shake .app-shell {
+      animation: devUiRumble 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .dev-login-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      background: radial-gradient(circle at 50% 48%, #101228 0%, #070713 58%, #030308 100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), visibility 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dev-login-intro.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .dev-login-intro.dissolving {
+      opacity: 0;
+      filter: blur(18px);
+      transform: scale(1.03);
+      pointer-events: none;
+      transition:
+        opacity 1150ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.ldm-mode .dev-login-intro.dissolving {
+      filter: none !important;
+      transform: none !important;
+    }
+    .dev-intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .dev-intro-text-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+      max-width: min(92vw, 760px);
+      gap: 14px;
+      pointer-events: none;
+    }
+    .dev-intro-zh {
+      margin: 0;
+      font-family: var(--font-hanzi);
+      font-style: italic;
+      font-size: clamp(2.05rem, 6vw, 3.55rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(133, 137, 242, 0.55), 0 2px 14px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      filter: blur(16px);
+      transform: translate3d(0, 22px, 0) scale(0.95);
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1050ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dev-intro-en {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', var(--font-ui), sans-serif;
+      font-size: clamp(0.96rem, 2.3vw, 1.2rem);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #c7cafc;
+      text-shadow: 0 0 14px rgba(91, 95, 199, 0.5);
+      opacity: 0;
+      filter: blur(10px);
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 950ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 980ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 950ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dev-login-intro.show-zh .dev-intro-zh {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .dev-login-intro.show-en .dev-intro-en {
+      opacity: 0.92;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
+    body.ldm-mode .dev-intro-zh,
+    body.ldm-mode .dev-intro-en {
+      filter: none !important;
+    }
+
+
+    /* V69: CLEAN 3D FRAME SHADOWS INSIDE PROFILE MODAL (ZERO CLIPPED DARK HALO) */
+    #profile-panes-stage {
+      overflow: visible;
+    }
+    #profile-modal .profile-score-card.has-overflow-frame {
+      margin: 18px 14px;
+    }
+    #profile-modal .profile-score-card.is-elite-3d {
+      box-shadow: 0 6px 18px rgba(20, 18, 28, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+    }
+    #profile-modal .profile-score-card[data-pframe="dev"] {
+      box-shadow: 0 6px 18px rgba(22, 24, 62, 0.22), 0 0 14px rgba(91, 95, 199, 0.22), inset 0 0 18px rgba(126, 130, 232, 0.08) !important;
+    }
+    #profile-modal .profile-score-card[data-pframe="admin"] {
+      box-shadow: 0 6px 18px rgba(28, 50, 72, 0.20), 0 0 12px rgba(92, 141, 182, 0.18), inset 0 0 18px rgba(214, 230, 242, 0.08) !important;
+    }
+    #profile-modal .profile-score-card[data-pframe="pro"] {
+      box-shadow: 0 6px 18px rgba(42, 30, 10, 0.20), 0 0 12px rgba(212, 155, 36, 0.20), inset 0 0 0 1px rgba(243, 210, 116, 0.26) !important;
+    }
+    #profile-modal .profile-score-card[data-pframe="zenith"],
+    #profile-modal .profile-score-card[data-pframe="sovereign"],
+    #profile-modal .profile-score-card[data-pframe="vanguard"] {
+      box-shadow: 0 6px 18px rgba(20, 16, 28, 0.20), inset 0 0 0 1px rgba(255, 240, 190, 0.24) !important;
+    }
+    @media (max-width: 768px) {
+      #profile-modal .profile-score-card.has-overflow-frame {
+        margin: 14px 8px;
+      }
+    }
+
+    /* V69: DYING-BULB FLICKER + EXPLOSIVE SURGE FOR DEVELOPER LOGIN INTRO */
+    @keyframes devBulbFlicker {
+      0%   { opacity: 1;    filter: brightness(1) blur(0px); }
+      10%  { opacity: 0.32; filter: brightness(0.65) blur(1px); }
+      16%  { opacity: 0.96; filter: brightness(1.18) blur(0px); }
+      26%  { opacity: 0.18; filter: brightness(0.5) blur(1.5px); }
+      33%  { opacity: 0.88; filter: brightness(1.1) blur(0px); }
+      44%  { opacity: 0.42; filter: brightness(0.72) blur(0.8px); }
+      52%  { opacity: 0.12; filter: brightness(0.45) blur(2px); }
+      60%  { opacity: 1;    filter: brightness(1.35) blur(0px); }
+      72%  { opacity: 0.22; filter: brightness(0.55) blur(1.4px); }
+      82%  { opacity: 1;    filter: brightness(1.45) blur(0px); text-shadow: 0 0 36px rgba(159, 163, 255, 0.95), 0 0 14px #ffffff; }
+      100% { opacity: 0.15; filter: brightness(1.6) blur(3px); }
+    }
+    .dev-login-intro.flicker-text .dev-intro-zh {
+      animation: devBulbFlicker 1350ms linear forwards;
+    }
+    .dev-login-intro.flicker-text .dev-intro-en {
+      animation: devBulbFlicker 1350ms linear 70ms forwards;
+    }
+    body.ldm-mode .dev-login-intro.flicker-text .dev-intro-zh,
+    body.ldm-mode .dev-login-intro.flicker-text .dev-intro-en {
+      filter: none !important;
     }
 
   </style>
@@ -18593,7 +18842,7 @@
             <div id="profile-score-card" class="profile-score-card" data-pframe="iron">
               <canvas id="profile-frame-canvas" class="profile-frame-canvas" aria-hidden="true"></canvas>
               <div class="profile-score-inner">
-                <div class="dev-creator-banner" aria-label="DEV OF 墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV OF</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADM OF 墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADM OF</span><span class="adm-creator-zh">墨韵练字</span></div>
+                <div class="dev-creator-banner" aria-label="DEV墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADMIN墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADMIN</span><span class="adm-creator-zh">墨韵练字</span></div>
                 <div class="profile-score-label" style="display:inline-flex;align-items:center;gap:6px;">
                   <span>社会信用分 · Social Credits</span>
                   <svg class="cn-flag-svg" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#DE2910"/><polygon points="5,2.2 5.9,4.9 8.7,4.9 6.4,6.6 7.3,9.3 5,7.6 2.7,9.3 3.6,6.6 1.3,4.9 4.1,4.9" fill="#FFDE00"/><circle cx="10.2" cy="2.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="4.6" r="0.95" fill="#FFDE00"/><circle cx="11.9" cy="7.3" r="0.95" fill="#FFDE00"/><circle cx="10.2" cy="9.3" r="0.95" fill="#FFDE00"/></svg>
@@ -18748,7 +18997,19 @@
                 </button>
               </form>
 
-              <!-- ADMIN ONLY: Code Generator & Manager -->
+              <!-- DEVELOPER? Secret One-Time Activation -->
+              <div id="acc-dev-trigger-row" class="acc-dev-trigger-row hidden">
+                <button type="button" id="btn-acc-dev-toggle" class="acc-dev-trigger-btn">developer?</button>
+              </div>
+              <form id="acc-dev-redeem-form" class="acc-dev-redeem-box hidden" novalidate>
+                <div class="acc-dev-redeem-title">&lt;/&gt; DEVELOPER SECRET KEY (1-TIME USE)</div>
+                <div class="acc-redeem-row">
+                  <input id="acc-dev-code-input" class="text-input" type="password" maxlength="40" placeholder="Nhập mã bí mật Developer..." autocomplete="off" />
+                  <button type="submit" id="btn-acc-dev-redeem" class="btn btn-primary acc-mini-btn">Xác thực</button>
+                </div>
+              </form>
+
+              <!-- ADMIN / DEV: Code Generator & Manager -->
               <div id="acc-admin-panel" class="acc-admin-panel hidden">
                 <div class="acc-admin-head">
                   <span class="role-badge role-admin role-sm">ADMIN</span>
@@ -18791,7 +19052,7 @@
         </button>
       </div>
       <div class="profile-score-inner">
-        <div class="dev-creator-banner" aria-label="DEV OF 墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV OF</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADM OF 墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADM OF</span><span class="adm-creator-zh">墨韵练字</span></div>
+        <div class="dev-creator-banner" aria-label="DEV墨韵练字"><span class="dev-creator-dot" aria-hidden="true"></span><span class="dev-creator-mono">DEV</span><span class="dev-creator-zh">墨韵练字</span></div><div class="adm-creator-banner" aria-label="ADMIN墨韵练字"><span class="adm-creator-dot" aria-hidden="true"></span><span class="adm-creator-mono">ADMIN</span><span class="adm-creator-zh">墨韵练字</span></div>
         <div id="popout-player-name" class="popout-player-name"></div>
         <div class="profile-rank-hero">
           <div id="popout-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
@@ -23370,7 +23631,6 @@
             return;
           }
           rafId = requestAnimationFrame(tick);
-          if (state.isPointerWriting) return;
 
           const dt = Math.min((now - lastTime) / 1000, 0.05);
           lastTime = now;
@@ -26747,7 +27007,7 @@
       // 3B-2. VALORANT 25-TIER BILINGUAL RANK SYSTEM (100 SC / TIER + OFFICIAL ICONS + RANK UP)
       // ============================================================
       const ValorantRanks = (() => {
-        const API_URL = 'https://valorant-api.com/v1/competitivetiers';
+        const API_URL = ''; // V65: 100% original inline SVG rank emblems (no external Valorant logos)
         const TIERS = [
           { tier: 3, zh: '黑铁一', en: 'IRON 1', short: 'I1', color: '#6b7075', bgCenter: '#ECEEF0', bgEdge: '#D8DCE2', ruColor: '#3D444E' },
           { tier: 4, zh: '黑铁二', en: 'IRON 2', short: 'I2', color: '#6b7075', bgCenter: '#ECEEF0', bgEdge: '#D8DCE2', ruColor: '#3D444E' },
@@ -26767,25 +27027,25 @@
           { tier: 18, zh: '钻石一', en: 'DIAMOND 1', short: 'D1', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
           { tier: 19, zh: '钻石二', en: 'DIAMOND 2', short: 'D2', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
           { tier: 20, zh: '钻石三', en: 'DIAMOND 3', short: 'D3', color: '#9c52be', bgCenter: '#F4E9FA', bgEdge: '#E3CCEF', ruColor: '#6B398C' },
-          { tier: 21, zh: '超凡一', en: 'ASCENDANT 1', short: 'A1', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
-          { tier: 22, zh: '超凡二', en: 'ASCENDANT 2', short: 'A2', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
-          { tier: 23, zh: '超凡三', en: 'ASCENDANT 3', short: 'A3', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
-          { tier: 24, zh: '神话一', en: 'IMMORTAL 1', short: 'IM1', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
-          { tier: 25, zh: '神话二', en: 'IMMORTAL 2', short: 'IM2', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
-          { tier: 26, zh: '神话三', en: 'IMMORTAL 3', short: 'IM3', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
-          { tier: 27, minSc: 2400, zh: '无畏战魂', en: 'RADIANT', short: 'RAD', color: '#cfa126', bgCenter: '#FFF9E6', bgEdge: '#FAECB9', ruColor: '#96670E' },
-          { tier: 28, minSc: 4200, zh: '无畏一', en: 'RADIANT 1', short: 'R1', color: '#d96b1f', bgCenter: '#FFF4E6', bgEdge: '#F9D6B0', ruColor: '#9E3E0B' },
-          { tier: 29, minSc: 6100, zh: '无畏二', en: 'RADIANT 2', short: 'R2', color: '#d9571f', bgCenter: '#FFF2E4', bgEdge: '#F8CCA4', ruColor: '#9E330B' },
-          { tier: 30, minSc: 8000, zh: '无畏三', en: 'RADIANT 3', short: 'R3', color: '#cf421f', bgCenter: '#FFEEE2', bgEdge: '#F6BF9A', ruColor: '#96230B' },
+          { tier: 21, zh: '翡翠一', en: 'EMERALD 1', short: 'E1', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 22, zh: '翡翠二', en: 'EMERALD 2', short: 'E2', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 23, zh: '翡翠三', en: 'EMERALD 3', short: 'E3', color: '#1a925e', bgCenter: '#E2F6EE', bgEdge: '#C2E9D9', ruColor: '#196948' },
+          { tier: 24, zh: '红宝一', en: 'RUBY 1', short: 'RB1', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 25, zh: '红宝二', en: 'RUBY 2', short: 'RB2', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 26, zh: '红宝三', en: 'RUBY 3', short: 'RB3', color: '#b52c4a', bgCenter: '#FAE6EB', bgEdge: '#F1C8D3', ruColor: '#8F223B' },
+          { tier: 27, minSc: 2400, zh: '黄晶战魂', en: 'CITRINE', short: 'CIT', color: '#cfa126', bgCenter: '#FFF9E6', bgEdge: '#FAECB9', ruColor: '#96670E' },
+          { tier: 28, minSc: 4200, zh: '黄晶一', en: 'CITRINE 1', short: 'C1', color: '#d96b1f', bgCenter: '#FFF4E6', bgEdge: '#F9D6B0', ruColor: '#9E3E0B' },
+          { tier: 29, minSc: 6100, zh: '黄晶二', en: 'CITRINE 2', short: 'C2', color: '#d9571f', bgCenter: '#FFF2E4', bgEdge: '#F8CCA4', ruColor: '#9E330B' },
+          { tier: 30, minSc: 8000, zh: '黄晶三', en: 'CITRINE 3', short: 'C3', color: '#cf421f', bgCenter: '#FFEEE2', bgEdge: '#F6BF9A', ruColor: '#96230B' },
           { tier: 31, minSc: 13500, zh: '先锋一', en: 'VANGUARD 1', short: 'VG1', color: '#c4242b', bgCenter: '#FDECEE', bgEdge: '#F5C4C8', ruColor: '#8F131A' },
           { tier: 32, minSc: 20500, zh: '先锋二', en: 'VANGUARD 2', short: 'VG2', color: '#b81d25', bgCenter: '#FCE8EB', bgEdge: '#F2B8BE', ruColor: '#820E15' },
           { tier: 33, minSc: 28000, zh: '先锋三', en: 'VANGUARD 3', short: 'VG3', color: '#a8141e', bgCenter: '#FBE4E8', bgEdge: '#EEAAB2', ruColor: '#750A11' },
           { tier: 34, minSc: 36500, zh: '圣皇一', en: 'SOVEREIGN 1', short: 'SV1', color: '#8a32b8', bgCenter: '#F6ECFC', bgEdge: '#E0C2F4', ruColor: '#5D1982' },
           { tier: 35, minSc: 45000, zh: '圣皇二', en: 'SOVEREIGN 2', short: 'SV2', color: '#7d26ad', bgCenter: '#F4E6FB', bgEdge: '#D8B4F0', ruColor: '#521275' },
           { tier: 36, minSc: 57500, zh: '圣皇三', en: 'SOVEREIGN 3', short: 'SV3', color: '#6e1b9e', bgCenter: '#F1DFFA', bgEdge: '#CFA3EC', ruColor: '#470B69' },
-          { tier: 37, minSc: 61500, zh: '极境一', en: 'ZENITH 1', short: 'ZN1', color: '#2b2a33', bgCenter: '#F4F4F7', bgEdge: '#DFDEE6', ruColor: '#17161C' },
-          { tier: 38, minSc: 65500, zh: '极境二', en: 'ZENITH 2', short: 'ZN2', color: '#1f1e26', bgCenter: '#F2F1F6', bgEdge: '#D7D5E2', ruColor: '#121117' },
-          { tier: 39, minSc: 70000, zh: '极境三', en: 'ZENITH 3', short: 'ZN3', color: '#14131a', bgCenter: '#FFFDF4', bgEdge: '#E8DFC5', ruColor: '#0E0D12' },
+          { tier: 37, minSc: 61500, zh: '巅峰一', en: 'APEX 1', short: 'AP1', color: '#2b2a33', bgCenter: '#F4F4F7', bgEdge: '#DFDEE6', ruColor: '#17161C' },
+          { tier: 38, minSc: 65500, zh: '巅峰二', en: 'APEX 2', short: 'AP2', color: '#1f1e26', bgCenter: '#F2F1F6', bgEdge: '#D7D5E2', ruColor: '#121117' },
+          { tier: 39, minSc: 70000, zh: '巅峰三', en: 'APEX 3', short: 'AP3', color: '#14131a', bgCenter: '#FFFDF4', bgEdge: '#E8DFC5', ruColor: '#0E0D12' },
         ];
 
         let iconMap = {}; // tier -> { small, large }
@@ -26910,20 +27170,113 @@
           return `<svg class="val-rank-ico val-rank-ico-${size}" viewBox="0 0 64 64" aria-label="${escapeHtml(rankInfo.name)}">${body}${pips}</svg>`;
         }
 
+        function renderBaseRankSvg(rankInfo, size) {
+          const t = Math.max(3, Math.min(27, Number(rankInfo && rankInfo.tier) || 3));
+          const uid = `crk${t}_${size}`;
+          const isRad = t === 27;
+          const sub = isRad ? 0 : ((t - 3) % 3) + 1;
+          const pipCol = t <= 5 ? '#d6dae0' : t <= 8 ? '#f5cba7' : t <= 11 ? '#f1f5f9' : t <= 14 ? '#fef08a' : t <= 17 ? '#a5f3fc' : t <= 20 ? '#e9d5ff' : t <= 23 ? '#a7f3d0' : '#fecdd3';
+          const pips = isRad ? '' : (
+            sub === 1
+              ? `<polygon points="32,51 35,55 32,59 29,55" fill="${pipCol}"/>`
+              : sub === 2
+                ? `<polygon points="27,51 30,55 27,59 24,55" fill="${pipCol}"/><polygon points="37,51 40,55 37,59 34,55" fill="${pipCol}"/>`
+                : `<polygon points="23,51 26,55 23,59 20,55" fill="${pipCol}"/><polygon points="32,50 35.5,55 32,60 28.5,55" fill="#ffffff"/><polygon points="41,51 44,55 41,59 38,55" fill="${pipCol}"/>`
+          );
+
+          let body = '';
+          if (t <= 5) {
+            // IRON (黑铁): Forged hexagonal iron shield
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4c9d0"/><stop offset="50%" stop-color="#6b7280"/><stop offset="100%" stop-color="#374151"/></linearGradient>
+            </defs>
+            <polygon points="32,4 54,16 54,42 32,58 10,42 10,16" fill="#23272e" stroke="url(#${uid}a)" stroke-width="2.4"/>
+            <polygon points="32,10 47,19 47,39 32,49 17,39 17,19" fill="url(#${uid}a)"/>
+            <polygon points="32,16 41,22 41,36 32,42 23,36 23,22" fill="#2b3038"/>
+            <polygon points="32,21 37,29 32,37 27,29" fill="#d1d5db"/>`;
+          } else if (t <= 8) {
+            // BRONZE (青铜): Antique bronze wing-crest
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3c699"/><stop offset="50%" stop-color="#b46e3c"/><stop offset="100%" stop-color="#5c3418"/></linearGradient>
+            </defs>
+            <polygon points="32,4 56,14 50,42 32,58 14,42 8,14" fill="#2b190d" stroke="url(#${uid}a)" stroke-width="2.4"/>
+            <polygon points="15,19 26,23 24,39 17,33" fill="url(#${uid}a)" opacity="0.85"/>
+            <polygon points="49,19 38,23 40,39 47,33" fill="url(#${uid}a)" opacity="0.85"/>
+            <polygon points="32,10 43,28 32,47 21,28" fill="url(#${uid}a)"/>
+            <polygon points="32,18 37,28 32,38 27,28" fill="#fbe0c4"/>`;
+          } else if (t <= 11) {
+            // SILVER (白银): Octagonal silver twin-blade medallion
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+            </defs>
+            <polygon points="20,5 44,5 58,19 58,39 44,55 20,55 6,39 6,19" fill="#1e293b" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="32,10 49,28 32,48 15,28" fill="url(#${uid}a)"/>
+            <polygon points="32,16 42,28 32,41 22,28" fill="#334155"/>
+            <polygon points="32,20 37,28 32,36 27,28" fill="#f8fafc"/>`;
+          } else if (t <= 14) {
+            // GOLD (黄金): Gilded imperial diamond-crown emblem
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff7c2"/><stop offset="48%" stop-color="#e5a920"/><stop offset="100%" stop-color="#8c5a08"/></linearGradient>
+            </defs>
+            <polygon points="32,3 45,13 59,17 52,36 44,50 32,59 20,50 12,36 5,17 19,13" fill="#2c1d06" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="32,9 48,26 32,48 16,26" fill="url(#${uid}a)"/>
+            <polygon points="32,16 41,26 32,40 23,26" fill="#422a08"/>
+            <polygon points="32,20 37,26 32,35 27,26" fill="#fffbeb"/>`;
+          } else if (t <= 17) {
+            // PLATINUM (铂金): Faceted teal-jade crystal prism
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cffafe"/><stop offset="48%" stop-color="#22b8cf"/><stop offset="100%" stop-color="#0e5a68"/></linearGradient>
+            </defs>
+            <polygon points="32,3 57,18 53,42 32,59 11,42 7,18" fill="#0b2830" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="12,21 24,25 22,41 14,35" fill="url(#${uid}a)" opacity="0.8"/>
+            <polygon points="52,21 40,25 42,41 50,35" fill="url(#${uid}a)" opacity="0.8"/>
+            <polygon points="32,9 45,27 32,48 19,27" fill="url(#${uid}a)"/>
+            <polygon points="32,17 38,27 32,39 26,27" fill="#ecfeff"/>`;
+          } else if (t <= 20) {
+            // DIAMOND (钻石): Brilliant-cut amethyst faceted gem
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5d0fe"/><stop offset="48%" stop-color="#a855f7"/><stop offset="100%" stop-color="#581c87"/></linearGradient>
+            </defs>
+            <polygon points="32,2 55,15 59,34 46,52 32,59 18,52 5,34 9,15" fill="#1e0b36" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="32,8 50,28 32,49 14,28" fill="url(#${uid}a)"/>
+            <polygon points="32,14 43,28 32,42 21,28" fill="#3b0764"/>
+            <polygon points="32,18 39,28 32,38 25,28" fill="#faf5ff"/>`;
+          } else if (t <= 23) {
+            // ASCENDANT (超凡): Emerald lotus-wing crest
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="46%" stop-color="#10b981"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
+            </defs>
+            <polygon points="32,2 44,12 60,14 53,34 45,51 32,59 19,51 11,34 4,14 20,12" fill="#06281e" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="32,9 47,26 32,49 17,26" fill="url(#${uid}a)"/>
+            <polygon points="32,15 40,26 32,41 24,26" fill="#064e3b"/>
+            <polygon points="32,19 37,26 32,35 27,26" fill="#ecfdf5"/>`;
+          } else if (t <= 26) {
+            // IMMORTAL (神话): Crimson-rose imperial flame crest
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fecdd3"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient>
+              <linearGradient id="${uid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+            </defs>
+            <polygon points="32,2 43,13 59,10 53,32 57,46 32,60 7,46 11,32 5,10 21,13" fill="#2c0812" stroke="url(#${uid}g)" stroke-width="2.2"/>
+            <polygon points="32,8 48,27 32,50 16,27" fill="url(#${uid}a)"/>
+            <polygon points="32,16 40,27 32,41 24,27" fill="#3b0714"/>
+            <polygon points="32,20 36.5,27 32,36 27.5,27" fill="#fff1f2"/>`;
+          } else {
+            // RADIANT (无畏战魂): 8-point celestial ivory-gold sun-star
+            body = `<defs>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="42%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+            </defs>
+            <polygon points="32,2 39,18 55,10 47,26 62,32 47,38 55,54 39,46 32,62 25,46 9,54 17,38 2,32 17,26 9,10 25,18" fill="#2b1c06" stroke="url(#${uid}a)" stroke-width="2.2"/>
+            <polygon points="32,10 44,24 44,40 32,54 20,40 20,24" fill="url(#${uid}a)"/>
+            <polygon points="32,17 40,32 32,47 24,32" fill="#ffffff"/>`;
+          }
+          return `<svg class="val-rank-ico val-rank-ico-${size}" viewBox="0 0 64 64" aria-label="${escapeHtml(rankInfo.name)}">${body}${pips}</svg>`;
+        }
+
         function renderIconHtml(rankInfo, size = 'sm') {
           if (rankInfo && Number(rankInfo.tier) >= 28) {
             return renderEliteRankSvg(rankInfo, size);
           }
-          const useLarge = size === 'lg' || size === 'xl';
-          const url = useLarge ? rankInfo.largeIcon || rankInfo.smallIcon : rankInfo.smallIcon || rankInfo.largeIcon;
-          const fallbackStyle = `--rank-color:${rankInfo.color};`;
-          if (url) {
-            return (
-              `<img class="val-rank-ico val-rank-ico-${size}" src="${escapeHtml(url)}" alt="${escapeHtml(rankInfo.name)}" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';" />` +
-              `<span class="val-rank-fallback val-rank-ico-${size}" style="${fallbackStyle}display:none;">${escapeHtml(rankInfo.short)}</span>`
-            );
-          }
-          return `<span class="val-rank-fallback val-rank-ico-${size}" style="${fallbackStyle}">${escapeHtml(rankInfo.short)}</span>`;
+          return renderBaseRankSvg(rankInfo, size);
         }
 
         function isValidIconMap(obj) {
@@ -26976,7 +27329,7 @@
             notifyIconsReady();
             return;
           }
-          if (fetchInFlight) return;
+          if (!API_URL || fetchInFlight) return;
           fetchInFlight = true;
 
           try {
@@ -27655,7 +28008,7 @@
           }
           if (dom.profileRrLabel) {
             dom.profileRrLabel.textContent = rank.isMaxRank
-              ? `${formattedScore} SC · 极境巅峰`
+              ? `${formattedScore} SC · 巅峰之巅`
               : `${rank.rr.toLocaleString('vi-VN')} / ${rank.rrMax.toLocaleString('vi-VN')} SC`;
           }
           if (dom.profileRrNextLabel) {
@@ -27668,7 +28021,7 @@
           }
           if (dom.profileRankNext) {
             dom.profileRankNext.textContent = rank.isMaxRank
-              ? 'Đã đạt đỉnh tối cao 极境三 / ZENITH 3 (70.000 SC)'
+              ? 'Đã đạt đỉnh tối cao 巅峰三 / APEX 3 (70.000 SC)'
               : `Còn ${Math.max(0, rank.rrMax - rank.rr).toLocaleString('vi-VN')} SC để lên ${rank.nextZh || ''}`;
           }
         }
@@ -28165,16 +28518,17 @@
               const wins = Math.max(0, Math.floor(Number(r.duel_wins) || 0));
               const ago = formatRelativeTime(r.updated_at);
               const valRank = ValorantRanks.getRankForCredits(sc);
-              const rowRole = String(r.role || 'free').toLowerCase();
+              const rawRowRole = String(r.role || 'free').toLowerCase();
+              const rowRole = isSelf && window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev() ? 'dev' : rawRowRole;
               const roleBadge = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(rowRole, 'sm') : '';
               const targetName = String(r.display_name || r.id || 'Admin');
               const pokeBtnHtml =
-                viewerIsAdmin && rowRole === 'admin' && !isSelf && rowId
+                viewerIsAdmin && (rowRole === 'admin' || rowRole === 'dev') && !isSelf && rowId
                   ? `<button type="button" class="lb-poke-btn" data-poke-id="${escapeHtml(rowId)}" data-poke-name="${escapeHtml(targetName)}" title="Chọt Admin ${escapeHtml(targetName)}" aria-label="Chọt Admin ${escapeHtml(targetName)}">👆</button>` +
                     `<button type="button" class="lb-msg-btn" data-msg-id="${escapeHtml(rowId)}" data-msg-name="${escapeHtml(targetName)}" title="Gửi tin nhắn realtime tới ${escapeHtml(targetName)}" aria-label="Gửi tin nhắn tới ${escapeHtml(targetName)}">💬</button>`
                   : '';
               return (
-                `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}" data-lb-id="${escapeHtml(rowId)}" title="Bấm để xem hồ sơ">` +
+                `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'dev' ? ' is-dev-row' : rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}" data-lb-id="${escapeHtml(rowId)}" title="Bấm để xem hồ sơ">` +
                 `<span class="lb-rank-badge">#${rank}</span>` +
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
@@ -31634,10 +31988,12 @@
         let size = boxEl.clientWidth || 220;
         let dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         let committedStrokes = [];
+        let committedPairs = [];
         let activeStroke = null;
         let pendingStroke = null;
         let pendingCleanupTimer = null;
         let activePointerId = null;
+        let customStrokeHandler = null;
 
         let smoothX = 0;
         let smoothY = 0;
@@ -31847,14 +32203,24 @@
             }
             pendingStroke = activeStroke;
             activeStroke = null;
-            // If HanziWriter ignores a tiny accidental tap, clean it up cleanly after 110ms
-            clearTimeout(pendingCleanupTimer);
-            pendingCleanupTimer = setTimeout(() => {
-              if (pendingStroke) {
+            if (typeof customStrokeHandler === 'function') {
+              const pts = pendingStroke;
+              if (pts && pts.length >= 2) {
+                customStrokeHandler(pts);
+              } else {
                 pendingStroke = null;
                 redraw();
               }
-            }, 110);
+            } else {
+              // If HanziWriter ignores a tiny accidental tap, clean it up cleanly after 110ms
+              clearTimeout(pendingCleanupTimer);
+              pendingCleanupTimer = setTimeout(() => {
+                if (pendingStroke) {
+                  pendingStroke = null;
+                  redraw();
+                }
+              }, 110);
+            }
           }
         }
 
@@ -31891,10 +32257,23 @@
         function clear() {
           clearTimeout(pendingCleanupTimer);
           committedStrokes = [];
+          committedPairs = [];
           activeStroke = null;
           pendingStroke = null;
           activePointerId = null;
           redraw();
+        }
+
+        function setStrokeHandler(fn) {
+          customStrokeHandler = typeof fn === 'function' ? fn : null;
+        }
+
+        function getCommittedPairs() {
+          return committedPairs;
+        }
+
+        function pushCommittedPair(pair) {
+          committedPairs.push(pair);
         }
 
         function getCommittedCount() {
@@ -31914,7 +32293,7 @@
         }
 
         resize(size);
-        return { resize, commitCorrectStroke, rejectMistakeStroke, clear, redraw, getCommittedCount, setDimmed, destroy };
+        return { resize, commitCorrectStroke, rejectMistakeStroke, clear, redraw, getCommittedCount, setDimmed, destroy, setStrokeHandler, getCommittedPairs, pushCommittedPair };
       }
 
       // ============================================================
@@ -32249,6 +32628,7 @@
             dom.practiceTypeInput.value = '';
             dom.practiceTypeInput.classList.remove('ptype-correct', 'ptype-wrong');
           }
+          if (dom.btnPtypeSkip) dom.btnPtypeSkip.classList.toggle('hidden', DuelEngine.isPlaying());
           if (dom.practiceTypeFeedback) {
             dom.practiceTypeFeedback.textContent = '';
             dom.practiceTypeFeedback.className = 'ptype-feedback';
@@ -32367,8 +32747,9 @@
         return { init, setMode, applyUI, syncForCurrentWord, isTypingActive };
       })();
 
-      // "跳过 Bỏ qua": skips current word cleanly WITHOUT incrementing practiceCount (records mistake for Auto-Star)
+      // "跳过 Bỏ qua": skips current word cleanly WITHOUT incrementing practiceCount (disabled in 1v1 Duel)
       function skipCurrentWord(forceAllow = false) {
+        if (DuelEngine.isPlaying()) return;
         const isStarredMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'starred');
         if (!forceAllow && state.stage !== 3 && !isStarredMode && !PracticeInputMode.isTypingActive()) return;
         const item = state.practiceQueue[state.wordIdx];
@@ -32477,7 +32858,46 @@
           },
         };
 
-        writer.quiz(quizOpts);
+        if (isDualLayer && window.MoyunV51 && window.MoyunV51.getNormalizedMedians && window.MoyunV51.verifyFreehandStroke) {
+          if (typeof writer.cancelQuiz === 'function') writer.cancelQuiz();
+          if (handLayer.setStrokeHandler) handLayer.setStrokeHandler(null);
+          const quizGen = `${state.wordIdx}|${cIndex}|${Date.now()}`;
+          boxEl.dataset.v63Gen = quizGen;
+          window.MoyunV51.getNormalizedMedians(ch).then((medians) => {
+            if (boxEl.dataset.v63Gen !== quizGen) return;
+            if (!medians || medians.length === 0) {
+              writer.quiz(quizOpts);
+              return;
+            }
+            let curStrokeIdx = Math.max(0, Math.min(startStrokeNum, medians.length - 1));
+            handLayer.setStrokeHandler((strokePts) => {
+              if (boxEl.dataset.v63Gen !== quizGen) return;
+              if (cIndex !== state.charIdx) return;
+              const tplPts = medians[curStrokeIdx];
+              const refH = boxEl.clientHeight || 220;
+              const res = window.MoyunV51.verifyFreehandStroke(
+                strokePts,
+                tplPts,
+                handLayer.getCommittedPairs(),
+                refH
+              );
+              if (res.ok) {
+                handLayer.pushCommittedPair({ tpl: res.T, usr: res.U });
+                quizOpts.onCorrectStroke();
+                curStrokeIdx += 1;
+                if (curStrokeIdx >= medians.length) {
+                  handLayer.setStrokeHandler(null);
+                  quizOpts.onComplete();
+                }
+              } else {
+                quizOpts.onMistake({ strokeNum: curStrokeIdx });
+              }
+            });
+          });
+        } else {
+          if (handLayer && handLayer.setStrokeHandler) handLayer.setStrokeHandler(null);
+          writer.quiz(quizOpts);
+        }
       }
 
       function showStageBanner(zhMsg, viMsg, durationMs = 1700) {
@@ -32699,7 +33119,9 @@ function handleWordCompleted(item, opts = {}) {
           dom.btnDemoStroke.classList.remove('hidden');
           dom.btnStage3Hint.classList.add('hidden');
           dom.btnStage3Peek.classList.add('hidden');
-          dom.btnStage3Skip.classList.toggle('hidden', !isStarredMode);
+          dom.btnStage3Skip.classList.toggle('hidden', !isStarredMode || DuelEngine.isPlaying());
+          const btnBlindS1 = document.getElementById('btn-blind-dictation');
+          if (btnBlindS1) btnBlindS1.classList.remove('hidden');
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow, dom.promptMeaning]);
         } else if (state.stage === 2) {
           dom.promptPinyin.textContent = item.pinyin;
@@ -32709,16 +33131,22 @@ function handleWordCompleted(item, opts = {}) {
           dom.btnStage3Hint.classList.add('hidden');
           dom.btnStage3Peek.classList.add('hidden');
           dom.btnStage3Skip.classList.add('hidden');
+          const btnBlindS2 = document.getElementById('btn-blind-dictation');
+          if (btnBlindS2) { btnBlindS2.classList.add('hidden'); btnBlindS2.classList.remove('active'); }
+          if (window.MoyunV51 && window.MoyunV51.disableBlindMode) window.MoyunV51.disableBlindMode();
           MotionSystem.triggerMaskedReveal([dom.promptPinyinRow, dom.promptMeaning]);
         } else {
-          // Stage 3: Hide Pinyin & Demo Stroke initially; show Hint, Peek (1.8s), and Skip
+          // Stage 3: Hide Pinyin & Demo Stroke initially; show Hint, Peek (1.8s), and Skip (hidden in 1v1 Duel)
           dom.promptPinyin.textContent = '';
           dom.promptPinyinRow.style.display = 'none';
           dom.promptContextWrap.classList.remove('hidden');
           dom.btnDemoStroke.classList.add('hidden');
           dom.btnStage3Hint.classList.remove('hidden');
           dom.btnStage3Peek.classList.remove('hidden');
-          dom.btnStage3Skip.classList.remove('hidden');
+          dom.btnStage3Skip.classList.toggle('hidden', DuelEngine.isPlaying());
+          const btnBlindS3 = document.getElementById('btn-blind-dictation');
+          if (btnBlindS3) { btnBlindS3.classList.add('hidden'); btnBlindS3.classList.remove('active'); }
+          if (window.MoyunV51 && window.MoyunV51.disableBlindMode) window.MoyunV51.disableBlindMode();
 
           const staticRec = state.staticDataMap.get(item.word);
           if (staticRec && staticRec.ex && staticRec.ex.includes(item.word)) {
@@ -33460,7 +33888,8 @@ function handleWordCompleted(item, opts = {}) {
           renderCloze(item.word, exSent, exVi, false);
 
           if (dom.typingFeedback) {
-            dom.typingFeedback.textContent = '';
+            if (dom.btnTypingSkip) dom.btnTypingSkip.classList.toggle('hidden', DuelEngine.isPlaying());
+          dom.typingFeedback.textContent = '';
             dom.typingFeedback.className = 'typing-feedback';
           }
           if (dom.typingHanziInput) {
@@ -33599,6 +34028,7 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         function skipWord() {
+          if (DuelEngine.isPlaying()) return;
           if (state.typingLocked) {
             advanceNext();
             return;
@@ -35209,7 +35639,7 @@ function handleWordCompleted(item, opts = {}) {
             return {
               username: String(p.username),
               display_name: String(p.display_name || p.username),
-              role: p.role === 'admin' ? 'admin' : p.role === 'pro' ? 'pro' : 'free',
+              role: p.role === 'dev' ? 'dev' : p.role === 'admin' ? 'admin' : p.role === 'pro' ? 'pro' : 'free',
               token: String(p.token),
             };
           }
@@ -35225,26 +35655,64 @@ function handleWordCompleted(item, opts = {}) {
         } catch (_) {}
       }
 
+      const DEV_SECRET_HASH = '879da12ee0a7cafc0abe08985a42d4877a2699a7fac26c8425d1725731674aa5';
+      const DEV_OWNER_KEY = 'moyun_dev_owner_v1';
+      const ADMIN_QUOTA_KEY = 'moyun_admin_code_quota_v1';
+      const ADMIN_MAX_CODES_24H = 3;
+
+      function getLocalDevOwner() {
+        try { return String(localStorage.getItem(DEV_OWNER_KEY) || '').trim().toLowerCase(); } catch (_) { return ''; }
+      }
+
+      function setLocalDevOwner(uname) {
+        try {
+          if (uname) localStorage.setItem(DEV_OWNER_KEY, String(uname).trim().toLowerCase());
+          else localStorage.removeItem(DEV_OWNER_KEY);
+        } catch (_) {}
+      }
+
+      function isLocalDevOwner(uname) {
+        const o = getLocalDevOwner();
+        return Boolean(o && uname && o === String(uname).trim().toLowerCase());
+      }
+
+      function normalizeRole(rawRole, uname) {
+        const r = String(rawRole || 'free').toLowerCase();
+        if (r === 'dev' || isLocalDevOwner(uname)) return 'dev';
+        if (r === 'admin') return 'admin';
+        if (r === 'pro') return 'pro';
+        return 'free';
+      }
+
       function getRole() {
-        return session ? session.role : 'free';
+        if (!session) return 'free';
+        return normalizeRole(session.role, session.username);
       }
 
       function getUsername() {
         return session ? session.username : '';
       }
 
+      function isDev() {
+        return getRole() === 'dev';
+      }
+
       function isProOrAdmin() {
         const r = getRole();
-        return r === 'pro' || r === 'admin';
+        return r === 'pro' || r === 'admin' || r === 'dev';
       }
 
       function isAdmin() {
-        return getRole() === 'admin';
+        const r = getRole();
+        return r === 'admin' || r === 'dev';
       }
 
       function renderRoleBadge(role, size = 'sm') {
         const r = String(role || 'free').toLowerCase();
         const sz = size === 'md' ? 'role-md' : 'role-sm';
+        if (r === 'dev') {
+          return `<span class="role-badge role-dev ${sz}" title="Nhà phát triển (Developer)">DEV</span>`;
+        }
         if (r === 'admin') {
           return `<span class="role-badge role-admin ${sz}" title="Quản trị viên">ADMIN</span>`;
         }
@@ -35252,6 +35720,90 @@ function handleWordCompleted(item, opts = {}) {
           return `<span class="role-badge role-pro ${sz}" title="Thành viên PRO">PRO</span>`;
         }
         return '';
+      }
+
+      // Pure-JS SHA-256 fallback so secret verification works on both HTTPS and file://
+      async function sha256Hex(str) {
+        const data = new TextEncoder().encode(str);
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const l = data.length;
+        const padLen = ((l + 9 + 63) >> 6) << 6;
+        const m = new Uint8Array(padLen);
+        m.set(data);
+        m[l] = 0x80;
+        const dv = new DataView(m.buffer);
+        dv.setUint32(padLen - 4, (l * 8) >>> 0, false);
+        dv.setUint32(padLen - 8, Math.floor((l * 8) / 0x100000000) >>> 0, false);
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let i = 0; i < padLen; i += 64) {
+          for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+          for (let j = 16; j < 64; j++) {
+            const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+            const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+            w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let j = 0; j < 64; j++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ ((~e) & g);
+            const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        return H.map((v) => v.toString(16).padStart(8, '0')).join('');
+      }
+
+      function checkAdminCodeQuota(requestedCount) {
+        if (isDev()) return { ok: true, remaining: Infinity };
+        const uname = getUsername();
+        const now = Date.now();
+        const dayMs = 24 * 60 * 60 * 1000;
+        let map = {};
+        try { map = JSON.parse(localStorage.getItem(ADMIN_QUOTA_KEY) || '{}') || {}; } catch (_) { map = {}; }
+        const list = Array.isArray(map[uname]) ? map[uname].filter((ts) => now - ts < dayMs) : [];
+        const remaining = Math.max(0, ADMIN_MAX_CODES_24H - list.length);
+        if (requestedCount > remaining) {
+          return {
+            ok: false,
+            remaining,
+            error: `Admin chỉ được tạo tối đa ${ADMIN_MAX_CODES_24H} mã trong 24 giờ (còn ${remaining}/${ADMIN_MAX_CODES_24H} lượt).`,
+          };
+        }
+        return { ok: true, remaining };
+      }
+
+      function recordAdminCodeQuota(count) {
+        if (isDev()) return;
+        const uname = getUsername();
+        const now = Date.now();
+        const dayMs = 24 * 60 * 60 * 1000;
+        let map = {};
+        try { map = JSON.parse(localStorage.getItem(ADMIN_QUOTA_KEY) || '{}') || {}; } catch (_) { map = {}; }
+        const list = Array.isArray(map[uname]) ? map[uname].filter((ts) => now - ts < dayMs) : [];
+        for (let i = 0; i < count; i++) list.push(now);
+        map[uname] = list;
+        try { localStorage.setItem(ADMIN_QUOTA_KEY, JSON.stringify(map)); } catch (_) {}
       }
 
       function setFeedback(msg, isErr = false) {
@@ -35329,10 +35881,20 @@ function handleWordCompleted(item, opts = {}) {
           if (redeemFormEl) redeemFormEl.classList.toggle('hidden', isProOrAdmin());
           if (syncBtn) syncBtn.classList.toggle('hidden', !isProOrAdmin());
           if (adminPanel) adminPanel.classList.toggle('hidden', !isAdmin());
+          const devTrigRow = document.getElementById('acc-dev-trigger-row');
+          const devRedeemForm = document.getElementById('acc-dev-redeem-form');
+          if (devTrigRow) devTrigRow.classList.toggle('hidden', isDev());
+          if (devRedeemForm && isDev()) devRedeemForm.classList.add('hidden');
+          const gen5Acc = document.getElementById('btn-admin-gen-5');
+          if (gen5Acc) gen5Acc.classList.toggle('hidden', !isDev());
         } else {
           if (authBox) authBox.classList.remove('hidden');
           if (signedBox) signedBox.classList.add('hidden');
           if (adminPanel) adminPanel.classList.add('hidden');
+          const devTrigRow = document.getElementById('acc-dev-trigger-row');
+          const devRedeemForm = document.getElementById('acc-dev-redeem-form');
+          if (devTrigRow) devTrigRow.classList.add('hidden');
+          if (devRedeemForm) devRedeemForm.classList.add('hidden');
         }
 
         updateLockChips();
@@ -35435,7 +35997,7 @@ function handleWordCompleted(item, opts = {}) {
           saveSession({
             username: res.username,
             display_name: res.display_name || session.display_name,
-            role: res.role === 'admin' ? 'admin' : res.role === 'pro' ? 'pro' : 'free',
+            role: normalizeRole(res.role, res.username || session.username),
             token: session.token,
             last_name_change_at: res.last_name_change_at || null,
           });
@@ -35499,7 +36061,7 @@ function handleWordCompleted(item, opts = {}) {
         saveSession({
           username: res.username,
           display_name: res.display_name || username,
-          role: res.role === 'admin' ? 'admin' : res.role === 'pro' ? 'pro' : 'free',
+          role: normalizeRole(res.role, res.username),
           token: res.session_token,
           last_name_change_at: res.last_name_change_at || null,
         });
@@ -35519,6 +36081,11 @@ function handleWordCompleted(item, opts = {}) {
             : `Chào mừng @${res.username} quay lại!`
         );
         if (isAdmin()) loadAdminCodes();
+        if (authMode === 'login' && isDev() && typeof window.playDevLoginIntro === 'function') {
+          const dispName = (window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile && window.__moyunBridge.state.userProfile.name)
+            || res.display_name || res.username;
+          window.playDevLoginIntro(dispName);
+        }
       }
 
       async function handleRedeemSubmit(ev) {
@@ -35605,6 +36172,11 @@ function handleWordCompleted(item, opts = {}) {
 
       async function generateAdminCodes(count) {
         if (!session || !isAdmin()) return;
+        const qCheck = checkAdminCodeQuota(count);
+        if (!qCheck.ok) {
+          setFeedback(qCheck.error, true);
+          return;
+        }
         setFeedback(`Đang tạo ${count} mã PRO mới…`);
         const res = await callRpc('moyun_admin_generate_codes', {
           p_username: session.username,
@@ -35612,10 +36184,78 @@ function handleWordCompleted(item, opts = {}) {
           p_count: count,
         });
         if (res && res.ok) {
+          recordAdminCodeQuota(count);
           setFeedback(`Đã tạo xong ${count} mã PRO mới!`);
           loadAdminCodes();
         } else {
           setFeedback((res && res.error) || 'Không tạo được mã.', true);
+        }
+      }
+
+      async function handleDevSecretRedeem(ev) {
+        ev.preventDefault();
+        if (!session) {
+          setFeedback('Hãy đăng nhập trước khi xác thực Developer.', true);
+          return;
+        }
+        if (isDev()) {
+          setFeedback('Tài khoản của bạn đã có quyền DEV.');
+          return;
+        }
+        const inp = document.getElementById('acc-dev-code-input');
+        const btn = document.getElementById('btn-acc-dev-redeem');
+        const raw = String(inp ? inp.value : '').trim().toUpperCase();
+        if (!raw) {
+          setFeedback('Hãy nhập mã bí mật Developer.', true);
+          return;
+        }
+        if (btn) btn.disabled = true;
+        setFeedback('Đang xác thực mã bí mật…');
+        try {
+          const digest = await sha256Hex(raw);
+          if (digest !== DEV_SECRET_HASH) {
+            setFeedback('Mã bí mật Developer không chính xác.', true);
+            return;
+          }
+          const localOwner = getLocalDevOwner();
+          if (localOwner && localOwner !== session.username) {
+            setFeedback('Mã bí mật này đã được sử dụng (chỉ dùng 1 lần duy nhất).', true);
+            return;
+          }
+          const sb = window.__moyunBridge ? window.__moyunBridge.getSupabaseClient() : null;
+          if (sb) {
+            try {
+              const { data: existingDevs } = await sb.from('leaderboard').select('id,display_name').eq('role', 'dev').limit(1);
+              if (Array.isArray(existingDevs) && existingDevs.length > 0) {
+                const selfId = window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile
+                  ? window.__moyunBridge.state.userProfile.id : '';
+                if (existingDevs[0].id !== selfId) {
+                  setFeedback('Mã bí mật Developer đã được tài khoản khác kích hoạt (chỉ dùng 1 lần).', true);
+                  return;
+                }
+              }
+            } catch (_) {}
+          }
+          setLocalDevOwner(session.username);
+          saveSession({ ...session, role: 'dev' });
+          if (inp) inp.value = '';
+          const devForm = document.getElementById('acc-dev-redeem-form');
+          if (devForm) devForm.classList.add('hidden');
+          try {
+            await callRpc('moyun_admin_set_role', {
+              p_admin_username: session.username,
+              p_admin_token: session.token,
+              p_target_username: session.username,
+              p_new_role: 'dev',
+            });
+          } catch (_) {}
+          renderAccountUi();
+          if (window.__moyunBridge && window.__moyunBridge.refreshProfileAndLeaderboard) {
+            window.__moyunBridge.refreshProfileAndLeaderboard();
+          }
+          setFeedback('Đã mở khóa quyền DEV thành công! Huy hiệu DEV tím đã kích hoạt.');
+        } finally {
+          if (btn) btn.disabled = false;
         }
       }
 
@@ -35774,6 +36414,21 @@ function handleWordCompleted(item, opts = {}) {
         if (gen5) gen5.addEventListener('click', () => generateAdminCodes(5));
         if (refBtn) refBtn.addEventListener('click', loadAdminCodes);
 
+        const devToggleBtn = document.getElementById('btn-acc-dev-toggle');
+        const devRedeemForm = document.getElementById('acc-dev-redeem-form');
+        if (devToggleBtn && devRedeemForm) {
+          devToggleBtn.addEventListener('click', () => {
+            devRedeemForm.classList.toggle('hidden');
+            if (!devRedeemForm.classList.contains('hidden')) {
+              const di = document.getElementById('acc-dev-code-input');
+              if (di) di.focus();
+            }
+          });
+        }
+        if (devRedeemForm) {
+          devRedeemForm.addEventListener('submit', handleDevSecretRedeem);
+        }
+
         const codeList = document.getElementById('acc-admin-code-list');
         if (codeList) {
           codeList.addEventListener('click', (ev) => {
@@ -35855,6 +36510,9 @@ function handleWordCompleted(item, opts = {}) {
         updateDisplayNameCloud,
         isProOrAdmin,
         isAdmin,
+        isDev,
+        checkAdminCodeQuota,
+        recordAdminCodeQuota,
         renderRoleBadge,
         openUpgradeModal,
         closeUpgradeModal,
@@ -35880,7 +36538,7 @@ function handleWordCompleted(item, opts = {}) {
             p_token: session.token,
           });
           if (res && res.ok) {
-            const nextRole = res.role === 'admin' ? 'admin' : res.role === 'pro' ? 'pro' : 'free';
+            const nextRole = normalizeRole(res.role, res.username);
             const nextLock = res.last_name_change_at || null;
             const roleChanged = nextRole !== prevRole;
             const lockChanged = nextLock !== prevLock;
@@ -37343,11 +38001,14 @@ function handleWordCompleted(item, opts = {}) {
                 </div>
                 <div class="dev-user-controls">
                   ${
-                    role === 'admin'
+                    role === 'dev'
+                      ? '<span class="dev-mono-tag" style="background:#5B5FC7;">DEV (Tối cao)</span>'
+                      : role === 'admin' && !(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev())
                       ? '<span class="dev-mono-tag" style="opacity:0.75;">ADMIN (Cố định)</span>'
                       : `<select class="dev-role-select" data-role-select="${esc(uname)}">
                           <option value="free" ${role === 'free' ? 'selected' : ''}>FREE</option>
                           <option value="pro" ${role === 'pro' ? 'selected' : ''}>PRO</option>
+                          ${window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev() ? `<option value="admin" ${role === 'admin' ? 'selected' : ''}>ADMIN</option>` : ''}
                         </select>
                         <button type="button" class="dev-btn" data-act="set-role" data-u="${esc(uname)}">Đổi gói</button>`
                   }
@@ -37355,10 +38016,10 @@ function handleWordCompleted(item, opts = {}) {
                   <button type="button" class="dev-btn" data-act="reset-pw" data-u="${esc(uname)}">Đặt lại MK</button>
                   <button type="button" class="dev-btn" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
                   ${
-                    isSelf || role === 'admin'
+                    isSelf || role === 'dev' || (role === 'admin' && !(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev()))
                       ? ''
                       : `<button type="button" class="dev-btn dev-btn-danger" data-act="delete-user" data-u="${esc(uname)}">${
-                          isConfirmDel ? 'Bấm lần nữa để XÓA!' : 'Xóa user'
+                          isConfirmDel ? 'Bấm lần nữa để XÓA!' : role === 'admin' ? 'Xóa Admin' : 'Xóa user'
                         }</button>`
                   }
                 </div>
@@ -37467,7 +38128,18 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
+      function syncDevOnlyButtons() {
+        const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+        const bSync = document.getElementById('btn-dev-sync-cloud');
+        const bCache = document.getElementById('btn-dev-clear-cache');
+        const bGen5 = document.getElementById('btn-dev-gen-5');
+        if (bSync) bSync.classList.toggle('hidden', !callerIsDev);
+        if (bCache) bCache.classList.toggle('hidden', !callerIsDev);
+        if (bGen5) bGen5.classList.toggle('hidden', !callerIsDev);
+      }
+
       async function refreshAll() {
+        syncDevOnlyButtons();
         updateLocalStats();
         setFb('Đang đồng bộ dữ liệu DEV Console…');
         await Promise.all([loadUsers(), loadCodes(), loadLeaderboardRows()]);
@@ -37495,6 +38167,8 @@ function handleWordCompleted(item, opts = {}) {
           btnGen1.addEventListener('click', async () => {
             const auth = getAdminAuth();
             if (!auth) return;
+            const q = window.MoyunAccount.checkAdminCodeQuota ? window.MoyunAccount.checkAdminCodeQuota(1) : { ok: true };
+            if (!q.ok) { setFb(q.error, 'err'); return; }
             setFb('Đang tạo 1 mã PRO…');
             const res = await window.MoyunAccount.callRpc('moyun_admin_generate_codes', {
               p_username: auth.p_admin_username,
@@ -37502,6 +38176,7 @@ function handleWordCompleted(item, opts = {}) {
               p_count: 1,
             });
             if (res && res.ok) {
+              if (window.MoyunAccount.recordAdminCodeQuota) window.MoyunAccount.recordAdminCodeQuota(1);
               setFb('Đã tạo 1 mã PRO mới!', 'ok');
               loadCodes();
             } else {
@@ -37513,6 +38188,8 @@ function handleWordCompleted(item, opts = {}) {
           btnGen5.addEventListener('click', async () => {
             const auth = getAdminAuth();
             if (!auth) return;
+            const q = window.MoyunAccount.checkAdminCodeQuota ? window.MoyunAccount.checkAdminCodeQuota(5) : { ok: true };
+            if (!q.ok) { setFb(q.error, 'err'); return; }
             setFb('Đang tạo 5 mã PRO…');
             const res = await window.MoyunAccount.callRpc('moyun_admin_generate_codes', {
               p_username: auth.p_admin_username,
@@ -37520,6 +38197,7 @@ function handleWordCompleted(item, opts = {}) {
               p_count: 5,
             });
             if (res && res.ok) {
+              if (window.MoyunAccount.recordAdminCodeQuota) window.MoyunAccount.recordAdminCodeQuota(5);
               setFb('Đã tạo 5 mã PRO mới!', 'ok');
               loadCodes();
             } else {
@@ -37549,6 +38227,10 @@ function handleWordCompleted(item, opts = {}) {
 
         if (btnSyncCloud) {
           btnSyncCloud.addEventListener('click', async () => {
+            if (!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev())) {
+              setFb('Chỉ Developer (DEV) mới được dùng Sync Cloud hệ thống.', 'err');
+              return;
+            }
             if (window.MoyunAccount && window.MoyunAccount.saveCloudNow) {
               const ok = await window.MoyunAccount.saveCloudNow(false);
               setFb(ok ? 'Đã đồng bộ Cloud thành công!' : 'Sync Cloud thất bại.', ok ? 'ok' : 'err');
@@ -37558,6 +38240,10 @@ function handleWordCompleted(item, opts = {}) {
 
         if (btnClearCache) {
           btnClearCache.addEventListener('click', () => {
+            if (!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev())) {
+              setFb('Chỉ Developer (DEV) mới được dọn cache hệ thống.', 'err');
+              return;
+            }
             let removed = 0;
             const keepPrefixes = ['moyun_account_session', 'moyun_user_profile', 'moyun_practice', 'moyun_radicals', 'moyun_starred', 'moyun_bg_quality', 'moyun_last_name_change'];
             const keys = [];
@@ -37586,7 +38272,8 @@ function handleWordCompleted(item, opts = {}) {
             if (act === 'set-role') {
               const sel = usersList.querySelector(`[data-role-select="${CSS.escape(u)}"]`);
               const newRole = sel ? sel.value : 'free';
-              if (newRole !== 'free' && newRole !== 'pro') {
+              const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+              if (newRole !== 'free' && newRole !== 'pro' && !(callerIsDev && newRole === 'admin')) {
                 setFb('Chỉ được đổi giữa gói FREE và PRO.', 'err');
                 return;
               }
@@ -37650,8 +38337,13 @@ function handleWordCompleted(item, opts = {}) {
               }
             } else if (act === 'delete-user') {
               const targetRow = usersCache.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
-              if (targetRow && targetRow.role === 'admin') {
-                setFb('Không thể xóa tài khoản ADMIN.', 'err');
+              const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+              if (targetRow && targetRow.role === 'dev') {
+                setFb('Không thể xóa tài khoản DEV.', 'err');
+                return;
+              }
+              if (targetRow && targetRow.role === 'admin' && !callerIsDev) {
+                setFb('Chỉ Developer (DEV) mới có quyền xóa tài khoản ADMIN.', 'err');
                 return;
               }
               if (pendingDeleteUser !== u) {
@@ -38733,21 +39425,21 @@ function handleWordCompleted(item, opts = {}) {
     (function initProfileFrameAndExtras() {
       const FRAMES = [
         { id: 'pro', name: '鎏金牡丹', kind: 'role', reqRole: 'pro', dot: '#d49b24', ink: '#c9911a', inkSoft: 'rgba(246,214,122,0.34)', accent: '#f6d67a', petal: '#ffebb0', style: 'pro' },
-        { id: 'admin', name: '朱砂御印', kind: 'role', reqRole: 'admin', dot: '#c62828', ink: '#d9a43d', inkSoft: 'rgba(242,87,73,0.32)', accent: '#f25749', petal: '#ffd67a', style: 'admin' },
-        { id: 'dev', name: '墨码星轨', kind: 'role', reqRole: 'admin', dot: '#18181b', ink: '#9ca3af', inkSoft: 'rgba(255,255,255,0.22)', accent: '#ffffff', petal: '#d4d4d8', style: 'dev' },
+        { id: 'admin', name: '青岚御印', kind: 'role', reqRole: 'admin', dot: '#355876', ink: '#5c8db6', inkSoft: 'rgba(92,141,182,0.32)', accent: '#9ec3df', petal: '#e4eff7', style: 'admin' },
+        { id: 'dev', name: '紫微星轨', kind: 'role', reqRole: 'dev', dot: '#5B5FC7', ink: '#6e72db', inkSoft: 'rgba(91,95,199,0.34)', accent: '#9ea2ff', petal: '#e0e2ff', style: 'dev' },
         { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
         { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
         { id: 'silver', name: '银雪寒梅', kind: 'rank', minSc: 600, reqLabel: '白银一 (600 SC)', dot: '#6e7c8a', ink: '#435363', inkSoft: 'rgba(110,124,138,0.28)', accent: '#d8e4f0', petal: '#ffffff', style: 'silver' },
         { id: 'gold', name: '金秋银杏', kind: 'rank', minSc: 900, reqLabel: '黄金一 (900 SC)', dot: '#c48d16', ink: '#664612', inkSoft: 'rgba(196,141,22,0.30)', accent: '#e3a81e', petal: '#f7cf54', style: 'gold' },
         { id: 'platinum', name: '碧水青莲', kind: 'rank', minSc: 1200, reqLabel: '铂金一 (1200 SC)', dot: '#2194a0', ink: '#14626b', inkSoft: 'rgba(33,148,160,0.28)', accent: '#2cb3c2', petal: '#8ae8f0', style: 'platinum' },
         { id: 'diamond', name: '紫晶垂藤', kind: 'rank', minSc: 1500, reqLabel: '钻石一 (1500 SC)', dot: '#9c52be', ink: '#572870', inkSoft: 'rgba(156,82,190,0.30)', accent: '#b167d4', petal: '#e0b8f7', style: 'diamond' },
-        { id: 'ascendant', name: '翡翠幽兰', kind: 'rank', minSc: 1800, reqLabel: '超凡一 (1800 SC)', dot: '#1a925e', ink: '#146341', inkSoft: 'rgba(26,146,94,0.28)', accent: '#22b374', petal: '#7bf0ba', style: 'ascendant' },
-        { id: 'immortal', name: '赤焰丹枫', kind: 'rank', minSc: 2100, reqLabel: '神话一 (2100 SC)', dot: '#b52c4a', ink: '#691527', inkSoft: 'rgba(181,44,74,0.30)', accent: '#d63659', petal: '#ff708d', style: 'immortal' },
-        { id: 'radiant', name: '金曜盛华', kind: 'rank', minSc: 2400, reqLabel: '无畏战魂 (2400 SC)', dot: '#cfa126', ink: '#946509', inkSoft: 'rgba(240,184,41,0.36)', accent: '#f0b829', petal: '#fff0a8', style: 'radiant' },
-        { id: 'radiant_ember', name: '赤焰金枝', kind: 'rank', minSc: 4200, reqLabel: '无畏一 (4200 SC)', dot: '#d9571f', ink: '#a62614', inkSoft: 'rgba(217,87,31,0.38)', accent: '#ff7a38', petal: '#ffcf86', style: 'radiant_ember' },
+        { id: 'ascendant', name: '翡翠幽兰', kind: 'rank', minSc: 1800, reqLabel: '翡翠一 (1800 SC)', dot: '#1a925e', ink: '#146341', inkSoft: 'rgba(26,146,94,0.28)', accent: '#22b374', petal: '#7bf0ba', style: 'ascendant' },
+        { id: 'immortal', name: '赤焰丹枫', kind: 'rank', minSc: 2100, reqLabel: '红宝一 (2100 SC)', dot: '#b52c4a', ink: '#691527', inkSoft: 'rgba(181,44,74,0.30)', accent: '#d63659', petal: '#ff708d', style: 'immortal' },
+        { id: 'radiant', name: '金曜盛华', kind: 'rank', minSc: 2400, reqLabel: '黄晶战魂 (2400 SC)', dot: '#cfa126', ink: '#946509', inkSoft: 'rgba(240,184,41,0.36)', accent: '#f0b829', petal: '#fff0a8', style: 'radiant' },
+        { id: 'radiant_ember', name: '赤焰金枝', kind: 'rank', minSc: 4200, reqLabel: '黄晶一 (4200 SC)', dot: '#d9571f', ink: '#a62614', inkSoft: 'rgba(217,87,31,0.38)', accent: '#ff7a38', petal: '#ffcf86', style: 'radiant_ember' },
         { id: 'vanguard', name: '赤龙盘御', kind: 'rank', minSc: 13500, reqLabel: '先锋一 (13500 SC)', dot: '#b81d25', ink: '#8f1118', inkSoft: 'rgba(217,35,46,0.42)', accent: '#ff4238', petal: '#ffd67a', style: 'vanguard' },
         { id: 'sovereign', name: '紫金双龙', kind: 'rank', minSc: 36500, reqLabel: '圣皇一 (36500 SC)', dot: '#7d26ad', ink: '#5e1785', inkSoft: 'rgba(168,67,214,0.40)', accent: '#e08aff', petal: '#ffe082', style: 'sovereign' },
-        { id: 'zenith', name: '极境神龙', kind: 'rank', minSc: 61500, reqLabel: '极境一 (61500 SC)', dot: '#14131a', ink: '#d4a336', inkSoft: 'rgba(247,215,116,0.38)', accent: '#fff4c2', petal: '#ffffff', style: 'zenith' },
+        { id: 'zenith', name: '极境神龙', kind: 'rank', minSc: 61500, reqLabel: '巅峰一 (61500 SC)', dot: '#14131a', ink: '#d4a336', inkSoft: 'rgba(247,215,116,0.38)', accent: '#fff4c2', petal: '#ffffff', style: 'zenith' },
       ];
 
       const FRAME_MAP = Object.create(null);
@@ -38995,6 +39687,7 @@ function handleWordCompleted(item, opts = {}) {
         SPRITES = {
           plumSilver: makePlum('#d6e3f0', '#ffffff', '#7e93a8'),
           plumAdmin: makePlum('#d93829', '#ff9885', '#ffe184'),
+          plumAdminBlue: makePlum('#4d7ea8', '#9ec5e3', '#e8f3fb'),
           peonyGold: makePeony('#c98c16', '#f2c144', '#fff2b2', '#ffffff'),
           peonyPro: makePeony('#a6720c', '#e6b235', '#fff0a8', '#ffffff'),
           ginkgoGold: makeGinkgo('#d19117', '#fce074', '#8f5d08'),
@@ -39017,16 +39710,19 @@ function handleWordCompleted(item, opts = {}) {
       function isUnlocked(frameDef, sc, role) {
         if (!frameDef) return false;
         if (frameDef.kind === 'role') {
-          if (frameDef.reqRole === 'admin') return role === 'admin';
-          if (frameDef.reqRole === 'pro') return role === 'pro' || role === 'admin';
+          if (frameDef.reqRole === 'dev') return role === 'dev';
+          if (frameDef.reqRole === 'admin') return role === 'admin' || role === 'dev';
+          if (frameDef.reqRole === 'pro') return role === 'pro' || role === 'admin' || role === 'dev';
           return false;
         }
         return sc >= (frameDef.minSc || 0);
       }
       function isVisibleInPicker(frameDef, role) {
         if (frameDef.kind === 'rank') return true;
-        if (frameDef.id === 'pro') return role === 'pro' || role === 'admin';
-        return role === 'admin';
+        if (frameDef.id === 'pro') return role === 'pro' || role === 'admin' || role === 'dev';
+        if (frameDef.id === 'admin') return role === 'admin' || role === 'dev';
+        if (frameDef.id === 'dev') return role === 'dev';
+        return role === 'dev';
       }
       function sanitizeFrameForPlayer(frameId, sc, role) {
         const def = FRAME_MAP[frameId];
@@ -39216,10 +39912,10 @@ function handleWordCompleted(item, opts = {}) {
             growTree(rng, -8, 24, 0.30, minDim * 0.31, 5.0, 0, 2, 0.04, 'peonyPro', 1.22);
             growTree(rng, w + 8, h - 24, Math.PI + 0.30, minDim * 0.31, 5.0, 0, 2, 0.14, 'peonyPro', 1.22);
           } else if (style === 'admin') {
-            growTree(rng, -8, 24, 0.30, minDim * 0.29, 4.8, 0, 2, 0.03, 'plumAdmin', 1.12);
-            growTree(rng, w + 8, 24, Math.PI - 0.30, minDim * 0.29, 4.8, 0, 2, 0.10, 'plumAdmin', 1.12);
-            growTree(rng, -8, h - 24, -0.28, minDim * 0.26, 4.4, 0, 2, 0.18, 'plumAdmin', 1.04);
-            growTree(rng, w + 8, h - 24, Math.PI + 0.28, minDim * 0.26, 4.4, 0, 2, 0.24, 'plumAdmin', 1.04);
+            growTree(rng, -8, 24, 0.30, minDim * 0.29, 4.8, 0, 2, 0.03, 'plumAdminBlue', 1.12);
+            growTree(rng, w + 8, 24, Math.PI - 0.30, minDim * 0.29, 4.8, 0, 2, 0.10, 'plumAdminBlue', 1.12);
+            growTree(rng, -8, h - 24, -0.28, minDim * 0.26, 4.4, 0, 2, 0.18, 'plumAdminBlue', 1.04);
+            growTree(rng, w + 8, h - 24, Math.PI + 0.28, minDim * 0.26, 4.4, 0, 2, 0.24, 'plumAdminBlue', 1.04);
           } else if (style === 'dev') {
             const cPts = [
               [[8, 8], [58, 8], [72, 22], [96, 22]],
@@ -39607,11 +40303,11 @@ function handleWordCompleted(item, opts = {}) {
             ctx.rotate(-0.12 + sealFlash * 0.08);
             ctx.scale(sealPop * flashScale, sealPop * flashScale);
             if (sealFlash > 0.05) {
-              ctx.shadowColor = '#ffd67a';
+              ctx.shadowColor = '#8ec0e6';
               ctx.shadowBlur = 16 * sealFlash;
             }
-            ctx.strokeStyle = sealFlash > 0.1 ? '#fff4cc' : def.petal;
-            ctx.fillStyle = sealFlash > 0.1 ? '#fff4cc' : def.petal;
+            ctx.strokeStyle = sealFlash > 0.1 ? '#e8f4fc' : def.petal;
+            ctx.fillStyle = sealFlash > 0.1 ? '#e8f4fc' : def.petal;
             ctx.globalAlpha = sealA;
             ctx.lineWidth = 1.6 + sealFlash * 0.9;
             ctx.strokeRect(-12, -12, 24, 24);
@@ -39912,37 +40608,38 @@ function handleWordCompleted(item, opts = {}) {
       function bindElite3DCard(cardEl, renderer) {
         if (!cardEl || !renderer) return;
         let lastX = null;
+        let touchTilting = false;
 
-        cardEl.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
+        const applyTiltAt = (clientX, clientY) => {
           if (!cardEl.classList.contains('is-elite-3d')) return;
           if (document.body && document.body.classList.contains('ldm-mode')) return;
           const rect = cardEl.getBoundingClientRect();
           if (rect.width < 20 || rect.height < 20) return;
-          const x = clamp(e.clientX - rect.left, 0, rect.width);
-          const y = clamp(e.clientY - rect.top, 0, rect.height);
+          const x = clamp(clientX - rect.left, 0, rect.width);
+          const y = clamp(clientY - rect.top, 0, rect.height);
           const nx = x / rect.width - 0.5;
           const ny = y / rect.height - 0.5;
           const vx = lastX === null ? 0 : x - lastX;
           lastX = x;
 
           cardEl.classList.add('is-tilting');
-          cardEl.style.setProperty('--rx', `${(-ny * 13).toFixed(2)}deg`);
-          cardEl.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+          cardEl.style.setProperty('--rx', `${(-ny * 14).toFixed(2)}deg`);
+          cardEl.style.setProperty('--ry', `${(nx * 15).toFixed(2)}deg`);
           cardEl.style.setProperty('--px', `${((x / rect.width) * 100).toFixed(1)}%`);
           cardEl.style.setProperty('--py', `${((y / rect.height) * 100).toFixed(1)}%`);
           cardEl.style.setProperty('--gx', `${((1 - x / rect.width) * 100).toFixed(1)}%`);
           cardEl.style.setProperty('--gy', `${((1 - y / rect.height) * 100).toFixed(1)}%`);
-          const edgeFactor = clamp((Math.hypot(nx, ny) - 0.22) / 0.36, 0, 1);
+          const edgeFactor = clamp((Math.hypot(nx, ny) - 0.18) / 0.36, 0, 1);
           cardEl.style.setProperty('--glare-op', (edgeFactor * edgeFactor * 0.85).toFixed(2));
           cardEl.style.setProperty('--edge-op', '1');
           cardEl.style.setProperty('--px-shift', `${(nx * 10).toFixed(2)}px`);
           cardEl.style.setProperty('--py-shift', `${(ny * 8).toFixed(2)}px`);
           renderer.onMove(x, y, vx);
-        });
+        };
 
-        cardEl.addEventListener('pointerleave', () => {
+        const resetTilt = () => {
           lastX = null;
+          touchTilting = false;
           cardEl.classList.remove('is-tilting');
           cardEl.style.setProperty('--rx', '0deg');
           cardEl.style.setProperty('--ry', '0deg');
@@ -39951,16 +40648,44 @@ function handleWordCompleted(item, opts = {}) {
           cardEl.style.setProperty('--px-shift', '0px');
           cardEl.style.setProperty('--py-shift', '0px');
           renderer.onLeave();
+        };
+
+        // Desktop mouse hover tilt
+        cardEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          applyTiltAt(e.clientX, e.clientY);
         });
+        cardEl.addEventListener('pointerleave', resetTilt);
+
+        // Mobile touch-hold & slide 3D tilt (Leaderboard popout & Profile card)
+        cardEl.addEventListener('touchstart', (e) => {
+          if (!cardEl.classList.contains('is-elite-3d')) return;
+          if (e.target && e.target.closest('button, input, a, select')) return;
+          if (!e.touches || e.touches.length === 0) return;
+          touchTilting = true;
+          const t = e.touches[0];
+          applyTiltAt(t.clientX, t.clientY);
+        }, { passive: true });
+
+        cardEl.addEventListener('touchmove', (e) => {
+          if (!touchTilting || !e.touches || e.touches.length === 0) return;
+          if (e.cancelable) e.preventDefault();
+          const t = e.touches[0];
+          applyTiltAt(t.clientX, t.clientY);
+        }, { passive: false });
+
+        cardEl.addEventListener('touchend', () => {
+          if (touchTilting) resetTilt();
+        }, { passive: true });
+
+        cardEl.addEventListener('touchcancel', () => {
+          if (touchTilting) resetTilt();
+        }, { passive: true });
 
         cardEl.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
-          if (!cardEl.classList.contains('is-elite-3d')) return;
-          if (document.body && document.body.classList.contains('ldm-mode')) return;
+          if (e.target && e.target.closest('button, input, a')) return;
           const rect = cardEl.getBoundingClientRect();
-          const x = clamp(e.clientX - rect.left, 0, rect.width);
-          const y = clamp(e.clientY - rect.top, 0, rect.height);
-          renderer.onClick(x, y);
+          renderer.onClick(e.clientX - rect.left, e.clientY - rect.top);
         });
       }
 
@@ -40709,13 +41434,13 @@ function handleWordCompleted(item, opts = {}) {
             const pSeal = easeOut3((t - 0.72) / 0.4);
             const sway = isLdm ? 0 : Math.sin(t * 1.7) * 1.8;
 
-            // Main calligraphic plum bough growing from top-left across top edge
+            // Main calligraphic plum bough growing from top-left across top edge (slate-indigo #355876)
             strokeGrowCubic(ctx,
               { x: pad - 10, y: pad + 12 },
               { x: pad + 36, y: pad - 14 },
               { x: w * 0.46, y: pad - 10 },
               { x: w * 0.74, y: pad - 3 },
-              pBranch1, 4.6, 1.3, '#52110e', sway * 0.4, sway * 0.3
+              pBranch1, 4.6, 1.3, '#28445e', sway * 0.4, sway * 0.3
             );
             // Downward hanging side bough along left outer rim
             strokeGrowCubic(ctx,
@@ -40723,7 +41448,7 @@ function handleWordCompleted(item, opts = {}) {
               { x: pad - 14, y: h * 0.28 },
               { x: pad - 12, y: h * 0.50 },
               { x: pad - 4, y: h * 0.68 },
-              pBranch2, 3.4, 1.0, '#6e1914', sway * 0.5, 0
+              pBranch2, 3.4, 1.0, '#355876', sway * 0.5, 0
             );
             // Delicate upper sub-twig
             strokeGrowCubic(ctx,
@@ -40731,10 +41456,10 @@ function handleWordCompleted(item, opts = {}) {
               { x: w * 0.42, y: pad - 17 },
               { x: w * 0.52, y: pad - 15 },
               { x: w * 0.60, y: pad - 10 },
-              pBranch3, 2.0, 0.8, '#8a231b', sway * 0.6, 0
+              pBranch3, 2.0, 0.8, '#537ea3', sway * 0.6, 0
             );
 
-            // Cinnabar-gold 5-petal plum blossoms blooming progressively along the twigs
+            // Soft slate-blue 5-petal plum blossoms blooming progressively along the twigs
             const flowers = [
               [pad + 18, pad - 6, 5.2, 0.42],
               [w * 0.36, pad - 11, 4.4, 0.56],
@@ -40745,10 +41470,10 @@ function handleWordCompleted(item, opts = {}) {
             ];
             flowers.forEach(([fx, fy, fr, dly]) => {
               const s = easeOut3((t - dly) / 0.42);
-              drawFivePetal(ctx, fx + sway * 0.25, fy, fr, '#f25749', '#ffe082', s);
+              drawFivePetal(ctx, fx + sway * 0.25, fy, fr, '#6b9ac0', '#e8f1f8', s);
             });
 
-            // Imperial cinnabar seal 御 stamped cleanly at bottom-right outer corner
+            // Slate-indigo seal 御 stamped cleanly at bottom-right outer corner
             if (pSeal > 0.02) {
               const sc = 1 + (1 - pSeal) * 0.45;
               ctx.save();
@@ -40756,12 +41481,12 @@ function handleWordCompleted(item, opts = {}) {
               ctx.rotate(-0.08);
               ctx.scale(sc, sc);
               ctx.globalAlpha = pSeal;
-              ctx.fillStyle = '#a61d17';
-              ctx.strokeStyle = '#ffd67a';
+              ctx.fillStyle = '#355876';
+              ctx.strokeStyle = '#a8c8e2';
               ctx.lineWidth = 1.6;
               ctx.fillRect(-12, -12, 24, 24);
               ctx.strokeRect(-12, -12, 24, 24);
-              ctx.fillStyle = '#fff5d6';
+              ctx.fillStyle = '#f4f8fc';
               ctx.font = '700 14px serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
@@ -40769,30 +41494,30 @@ function handleWordCompleted(item, opts = {}) {
               ctx.restore();
             }
 
-            // Imperial bottom-center plaque: ◈ ADM OF 墨韵练字 ◈
+            // Bottom-center plaque: ◈ ADMIN墨韵练字 ◈
             if (pSeal > 0.02) {
               ctx.save();
               ctx.globalAlpha = pSeal;
               const tagW = 142, tagH = 19;
               const tx = w * 0.5 - tagW / 2, ty = h - pad - 3;
-              ctx.fillStyle = '#2d0a09';
-              ctx.strokeStyle = '#e3b24c';
+              ctx.fillStyle = '#1f3549';
+              ctx.strokeStyle = '#9ec3df';
               ctx.lineWidth = 1.25;
               ctx.beginPath();
               ctx.roundRect(tx, ty, tagW, tagH, 9.5);
               ctx.fill();
               ctx.stroke();
-              ctx.fillStyle = '#ffe9a8';
+              ctx.fillStyle = '#e8f1f8';
               ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText('◈ ADM OF 墨韵练字 ◈', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.fillText('◈ ADMIN墨韵练字 ◈', w * 0.5, ty + tagH / 2 + 0.5);
               ctx.restore();
             }
           }
 
           // ------------------------------------------------------------
-          // STYLE 6: DEV OF 墨韵练字 — Sovereign-Inspired Cyber-Tech Arch + Pulsing LED Nodes (Cyan/Obsidian)
+          // STYLE 6: DEV墨韵练字 — Sovereign-Inspired Cyber-Tech Arch + Pulsing LED Nodes (Cyan/Obsidian)
           // ------------------------------------------------------------
           else if (frameId === 'dev') {
             const pTop = easeOut3(t / 0.82);
@@ -40801,10 +41526,10 @@ function handleWordCompleted(item, opts = {}) {
             const pulse = isLdm ? 0.90 : 0.62 + 0.38 * Math.sin(t * 3.0);
 
             ctx.save();
-            ctx.shadowColor = '#38bdf8';
-            ctx.shadowBlur = isLdm ? 0 : 12;
+            ctx.shadowColor = '#6e72db';
+            ctx.shadowBlur = isLdm ? 0 : 14;
 
-            // Top stepped 45° cyber-arch drawing outward from top-center (Sovereign silhouette, tech chamfer)
+            // Top stepped 45° cyber-arch drawing outward from top-center (soft indigo-purple #5B5FC7)
             const topL = [
               [w * 0.5, pad - 11],
               [w * 0.37, pad - 11],
@@ -40814,16 +41539,16 @@ function handleWordCompleted(item, opts = {}) {
               [pad - 5, h * 0.40],
             ];
             const topR = topL.map(([x, y]) => [w - x, y]);
-            strokeGrowPoly(ctx, topL, pTop, 2.8, '#38bdf8');
-            strokeGrowPoly(ctx, topR, pTop, 2.8, '#38bdf8');
-            strokeGrowPoly(ctx, topL, pTop, 1.15, '#e0f2fe');
-            strokeGrowPoly(ctx, topR, pTop, 1.15, '#e0f2fe');
+            strokeGrowPoly(ctx, topL, pTop, 2.8, '#5B5FC7');
+            strokeGrowPoly(ctx, topR, pTop, 2.8, '#5B5FC7');
+            strokeGrowPoly(ctx, topL, pTop, 1.15, '#d6d8ff');
+            strokeGrowPoly(ctx, topR, pTop, 1.15, '#d6d8ff');
 
             // Secondary fine tech chamfer accent lines at top corners
             const tickTL = [[pad + 14, pad - 9], [pad - 9, pad + 14]];
             const tickTR = tickTL.map(([x, y]) => [w - x, y]);
-            strokeGrowPoly(ctx, tickTL, easeOut3((t - 0.38) / 0.42), 1.3, '#7dd3fc');
-            strokeGrowPoly(ctx, tickTR, easeOut3((t - 0.38) / 0.42), 1.3, '#7dd3fc');
+            strokeGrowPoly(ctx, tickTL, easeOut3((t - 0.38) / 0.42), 1.35, '#8f93f5');
+            strokeGrowPoly(ctx, tickTR, easeOut3((t - 0.38) / 0.42), 1.35, '#8f93f5');
 
             // Bottom stepped 45° cyber-arch drawing outward from bottom-center
             const botL = [
@@ -40835,25 +41560,25 @@ function handleWordCompleted(item, opts = {}) {
               [pad - 5, h * 0.60],
             ];
             const botR = botL.map(([x, y]) => [w - x, y]);
-            strokeGrowPoly(ctx, botL, pBot, 2.5, '#0284c7');
-            strokeGrowPoly(ctx, botR, pBot, 2.5, '#0284c7');
-            strokeGrowPoly(ctx, botL, pBot, 1.0, '#bae6fd');
-            strokeGrowPoly(ctx, botR, pBot, 1.0, '#bae6fd');
+            strokeGrowPoly(ctx, botL, pBot, 2.5, '#4A4EB5');
+            strokeGrowPoly(ctx, botR, pBot, 2.5, '#4A4EB5');
+            strokeGrowPoly(ctx, botL, pBot, 1.05, '#c7cafc');
+            strokeGrowPoly(ctx, botR, pBot, 1.05, '#c7cafc');
 
             // Secondary fine tech chamfer accent lines at bottom corners
             const tickBL = [[pad + 14, h - pad + 9], [pad - 9, h - pad - 14]];
             const tickBR = tickBL.map(([x, y]) => [w - x, y]);
-            strokeGrowPoly(ctx, tickBL, easeOut3((t - 0.48) / 0.42), 1.3, '#7dd3fc');
-            strokeGrowPoly(ctx, tickBR, easeOut3((t - 0.48) / 0.42), 1.3, '#7dd3fc');
+            strokeGrowPoly(ctx, tickBL, easeOut3((t - 0.48) / 0.42), 1.35, '#8f93f5');
+            strokeGrowPoly(ctx, tickBR, easeOut3((t - 0.48) / 0.42), 1.35, '#8f93f5');
 
-            // Cyber-tech LED nodes at Top-Center, Left-Mid & Right-Mid (replacing Sovereign jewels)
+            // Cyber-tech LED nodes at Top-Center, Left-Mid & Right-Mid
             if (pNodes > 0.02) {
               const drawTechNode = (cx, cy, rx, ry) => {
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.scale(pNodes, pNodes);
-                ctx.fillStyle = '#09090d';
-                ctx.strokeStyle = '#7dd3fc';
+                ctx.fillStyle = '#070712';
+                ctx.strokeStyle = '#9ea2ff';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.moveTo(0, -ry);
@@ -40876,23 +41601,23 @@ function handleWordCompleted(item, opts = {}) {
               drawTechNode(pad - 5, h * 0.5, 5.0, 9.0);
               drawTechNode(w - pad + 5, h * 0.5, 5.0, 9.0);
 
-              // Bottom-center holographic micro-tag: </> DEV OF 墨韵练字
+              // Bottom-center holographic micro-tag: </> DEV墨韵练字
               ctx.save();
               ctx.globalAlpha = pNodes;
-              const tagW = 142, tagH = 19;
+              const tagW = 132, tagH = 19;
               const tx = w * 0.5 - tagW / 2, ty = h - pad - 3;
-              ctx.fillStyle = '#09090d';
-              ctx.strokeStyle = '#7dd3fc';
+              ctx.fillStyle = '#070712';
+              ctx.strokeStyle = '#8f93f5';
               ctx.lineWidth = 1.25;
               ctx.beginPath();
               ctx.roundRect(tx, ty, tagW, tagH, 9.5);
               ctx.fill();
               ctx.stroke();
-              ctx.fillStyle = '#f0f9ff';
+              ctx.fillStyle = '#f5f3ff';
               ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText('</> DEV OF 墨韵练字', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.fillText('</> DEV墨韵练字', w * 0.5, ty + tagH / 2 + 0.5);
               ctx.restore();
             }
             ctx.restore();
@@ -41474,8 +42199,26 @@ function handleWordCompleted(item, opts = {}) {
         return out;
       }
 
+      function fgSmoothPts(pts, passes = 3) {
+        if (!pts || pts.length < 4) return pts ? pts.slice() : [];
+        let cur = pts.map((p) => ({ x: p.x, y: p.y }));
+        const n = cur.length;
+        for (let pass = 0; pass < passes; pass++) {
+          const nxt = [cur[0]];
+          for (let i = 1; i < n - 1; i++) {
+            nxt.push({
+              x: 0.25 * cur[i - 1].x + 0.5 * cur[i].x + 0.25 * cur[i + 1].x,
+              y: 0.25 * cur[i - 1].y + 0.5 * cur[i].y + 0.25 * cur[i + 1].y,
+            });
+          }
+          nxt.push(cur[n - 1]);
+          cur = nxt;
+        }
+        return cur;
+      }
+
       function fgTotalTurn(pts, m) {
-        const r = fgResample(pts, m);
+        const r = m ? fgResample(pts, m) : pts;
         let turn = 0;
         for (let i = 1; i < r.length - 1; i++) {
           const v1x = r[i].x - r[i - 1].x, v1y = r[i].y - r[i - 1].y;
@@ -41489,55 +42232,59 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function verifyFgFreehandStroke(userPts, tplPts, committedPairs, canvasH) {
-        const uLen = fgPathLen(userPts);
+        const rawLen = fgPathLen(userPts);
         const tLen = fgPathLen(tplPts);
-        const isDot = tLen < 0.16;
-        if (uLen < (isDot ? 5 : 16)) return { ok: false, msg: 'Nét quá ngắn' };
+        const isDot = tLen < 0.17;
+        if (rawLen < (isDot ? 4 : 13)) return { ok: false, msg: 'Nét quá ngắn' };
 
-        const uChord = fgDist(userPts[0], userPts[userPts.length - 1]);
-        const tChord = fgDist(tplPts[0], tplPts[tplPts.length - 1]);
         const K = 24;
-        const U = fgResample(userPts, K);
+        // 3-pass Gaussian smoothing removes mouse hand-tremor while keeping real worm waves intact
+        const U = fgSmoothPts(fgResample(userPts, K), 3);
         const T = fgResample(tplPts, K);
 
-        // 1. Overall start -> end direction (rejects reversed or perpendicular strokes)
-        if (tChord > 0.10) {
+        const uLen = fgPathLen(U);
+        const uChord = fgDist(U[0], U[K - 1]);
+        const tChord = fgDist(T[0], T[K - 1]);
+        const uTort = uLen / Math.max(1, uChord);
+        const tTort = tLen / Math.max(0.01, tChord);
+
+        // 1. Overall start -> end direction (skipped for U-turn/loop strokes where chord is tiny)
+        if (tChord > 0.11 && (tChord / Math.max(0.01, tLen)) > 0.42) {
           const uvx = U[K - 1].x - U[0].x, uvy = U[K - 1].y - U[0].y;
           const tvx = T[K - 1].x - T[0].x, tvy = T[K - 1].y - T[0].y;
           const ul = Math.hypot(uvx, uvy), tl = Math.hypot(tvx, tvy);
           if (ul < 1e-3) return { ok: false, msg: 'Nét chưa rõ hướng' };
           const overallCos = (uvx * tvx + uvy * tvy) / (ul * tl);
-          if (overallCos < 0.42) return { ok: false, msg: 'Sai hướng hoặc thứ tự nét' };
+          if (overallCos < 0.28) return { ok: false, msg: 'Sai hướng hoặc thứ tự nét' };
         }
 
-        // 2. Segment-by-segment tangent correlation (catches wrong bends & wiggles)
+        // 2. Macro tangent correlation on smoothed stroke (stride 3 -> forgiving of mouse shake & messy writing)
         let cosSum = 0, badSeg = 0, segCnt = 0;
-        for (let i = 0; i < K - 2; i++) {
-          const uvx = U[i + 2].x - U[i].x, uvy = U[i + 2].y - U[i].y;
-          const tvx = T[i + 2].x - T[i].x, tvy = T[i + 2].y - T[i].y;
+        for (let i = 0; i < K - 3; i++) {
+          const uvx = U[i + 3].x - U[i].x, uvy = U[i + 3].y - U[i].y;
+          const tvx = T[i + 3].x - T[i].x, tvy = T[i + 3].y - T[i].y;
           const ul = Math.hypot(uvx, uvy), tl = Math.hypot(tvx, tvy);
-          if (ul < 1e-5 || tl < 1e-5) continue;
+          if (ul < 1e-4 || tl < 1e-5) continue;
           const c = (uvx * tvx + uvy * tvy) / (ul * tl);
           cosSum += c;
-          if (c < 0.15) badSeg++;
+          if (c < 0) badSeg++;
           segCnt++;
         }
         const avgCos = cosSum / Math.max(1, segCnt);
-        if (avgCos < (isDot ? 0.35 : 0.56)) return { ok: false, msg: 'Nét vẽ chưa khớp mẫu' };
-        if (!isDot && (badSeg / Math.max(1, segCnt)) > 0.35) return { ok: false, msg: 'Nét vẽ bị lệch hướng' };
+        if (avgCos < (isDot ? 0.20 : 0.44)) return { ok: false, msg: 'Nét vẽ chưa khớp mẫu' };
+        if (!isDot && (badSeg / Math.max(1, segCnt)) > 0.42) return { ok: false, msg: 'Nét vẽ bị lệch hướng' };
 
-        // 3. Anti-worm smoothness check (tortuosity + excess turning angle)
-        const uTort = uLen / Math.max(1, uChord);
-        const tTort = tLen / Math.max(0.01, tChord);
+        // 3. Anti-worm & missing-bend check on coarse smoothed path (dots exempt from turn check)
         if (!isDot) {
-          if (tTort < 1.18 && uTort > 1.28) return { ok: false, msg: 'Nét hơi ngoằn ngoèo, viết dứt khoát hơn nhé' };
-          if ((uTort / Math.max(1, tTort)) > 1.32) return { ok: false, msg: 'Nét hơi ngoằn ngoèo' };
+          if (tTort < 1.15 && uTort > 1.38) return { ok: false, msg: 'Nét hơi ngoằn ngoèo, viết dứt khoát hơn nhé' };
+          if ((uTort / Math.max(1, tTort)) > 1.48) return { ok: false, msg: 'Nét hơi ngoằn ngoèo' };
+          if (tTort >= 1.32 && uTort < 1.12) return { ok: false, msg: 'Nét này cần có góc gập/móc' };
+          const uTurn = fgTotalTurn(U, 8);
+          const tTurn = fgTotalTurn(T, 8);
+          if ((uTurn - tTurn) > 2.05) return { ok: false, msg: 'Nét uốn lượn quá mức' };
         }
-        const uTurn = fgTotalTurn(userPts, 12);
-        const tTurn = fgTotalTurn(tplPts, 12);
-        if ((uTurn - tTurn) > (isDot ? 1.85 : 1.38)) return { ok: false, msg: 'Nét bị run/ngoằn ngoèo quá mức' };
 
-        // 4. Normalized shape RMSE (position- & scale-invariant)
+        // 4. Normalized shape RMSE on smoothed stroke (position- & scale-invariant)
         const normShape = (P) => {
           let mx = 0, my = 0;
           for (let i = 0; i < P.length; i++) { mx += P[i].x; my += P[i].y; }
@@ -41551,10 +42298,10 @@ function handleWordCompleted(item, opts = {}) {
         let mse = 0;
         for (let i = 0; i < K; i++) mse += (Un[i].x - Tn[i].x) ** 2 + (Un[i].y - Tn[i].y) ** 2;
         const rmse = Math.sqrt(mse / K);
-        if (rmse > (isDot ? 0.74 : 0.60)) return { ok: false, msg: 'Hình dáng nét chưa chuẩn' };
+        if (rmse > (isDot ? 0.90 : 0.68)) return { ok: false, msg: 'Hình dáng nét chưa chuẩn' };
 
         // 5. Relative spatial placement & scale consistency against committed strokes
-        if (committedPairs.length > 0) {
+        if (committedPairs && committedPairs.length > 0) {
           let sumTx = 0, sumTy = 0, sumUx = 0, sumUy = 0, totalN = 0;
           committedPairs.forEach((pair) => {
             for (let i = 0; i < pair.tpl.length; i++) {
@@ -41575,8 +42322,8 @@ function handleWordCompleted(item, opts = {}) {
             }
           });
 
-          if (varT > 0.025) {
-            const scale = Math.max(36, Math.min(canvasH * 1.45, dotUT / varT));
+          if (varT > 0.022) {
+            const scale = Math.max(32, Math.min((canvasH || 240) * 1.55, dotUT / varT));
             const tx = muX - scale * mtX;
             const ty = muY - scale * mtY;
             let posSum = 0;
@@ -41584,12 +42331,12 @@ function handleWordCompleted(item, opts = {}) {
               posSum += fgDist(U[i], { x: T[i].x * scale + tx, y: T[i].y * scale + ty });
             }
             const posErr = posSum / (K * scale);
-            const maxPosErr = committedPairs.length === 1 ? 0.58 : 0.46;
+            const maxPosErr = committedPairs.length === 1 ? 0.68 : 0.58;
             if (posErr > maxPosErr) return { ok: false, msg: 'Vị trí nét bị lệch so với các nét trước' };
 
             const predLen = tLen * scale;
-            const minR = committedPairs.length === 1 ? 0.28 : 0.36;
-            const maxR = committedPairs.length === 1 ? 2.65 : 2.35;
+            const minR = committedPairs.length === 1 ? 0.24 : 0.30;
+            const maxR = committedPairs.length === 1 ? 3.00 : 2.75;
             if (uLen < predLen * minR || uLen > predLen * maxR) {
               return { ok: false, msg: 'Độ dài nét chưa cân đối với chữ đang viết' };
             }
@@ -42368,6 +43115,12 @@ function handleWordCompleted(item, opts = {}) {
         renderRankMoments,
         trackQuest,
         recordStrokeMistake,
+        getNormalizedMedians: getFgNormalizedMedians,
+        verifyFreehandStroke: verifyFgFreehandStroke,
+        disableBlindMode: () => {
+          blindModeOn = false;
+          if (btnBlind) btnBlind.classList.remove('active');
+        },
         openFallingGame,
         openFallingDuel,
         closeFallingGame,
@@ -42377,5 +43130,381 @@ function handleWordCompleted(item, opts = {}) {
     })();
   </script>
 
+
+  <!-- V67: EXCLUSIVE DEVELOPER LOGIN CINEMATIC INTRO -->
+  <div id="dev-login-intro" class="dev-login-intro" aria-hidden="true">
+    <canvas id="dev-intro-canvas" class="dev-intro-canvas"></canvas>
+    <div class="dev-intro-text-stage">
+      <p id="dev-intro-zh" class="dev-intro-zh"></p>
+      <p id="dev-intro-en" class="dev-intro-en"></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      let devIntroRaf = null;
+      let devIntroTimers = [];
+
+      function clearIntroTimers() {
+        devIntroTimers.forEach((id) => clearTimeout(id));
+        devIntroTimers = [];
+        if (devIntroRaf) {
+          cancelAnimationFrame(devIntroRaf);
+          devIntroRaf = null;
+        }
+      }
+
+      function buildTechBranches(W, H) {
+        const branches = [];
+        const addBranch = (pts, delay, dur, width) => {
+          let total = 0;
+          for (let i = 1; i < pts.length; i++) {
+            total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          }
+          branches.push({ pts, total, delay, dur, width });
+        };
+
+        // Top-left white tech tree branches
+        addBranch([[0, H * 0.14], [W * 0.11, H * 0.14], [W * 0.17, H * 0.22], [W * 0.27, H * 0.22], [W * 0.31, H * 0.28]], 0.35, 1.55, 2.2);
+        addBranch([[W * 0.11, H * 0.14], [W * 0.15, H * 0.08], [W * 0.24, H * 0.08]], 0.75, 1.15, 1.4);
+        addBranch([[W * 0.17, H * 0.22], [W * 0.17, H * 0.32], [W * 0.22, H * 0.37]], 0.95, 1.10, 1.3);
+
+        // Top-right white tech tree branches
+        addBranch([[W, H * 0.16], [W * 0.88, H * 0.16], [W * 0.82, H * 0.24], [W * 0.72, H * 0.24], [W * 0.68, H * 0.30]], 0.42, 1.55, 2.2);
+        addBranch([[W * 0.88, H * 0.16], [W * 0.84, H * 0.09], [W * 0.74, H * 0.09]], 0.82, 1.15, 1.4);
+        addBranch([[W * 0.82, H * 0.24], [W * 0.82, H * 0.34], [W * 0.77, H * 0.39]], 1.02, 1.10, 1.3);
+
+        // Bottom-left white tech tree branches
+        addBranch([[0, H * 0.84], [W * 0.12, H * 0.84], [W * 0.19, H * 0.75], [W * 0.29, H * 0.75], [W * 0.33, H * 0.69]], 0.50, 1.50, 2.1);
+        addBranch([[W * 0.12, H * 0.84], [W * 0.16, H * 0.91], [W * 0.26, H * 0.91]], 0.92, 1.10, 1.35);
+        addBranch([[W * 0.19, H * 0.75], [W * 0.19, H * 0.64], [W * 0.14, H * 0.58]], 1.12, 1.05, 1.25);
+
+        // Bottom-right white tech tree branches
+        addBranch([[W, H * 0.82], [W * 0.87, H * 0.82], [W * 0.80, H * 0.73], [W * 0.70, H * 0.73], [W * 0.66, H * 0.67]], 0.56, 1.50, 2.1);
+        addBranch([[W * 0.87, H * 0.82], [W * 0.83, H * 0.90], [W * 0.73, H * 0.90]], 0.98, 1.10, 1.35);
+        addBranch([[W * 0.80, H * 0.73], [W * 0.80, H * 0.62], [W * 0.85, H * 0.57]], 1.16, 1.05, 1.25);
+
+        // Side fine circuit roots
+        addBranch([[0, H * 0.50], [W * 0.08, H * 0.50], [W * 0.12, H * 0.45], [W * 0.18, H * 0.45]], 0.72, 1.25, 1.45);
+        addBranch([[W, H * 0.50], [W * 0.92, H * 0.50], [W * 0.88, H * 0.55], [W * 0.82, H * 0.55]], 0.78, 1.25, 1.45);
+
+        return branches;
+      }
+
+      window.playDevLoginIntro = function playDevLoginIntro(displayName) {
+        const overlay = document.getElementById('dev-login-intro');
+        const canvas = document.getElementById('dev-intro-canvas');
+        const zhEl = document.getElementById('dev-intro-zh');
+        const enEl = document.getElementById('dev-intro-en');
+        if (!overlay || !canvas || !zhEl || !enEl) return;
+
+        clearIntroTimers();
+
+        const profModal = document.getElementById('profile-modal');
+        if (profModal) {
+          profModal.classList.remove('open');
+          profModal.setAttribute('aria-hidden', 'true');
+        }
+
+        const safeName = String(displayName || 'Developer').trim();
+        zhEl.textContent = `欢迎回来，开发者 "${safeName}"`;
+        enEl.textContent = `Welcome back, Developer "${safeName}"`;
+
+        // Phase 0: Sudden subtle UI shake, then dim into deep obsidian-indigo
+        document.body.classList.remove('dev-intro-shake');
+        void document.body.offsetWidth;
+        document.body.classList.add('dev-intro-shake');
+
+        overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const branches = buildTechBranches(W, H);
+        const sparks = Array.from({ length: 36 }, (_, i) => ({
+          x: ((i * 73) % 100) / 100 * W,
+          y: ((i * 41) % 100) / 100 * H,
+          r: 1.0 + (i % 3) * 0.7,
+          vx: ((i % 2 === 0 ? 1 : -1) * (4 + (i % 5) * 2)),
+          vy: -(6 + (i % 6) * 2.5),
+          phase: i * 0.7,
+        }));
+
+        // Ancient Han Seal Glyphs orbiting the celestial tech ring
+        const runes = ['墨', '韵', '练', '字', '枢', '机', '星', '轨'];
+
+        // Explosive burst particles (triggered right after dying-bulb flicker)
+        const burstSparks = Array.from({ length: 52 }, (_, i) => {
+          const ang = (i / 52) * Math.PI * 2 + (i % 5) * 0.06;
+          const speed = 170 + (i % 7) * 78;
+          return {
+            ang,
+            speed,
+            size: 1.5 + (i % 4) * 1.1,
+            isIndigo: i % 3 === 0,
+            isInk: i % 5 === 0,
+          };
+        });
+
+        const startAt = performance.now();
+        let dissolving = false;
+        let dissolveStartAt = 0;
+
+        const easeOutCubic = (x) => {
+          const c = Math.max(0, Math.min(1, x));
+          return 1 - Math.pow(1 - c, 3);
+        };
+        const easeOutExpo = (x) => {
+          const c = Math.max(0, Math.min(1, x));
+          return c === 1 ? 1 : 1 - Math.pow(2, -10 * c);
+        };
+
+        const beginDissolve = () => {
+          if (dissolving) return;
+          dissolving = true;
+          dissolveStartAt = performance.now();
+          overlay.classList.add('dissolving');
+          devIntroTimers.push(setTimeout(() => {
+            clearIntroTimers();
+            overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('dev-intro-shake');
+          }, 1300));
+        };
+
+        const onClickSkip = () => {
+          if (performance.now() - startAt > 2200) beginDissolve();
+        };
+        overlay.addEventListener('click', onClickSkip, { once: true });
+
+        devIntroTimers.push(setTimeout(() => {
+          overlay.classList.add('open');
+        }, 120));
+
+        devIntroTimers.push(setTimeout(() => {
+          document.body.classList.remove('dev-intro-shake');
+        }, 420));
+
+        // Phase 2: Ghost fade up Chinese, then English subtitle
+        devIntroTimers.push(setTimeout(() => {
+          overlay.classList.add('show-zh');
+        }, 1450));
+
+        devIntroTimers.push(setTimeout(() => {
+          overlay.classList.add('show-en');
+        }, 2350));
+
+        // Phase 3: Dying-bulb flicker & celestial tech-ring surge (3.95s -> 5.30s)
+        devIntroTimers.push(setTimeout(() => {
+          overlay.classList.add('flicker-text');
+        }, 3950));
+
+        // Phase 4: Explosive shockwave + center ink bloom + ghost fade & motion blur exit (5.35s -> 6.65s)
+        devIntroTimers.push(setTimeout(() => {
+          beginDissolve();
+        }, 5350));
+
+        const render = (now) => {
+          const t = (now - startAt) / 1000;
+          ctx.clearRect(0, 0, W, H);
+
+          const cx = W * 0.5;
+          const cy = H * 0.5;
+          const baseR = Math.min(W, H) * 0.27;
+
+          // Soft ambient indigo mist pulse behind text (surges during flicker phase 3.95s-5.35s)
+          const charge = t > 3.95 && !dissolving ? Math.min(1, (t - 3.95) / 1.35) : 0;
+          const mistA = easeOutCubic(t / 1.4) * (0.26 + charge * 0.24);
+          const mg = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(W, H) * 0.58);
+          mg.addColorStop(0, `rgba(91, 95, 199, ${mistA.toFixed(3)})`);
+          mg.addColorStop(0.55, `rgba(124, 128, 232, ${(mistA * 0.38).toFixed(3)})`);
+          mg.addColorStop(1, 'rgba(91, 95, 199, 0)');
+          ctx.fillStyle = mg;
+          ctx.fillRect(0, 0, W, H);
+
+          // Ancient Chinese Celestial Bagua-Tech Ring (rotating behind text)
+          const ringP = easeOutCubic((t - 0.55) / 1.5);
+          if (ringP > 0.01) {
+            const ringScale = 0.88 + ringP * 0.12 - charge * 0.08 + (dissolving ? easeOutExpo((now - dissolveStartAt) / 1000) * 0.55 : 0);
+            const ringAlpha = ringP * (dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 700) : 0.42 + charge * 0.34);
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(ringScale, ringScale);
+
+            // Outer tech-dashed ring
+            ctx.save();
+            ctx.rotate(t * (0.14 + charge * 0.45));
+            ctx.strokeStyle = `rgba(159, 163, 255, ${(ringAlpha * 0.85).toFixed(3)})`;
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([12, 10, 3, 10]);
+            ctx.beginPath();
+            ctx.arc(0, 0, baseR * 1.16, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 8 ancient compass ticks + orbiting Han glyphs
+            ctx.setLineDash([]);
+            ctx.font = '500 13px "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2;
+              const rx = Math.cos(a) * baseR * 1.28;
+              const ry = Math.sin(a) * baseR * 1.28;
+              ctx.fillStyle = `rgba(224, 226, 255, ${(ringAlpha * 0.72).toFixed(3)})`;
+              ctx.fillText(runes[k], rx, ry);
+
+              ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.55).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a) * baseR * 1.07, Math.sin(a) * baseR * 1.07);
+              ctx.lineTo(Math.cos(a) * baseR * 1.15, Math.sin(a) * baseR * 1.15);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // Inner counter-rotating Bagua octagon + fine circle
+            ctx.save();
+            ctx.rotate(-t * (0.18 + charge * 0.55));
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+              const ox = Math.cos(a) * baseR * 0.94;
+              const oy = Math.sin(a) * baseR * 0.94;
+              if (k === 0) ctx.moveTo(ox, oy);
+              else ctx.lineTo(ox, oy);
+            }
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+          }
+
+          // Floating subtle white/indigo particles
+          for (let i = 0; i < sparks.length; i++) {
+            const sp = sparks[i];
+            const px = (sp.x + sp.vx * t + W * 2) % W;
+            const py = (sp.y + sp.vy * t + H * 2) % H;
+            const a = 0.22 + 0.35 * Math.sin(t * 2.4 + sp.phase);
+            ctx.fillStyle = i % 3 === 0 ? `rgba(143, 147, 245, ${a.toFixed(3)})` : `rgba(255, 255, 255, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // White tech-circuit tree branches growing from edges
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          for (let b = 0; b < branches.length; b++) {
+            const br = branches[b];
+            const p = easeOutCubic((t - br.delay) / br.dur);
+            if (p <= 0.002) continue;
+
+            let rem = br.total * p;
+            let tip = br.pts[0];
+            ctx.beginPath();
+            ctx.moveTo(br.pts[0][0], br.pts[0][1]);
+            for (let i = 1; i < br.pts.length; i++) {
+              const dx = br.pts[i][0] - br.pts[i - 1][0];
+              const dy = br.pts[i][1] - br.pts[i - 1][1];
+              const seg = Math.hypot(dx, dy);
+              if (rem >= seg) {
+                ctx.lineTo(br.pts[i][0], br.pts[i][1]);
+                tip = br.pts[i];
+                rem -= seg;
+              } else {
+                const u = seg > 0 ? rem / seg : 0;
+                tip = [br.pts[i - 1][0] + dx * u, br.pts[i - 1][1] + dy * u];
+                ctx.lineTo(tip[0], tip[1]);
+                break;
+              }
+            }
+
+            ctx.shadowColor = 'rgba(133, 137, 242, 0.78)';
+            ctx.shadowBlur = 10 + charge * 8;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 + 0.38 * p).toFixed(3)})`;
+            ctx.lineWidth = br.width;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(tip[0], tip[1], br.width * (1.45 + charge * 0.45), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Phase 4: Explosive Shockwave + Ink Wash Bloom + 52 Radial Sparks during dissolve
+          if (dissolving) {
+            const dt = (now - dissolveStartAt) / 1000;
+            const bp = easeOutExpo(dt / 1.05);
+            const maxR = Math.hypot(W, H) * 0.68;
+            const r = Math.max(16, bp * maxR);
+
+            // Expanding organic ink + indigo shockwave fill
+            const inkG = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+            inkG.addColorStop(0, `rgba(247, 244, 236, ${(0.68 * bp).toFixed(3)})`);
+            inkG.addColorStop(0.52, `rgba(91, 95, 199, ${(0.46 * (1 - bp * 0.38)).toFixed(3)})`);
+            inkG.addColorStop(0.84, `rgba(14, 15, 34, ${(0.52 * (1 - bp * 0.45)).toFixed(3)})`);
+            inkG.addColorStop(1, 'rgba(14, 15, 34, 0)');
+            ctx.fillStyle = inkG;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crisp twin shockwave rings (white + indigo)
+            const waveA = Math.max(0, 1 - dt / 0.85);
+            if (waveA > 0.01) {
+              ctx.save();
+              ctx.strokeStyle = `rgba(255, 255, 255, ${(waveA * 0.9).toFixed(3)})`;
+              ctx.lineWidth = 3 * waveA + 0.8;
+              ctx.shadowColor = '#8f93f5';
+              ctx.shadowBlur = 18;
+              ctx.beginPath();
+              ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.strokeStyle = `rgba(143, 147, 245, ${(waveA * 0.72).toFixed(3)})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // High-speed radial spark & ink droplets
+            const spAlpha = Math.max(0, 1 - dt / 1.0);
+            if (spAlpha > 0.01) {
+              for (let i = 0; i < burstSparks.length; i++) {
+                const bs = burstSparks[i];
+                const dist = easeOutCubic(dt / 0.95) * bs.speed * 1.45;
+                const sx = cx + Math.cos(bs.ang) * dist;
+                const sy = cy + Math.sin(bs.ang) * dist;
+                ctx.fillStyle = bs.isInk
+                  ? `rgba(18, 20, 44, ${(spAlpha * 0.88).toFixed(3)})`
+                  : bs.isIndigo
+                  ? `rgba(143, 147, 245, ${(spAlpha * 0.95).toFixed(3)})`
+                  : `rgba(255, 255, 255, ${(spAlpha * 0.96).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(sx, sy, bs.size * (0.5 + 0.5 * spAlpha), 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          devIntroRaf = requestAnimationFrame(render);
+        };
+
+        devIntroRaf = requestAnimationFrame(render);
+      };
+    })();
+  </script>
 </body>
 </html>
