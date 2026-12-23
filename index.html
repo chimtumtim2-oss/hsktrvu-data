@@ -20144,7 +20144,7 @@
 
       const HSK_CONFIG = {
         activeDatasetLevels: [1, 2, 3],
-        cacheBust: '20261220-topics-v3',
+        cacheBust: '20261223-exs5-v81',
         cdnPrimary: (lv) =>
           `https://cdn.jsdelivr.net/gh/drkameleon/complete-hsk-vocabulary@main/wordlists/exclusive/new/${lv}.min.json`,
         cdnFallback: (lv) =>
@@ -20152,7 +20152,7 @@
         staticDataPrimary: (lv) =>
           `https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/hsk${lv}.json`,
         staticDataFallback: (lv) =>
-          `https://cdn.jsdelivr.net/gh/chimtumtim2-oss/hsktrvu-data@main/hsk${lv}.json?v=20261220-topics`,
+          `https://cdn.jsdelivr.net/gh/chimtumtim2-oss/hsktrvu-data@main/hsk${lv}.json?v=20261223-exs5-v81`,
       };
 
       const STORAGE_KEYS = {
@@ -24725,6 +24725,113 @@
         return out;
       }
 
+      // IndexedDB Cache for large 5-example HSK 1-3 JSONs (keeps localStorage lean for user progress)
+      const MoyunStaticIdb = (() => {
+        const DB_NAME = 'moyun_static_cache_v1';
+        const STORE = 'kv';
+        const KEY = 'hsk_static_v4';
+        function openDb() {
+          return new Promise((resolve, reject) => {
+            if (typeof indexedDB === 'undefined') return reject(new Error('no-idb'));
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('idb-open-fail'));
+          });
+        }
+        return {
+          async get() {
+            try {
+              const db = await openDb();
+              return await new Promise((resolve) => {
+                const tx = db.transaction(STORE, 'readonly');
+                const req = tx.objectStore(STORE).get(KEY);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+              });
+            } catch (_) {
+              return null;
+            }
+          },
+          async set(val) {
+            try {
+              const db = await openDb();
+              await new Promise((resolve) => {
+                const tx = db.transaction(STORE, 'readwrite');
+                tx.objectStore(STORE).put(val, KEY);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => resolve(false);
+              });
+              safeRemoveKey(STORAGE_KEYS.staticDataCache);
+            } catch (_) {
+              safeSetJson(STORAGE_KEYS.staticDataCache, val);
+            }
+          },
+          async clear() {
+            safeRemoveKey(STORAGE_KEYS.staticDataCache);
+            try {
+              const db = await openDb();
+              await new Promise((resolve) => {
+                const tx = db.transaction(STORE, 'readwrite');
+                tx.objectStore(STORE).delete(KEY);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => resolve(false);
+              });
+            } catch (_) {}
+          },
+        };
+      })();
+
+      // Random 1-of-5 Example Picker (never repeats the exact previous example for the same word)
+      const lastPickedExIdxMap = new Map();
+      function pickRandomWordExample(word, fallbackSent = '', fallbackVi = '') {
+        const rec = state.staticDataMap.get(word) || state.dictMap.get(word);
+        const list = rec && Array.isArray(rec.exs) && rec.exs.length > 0 ? rec.exs : null;
+        if (list) {
+          let idx = 0;
+          if (list.length > 1) {
+            const prevIdx = lastPickedExIdxMap.has(word) ? lastPickedExIdxMap.get(word) : -1;
+            idx = Math.floor(Math.random() * list.length);
+            if (idx === prevIdx) idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+          }
+          lastPickedExIdxMap.set(word, idx);
+          const pair = list[idx];
+          if (Array.isArray(pair) && pair[0]) {
+            return { sentence: String(pair[0]), vi: String(pair[1] || (rec && rec.vi) || fallbackVi || '') };
+          }
+        }
+        const ex = (rec && rec.ex) || fallbackSent || '';
+        const exVi = (rec && rec.exVi) || fallbackVi || (rec && rec.vi) || '';
+        return { sentence: ex, vi: exVi };
+      }
+
+      // Anti-farming rule: New words keep full SC; reviewed words in sessions with < 5 words award 0 SC
+      let reviewBlockedToastShownGen = -1;
+      let practiceSessionGen = 0;
+      function getActiveSessionWordCount() {
+        if (dom.screenTyping && !dom.screenTyping.classList.contains('hidden')) {
+          return Array.isArray(state.typingQueue) ? state.typingQueue.length : 0;
+        }
+        return Array.isArray(state.practiceQueue) ? state.practiceQueue.length : 0;
+      }
+      function isReviewScBlocked() {
+        if (typeof DuelEngine !== 'undefined' && DuelEngine.isPlaying && DuelEngine.isPlaying()) return false;
+        const count = getActiveSessionWordCount();
+        return count > 0 && count < 5;
+      }
+      function notifyReviewScBlockedOnce() {
+        if (reviewBlockedToastShownGen === practiceSessionGen) return;
+        reviewBlockedToastShownGen = practiceSessionGen;
+        if (typeof showStarToast === 'function') {
+          showStarToast('Ôn lại dưới 5 từ không cộng SC (từ mới vẫn cộng đủ)');
+        } else if (typeof showTtsToast === 'function') {
+          showTtsToast('Ôn lại dưới 5 từ không cộng SC (từ mới vẫn cộng đủ)');
+        }
+      }
+
       function registerDictEntries(entries, staticLevelsObj = null) {
         state.dictMap.clear();
         state.staticDataMap.clear();
@@ -24755,6 +24862,7 @@
               vi: '',
               ex: '',
               exVi: '',
+              exs: [],
               topic: '',
               _freq: freqRank,
               _score: formScore,
@@ -24778,11 +24886,16 @@
               const ex = String(val.ex || '').trim();
               const exVi = String(val.exVi || '').trim();
               const topic = String(val.topic || '').trim();
+              const rawExs = Array.isArray(val.exs) ? val.exs : [];
+              const exs = rawExs
+                .filter((p) => Array.isArray(p) && p[0])
+                .map((p) => [String(p[0]).trim(), String(p[1] || '').trim()]);
+              if (exs.length === 0 && ex) exs.push([ex, exVi]);
 
-              staticOrderByLevel[lv].push({ word: cleanWord, vi, ex, exVi, topic });
+              staticOrderByLevel[lv].push({ word: cleanWord, vi, ex, exVi, exs, topic });
 
               if (!state.staticDataMap.has(cleanWord) || lv < state.staticDataMap.get(cleanWord).level) {
-                state.staticDataMap.set(cleanWord, { level: lv, vi, ex, exVi, topic });
+                state.staticDataMap.set(cleanWord, { level: lv, vi, ex, exVi, exs, topic });
               }
 
               const existing = state.dictMap.get(cleanWord);
@@ -24791,6 +24904,7 @@
                 if (vi) existing.vi = vi;
                 if (ex) existing.ex = ex;
                 if (exVi) existing.exVi = exVi;
+                if (exs.length > 0) existing.exs = exs;
                 if (topic) existing.topic = topic;
               } else {
                 state.dictMap.set(cleanWord, {
@@ -24801,6 +24915,7 @@
                   vi,
                   ex,
                   exVi,
+                  exs,
                   topic,
                   _freq: 999999,
                   _score: 100,
@@ -24901,11 +25016,13 @@
 
         if (forceRefresh) {
           safeRemoveKey(STORAGE_KEYS.dictCache);
-          safeRemoveKey(STORAGE_KEYS.staticDataCache);
+          await MoyunStaticIdb.clear();
         }
 
         const cachedDict = !forceRefresh ? safeGetJson(STORAGE_KEYS.dictCache, null) : null;
-        const cachedStatic = !forceRefresh ? safeGetJson(STORAGE_KEYS.staticDataCache, null) : null;
+        const cachedStatic = !forceRefresh
+          ? (await MoyunStaticIdb.get()) || safeGetJson(STORAGE_KEYS.staticDataCache, null)
+          : null;
 
         const hasDictCache =
           cachedDict && cachedDict.v === 2 && Array.isArray(cachedDict.entries) && cachedDict.entries.length > 400;
@@ -24915,9 +25032,9 @@
             : [];
         const hasStaticCache =
           cachedStatic &&
-          cachedStatic.v === 3 &&
+          cachedStatic.v === 4 &&
           cachedLv1Values.length > 100 &&
-          cachedLv1Values.some((v) => v && typeof v.topic === 'string' && v.topic.trim().length > 0);
+          cachedLv1Values.some((v) => v && Array.isArray(v.exs) && v.exs.length >= 2);
 
         if (hasDictCache && hasStaticCache) {
           registerDictEntries(cachedDict.entries, cachedStatic.levels);
@@ -24978,8 +25095,8 @@
           });
         }
         if (staticLevels) {
-          safeSetJson(STORAGE_KEYS.staticDataCache, {
-            v: 3,
+          await MoyunStaticIdb.set({
+            v: 4,
             updatedAt: new Date().toISOString(),
             levels: staticLevels,
           });
@@ -25237,12 +25354,12 @@
       }
 
       async function resolveExampleForStage3(item) {
-        // Priority 1: Official static GitHub JSON example (ex + exVi)
-        const staticRec = state.staticDataMap.get(item.word);
-        if (staticRec && staticRec.ex && staticRec.ex.includes(item.word)) {
+        // Priority 1: Official static GitHub JSON random 1-of-5 example (exs -> ex fallback)
+        const picked = pickRandomWordExample(item.word, item.ex || '', item.exVi || '');
+        if (picked && picked.sentence && picked.sentence.includes(item.word)) {
           return {
-            sentence: staticRec.ex,
-            vi: staticRec.exVi || staticRec.vi || '',
+            sentence: picked.sentence,
+            vi: picked.vi || '',
             source: 'github',
           };
         }
@@ -30212,8 +30329,13 @@
           progressMap[id] = { count: prev + 1, updatedAt: Date.now() };
           save();
           isDirty = true;
-          // Award +5 Social Credits on first completion, +1 on review (syncs Valorant Rank + Supabase Leaderboard)
-          UserProfile.awardCredits(prev === 0 ? 5 : 1);
+          // Award +5 Social Credits on first completion; +1 on review only when session has >= 5 radicals
+          let radCreditDelta = prev === 0 ? 5 : 1;
+          if (prev > 0 && isReviewScBlocked()) {
+            radCreditDelta = 0;
+            notifyReviewScBlockedOnce();
+          }
+          if (radCreditDelta > 0) UserProfile.awardCredits(radCreditDelta);
           if (state.mode === 'radicals') {
             render();
           }
@@ -32090,8 +32212,12 @@
         if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.markDirty) {
           RoadmapEngine.markDirty();
         }
-        const creditDelta = prevCount === 0 ? 10 : 1;
-        UserProfile.awardCredits(creditDelta);
+        let creditDelta = prevCount === 0 ? 10 : 1;
+        if (prevCount > 0 && isReviewScBlocked()) {
+          creditDelta = 0;
+          notifyReviewScBlockedOnce();
+        }
+        if (creditDelta > 0) UserProfile.awardCredits(creditDelta);
         return nextCount;
       }
 
@@ -32581,10 +32707,10 @@
 
       function refreshPopoverMeaning(word, directItem = null) {
         const entry = getWordEntryForPopover(word, directItem);
-        const staticRec = state.staticDataMap.get(word);
         const vi = getWordViMeaning(word) || (entry && entry.vi) || '';
-        const ex = (staticRec && staticRec.ex) || (entry && entry.ex) || '';
-        const exVi = (staticRec && staticRec.exVi) || (entry && entry.exVi) || '';
+        const pickedPopEx = pickRandomWordExample(word, (entry && entry.ex) || '', (entry && entry.exVi) || '');
+        const ex = pickedPopEx.sentence || '';
+        const exVi = pickedPopEx.vi || '';
         dom.popMeaningEn.innerHTML = '';
 
         if (vi) {
@@ -33295,7 +33421,7 @@
           const isDuel = DuelEngine.isPlaying();
           const typing = !isDuel && mode === 'type';
           const srcMode = state.practiceSource ? state.practiceSource.sourceMode : '';
-          const isSinglePass = isDuel || srcMode === 'radicals' || srcMode === 'starred';
+          const isSinglePass = isDuel || srcMode === 'starred';
 
           if (dom.practiceInputModeBar) {
             dom.practiceInputModeBar.classList.toggle('hidden', isDuel);
@@ -33637,6 +33763,10 @@
       const stageCreditCounts = Object.create(null);
 function awardStagePracticeCredits(word, stageNum) {
   if (!word) return 0;
+  if (getWordPracticeCount(word) > 0 && isReviewScBlocked()) {
+    notifyReviewScBlockedOnce();
+    return 0;
+  }
   const key = `${stageNum}:${word}`;
   const prev = stageCreditCounts[key] || 0;
   const next = prev + 1;
@@ -33663,32 +33793,18 @@ function handleWordCompleted(item, opts = {}) {
           if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('noHintWrites', 1);
         }
 
-        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3 || isRadicalsMode || isStarredMode || fromTyping);
-
-        if (isRadicalsMode) {
-          state.stage3CompletedWords.push(item);
-          if (item.radicalMeta && item.radicalMeta.id) {
-            RadicalsEngine.recordCompleted(item.radicalMeta.id);
-          }
-          if (isStarred(item.word)) {
-            recordStarReviewPass(item.word, !hadMistakeThisTurn);
-          }
-          const isLastRad = state.wordIdx >= state.practiceQueue.length - 1;
-          setTimeout(() => {
-            if (!isLastRad) {
-              state.wordIdx += 1;
-              renderCurrentPracticeWord();
-            } else {
-              showPracticeSummary();
-            }
-          }, fromTyping ? 520 : 820);
-          return;
-        }
+        MotionSystem.triggerWordCompletionStampAndBurst(state.stage === 3 || isStarredMode || fromTyping);
 
         if (isStarredMode || fromTyping) {
           state.stage3CompletedWords.push(item);
-          // Reuse exact existing Social Credits progression (+10 new / +1 review) -> syncs Profile, Valorant Rank, Supabase Leaderboard
-          incrementWordPracticeCount(item.word, item.level);
+          if (isRadicalsMode) {
+            if (item.radicalMeta && item.radicalMeta.id) {
+              RadicalsEngine.recordCompleted(item.radicalMeta.id);
+            }
+          } else {
+            // Reuse exact existing Social Credits progression (+10 new / +1 review) -> syncs Profile, Rank, Supabase Leaderboard
+            incrementWordPracticeCount(item.word, item.level);
+          }
           if (isStarredMode || isStarred(item.word)) {
             recordStarReviewPass(item.word, !hadMistakeThisTurn);
           }
@@ -33705,19 +33821,31 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         if (state.stage === 1 || state.stage === 2) {
-          awardStagePracticeCredits(item.word, state.stage);
+          if (!isRadicalsMode) {
+            awardStagePracticeCredits(item.word, state.stage);
+          }
         }
 
         if (state.stage === 3) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
-          if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
-            // Fill completed Hanzi + matching contextual Pinyin into the cloze slot!
-            renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
+          if (isRadicalsMode && item.radicalMeta) {
+            // Reveal hidden radical glyph in banner on Stage 3 completion
+            const radGlyphEl = dom.radicalPracticeTop && dom.radicalPracticeTop.querySelector('.radical-practice-glyph');
+            if (radGlyphEl) radGlyphEl.textContent = item.radicalMeta.radical;
+            state.stage3CompletedWords.push(item);
+            if (item.radicalMeta.id) {
+              RadicalsEngine.recordCompleted(item.radicalMeta.id);
+            }
+          } else {
+            if (state.stage3CurrentEx && state.stage3CurrentEx.word === item.word) {
+              // Fill completed Hanzi + matching contextual Pinyin into the cloze slot!
+              renderClozeContext(item.word, state.stage3CurrentEx.sentence, state.stage3CurrentEx.vi, true);
+            }
+            // Auto-increment practice count (+1) upon completing Stage 3 of this word
+            state.stage3CompletedWords.push(item);
+            incrementWordPracticeCount(item.word, item.level);
           }
-          // Auto-increment practice count (+1) upon completing Stage 3 of this word
-          state.stage3CompletedWords.push(item);
-          incrementWordPracticeCount(item.word, item.level);
           if (isStarred(item.word)) {
             recordStarReviewPass(item.word, !hadMistakeThisTurn);
           }
@@ -33763,12 +33891,7 @@ function handleWordCompleted(item, opts = {}) {
         const isRadicalsMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'radicals');
         const isStarredMode = Boolean(state.practiceSource && state.practiceSource.sourceMode === 'starred');
         const radMeta = isRadicalsMode ? item.radicalMeta : null;
-        if (isRadicalsMode) {
-          dom.practiceStagePill.innerHTML = '';
-          dom.practiceStagePill.appendChild(
-            makeBilingualFragment(`部首 ${state.wordIdx + 1}/${state.practiceQueue.length}`, 'Tập viết bộ thủ')
-          );
-        } else if (isStarredMode) {
+        if (isStarredMode) {
           dom.practiceStagePill.innerHTML = '';
           dom.practiceStagePill.appendChild(
             makeBilingualFragment(`星标 ${state.wordIdx + 1}/${state.practiceQueue.length}`, 'Ôn từ gắn sao')
@@ -33786,7 +33909,7 @@ function handleWordCompleted(item, opts = {}) {
         if (radMeta) {
           dom.promptHskBadge.textContent = `Bộ ${radMeta.hanViet}`;
           dom.promptHskBadge.className = 'hsk-badge lv-3';
-          dom.promptCharCount.textContent = `Bộ thủ ${radMeta.radical}`;
+          dom.promptCharCount.textContent = state.stage === 1 ? `Bộ thủ ${radMeta.radical}` : `Tự viết bộ ${radMeta.hanViet}`;
         } else {
           dom.promptHskBadge.textContent = `HSK ${item.level}`;
           dom.promptHskBadge.className = `hsk-badge lv-${item.level}`;
@@ -33801,10 +33924,11 @@ function handleWordCompleted(item, opts = {}) {
           if (radMeta) {
             dom.radicalPracticeInfo.classList.remove('hidden');
             if (dom.radicalPracticeTop) {
+              const showRadGlyph = state.stage === 1;
               dom.radicalPracticeTop.innerHTML =
-                `<span class="radical-practice-glyph">${escapeHtml(radMeta.radical)}</span>` +
+                `<span class="radical-practice-glyph">${showRadGlyph ? escapeHtml(radMeta.radical) : '？'}</span>` +
                 `<strong>${escapeHtml(radMeta.hanViet)}</strong>` +
-                `<span>(${escapeHtml(radMeta.pinyin.normalize('NFC'))})</span>` +
+                (state.stage !== 3 ? `<span>(${escapeHtml(radMeta.pinyin.normalize('NFC'))})</span>` : '') +
                 `<span id="rad-fallback-pill" class="radical-practice-fallback-note hidden"></span>`;
             }
             if (dom.radicalPracticeExamples) {
@@ -33839,7 +33963,7 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         // Stage-specific prompt & helper buttons
-        if (state.stage === 1 || isRadicalsMode || isStarredMode) {
+        if (state.stage === 1 || isStarredMode) {
           dom.promptPinyin.textContent = item.pinyin;
           dom.promptPinyinRow.style.display = 'inline-flex';
           dom.promptContextWrap.classList.add('hidden');
@@ -33875,19 +33999,24 @@ function handleWordCompleted(item, opts = {}) {
           if (btnBlindS3) { btnBlindS3.classList.add('hidden'); btnBlindS3.classList.remove('active'); }
           if (window.MoyunV51 && window.MoyunV51.disableBlindMode) window.MoyunV51.disableBlindMode();
 
-          const staticRec = state.staticDataMap.get(item.word);
-          if (staticRec && staticRec.ex && staticRec.ex.includes(item.word)) {
-            renderClozeContext(item.word, staticRec.ex, staticRec.exVi || staticRec.vi || '', false);
+          if (isRadicalsMode) {
+            dom.promptContextWrap.classList.add('hidden');
+            MotionSystem.triggerMaskedReveal([dom.promptMeaning]);
           } else {
-            renderClozeContext(item.word, item.context || item.word, 'Đang dịch câu ví dụ…', false);
-            resolveExampleForStage3(item).then((ex) => {
-              const cur = state.practiceQueue[state.wordIdx];
-              if (cur && cur.word === item.word && state.stage === 3) {
-                renderClozeContext(item.word, ex.sentence, ex.vi, false);
-              }
-            });
+            const pickedS3 = pickRandomWordExample(item.word, item.ex || '', item.exVi || '');
+            if (pickedS3 && pickedS3.sentence && pickedS3.sentence.includes(item.word)) {
+              renderClozeContext(item.word, pickedS3.sentence, pickedS3.vi || '', false);
+            } else {
+              renderClozeContext(item.word, item.context || item.word, 'Đang dịch câu ví dụ…', false);
+              resolveExampleForStage3(item).then((ex) => {
+                const cur = state.practiceQueue[state.wordIdx];
+                if (cur && cur.word === item.word && state.stage === 3) {
+                  renderClozeContext(item.word, ex.sentence, ex.vi, false);
+                }
+              });
+            }
+            MotionSystem.triggerMaskedReveal([dom.promptMeaning, dom.promptContextWrap]);
           }
-          MotionSystem.triggerMaskedReveal([dom.promptMeaning, dom.promptContextWrap]);
         }
 
         // Sync Shared Typing Pane state & focus if ⌨ Gõ phím is active
@@ -33896,11 +34025,11 @@ function handleWordCompleted(item, opts = {}) {
           MotionSystem.playInteractionBlur(dom.practiceTypingPane);
         }
 
-        // Build multi-character boxes (Stage 1 / Radicals / Starred: standard HanziWriter with outline ON; Stage 2 & 3: Dual-layer real brush canvas)
+        // Build multi-character boxes (Stage 1 / Starred: standard HanziWriter with outline ON; Stage 2 & 3 including Radicals: Dual-layer real brush canvas)
         dom.writerStage.innerHTML = '';
         const boxSize = computeWriterBoxSize(chars.length);
         const pad = Math.max(12, Math.round(boxSize * 0.08));
-        const isStage1 = state.stage === 1 || isRadicalsMode || isStarredMode;
+        const isStage1 = state.stage === 1 || isStarredMode;
 
         if (!window.HanziWriter) {
           const msg = document.createElement('div');
@@ -34144,6 +34273,7 @@ function handleWordCompleted(item, opts = {}) {
       function startWritingWithQueue(queue, opts = {}) {
         if (!queue || queue.length === 0) return;
 
+        practiceSessionGen += 1;
         const isDuel = opts.sourceMode === 'duel';
         const isRadicals = opts.sourceMode === 'radicals';
         const isStarredReview = opts.sourceMode === 'starred';
@@ -34175,7 +34305,7 @@ function handleWordCompleted(item, opts = {}) {
         state.totalStrokesMistakes = 0;
 
         if (dom.practiceStageStepper) {
-          dom.practiceStageStepper.classList.toggle('hidden', isDuel || isRadicals || isStarredReview || PracticeInputMode.isTypingActive());
+          dom.practiceStageStepper.classList.toggle('hidden', isDuel || isStarredReview || PracticeInputMode.isTypingActive());
         }
         if (!isDuel && dom.duelLiveBar) {
           dom.duelLiveBar.classList.add('hidden');
@@ -34610,9 +34740,13 @@ function handleWordCompleted(item, opts = {}) {
             dom.btnTypingTts.classList.add('hidden');
           }
 
-          const exSent = item.ex || (staticRec ? staticRec.ex : '') || '';
-          const exVi = item.exVi || (staticRec ? staticRec.exVi : '') || '';
-          renderCloze(item.word, exSent, exVi, false);
+          const pickedTypeEx = pickRandomWordExample(item.word, item.ex || '', item.exVi || '');
+          state.typingCurrentEx = {
+            word: item.word,
+            sentence: pickedTypeEx.sentence || item.ex || '',
+            vi: pickedTypeEx.vi || item.exVi || '',
+          };
+          renderCloze(item.word, state.typingCurrentEx.sentence, state.typingCurrentEx.vi, false);
 
           if (dom.typingFeedback) {
             if (dom.btnTypingSkip) dom.btnTypingSkip.classList.toggle('hidden', DuelEngine.isPlaying());
@@ -34686,8 +34820,11 @@ function handleWordCompleted(item, opts = {}) {
               dom.btnTypingTts.classList.remove('hidden');
             }
 
-            const staticRec = state.staticDataMap.get(item.word);
-            renderCloze(item.word, item.ex || (staticRec ? staticRec.ex : ''), item.exVi || (staticRec ? staticRec.exVi : ''), true);
+            const curEx =
+              state.typingCurrentEx && state.typingCurrentEx.word === item.word
+                ? state.typingCurrentEx
+                : pickRandomWordExample(item.word, item.ex || '', item.exVi || '');
+            renderCloze(item.word, curEx.sentence || '', curEx.vi || '', true);
 
             if (dom.typingFeedback) {
               dom.typingFeedback.textContent = '✓ 正解 · Chính xác! (+1 lượt luyện)';
@@ -34866,6 +35003,7 @@ function handleWordCompleted(item, opts = {}) {
             dom.duelLiveBar.classList.add('hidden');
           }
 
+          practiceSessionGen += 1;
           state.typingQueue = !isDuel && queue.length > 1 ? shuffleWordsRandomly(queue) : queue;
           if (UserProfile.recordRecent) {
             UserProfile.recordRecent(isDuel ? `Đấu gõ 1v1 · ${options.title || 'HSK'}` : `Gõ phím · ${options.title || 'HSK ' + (options.roadmapLevel || 1)}`);
