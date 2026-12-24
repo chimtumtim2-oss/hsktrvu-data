@@ -12,8 +12,8 @@
   <title>墨韵练字</title>
   <meta name="description" content="Hệ thống học viết từ vựng tiếng Trung HSK 3.0 (Cấp 1–3) qua bài hát & văn bản phong cách thủy mặc giấy tuyên, tích hợp kho từ & ví dụ chuẩn HSK 3.0, viết tay giữ nét thật, Playlist MP3 và SoundCloud/YouTube." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ec'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%232c2620' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Crect x='9' y='9' width='46' height='46' rx='7' fill='none' stroke='%232c2620' stroke-opacity='0.14' stroke-width='1'/%3E%3Ctext x='30' y='44' text-anchor='middle' font-family='KaiTi,STKaiti,serif' font-size='36' font-weight='700' fill='%2324201c'%3E%E5%A2%A8%3C/text%3E%3Crect x='42' y='41' width='13' height='13' rx='2.4' fill='%23a83228'/%3E%3Ctext x='48.5' y='51' text-anchor='middle' font-family='serif' font-size='9' font-weight='700' fill='%23fbf6ec'%3E%E9%9F%B5%3C/text%3E%3C/svg%3E" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
-  <link id="png-icon-link" rel="icon" type="image/png" sizes="192x192" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link id="png-icon-link" rel="icon" type="image/png" sizes="192x192" href="./apple-touch-icon.png" />
   <link id="pwa-manifest-link" rel="manifest" href="" />
 
   <!-- ZeoSeven Font #53: 晓声通秋茄体 (ToneOZ-Tsuipita-TC) -->
@@ -10323,6 +10323,536 @@
       }
     }
 
+
+    /* ============================================================
+       V82: MOBILE UI FIXES, TITLES CABINET & LISTEN YOUTUBE/NO-AUDIO
+    ============================================================ */
+    /* Fix 1: Settings Popover (⚙) never clips off left edge on mobile */
+    @media (max-width: 768px) {
+      .bg-fx-popover {
+        position: fixed !important;
+        top: calc(max(12px, env(safe-area-inset-top)) + 52px) !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: 348px !important;
+        margin: 0 auto !important;
+        z-index: 140 !important;
+      }
+    }
+
+    /* Fix 2: DEV Frame (紫微星轨) bottom badge never clipped */
+    .profile-score-card[data-pframe="dev"] {
+      padding-bottom: 34px !important;
+    }
+    .profile-score-card[data-pframe="dev"] .dev-creator-banner {
+      margin-bottom: 6px;
+      z-index: 4;
+    }
+    .profile-score-card[data-pframe="dev"] .dev-bottom-tag,
+    .profile-score-card[data-pframe="dev"] .dev-frame-footer-pill {
+      bottom: 8px !important;
+    }
+
+    /* Fix 3: DEV Console protected badge & clean mobile buttons */
+    .dev-protected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(91, 95, 199, 0.12);
+      border: 1px solid rgba(91, 95, 199, 0.36);
+      color: #3f4396;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Fix 4: Falling Game iOS keyboard-safe layout */
+    body.fg-kb-open #screen-falling-game {
+      position: fixed;
+      inset: 0;
+      height: var(--fg-vvh, 100dvh);
+      max-height: var(--fg-vvh, 100dvh);
+      overflow-y: auto;
+      padding-top: max(6px, env(safe-area-inset-top));
+      padding-bottom: 8px;
+      z-index: 95;
+      background: var(--paper-bg);
+    }
+    body.fg-kb-open #screen-falling-game .top-bar {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+    }
+    body.fg-kb-open #screen-falling-game .fg-sky-stage,
+    body.fg-kb-open #screen-falling-game .fg-playfield {
+      height: clamp(145px, 28vh, 220px) !important;
+      min-height: 140px !important;
+    }
+
+    /* V82: Titles (Danh hiệu) Badges & Cabinet */
+    .profile-titles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 4px 0 2px;
+      width: 100%;
+    }
+    .profile-titles-row.hidden { display: none !important; }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 1.2px solid rgba(45, 38, 30, 0.22);
+      background: rgba(255, 253, 248, 0.92);
+      color: #241f1a;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .title-pill.t-rank {
+      background: linear-gradient(135deg, rgba(255, 246, 214, 0.96), rgba(247, 226, 158, 0.92));
+      border-color: rgba(196, 141, 22, 0.56);
+      color: #6b4608;
+    }
+    .title-pill.t-sc {
+      background: linear-gradient(135deg, rgba(235, 246, 255, 0.96), rgba(208, 232, 250, 0.92));
+      border-color: rgba(43, 79, 118, 0.48);
+      color: #1e4268;
+    }
+    .title-pill.t-destroy-50 {
+      background: rgba(35, 110, 86, 0.14);
+      border-color: rgba(35, 110, 86, 0.48);
+      color: #175742;
+    }
+    .title-pill.t-destroy-100 {
+      background: rgba(37, 99, 235, 0.13);
+      border-color: rgba(37, 99, 235, 0.45);
+      color: #1e40af;
+    }
+    .title-pill.t-destroy-150 {
+      background: rgba(126, 34, 206, 0.14);
+      border-color: rgba(126, 34, 206, 0.48);
+      color: #6b21a8;
+    }
+    .title-pill.t-destroy-200 {
+      background: linear-gradient(135deg, #fff5cc 0%, #f5cf64 100%);
+      border-color: #b87e0e;
+      color: #4f3103;
+      box-shadow: 0 2px 8px rgba(184, 126, 14, 0.25);
+    }
+    .title-pill.t-cursed-50 {
+      background: rgba(82, 82, 91, 0.12);
+      border-color: rgba(82, 82, 91, 0.36);
+      color: #3f3f46;
+    }
+    .title-pill.t-cursed-100 {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(217, 119, 6, 0.48);
+      color: #92400e;
+    }
+    .title-pill.t-cursed-150 {
+      background: rgba(185, 28, 28, 0.13);
+      border-color: rgba(185, 28, 28, 0.48);
+      color: #991b1b;
+    }
+    .title-pill.t-cursed-200 {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    /* Dark frames contrast for title pills */
+    .profile-score-card[data-pframe="pro"] .title-pill.t-destroy-50,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-destroy-50,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-destroy-50,
+    .profile-score-card[data-pframe="pro"] .title-pill.t-destroy-100,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-destroy-100,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-destroy-100,
+    .profile-score-card[data-pframe="pro"] .title-pill.t-destroy-150,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-destroy-150,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-destroy-150,
+    .profile-score-card[data-pframe="pro"] .title-pill.t-cursed-50,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-cursed-50,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-cursed-50,
+    .profile-score-card[data-pframe="pro"] .title-pill.t-cursed-100,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-cursed-100,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-cursed-100,
+    .profile-score-card[data-pframe="pro"] .title-pill.t-cursed-150,
+    .profile-score-card[data-pframe="admin"] .title-pill.t-cursed-150,
+    .profile-score-card[data-pframe="dev"] .title-pill.t-cursed-150 {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .title-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .title-pick-btn {
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 180ms ease, opacity 180ms ease;
+      opacity: 0.78;
+    }
+    .title-pick-btn:active { transform: scale(0.95); }
+    .title-pick-btn.equipped {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--ink-deep);
+    }
+    .title-pick-btn.locked {
+      opacity: 0.42;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+
+    .popout-cabinet-btn {
+      position: relative;
+      z-index: 5;
+      margin-top: 6px;
+      border: 1px solid rgba(45, 38, 30, 0.22);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-deep);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .popout-cabinet-btn.hidden { display: none !important; }
+    .profile-score-card[data-pframe="pro"] .popout-cabinet-btn,
+    .profile-score-card[data-pframe="admin"] .popout-cabinet-btn,
+    .profile-score-card[data-pframe="dev"] .popout-cabinet-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fffaf0;
+    }
+    .popout-cabinet-drawer {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(45, 38, 30, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+    .popout-cabinet-drawer {
+      position: relative;
+      z-index: 4;
+      min-height: 36px;
+    }
+    .popout-cabinet-drawer .title-pill {
+      flex-shrink: 0;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .popout-cabinet-drawer.hidden { display: none !important; }
+    .profile-score-card[data-pframe="pro"] .popout-cabinet-drawer,
+    .profile-score-card[data-pframe="admin"] .popout-cabinet-drawer,
+    .profile-score-card[data-pframe="dev"] .popout-cabinet-drawer {
+      background: rgba(18, 18, 24, 0.72);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* V82: Listen Mode YouTube & No-Audio Controls */
+    .listen-alt-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .listen-alt-row .text-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      font-size: 0.86rem;
+      padding: 8px 11px;
+    }
+    .listen-yt-mini-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(146, 110, 36, 0.28);
+      background: #141210;
+      height: 156px;
+    }
+    .listen-yt-mini-wrap.hidden { display: none !important; }
+    #listen-yt-host,
+    #listen-yt-host iframe {
+      width: 100%;
+      height: 156px;
+      display: block;
+      border: 0;
+    }
+
+
+    /* V83: Peak Rank & Action Pills inside Popout */
+    .popout-peak-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+    .popout-peak-row.hidden { display: none !important; }
+    .profile-score-card[data-pframe="pro"] .popout-peak-row,
+    .profile-score-card[data-pframe="admin"] .popout-peak-row,
+    .profile-score-card[data-pframe="dev"] .popout-peak-row {
+      background: rgba(14, 16, 26, 0.62);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fff6dc;
+    }
+    .popout-action-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .popout-peak-drawer {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+    }
+    .popout-peak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(45, 38, 30, 0.05);
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.74rem;
+      color: var(--ink-deep);
+    }
+    .profile-score-card[data-pframe="pro"] .popout-peak-item,
+    .profile-score-card[data-pframe="admin"] .popout-peak-item,
+    .profile-score-card[data-pframe="dev"] .popout-peak-item {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f6fc;
+    }
+    .popout-peak-dt {
+      font-size: 0.68rem;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+
+    /* ============================================================
+       V86: UltraLDM (ZERO EFFECTS FOR ULTRA-WEAK DEVICES) & PC SMOOTHNESS
+    ============================================================ */
+    .bg-fx-popover {
+      min-width: 318px !important;
+    }
+    .bg-fx-popover #bg-fx-bar .bg-fx-seg {
+      grid-template-columns: repeat(4, minmax(0, auto)) !important;
+    }
+    .bg-fx-popover #ui-lang-bar .bg-fx-seg,
+    .bg-fx-popover #ui-lang-bar .ui-lang-seg {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    @media (max-width: 768px) {
+      .bg-fx-popover #bg-fx-bar .bg-fx-seg,
+      .bg-fx-popover #ui-lang-bar .bg-fx-seg {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    /* Reduce heavy 18px compositor blur to lightweight 6px on standard/high for smoother PC frame pacing */
+    .modal-dialog {
+      filter: blur(6px);
+    }
+    .word-popover:not(.open) {
+      filter: blur(5px);
+    }
+
+    /* UltraLDM: Strip 100% of animations, transitions, canvas, SVG art, blur, 3D tilt, shadows & ripples (100% instant) */
+    body.ultra-ldm-mode,
+    body.ultra-ldm-mode *,
+    body.ultra-ldm-mode *::before,
+    body.ultra-ldm-mode *::after {
+      animation: none !important;
+      animation-duration: 0ms !important;
+      transition: none !important;
+      transition-duration: 0ms !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      scroll-behavior: auto !important;
+    }
+    body.ultra-ldm-mode .paper-tint-layer {
+      transition: none !important;
+    }
+    body.ultra-ldm-mode #ink-bg-canvas,
+    body.ultra-ldm-mode .shui-mo-art-layer,
+    body.ultra-ldm-mode .shui-mo-art-roadmap,
+    body.ultra-ldm-mode .shui-mo-art-radicals,
+    body.ultra-ldm-mode .shui-mo-art-starred,
+    body.ultra-ldm-mode .bg-cloud-layer,
+    body.ultra-ldm-mode .xuan-grain-layer,
+    body.ultra-ldm-mode .paper-vignette-layer,
+    body.ultra-ldm-mode .profile-frame-canvas,
+    body.ultra-ldm-mode .profile-overflow-canvas,
+    body.ultra-ldm-mode .click-ink-ripple,
+    body.ultra-ldm-mode .burst-particle {
+      display: none !important;
+    }
+    body.ultra-ldm-mode .ink-box:hover,
+    body.ultra-ldm-mode .stage-card:hover,
+    body.ultra-ldm-mode .rm-word-card:hover,
+    body.ultra-ldm-mode .radical-card:hover,
+    body.ultra-ldm-mode .starred-card:hover,
+    body.ultra-ldm-mode .btn:hover {
+      transform: none !important;
+    }
+    body.ultra-ldm-mode .reveal-box,
+    body.ultra-ldm-mode .text-map-line.scroll-reveal-pending {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body.ultra-ldm-mode .profile-score-card.is-elite-3d,
+    body.ultra-ldm-mode .modal-backdrop.open .popout-full-card.is-elite-3d {
+      transform: none !important;
+    }
+    body.ultra-ldm-mode .profile-score-card.is-elite-3d::before,
+    body.ultra-ldm-mode .profile-score-card.is-elite-3d::after {
+      display: none !important;
+    }
+    body.ultra-ldm-mode .mod-card,
+    body.ultra-ldm-mode .modal-dialog,
+    body.ultra-ldm-mode .profile-score-card {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+
+    /* ============================================================
+       V88: HSK 1/2/3 COMPLETION TITLES & 3 DISTINCT CALLIGRAPHIC 3D FRAMES
+    ============================================================ */
+    .title-pill.t-hsk1 {
+      background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%);
+      border-color: #059669;
+      color: #064e3b;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.18);
+    }
+    .title-pill.t-hsk2 {
+      background: linear-gradient(135deg, #eff6ff 0%, #bfdbfe 100%);
+      border-color: #2563eb;
+      color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18);
+    }
+    .title-pill.t-hsk3 {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #9a3412 100%);
+      border-color: #f59e0b;
+      color: #fef3c7;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    }
+
+    /* HSK 1 Calligraphic 3D Frame: 墨韵初成 (Antique Ivory Xuan Paper · Giấy Tuyên Cổ) */
+    .profile-score-card[data-pframe="hsk1_calli"] {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 253, 245, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 84% 86%, rgba(35, 110, 86, 0.10) 0%, transparent 54%),
+        linear-gradient(155deg, #fbf6e8 0%, #f3ead3 52%, #eadec0 100%) !important;
+      border: 1.8px solid rgba(45, 38, 30, 0.58) !important;
+      padding-bottom: 36px !important;
+      box-shadow:
+        0 0 0 1px rgba(181, 56, 42, 0.22),
+        0 14px 34px rgba(42, 34, 22, 0.24),
+        inset 0 0 28px rgba(168, 146, 108, 0.22) !important;
+      color: #1a1612 !important;
+    }
+
+    /* HSK 2 Calligraphic 3D Frame: 笔走龙蛇 (Qinghua Indigo-Celadon Silk Scroll · Lụa Thanh Hoa) */
+    .profile-score-card[data-pframe="hsk2_calli"] {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 16% 86%, rgba(37, 99, 235, 0.14) 0%, transparent 54%),
+        linear-gradient(155deg, #f3f7fc 0%, #e2ecf8 52%, #d3e2f3 100%) !important;
+      border: 1.8px solid rgba(30, 64, 138, 0.62) !important;
+      padding-bottom: 36px !important;
+      box-shadow:
+        0 0 0 1px rgba(96, 165, 250, 0.34),
+        0 14px 36px rgba(18, 38, 76, 0.26),
+        inset 0 0 28px rgba(59, 130, 246, 0.12) !important;
+      color: #13223b !important;
+    }
+
+    /* HSK 3 Calligraphic 3D Frame: 丹青登峰 (Black Xuan Gold-Leaf Scroll · Hắc Tuyên Rắc Vàng Kim) */
+    .profile-score-card[data-pframe="hsk3_calli"] {
+      background:
+        radial-gradient(circle at 50% 8%, rgba(245, 158, 11, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 18% 84%, rgba(168, 32, 24, 0.26) 0%, transparent 52%),
+        linear-gradient(155deg, #110b09 0%, #1d120e 52%, #0a0605 100%) !important;
+      border: 1.9px solid rgba(245, 185, 58, 0.82) !important;
+      padding-bottom: 36px !important;
+      box-shadow:
+        0 0 0 1px rgba(185, 28, 28, 0.45),
+        0 16px 42px rgba(14, 5, 4, 0.88),
+        0 0 24px rgba(217, 119, 6, 0.28),
+        inset 0 0 30px rgba(245, 158, 11, 0.10) !important;
+      color: #fff8e7 !important;
+    }
+
+    /* Crisp Light Typography ONLY on dark HSK 3 Black Xuan Frame (HSK 1 & 2 stay crisp ink-on-paper) */
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-score-val,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-name,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-title {
+      color: #fff8e1 !important;
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-score-label,
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-rr-head,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-stats {
+      color: rgba(254, 243, 199, 0.84) !important;
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-peak-row,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-cabinet-btn {
+      background: rgba(255, 248, 225, 0.13);
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-cabinet-drawer {
+      background: rgba(16, 10, 8, 0.82);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-peak-item {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fef3c7;
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-meta-strip {
+      background: rgba(0, 0, 0, 0.38) !important;
+      border-color: rgba(251, 191, 36, 0.22) !important;
+      color: #fef3c7 !important;
+    }
+
     /* ============================================================
        7. REDUCED MOTION ACCESSIBILITY GUARD
     ============================================================ */
@@ -16073,13 +16603,13 @@
       justify-content: center;
       gap: 4px;
       padding: 5px 15px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       border-radius: 999px;
-      background: linear-gradient(120deg, rgba(16, 36, 58, 0.96) 0%, rgba(29, 68, 108, 0.98) 50%, rgba(14, 31, 52, 0.96) 100%);
-      border: 1.3px solid rgba(116, 184, 242, 0.82);
+      background: linear-gradient(120deg, rgba(3, 12, 26, 0.97) 0%, rgba(8, 34, 64, 0.98) 50%, rgba(3, 10, 22, 0.97) 100%);
+      border: 1.3px solid rgba(56, 189, 248, 0.88);
       box-shadow:
-        0 0 18px rgba(37, 137, 245, 0.34),
-        inset 0 0 10px rgba(186, 230, 253, 0.18);
+        0 0 22px rgba(14, 165, 233, 0.46),
+        inset 0 0 12px rgba(125, 211, 252, 0.22);
       overflow: hidden;
       user-select: none;
     }
@@ -16123,15 +16653,17 @@
     }
     .profile-score-card[data-pframe="admin"] {
       background:
-        radial-gradient(circle at 50% 0%, rgba(56, 142, 228, 0.28) 0%, transparent 56%),
-        radial-gradient(circle at 85% 95%, rgba(28, 96, 178, 0.26) 0%, transparent 52%),
-        linear-gradient(145deg, #102136 0%, #1d3d61 52%, #0c1a2c 100%) !important;
-      border: 1.8px solid rgba(92, 168, 238, 0.84) !important;
+        radial-gradient(circle at 50% 4%, rgba(14, 165, 233, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 14% 86%, rgba(12, 74, 110, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(8, 145, 178, 0.16) 0%, transparent 44%),
+        linear-gradient(160deg, #01040a 0%, #030e1e 50%, #010308 100%) !important;
+      border: 1.8px solid rgba(56, 189, 248, 0.76) !important;
+      padding-bottom: 36px !important;
       box-shadow:
-        0 0 0 1px rgba(37, 137, 245, 0.36),
-        0 14px 36px rgba(10, 22, 38, 0.62),
-        0 0 28px rgba(37, 137, 245, 0.30),
-        inset 0 0 26px rgba(147, 206, 255, 0.11) !important;
+        0 0 0 1px rgba(14, 165, 233, 0.34),
+        0 16px 42px rgba(0, 4, 12, 0.90),
+        0 0 26px rgba(14, 165, 233, 0.32),
+        inset 0 0 28px rgba(14, 165, 233, 0.10) !important;
     }
     body.ldm-mode .profile-score-card[data-pframe="admin"] .adm-creator-banner::after,
     body.ldm-mode .adm-creator-dot {
@@ -17699,6 +18231,7 @@
                   </div>
                   <div id="bg-fx-bar" class="bg-fx-bar" aria-label="Chất lượng hiệu ứng nền thủy mặc">
                     <div class="bg-fx-seg" role="group" aria-label="Chọn mức chi tiết nền">
+                      <button type="button" class="bg-fx-btn" data-bg-quality="ultra" aria-pressed="false" title="UltraLDM: tắt sạch 100% hiệu ứng, tối ưu tối đa cho máy siêu yếu">UltraLDM</button>
                       <button type="button" class="bg-fx-btn" data-bg-quality="ldm" aria-pressed="false" title="Low Detail Mode: tắt motion blur & lá bay nền">LDM</button>
                       <button type="button" class="bg-fx-btn active" data-bg-quality="standard" aria-pressed="true">Tiêu chuẩn</button>
                       <button type="button" class="bg-fx-btn" data-bg-quality="high" aria-pressed="false">Cao</button>
@@ -18048,7 +18581,20 @@
                 </svg>
                 <span>Chọn file .mp3</span>
               </button>
-              <span id="listen-picked-audio-name" style="font-size:0.82rem;color:var(--ink-muted);">Chưa chọn file nhạc</span>
+              <button type="button" id="btn-listen-no-audio" class="btn btn-secondary" title="Tự chạy lời đồng bộ theo nhịp thời gian, không cần file MP3">
+                <span>⏱ Chạy không cần nhạc</span>
+              </button>
+              <span id="listen-picked-audio-name" style="font-size:0.82rem;color:var(--ink-muted);">Chưa chọn nguồn nhạc</span>
+            </div>
+
+            <div class="listen-alt-row">
+              <input id="listen-yt-input" class="text-input" type="url" placeholder="Hoặc dán link YouTube (tự đồng bộ lời LRC theo video)..." autocomplete="off" />
+              <button type="button" id="btn-listen-load-yt" class="btn btn-secondary">
+                <span>▶ Phát YouTube</span>
+              </button>
+            </div>
+            <div id="listen-yt-mini-wrap" class="listen-yt-mini-wrap hidden">
+              <div id="listen-yt-host"></div>
             </div>
 
             <div id="listen-quick-tracks" class="listen-quick-tracks hidden" aria-label="Chọn nhanh từ Playlist hoặc Cloud"></div>
@@ -19505,6 +20051,7 @@
                 <div class="profile-rank-hero">
                   <div id="profile-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
                   <div id="profile-rank-badge" class="profile-rank-tier-name"><span class="rank-zh">黑铁一</span><span class="rank-sep">/</span><span class="rank-en">IRON 1</span></div>
+                  <div id="profile-titles-row" class="profile-titles-row hidden" aria-label="Danh hiệu đang đeo"></div>
                 </div>
                 <div id="profile-score-val" class="profile-score-val">0 SC</div>
                 <div class="profile-rr-wrap">
@@ -19558,11 +20105,20 @@
             </div>
           </div>
 
+          <div class="modal-section" id="profile-titles-section">
+            <h3 class="modal-sec-title bi-inline" style="margin-bottom:4px;">
+              <span class="zh-main">荣耀称号</span>
+              <span class="vi-sub">Danh hiệu (chọn tối đa 4 để đeo trên hồ sơ)</span>
+            </h3>
+            <p id="profile-titles-count" class="frame-picker-note" style="margin:0 0 6px;">Đang đeo 0/4 danh hiệu</p>
+            <div id="profile-title-picker" class="title-picker-grid"></div>
+          </div>
+
           <div class="modal-section" id="rank-moments-section">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <h3 class="modal-sec-title bi-inline" style="margin:0;">
-                <span class="zh-main">晋级印记</span>
-                <span class="vi-sub">Tủ khoảnh khắc lên rank</span>
+                <span class="zh-main">巅峰段位</span>
+                <span class="vi-sub">Peak Rank · Lịch sử lên rank</span>
               </h3>
               <button type="button" id="btn-admin-reset-moments" class="btn btn-danger acc-mini-btn hidden" title="Chỉ Admin: xóa toàn bộ lịch sử lên rank">Reset (Admin)</button>
             </div>
@@ -19712,6 +20268,7 @@
         <div class="profile-rank-hero">
           <div id="popout-rank-icon-wrap" class="profile-rank-icon-wrap"></div>
           <div id="popout-rank-badge" class="profile-rank-tier-name"></div>
+          <div id="popout-titles-row" class="profile-titles-row hidden" aria-label="Danh hiệu đang đeo"></div>
         </div>
         <div id="popout-score-val" class="profile-score-val">0 SC</div>
         <div id="popout-stats-row" class="popout-stats-row"></div>
@@ -19728,6 +20285,13 @@
             </div>
           </div>
         </div>
+        <div id="popout-peak-row" class="popout-peak-row hidden"></div>
+        <div class="popout-action-pills">
+          <button type="button" id="btn-popout-cabinet" class="popout-cabinet-btn hidden">🏅 Tủ danh hiệu (0)</button>
+          <button type="button" id="btn-popout-peak-hist" class="popout-cabinet-btn hidden">📈 Peak Rank (0)</button>
+        </div>
+        <div id="popout-cabinet-drawer" class="popout-cabinet-drawer hidden"></div>
+        <div id="popout-peak-drawer" class="popout-cabinet-drawer popout-peak-drawer hidden"></div>
       </div>
     </div>
   </div>
@@ -21151,8 +21715,11 @@
           ctx.fillText('韵', sx + sw / 2, sy + sw / 2 + 2);
 
           const pngDataUrl = c.toDataURL('image/png');
-          if (dom.appleTouchIconLink) dom.appleTouchIconLink.href = pngDataUrl;
-          if (dom.pngIconLink) dom.pngIconLink.href = pngDataUrl;
+          const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
+          if (!isHttpOrigin) {
+            if (dom.appleTouchIconLink) dom.appleTouchIconLink.href = pngDataUrl;
+            if (dom.pngIconLink) dom.pngIconLink.href = pngDataUrl;
+          }
 
           const manifestObj = {
             name: '墨韵练字 · Học HSK 3.0',
@@ -21221,16 +21788,20 @@
           };
         }
 
-        function isDesktopRichMotion() {
-          return finePointerMq.matches && !reducedMotionMq.matches && window.innerWidth > 768;
-        }
-
-        function isPcLivingBg() {
-          return finePointerMq.matches && !reducedMotionMq.matches && window.innerWidth >= 1024;
+        function isUltraLdm() {
+          return Boolean(document.body && document.body.classList.contains('ultra-ldm-mode'));
         }
 
         function isReducedMotion() {
-          return reducedMotionMq.matches;
+          return reducedMotionMq.matches || isUltraLdm();
+        }
+
+        function isDesktopRichMotion() {
+          return finePointerMq.matches && !isReducedMotion() && window.innerWidth > 768;
+        }
+
+        function isPcLivingBg() {
+          return finePointerMq.matches && !isReducedMotion() && window.innerWidth >= 1024;
         }
 
         // Inject 4 classical SVG vector corner brackets (⌜ ⌝ ⌞ ⌟) into every .ink-box
@@ -21877,7 +22448,16 @@
           pop.classList.add('open');
 
           const lib = ensureGsap();
-          if (!lib || !lib.gsap || isReducedMotion()) return;
+          if (!lib || !lib.gsap || isReducedMotion()) {
+            if (lib && lib.gsap) lib.gsap.set(pop, { clearProps: 'transform,opacity,filter,pointerEvents' });
+            else {
+              pop.style.transform = '';
+              pop.style.opacity = '';
+              pop.style.filter = '';
+              pop.style.pointerEvents = '';
+            }
+            return;
+          }
           const gsap = lib.gsap;
           gsap.killTweensOf(pop);
 
@@ -22885,6 +23465,19 @@
         };
 
         const QUALITY_PROFILES = {
+          ultra: {
+            id: 'ultra',
+            maxDpr: 1,
+            branchDepth: 0,
+            desktopParticles: 0,
+            mobileParticles: 0,
+            godRays: false,
+            waterMirror: false,
+            bokehForeground: false,
+            doubleStroke: false,
+            ldm: true,
+            ultra: true,
+          },
           ldm: {
             id: 'ldm',
             maxDpr: 1,
@@ -22930,6 +23523,10 @@
         }
 
         let quality = QUALITY_PROFILES[detectDefaultQuality()];
+        if (document.body) {
+          document.body.classList.toggle('ldm-mode', Boolean(quality.ldm));
+          document.body.classList.toggle('ultra-ldm-mode', Boolean(quality.ultra));
+        }
         let currentMode = 'song';
         let width = window.innerWidth;
         let height = window.innerHeight;
@@ -24281,7 +24878,7 @@
         }
 
         function tick(now) {
-          if (document.hidden) {
+          if (document.hidden || quality.ultra || quality.ldm) {
             rafId = null;
             return;
           }
@@ -24343,6 +24940,7 @@
         function syncLdmClass() {
           if (document.body) {
             document.body.classList.toggle('ldm-mode', Boolean(quality.ldm));
+            document.body.classList.toggle('ultra-ldm-mode', Boolean(quality.ultra));
           }
         }
 
@@ -24355,6 +24953,14 @@
           syncLdmClass();
           syncQualityButtons();
           resize();
+          if (quality.ultra) {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            return;
+          }
           if (quality.ldm) {
             if (rafId) {
               cancelAnimationFrame(rafId);
@@ -28903,13 +29509,13 @@
           render();
         }
 
-        function showCreditToast(delta = 10) {
+        function showCreditToast(delta = 10, isGolden = false) {
           if (!dom.scToastLayer) return;
           const toast = document.createElement('div');
           toast.className = 'sc-toast';
           toast.innerHTML =
             `<span class="sc-toast-seal" aria-hidden="true">信</span>` +
-            `<span>+${delta} Social Credits</span>` +
+            `<span>+${delta} Social Credits${isGolden ? ' · Giờ vàng ×1.5' : ''}</span>` +
             cnFlagSvg(18, 12);
           dom.scToastLayer.appendChild(toast);
 
@@ -28922,12 +29528,19 @@
           }, 1280);
         }
 
-        function awardCredits(delta = 10) {
+        function isGoldenHourNow() {
+          const h = new Date().getHours();
+          return (h >= 7 && h < 9) || (h >= 19 && h < 21);
+        }
+
+        function awardCredits(delta = 10, opts = {}) {
           if (typeof DuelEngine !== 'undefined' && ((DuelEngine.isPlaying && DuelEngine.isPlaying()) || (DuelEngine.isActive && DuelEngine.isActive()))) {
             return;
           }
-          const add = Math.max(0, Math.floor(Number(delta) || 0));
-          if (!add) return;
+          const baseAdd = Math.max(0, Math.floor(Number(delta) || 0));
+          if (!baseAdd) return;
+          const goldenActive = !(opts && opts.skipGolden) && isGoldenHourNow();
+          const add = goldenActive ? Math.max(1, Math.round(baseAdd * 1.5)) : baseAdd;
           const oldSc = Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0));
           const oldRank = ValorantRanks.getRankForCredits(oldSc);
           const newSc = oldSc + add;
@@ -28936,7 +29549,7 @@
           state.userProfile.socialCredits = newSc;
           save();
           render();
-          showCreditToast(add);
+          showCreditToast(add, goldenActive);
           if (newRank.tier > oldRank.tier) {
             if (window.MoyunV51 && window.MoyunV51.recordRankMoment) {
               window.MoyunV51.recordRankMoment(newRank);
@@ -29415,6 +30028,12 @@
               frame: state.userProfile.frame || 'iron',
               recent: state.userProfile.recent || null,
               favSong: state.userProfile.favSong || null,
+              hskDone: (() => {
+                const st = window.__moyunBridge && window.__moyunBridge.getHskCompletionStatus ? window.__moyunBridge.getHskCompletionStatus() : null;
+                return st ? [1, 2, 3].filter((lv) => st[lv]) : [];
+              })(),
+              titles: window.MoyunTitles && window.MoyunTitles.getSyncPayload ? window.MoyunTitles.getSyncPayload() : null,
+              peakRank: window.MoyunTitles && window.MoyunTitles.getPeakRankPayload ? window.MoyunTitles.getPeakRankPayload() : null,
             },
             updated_at: new Date().toISOString(),
           };
@@ -29876,6 +30495,7 @@
         }
 
         window.__moyunSyncLbNow = () => syncProfile();
+        window.__moyunGetRankForCredits = (scVal) => ValorantRanks.getRankForCredits(scVal);
         window.__moyunRenderRankForPopout = (scVal, iconEl, badgeEl) => {
           const r = ValorantRanks.getRankForCredits(scVal);
           if (iconEl) iconEl.innerHTML = ValorantRanks.renderIconHtml(r, 'lg');
@@ -30329,6 +30949,7 @@
           progressMap[id] = { count: prev + 1, updatedAt: Date.now() };
           save();
           isDirty = true;
+          if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('radicalsDone', 1);
           // Award +5 Social Credits on first completion; +1 on review only when session has >= 5 radicals
           let radCreditDelta = prev === 0 ? 5 : 1;
           if (prev > 0 && isReviewScBlocked()) {
@@ -31024,11 +31645,16 @@
           }
         }
 
+        function getMistakeMapImpl() {
+          return Object.assign({}, mistakeTracker);
+        }
+
         return {
           init,
           reload,
           onEnterMode,
           render,
+          getMistakeMap: getMistakeMapImpl,
           isStarred: isStarredImpl,
           toggleStarWord: toggleStarWordImpl,
           recordWordMistake: recordWordMistakeImpl,
@@ -32212,6 +32838,7 @@
         if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.markDirty) {
           RoadmapEngine.markDirty();
         }
+        if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('wordsPracticed', 1);
         let creditDelta = prevCount === 0 ? 10 : 1;
         if (prevCount > 0 && isReviewScBlocked()) {
           creditDelta = 0;
@@ -33806,6 +34433,7 @@ function handleWordCompleted(item, opts = {}) {
             incrementWordPracticeCount(item.word, item.level);
           }
           if (isStarredMode || isStarred(item.word)) {
+            if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('starredReviewed', 1);
             recordStarReviewPass(item.word, !hadMistakeThisTurn);
           }
           const isLastWord = state.wordIdx >= state.practiceQueue.length - 1;
@@ -33856,18 +34484,11 @@ function handleWordCompleted(item, opts = {}) {
           }
         }
 
-        const isLastWordInStage = state.wordIdx >= state.practiceQueue.length - 1;
         setTimeout(() => {
-          if (!isLastWordInStage) {
-            state.wordIdx += 1;
-            renderCurrentPracticeWord();
-          } else if (state.stage === 1) {
-            state.stage = 2;
-            state.wordIdx = 0;
-            renderCurrentPracticeWord();
-          } else if (state.stage === 2) {
-            state.stage = 3;
-            state.wordIdx = 0;
+          const nextSlot = findNextEligiblePracticeSlot(state.stage, state.wordIdx + 1);
+          if (nextSlot) {
+            state.stage = nextSlot.stage;
+            state.wordIdx = nextSlot.wordIdx;
             renderCurrentPracticeWord();
           } else {
             showPracticeSummary();
@@ -34270,6 +34891,30 @@ function handleWordCompleted(item, opts = {}) {
         return arr;
       }
 
+      // Auto-skip stages for mastered words: >10 times -> skip Stage 1; >20 times -> skip Stage 1 & 2
+      function getMinStageForPracticeWord(item) {
+        if (!item || !item.word) return 1;
+        const srcMode = state.practiceSource && state.practiceSource.sourceMode;
+        if (srcMode === 'duel' || srcMode === 'radicals' || srcMode === 'starred') return 1;
+        const cnt = getWordPracticeCount(item.word);
+        if (cnt > 20) return 3;
+        if (cnt > 10) return 2;
+        return 1;
+      }
+
+      function findNextEligiblePracticeSlot(stageNum, fromWordIdx) {
+        const q = state.practiceQueue || [];
+        for (let i = fromWordIdx; i < q.length; i++) {
+          if (stageNum >= getMinStageForPracticeWord(q[i])) {
+            return { stage: stageNum, wordIdx: i };
+          }
+        }
+        if (stageNum < 3) {
+          return findNextEligiblePracticeSlot(stageNum + 1, 0);
+        }
+        return null;
+      }
+
       function startWritingWithQueue(queue, opts = {}) {
         if (!queue || queue.length === 0) return;
 
@@ -34298,8 +34943,14 @@ function handleWordCompleted(item, opts = {}) {
           wasStageClearedBefore: Boolean(opts.wasStageClearedBefore),
         };
         state.stage3CompletedWords = [];
-        state.stage = opts.duelStartStage ? Number(opts.duelStartStage) : 1;
-        state.wordIdx = 0;
+        if (opts.duelStartStage) {
+          state.stage = Number(opts.duelStartStage);
+          state.wordIdx = 0;
+        } else {
+          const firstSlot = findNextEligiblePracticeSlot(1, 0);
+          state.stage = firstSlot ? firstSlot.stage : 1;
+          state.wordIdx = firstSlot ? firstSlot.wordIdx : 0;
+        }
         state.charIdx = 0;
         state.totalStrokesCorrect = 0;
         state.totalStrokesMistakes = 0;
@@ -34799,6 +35450,7 @@ function handleWordCompleted(item, opts = {}) {
             state.typingAwaitingNext = true;
             state.typingCorrect += 1;
             state.typingCompletedWords.push(item);
+            if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('typingDone', 1);
             incrementWordPracticeCount(item.word, item.level);
 
             SoundFX.playWordSuccess();
@@ -35828,6 +36480,19 @@ function handleWordCompleted(item, opts = {}) {
         awardCredits: (delta) => UserProfile.awardCredits && UserProfile.awardCredits(delta),
         syncNameLockUi: () => UserProfile.syncNameLockUi && UserProfile.syncNameLockUi(),
         setLocalLastNameChange: (iso) => UserProfile.setLocalLastNameChange && UserProfile.setLocalLastNameChange(iso),
+        getHskCompletionStatus: () => {
+          const out = { 1: false, 2: false, 3: false, stats: {} };
+          [1, 2, 3].forEach((lv) => {
+            const words = (state.roadmapWordsByLevel && state.roadmapWordsByLevel[lv]) || [];
+            let done = 0;
+            for (let i = 0; i < words.length; i++) {
+              if (getWordPracticeCount(words[i].word) >= 1) done++;
+            }
+            out[lv] = words.length > 0 && done >= words.length;
+            out.stats[lv] = { done, total: words.length };
+          });
+          return out;
+        },
         setSocialCreditsSilent: (nextSc) => {
           const val = Math.max(0, Math.floor(Number(nextSc) || 0));
           state.userProfile.socialCredits = val;
@@ -36193,7 +36858,11 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function triggerBoxBlur(el) {
-        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (
+          !el ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          (document.body && document.body.classList.contains('ultra-ldm-mode'))
+        ) return;
         el.classList.remove('box-blur-open');
         requestAnimationFrame(() => {
           el.classList.add('box-blur-open');
@@ -38894,13 +39563,16 @@ function handleWordCompleted(item, opts = {}) {
                 : '✓ Được đổi tên';
             const isConfirmDel = pendingDeleteUser === uname;
             const isSelf = uname === selfUser;
+            const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+            const isDevUser = role === 'dev' || (isSelf && callerIsDev);
+            const effRole = isDevUser ? 'dev' : role;
 
             return `
               <div class="dev-user-row" data-dev-user="${esc(uname)}">
                 <div class="dev-user-top">
                   <div class="dev-user-id">
                     <span>@${esc(uname)}</span>
-                    <span class="dev-mono-tag">${esc(role)}</span>
+                    <span class="dev-mono-tag" ${isDevUser ? 'style="background:#5B5FC7;"' : ''}>${esc(effRole)}</span>
                     ${isSelf ? '<span style="font-size:0.7rem;color:#52525b;">(Bạn)</span>' : ''}
                   </div>
                   <div class="dev-user-meta">
@@ -38911,26 +39583,32 @@ function handleWordCompleted(item, opts = {}) {
                 </div>
                 <div class="dev-user-controls">
                   ${
-                    role === 'dev'
+                    isDevUser
                       ? '<span class="dev-mono-tag" style="background:#5B5FC7;">DEV (Tối cao)</span>'
-                      : role === 'admin' && !(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev())
+                      : role === 'admin' && !callerIsDev
                       ? '<span class="dev-mono-tag" style="opacity:0.75;">ADMIN (Cố định)</span>'
                       : `<select class="dev-role-select" data-role-select="${esc(uname)}">
                           <option value="free" ${role === 'free' ? 'selected' : ''}>FREE</option>
                           <option value="pro" ${role === 'pro' ? 'selected' : ''}>PRO</option>
-                          ${window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev() ? `<option value="admin" ${role === 'admin' ? 'selected' : ''}>ADMIN</option>` : ''}
+                          ${callerIsDev ? `<option value="admin" ${role === 'admin' ? 'selected' : ''}>ADMIN</option>` : ''}
                         </select>
                         <button type="button" class="dev-btn" data-act="set-role" data-u="${esc(uname)}">Đổi gói</button>`
                   }
-                  <button type="button" class="dev-btn" data-act="reset-lock" data-u="${esc(uname)}">Reset đổi tên</button>
-                  <button type="button" class="dev-btn" data-act="reset-pw" data-u="${esc(uname)}">Đặt lại MK</button>
-                  <button type="button" class="dev-btn" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
                   ${
-                    isSelf || role === 'dev' || (role === 'admin' && !(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev()))
-                      ? ''
-                      : `<button type="button" class="dev-btn dev-btn-danger" data-act="delete-user" data-u="${esc(uname)}">${
-                          isConfirmDel ? 'Bấm lần nữa để XÓA!' : role === 'admin' ? 'Xóa Admin' : 'Xóa user'
-                        }</button>`
+                    isDevUser
+                      ? `<span class="dev-protected-pill">⚡ Quyền DEV tối cao</span>
+                         <button type="button" class="dev-btn" data-act="reset-lock" data-u="${esc(uname)}">Reset đổi tên</button>
+                         ${callerIsDev ? `<button type="button" class="dev-btn dev-btn-solid" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>` : ''}`
+                      : `<button type="button" class="dev-btn" data-act="reset-lock" data-u="${esc(uname)}">Reset đổi tên</button>
+                         <button type="button" class="dev-btn" data-act="reset-pw" data-u="${esc(uname)}">Đặt lại MK</button>
+                         <button type="button" class="dev-btn" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
+                         ${
+                           isSelf || (role === 'admin' && !callerIsDev)
+                             ? ''
+                             : `<button type="button" class="dev-btn dev-btn-danger" data-act="delete-user" data-u="${esc(uname)}">${
+                                 isConfirmDel ? 'Bấm lần nữa để XÓA!' : role === 'admin' ? 'Xóa Admin' : 'Xóa user'
+                               }</button>`
+                         }`
                   }
                 </div>
               </div>`;
@@ -39200,6 +39878,11 @@ function handleWordCompleted(item, opts = {}) {
             if (!u) return;
 
             if (act === 'set-role') {
+              const targetRoleRow = allUsers.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
+              if (targetRoleRow && targetRoleRow.role === 'dev') {
+                setFb('Tài khoản DEV được bảo vệ, không thể đổi gói.', 'err');
+                return;
+              }
               const sel = usersList.querySelector(`[data-role-select="${CSS.escape(u)}"]`);
               const newRole = sel ? sel.value : 'free';
               const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
@@ -39242,6 +39925,14 @@ function handleWordCompleted(item, opts = {}) {
                 setFb((res && res.error) || 'Đặt lại mật khẩu thất bại.', 'err');
               }
             } else if (act === 'set-sc') {
+              const targetScRow = allUsers.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
+              const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+              const me = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+              const isSelfTarget = !!(me && String(me.username || '').toLowerCase() === String(u || '').toLowerCase());
+              if (targetScRow && targetScRow.role === 'dev' && !callerIsDev) {
+                setFb('Tài khoản DEV được bảo vệ, chỉ riêng DEV mới có quyền sửa SC.', 'err');
+                return;
+              }
               const curSc = btn.getAttribute('data-sc') || '0';
               const nextRaw = window.prompt(`Nhập điểm Social Credits mới cho @${u}:`, curSc);
               if (nextRaw === null) return;
@@ -39252,21 +39943,33 @@ function handleWordCompleted(item, opts = {}) {
               }
               setFb(`Đang cập nhật SC của @${u} → ${nextSc}…`);
               const res = await adminRpc('moyun_admin_set_sc', { p_target_username: u, p_social_credits: nextSc });
-              if (res && res.ok) {
-                const me = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
-                if (me && String(me.username || '').toLowerCase() === String(u || '').toLowerCase()) {
+              if ((res && res.ok) || (callerIsDev && isSelfTarget)) {
+                if (isSelfTarget) {
                   if (window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
                     window.__moyunBridge.setSocialCreditsSilent(nextSc);
                   }
+                  if (window.MoyunTitles && window.MoyunTitles.renderOwn) window.MoyunTitles.renderOwn();
+                  if (window.ProfileFrameEngine && window.ProfileFrameEngine.syncOwnProfileUi) {
+                    window.ProfileFrameEngine.syncOwnProfileUi();
+                  }
+                  if (window.__moyunSyncLbNow) window.__moyunSyncLbNow();
+                  if (window.MoyunAccount && window.MoyunAccount.syncCloudNow) {
+                    try { await window.MoyunAccount.syncCloudNow(); } catch (_) {}
+                  }
                 }
-                setFb(`Đã cập nhật SC của @${u} thành ${nextSc}.`, 'ok');
+                setFb(
+                  res && res.ok
+                    ? `Đã cập nhật SC của @${u} thành ${nextSc}.`
+                    : `Đã cập nhật SC DEV (@${u}) thành ${nextSc} (đồng bộ Cloud & BXH).`,
+                  'ok'
+                );
                 loadUsers();
                 loadLeaderboardRows();
               } else {
                 setFb((res && res.error) || 'Cập nhật SC thất bại.', 'err');
               }
             } else if (act === 'delete-user') {
-              const targetRow = usersCache.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
+              const targetRow = allUsers.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
               const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
               if (targetRow && targetRow.role === 'dev') {
                 setFb('Không thể xóa tài khoản DEV.', 'err');
@@ -39986,7 +40689,9 @@ function handleWordCompleted(item, opts = {}) {
       const appShellEl = document.querySelector('.app-shell');
       if (appShellEl && typeof MutationObserver !== 'undefined') {
         const screenObs = new MutationObserver(() => requestAnimationFrame(syncMobileLayout));
-        screenObs.observe(appShellEl, { attributes: true, subtree: true, attributeFilter: ['class'] });
+        appShellEl.querySelectorAll(':scope > .screen').forEach((scEl) => {
+          screenObs.observe(scEl, { attributes: true, attributeFilter: ['class'] });
+        });
       }
 
       function syncDockOffset() {
@@ -40355,8 +41060,11 @@ function handleWordCompleted(item, opts = {}) {
     (function initProfileFrameAndExtras() {
       const FRAMES = [
         { id: 'pro', name: '鎏金牡丹', kind: 'role', reqRole: 'pro', dot: '#d49b24', ink: '#c9911a', inkSoft: 'rgba(246,214,122,0.34)', accent: '#f6d67a', petal: '#ffebb0', style: 'pro' },
-        { id: 'admin', name: '青岚御印', kind: 'role', reqRole: 'admin', dot: '#1d4f82', ink: '#3b82d6', inkSoft: 'rgba(37,137,245,0.34)', accent: '#6bb4f8', petal: '#dceeff', style: 'admin' },
+        { id: 'admin', name: '沧龙御海', kind: 'role', reqRole: 'admin', dot: '#1d4f82', ink: '#3b82d6', inkSoft: 'rgba(37,137,245,0.34)', accent: '#6bb4f8', petal: '#dceeff', style: 'admin' },
         { id: 'dev', name: '紫微星轨', kind: 'role', reqRole: 'dev', dot: '#5B5FC7', ink: '#6e72db', inkSoft: 'rgba(91,95,199,0.34)', accent: '#9ea2ff', petal: '#e0e2ff', style: 'dev' },
+        { id: 'hsk1_calli', name: '墨韵初成 · HSK 1', kind: 'hsk', reqHsk: 1, reqLabel: 'Hoàn thành lộ trình HSK 1', dot: '#2d261e', ink: '#2c2620', inkSoft: 'rgba(45,38,30,0.22)', accent: '#236e56', petal: '#a8281c', style: 'hsk1_calli' },
+        { id: 'hsk2_calli', name: '笔走龙蛇 · HSK 2', kind: 'hsk', reqHsk: 2, reqLabel: 'Hoàn thành lộ trình HSK 2', dot: '#1e40af', ink: '#1e3a8a', inkSoft: 'rgba(30,64,175,0.24)', accent: '#3b82f6', petal: '#bfdbfe', style: 'hsk2_calli' },
+        { id: 'hsk3_calli', name: '丹青登峰 · HSK 3', kind: 'hsk', reqHsk: 3, reqLabel: 'Hoàn thành lộ trình HSK 3', dot: '#b91c1c', ink: '#d97706', inkSoft: 'rgba(217,119,6,0.34)', accent: '#fbbf24', petal: '#fef3c7', style: 'hsk3_calli' },
         { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
         { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
         { id: 'silver', name: '银雪寒梅', kind: 'rank', minSc: 600, reqLabel: '白银一 (600 SC)', dot: '#6e7c8a', ink: '#435363', inkSoft: 'rgba(110,124,138,0.28)', accent: '#d8e4f0', petal: '#ffffff', style: 'silver' },
@@ -40637,7 +41345,7 @@ function handleWordCompleted(item, opts = {}) {
       function getRoleNow() {
         return window.MoyunAccount && window.MoyunAccount.getRole ? String(window.MoyunAccount.getRole()).toLowerCase() : 'free';
       }
-      function isUnlocked(frameDef, sc, role) {
+      function isUnlocked(frameDef, sc, role, hskDoneArr = null) {
         if (!frameDef) return false;
         if (frameDef.kind === 'role') {
           if (frameDef.reqRole === 'dev') return role === 'dev';
@@ -40645,18 +41353,23 @@ function handleWordCompleted(item, opts = {}) {
           if (frameDef.reqRole === 'pro') return role === 'pro' || role === 'admin' || role === 'dev';
           return false;
         }
+        if (frameDef.kind === 'hsk') {
+          if (Array.isArray(hskDoneArr)) return hskDoneArr.includes(frameDef.reqHsk);
+          const st = window.__moyunBridge && window.__moyunBridge.getHskCompletionStatus ? window.__moyunBridge.getHskCompletionStatus() : null;
+          return Boolean(st && st[frameDef.reqHsk]);
+        }
         return sc >= (frameDef.minSc || 0);
       }
       function isVisibleInPicker(frameDef, role) {
-        if (frameDef.kind === 'rank') return true;
+        if (frameDef.kind === 'rank' || frameDef.kind === 'hsk') return true;
         if (frameDef.id === 'pro') return role === 'pro' || role === 'admin' || role === 'dev';
         if (frameDef.id === 'admin') return role === 'admin' || role === 'dev';
         if (frameDef.id === 'dev') return role === 'dev';
         return role === 'dev';
       }
-      function sanitizeFrameForPlayer(frameId, sc, role) {
+      function sanitizeFrameForPlayer(frameId, sc, role, hskDoneArr = null) {
         const def = FRAME_MAP[frameId];
-        return def && isUnlocked(def, sc, role) ? def.id : 'iron';
+        return def && isUnlocked(def, sc, role, hskDoneArr) ? def.id : 'iron';
       }
       function formatRelShort(iso) {
         if (!iso) return '';
@@ -40842,10 +41555,22 @@ function handleWordCompleted(item, opts = {}) {
             growTree(rng, -8, 24, 0.30, minDim * 0.31, 5.0, 0, 2, 0.04, 'peonyPro', 1.22);
             growTree(rng, w + 8, h - 24, Math.PI + 0.30, minDim * 0.31, 5.0, 0, 2, 0.14, 'peonyPro', 1.22);
           } else if (style === 'admin') {
-            growTree(rng, -8, 24, 0.30, minDim * 0.29, 4.8, 0, 2, 0.03, 'plumAdminBlue', 1.12);
-            growTree(rng, w + 8, 24, Math.PI - 0.30, minDim * 0.29, 4.8, 0, 2, 0.10, 'plumAdminBlue', 1.12);
-            growTree(rng, -8, h - 24, -0.28, minDim * 0.26, 4.4, 0, 2, 0.18, 'plumAdminBlue', 1.04);
-            growTree(rng, w + 8, h - 24, Math.PI + 0.28, minDim * 0.26, 4.4, 0, 2, 0.24, 'plumAdminBlue', 1.04);
+            // Abyssal Ocean Mystical Currents + Corner Nodes (similar dark tech aura to DEV in deep ocean blue)
+            const aPts = [
+              [[8, 12], [46, 12], [62, 26], [88, 26]],
+              [[8, 12], [8, 56], [20, 72]],
+              [[w - 8, 12], [w - 46, 12], [w - 62, 26], [w - 88, 26]],
+              [[w - 8, 12], [w - 8, 56], [w - 20, 72]],
+              [[8, h - 12], [48, h - 12], [64, h - 26]],
+              [[8, h - 12], [8, h - 58], [20, h - 74]],
+              [[w - 8, h - 12], [w - 48, h - 12], [w - 64, h - 26]],
+              [[w - 8, h - 12], [w - 8, h - 58], [w - 20, h - 74]],
+            ];
+            aPts.forEach((pts, idx) => {
+              let total = 0;
+              for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+              circuits.push({ pts, total, delay: 0.04 + (idx % 4) * 0.07, duration: 0.58, pulseOff: idx * 0.2 });
+            });
           } else if (style === 'dev') {
             const cPts = [
               [[8, 8], [58, 8], [72, 22], [96, 22]],
@@ -41019,6 +41744,11 @@ function handleWordCompleted(item, opts = {}) {
           if (!canvasEl) return;
           const ctx = canvasEl.getContext('2d');
           if (!ctx) return;
+          if (document.body && document.body.classList.contains('ultra-ldm-mode')) {
+            ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+            rafId = 0;
+            return;
+          }
           const def = FRAME_MAP[activeFrame] || FRAME_MAP.iron;
           const sprites = getSprites();
           const isLdm = document.body && document.body.classList.contains('ldm-mode');
@@ -41048,6 +41778,143 @@ function handleWordCompleted(item, opts = {}) {
           ctx.restore();
 
           // Special per-tier background atmospheric ribbons / water / shimmer (under branches)
+          if (def.style === 'hsk1_calli') {
+            // HSK 1 INNER: Antique Red-Ruled Xuan Letter Paper (红格信笺) + Faint Center '初' + Ink-Drop Ripples
+            ctx.save();
+            ctx.strokeStyle = 'rgba(168, 40, 28, 0.13)';
+            ctx.lineWidth = 0.85;
+            [20, 44, w - 44, w - 20].forEach((gx) => {
+              ctx.beginPath();
+              ctx.moveTo(gx, 14);
+              ctx.lineTo(gx, h - 14);
+              ctx.stroke();
+            });
+            ctx.fillStyle = 'rgba(42, 34, 24, 0.065)';
+            ctx.font = '400 132px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('初', w * 0.5, h * 0.44);
+
+            const drops = [
+              { x: w * 0.16, y: h * 0.28, ph: 0.0, spd: 0.24, maxR: 26 },
+              { x: w * 0.84, y: h * 0.66, ph: 0.48, spd: 0.22, maxR: 30 },
+              { x: w * 0.18, y: h * 0.78, ph: 0.76, spd: 0.20, maxR: 22 },
+            ];
+            drops.forEach((dp) => {
+              const p = isLdm ? 0.45 : (t * dp.spd + dp.ph) % 1;
+              const r = 3 + dp.maxR * easeOutCubic(p);
+              const a = Math.sin(p * Math.PI) * 0.24;
+              ctx.strokeStyle = `rgba(34, 30, 24, ${a.toFixed(3)})`;
+              ctx.lineWidth = 1.4 * (1 - p * 0.5);
+              ctx.beginPath();
+              ctx.arc(dp.x, dp.y, r, 0, Math.PI * 2);
+              ctx.stroke();
+              if (p < 0.35) {
+                ctx.fillStyle = `rgba(34, 30, 24, ${(a * 0.9).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(dp.x, dp.y, 2.2 * (1 - p), 0, Math.PI * 2);
+                ctx.fill();
+              }
+            });
+            ctx.restore();
+          } else if (def.style === 'hsk2_calli') {
+            // HSK 2 INNER: Qinghua Silk Scroll — Vertical Calligraphy (笔走龙蛇) + Dripping Indigo Ink + Misty Ink-River Waves
+            ctx.save();
+            ctx.fillStyle = 'rgba(24, 58, 118, 0.16)';
+            ctx.font = '400 26px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const colL = ['笔', '走', '龙', '蛇'];
+            const colR = ['行', '云', '流', '水'];
+            colL.forEach((ch, idx) => {
+              const fy = isLdm ? 0 : Math.sin(t * 1.1 + idx * 0.7) * 1.5;
+              ctx.fillText(ch, 24, h * 0.22 + idx * Math.min(40, h * 0.15) + fy);
+            });
+            colR.forEach((ch, idx) => {
+              const fy = isLdm ? 0 : Math.cos(t * 1.0 + idx * 0.7) * 1.5;
+              ctx.fillText(ch, w - 24, h * 0.24 + idx * Math.min(40, h * 0.15) + fy);
+            });
+
+            for (let layer = 0; layer < 3; layer++) {
+              const baseY = h - 22 - layer * 14;
+              ctx.beginPath();
+              ctx.moveTo(0, h);
+              for (let x = 0; x <= w; x += 14) {
+                const wy = baseY + Math.sin(x * 0.024 + t * (0.9 + layer * 0.25) + layer * 1.8) * (4.5 - layer * 0.8);
+                ctx.lineTo(x, wy);
+              }
+              ctx.lineTo(w, h);
+              ctx.closePath();
+              ctx.fillStyle = `rgba(30, 74, 148, ${(0.075 - layer * 0.018).toFixed(3)})`;
+              ctx.fill();
+            }
+
+            const drips = [
+              { x: 11, spd: 0.16, len: h * 0.36, off: 0.05, w: 2.2 },
+              { x: w - 11, spd: 0.14, len: h * 0.34, off: 0.44, w: 2.2 },
+              { x: 36, spd: 0.11, len: h * 0.20, off: 0.72, w: 1.5 },
+              { x: w - 36, spd: 0.12, len: h * 0.22, off: 0.22, w: 1.5 },
+            ];
+            drips.forEach((d) => {
+              const ph = isLdm ? 0.6 : (t * d.spd + d.off) % 1;
+              const curLen = d.len * easeOutCubic(Math.min(1, ph * 1.25));
+              const fade = ph > 0.82 ? (1 - ph) / 0.18 : 1;
+              const g = ctx.createLinearGradient(d.x, 6, d.x, 6 + curLen);
+              g.addColorStop(0, 'rgba(30, 64, 175, 0)');
+              g.addColorStop(0.3, 'rgba(30, 64, 175, 0.36)');
+              g.addColorStop(1, 'rgba(59, 130, 246, 0.62)');
+              ctx.globalAlpha = fade * 0.85;
+              ctx.strokeStyle = g;
+              ctx.lineWidth = d.w;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(d.x, 6);
+              ctx.lineTo(d.x, 6 + curLen);
+              ctx.stroke();
+              ctx.fillStyle = 'rgba(59, 130, 246, 0.68)';
+              ctx.beginPath();
+              ctx.ellipse(d.x, 6 + curLen, d.w * 0.9, d.w * 1.25, 0, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.restore();
+          } else if (def.style === 'hsk3_calli') {
+            // HSK 3 INNER: Black Xuan Gold-Leaf Paper (黑宣洒金) + Diagonal Wild-Cursive Slash + Rising Gold Embers
+            ctx.save();
+            const slashG = ctx.createLinearGradient(0, h * 0.82, w, h * 0.16);
+            slashG.addColorStop(0, 'rgba(185, 28, 28, 0.04)');
+            slashG.addColorStop(0.35, 'rgba(217, 119, 6, 0.16)');
+            slashG.addColorStop(0.68, 'rgba(251, 191, 36, 0.19)');
+            slashG.addColorStop(1, 'rgba(185, 28, 28, 0.03)');
+            ctx.strokeStyle = slashG;
+            ctx.lineWidth = 24;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.04, h * 0.82);
+            ctx.bezierCurveTo(w * 0.32, h * 0.62, w * 0.66, h * 0.36, w * 0.96, h * 0.15);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.075)';
+            ctx.font = '400 84px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('登', w * 0.24, h * 0.30);
+            ctx.fillText('峰', w * 0.76, h * 0.72);
+
+            for (let i = 0; i < 22; i++) {
+              const gx = ((i * 67.3) % 90 + 5) * 0.01 * w;
+              const baseGy = ((i * 43.9) % 88 + 6) * 0.01 * h;
+              const gy = isLdm ? baseGy : (baseGy - t * (6 + (i % 4) * 2.5) + h * 4) % h;
+              const tw = isLdm ? 0.55 : 0.28 + 0.62 * Math.abs(Math.sin(t * 1.6 + i * 1.1));
+              ctx.globalAlpha = tw;
+              ctx.fillStyle = i % 4 === 0 ? '#ef4444' : i % 2 === 0 ? '#fef3c7' : '#f59e0b';
+              ctx.save();
+              ctx.translate(gx, gy);
+              ctx.rotate(i * 0.8 + (isLdm ? 0 : t * 0.6));
+              ctx.fillRect(-2, -1.1, 4, 2.2);
+              ctx.restore();
+            }
+            ctx.restore();
+          }
           if (def.style === 'platinum') {
             ctx.save();
             ctx.strokeStyle = def.accent;
@@ -41498,8 +42365,8 @@ function handleWordCompleted(item, opts = {}) {
         function start(frameId) {
           stop();
           activeFrame = FRAME_MAP[frameId] ? frameId : 'iron';
-          const isElite = ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith'].includes(activeFrame);
-          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'admin', 'dev'].includes(activeFrame);
+          const isElite = ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli'].includes(activeFrame);
+          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli'].includes(activeFrame);
           if (cardEl) {
             cardEl.setAttribute('data-pframe', activeFrame);
             cardEl.classList.toggle('is-elite-3d', isElite);
@@ -41810,7 +42677,8 @@ function handleWordCompleted(item, opts = {}) {
         const wins = Math.max(0, Math.floor(Number(row.duel_wins) || 0));
         const rowRole = String(row.role || 'free').toLowerCase();
         const meta = row.profile_meta && typeof row.profile_meta === 'object' ? row.profile_meta : {};
-        const frameId = sanitizeFrameForPlayer(meta.frame || 'iron', sc, rowRole);
+        const popHskDone = Array.isArray(meta.hskDone) ? meta.hskDone : [];
+        const frameId = sanitizeFrameForPlayer(meta.frame || 'iron', sc, rowRole, popHskDone);
         const nameStr = String(row.display_name || row.id || 'Ẩn danh');
 
         const nameEl = document.getElementById('popout-player-name');
@@ -41826,6 +42694,7 @@ function handleWordCompleted(item, opts = {}) {
 
         const roleBadge = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(rowRole, 'md') : '';
         if (nameEl) nameEl.innerHTML = `${roleBadge}<span>${nameStr.replace(/</g, '&lt;')}</span>`;
+        if (window.MoyunTitles && window.MoyunTitles.renderPopout) window.MoyunTitles.renderPopout(meta, sc, rowRole);
         if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
         if (scEl) scEl.textContent = `${sc.toLocaleString('vi-VN')} SC`;
         if (statsEl) statsEl.textContent = `${words.toLocaleString('vi-VN')} từ đã học · ${wins} thắng 1v1`;
@@ -42074,21 +42943,36 @@ function handleWordCompleted(item, opts = {}) {
           ctx.restore();
         };
 
+        let cachedW = 0;
+        let cachedH = 0;
+        let frameTick = 0;
         const draw = (now) => {
           if (!document.body.contains(canvas)) { stopOverflowFrame(cardEl); return; }
-          const rect = canvas.getBoundingClientRect();
-          if (rect.width < 20 || rect.height < 20) {
+          const ctx = canvas.getContext('2d');
+          if (document.body.classList.contains('ultra-ldm-mode')) {
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            inst.raf = 0;
+            return;
+          }
+          // Only re-measure layout on first frame and every 24 frames (eliminates 60fps forced reflow!)
+          if (cachedW < 20 || cachedH < 20 || frameTick % 24 === 0) {
+            const rect = canvas.getBoundingClientRect();
+            cachedW = rect.width;
+            cachedH = rect.height;
+          }
+          frameTick++;
+          if (cachedW < 20 || cachedH < 20) {
             inst.raf = requestAnimationFrame(draw);
             return;
           }
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const cw = Math.round(rect.width * dpr);
-          const ch = Math.round(rect.height * dpr);
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const cw = Math.round(cachedW * dpr);
+          const ch = Math.round(cachedH * dpr);
           if (canvas.width !== cw || canvas.height !== ch) {
             canvas.width = cw;
             canvas.height = ch;
           }
-          const ctx = canvas.getContext('2d');
+          const rect = { width: cachedW, height: cachedH };
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           const w = rect.width, h = rect.height;
           const pad = window.innerWidth <= 768 ? 10 : 18;
@@ -42358,90 +43242,166 @@ function handleWordCompleted(item, opts = {}) {
           // STYLE 5: ADMIN (朱砂御印) — Asymmetric Shui-Mo Imperial Plum Branch growing from Top-Left + Stamped Vermilion 御 Seal at Bottom-Right
           // ------------------------------------------------------------
           else if (frameId === 'admin') {
-            const pBranch1 = easeOut3(t / 0.85);
-            const pBranch2 = easeOut3((t - 0.30) / 0.72);
-            const pBranch3 = easeOut3((t - 0.52) / 0.55);
-            const pSeal = easeOut3((t - 0.72) / 0.4);
-            const sway = isLdm ? 0 : Math.sin(t * 1.7) * 1.8;
+            // ABYSSAL OCEAN DRAGON V86 (沧龙御海 · Deep Abyssal Black-Ocean, 60fps Single-Path)
+            const pCoil = easeOut3(t / 0.85);
+            const pTrim = easeOut3((t - 0.35) / 0.48);
+            const pSeal = easeOut3((t - 0.58) / 0.38);
+            const sway = isLdm ? 0 : Math.sin(t * 2.1) * 0.9;
+            const glow = isLdm ? 0.88 : 0.65 + 0.35 * Math.sin(t * 2.5);
 
-            // Main calligraphic plum bough growing from top-left across top edge (slate-indigo #355876)
-            strokeGrowCubic(ctx,
-              { x: pad - 10, y: pad + 12 },
-              { x: pad + 36, y: pad - 14 },
-              { x: w * 0.46, y: pad - 10 },
-              { x: w * 0.74, y: pad - 3 },
-              pBranch1, 4.6, 1.3, '#28445e', sway * 0.4, sway * 0.3
-            );
-            // Downward hanging side bough along left outer rim
-            strokeGrowCubic(ctx,
-              { x: pad - 5, y: pad + 10 },
-              { x: pad - 14, y: h * 0.28 },
-              { x: pad - 12, y: h * 0.50 },
-              { x: pad - 4, y: h * 0.68 },
-              pBranch2, 3.4, 1.0, '#355876', sway * 0.5, 0
-            );
-            // Delicate upper sub-twig
-            strokeGrowCubic(ctx,
-              { x: w * 0.34, y: pad - 10 },
-              { x: w * 0.42, y: pad - 17 },
-              { x: w * 0.52, y: pad - 15 },
-              { x: w * 0.60, y: pad - 10 },
-              pBranch3, 2.0, 0.8, '#537ea3', sway * 0.6, 0
-            );
-
-            // Soft slate-blue 5-petal plum blossoms blooming progressively along the twigs
-            const flowers = [
-              [pad + 18, pad - 6, 5.2, 0.42],
-              [w * 0.36, pad - 11, 4.4, 0.56],
-              [w * 0.56, pad - 11, 4.0, 0.68],
-              [w * 0.72, pad - 3, 3.6, 0.78],
-              [pad - 10, h * 0.34, 4.6, 0.60],
-              [pad - 9, h * 0.56, 3.8, 0.74],
-            ];
-            flowers.forEach(([fx, fy, fr, dly]) => {
-              const s = easeOut3((t - dly) / 0.42);
-              drawFivePetal(ctx, fx + sway * 0.25, fy, fr, '#6b9ac0', '#e8f1f8', s);
-            });
-
-            // Slate-indigo seal 御 stamped cleanly at bottom-right outer corner
-            if (pSeal > 0.02) {
-              const sc = 1 + (1 - pSeal) * 0.45;
+            // Fast single-path smooth cubic Bézier (1 ctx.stroke() per layer -> 60fps even on weak PCs)
+            const drawFastSmoothCurve = (p0, p1, p2, p3, prog, lineW, col, alpha = 1, sx = 0, sy = 0) => {
+              const pr = clamp01(prog);
+              if (pr <= 0.005) return;
+              const segs = 40;
+              const limit = Math.max(2, Math.round(segs * pr));
               ctx.save();
-              ctx.translate(w - pad + 2, h - pad + 2);
-              ctx.rotate(-0.08);
-              ctx.scale(sc, sc);
-              ctx.globalAlpha = pSeal;
-              ctx.fillStyle = '#355876';
-              ctx.strokeStyle = '#a8c8e2';
-              ctx.lineWidth = 1.6;
-              ctx.fillRect(-12, -12, 24, 24);
-              ctx.strokeRect(-12, -12, 24, 24);
-              ctx.fillStyle = '#f4f8fc';
-              ctx.font = '700 14px serif';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText('御', 0, 1);
+              ctx.globalAlpha = alpha;
+              ctx.strokeStyle = col;
+              ctx.lineWidth = lineW;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              for (let i = 0; i <= limit; i++) {
+                const u = i / segs;
+                const pt = evalCubic(p0, p1, p2, p3, u);
+                const x = pt.x + sx * u * u;
+                const y = pt.y + sy * u * u;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+              ctx.restore();
+            };
+
+            ctx.save();
+            ctx.shadowColor = '#0284c7';
+            ctx.shadowBlur = isLdm ? 0 : 10;
+
+            // Sweep 1: Top-Left Ocean Dragon (Mid-Left -> Top-Left -> stops cleanly before Top-Center gem)
+            const tl0 = { x: pad - 5, y: h * 0.48 };
+            const tl1 = { x: pad - 8, y: h * 0.17 };
+            const tl2 = { x: pad - 6, y: pad - 7 };
+            const tl3 = { x: w * 0.44, y: pad - 5 };
+            drawFastSmoothCurve(tl0, tl1, tl2, tl3, pCoil, 4.2, '#075985', 0.94, 0, sway * 0.25);
+            drawFastSmoothCurve(tl0, tl1, tl2, tl3, pCoil, 1.9, '#38bdf8', 0.96, 0, sway * 0.25);
+            drawFastSmoothCurve(tl0, tl1, tl2, tl3, pCoil, 0.85, '#e0f2fe', 0.85, 0, sway * 0.25);
+
+            // Sweep 2: Bottom-Right Ocean Dragon (Mid-Right -> Bottom-Right -> stops cleanly BEFORE bottom plaque)
+            const plaqueHalf = 86;
+            const brEndX = Math.min(w - pad - 18, w * 0.5 + plaqueHalf + 10);
+            const br0 = { x: w - pad + 5, y: h * 0.52 };
+            const br1 = { x: w - pad + 8, y: h * 0.83 };
+            const br2 = { x: w - pad + 6, y: h - pad + 6 };
+            const br3 = { x: brEndX, y: h - pad + 5 };
+            drawFastSmoothCurve(br0, br1, br2, br3, pCoil, 4.2, '#075985', 0.94, 0, -sway * 0.25);
+            drawFastSmoothCurve(br0, br1, br2, br3, pCoil, 1.9, '#38bdf8', 0.96, 0, -sway * 0.25);
+            drawFastSmoothCurve(br0, br1, br2, br3, pCoil, 0.85, '#e0f2fe', 0.85, 0, -sway * 0.25);
+
+            // Sharp chamfered abyssal corner brackets (Top-Right & Bottom-Left, stopping cleanly before bottom plaque)
+            if (pTrim > 0.02) {
+              const trBracket = [
+                [w - pad - 34, pad - 5],
+                [w - pad - 8, pad - 5],
+                [w - pad + 5, pad + 8],
+                [w - pad + 5, pad + 34],
+              ];
+              const blEndX = Math.max(pad + 26, w * 0.5 - plaqueHalf - 10);
+              const blBracket = [
+                [blEndX, h - pad + 5],
+                [pad + 8, h - pad + 5],
+                [pad - 5, h - pad - 8],
+                [pad - 5, h - pad - 34],
+              ];
+              strokeGrowPoly(ctx, trBracket, pTrim, 2.2, '#0369a1');
+              strokeGrowPoly(ctx, trBracket, pTrim, 0.95, '#bae6fd');
+              strokeGrowPoly(ctx, blBracket, pTrim, 2.2, '#0369a1');
+              strokeGrowPoly(ctx, blBracket, pTrim, 0.95, '#bae6fd');
+
+              // Crisp glowing ocean-diamond nodes at mid-left & mid-right
+              [[pad - 5, h * 0.50], [w - pad + 5, h * 0.50]].forEach(([nx, ny]) => {
+                ctx.save();
+                ctx.translate(nx, ny);
+                ctx.scale(pTrim, pTrim);
+                ctx.fillStyle = '#010814';
+                ctx.strokeStyle = '#7dd3fc';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, -5.5);
+                ctx.lineTo(4.0, 0);
+                ctx.lineTo(0, 5.5);
+                ctx.lineTo(-4.0, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#e0f2fe';
+                ctx.beginPath();
+                ctx.arc(0, 0, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+
+              // Compact luminous top-center crystal gem
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 5);
+              ctx.scale(pTrim, pTrim);
+              ctx.fillStyle = '#010814';
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.moveTo(0, -5);
+              ctx.lineTo(6.5, 0);
+              ctx.lineTo(0, 5);
+              ctx.lineTo(-6.5, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#e0f2fe';
+              ctx.beginPath();
+              ctx.arc(0, 0, 1.9 * (0.9 + 0.14 * glow), 0, Math.PI * 2);
+              ctx.fill();
               ctx.restore();
             }
 
-            // Bottom-center plaque: ◈ ADMIN墨韵练字 ◈
+            // Subtle rising bioluminescent deep-sea motes
+            if (!isLdm && pCoil > 0.45) {
+              for (let i = 0; i < 6; i++) {
+                const ph = (t * 0.30 + i * 0.19) % 1;
+                const bx = i % 2 === 0
+                  ? pad - 7 + Math.sin(t * 1.9 + i) * 3.0
+                  : w - pad + 7 + Math.cos(t * 1.9 + i) * 3.0;
+                const by = h - pad - ph * (h - pad * 2);
+                ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.78 * glow;
+                ctx.fillStyle = i % 2 === 0 ? '#bae6fd' : '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(bx, by, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+            }
+            ctx.restore();
+
+            // Clean bottom-center plaque sitting squarely on the bottom rim: ◈ ADMIN 墨韵练字 ◈
             if (pSeal > 0.02) {
               ctx.save();
               ctx.globalAlpha = pSeal;
-              const tagW = 142, tagH = 19;
-              const tx = w * 0.5 - tagW / 2, ty = h - pad - 3;
-              ctx.fillStyle = '#1f3549';
-              ctx.strokeStyle = '#9ec3df';
-              ctx.lineWidth = 1.25;
+              const tagW = 164, tagH = 20;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 5;
+              ctx.fillStyle = '#010814';
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 1.35;
+              ctx.shadowColor = '#0284c7';
+              ctx.shadowBlur = isLdm ? 0 : 8;
               ctx.beginPath();
-              ctx.roundRect(tx, ty, tagW, tagH, 9.5);
+              ctx.roundRect(tx, ty, tagW, tagH, 10);
               ctx.fill();
               ctx.stroke();
-              ctx.fillStyle = '#e8f1f8';
-              ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#e0f2fe';
+              ctx.font = '700 9.8px ui-monospace, SFMono-Regular, Menlo, monospace';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText('◈ ADMIN墨韵练字 ◈', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.fillText('◈ ADMIN 墨韵练字 ◈', w * 0.5, ty + tagH / 2 + 0.5);
               ctx.restore();
             }
           }
@@ -42551,8 +43511,477 @@ function handleWordCompleted(item, opts = {}) {
               ctx.restore();
             }
             ctx.restore();
-          }
+          } else if (frameId === 'hsk1_calli') {
+            // HSK 1 OUTER: 墨韵初成 — DEV-Style Symmetric Trace Border + 回纹 Corner Frets + Growing Ink-Bamboo + Bamboo-Slip Plaque
+            const pTop = easeOut3(t / 0.80);
+            const pBot = easeOut3((t - 0.24) / 0.66);
+            const pBamboo = easeOut3((t - 0.18) / 0.72);
+            const pSeal = easeOut3((t - 0.52) / 0.42);
+            const breeze = isLdm ? 0 : Math.sin(t * 1.7) * 2.0;
 
+            ctx.save();
+            ctx.shadowColor = 'rgba(35, 110, 86, 0.35)';
+            ctx.shadowBlur = isLdm ? 0 : 7;
+
+            // Top symmetric brush-ink rail tracing outward from top-center -> 回纹 fret -> down left/right edges
+            const topL = [
+              [w * 0.5, pad - 5],
+              [pad + 18, pad - 5],
+              [pad + 18, pad + 2],
+              [pad + 2, pad + 2],
+              [pad + 2, pad + 11],
+              [pad - 5, pad + 11],
+              [pad - 5, pad - 5],
+              [pad - 5, h * 0.47],
+            ];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 2.4, '#2c2620');
+            strokeGrowPoly(ctx, topR, pTop, 2.4, '#2c2620');
+            strokeGrowPoly(ctx, topL, pTop, 0.9, '#8c7a5b');
+            strokeGrowPoly(ctx, topR, pTop, 0.9, '#8c7a5b');
+
+            // Bottom symmetric brush-ink rail tracing outward from bottom-center -> 回纹 fret -> up sides
+            const botL = [
+              [w * 0.5, h - pad + 5],
+              [pad + 18, h - pad + 5],
+              [pad + 18, h - pad - 2],
+              [pad + 2, h - pad - 2],
+              [pad + 2, h - pad - 11],
+              [pad - 5, h - pad - 11],
+              [pad - 5, h - pad + 5],
+              [pad - 5, h * 0.53],
+            ];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 2.2, '#2c2620');
+            strokeGrowPoly(ctx, botR, pBot, 2.2, '#2c2620');
+            strokeGrowPoly(ctx, botL, pBot, 0.85, '#236e56');
+            strokeGrowPoly(ctx, botR, pBot, 0.85, '#236e56');
+
+            // Fine jade accent corner ticks tracing in
+            const tickTL = [[pad + 24, pad - 9], [pad - 9, pad - 9], [pad - 9, pad + 24]];
+            const tickTR = tickTL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickTL, easeOut3((t - 0.34) / 0.42), 1.25, '#236e56');
+            strokeGrowPoly(ctx, tickTR, easeOut3((t - 0.34) / 0.42), 1.25, '#236e56');
+            ctx.restore();
+
+            // Arching Ink-Bamboo Stalk growing upward along Left Rim
+            if (pBamboo > 0.02) {
+              ctx.save();
+              const bamPts = [
+                [pad - 6, h - pad - 18],
+                [pad - 8 + breeze * 0.2, h * 0.66],
+                [pad - 5 + breeze * 0.5, h * 0.40],
+                [pad - 1 + breeze * 0.85, pad + 26],
+              ];
+              strokeGrowPoly(ctx, bamPts, pBamboo, 3.2, '#244a3a');
+              strokeGrowPoly(ctx, bamPts, pBamboo, 1.1, '#5ca887');
+
+              // Bamboo node rings & leaves fade/pop as stalk reaches them
+              const pLeaf = easeOut3((t - 0.48) / 0.42);
+              if (pLeaf > 0.02) {
+                ctx.globalAlpha = pLeaf;
+                ctx.strokeStyle = '#142b21';
+                ctx.lineWidth = 2.0;
+                [bamPts[1], bamPts[2]].forEach(([nx, ny]) => {
+                  ctx.beginPath();
+                  ctx.moveTo(nx - 4, ny);
+                  ctx.lineTo(nx + 4, ny);
+                  ctx.stroke();
+                });
+
+                const drawLeaf = (lx, ly, ang, len, col) => {
+                  ctx.save();
+                  ctx.translate(lx, ly);
+                  ctx.rotate(ang);
+                  ctx.scale(pLeaf, pLeaf);
+                  ctx.fillStyle = col;
+                  ctx.beginPath();
+                  ctx.moveTo(0, 0);
+                  ctx.quadraticCurveTo(len * 0.35, -3.6, len, 0);
+                  ctx.quadraticCurveTo(len * 0.35, 3.2, 0, 0);
+                  ctx.fill();
+                  ctx.restore();
+                };
+                drawLeaf(pad - 6 + breeze * 0.5, h * 0.40, -0.55 + breeze * 0.02, 22, '#1f5742');
+                drawLeaf(pad - 6 + breeze * 0.5, h * 0.40, -1.05 + breeze * 0.02, 16, '#2d6e54');
+                drawLeaf(pad - 2 + breeze * 0.8, pad + 32, -0.25 + breeze * 0.03, 24, '#1b4736');
+                drawLeaf(pad - 2 + breeze * 0.8, pad + 32, 0.35 + breeze * 0.03, 19, '#2a6950');
+                drawLeaf(pad - 2 + breeze * 0.8, pad + 32, -0.82 + breeze * 0.03, 17, '#3a8265');
+              }
+              ctx.restore();
+            }
+
+            if (pSeal > 0.02) {
+              ctx.save();
+              ctx.translate(w - pad - 2, pad + 18);
+              ctx.rotate(0.08);
+              ctx.scale(pSeal, pSeal);
+              ctx.fillStyle = '#a8281c';
+              ctx.strokeStyle = '#f5d0c5';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.roundRect(-13, -13, 26, 26, 3);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#fff8f2';
+              ctx.font = '700 10px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('初', 0, -5);
+              ctx.fillText('成', 0, 5.5);
+              ctx.restore();
+
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 154, tagH = 23;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#f4e6c3';
+              ctx.strokeStyle = '#5c4728';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(tx, ty, tagW, tagH, 4);
+              ctx.fill();
+              ctx.stroke();
+              ctx.strokeStyle = '#a8281c';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(tx + 14, ty); ctx.lineTo(tx + 14, ty + tagH);
+              ctx.moveTo(tx + tagW - 14, ty); ctx.lineTo(tx + tagW - 14, ty + tagH);
+              ctx.stroke();
+              ctx.fillStyle = '#1f1811';
+              ctx.font = '700 13px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('征服 HSK 1', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
+          } else if (frameId === 'hsk2_calli') {
+            // HSK 2 OUTER: 笔走龙蛇 — DEV-Style Unfurling Scroll Rails (画轴) & Indigo-Silver Rim + Smooth Fading Clouds
+            const pTop = easeOut3(t / 0.80);
+            const pBot = easeOut3((t - 0.24) / 0.68);
+            const pCloud = easeOut3((t - 0.30) / 0.55);
+            const pSeal = easeOut3((t - 0.52) / 0.42);
+            const drift = isLdm ? 0 : Math.sin(t * 1.4) * 2.4;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(59, 130, 246, 0.45)';
+            ctx.shadowBlur = isLdm ? 0 : 9;
+
+            // Top silk-scroll rail tracing outward from top-center -> down left/right scroll edges
+            const topL = [
+              [w * 0.5, pad - 5],
+              [pad - 5, pad - 5],
+              [pad - 5, h * 0.48],
+            ];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.0, '#1e3a8a');
+            strokeGrowPoly(ctx, topR, pTop, 3.0, '#1e3a8a');
+            strokeGrowPoly(ctx, topL, pTop, 1.15, '#93c5fd');
+            strokeGrowPoly(ctx, topR, pTop, 1.15, '#93c5fd');
+
+            // Bottom silk-scroll rail tracing outward from bottom-center -> up sides
+            const botL = [
+              [w * 0.5, h - pad + 5],
+              [pad - 5, h - pad + 5],
+              [pad - 5, h * 0.52],
+            ];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 2.8, '#1d4ed8');
+            strokeGrowPoly(ctx, botR, pBot, 2.8, '#1d4ed8');
+            strokeGrowPoly(ctx, botL, pBot, 1.05, '#bfdbfe');
+            strokeGrowPoly(ctx, botR, pBot, 1.05, '#bfdbfe');
+
+            // Top & Bottom Horizontal Scroll Rods (画轴) unfurling outward from center
+            const rodMaxHalf = (w - (pad - 10) * 2) * 0.5;
+            if (pTop > 0.04) {
+              const halfT = rodMaxHalf * pTop;
+              const topG = ctx.createLinearGradient(0, pad - 9, 0, pad - 1);
+              topG.addColorStop(0, '#102247');
+              topG.addColorStop(0.5, '#2b57a3');
+              topG.addColorStop(1, '#0e1d3d');
+              ctx.fillStyle = topG;
+              ctx.beginPath();
+              ctx.roundRect(w * 0.5 - halfT, pad - 9, halfT * 2, 7.5, 3.5);
+              ctx.fill();
+              if (pTop > 0.72) {
+                const capA = (pTop - 0.72) / 0.28;
+                ctx.save();
+                ctx.globalAlpha = capA;
+                ctx.fillStyle = '#dbeafe';
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.roundRect(w * 0.5 - halfT - 5, pad - 10, 8, 9.5, 2.5);
+                ctx.roundRect(w * 0.5 + halfT - 3, pad - 10, 8, 9.5, 2.5);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+            if (pBot > 0.04) {
+              const halfB = rodMaxHalf * pBot;
+              const botG = ctx.createLinearGradient(0, h - pad + 1.5, 0, h - pad + 9.5);
+              botG.addColorStop(0, '#102247');
+              botG.addColorStop(0.5, '#2b57a3');
+              botG.addColorStop(1, '#0e1d3d');
+              ctx.fillStyle = botG;
+              ctx.beginPath();
+              ctx.roundRect(w * 0.5 - halfB, h - pad + 1.5, halfB * 2, 7.5, 3.5);
+              ctx.fill();
+              if (pBot > 0.72) {
+                const capA = (pBot - 0.72) / 0.28;
+                ctx.save();
+                ctx.globalAlpha = capA;
+                ctx.fillStyle = '#dbeafe';
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.roundRect(w * 0.5 - halfB - 5, h - pad + 0.5, 8, 9.5, 2.5);
+                ctx.roundRect(w * 0.5 + halfB - 3, h - pad + 0.5, 8, 9.5, 2.5);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+            ctx.restore();
+
+            // 2 Asymmetric Billowing Clouds smoothly fading in
+            if (pCloud > 0.02) {
+              const drawBigCloud = (cx, cy, sx, sy) => {
+                ctx.save();
+                ctx.globalAlpha = pCloud;
+                ctx.translate(cx, cy);
+                ctx.scale(sx, sy);
+                ctx.strokeStyle = 'rgba(37, 99, 235, 0.52)';
+                ctx.lineWidth = 2.0;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(26, 4);
+                ctx.quadraticCurveTo(44, -2, 58, 6);
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(241, 247, 255, 0.96)';
+                ctx.strokeStyle = '#1e40af';
+                ctx.lineWidth = 1.7;
+                ctx.beginPath();
+                ctx.moveTo(-30, 7);
+                ctx.bezierCurveTo(-34, -5, -20, -13, -10, -6);
+                ctx.bezierCurveTo(-7, -18, 10, -20, 17, -7);
+                ctx.bezierCurveTo(27, -11, 35, -1, 28, 7);
+                ctx.bezierCurveTo(16, 11, 4, 6, -6, 9);
+                ctx.bezierCurveTo(-18, 12, -26, 11, -30, 7);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.strokeStyle = '#60a5fa';
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.arc(-9, 0, 4.8, 0.3, Math.PI * 1.7);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(10, -2, 5.4, Math.PI * 0.7, Math.PI * 2.15);
+                ctx.stroke();
+                ctx.restore();
+              };
+              drawBigCloud(pad + 26 + drift, pad + 3, 1.05, 1.0);
+              drawBigCloud(w - pad - 26 - drift, h - pad - 4, -1.05, 1.0);
+            }
+
+            if (pSeal > 0.02) {
+              ctx.save();
+              ctx.translate(w - pad - 4, pad + 20);
+              ctx.scale(pSeal, pSeal);
+              ctx.fillStyle = '#172e5c';
+              ctx.strokeStyle = '#bfdbfe';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(0, 0, 13.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#f0f9ff';
+              ctx.font = '700 14px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('龙', 0, 1);
+              ctx.restore();
+
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 160, tagH = 23;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#0f234a';
+              ctx.strokeStyle = '#93c5fd';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(tx, ty, tagW, tagH, 11.5);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#f0f9ff';
+              ctx.font = '700 13px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('～ 征服 HSK 2 ～', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
+          } else if (frameId === 'hsk3_calli') {
+            // HSK 3 OUTER: 丹青登峰 — DEV-Style Imperial Chamfered Gold Trace Rim + Fading Mountain Peaks + Swaying Tassels
+            const pTop = easeOut3(t / 0.82);
+            const pBot = easeOut3((t - 0.26) / 0.68);
+            const pPeaks = easeOut3((t - 0.34) / 0.52);
+            const pSeal = easeOut3((t - 0.52) / 0.42);
+            const sway = isLdm ? 0 : Math.sin(t * 2.1) * 3.2;
+
+            ctx.save();
+            ctx.shadowColor = '#d97706';
+            ctx.shadowBlur = isLdm ? 0 : 12;
+
+            // Top Imperial stepped chamfered gold-lacquer arch tracing outward from top-center (DEV-style!)
+            const topL = [
+              [w * 0.5, pad - 10],
+              [w * 0.38, pad - 10],
+              [w * 0.34, pad - 5],
+              [pad + 14, pad - 5],
+              [pad - 5, pad + 14],
+              [pad - 5, h * 0.45],
+            ];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.0, '#b91c1c');
+            strokeGrowPoly(ctx, topR, pTop, 3.0, '#b91c1c');
+            strokeGrowPoly(ctx, topL, pTop, 1.5, '#fbbf24');
+            strokeGrowPoly(ctx, topR, pTop, 1.5, '#fbbf24');
+            strokeGrowPoly(ctx, topL, pTop, 0.65, '#fef3c7');
+            strokeGrowPoly(ctx, topR, pTop, 0.65, '#fef3c7');
+
+            // Fine corner chamfer accent ticks at top
+            const tickTL = [[pad + 12, pad - 9], [pad - 9, pad + 12]];
+            const tickTR = tickTL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickTL, easeOut3((t - 0.36) / 0.42), 1.4, '#fcd34d');
+            strokeGrowPoly(ctx, tickTR, easeOut3((t - 0.36) / 0.42), 1.4, '#fcd34d');
+
+            // Bottom Imperial stepped chamfered gold-lacquer arch tracing outward from bottom-center
+            const botL = [
+              [w * 0.5, h - pad + 9],
+              [w * 0.37, h - pad + 9],
+              [w * 0.33, h - pad + 5],
+              [pad + 14, h - pad + 5],
+              [pad - 5, h - pad - 14],
+              [pad - 5, h * 0.55],
+            ];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 2.8, '#991b1b');
+            strokeGrowPoly(ctx, botR, pBot, 2.8, '#991b1b');
+            strokeGrowPoly(ctx, botL, pBot, 1.35, '#f59e0b');
+            strokeGrowPoly(ctx, botR, pBot, 1.35, '#f59e0b');
+            strokeGrowPoly(ctx, botL, pBot, 0.6, '#fef3c7');
+            strokeGrowPoly(ctx, botR, pBot, 0.6, '#fef3c7');
+
+            // Fine corner chamfer accent ticks at bottom
+            const tickBL = [[pad + 12, h - pad + 9], [pad - 9, h - pad - 12]];
+            const tickBR = tickBL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickBL, easeOut3((t - 0.46) / 0.42), 1.4, '#fcd34d');
+            strokeGrowPoly(ctx, tickBR, easeOut3((t - 0.46) / 0.42), 1.4, '#fcd34d');
+            ctx.restore();
+
+            // Golden Mountain Peaks (山峰) smoothly fading in at Bottom-Left & Bottom-Right
+            if (pPeaks > 0.02) {
+              const drawPeaks = (bx, by, flip) => {
+                ctx.save();
+                ctx.globalAlpha = pPeaks;
+                ctx.translate(bx, by);
+                ctx.scale(flip, 1);
+                ctx.fillStyle = 'rgba(26, 9, 8, 0.94)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(14, -22);
+                ctx.lineTo(26, -8);
+                ctx.lineTo(42, -30);
+                ctx.lineTo(62, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+              };
+              drawPeaks(pad - 6, h - pad + 5, 1);
+              drawPeaks(w - pad + 6, h - pad + 5, -1);
+            }
+
+            if (pSeal > 0.02) {
+              const drawTassel = (tx, ty, phaseSign) => {
+                ctx.save();
+                ctx.globalAlpha = pSeal;
+                const dx = sway * phaseSign;
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(tx, ty, 3.6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineCap = 'round';
+                for (let s = -2; s <= 2; s++) {
+                  ctx.lineWidth = 1.3;
+                  ctx.beginPath();
+                  ctx.moveTo(tx + s * 1.1, ty + 3);
+                  ctx.quadraticCurveTo(tx + s * 1.6 + dx * 0.5, ty + 18, tx + s * 2.1 + dx, ty + 32);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              };
+              drawTassel(pad - 5, pad + 16, 1);
+              drawTassel(w - pad + 5, pad + 16, -1);
+
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 9);
+              ctx.scale(pSeal, pSeal);
+              ctx.shadowColor = '#d97706';
+              ctx.shadowBlur = isLdm ? 0 : 10;
+              ctx.fillStyle = '#7f1d1d';
+              ctx.strokeStyle = '#fcd34d';
+              ctx.lineWidth = 1.7;
+              ctx.beginPath();
+              ctx.moveTo(0, -17);
+              ctx.lineTo(17, 0);
+              ctx.lineTo(0, 17);
+              ctx.lineTo(-17, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef3c7';
+              ctx.font = '700 10.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('登', 0, -5);
+              ctx.fillText('峰', 0, 5.5);
+              ctx.restore();
+
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 166, tagH = 24;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#240707';
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 1.6;
+              ctx.shadowColor = '#d97706';
+              ctx.shadowBlur = isLdm ? 0 : 9;
+              ctx.beginPath();
+              ctx.moveTo(tx + 8, ty);
+              ctx.lineTo(tx + tagW - 8, ty);
+              ctx.lineTo(tx + tagW, ty + tagH / 2);
+              ctx.lineTo(tx + tagW - 8, ty + tagH);
+              ctx.lineTo(tx + 8, ty + tagH);
+              ctx.lineTo(tx, ty + tagH / 2);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef3c7';
+              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('❖ 征服 HSK 3 ❖', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
+          }
           if (!isLdm) inst.raf = requestAnimationFrame(draw);
         };
 
@@ -42660,11 +44089,35 @@ function handleWordCompleted(item, opts = {}) {
         return fresh;
       }
 
-      const QUEST_DEFS = [
+      const ALL_QUEST_POOL = [
         { id: 'noHintWrites', title: 'Viết 15 chữ không gợi ý', titleZh: '无提示书写 15 字', target: 15, baseSc: 30 },
+        { id: 'wordsPracticed', title: 'Hoàn thành 10 từ bất kỳ', titleZh: '完成 10 个词练习', target: 10, baseSc: 25 },
+        { id: 'typingDone', title: 'Gõ đúng 12 từ chữ Hán', titleZh: '正确输入 12 个词语', target: 12, baseSc: 25 },
+        { id: 'radicalsDone', title: 'Luyện 5 bộ thủ', titleZh: '练习 5 个部首', target: 5, baseSc: 20 },
+        { id: 'starredReviewed', title: 'Ôn lại 5 từ gắn sao', titleZh: '复习 5 个星标词', target: 5, baseSc: 25 },
+        { id: 'fgPlayed', title: 'Chơi 1 ván Chữ rơi', titleZh: '游玩 1 局落字守宠', target: 1, baseSc: 20 },
         { id: 'lrcCompleted', title: 'Nghe hết 1 bài LRC', titleZh: '听完 1 首同步歌词歌曲', target: 1, baseSc: 20 },
         { id: 'duelWon', title: 'Thắng 1 ván phòng đấu', titleZh: '赢得 1 场对决', target: 1, baseSc: 40 },
       ];
+
+      function getTodaysQuestDefs() {
+        const dKey = todayKey();
+        let seed = 2166136261;
+        for (let i = 0; i < dKey.length; i++) {
+          seed ^= dKey.charCodeAt(i);
+          seed = Math.imul(seed, 16777619) >>> 0;
+        }
+        const pool = ALL_QUEST_POOL.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          const j = seed % (i + 1);
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        return pool.slice(0, 3);
+      }
+      const QUEST_DEFS = getTodaysQuestDefs();
 
       function updateDailyQuestBadge() {
         const q = getDailyQuestState();
@@ -42730,8 +44183,7 @@ function handleWordCompleted(item, opts = {}) {
               if (!def || curQ.claimed[qid] || (curQ[qid] || 0) < def.target) return;
               curQ.claimed[qid] = true;
               saveJson(QUESTS_KEY, curQ);
-              const reward = Math.round(def.baseSc * (isGoldenHour() ? 1.5 : 1));
-              awardSc(reward);
+              awardSc(def.baseSc);
               if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
                 window.MoyunAccount.scheduleCloudSync();
               }
@@ -42760,7 +44212,7 @@ function handleWordCompleted(item, opts = {}) {
               if (curQ.claimed.chest || !QUEST_DEFS.every((d) => (curQ[d.id] || 0) >= d.target)) return;
               curQ.claimed.chest = true;
               saveJson(QUESTS_KEY, curQ);
-              awardSc(Math.round(60 * (isGoldenHour() ? 1.5 : 1)));
+              awardSc(60);
               if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
                 window.MoyunAccount.scheduleCloudSync();
               }
@@ -43043,8 +44495,9 @@ function handleWordCompleted(item, opts = {}) {
         saveJson(FG_RUNS_KEY, runs);
 
         const goldenMult = isGoldenHour() ? 1.5 : 1;
-        const sc = Math.max(1, Math.round(base * mult * antiSpam * goldenMult));
-        return { sc, tierTxt, antiSpam, goldenMult };
+        const baseSc = Math.max(1, Math.round(base * mult * antiSpam));
+        const sc = Math.max(1, Math.round(baseSc * goldenMult));
+        return { sc, baseSc, tierTxt, antiSpam, goldenMult };
       }
 
       function setCornerBuddyHidden(hide) {
@@ -43633,7 +45086,8 @@ function handleWordCompleted(item, opts = {}) {
           return;
         }
         const rew = computeFallingReward(pct, fgState.diff);
-        awardSc(rew.sc);
+        awardSc(rew.baseSc);
+        trackQuest('fgPlayed', 1);
         if (fgResultBox) {
           fgResultBox.classList.remove('hidden');
           fgResultBox.innerHTML =
@@ -44125,12 +45579,19 @@ function handleWordCompleted(item, opts = {}) {
 
       function buildTechBranches(W, H) {
         const branches = [];
+        const isPortraitMob = W < 680 && H > W;
+        const ySafe = isPortraitMob ? 0.82 : 1;
         const addBranch = (pts, delay, dur, width) => {
+          const adj = pts.map(([px, py]) => {
+            if (!isPortraitMob) return [px, py];
+            const cy = py < H * 0.5 ? py * ySafe : H - (H - py) * ySafe;
+            return [px, cy];
+          });
           let total = 0;
-          for (let i = 1; i < pts.length; i++) {
-            total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          for (let i = 1; i < adj.length; i++) {
+            total += Math.hypot(adj[i][0] - adj[i - 1][0], adj[i][1] - adj[i - 1][1]);
           }
-          branches.push({ pts, total, delay, dur, width });
+          branches.push({ pts: adj, total, delay, dur, width });
         };
 
         // Top-left white tech tree branches
@@ -44195,6 +45656,12 @@ function handleWordCompleted(item, opts = {}) {
         // Phase 0: Smooth entry into deep obsidian-indigo (no screen shake)
         document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
 
+        const metaTc = document.getElementById('meta-theme-color');
+        const prevThemeColor = metaTc ? metaTc.getAttribute('content') : '#f6f0de';
+        if (metaTc) metaTc.setAttribute('content', '#080814');
+        setTimeout(() => {
+          if (metaTc && prevThemeColor) metaTc.setAttribute('content', prevThemeColor);
+        }, 5600);
         overlay.classList.remove('dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-strobe');
         overlay.setAttribute('aria-hidden', 'false');
 
@@ -44211,18 +45678,65 @@ function handleWordCompleted(item, opts = {}) {
         const ctx = canvas.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const branches = buildTechBranches(W, H);
-        const sparkCount = isMob ? 20 : 34;
-        const sparks = Array.from({ length: sparkCount }, (_, i) => ({
-          x: ((i * 73) % 100) / 100 * W,
-          y: ((i * 41) % 100) / 100 * H,
-          r: 1.0 + (i % 3) * 0.7,
-          vx: ((i % 2 === 0 ? 1 : -1) * (4 + (i % 5) * 2)),
-          vy: -(6 + (i % 6) * 2.5),
-          phase: i * 0.7,
-        }));
+        // DEV Constellation Star-Network (exact style of DEV mode background, upgraded with phased star-connection intro)
+        const starCount = isMob ? 36 : 64;
+        const maxLinkDist = isMob ? 128 : 178;
+        const stars = Array.from({ length: starCount }, (_, i) => {
+          const sx = (((i * 67 + 19) % 94) + 3) * 0.01 * W + ((i % 3) - 1) * 14;
+          const sy = (((i * 41 + 13) % 90) + 5) * 0.01 * H + ((i % 2 ? 1 : -1) * 12);
+          const distFromCenter = Math.hypot(sx - W * 0.5, sy - H * 0.5) / (Math.hypot(W * 0.5, H * 0.5) || 1);
+          return {
+            x: sx,
+            y: sy,
+            vx: ((i % 2 === 0 ? 1 : -1) * (5 + (i % 5) * 2.4)),
+            vy: ((i % 3 === 0 ? -1 : 1) * (4 + (i % 4) * 2.2)),
+            r: i % 6 === 0 ? 2.6 : 1.3 + (i % 3) * 0.45,
+            phase: i * 0.83,
+            igniteAt: 0.06 + distFromCenter * 0.48,
+            isMajor: i % 6 === 0,
+          };
+        });
+        const starLinks = [];
+        for (let i = 0; i < stars.length; i++) {
+          for (let j = i + 1; j < stars.length; j++) {
+            const d0 = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
+            if (d0 < maxLinkDist * 1.15) {
+              const midDist = Math.hypot((stars[i].x + stars[j].x) * 0.5 - W * 0.5, (stars[i].y + stars[j].y) * 0.5 - H * 0.5) / (Math.hypot(W * 0.5, H * 0.5) || 1);
+              starLinks.push({
+                a: i,
+                b: j,
+                delay: 0.24 + midDist * 0.72 + ((i + j) % 5) * 0.035,
+                dur: 0.38,
+              });
+            }
+          }
+        }
 
-        const runes = ['墨', '韵', '练', '字', '枢', '机', '星', '轨'];
+        // Left & Right Edge Scrolling Randomizing Hanzi Columns (True DEV Matrix-Calligraphy Aesthetic)
+        const devHanziPool = '墨韵练字枢机星轨代码逻辑算律玄微道衍文渊灵枢乾坤星河幻影光年编译核心阵法纵横破界';
+        const colStepY = isMob ? 28 : 30;
+        const rowsPerCol = Math.ceil(H / colStepY) + 3;
+        const colConfigs = isMob
+          ? [
+              { x: 18, dir: 1, speed: 46, size: 14, baseA: 0.42 },
+              { x: W - 18, dir: -1, speed: 46, size: 14, baseA: 0.42 },
+            ]
+          : [
+              { x: 26, dir: 1, speed: 52, size: 16, baseA: 0.50 },
+              { x: 56, dir: -1, speed: 38, size: 13, baseA: 0.28 },
+              { x: W - 26, dir: -1, speed: 52, size: 16, baseA: 0.50 },
+              { x: W - 56, dir: 1, speed: 38, size: 13, baseA: 0.28 },
+            ];
+        const edgeStreams = colConfigs.map((cfg, cIdx) => ({
+          ...cfg,
+          offset: (cIdx * 57) % colStepY,
+          cells: Array.from({ length: rowsPerCol }, (_, rIdx) => ({
+            ch: devHanziPool[(cIdx * 11 + rIdx * 7) % devHanziPool.length],
+            nextFlip: 0.14 + ((cIdx * 5 + rIdx * 3) % 9) * 0.08,
+            flipInterval: 0.22 + ((rIdx + cIdx) % 5) * 0.11,
+            flash: 0,
+          })),
+        }));
 
         // V77: No shockwave / splatter — smooth fade motion out after blackout + text flicker
 
@@ -44268,19 +45782,19 @@ function handleWordCompleted(item, opts = {}) {
           document.body.classList.remove('dev-intro-shake');
         }, 420));
 
-        // Phase 2: Ghost fade up Chinese, then English subtitle
+        // Phase 2: After stars ignite & connect (0s -> 1.55s), ghost fade up Chinese, then English subtitle
         devIntroTimers.push(setTimeout(() => {
           overlay.classList.add('show-zh');
-        }, 1450));
+        }, 1600));
 
         devIntroTimers.push(setTimeout(() => {
           overlay.classList.add('show-en');
-        }, 2350));
+        }, 2480));
 
-        // Phase 3 & 4 combined: Dying-bulb text flicker + progressive blackout strobe together (3.95s -> 5.31s), then immediate ink-shockwave blast!
+        // Phase 3 & 4 combined: Dying-bulb text flicker + progressive blackout strobe together
         devIntroTimers.push(setTimeout(() => {
           triggerBlackoutThenBlast(false);
-        }, 3950));
+        }, 4150));
 
         const render = (now) => {
           const t = (now - startAt) / 1000;
@@ -44299,105 +45813,133 @@ function handleWordCompleted(item, opts = {}) {
           ctx.fillStyle = mg;
           ctx.fillRect(0, 0, W, H);
 
-          // Ancient Chinese Celestial Bagua-Tech Ring (STEADY calm rotation speed)
-          const ringP = easeOutCubic((t - 0.55) / 1.5);
-          if (ringP > 0.01) {
-            const ringScale = 0.90 + ringP * 0.10;
-            const ringAlpha = ringP * (dissolving ? Math.max(0, 0.44 * (1 - (now - dissolveStartAt) / 1400)) : 0.44);
+          // Left & Right Edge Scrolling Random Hanzi Streams (replaces center circle)
+          const streamIntroP = easeOutCubic(t / 0.85);
+          const streamFadeMul = dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 1400) : 1;
+          if (streamIntroP > 0.01 && streamFadeMul > 0.01) {
             ctx.save();
-            ctx.translate(cx, cy);
-            ctx.scale(ringScale, ringScale);
-
-            ctx.save();
-            ctx.rotate(t * 0.12);
-            ctx.strokeStyle = `rgba(159, 163, 255, ${(ringAlpha * 0.85).toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-            ctx.setLineDash([12, 10, 3, 10]);
-            ctx.beginPath();
-            ctx.arc(0, 0, baseR * 1.16, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.setLineDash([]);
-            ctx.font = '500 13px "Be Vietnam Pro", "PingFang SC", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            for (let k = 0; k < 8; k++) {
-              const a = (k / 8) * Math.PI * 2;
-              ctx.fillStyle = `rgba(224, 226, 255, ${(ringAlpha * 0.74).toFixed(3)})`;
-              ctx.fillText(runes[k], Math.cos(a) * baseR * 1.28, Math.sin(a) * baseR * 1.28);
-              ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.55).toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(Math.cos(a) * baseR * 1.07, Math.sin(a) * baseR * 1.07);
-              ctx.lineTo(Math.cos(a) * baseR * 1.15, Math.sin(a) * baseR * 1.15);
-              ctx.stroke();
-            }
-            ctx.restore();
-
-            ctx.save();
-            ctx.rotate(-t * 0.14);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.44).toFixed(3)})`;
+            // Subtle vertical hairline rails framing left & right Hanzi streams
+            const railX = isMob ? 34 : 74;
+            const railG = ctx.createLinearGradient(0, 0, 0, H);
+            railG.addColorStop(0, 'rgba(139, 143, 245, 0)');
+            railG.addColorStop(0.18, `rgba(139, 143, 245, ${(0.24 * streamIntroP * streamFadeMul).toFixed(3)})`);
+            railG.addColorStop(0.82, `rgba(139, 143, 245, ${(0.24 * streamIntroP * streamFadeMul).toFixed(3)})`);
+            railG.addColorStop(1, 'rgba(139, 143, 245, 0)');
+            ctx.strokeStyle = railG;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            for (let k = 0; k < 8; k++) {
-              const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
-              const ox = Math.cos(a) * baseR * 0.94;
-              const oy = Math.sin(a) * baseR * 0.94;
-              if (k === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
-            }
-            ctx.closePath();
+            ctx.moveTo(railX, 0); ctx.lineTo(railX, H);
+            ctx.moveTo(W - railX, 0); ctx.lineTo(W - railX, H);
             ctx.stroke();
-            ctx.restore();
-            ctx.restore();
-          }
 
-          // Floating subtle white/indigo particles
-          for (let i = 0; i < sparks.length; i++) {
-            const sp = sparks[i];
-            const px = (sp.x + sp.vx * t + W * 2) % W;
-            const py = (sp.y + sp.vy * t + H * 2) % H;
-            const a = 0.22 + 0.34 * Math.sin(t * 2.4 + sp.phase);
-            ctx.fillStyle = i % 3 === 0 ? `rgba(143, 147, 245, ${a.toFixed(3)})` : `rgba(255, 255, 255, ${a.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(px, py, sp.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const totalSpan = rowsPerCol * colStepY;
 
-          // White tech-circuit tree branches growing from edges
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          if (!isLdm && !isMob) { ctx.shadowColor = 'rgba(133, 137, 242, 0.72)'; ctx.shadowBlur = 10; }
-          for (let b = 0; b < branches.length; b++) {
-            const br = branches[b];
-            const p = easeOutCubic((t - br.delay) / br.dur);
-            if (p <= 0.002) continue;
+            for (let c = 0; c < edgeStreams.length; c++) {
+              const col = edgeStreams[c];
+              ctx.font = `500 ${col.size}px "ToneOZ-Tsuipita-TC", "Noto Serif SC", "PingFang SC", serif`;
+              for (let r = 0; r < col.cells.length; r++) {
+                const cell = col.cells[r];
+                if (!isLdm && t >= cell.nextFlip) {
+                  cell.ch = devHanziPool[Math.floor(Math.random() * devHanziPool.length)];
+                  cell.nextFlip = t + cell.flipInterval;
+                  cell.flash = 1.0;
+                } else if (cell.flash > 0) {
+                  cell.flash = Math.max(0, cell.flash - 0.075);
+                }
 
-            let rem = br.total * p;
-            let tip = br.pts[0];
-            ctx.beginPath();
-            ctx.moveTo(br.pts[0][0], br.pts[0][1]);
-            for (let i = 1; i < br.pts.length; i++) {
-              const dx = br.pts[i][0] - br.pts[i - 1][0];
-              const dy = br.pts[i][1] - br.pts[i - 1][1];
-              const seg = Math.hypot(dx, dy);
-              if (rem >= seg) {
-                ctx.lineTo(br.pts[i][0], br.pts[i][1]);
-                tip = br.pts[i];
-                rem -= seg;
-              } else {
-                const u = seg > 0 ? rem / seg : 0;
-                tip = [br.pts[i - 1][0] + dx * u, br.pts[i - 1][1] + dy * u];
-                ctx.lineTo(tip[0], tip[1]);
-                break;
+                const rawY = r * colStepY + col.offset + col.dir * col.speed * t;
+                const y = ((rawY % totalSpan) + totalSpan) % totalSpan - colStepY;
+                if (y < -20 || y > H + 20) continue;
+
+                // Soft fade near top & bottom edges of viewport
+                const edgeFade = Math.min(1, Math.min(y + 10, H - y + 10) / (H * 0.16));
+                const alpha = Math.max(0, edgeFade) * (col.baseA + cell.flash * 0.44) * streamIntroP * streamFadeMul;
+                if (alpha <= 0.01) continue;
+
+                if (cell.flash > 0.35) {
+                  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
+                } else {
+                  ctx.fillStyle = c % 2 === 0
+                    ? `rgba(176, 180, 255, ${alpha.toFixed(3)})`
+                    : `rgba(129, 134, 240, ${alpha.toFixed(3)})`;
+                }
+                ctx.fillText(cell.ch, col.x, y);
               }
             }
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.55 + 0.38 * p).toFixed(3)})`;
-            ctx.lineWidth = br.width;
+            ctx.restore();
+          }
+
+          // DEV Constellation Star-Connection Animation (matches DEV mode background node-network in obsidian-indigo palette)
+          const fadeMul = dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 1400) : 1;
+          const pos = stars.map((st) => ({
+            x: (st.x + st.vx * t + W * 2) % W,
+            y: (st.y + st.vy * t + H * 2) % H,
+          }));
+
+          // 1. Progressive Star-to-Star Constellation Connections shooting outward before text appears
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let k = 0; k < starLinks.length; k++) {
+            const lk = starLinks[k];
+            const lp = easeOutCubic((t - lk.delay) / lk.dur);
+            if (lp <= 0.005) continue;
+            const pa = pos[lk.a];
+            const pb = pos[lk.b];
+            const d = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+            if (d > maxLinkDist * 1.12) continue;
+            const prox = Math.max(0, 1 - d / (maxLinkDist * 1.12));
+            const ex = pa.x + (pb.x - pa.x) * lp;
+            const ey = pa.y + (pb.y - pa.y) * lp;
+
+            ctx.strokeStyle = `rgba(158, 162, 255, ${(prox * 0.44 * fadeMul).toFixed(3)})`;
+            ctx.lineWidth = 0.95;
+            ctx.beginPath();
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(ex, ey);
             ctx.stroke();
 
-            ctx.fillStyle = '#ffffff';
+            if (lp < 0.98) {
+              ctx.fillStyle = `rgba(255, 255, 255, ${(0.88 * fadeMul).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(ex, ey, 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // 2. Igniting & Twinkling Stars (with subtle 4-point cross-flare on major stars)
+          ctx.save();
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const ip = easeOutCubic((t - st.igniteAt) / 0.42);
+            if (ip <= 0.01) continue;
+            const p = pos[i];
+            const tw = 0.55 + 0.45 * Math.sin(t * 2.8 + st.phase);
+            const alpha = ip * tw * fadeMul;
+            const rad = st.r * (0.65 + 0.35 * ip);
+
+            if (st.isMajor && !isLdm) {
+              ctx.fillStyle = `rgba(129, 134, 248, ${(alpha * 0.32).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, rad * 3.1, 0, Math.PI * 2);
+              ctx.fill();
+
+              const arm = rad * 3.6;
+              ctx.strokeStyle = `rgba(232, 234, 255, ${(alpha * 0.65).toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(p.x - arm, p.y); ctx.lineTo(p.x + arm, p.y);
+              ctx.moveTo(p.x, p.y - arm); ctx.lineTo(p.x, p.y + arm);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = i % 3 === 0
+              ? `rgba(165, 168, 255, ${(alpha * 0.95).toFixed(3)})`
+              : `rgba(255, 255, 255, ${(alpha * 0.96).toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(tip[0], tip[1], br.width * 1.45, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
@@ -45025,5 +46567,716 @@ function handleWordCompleted(item, opts = {}) {
       };
     })();
   </script>
+
+  <script>
+    (function initMoyunV82() {
+      // ============================================================
+      // 1. TITLES ENGINE V83 (FIXED KEYS + DYNAMIC WORD PREVIEW + PEAK RANK SYNC)
+      // ============================================================
+      const TITLES_STORAGE_KEY = 'moyun_equipped_titles_v1';
+      const MAX_EQUIPPED = 4;
+
+      const HSK_TITLES = [
+        { id: 'hsk_1_done', level: 1, label: '墨海初成 · Chinh phục HSK 1', cls: 't-hsk1', hint: 'Hoàn thành toàn bộ lộ trình HSK 1' },
+        { id: 'hsk_2_done', level: 2, label: '笔走龙蛇 · Chinh phục HSK 2', cls: 't-hsk2', hint: 'Hoàn thành toàn bộ lộ trình HSK 2' },
+        { id: 'hsk_3_done', level: 3, label: '登峰造极 · Chinh phục HSK 3', cls: 't-hsk3', hint: 'Hoàn thành toàn bộ lộ trình HSK 3' },
+      ];
+      const PRESET_TITLES = [
+        { id: 'rk_citrine', label: 'Vào Chiến Trường', cat: 'rank', cls: 't-rank', needSc: 2400, hint: 'Đạt Citrine (2.400 SC)' },
+        { id: 'rk_citrine3', label: 'Hoàng Tinh Giả', cat: 'rank', cls: 't-rank', needSc: 8000, hint: 'Đạt Citrine 3 (8.000 SC)' },
+        { id: 'rk_vg1', label: 'Tiên Phong', cat: 'rank', cls: 't-rank', needSc: 13500, hint: 'Đạt Vanguard 1 (13.500 SC)' },
+        { id: 'rk_sv1', label: 'Thánh Hoàng', cat: 'rank', cls: 't-rank', needSc: 36500, hint: 'Đạt Sovereign 1 (36.500 SC)' },
+        { id: 'rk_ap1', label: 'Đỉnh Phong', cat: 'rank', cls: 't-rank', needSc: 61500, hint: 'Đạt Apex 1 (61.500 SC)' },
+        { id: 'rk_ap3', label: 'Vô Đối', cat: 'rank', cls: 't-rank', needSc: 70000, hint: 'Đạt Apex 3 (70.000 SC)' },
+        { id: 'sc_10k', label: 'Vạn Điểm', cat: 'sc', cls: 't-sc', needSc: 10000, hint: 'Đạt 10.000 SC' },
+        { id: 'sc_25k', label: 'Chiến Thần', cat: 'sc', cls: 't-sc', needSc: 25000, hint: 'Đạt 25.000 SC' },
+        { id: 'sc_50k', label: 'Bất Tử Mực', cat: 'sc', cls: 't-sc', needSc: 50000, hint: 'Đạt 50.000 SC' },
+      ];
+
+      function getMilestoneTier(n) {
+        if (n >= 200) return 200;
+        if (n >= 150) return 150;
+        if (n >= 100) return 100;
+        if (n >= 50) return 50;
+        return 0;
+      }
+
+      function readProfileSc() {
+        try {
+          const raw = localStorage.getItem('moyun_user_profile_v2') || localStorage.getItem('moyun_user_profile_v1');
+          if (raw) {
+            const p = JSON.parse(raw);
+            return Math.max(0, Math.floor(Number(p.socialCredits) || 0));
+          }
+        } catch (_) {}
+        return 0;
+      }
+
+      function readPracticeCountsPlain() {
+        const out = {};
+        try {
+          const raw = localStorage.getItem('moyun_mastered_v1');
+          if (!raw) return out;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return out;
+          const srcObj =
+            parsed.practiceCounts && typeof parsed.practiceCounts === 'object'
+              ? parsed.practiceCounts
+              : parsed.words && typeof parsed.words === 'object'
+                ? parsed.words
+                : null;
+          if (!srcObj) return out;
+          Object.entries(srcObj).forEach(([w, val]) => {
+            if (!w || !/[\u4e00-\u9fff]/.test(w)) return;
+            const c = typeof val === 'number' ? val : (val && Number(val.count)) || 0;
+            if (c > 0) out[w] = Math.floor(c);
+          });
+        } catch (_) {}
+        return out;
+      }
+
+      function readMistakeCountsPlain() {
+        const out = {};
+        try {
+          if (typeof StarredEngine !== 'undefined' && StarredEngine.getMistakeMap) {
+            const m = StarredEngine.getMistakeMap() || {};
+            Object.entries(m).forEach(([w, c]) => {
+              if (w && /[\u4e00-\u9fff]/.test(w) && Number(c) > 0) out[w] = Math.floor(Number(c));
+            });
+            return out;
+          }
+          const raw = localStorage.getItem('moyun_starred_words_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.list) ? parsed.list : []);
+            arr.forEach((it) => {
+              if (it && it.char && /[\u4e00-\u9fff]/.test(it.char) && Number(it.wrongCount) > 0) {
+                out[it.char] = Math.floor(Number(it.wrongCount));
+              }
+            });
+          }
+        } catch (_) {}
+        return out;
+      }
+
+      function computeUnlockedTitles(scOverride = null) {
+        const sc = scOverride !== null ? scOverride : readProfileSc();
+        const unlocked = [];
+
+        PRESET_TITLES.forEach((t) => {
+          if (sc >= t.needSc) {
+            unlocked.push({ id: t.id, label: t.label, cls: t.cls });
+          }
+        });
+
+        if (scOverride === null) {
+          const hskSt = window.__moyunBridge && window.__moyunBridge.getHskCompletionStatus ? window.__moyunBridge.getHskCompletionStatus() : null;
+          HSK_TITLES.forEach((ht) => {
+            if (hskSt && hskSt[ht.level]) {
+              unlocked.push({ id: ht.id, label: ht.label, cls: ht.cls });
+            }
+          });
+          const pMap = readPracticeCountsPlain();
+          Object.entries(pMap).forEach(([word, cnt]) => {
+            const tier = getMilestoneTier(cnt);
+            if (tier > 0) {
+              unlocked.push({
+                id: `des:${word}:${tier}`,
+                label: `Kẻ huỷ diệt từ "${word}"${tier >= 200 ? ' ×200' : tier > 50 ? ` ×${tier}` : ''}`,
+                cls: `t-destroy-${tier}`,
+              });
+            }
+          });
+
+          const mMap = readMistakeCountsPlain();
+          Object.entries(mMap).forEach(([word, cnt]) => {
+            const tier = getMilestoneTier(cnt);
+            if (tier > 0) {
+              unlocked.push({
+                id: `cur:${word}:${tier}`,
+                label: `Kẻ bị từ "${word}" huỷ diệt${tier >= 200 ? ' 💀200' : tier > 50 ? ` ×${tier}` : ''}`,
+                cls: `t-cursed-${tier}`,
+              });
+            }
+          });
+        }
+        return unlocked;
+      }
+
+      function getTopWordProgress(mapObj) {
+        let bestW = '';
+        let bestC = 0;
+        Object.entries(mapObj || {}).forEach(([w, c]) => {
+          if (c > bestC) {
+            bestC = c;
+            bestW = w;
+          }
+        });
+        return { word: bestW, count: bestC };
+      }
+
+      function getPeakRankPayload() {
+        let moments = [];
+        try {
+          const raw = localStorage.getItem('moyun_rank_moments_v1');
+          const arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) {
+            moments = arr
+              .filter((m) => m && m.zh && m.en)
+              .slice(0, 20)
+              .map((m) => ({
+                tier: Number(m.tier) || 0,
+                zh: String(m.zh),
+                en: String(m.en),
+                color: String(m.color || '#6b7075'),
+                at: m.at || '',
+              }));
+          }
+        } catch (_) {}
+        let peak = null;
+        moments.forEach((m) => {
+          if (!peak || (m.tier || 0) > (peak.tier || 0)) peak = m;
+        });
+        return { peak, moments };
+      }
+
+      function loadEquippedIds() {
+        try {
+          const raw = localStorage.getItem(TITLES_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr.slice(0, MAX_EQUIPPED) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveEquippedIds(ids) {
+        try {
+          localStorage.setItem(TITLES_STORAGE_KEY, JSON.stringify(ids.slice(0, MAX_EQUIPPED)));
+        } catch (_) {}
+      }
+
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getSyncPayload() {
+        const unlocked = computeUnlockedTitles();
+        const unlockedMap = new Map(unlocked.map((t) => [t.id, t]));
+        const eqIds = loadEquippedIds().filter((id) => unlockedMap.has(id));
+        return {
+          equipped: eqIds.map((id) => unlockedMap.get(id)),
+          unlocked: unlocked.slice(0, 40),
+        };
+      }
+
+      function renderOwnProfileTitles() {
+        const unlocked = computeUnlockedTitles();
+        const unlockedMap = new Map(unlocked.map((t) => [t.id, t]));
+        const eqIds = loadEquippedIds().filter((id) => unlockedMap.has(id));
+
+        const cardRow = document.getElementById('profile-titles-row');
+        if (cardRow) {
+          if (eqIds.length > 0) {
+            cardRow.classList.remove('hidden');
+            cardRow.innerHTML = eqIds
+              .map((id) => {
+                const t = unlockedMap.get(id);
+                return `<span class="title-pill ${escHtml(t.cls)}">${escHtml(t.label)}</span>`;
+              })
+              .join('');
+          } else {
+            cardRow.classList.add('hidden');
+            cardRow.innerHTML = '';
+          }
+        }
+
+        const countEl = document.getElementById('profile-titles-count');
+        if (countEl) {
+          countEl.textContent = `Đang đeo ${eqIds.length}/${MAX_EQUIPPED} danh hiệu · Đã mở khóa ${unlocked.length} danh hiệu`;
+        }
+
+        const picker = document.getElementById('profile-title-picker');
+        if (!picker) return;
+        const sc = readProfileSc();
+        const htmlParts = [];
+
+        unlocked.forEach((t) => {
+          const isEq = eqIds.includes(t.id);
+          htmlParts.push(
+            `<button type="button" class="title-pill title-pick-btn ${escHtml(t.cls)} ${isEq ? 'equipped' : ''}" data-tid="${escHtml(t.id)}">${isEq ? '✓ ' : ''}${escHtml(t.label)}</button>`
+          );
+        });
+
+        // Show locked previews for HSK 1/2/3 completion titles with roadmap progress
+        const hskSt = window.__moyunBridge && window.__moyunBridge.getHskCompletionStatus ? window.__moyunBridge.getHskCompletionStatus() : null;
+        HSK_TITLES.forEach((ht) => {
+          if (!unlockedMap.has(ht.id)) {
+            const st = hskSt && hskSt.stats && hskSt.stats[ht.level] ? hskSt.stats[ht.level] : { done: 0, total: 0 };
+            const progTxt = st.total > 0 ? ` (${st.done}/${st.total})` : '';
+            htmlParts.push(
+              `<button type="button" class="title-pill title-pick-btn ${escHtml(ht.cls)} locked" disabled title="${escHtml(ht.hint)}">🔒 ${escHtml(ht.label)}${progTxt}</button>`
+            );
+          }
+        });
+
+        // Show locked preview for "Kẻ huỷ diệt từ" & "Kẻ bị từ ... huỷ diệt" so users track progress toward 50/100/150/200
+        const hasDes = unlocked.some((t) => t.id.startsWith('des:'));
+        const hasCur = unlocked.some((t) => t.id.startsWith('cur:'));
+        if (!hasDes) {
+          const topP = getTopWordProgress(readPracticeCountsPlain());
+          const sample = topP.word ? `"${topP.word}" (${topP.count}/50)` : '"..." (0/50)';
+          htmlParts.push(
+            `<button type="button" class="title-pill title-pick-btn t-destroy-50 locked" disabled title="Luyện 1 từ đạt 50/100/150/200 lần để mở khóa">🔒 Kẻ huỷ diệt từ ${escHtml(sample)}</button>`
+          );
+        }
+        if (!hasCur) {
+          const topM = getTopWordProgress(readMistakeCountsPlain());
+          const sampleM = topM.word ? `"${topM.word}" (${topM.count}/50)` : '"..." (0/50)';
+          htmlParts.push(
+            `<button type="button" class="title-pill title-pick-btn t-cursed-50 locked" disabled title="Sai 1 từ đạt 50/100/150/200 lần để mở khóa">🔒 Kẻ bị từ ${escHtml(sampleM)} huỷ diệt</button>`
+          );
+        }
+
+        PRESET_TITLES.forEach((t) => {
+          if (sc < t.needSc) {
+            htmlParts.push(
+              `<button type="button" class="title-pill title-pick-btn locked" disabled title="${escHtml(t.hint)}">🔒 ${escHtml(t.label)} (${t.needSc.toLocaleString('vi-VN')} SC)</button>`
+            );
+          }
+        });
+
+        picker.innerHTML = htmlParts.join('');
+        picker.querySelectorAll('.title-pick-btn:not(.locked)').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tid = btn.dataset.tid;
+            if (!tid) return;
+            const cur = loadEquippedIds().filter((id) => unlockedMap.has(id));
+            const idx = cur.indexOf(tid);
+            if (idx !== -1) {
+              cur.splice(idx, 1);
+            } else {
+              if (cur.length >= MAX_EQUIPPED) {
+                cur.shift();
+              }
+              cur.push(tid);
+            }
+            saveEquippedIds(cur);
+            renderOwnProfileTitles();
+            if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+              window.MoyunAccount.scheduleCloudSync();
+            }
+          });
+        });
+      }
+
+      function validateTitleList(arr, playerSc, hskDoneArr = null) {
+        if (!Array.isArray(arr)) return [];
+        const scNum = Math.max(0, Math.floor(Number(playerSc) || 0));
+        const hskDoneSet = new Set(Array.isArray(hskDoneArr) ? hskDoneArr.map((n) => Number(n)) : []);
+        const presetById = new Map(PRESET_TITLES.map((p) => [p.id, p]));
+        const seen = new Set();
+        const out = [];
+        arr.forEach((t) => {
+          if (!t || typeof t !== 'object') return;
+          const id = String(t.id || '').trim();
+          const label = String(t.label || '').trim();
+          if (!id || !label || label.includes('undefined') || seen.has(id)) return;
+          if (presetById.has(id)) {
+            const pDef = presetById.get(id);
+            if (scNum < pDef.needSc) return; // Reject stale/unearned preset titles from old Cloud sync
+            seen.add(id);
+            out.push({ id: pDef.id, label: pDef.label, cls: pDef.cls });
+            return;
+          }
+          const hskDef = HSK_TITLES.find((h) => h.id === id);
+          if (hskDef) {
+            if (!hskDoneSet.has(hskDef.level)) return; // Reject unearned HSK completion titles
+            seen.add(id);
+            out.push({ id: hskDef.id, label: hskDef.label, cls: hskDef.cls });
+            return;
+          }
+          // Dynamic word titles: des:<word>:<50|100|150|200> or cur:<word>:<50|100|150|200>
+          const m = id.match(/^(des|cur):(.+):(50|100|150|200)$/);
+          if (m && /[\u4e00-\u9fff]/.test(m[2])) {
+            seen.add(id);
+            out.push({
+              id,
+              label,
+              cls: t.cls || (m[1] === 'des' ? `t-destroy-${m[3]}` : `t-cursed-${m[3]}`),
+            });
+          }
+        });
+        return out;
+      }
+
+      function renderPopout(meta, sc, rowRole) {
+        const scNum = Math.max(0, Math.floor(Number(sc) || 0));
+        const titlesObj = meta && meta.titles && typeof meta.titles === 'object' ? meta.titles : null;
+
+        const popHskDone = Array.isArray(meta && meta.hskDone) ? meta.hskDone : [];
+        const eqList = validateTitleList(titlesObj && titlesObj.equipped, scNum, popHskDone).slice(0, MAX_EQUIPPED);
+        let unlList = validateTitleList(titlesObj && titlesObj.unlocked, scNum, popHskDone);
+        // Merge in any preset titles legitimately earned by scNum (never adds anything when scNum < 2400)
+        const earnedPreset = computeUnlockedTitles(scNum);
+        const existingIds = new Set(unlList.map((t) => t.id));
+        earnedPreset.forEach((p) => {
+          if (!existingIds.has(p.id)) unlList.push(p);
+        });
+
+        const rowEl = document.getElementById('popout-titles-row');
+        if (rowEl) {
+          if (eqList.length > 0) {
+            rowEl.classList.remove('hidden');
+            rowEl.innerHTML = eqList
+              .map((t) => `<span class="title-pill ${escHtml(t.cls || 't-rank')}">${escHtml(t.label)}</span>`)
+              .join('');
+          } else {
+            rowEl.classList.add('hidden');
+            rowEl.innerHTML = '';
+          }
+        }
+
+        const cabBtn = document.getElementById('btn-popout-cabinet');
+        const cabDrawer = document.getElementById('popout-cabinet-drawer');
+        if (cabBtn && cabDrawer) {
+          cabDrawer.classList.add('hidden');
+          if (unlList.length > 0) {
+            cabBtn.classList.remove('hidden');
+            cabBtn.textContent = `🏅 Tủ danh hiệu (${unlList.length})`;
+            cabDrawer.innerHTML = unlList
+              .map((t) => `<span class="title-pill ${escHtml(t.cls || 't-rank')}">${escHtml(t.label)}</span>`)
+              .join('');
+            cabBtn.onclick = (e) => {
+              if (e) e.stopPropagation();
+              const nowOpen = cabDrawer.classList.toggle('hidden') === false;
+              cabBtn.textContent = nowOpen ? `🏅 Thu gọn tủ danh hiệu (${unlList.length})` : `🏅 Tủ danh hiệu (${unlList.length})`;
+            };
+          } else {
+            cabBtn.classList.add('hidden');
+            cabBtn.textContent = '';
+            cabDrawer.innerHTML = '';
+            cabBtn.onclick = null;
+          }
+        }
+
+        // Peak Rank & Rank History on Popout Profile (always shows at least current rank from SC as Peak Rank)
+        const peakObj = meta && meta.peakRank && typeof meta.peakRank === 'object' ? meta.peakRank : null;
+        const peakMoments = peakObj && Array.isArray(peakObj.moments) ? peakObj.moments.filter((m) => m && m.zh && m.en) : [];
+        const curRankObj = window.__moyunGetRankForCredits ? window.__moyunGetRankForCredits(scNum) : null;
+        let peakInfo = peakObj && peakObj.peak && peakObj.peak.zh ? peakObj.peak : null;
+        if (curRankObj && (!peakInfo || (Number(curRankObj.tier) || 0) >= (Number(peakInfo.tier) || 0))) {
+          peakInfo = {
+            tier: curRankObj.tier,
+            zh: curRankObj.zh,
+            en: curRankObj.en,
+            color: curRankObj.color,
+          };
+        }
+
+        const peakRow = document.getElementById('popout-peak-row');
+        if (peakRow) {
+          if (peakInfo) {
+            peakRow.classList.remove('hidden');
+            peakRow.innerHTML =
+              `<span>巅峰段位 · Peak Rank:</span>` +
+              `<span style="color:${escHtml(peakInfo.color || '#cfa126')};">${escHtml(peakInfo.zh)} / ${escHtml(peakInfo.en)}</span>`;
+          } else {
+            peakRow.classList.add('hidden');
+            peakRow.innerHTML = '';
+          }
+        }
+
+        const peakBtn = document.getElementById('btn-popout-peak-hist');
+        const peakDrawer = document.getElementById('popout-peak-drawer');
+        if (peakBtn && peakDrawer) {
+          peakDrawer.classList.add('hidden');
+          if (peakMoments.length > 0) {
+            peakBtn.classList.remove('hidden');
+            peakBtn.textContent = `📈 Lịch sử lên rank (${peakMoments.length})`;
+            peakDrawer.innerHTML = peakMoments
+              .map((m) => {
+                const dt = m.at ? new Date(m.at).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+                return `<div class="popout-peak-item">` +
+                  `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:${escHtml(m.color || '#6b7075')};flex-shrink:0;"></span><strong>${escHtml(m.zh)} / ${escHtml(m.en)}</strong></span>` +
+                  `<span class="popout-peak-dt">${escHtml(dt)}</span>` +
+                `</div>`;
+              })
+              .join('');
+            peakBtn.onclick = (e) => {
+              if (e) e.stopPropagation();
+              const nowOpen = peakDrawer.classList.toggle('hidden') === false;
+              peakBtn.textContent = nowOpen ? `📈 Thu gọn lịch sử (${peakMoments.length})` : `📈 Lịch sử lên rank (${peakMoments.length})`;
+            };
+          } else {
+            peakBtn.classList.add('hidden');
+            peakBtn.textContent = '';
+            peakDrawer.innerHTML = '';
+            peakBtn.onclick = null;
+          }
+        }
+      }
+
+      window.MoyunTitles = {
+        renderOwnProfileTitles,
+        renderPopout,
+        getSyncPayload,
+        getPeakRankPayload,
+      };
+
+      const btnOpenProf = document.getElementById('btn-open-profile');
+      if (btnOpenProf) {
+        btnOpenProf.addEventListener('click', () => setTimeout(renderOwnProfileTitles, 40));
+      }
+      setTimeout(() => {
+        renderOwnProfileTitles();
+        if (window.__moyunBridge && window.__moyunBridge.refreshProfileAndLeaderboard) {
+          try { window.__moyunBridge.refreshProfileAndLeaderboard(); } catch (_) {}
+        }
+      }, 900);
+
+      // ============================================================
+      // 2. LISTEN MODE ALTERNATIVE SOURCES: YOUTUBE SYNC + NO-AUDIO TIMER
+      // ============================================================
+      const ytIn = document.getElementById('listen-yt-input');
+      const btnLoadYt = document.getElementById('btn-listen-load-yt');
+      const btnNoAudio = document.getElementById('btn-listen-no-audio');
+      const ytWrap = document.getElementById('listen-yt-mini-wrap');
+      const pickedLbl = document.getElementById('listen-picked-audio-name');
+      const listenPlayBtn = document.getElementById('btn-listen-play');
+      const listenSeek = document.getElementById('listen-seek-bar');
+      const listenTimeTxt = document.getElementById('listen-time-txt');
+      const listenIcoPlay = document.getElementById('listen-ico-play');
+      const listenIcoPause = document.getElementById('listen-ico-pause');
+      const listenStage = document.getElementById('listen-lyrics-stage');
+
+      let altMode = 'none';
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytPollId = 0;
+      let timerRunning = false;
+      let timerCurSec = 0;
+      let timerDurSec = 240;
+      let timerLastMs = 0;
+
+      function extractYtId(url) {
+        const s = String(url || '').trim();
+        const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function fmtT(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function highlightListenLyricsAt(curSec) {
+        if (!listenStage) return;
+        const nodes = Array.from(listenStage.querySelectorAll('.listen-lyric-line'));
+        if (!nodes.length) return;
+        let activeIdx = -1;
+        for (let i = 0; i < nodes.length; i++) {
+          const t = parseFloat(nodes[i].dataset.time);
+          if (Number.isFinite(t) && t <= curSec + 0.12) activeIdx = i;
+        }
+        nodes.forEach((n, i) => {
+          n.classList.toggle('active', i === activeIdx);
+          n.classList.toggle('past', activeIdx >= 0 && i < activeIdx);
+        });
+        if (activeIdx >= 0 && nodes[activeIdx]) {
+          const act = nodes[activeIdx];
+          const targetTop = act.offsetTop - listenStage.clientHeight * 0.42;
+          listenStage.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        }
+      }
+
+      function stopAltPlayback() {
+        altMode = 'none';
+        timerRunning = false;
+        if (ytPollId) {
+          clearInterval(ytPollId);
+          ytPollId = 0;
+        }
+        if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          try { ytPlayer.pauseVideo(); } catch (_) {}
+        }
+        if (ytWrap) ytWrap.classList.add('hidden');
+      }
+
+      const mp3Btn = document.getElementById('btn-listen-pick-mp3');
+      if (mp3Btn) mp3Btn.addEventListener('click', stopAltPlayback);
+
+      function startAltLoop() {
+        if (ytPollId) clearInterval(ytPollId);
+        ytPollId = setInterval(() => {
+          if (altMode === 'yt' && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+            const cur = ytPlayer.getCurrentTime() || 0;
+            const dur = ytPlayer.getDuration() || 0;
+            const st = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+            const playing = st === 1;
+            if (listenIcoPlay) listenIcoPlay.style.display = playing ? 'none' : '';
+            if (listenIcoPause) listenIcoPause.style.display = playing ? '' : 'none';
+            if (listenTimeTxt) listenTimeTxt.textContent = `${fmtT(cur)} / ${fmtT(dur)}`;
+            if (listenSeek && dur > 0) {
+              const pct = Math.min(100, (cur / dur) * 100);
+              listenSeek.value = String(Math.round(pct * 10));
+              listenSeek.style.setProperty('--lseek-pct', `${pct}%`);
+            }
+            if (playing) highlightListenLyricsAt(cur);
+          } else if (altMode === 'timer') {
+            if (timerRunning) {
+              const now = performance.now();
+              timerCurSec += (now - timerLastMs) / 1000;
+              timerLastMs = now;
+              if (timerCurSec >= timerDurSec) {
+                timerCurSec = timerDurSec;
+                timerRunning = false;
+                if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('lrcCompleted', 1);
+              }
+              highlightListenLyricsAt(timerCurSec);
+            }
+            if (listenIcoPlay) listenIcoPlay.style.display = timerRunning ? 'none' : '';
+            if (listenIcoPause) listenIcoPause.style.display = timerRunning ? '' : 'none';
+            if (listenTimeTxt) listenTimeTxt.textContent = `${fmtT(timerCurSec)} / ${fmtT(timerDurSec)}`;
+            if (listenSeek && timerDurSec > 0) {
+              const pct = Math.min(100, (timerCurSec / timerDurSec) * 100);
+              listenSeek.value = String(Math.round(pct * 10));
+              listenSeek.style.setProperty('--lseek-pct', `${pct}%`);
+            }
+          }
+        }, 250);
+      }
+
+      if (btnNoAudio) {
+        btnNoAudio.addEventListener('click', () => {
+          stopAltPlayback();
+          const audioEl = window.__moyunBridge && window.__moyunBridge.getAudioElement ? window.__moyunBridge.getAudioElement() : null;
+          if (audioEl) { try { audioEl.pause(); } catch (_) {} }
+          altMode = 'timer';
+          timerCurSec = 0;
+          const nodes = listenStage ? listenStage.querySelectorAll('.listen-lyric-line') : [];
+          let lastT = 210;
+          nodes.forEach((n) => {
+            const t = parseFloat(n.dataset.time);
+            if (Number.isFinite(t) && t > lastT - 15) lastT = Math.ceil(t + 12);
+          });
+          timerDurSec = lastT;
+          timerRunning = true;
+          timerLastMs = performance.now();
+          if (pickedLbl) pickedLbl.textContent = '⏱ Đang chạy tự cuộn theo lời LRC (không cần MP3)';
+          startAltLoop();
+        });
+      }
+
+      function ensureYtApi(cb) {
+        if (window.YT && window.YT.Player) return cb();
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prev === 'function') prev();
+          cb();
+        };
+        if (!document.getElementById('yt-iframe-api-script')) {
+          const s = document.createElement('script');
+          s.id = 'yt-iframe-api-script';
+          s.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(s);
+        }
+      }
+
+      if (btnLoadYt && ytIn) {
+        btnLoadYt.addEventListener('click', () => {
+          const vid = extractYtId(ytIn.value);
+          if (!vid) {
+            if (pickedLbl) pickedLbl.textContent = 'Link YouTube chưa hợp lệ (VD: youtu.be/...)';
+            return;
+          }
+          stopAltPlayback();
+          const audioEl = window.__moyunBridge && window.__moyunBridge.getAudioElement ? window.__moyunBridge.getAudioElement() : null;
+          if (audioEl) { try { audioEl.pause(); } catch (_) {} }
+          altMode = 'yt';
+          if (ytWrap) ytWrap.classList.remove('hidden');
+          if (pickedLbl) pickedLbl.textContent = `▶ Đang phát YouTube (${vid}) · đồng bộ lời LRC`;
+          ensureYtApi(() => {
+            if (ytPlayer && ytReady && typeof ytPlayer.loadVideoById === 'function') {
+              ytPlayer.loadVideoById(vid);
+              startAltLoop();
+            } else {
+              const host = document.getElementById('listen-yt-host');
+              if (!host) return;
+              host.innerHTML = '';
+              ytPlayer = new window.YT.Player('listen-yt-host', {
+                videoId: vid,
+                playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+                events: {
+                  onReady: () => {
+                    ytReady = true;
+                    startAltLoop();
+                  },
+                  onStateChange: (ev) => {
+                    if (ev && ev.data === 0 && window.MoyunV51 && window.MoyunV51.trackQuest) {
+                      window.MoyunV51.trackQuest('lrcCompleted', 1);
+                    }
+                  },
+                },
+              });
+            }
+          });
+        });
+      }
+
+      if (listenPlayBtn) {
+        listenPlayBtn.addEventListener('click', (e) => {
+          if (altMode === 'yt' && ytPlayer) {
+            e.stopImmediatePropagation();
+            const st = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+            if (st === 1) ytPlayer.pauseVideo();
+            else ytPlayer.playVideo();
+          } else if (altMode === 'timer') {
+            e.stopImmediatePropagation();
+            timerRunning = !timerRunning;
+            timerLastMs = performance.now();
+          }
+        }, true);
+      }
+
+      if (listenSeek) {
+        listenSeek.addEventListener('input', (e) => {
+          const frac = (Number(listenSeek.value) || 0) / 1000;
+          if (altMode === 'yt' && ytPlayer && ytPlayer.getDuration) {
+            e.stopImmediatePropagation();
+            const dur = ytPlayer.getDuration() || 0;
+            if (dur > 0) ytPlayer.seekTo(dur * frac, true);
+          } else if (altMode === 'timer') {
+            e.stopImmediatePropagation();
+            timerCurSec = timerDurSec * frac;
+            highlightListenLyricsAt(timerCurSec);
+          }
+        }, true);
+      }
+
+      // ============================================================
+      // 3. FALLING GAME iOS VIRTUAL KEYBOARD VIEWPORT FIX
+      // ============================================================
+      if (window.visualViewport) {
+        const syncFgViewport = () => {
+          const fgScreen = document.getElementById('screen-falling-game');
+          if (!fgScreen || fgScreen.classList.contains('hidden')) {
+            document.body.classList.remove('fg-kb-open');
+            return;
+          }
+          const vv = window.visualViewport;
+          const kbActive = window.innerHeight - vv.height > 110;
+          document.body.classList.toggle('fg-kb-open', kbActive);
+          if (kbActive) {
+            document.documentElement.style.setProperty('--fg-vvh', `${Math.round(vv.height)}px`);
+            window.scrollTo(0, 0);
+          }
+        };
+        window.visualViewport.addEventListener('resize', syncFgViewport);
+        window.visualViewport.addEventListener('scroll', syncFgViewport);
+      }
+    })();
+  </script>
+
 </body>
 </html>
