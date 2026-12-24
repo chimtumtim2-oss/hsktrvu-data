@@ -10696,8 +10696,8 @@
     }
 
     /* UltraLDM: Strip 100% of animations, transitions, canvas, SVG art, blur, 3D tilt, shadows & ripples (100% instant) */
-    body.ultra-ldm-mode,
-    body.ultra-ldm-mode *,
+    body.ultra-ldm-mode:not(:has(.rankup-overlay.open)),
+    body.ultra-ldm-mode *:not(.rankup-overlay):not(.rankup-overlay *),
     body.ultra-ldm-mode *::before,
     body.ultra-ldm-mode *::after {
       animation: none !important;
@@ -10708,6 +10708,14 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       scroll-behavior: auto !important;
+    }
+    body.ultra-ldm-mode .rankup-overlay,
+    body.ultra-ldm-mode .rankup-overlay *,
+    body.ultra-ldm-mode .rankup-overlay *::before,
+    body.ultra-ldm-mode .rankup-overlay *::after {
+      animation: revert !important;
+      transition: revert !important;
+      filter: revert !important;
     }
     body.ultra-ldm-mode .paper-tint-layer {
       transition: none !important;
@@ -16843,6 +16851,31 @@
     body.dev-intro-shake .app-shell {
       animation: devUiRumble 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
+    html.intro-fullscreen-lock,
+    body.intro-fullscreen-lock {
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+      scrollbar-gutter: auto !important;
+      scrollbar-width: none !important;
+      height: 100% !important;
+      max-height: 100vh !important;
+      max-height: 100dvh !important;
+    }
+    html.intro-fullscreen-lock::-webkit-scrollbar,
+    body.intro-fullscreen-lock::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    html.intro-fullscreen-lock .intro-overlay,
+    html.intro-fullscreen-lock .dev-login-intro,
+    html.intro-fullscreen-lock .admin-login-intro,
+    html.intro-fullscreen-lock .rankup-overlay {
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
     .dev-login-intro {
       position: fixed;
       inset: 0;
@@ -17033,7 +17066,11 @@
       justify-content: center;
       overflow: hidden;
       pointer-events: auto;
-      background: radial-gradient(circle at 50% 42%, #294561 0%, #1b3045 52%, #0e1a28 100%);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(14, 165, 233, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 14% 86%, rgba(12, 74, 110, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(8, 145, 178, 0.18) 0%, transparent 46%),
+        linear-gradient(160deg, #01040a 0%, #030e1e 50%, #010308 100%);
       opacity: 0;
       visibility: hidden;
       transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), visibility 560ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -17084,9 +17121,9 @@
       width: 68px;
       height: 68px;
       border-radius: 12px;
-      border: 2.2px solid #b8d8f0;
-      background: linear-gradient(145deg, rgba(158, 197, 227, 0.22) 0%, rgba(28, 47, 66, 0.72) 100%);
-      box-shadow: 0 0 28px rgba(158, 197, 227, 0.42), inset 0 0 0 2px rgba(232, 243, 251, 0.24);
+      border: 2.2px solid rgba(56, 189, 248, 0.85);
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.22) 0%, rgba(3, 14, 30, 0.88) 100%);
+      box-shadow: 0 0 30px rgba(14, 165, 233, 0.42), inset 0 0 0 2px rgba(186, 230, 253, 0.26);
       color: #f0f8ff;
       font-family: var(--font-hanzi);
       font-size: 2.25rem;
@@ -22928,6 +22965,15 @@
         function finishHide() {
           stopGinkgoAnim();
           clearTimeout(finishTimer);
+          const devO = document.getElementById('dev-login-intro');
+          const admO = document.getElementById('admin-login-intro');
+          const otherIntroActive =
+            (devO && devO.getAttribute('aria-hidden') === 'false') ||
+            (admO && admO.getAttribute('aria-hidden') === 'false');
+          if (!otherIntroActive) {
+            document.documentElement.classList.remove('intro-fullscreen-lock');
+            document.body.classList.remove('intro-fullscreen-lock');
+          }
           if (dom.introOverlay) {
             dom.introOverlay.style.display = 'none';
             dom.introOverlay.style.pointerEvents = 'none';
@@ -22950,6 +22996,15 @@
             finishTimer = setTimeout(finishHide, 320);
           } else {
             // Fade paper/landscape/title smoothly; leaves keep full opacity until every leaf naturally exits screen
+            const devO = document.getElementById('dev-login-intro');
+            const admO = document.getElementById('admin-login-intro');
+            const otherIntroActive =
+              (devO && devO.getAttribute('aria-hidden') === 'false') ||
+              (admO && admO.getAttribute('aria-hidden') === 'false');
+            if (!otherIntroActive) {
+              document.documentElement.classList.remove('intro-fullscreen-lock');
+              document.body.classList.remove('intro-fullscreen-lock');
+            }
             dom.introOverlay.classList.add('mist-dissolve');
             revealMainUiOnce();
             finishTimer = setTimeout(finishHide, 12000);
@@ -23359,6 +23414,8 @@
             return;
           }
 
+          document.documentElement.classList.add('intro-fullscreen-lock');
+          document.body.classList.add('intro-fullscreen-lock');
           startGinkgoCanvas();
 
           const skipNow = () => dismiss(true);
@@ -29309,6 +29366,15 @@
               dom.rankupOverlay.classList.add('hidden');
               dom.rankupOverlay.classList.remove('closing');
             }
+            const devO = document.getElementById('dev-login-intro');
+            const admO = document.getElementById('admin-login-intro');
+            const otherActive =
+              (devO && devO.getAttribute('aria-hidden') === 'false') ||
+              (admO && admO.getAttribute('aria-hidden') === 'false');
+            if (!otherActive) {
+              document.documentElement.classList.remove('intro-fullscreen-lock');
+              document.body.classList.remove('intro-fullscreen-lock');
+            }
           }, 290);
         }
 
@@ -29354,6 +29420,8 @@
           dom.rankupOverlay.classList.toggle('is-post-radiant', isPostRad);
           if (ruFam) dom.rankupOverlay.setAttribute('data-ru-family', ruFam);
           else dom.rankupOverlay.removeAttribute('data-ru-family');
+          document.documentElement.classList.add('intro-fullscreen-lock');
+          document.body.classList.add('intro-fullscreen-lock');
           dom.rankupOverlay.classList.remove('hidden', 'closing', 'open');
           void dom.rankupOverlay.offsetWidth;
           dom.rankupOverlay.classList.add('open');
@@ -45653,6 +45721,11 @@ function handleWordCompleted(item, opts = {}) {
         zhEl.textContent = `欢迎回来，开发者 "${safeName}"`;
         enEl.textContent = `Welcome back, Developer "${safeName}"`;
 
+        // Lock page scroll BEFORE measuring viewport so canvas fills 100% edge-to-edge with zero scrollbar
+        document.documentElement.classList.add('intro-fullscreen-lock');
+        document.body.classList.add('intro-fullscreen-lock');
+        void document.documentElement.offsetWidth;
+
         // Phase 0: Smooth entry into deep obsidian-indigo (no screen shake)
         document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
 
@@ -45712,31 +45785,32 @@ function handleWordCompleted(item, opts = {}) {
           }
         }
 
-        // Left & Right Edge Scrolling Randomizing Hanzi Columns (True DEV Matrix-Calligraphy Aesthetic)
+        // Left & Right Edge Scrolling Hanzi Columns (Calm slow glide + only 6 sparse character flips across the whole intro)
         const devHanziPool = '墨韵练字枢机星轨代码逻辑算律玄微道衍文渊灵枢乾坤星河幻影光年编译核心阵法纵横破界';
-        const colStepY = isMob ? 28 : 30;
+        const colStepY = isMob ? 30 : 32;
         const rowsPerCol = Math.ceil(H / colStepY) + 3;
         const colConfigs = isMob
           ? [
-              { x: 18, dir: 1, speed: 46, size: 14, baseA: 0.42 },
-              { x: W - 18, dir: -1, speed: 46, size: 14, baseA: 0.42 },
+              { x: 18, dir: 1, speed: 18, size: 14, baseA: 0.42 },
+              { x: W - 18, dir: -1, speed: 18, size: 14, baseA: 0.42 },
             ]
           : [
-              { x: 26, dir: 1, speed: 52, size: 16, baseA: 0.50 },
-              { x: 56, dir: -1, speed: 38, size: 13, baseA: 0.28 },
-              { x: W - 26, dir: -1, speed: 52, size: 16, baseA: 0.50 },
-              { x: W - 56, dir: 1, speed: 38, size: 13, baseA: 0.28 },
+              { x: 26, dir: 1, speed: 20, size: 16, baseA: 0.48 },
+              { x: 56, dir: -1, speed: 14, size: 13, baseA: 0.26 },
+              { x: W - 26, dir: -1, speed: 20, size: 16, baseA: 0.48 },
+              { x: W - 56, dir: 1, speed: 14, size: 13, baseA: 0.26 },
             ];
         const edgeStreams = colConfigs.map((cfg, cIdx) => ({
           ...cfg,
           offset: (cIdx * 57) % colStepY,
           cells: Array.from({ length: rowsPerCol }, (_, rIdx) => ({
             ch: devHanziPool[(cIdx * 11 + rIdx * 7) % devHanziPool.length],
-            nextFlip: 0.14 + ((cIdx * 5 + rIdx * 3) % 9) * 0.08,
-            flipInterval: 0.22 + ((rIdx + cIdx) % 5) * 0.11,
             flash: 0,
           })),
         }));
+        // Exactly 6 calm random character flips spaced evenly across the intro
+        const flipSchedule = [0.65, 1.30, 1.95, 2.60, 3.25, 3.85];
+        let flipScheduleIdx = 0;
 
         // V77: No shockwave / splatter — smooth fade motion out after blackout + text flicker
 
@@ -45764,6 +45838,8 @@ function handleWordCompleted(item, opts = {}) {
             overlay.classList.remove('open', 'dissolving', 'show-zh', 'show-en', 'flicker-text', 'blast-shake', 'blackout-strobe');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('dev-intro-shake', 'dev-blast-app-shake');
+            document.documentElement.classList.remove('intro-fullscreen-lock');
+            document.body.classList.remove('intro-fullscreen-lock');
           }, 1540));
         };
 
@@ -45836,17 +45912,33 @@ function handleWordCompleted(item, opts = {}) {
             ctx.textBaseline = 'middle';
             const totalSpan = rowsPerCol * colStepY;
 
+            // Trigger 1 calm random visible character flip per scheduled timestamp (max 6 total)
+            if (!isLdm && flipScheduleIdx < flipSchedule.length && t >= flipSchedule[flipScheduleIdx]) {
+              const pickCol = edgeStreams[Math.floor(Math.random() * edgeStreams.length)];
+              const visibleCells = [];
+              for (let r = 0; r < pickCol.cells.length; r++) {
+                const ry = ((r * colStepY + pickCol.offset + pickCol.dir * pickCol.speed * t) % totalSpan + totalSpan) % totalSpan - colStepY;
+                if (ry > H * 0.16 && ry < H * 0.84) visibleCells.push(pickCol.cells[r]);
+              }
+              if (visibleCells.length > 0) {
+                const targetCell = visibleCells[Math.floor(Math.random() * visibleCells.length)];
+                let nextCh = devHanziPool[Math.floor(Math.random() * devHanziPool.length)];
+                if (nextCh === targetCell.ch) {
+                  nextCh = devHanziPool[(devHanziPool.indexOf(nextCh) + 5) % devHanziPool.length];
+                }
+                targetCell.ch = nextCh;
+                targetCell.flash = 1.0;
+              }
+              flipScheduleIdx += 1;
+            }
+
             for (let c = 0; c < edgeStreams.length; c++) {
               const col = edgeStreams[c];
               ctx.font = `500 ${col.size}px "ToneOZ-Tsuipita-TC", "Noto Serif SC", "PingFang SC", serif`;
               for (let r = 0; r < col.cells.length; r++) {
                 const cell = col.cells[r];
-                if (!isLdm && t >= cell.nextFlip) {
-                  cell.ch = devHanziPool[Math.floor(Math.random() * devHanziPool.length)];
-                  cell.nextFlip = t + cell.flipInterval;
-                  cell.flash = 1.0;
-                } else if (cell.flash > 0) {
-                  cell.flash = Math.max(0, cell.flash - 0.075);
+                if (cell.flash > 0) {
+                  cell.flash = Math.max(0, cell.flash - 0.024);
                 }
 
                 const rawY = r * colStepY + col.offset + col.dir * col.speed * t;
@@ -46387,6 +46479,10 @@ function handleWordCompleted(item, opts = {}) {
         zhEl.textContent = `欢迎回来，管理员 "${safeName}"`;
         enEl.textContent = `Welcome back, Admin "${safeName}"`;
 
+        document.documentElement.classList.add('intro-fullscreen-lock');
+        document.body.classList.add('intro-fullscreen-lock');
+        void document.documentElement.offsetWidth;
+
         overlay.classList.remove('open', 'dissolving', 'show-seal', 'show-zh', 'show-en', 'seal-impact');
         overlay.setAttribute('aria-hidden', 'false');
 
@@ -46402,20 +46498,29 @@ function handleWordCompleted(item, opts = {}) {
         const ctx = canvas.getContext('2d');
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Gentle falling snowflakes (crisp 6-arm crystals + soft snow motes, zero gust/wind)
-        const flakeCount = isMob ? 16 : 26;
-        const flakes = Array.from({ length: flakeCount }, (_, i) => ({
-          x: ((i * 61 + 17) % 100) / 100 * W,
+        const metaTc = document.getElementById('meta-theme-color');
+        const prevThemeColor = metaTc ? metaTc.getAttribute('content') : '#f6f0de';
+        if (metaTc) metaTc.setAttribute('content', '#030e1e');
+        adminIntroTimers.push(setTimeout(() => {
+          if (metaTc && prevThemeColor) metaTc.setAttribute('content', prevThemeColor);
+        }, 7200));
+
+        // Gently falling translucent Hanzi characters (Admin Frame Midnight-Cyan Shui-Mo style)
+        const adminHanziPool = '墨韵练字御令典章山河清风明月霜华云烟笔意书道雅正沧溟星渊';
+        const hanziCount = isMob ? 18 : 30;
+        const fallingHanzi = Array.from({ length: hanziCount }, (_, i) => ({
+          ch: adminHanziPool[(i * 5 + 3) % adminHanziPool.length],
+          x: (((i * 61 + 11) % 94) + 3) / 100 * W,
           y: ((i * 37 + 9) % 100) / 100 * H,
-          r: i % 3 === 0 ? 4.8 + (i % 4) * 1.4 : 1.6 + (i % 3) * 0.9,
-          vy: 14 + (i % 5) * 5.5,
-          swayAmp: 10 + (i % 4) * 6,
-          swayFreq: 0.55 + (i % 4) * 0.2,
-          phase: i * 1.13,
-          rot: i * 0.6,
-          vrot: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.14),
-          alpha: 0.34 + (i % 4) * 0.13,
-          isCrystal: i % 3 === 0,
+          size: isMob ? 15 + (i % 4) * 3 : 18 + (i % 5) * 3.5,
+          vy: 13 + (i % 5) * 3.8,
+          swayAmp: 8 + (i % 4) * 5,
+          swayFreq: 0.42 + (i % 4) * 0.14,
+          phase: i * 1.17,
+          rot: ((i % 7) - 3) * 0.06,
+          vrot: (i % 2 === 0 ? 1 : -1) * (0.06 + (i % 3) * 0.03),
+          alpha: 0.10 + (i % 4) * 0.045,
+          isCyan: i % 3 === 0,
         }));
 
         const startAt = performance.now();
@@ -46428,27 +46533,6 @@ function handleWordCompleted(item, opts = {}) {
           return 1 - Math.pow(1 - c, 3);
         };
 
-        const drawSnowCrystal = (x, y, rad, rot, alpha) => {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(rot);
-          ctx.strokeStyle = `rgba(228, 244, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1.05;
-          ctx.lineCap = 'round';
-          for (let a = 0; a < 3; a++) {
-            ctx.rotate(Math.PI / 3);
-            ctx.beginPath();
-            ctx.moveTo(-rad, 0);
-            ctx.lineTo(rad, 0);
-            ctx.stroke();
-          }
-          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(0, 0, rad * 0.22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        };
-
         const beginDissolve = () => {
           if (dissolving) return;
           dissolving = true;
@@ -46458,6 +46542,8 @@ function handleWordCompleted(item, opts = {}) {
             clearAdminIntroTimers();
             overlay.classList.remove('open', 'dissolving', 'show-seal', 'show-zh', 'show-en', 'seal-impact');
             overlay.setAttribute('aria-hidden', 'true');
+            document.documentElement.classList.remove('intro-fullscreen-lock');
+            document.body.classList.remove('intro-fullscreen-lock');
           }, 1260));
         };
 
@@ -46494,22 +46580,22 @@ function handleWordCompleted(item, opts = {}) {
           const cx = W * 0.5;
           const cy = H * 0.45;
 
-          // Soft ambient Sơn Lam moonlight glow behind emblem & text
-          const glowA = easeOutCubic(t / 1.5) * 0.24;
+          // Soft ambient deep-cyan glow matching Admin profile frame
+          const glowA = easeOutCubic(t / 1.5) * 0.22;
           const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.min(W, H) * 0.52);
-          glow.addColorStop(0, `rgba(158, 197, 227, ${glowA.toFixed(3)})`);
-          glow.addColorStop(0.55, `rgba(92, 141, 182, ${(glowA * 0.35).toFixed(3)})`);
-          glow.addColorStop(1, 'rgba(27, 48, 69, 0)');
+          glow.addColorStop(0, `rgba(56, 189, 248, ${glowA.toFixed(3)})`);
+          glow.addColorStop(0.55, `rgba(14, 116, 144, ${(glowA * 0.36).toFixed(3)})`);
+          glow.addColorStop(1, 'rgba(3, 14, 30, 0)');
           ctx.fillStyle = glow;
           ctx.fillRect(0, 0, W, H);
 
-          // Layered Sơn Lam mountain-mist silhouettes at bottom
-          ctx.fillStyle = 'rgba(130, 178, 214, 0.11)';
+          // Layered midnight-sapphire mountain-mist silhouette at bottom
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
           ctx.beginPath();
           ctx.moveTo(0, H);
           const step = isMob ? 56 : 40;
           for (let x = 0; x <= W + step; x += step) {
-            ctx.lineTo(x, H * 0.79 + Math.sin(x * 0.004 + t * 0.22) * 26 + Math.cos(x * 0.0025 - t * 0.16) * 14);
+            ctx.lineTo(x, H * 0.80 + Math.sin(x * 0.004 + t * 0.20) * 24 + Math.cos(x * 0.0025 - t * 0.14) * 12);
           }
           ctx.lineTo(W, H);
           ctx.closePath();
@@ -46522,8 +46608,8 @@ function handleWordCompleted(item, opts = {}) {
               const rp = Math.max(0, (st - k * 0.22) / 1.8);
               if (rp > 0 && rp < 1) {
                 const rad = 36 + easeOutCubic(rp) * Math.min(W, H) * 0.56;
-                const a = (1 - rp) * (k === 0 ? 0.56 : 0.32);
-                ctx.strokeStyle = k === 0 ? `rgba(220, 240, 255, ${a.toFixed(3)})` : `rgba(130, 184, 224, ${a.toFixed(3)})`;
+                const a = (1 - rp) * (k === 0 ? 0.56 : 0.30);
+                ctx.strokeStyle = k === 0 ? `rgba(186, 230, 253, ${a.toFixed(3)})` : `rgba(56, 189, 248, ${a.toFixed(3)})`;
                 ctx.lineWidth = k === 0 ? 2.4 : 1.4;
                 ctx.beginPath();
                 ctx.arc(cx, cy - 34, rad, 0, Math.PI * 2);
@@ -46532,30 +46618,40 @@ function handleWordCompleted(item, opts = {}) {
             }
           }
 
-          // Gentle falling snowflakes (calm steady snowfall, no gust/wind)
-          for (let i = 0; i < flakes.length; i++) {
-            const fl = flakes[i];
-            const fy = (fl.y + fl.vy * t) % (H + 24) - 12;
-            const fx = fl.x + Math.sin(t * fl.swayFreq + fl.phase) * fl.swayAmp;
-            const tw = 0.72 + 0.28 * Math.sin(t * 1.8 + fl.phase);
-            if (fl.isCrystal) {
-              drawSnowCrystal(fx, fy, fl.r, fl.rot + fl.vrot * t, fl.alpha * tw);
-            } else {
-              ctx.fillStyle = `rgba(232, 246, 255, ${(fl.alpha * tw).toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(fx, fy, fl.r, 0, Math.PI * 2);
-              ctx.fill();
-            }
+          // Gently falling translucent Hanzi characters
+          const hzIntroP = easeOutCubic(t / 1.1);
+          const hzDissolveMul = dissolving ? Math.max(0, 1 - (now - dissolveStartAt) / 1100) : 1;
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let i = 0; i < fallingHanzi.length; i++) {
+            const h = fallingHanzi[i];
+            const fy = ((h.y + h.vy * t) % (H + 64)) - 32;
+            const fx = h.x + Math.sin(t * h.swayFreq + h.phase) * h.swayAmp;
+            const edgeFade = Math.min(1, Math.min(fy + 24, H - fy + 24) / (H * 0.16));
+            const pulse = 0.78 + 0.22 * Math.sin(t * 1.1 + h.phase);
+            const a = Math.max(0, edgeFade) * h.alpha * pulse * hzIntroP * hzDissolveMul;
+            if (a <= 0.008) continue;
+            ctx.save();
+            ctx.translate(fx, fy);
+            ctx.rotate(h.rot + Math.sin(t * 0.5 + h.phase) * 0.09 + h.vrot * t * 0.35);
+            ctx.font = `400 ${h.size}px "ToneOZ-Tsuipita-TC", "Noto Serif SC", "PingFang SC", serif`;
+            ctx.fillStyle = h.isCyan
+              ? `rgba(125, 211, 252, ${a.toFixed(3)})`
+              : `rgba(224, 242, 254, ${a.toFixed(3)})`;
+            ctx.fillText(h.ch, 0, 0);
+            ctx.restore();
           }
+          ctx.restore();
 
-          // Calm icy-mist veil during exit dissolve
+          // Calm midnight-cyan mist veil during exit dissolve
           if (dissolving) {
             const dt = (now - dissolveStartAt) / 1000;
             const ep = easeOutCubic(dt / 1.1);
             const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.hypot(W, H) * 0.65 * ep + 20);
-            g.addColorStop(0, `rgba(232, 242, 250, ${(0.52 * ep).toFixed(3)})`);
-            g.addColorStop(0.6, `rgba(92, 141, 182, ${(0.28 * (1 - ep * 0.4)).toFixed(3)})`);
-            g.addColorStop(1, 'rgba(20, 38, 56, 0)');
+            g.addColorStop(0, `rgba(186, 230, 253, ${(0.42 * ep).toFixed(3)})`);
+            g.addColorStop(0.6, `rgba(14, 116, 144, ${(0.24 * (1 - ep * 0.4)).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(3, 14, 30, 0)');
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, W, H);
           }
