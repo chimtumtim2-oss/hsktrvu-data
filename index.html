@@ -8117,6 +8117,140 @@
       -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
     }
 
+    /* Valorant Mobile Cut-In (100% GPU transform + opacity, zero layout reflow) */
+    .rankup-cutin-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 45%, #1d1522 0%, #09080d 100%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    .rankup-overlay.open .rankup-cutin-veil {
+      animation: ruCutinVeil 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ruCutinVeil {
+      0% { opacity: 0.96; }
+      58% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    .rankup-cutin-banner {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translate3d(-50%, -14px, 0) scale(0.94);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 24px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(90deg, transparent 0%, rgba(16, 14, 22, 0.76) 20%, rgba(16, 14, 22, 0.76) 80%, transparent 100%);
+      color: #fff6e0;
+      font-family: var(--font-hanzi), 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(1rem, 3.2vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .rankup-cutin-banner::before,
+    .rankup-cutin-banner::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--ru-color);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .rankup-overlay.open .rankup-cutin-banner {
+      animation: ruCutinBanner 2100ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+    }
+    @keyframes ruCutinBanner {
+      0% { opacity: 0; transform: translate3d(-50%, -14px, 0) scale(1.08); }
+      20% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+      78% { opacity: 0.96; transform: translate3d(-50%, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(-50%, -8px, 0) scale(0.97); }
+    }
+
+    .rankup-diamond-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 128px;
+      height: 128px;
+      margin-left: -64px;
+      margin-top: -64px;
+      border: 2.5px solid var(--ru-color);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .rankup-overlay.open .rankup-diamond-core {
+      animation: ruDiamondSnap 1350ms cubic-bezier(0.22, 1, 0.36, 1) 720ms forwards;
+    }
+    @keyframes ruDiamondSnap {
+      0% { opacity: 0; transform: scale(1.85) rotate(0deg); }
+      38% { opacity: 0.92; transform: scale(0.95) rotate(45deg); }
+      70% { opacity: 0.78; transform: scale(1.12) rotate(45deg); }
+      100% { opacity: 0; transform: scale(1.45) rotate(45deg); }
+    }
+
+    .rankup-star-flare {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 196px;
+      height: 196px;
+      margin-left: -98px;
+      margin-top: -98px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .rankup-overlay.open .rankup-star-flare {
+      animation: ruStarFlare 1150ms cubic-bezier(0.22, 1, 0.36, 1) 1280ms forwards;
+    }
+    @keyframes ruStarFlare {
+      0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+      38% { opacity: 1; transform: scale(1.15) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.55) rotate(14deg); }
+    }
+
+    .rankup-twin-crystal {
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 44px;
+      margin-top: -22px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .rankup-twin-crystal.left { left: -46px; }
+    .rankup-twin-crystal.right { right: -46px; }
+    .rankup-overlay.open .rankup-twin-crystal.left {
+      animation: ruCrystalL 980ms cubic-bezier(0.22, 1, 0.36, 1) 1680ms forwards;
+    }
+    .rankup-overlay.open .rankup-twin-crystal.right {
+      animation: ruCrystalR 980ms cubic-bezier(0.22, 1, 0.36, 1) 1680ms forwards;
+    }
+    @keyframes ruCrystalL {
+      0% { opacity: 0; transform: translate3d(-42px, 0, 0) scale(0.7); }
+      65% { opacity: 0.94; transform: translate3d(2px, 0, 0) scale(1.03); }
+      100% { opacity: 0.84; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes ruCrystalR {
+      0% { opacity: 0; transform: translate3d(42px, 0, 0) scale(0.7); }
+      65% { opacity: 0.94; transform: translate3d(-2px, 0, 0) scale(1.03); }
+      100% { opacity: 0.84; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
     /* Bright White Diagonal Light Sweep */
     .rankup-sweep {
       position: absolute;
@@ -8175,7 +8309,7 @@
     .rankup-ring-outer {
       position: absolute;
       left: 50%;
-      top: 39%;
+      top: 50%;
       width: 156px;
       height: 156px;
       margin-left: -78px;
@@ -8188,8 +8322,7 @@
 
     .rankup-ring {
       border: 2.5px solid var(--ru-color);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
-      box-shadow: 0 0 36px rgba(255, 255, 255, 0.85);
+      background: transparent;
     }
 
     .rankup-ring-outer {
@@ -8231,17 +8364,21 @@
     }
 
     .rankup-overlay.open .rankup-old-icon {
-      animation: ruOldOut 420ms ease-in 60ms forwards;
+      animation: ruOldOut 620ms cubic-bezier(0.4, 0, 0.2, 1) 160ms forwards;
     }
 
     .rankup-new-icon {
       opacity: 0;
-      transform: rotateY(-180deg) scale(0.58);
-      filter: drop-shadow(0 14px 24px rgba(20, 24, 30, 0.24));
+      transform: scale(0.58);
     }
 
     .rankup-overlay.open .rankup-new-icon {
-      animation: ruNewFlip3D 880ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+      animation: ruNewEmerge 960ms cubic-bezier(0.22, 1, 0.36, 1) 1420ms forwards;
+    }
+    @keyframes ruNewEmerge {
+      0% { opacity: 0; transform: scale(0.48); }
+      60% { opacity: 1; transform: scale(1.09); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     .rankup-kicker {
@@ -8255,7 +8392,7 @@
     }
 
     .rankup-overlay.open .rankup-kicker {
-      animation: ruTextExpand 680ms cubic-bezier(0.16, 1, 0.3, 1) 480ms forwards;
+      animation: ruTextExpand 720ms cubic-bezier(0.22, 1, 0.36, 1) 2080ms forwards;
     }
 
     .rankup-tier-title {
@@ -8273,7 +8410,7 @@
     }
 
     .rankup-overlay.open .rankup-tier-title {
-      animation: ruTextIn 620ms cubic-bezier(0.16, 1, 0.3, 1) 580ms forwards;
+      animation: ruTextIn 720ms cubic-bezier(0.22, 1, 0.36, 1) 2220ms forwards;
     }
 
     .rankup-sub-hint {
@@ -10867,26 +11004,68 @@
       color: #fff8e7 !important;
     }
 
-    /* Crisp Light Typography ONLY on dark HSK 3 Black Xuan Frame (HSK 1 & 2 stay crisp ink-on-paper) */
+    /* Crisp Light Typography & Dark Glass Surfaces on dark HSK 3 Black Xuan Frame (HSK 1 & 2 stay crisp ink-on-paper) */
+    .profile-score-card[data-pframe="hsk3_calli"] .modal-header {
+      border-bottom-color: rgba(251, 191, 36, 0.22);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .modal-title,
+    .profile-score-card[data-pframe="hsk3_calli"] .modal-title .zh-main,
+    .profile-score-card[data-pframe="hsk3_calli"] .modal-title .vi-sub {
+      color: #fef3c7 !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .modal-close-x {
+      background: rgba(255, 248, 225, 0.14);
+      border-color: rgba(251, 191, 36, 0.34);
+      color: #fef3c7;
+    }
     .profile-score-card[data-pframe="hsk3_calli"] .profile-score-val,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-player-name,
     .profile-score-card[data-pframe="hsk3_calli"] .popout-name,
     .profile-score-card[data-pframe="hsk3_calli"] .popout-title {
       color: #fff8e1 !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-rank-tier-name {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);
     }
     .profile-score-card[data-pframe="hsk3_calli"] .profile-score-label,
     .profile-score-card[data-pframe="hsk3_calli"] .profile-rr-head,
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-rank-next,
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-stats-row,
     .profile-score-card[data-pframe="hsk3_calli"] .popout-stats {
-      color: rgba(254, 243, 199, 0.84) !important;
+      color: rgba(254, 243, 199, 0.86) !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-rr-track {
+      background: rgba(255, 248, 225, 0.18);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-recent-box,
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-favsong-box {
+      background: rgba(18, 10, 8, 0.74) !important;
+      border-color: rgba(251, 191, 36, 0.28) !important;
+      color: #fef3c7 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-favsong-box .lrc-track {
+      color: #fff8e1 !important;
+    }
+    .profile-score-card[data-pframe="hsk3_calli"] .profile-favsong-box .lrc-artist {
+      color: rgba(254, 243, 199, 0.76) !important;
     }
     .profile-score-card[data-pframe="hsk3_calli"] .popout-peak-row,
     .profile-score-card[data-pframe="hsk3_calli"] .popout-cabinet-btn {
-      background: rgba(255, 248, 225, 0.13);
-      border-color: rgba(251, 191, 36, 0.36);
+      background: rgba(22, 12, 9, 0.72);
+      border-color: rgba(251, 191, 36, 0.42);
       color: #fef3c7;
     }
+    .profile-score-card[data-pframe="hsk3_calli"] .popout-peak-row span {
+      color: #fde68a !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
     .profile-score-card[data-pframe="hsk3_calli"] .popout-cabinet-drawer {
-      background: rgba(16, 10, 8, 0.82);
-      border-color: rgba(251, 191, 36, 0.28);
+      background: rgba(16, 10, 8, 0.86);
+      border-color: rgba(251, 191, 36, 0.32);
     }
     .profile-score-card[data-pframe="hsk3_calli"] .popout-peak-item {
       background: rgba(255, 255, 255, 0.08);
@@ -21978,14 +22157,27 @@
        VALORANT FULL-SCREEN RANK UP OVERLAY (CLICK ANYWHERE TO DISMISS)
   ============================================================ -->
   <div id="rankup-overlay" class="rankup-overlay hidden" role="status" aria-live="assertive" aria-label="Thăng hạng Valorant">
+    <div class="rankup-cutin-veil" aria-hidden="true"></div>
     <canvas id="rankup-bg-canvas" class="rankup-bg-canvas" aria-hidden="true"></canvas>
     <div class="rankup-sweep" aria-hidden="true"></div>
+    <div id="rankup-cutin-banner" class="rankup-cutin-banner" aria-hidden="true">恭喜 · 晋级</div>
     <div class="rankup-stage">
       <div class="rankup-slash rankup-slash-a" aria-hidden="true"></div>
       <div class="rankup-slash rankup-slash-b" aria-hidden="true"></div>
-      <div class="rankup-ring" aria-hidden="true"></div>
-      <div class="rankup-ring-outer" aria-hidden="true"></div>
       <div class="rankup-icon-stack">
+        <div class="rankup-ring" aria-hidden="true"></div>
+        <div class="rankup-ring-outer" aria-hidden="true"></div>
+        <div class="rankup-diamond-core" aria-hidden="true"></div>
+        <svg class="rankup-star-flare" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 2 L69 51 L118 60 L69 69 L60 118 L51 69 L2 60 L51 51 Z" fill="var(--ru-color)" opacity="0.88"/>
+          <path d="M60 18 L65 55 L102 60 L65 65 L60 102 L55 65 L18 60 L55 55 Z" fill="#ffffff" opacity="0.95"/>
+        </svg>
+        <svg class="rankup-twin-crystal left" viewBox="0 0 24 44" aria-hidden="true">
+          <polygon points="12,2 22,22 12,42 2,22" fill="var(--ru-color)" opacity="0.88" stroke="#ffffff" stroke-width="1.4"/>
+        </svg>
+        <svg class="rankup-twin-crystal right" viewBox="0 0 24 44" aria-hidden="true">
+          <polygon points="12,2 22,22 12,42 2,22" fill="var(--ru-color)" opacity="0.88" stroke="#ffffff" stroke-width="1.4"/>
+        </svg>
         <div id="rankup-old-icon" class="rankup-old-icon"></div>
         <div id="rankup-new-icon" class="rankup-new-icon"></div>
       </div>
@@ -30221,9 +30413,13 @@
             const isLdm = document.body.classList.contains('ldm-mode');
             ctx.clearRect(0, 0, w, h);
 
-            const cx = w * 0.5;
-            const cy = h * 0.44;
+            const iconStackEl = dom.rankupOverlay && dom.rankupOverlay.querySelector('.rankup-icon-stack');
+            const iconRect = iconStackEl ? iconStackEl.getBoundingClientRect() : null;
+            const cx = iconRect && iconRect.width > 0 ? iconRect.left + iconRect.width * 0.5 : w * 0.5;
+            const cy = iconRect && iconRect.height > 0 ? iconRect.top + iconRect.height * 0.5 : h * 0.44;
             const minDim = Math.min(w, h);
+
+
 
             if (family === 'iron') {
               // 1. IRON: Quiet forged ink peaks & slow drifting ash motes
@@ -30719,6 +30915,10 @@
           if (dom.rankupTierTitle) {
             dom.rankupTierTitle.innerHTML = renderNameHtml(newRank);
           }
+          const cutinBanner = document.getElementById('rankup-cutin-banner');
+          if (cutinBanner) {
+            cutinBanner.textContent = `恭喜 · ${newRank.zh || newRank.en || ''} · 晋级`;
+          }
           const tNum = Number(newRank.tier) || 0;
           const isRad = tNum === 27;
           const isPostRad = tNum >= 28;
@@ -30750,10 +30950,10 @@
             SoundFX.playRankUp();
           }
 
-          // Normal ranks: 3.6s total; Radiant & Post-Radiant: 5.8s grand showcase
+          // Normal ranks: 5.4s smooth 3-phase showcase; Radiant & Post-Radiant: 6.8s
           autoCloseTimer = setTimeout(() => {
             dismissRankUp();
-          }, (isRad || isPostRad) ? 5800 : 3600);
+          }, (isRad || isPostRad) ? 6800 : 5400);
         }
 
         function init() {
@@ -30785,6 +30985,7 @@
             frame: state.userProfile.frame || 'iron',
             recent: state.userProfile.recent || null,
             favSong: state.userProfile.favSong || null,
+            isTestAccount: Boolean(state.userProfile.isTestAccount),
           });
           if (window.MoyunAccount) window.MoyunAccount.scheduleCloudSync();
         }
@@ -30879,6 +31080,7 @@
               frame,
               recent,
               favSong,
+              isTestAccount: Boolean(savedV2.isTestAccount),
             };
           } else {
             const carriedName =
@@ -31257,6 +31459,29 @@
         let isLoaded = false;
         let isSubscribed = false;
         let timeRefreshTimer = null;
+        function buildLocalTestRow() {
+          const selfId = getSelfId() || 'testaccount';
+          const displayName = String(state.userProfile.name || '').trim() || selfId;
+          const userRole = window.MoyunAccount ? window.MoyunAccount.getRole() : 'pro';
+          return {
+            id: selfId,
+            display_name: displayName,
+            social_credits: Math.max(0, Math.floor(Number(state.userProfile.socialCredits) || 0)),
+            words_learned: getWordsLearnedCount(),
+            duel_wins: Math.max(0, Math.floor(Number(state.userProfile.duelWins) || 0)),
+            role: userRole,
+            profile_meta: {
+              frame: state.userProfile.frame || 'iron',
+              recent: state.userProfile.recent || null,
+              favSong: state.userProfile.favSong || null,
+              hskDone: [1, 2, 3],
+              titles: window.MoyunTitles && window.MoyunTitles.getSyncPayload ? window.MoyunTitles.getSyncPayload() : null,
+              peakRank: window.MoyunTitles && window.MoyunTitles.getPeakRankPayload ? window.MoyunTitles.getPeakRankPayload() : null,
+              isTestAccount: true,
+            },
+            updated_at: new Date().toISOString(),
+          };
+        }
 
         function getClient() {
           if (client) return client;
@@ -31281,6 +31506,13 @@
         }
 
         function getWordsLearnedCount() {
+          if (state.userProfile && state.userProfile.isTestAccount) {
+            const totalHsk = [1, 2, 3].reduce(
+              (acc, lv) => acc + ((state.roadmapWordsByLevel && state.roadmapWordsByLevel[lv] && state.roadmapWordsByLevel[lv].length) || 0),
+              0
+            );
+            return totalHsk > 0 ? totalHsk : 2245;
+          }
           let count = 0;
           Object.values(state.practiceMap || {}).forEach((rec) => {
             const c = Number(rec?.count);
@@ -31333,16 +31565,28 @@
         function renderList() {
           if (!dom.lbList) return;
           syncUnnamedBanner();
-          if (!rows.length) {
-            dom.lbList.innerHTML =
-              '<div class="lb-empty">Chưa có kỳ thủ nào trên bảng xếp hạng. Đặt tên và luyện ngay từ đầu tiên!</div>';
-            return;
-          }
-
-          sortRows();
           const selfId = getSelfId();
+          const selfIsTest = Boolean(state.userProfile && state.userProfile.isTestAccount);
           const viewerIsAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
-          dom.lbList.innerHTML = rows
+
+          let visibleRows = [];
+          if (selfIsTest) {
+            visibleRows = [buildLocalTestRow()];
+          } else {
+            if (!rows.length) {
+              dom.lbList.innerHTML =
+                '<div class="lb-empty">Chưa có kỳ thủ nào trên bảng xếp hạng. Đặt tên và luyện ngay từ đầu tiên!</div>';
+              return;
+            }
+            sortRows();
+            visibleRows = rows.filter((r) => {
+              if (r && r.profile_meta && r.profile_meta.isTestAccount === true) return false;
+              const rid = String((r && r.id) || '').toLowerCase();
+              if (selfIsTest && selfId && rid === selfId) return false;
+              return true;
+            });
+          }
+          dom.lbList.innerHTML = visibleRows
             .map((r, idx) => {
               const rank = idx + 1;
               const rowId = String(r.id || '').toLowerCase();
@@ -31402,9 +31646,13 @@
         async function syncProfile() {
           const selfId = getSelfId();
           if (!selfId) return false;
-          const displayName = String(state.userProfile.name || '').trim() || selfId;
           const sb = getClient();
           if (!sb) return false;
+          if (state.userProfile && state.userProfile.isTestAccount) {
+            try { await sb.from('leaderboard').delete().eq('id', selfId); } catch (_) {}
+            return false;
+          }
+          const displayName = String(state.userProfile.name || '').trim() || selfId;
 
           const userRole = window.MoyunAccount ? window.MoyunAccount.getRole() : 'free';
           const payload = {
@@ -31554,6 +31802,7 @@
         function openModal() {
           if (!dom.leaderboardModal) return;
           syncUnnamedBanner();
+          if (state.userProfile && state.userProfile.isTestAccount) renderList();
           dom.leaderboardModal.classList.add('open');
           dom.leaderboardModal.setAttribute('aria-hidden', 'false');
           ensureRealtime();
@@ -31877,6 +32126,10 @@
             }
             const rowEl = e.target.closest('.lb-row');
             if (rowEl && window.ProfileFrameEngine) {
+              if (state.userProfile && state.userProfile.isTestAccount) {
+                window.ProfileFrameEngine.openPopout(buildLocalTestRow(), formatRelativeTime);
+                return;
+              }
               const rid = String(rowEl.getAttribute('data-lb-id') || '').toLowerCase();
               const found = rows.find((item) => String(item.id || '').toLowerCase() === rid);
               if (found) window.ProfileFrameEngine.openPopout(found, formatRelativeTime);
@@ -32326,7 +32579,11 @@
         }
 
         function getCount(id) {
-          return Number(progressMap[id]?.count || 0);
+          const base = Number(progressMap[id]?.count || 0);
+          if (state.userProfile && state.userProfile.isTestAccount && id) {
+            return Math.max(1, base);
+          }
+          return base;
         }
 
         function markDirty() {
@@ -34210,7 +34467,11 @@
       function getWordPracticeCount(word) {
         const rec = state.practiceMap[word];
         const c = Number(rec?.count);
-        return Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
+        const base = Number.isFinite(c) && c > 0 ? Math.floor(c) : 0;
+        if (state.userProfile && state.userProfile.isTestAccount && word) {
+          return Math.max(1, base);
+        }
+        return base;
       }
 
       // Auto-incremented ONLY upon completing Stage 3 Handwriting or Typing word (+10 SC new word, +1 SC review)
@@ -37921,6 +38182,7 @@ function handleWordCompleted(item, opts = {}) {
             frame: state.userProfile.frame || 'iron',
             recent: state.userProfile.recent || null,
             favSong: state.userProfile.favSong || null,
+            isTestAccount: Boolean(state.userProfile.isTestAccount),
           },
           practiceMap: state.practiceMap || {},
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
@@ -38120,6 +38382,9 @@ function handleWordCompleted(item, opts = {}) {
             if (typeof snap.userProfile.frame === 'string' && snap.userProfile.frame) {
               state.userProfile.frame = snap.userProfile.frame;
             }
+            if (snap.userProfile.isTestAccount === true) {
+              state.userProfile.isTestAccount = true;
+            }
             if (snap.userProfile.recent && typeof snap.userProfile.recent.text === 'string') {
               state.userProfile.recent = { text: snap.userProfile.recent.text.slice(0, 90), at: String(snap.userProfile.recent.at || '') };
             }
@@ -38275,9 +38540,15 @@ function handleWordCompleted(item, opts = {}) {
           state.userProfile.frame = 'iron';
           state.userProfile.recent = null;
           state.userProfile.favSong = null;
+          state.userProfile.isTestAccount = false;
           safeRemoveKey(STORAGE_KEYS.userProfile);
+          safeRemoveKey('moyun_shop_v1');
+          safeRemoveKey('moyun_streak_v1');
+          safeRemoveKey('moyun_srs_v1');
           safeRemoveKey('moyun_rank_moments_v1');
           if (window.MoyunV51 && window.MoyunV51.renderRankMoments) window.MoyunV51.renderRankMoments();
+          if (window.MoyunBatch1 && window.MoyunBatch1.refreshSrsBadges) window.MoyunBatch1.refreshSrsBadges();
+          if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
 
           state.practiceMap = {};
           safeRemoveKey(STORAGE_KEYS.mastered);
@@ -38786,7 +39057,7 @@ function handleWordCompleted(item, opts = {}) {
           return 'dev';
         }
         if (r === 'admin') return 'admin';
-        if (r === 'pro') return 'pro';
+        if (r === 'pro' || Boolean(cloudProgress && cloudProgress.userProfile && cloudProgress.userProfile.isTestAccount === true)) return 'pro';
         return 'free';
       }
 
@@ -38990,6 +39261,7 @@ function handleWordCompleted(item, opts = {}) {
           if (redeemFormEl) redeemFormEl.classList.toggle('hidden', isProOrAdmin());
           if (syncBtn) syncBtn.classList.toggle('hidden', false);
           if (adminPanel) adminPanel.classList.toggle('hidden', !isAdmin());
+          if (window.MoyunV51 && window.MoyunV51.renderRankMoments) window.MoyunV51.renderRankMoments();
           const devTrigRow = document.getElementById('acc-dev-trigger-row');
           const devRedeemForm = document.getElementById('acc-dev-redeem-form');
           if (devTrigRow) devTrigRow.classList.toggle('hidden', isDev());
@@ -39215,6 +39487,48 @@ function handleWordCompleted(item, opts = {}) {
         const code = String(input ? input.value : '').trim().toUpperCase();
         if (!code) {
           setFeedback('Vui lòng nhập mã kích hoạt.', true);
+          return;
+        }
+
+        if (code === 'MOYUN-TEST-PRO') {
+          if (btn) btn.disabled = true;
+          setFeedback('Đang kiểm tra mã Test Account duy nhất trên máy chủ…');
+          const res = await callRpc('moyun_redeem_test_code', {
+            p_username: session.username,
+            p_token: session.token,
+            p_code: code,
+          });
+          if (!res || !res.ok) {
+            if (btn) btn.disabled = false;
+            setFeedback((res && res.error) || 'Mã MOYUN-TEST-PRO đã được dùng hoặc chưa cài hàm moyun_redeem_test_code trên Supabase.', true);
+            return;
+          }
+          const nextRole = isAdmin() ? getRole() : 'pro';
+          saveSession({ ...session, role: nextRole });
+          if (window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile) {
+            window.__moyunBridge.state.userProfile.isTestAccount = true;
+            if (window.__moyunBridge.setSocialCreditsSilent) {
+              window.__moyunBridge.setSocialCreditsSilent(99999);
+            } else {
+              window.__moyunBridge.state.userProfile.socialCredits = 99999;
+            }
+          }
+          try {
+            const rawSh = localStorage.getItem('moyun_shop_v1');
+            const sh = rawSh ? JSON.parse(rawSh) : { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null } };
+            sh.coins = 9999;
+            sh.updatedAt = Date.now();
+            localStorage.setItem('moyun_shop_v1', JSON.stringify(sh));
+          } catch (_) {}
+          if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
+          if (input) input.value = '';
+          renderAccountUi();
+          await saveCloudNow(true);
+          if (window.ProfileFrameEngine && window.ProfileFrameEngine.syncOwnProfileUi) {
+            window.ProfileFrameEngine.syncOwnProfileUi();
+          }
+          if (btn) btn.disabled = false;
+          setFeedback('Đã kích hoạt Test Account duy nhất (PRO · Full HSK 1–3 · 9.999 Xu · 99.999 SC · BXH Riêng)!');
           return;
         }
 
@@ -40124,6 +40438,60 @@ function handleWordCompleted(item, opts = {}) {
             if (transStatusEl) transStatusEl.textContent = '';
             return;
           }
+
+          // Deduplicate repeated chorus lines before translating to save tokens and keep chorus wording identical
+          const uniqueZh = [];
+          const seenZh = new Set();
+          pending.forEach((p) => {
+            if (!seenZh.has(p.zh)) {
+              seenZh.add(p.zh);
+              uniqueZh.push(p.zh);
+            }
+          });
+
+          const applyMap = (mapObj) => {
+            let applied = 0;
+            pending.forEach((b) => {
+              const viTxt = String(mapObj[b.zh] || '').trim();
+              if (!viTxt) return;
+              viLineCache.set(b.zh, viTxt);
+              if (lines[b.idx]) {
+                lines[b.idx].vi = viTxt;
+                const el = stageEl && stageEl.querySelector(`[data-lidx="${b.idx}"] .listen-line-vi`);
+                if (el) el.textContent = viTxt;
+                applied++;
+              }
+            });
+            return applied;
+          };
+
+          // 1. Try contextual AI translation via Supabase Edge Function (cached per song on Supabase)
+          const sb = getSb();
+          if (sb && sb.functions && typeof sb.functions.invoke === 'function') {
+            if (transStatusEl) transStatusEl.textContent = `Đang dịch AI theo ngữ cảnh (${uniqueZh.length} câu)…`;
+            try {
+              const { data, error } = await sb.functions.invoke('translate-lyrics', {
+                body: { songTitle: currentSongLabel || '', lines: uniqueZh },
+              });
+              if (seq !== translateSeq) return;
+              if (!error && data && data.ok && Array.isArray(data.translations) && data.translations.length === uniqueZh.length) {
+                const mapObj = {};
+                uniqueZh.forEach((zh, i) => { mapObj[zh] = data.translations[i] || ''; });
+                if (applyMap(mapObj) > 0) {
+                  if (transStatusEl) {
+                    transStatusEl.textContent = data.cached ? 'Đã tải bản dịch AI' : 'Đã dịch AI theo ngữ cảnh';
+                    setTimeout(() => {
+                      if (seq === translateSeq && transStatusEl) transStatusEl.textContent = '';
+                    }, 1800);
+                  }
+                  return;
+                }
+              }
+            } catch (_) {}
+          }
+
+          // 2. Fallback to Google Translate if Edge Function is unavailable or Free Tier quota is reached
+          if (seq !== translateSeq) return;
           if (transStatusEl) transStatusEl.textContent = `Đang dịch ${pending.length} câu…`;
           const CHUNK = 10;
           for (let i = 0; i < pending.length; i += CHUNK) {
@@ -40139,17 +40507,12 @@ function handleWordCompleted(item, opts = {}) {
                 ? data[0].map((seg) => (Array.isArray(seg) ? seg[0] : '')).join('')
                 : '';
               const splitVi = fullVi.split(/\r?\n/);
+              const mapObj = {};
               batch.forEach((b, k) => {
                 const viTxt = (splitVi[k] || '').trim();
-                if (viTxt) {
-                  viLineCache.set(b.zh, viTxt);
-                  if (lines[b.idx]) {
-                    lines[b.idx].vi = viTxt;
-                    const el = stageEl && stageEl.querySelector(`[data-lidx="${b.idx}"] .listen-line-vi`);
-                    if (el) el.textContent = viTxt;
-                  }
-                }
+                if (viTxt) mapObj[b.zh] = viTxt;
               });
+              applyMap(mapObj);
             } catch (_) {}
           }
           if (seq === translateSeq && transStatusEl) {
@@ -41138,10 +41501,12 @@ function handleWordCompleted(item, opts = {}) {
                     isDevUser
                       ? `<span class="dev-protected-pill">⚡ Quyền DEV tối cao</span>
                          <button type="button" class="dev-btn" data-act="reset-lock" data-u="${esc(uname)}">Reset đổi tên</button>
-                         ${callerIsDev ? `<button type="button" class="dev-btn dev-btn-solid" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>` : ''}`
+                         ${callerIsDev ? `<button type="button" class="dev-btn dev-btn-solid" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
+                         <button type="button" class="dev-btn" data-act="set-coins" data-u="${esc(uname)}">Sửa Xu</button>` : ''}`
                       : `<button type="button" class="dev-btn" data-act="reset-lock" data-u="${esc(uname)}">Reset đổi tên</button>
                          <button type="button" class="dev-btn" data-act="reset-pw" data-u="${esc(uname)}">Đặt lại MK</button>
                          <button type="button" class="dev-btn" data-act="set-sc" data-u="${esc(uname)}" data-sc="${sc}">Sửa SC</button>
+                         ${callerIsDev ? `<button type="button" class="dev-btn" data-act="set-coins" data-u="${esc(uname)}">Sửa Xu</button>` : ''}
                          ${
                            isSelf || (role === 'admin' && !callerIsDev)
                              ? ''
@@ -41697,6 +42062,38 @@ function handleWordCompleted(item, opts = {}) {
               } else {
                 setFb((res && res.error) || 'Cập nhật SC thất bại.', 'err');
               }
+            } else if (act === 'set-coins') {
+              const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
+              if (!callerIsDev) {
+                setFb('Chỉ Developer (DEV) mới có quyền chỉnh Mực Xu.', 'err');
+                return;
+              }
+              const nextRaw = window.prompt(`Nhập số Mực Xu (墨币) mới cho @${u}:`, '9999');
+              if (nextRaw === null) return;
+              const nextCoins = parseInt(nextRaw, 10);
+              if (Number.isNaN(nextCoins) || nextCoins < 0) {
+                setFb('Số Mực Xu phải là số nguyên >= 0.', 'err');
+                return;
+              }
+              setFb(`Đang cập nhật Mực Xu của @${u} → ${nextCoins}…`);
+              const res = await adminRpc('moyun_admin_set_coins', { p_target_username: u, p_coins: nextCoins });
+              const me = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+              const isSelfTarget = !!(me && String(me.username || '').toLowerCase() === String(u || '').toLowerCase());
+              if (res && res.ok) {
+                if (isSelfTarget) {
+                  try {
+                    const rawSh = localStorage.getItem('moyun_shop_v1');
+                    const sh = rawSh ? JSON.parse(rawSh) : { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null } };
+                    sh.coins = nextCoins;
+                    sh.updatedAt = Date.now();
+                    localStorage.setItem('moyun_shop_v1', JSON.stringify(sh));
+                  } catch (_) {}
+                  if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
+                }
+                setFb(`Đã đặt Mực Xu của @${u} thành ${nextCoins} 墨币!`, 'ok');
+              } else {
+                setFb((res && res.error) || 'Cập nhật Mực Xu thất bại (hãy chạy SQL moyun_admin_set_coins trên Supabase).', 'err');
+              }
             } else if (act === 'delete-user') {
               const targetRow = allUsers.find((x) => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
               const callerIsDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
@@ -41718,8 +42115,12 @@ function handleWordCompleted(item, opts = {}) {
               setFb(`Đang xóa tài khoản @${u}…`);
               const res = await adminRpc('moyun_admin_delete_user', { p_target_username: u });
               if (res && res.ok) {
-                setFb(`Đã xóa vĩnh viễn @${u} khỏi hệ thống.`, 'ok');
-                loadUsers();
+                if (res.deleted_count === 0) {
+                  setFb(`Supabase báo ok nhưng 0 dòng bị xóa cho @${u} — hãy chạy lại SQL sửa RLS/ROW_COUNT.`, 'err');
+                } else {
+                  setFb(`Đã xóa vĩnh viễn @${u} khỏi hệ thống.`, 'ok');
+                }
+                await loadUsers();
                 loadLeaderboardRows();
               } else {
                 setFb((res && res.error) || 'Xóa user thất bại.', 'err');
@@ -46023,7 +46424,7 @@ function handleWordCompleted(item, opts = {}) {
 
               ctx.save();
               ctx.globalAlpha = pSeal;
-              const tagW = 166, tagH = 24;
+              const tagW = 176, tagH = 24;
               const tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
               ctx.fillStyle = '#240707';
               ctx.strokeStyle = '#fbbf24';
@@ -46042,7 +46443,7 @@ function handleWordCompleted(item, opts = {}) {
               ctx.stroke();
               ctx.shadowBlur = 0;
               ctx.fillStyle = '#fef3c7';
-              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.font = '700 12px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText('❖ 征服 HSK 3 ❖', w * 0.5, ty + tagH / 2 + 0.5);
@@ -46413,10 +46814,13 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function renderRankMoments() {
+        const sec = document.getElementById('rank-moments-section');
         const box = document.getElementById('rank-moments-list');
         const resetBtn = document.getElementById('btn-admin-reset-moments');
-        const isAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.getRole && window.MoyunAccount.getRole() === 'admin');
-        if (resetBtn) resetBtn.classList.toggle('hidden', !isAdmin);
+        const role = window.MoyunAccount && window.MoyunAccount.getRole ? window.MoyunAccount.getRole() : 'free';
+        const isStaff = role === 'admin' || role === 'dev';
+        if (sec) sec.classList.remove('hidden');
+        if (resetBtn) resetBtn.classList.toggle('hidden', !isStaff);
         if (!box) return;
         const list = getRankMoments();
         if (list.length === 0) {
@@ -46436,8 +46840,8 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       document.getElementById('btn-admin-reset-moments')?.addEventListener('click', async (e) => {
-        const isAdmin = Boolean(window.MoyunAccount && window.MoyunAccount.getRole && window.MoyunAccount.getRole() === 'admin');
-        if (!isAdmin) return;
+        const role = window.MoyunAccount && window.MoyunAccount.getRole ? window.MoyunAccount.getRole() : 'free';
+        if (role !== 'admin' && role !== 'dev') return;
         if (!confirm('Xóa toàn bộ Tủ khoảnh khắc lên rank (và đồng bộ lên Supabase nếu đang đăng nhập)?')) return;
         const btn = e.currentTarget;
         const fb = document.getElementById('rank-moments-feedback') || document.getElementById('profile-feedback');
