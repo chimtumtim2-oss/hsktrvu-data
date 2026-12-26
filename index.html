@@ -10563,6 +10563,13 @@
       border-color: rgba(196, 141, 22, 0.56);
       color: #6b4608;
     }
+    .title-pill.t-legend {
+      background: linear-gradient(135deg, #25104a 0%, #581c87 52%, #a16207 100%);
+      border-color: #fde047;
+      color: #fffbeb;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.42), 0 0 8px rgba(253, 224, 71, 0.36);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
     .title-pill.t-sc {
       background: linear-gradient(135deg, rgba(235, 246, 255, 0.96), rgba(208, 232, 250, 0.92));
       border-color: rgba(43, 79, 118, 0.48);
@@ -16195,51 +16202,93 @@
       --glare-col: rgba(255, 250, 220, 0.38);
       --edge-col: rgba(255, 246, 200, 0.98);
     }
+    .profile-score-card[data-pframe="legend"] {
+      background:
+        radial-gradient(circle at 50% 6%, rgba(253, 224, 71, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 16% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 84% 78%, rgba(168, 85, 247, 0.28) 0%, transparent 54%),
+        linear-gradient(155deg, #0d051c 0%, #1d0c3d 48%, #070312 100%) !important;
+      border: 2px solid #fde047 !important;
+      padding-bottom: 38px !important;
+      box-shadow:
+        0 0 0 1.5px rgba(192, 132, 252, 0.62),
+        0 18px 48px rgba(12, 4, 28, 0.88),
+        0 0 28px rgba(250, 204, 21, 0.34),
+        inset 0 0 34px rgba(168, 85, 247, 0.16) !important;
+      --glare-col: rgba(255, 248, 205, 0.48);
+      --edge-col: rgba(253, 224, 71, 0.98);
+    }
 
     .profile-score-card[data-pframe="vanguard"] .modal-title,
     .profile-score-card[data-pframe="sovereign"] .modal-title,
     .profile-score-card[data-pframe="zenith"] .modal-title,
+    .profile-score-card[data-pframe="legend"] .modal-title,
     .profile-score-card[data-pframe="vanguard"] .popout-player-name,
     .profile-score-card[data-pframe="sovereign"] .popout-player-name,
     .profile-score-card[data-pframe="zenith"] .popout-player-name,
+    .profile-score-card[data-pframe="legend"] .popout-player-name,
     .profile-score-card[data-pframe="vanguard"] .profile-score-label,
     .profile-score-card[data-pframe="sovereign"] .profile-score-label,
     .profile-score-card[data-pframe="zenith"] .profile-score-label,
+    .profile-score-card[data-pframe="legend"] .profile-score-label,
     .profile-score-card[data-pframe="vanguard"] .profile-rr-head,
     .profile-score-card[data-pframe="sovereign"] .profile-rr-head,
     .profile-score-card[data-pframe="zenith"] .profile-rr-head,
+    .profile-score-card[data-pframe="legend"] .profile-rr-head,
     .profile-score-card[data-pframe="vanguard"] .profile-rank-next,
     .profile-score-card[data-pframe="sovereign"] .profile-rank-next,
     .profile-score-card[data-pframe="zenith"] .profile-rank-next,
+    .profile-score-card[data-pframe="legend"] .profile-rank-next,
     .profile-score-card[data-pframe="vanguard"] .popout-stats-row,
     .profile-score-card[data-pframe="sovereign"] .popout-stats-row,
-    .profile-score-card[data-pframe="zenith"] .popout-stats-row {
+    .profile-score-card[data-pframe="zenith"] .popout-stats-row,
+    .profile-score-card[data-pframe="legend"] .popout-stats-row {
       color: #fff8ea;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88), 0 2px 10px rgba(0, 0, 0, 0.6);
     }
     .profile-score-card[data-pframe="vanguard"] .profile-score-val { color: #ffd479; text-shadow: 0 1px 4px rgba(0,0,0,0.85); }
     .profile-score-card[data-pframe="sovereign"] .profile-score-val { color: #ffe082; text-shadow: 0 1px 4px rgba(0,0,0,0.85); }
     .profile-score-card[data-pframe="zenith"] .profile-score-val { color: #ffffff; text-shadow: 0 1px 6px rgba(247,215,116,0.65); }
+    .profile-score-card[data-pframe="legend"] .profile-score-val { color: #fef08a; text-shadow: 0 1px 10px rgba(250,204,21,0.75), 0 0 18px rgba(168,85,247,0.65); }
     .profile-score-card[data-pframe="vanguard"] .profile-recent-box,
     .profile-score-card[data-pframe="sovereign"] .profile-recent-box,
     .profile-score-card[data-pframe="zenith"] .profile-recent-box,
+    .profile-score-card[data-pframe="legend"] .profile-recent-box,
     .profile-score-card[data-pframe="vanguard"] .profile-favsong-box,
     .profile-score-card[data-pframe="sovereign"] .profile-favsong-box,
-    .profile-score-card[data-pframe="zenith"] .profile-favsong-box {
-      background: rgba(12, 10, 14, 0.74);
-      border-color: rgba(255, 240, 210, 0.24);
+    .profile-score-card[data-pframe="zenith"] .profile-favsong-box,
+    .profile-score-card[data-pframe="legend"] .profile-favsong-box {
+      background: rgba(14, 8, 26, 0.78);
+      border-color: rgba(253, 224, 71, 0.28);
       color: #f8f4ec;
     }
     .profile-score-card[data-pframe="vanguard"] .profile-favsong-box .lrc-track,
     .profile-score-card[data-pframe="sovereign"] .profile-favsong-box .lrc-track,
-    .profile-score-card[data-pframe="zenith"] .profile-favsong-box .lrc-track { color: #ffffff; }
+    .profile-score-card[data-pframe="zenith"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="legend"] .profile-favsong-box .lrc-track { color: #ffffff; }
     .profile-score-card[data-pframe="vanguard"] .profile-favsong-box .lrc-artist,
     .profile-score-card[data-pframe="sovereign"] .profile-favsong-box .lrc-artist,
-    .profile-score-card[data-pframe="zenith"] .profile-favsong-box .lrc-artist { color: rgba(255,245,225,0.74); }
+    .profile-score-card[data-pframe="zenith"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="legend"] .profile-favsong-box .lrc-artist { color: rgba(255,245,225,0.78); }
     .profile-score-card[data-pframe="vanguard"] .modal-close-x,
     .profile-score-card[data-pframe="sovereign"] .modal-close-x,
-    .profile-score-card[data-pframe="zenith"] .modal-close-x {
-      background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.26); color: #fffaf0;
+    .profile-score-card[data-pframe="zenith"] .modal-close-x,
+    .profile-score-card[data-pframe="legend"] .modal-close-x {
+      background: rgba(255,255,255,0.14); border-color: rgba(253,224,71,0.34); color: #fffaf0;
+    }
+    .profile-score-card[data-pframe="legend"] .popout-peak-row,
+    .profile-score-card[data-pframe="legend"] .popout-cabinet-btn {
+      background: rgba(20, 10, 38, 0.74);
+      border-color: rgba(253, 224, 71, 0.42);
+      color: #fef3c7;
+    }
+    .profile-score-card[data-pframe="legend"] .popout-cabinet-drawer {
+      background: rgba(14, 8, 28, 0.86);
+      border-color: rgba(192, 132, 252, 0.36);
+    }
+    .profile-score-card[data-pframe="legend"] .popout-peak-item {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fef3c7;
     }
 
     .hero-utility-group .hsklab-pill-btn {
@@ -17225,6 +17274,7 @@
     #profile-modal .profile-score-card[data-pframe="pro"] {
       box-shadow: 0 6px 18px rgba(42, 30, 10, 0.20), 0 0 12px rgba(212, 155, 36, 0.20), inset 0 0 0 1px rgba(243, 210, 116, 0.26) !important;
     }
+    #profile-modal .profile-score-card[data-pframe="legend"],
     #profile-modal .profile-score-card[data-pframe="zenith"],
     #profile-modal .profile-score-card[data-pframe="sovereign"],
     #profile-modal .profile-score-card[data-pframe="vanguard"] {
@@ -17531,6 +17581,165 @@
       filter: drop-shadow(0 0 34px rgba(255, 252, 232, 0.96)) drop-shadow(0 0 18px rgba(247, 215, 116, 0.92));
     }
 
+    /* ============================================================
+       V145: LEGEND (传奇 / SERVER HIGHEST · 80,000 SC) MULTI-PART ASSEMBLY RANK-UP (~9.0s)
+       Zero cluttered concentric circles — 6 physical emblem pieces fly in & fuse into Legend crest
+    ============================================================ */
+    .rankup-overlay[data-ru-family="legend"] {
+      background:
+        radial-gradient(circle at 50% 42%, #211042 0%, #0e0620 52%, #04010a 100%);
+      --ru-color: #FFE999;
+    }
+    /* Strip all busy circles, squares, slashes & flares for Legend so assembly is crystal-clear */
+    .rankup-overlay.is-legend .rankup-ring,
+    .rankup-overlay.is-legend .rankup-ring-outer,
+    .rankup-overlay.is-legend .rankup-diamond-core,
+    .rankup-overlay.is-legend .rankup-twin-crystal,
+    .rankup-overlay.is-legend .rankup-slash,
+    .rankup-overlay.is-legend .rankup-star-flare {
+      display: none !important;
+      animation: none !important;
+    }
+    .rankup-overlay.is-legend .rankup-icon-stack {
+      width: 184px;
+      height: 184px;
+      overflow: visible;
+    }
+    .rankup-overlay.is-legend .rankup-icon-stack .val-rank-ico-xl {
+      width: 164px;
+      height: 164px;
+      overflow: visible;
+    }
+    /* Smooth cinematic camera zoom choreography: pull back -> punch in on core fuse -> hover */
+    @keyframes ruLegendCamClean {
+      0%   { transform: scale(0.84) translate3d(0, 8px, 0); }
+      28%  { transform: scale(0.92) translate3d(0, 0, 0); }
+      35%  { transform: scale(1.16) translate3d(0, -6px, 0); }
+      44%  { transform: scale(0.98) translate3d(0, 2px, 0); }
+      58%  { transform: scale(1.04) translate3d(0, -3px, 0); }
+      100% { transform: scale(1.0) translate3d(0, 0, 0); }
+    }
+    @keyframes ruLegendEmblemFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.75)) drop-shadow(0 0 44px rgba(147, 51, 234, 0.58));
+      }
+      50% {
+        transform: translate3d(0, -8px, 0) scale(1.04);
+        filter: drop-shadow(0 0 36px rgba(255, 248, 200, 0.95)) drop-shadow(0 0 58px rgba(168, 85, 247, 0.72));
+      }
+    }
+    @keyframes ruLegendCutinVeil {
+      0%   { opacity: 0.96; }
+      35%  { opacity: 0.62; }
+      100% { opacity: 0; }
+    }
+    @keyframes ruLegendBanner {
+      0%   { opacity: 0; transform: translate3d(-50%, -20px, 0) scale(1.12); letter-spacing: 0.30em; }
+      16%  { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); letter-spacing: 0.22em; }
+      82%  { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); letter-spacing: 0.24em; }
+      100% { opacity: 0; transform: translate3d(-50%, -10px, 0) scale(0.96); }
+    }
+    @keyframes ruLegendTitleReveal {
+      0%   { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.88); }
+      65%  { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.04); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* 6-Piece Physical Emblem Assembly Keyframes (fly in from 6 trajectories & lock into Legend Logo) */
+    .lg-part {
+      transform-box: view-box;
+      transform-origin: 32px 32px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    @keyframes lgFlyShield {
+      0%   { opacity: 0; transform: scale(0.16) rotate(-28deg); }
+      68%  { opacity: 1; transform: scale(1.08) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes lgFlyWingL {
+      0%   { opacity: 0; transform: translate3d(-115px, 24px, 0) rotate(-38deg) scale(1.35); }
+      72%  { opacity: 1; transform: translate3d(4px, -2px, 0) rotate(4deg) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes lgFlyWingR {
+      0%   { opacity: 0; transform: translate3d(115px, 24px, 0) rotate(38deg) scale(1.35); }
+      72%  { opacity: 1; transform: translate3d(-4px, -2px, 0) rotate(-4deg) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes lgFlyCrown {
+      0%   { opacity: 0; transform: translate3d(0, -110px, 0) scale(1.42); }
+      72%  { opacity: 1; transform: translate3d(0, 4px, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes lgFlyGemFrame {
+      0%   { opacity: 0; transform: translate3d(0, 105px, 0) rotate(90deg) scale(0.45); }
+      74%  { opacity: 1; transform: translate3d(0, -3px, 0) rotate(-4deg) scale(1.06); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes lgFlyCore {
+      0%   { opacity: 0; transform: scale(3.4) rotate(-45deg); }
+      65%  { opacity: 1; transform: scale(0.86) rotate(6deg); }
+      85%  { opacity: 1; transform: scale(1.12) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes lgFusionFlash {
+      0%   { opacity: 0; transform: scale(0.4); }
+      35%  { opacity: 0.95; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+
+    .rankup-overlay.is-legend.open .rankup-cutin-veil {
+      animation: ruLegendCutinVeil 2800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rankup-overlay.is-legend.open .rankup-cutin-banner {
+      border-top-color: #fde047;
+      border-bottom-color: #c084fc;
+      background: linear-gradient(90deg, transparent 0%, rgba(28, 12, 54, 0.86) 18%, rgba(44, 18, 76, 0.9) 50%, rgba(28, 12, 54, 0.86) 82%, transparent 100%);
+      color: #fff6c2;
+      animation: ruLegendBanner 3600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+    }
+    .rankup-overlay.is-legend.open .rankup-stage {
+      animation: ruLegendCamClean 8800ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+      will-change: transform;
+    }
+    .rankup-overlay.is-legend.open .rankup-sweep {
+      width: 52%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.78) 50%, rgba(253, 224, 71, 0.55) 60%, transparent 100%);
+      animation: ruLightSweep 1150ms cubic-bezier(0.16, 1, 0.3, 1) 2900ms 1 forwards;
+    }
+    .rankup-overlay.is-legend.open .rankup-new-icon {
+      opacity: 1;
+      transform: none;
+      animation: ruLegendEmblemFloat 2600ms ease-in-out 3350ms infinite;
+    }
+    .rankup-overlay.is-legend.open .lg-part-shield   { animation: lgFlyShield   680ms cubic-bezier(0.16, 1, 0.3, 1) 1150ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-wing-l   { animation: lgFlyWingL    680ms cubic-bezier(0.16, 1, 0.3, 1) 1580ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-wing-r   { animation: lgFlyWingR    680ms cubic-bezier(0.16, 1, 0.3, 1) 1580ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-crown    { animation: lgFlyCrown    640ms cubic-bezier(0.16, 1, 0.3, 1) 2080ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-gemframe { animation: lgFlyGemFrame 620ms cubic-bezier(0.16, 1, 0.3, 1) 2480ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-core     { animation: lgFlyCore     560ms cubic-bezier(0.16, 1, 0.3, 1) 2880ms forwards; }
+    .rankup-overlay.is-legend.open .lg-part-flash    { animation: lgFusionFlash 720ms cubic-bezier(0.16, 1, 0.3, 1) 2940ms forwards; }
+
+    .rankup-overlay.is-legend.open .rankup-kicker {
+      color: #fde68a;
+      letter-spacing: 0.30em;
+      text-shadow: 0 0 16px rgba(250, 204, 21, 0.72);
+      animation: ruTextExpand 820ms cubic-bezier(0.22, 1, 0.36, 1) 3380ms forwards;
+    }
+    .rankup-overlay.is-legend.open .rankup-tier-title {
+      font-size: clamp(2.35rem, 8vw, 3.55rem);
+      color: #fff8dc;
+      text-shadow: 0 2px 24px rgba(250, 204, 21, 0.85), 0 0 34px rgba(168, 85, 247, 0.72), 0 0 4px #ffffff;
+      animation:
+        ruLegendTitleReveal 920ms cubic-bezier(0.16, 1, 0.3, 1) 3560ms forwards,
+        ruRadiantTitleGlow 2200ms ease-in-out 4500ms infinite;
+    }
+    .rankup-overlay.is-legend.open .rankup-sub-hint {
+      color: #e9d5ff;
+      animation: ruHintIn 680ms cubic-bezier(0.16, 1, 0.3, 1) 4100ms forwards;
+    }
 
     /* V74: PROGRESSIVE RAPID BLACKOUT STROBE RIGHT BEFORE DEV INK-SHOCKWAVE BLAST */
     .dev-login-intro::after {
@@ -29992,6 +30201,7 @@
           { tier: 37, minSc: 61500, zh: '巅峰一', en: 'APEX 1', short: 'AP1', color: '#2b2a33', bgCenter: '#F4F4F7', bgEdge: '#DFDEE6', ruColor: '#17161C' },
           { tier: 38, minSc: 65500, zh: '巅峰二', en: 'APEX 2', short: 'AP2', color: '#1f1e26', bgCenter: '#F2F1F6', bgEdge: '#D7D5E2', ruColor: '#121117' },
           { tier: 39, minSc: 70000, zh: '巅峰三', en: 'APEX 3', short: 'AP3', color: '#14131a', bgCenter: '#FFFDF4', bgEdge: '#E8DFC5', ruColor: '#0E0D12' },
+          { tier: 40, minSc: 80000, zh: '传奇', en: 'LEGEND', short: 'LGD', color: '#d99b18', bgCenter: '#1E1038', bgEdge: '#06030D', ruColor: '#FFE999' },
         ];
 
         let iconMap = {}; // tier -> { small, large }
@@ -30030,7 +30240,7 @@
             pct = Math.min(100, Math.round((rr / rrMax) * 100));
           } else {
             rr = sc;
-            rrMax = 70000;
+            rrMax = 80000;
             pct = 100;
           }
           const icons = iconMap[String(info.tier)] || {};
@@ -30069,11 +30279,13 @@
           const sub = ((t - 28) % 3) + 1;
           const uid = `rk${t}_${size}`;
           let body = '';
-          const pips = sub === 1
-            ? `<polygon points="32,51 35,55 32,59 29,55" fill="#fff7d6"/>`
-            : sub === 2
-              ? `<polygon points="27,51 30,55 27,59 24,55" fill="#fff7d6"/><polygon points="37,51 40,55 37,59 34,55" fill="#fff7d6"/>`
-              : `<polygon points="23,51 26,55 23,59 20,55" fill="#fff7d6"/><polygon points="32,50 35.5,55 32,60 28.5,55" fill="#ffffff"/><polygon points="41,51 44,55 41,59 38,55" fill="#fff7d6"/>`;
+          const pips = t >= 40
+            ? ''
+            : sub === 1
+              ? `<polygon points="32,51 35,55 32,59 29,55" fill="#fff7d6"/>`
+              : sub === 2
+                ? `<polygon points="27,51 30,55 27,59 24,55" fill="#fff7d6"/><polygon points="37,51 40,55 37,59 34,55" fill="#fff7d6"/>`
+                : `<polygon points="23,51 26,55 23,59 20,55" fill="#fff7d6"/><polygon points="32,50 35.5,55 32,60 28.5,55" fill="#ffffff"/><polygon points="41,51 44,55 41,59 38,55" fill="#fff7d6"/>`;
 
           if (t <= 30) {
             body = `<defs>
@@ -30104,7 +30316,8 @@
             <polygon points="32,11 47,23 43,43 32,50 21,43 17,23" fill="url(#${uid}a)"/>
             <polygon points="32,17 40,29 32,42 24,29" fill="#ffffff" fill-opacity="0.92"/>
             <polygon points="32,21 36,29 32,37 28,29" fill="#7d26ad"/>`;
-          } else {
+          } else if (t <= 39) {
+            // APEX 1-3 (巅峰一–三): Restored original 8-point celestial obsidian-gold starburst
             body = `<defs>
               <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#f7d774"/><stop offset="100%" stop-color="#8a6210"/></linearGradient>
             </defs>
@@ -30112,6 +30325,20 @@
             <polygon points="32,9 46,24 46,40 32,55 18,40 18,24" fill="url(#${uid}a)"/>
             <polygon points="32,15 41,26 41,38 32,48 23,38 23,26" fill="#12111a"/>
             <polygon points="32,20 38,32 32,44 26,32" fill="#ffffff"/>`;
+          } else {
+            // LEGEND (传奇 · SERVER HIGHEST): Cosmic Imperial Crown & Winged Prismatic Crest
+            body = `<defs>
+              <linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffef2"/><stop offset="38%" stop-color="#fde047"/><stop offset="76%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+              <linearGradient id="${uid}v" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+              <linearGradient id="${uid}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+            </defs>
+            <polygon points="32,1 40,12 52,5 49,19 62,16 55,34 61,47 45,54 32,63 19,54 3,47 9,34 2,16 15,19 12,5 24,12" fill="#120724" stroke="url(#${uid}g)" stroke-width="2.2"/>
+            <polygon points="6,20 19,25 17,44 7,41" fill="url(#${uid}g)" fill-opacity="0.92"/>
+            <polygon points="58,20 45,25 47,44 57,41" fill="url(#${uid}g)" fill-opacity="0.92"/>
+            <polygon points="18,14 25,21 32,7 39,21 46,14 43,25 21,25" fill="url(#${uid}g)"/>
+            <polygon points="32,18 47,33 32,55 17,33" fill="url(#${uid}v)" stroke="url(#${uid}g)" stroke-width="2"/>
+            <polygon points="32,24 40,34 32,47 24,34" fill="url(#${uid}c)"/>
+            <polygon points="32,29 36,34 32,40 28,34" fill="#ffffff"/>`;
           }
           return `<svg class="val-rank-ico val-rank-ico-${size}" viewBox="0 0 64 64" aria-label="${escapeHtml(rankInfo.name)}">${body}${pips}</svg>`;
         }
@@ -30207,15 +30434,50 @@
             <polygon points="32,16 40,27 32,41 24,27" fill="#3b0714"/>
             <polygon points="32,20 36.5,27 32,36 27.5,27" fill="#fff1f2"/>`;
           } else {
-            // RADIANT (无畏战魂): 8-point celestial ivory-gold sun-star
+            // CITRINE (黄晶战魂): Distinct Faceted Amber-Gold Citrine Lotus-Prism
             body = `<defs>
-              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="42%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="${uid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#3b1806"/></linearGradient>
             </defs>
-            <polygon points="32,2 39,18 55,10 47,26 62,32 47,38 55,54 39,46 32,62 25,46 9,54 17,38 2,32 17,26 9,10 25,18" fill="#2b1c06" stroke="url(#${uid}a)" stroke-width="2.2"/>
-            <polygon points="32,10 44,24 44,40 32,54 20,40 20,24" fill="url(#${uid}a)"/>
-            <polygon points="32,17 40,32 32,47 24,32" fill="#ffffff"/>`;
+            <polygon points="32,3 54,18 50,46 32,61 14,46 10,18" fill="url(#${uid}b)" stroke="url(#${uid}a)" stroke-width="2.3"/>
+            <polygon points="32,8 49,24 41,47 23,47 15,24" fill="url(#${uid}a)" fill-opacity="0.95"/>
+            <polygon points="32,14 43,27 32,49 21,27" fill="#451a03"/>
+            <polygon points="32,18 39,28 32,42 25,28" fill="#fef3c7"/>
+            <polygon points="32,23 35.5,28 32,35 28.5,28" fill="#ffffff"/>`;
           }
           return `<svg class="val-rank-ico val-rank-ico-${size}" viewBox="0 0 64 64" aria-label="${escapeHtml(rankInfo.name)}">${body}${pips}</svg>`;
+        }
+
+        function renderLegendAssemblySvg(rankInfo) {
+          const uid = 'rk40_asm';
+          return `<svg class="val-rank-ico val-rank-ico-xl" viewBox="0 0 64 64" aria-label="${escapeHtml(rankInfo.name)}">
+            <defs>
+              <linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffef2"/><stop offset="38%" stop-color="#fde047"/><stop offset="76%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+              <linearGradient id="${uid}v" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="48%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+              <linearGradient id="${uid}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+              <radialGradient id="${uid}fl" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="45%" stop-color="#fde047" stop-opacity="0.7"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g class="lg-part lg-part-shield">
+              <polygon points="32,1 40,12 52,5 49,19 62,16 55,34 61,47 45,54 32,63 19,54 3,47 9,34 2,16 15,19 12,5 24,12" fill="#120724" stroke="url(#${uid}g)" stroke-width="2.2"/>
+            </g>
+            <g class="lg-part lg-part-wing-l">
+              <polygon points="6,20 19,25 17,44 7,41" fill="url(#${uid}g)" fill-opacity="0.94"/>
+            </g>
+            <g class="lg-part lg-part-wing-r">
+              <polygon points="58,20 45,25 47,44 57,41" fill="url(#${uid}g)" fill-opacity="0.94"/>
+            </g>
+            <g class="lg-part lg-part-crown">
+              <polygon points="18,14 25,21 32,7 39,21 46,14 43,25 21,25" fill="url(#${uid}g)"/>
+            </g>
+            <g class="lg-part lg-part-gemframe">
+              <polygon points="32,18 47,33 32,55 17,33" fill="url(#${uid}v)" stroke="url(#${uid}g)" stroke-width="2"/>
+            </g>
+            <g class="lg-part lg-part-core">
+              <polygon points="32,24 40,34 32,47 24,34" fill="url(#${uid}c)"/>
+              <polygon points="32,29 36,34 32,40 28,34" fill="#ffffff"/>
+            </g>
+            <circle class="lg-part lg-part-flash" cx="32" cy="32" r="28" fill="url(#${uid}fl)"/>
+          </svg>`;
         }
 
         function renderIconHtml(rankInfo, size = 'sm') {
@@ -30335,7 +30597,8 @@
             if (tier <= 30) return 'radiant_ember';
             if (tier <= 33) return 'vanguard';
             if (tier <= 36) return 'sovereign';
-            return 'zenith';
+            if (tier <= 39) return 'zenith';
+            return 'legend';
           }
 
           function resize() {
@@ -30352,8 +30615,10 @@
           function seed() {
             particles = [];
             ribbons = [];
-            const highTier = ['radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith'].includes(family);
-            const count = isMob ? (highTier ? 28 : 18) : (highTier ? 52 : 34);
+            const highTier = ['radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend'].includes(family);
+            const count = family === 'legend'
+              ? (isMob ? 42 : 84)
+              : (isMob ? (highTier ? 28 : 18) : (highTier ? 52 : 34));
             for (let i = 0; i < count; i++) {
               particles.push({
                 x: Math.random() * w,
@@ -30780,7 +31045,7 @@
                 drawStar4(p.x, p.y, p.r * 1.5, idx % 2 === 0 ? `rgba(255,230,138,${p.alpha.toFixed(3)})` : `rgba(226,156,255,${p.alpha.toFixed(3)})`);
               });
 
-            } else {
+            } else if (family === 'zenith') {
               // 13. APEX (巅峰一–三): Pinnacle obsidian-platinum eclipse, 24 razor god-rays,
               //     twin shockwaves, celestial starlight ribbon & sharp platinum starbursts
               const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.74);
@@ -30835,6 +31100,79 @@
                 if (p.y < -14) { p.y = h + 14; p.x = Math.random() * w; }
                 const tw = 0.65 + 0.35 * Math.sin(t * 5 + p.phase);
                 drawStar4(p.x, p.y, p.r * 1.75 * tw, idx % 2 === 0 ? `rgba(255,255,255,${p.alpha.toFixed(3)})` : `rgba(247,215,116,${p.alpha.toFixed(3)})`);
+              });
+            } else {
+              // 14. LEGEND (传奇 · SERVER HIGHEST): Clean Cosmic Assembly Canvas (ZERO cluttered circles/squares)
+              //     Phase 1 (0..2.9s): Fine golden/violet energy shards converging cleanly into the center
+              //     Phase 2 (2.9..3.9s): Single crisp golden-white fusion flash + outward radial spark burst
+              //     Phase 3 (3.0..9.2s): Soft royal nebula glow behind emblem + tranquil rising golden stardust
+              const breath = 0.94 + 0.06 * Math.sin(t * 2.1);
+              const auraR = minDim * (t < 2.9 ? 0.34 + (t / 2.9) * 0.22 : 0.56 * breath);
+              const g = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, auraR);
+              g.addColorStop(0, t >= 2.9 ? 'rgba(255,250,224,0.52)' : 'rgba(253,224,71,0.28)');
+              g.addColorStop(0.38, 'rgba(147,51,234,0.24)');
+              g.addColorStop(1, 'rgba(6,3,13,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cx, cy, auraR, 0, Math.PI * 2); ctx.fill();
+
+              // Phase 1: Clean converging energy shards streaming into center as 6 logo pieces fly in
+              if (t < 2.95) {
+                const gatherP = Math.min(1, t / 2.9);
+                ctx.save();
+                ctx.translate(cx, cy);
+                particles.forEach((p, idx) => {
+                  const prog = ((t * 0.95 + (idx / particles.length)) % 1);
+                  const rFar = minDim * (0.68 - prog * 0.62);
+                  const rNear = Math.max(6, rFar - minDim * 0.09);
+                  const ang = p.ang + t * 0.25;
+                  const al = Math.sin(prog * Math.PI) * 0.72 * (1 - gatherP * 0.15);
+                  ctx.strokeStyle = idx % 3 === 0
+                    ? `rgba(255,252,232,${al.toFixed(3)})`
+                    : idx % 2 === 0
+                      ? `rgba(253,224,71,${al.toFixed(3)})`
+                      : `rgba(192,132,252,${al.toFixed(3)})`;
+                  ctx.lineWidth = idx % 4 === 0 ? 2.2 : 1.3;
+                  ctx.beginPath();
+                  ctx.moveTo(Math.cos(ang) * rFar, Math.sin(ang) * rFar);
+                  ctx.lineTo(Math.cos(ang) * rNear, Math.sin(ang) * rNear);
+                  ctx.stroke();
+                });
+                ctx.restore();
+              }
+
+              // Phase 2: Single crisp core-lock flash + clean radial spark burst right when core slams in (t ~ 2.92s)
+              if (t >= 2.90 && t < 4.15) {
+                const bt = (t - 2.90) / 1.25;
+                if (bt < 0.55) {
+                  const fl = Math.pow(1 - bt / 0.55, 2);
+                  ctx.fillStyle = `rgba(255,250,224,${(fl * 0.58).toFixed(3)})`;
+                  ctx.fillRect(0, 0, w, h);
+                }
+                const ease = 1 - Math.pow(1 - bt, 3);
+                const fade = Math.max(0, 1 - bt);
+                ctx.save();
+                ctx.translate(cx, cy);
+                particles.forEach((p, idx) => {
+                  const dist = ease * (minDim * (0.28 + (idx % 5) * 0.11));
+                  const sx = Math.cos(p.ang) * dist;
+                  const sy = Math.sin(p.ang) * dist;
+                  const sz = (1.6 + (idx % 3) * 1.1) * (0.4 + 0.6 * fade);
+                  const col = idx % 3 === 0 ? '255,255,255' : idx % 2 === 0 ? '253,224,71' : '216,180,254';
+                  drawStar4(sx, sy, sz * 1.6, `rgba(${col},${(fade * 0.92).toFixed(3)})`);
+                });
+                ctx.restore();
+              }
+
+              // Phase 3: Clean ambient cosmic starfield & gentle upward golden dust (uncluttered showcase)
+              const starPalette = ['255,255,255', '253,224,71', '216,180,254'];
+              particles.forEach((p, idx) => {
+                p.y -= t >= 2.9 ? (0.85 + (idx % 3) * 0.3) : 0.3;
+                p.x += Math.sin(t * 1.4 + p.phase) * 0.45;
+                if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+                const tw = 0.45 + 0.55 * Math.sin(t * 3.4 + p.phase);
+                const col = starPalette[idx % starPalette.length];
+                const baseA = t >= 2.9 ? p.alpha * 0.85 : p.alpha * 0.42;
+                drawStar4(p.x, p.y, p.r * 1.15 * tw, `rgba(${col},${baseA.toFixed(3)})`);
               });
             }
 
@@ -30910,18 +31248,29 @@
             dom.rankupOldIcon.innerHTML = oldRank ? renderIconHtml(oldRank, 'xl') : '';
           }
           if (dom.rankupNewIcon) {
-            dom.rankupNewIcon.innerHTML = renderIconHtml(newRank, 'xl');
+            dom.rankupNewIcon.innerHTML = (Number(newRank.tier) || 0) >= 40
+              ? renderLegendAssemblySvg(newRank)
+              : renderIconHtml(newRank, 'xl');
           }
           if (dom.rankupTierTitle) {
             dom.rankupTierTitle.innerHTML = renderNameHtml(newRank);
           }
-          const cutinBanner = document.getElementById('rankup-cutin-banner');
-          if (cutinBanner) {
-            cutinBanner.textContent = `恭喜 · ${newRank.zh || newRank.en || ''} · 晋级`;
-          }
           const tNum = Number(newRank.tier) || 0;
           const isRad = tNum === 27;
-          const isPostRad = tNum >= 28;
+          const isLegend = tNum >= 40;
+          const isPostRad = tNum >= 28 && !isLegend;
+          const cutinBanner = document.getElementById('rankup-cutin-banner');
+          if (cutinBanner) {
+            cutinBanner.textContent = isLegend
+              ? '至高传奇 · SERVER HIGHEST · LEGEND'
+              : `恭喜 · ${newRank.zh || newRank.en || ''} · 晋级`;
+          }
+          const kickerEl = dom.rankupOverlay && dom.rankupOverlay.querySelector('.rankup-kicker');
+          if (kickerEl) {
+            kickerEl.textContent = isLegend
+              ? '✦ CHÍ TÔN TOÀN SERVER · SERVER HIGHEST ✦'
+              : '段位晋升 · RANK UP';
+          }
           const ruFam =
             tNum <= 5 ? 'iron' :
             tNum <= 8 ? 'bronze' :
@@ -30934,9 +31283,11 @@
             tNum === 27 ? 'radiant' :
             tNum <= 30 ? 'radiant_ember' :
             tNum <= 33 ? 'vanguard' :
-            tNum <= 36 ? 'sovereign' : 'zenith';
+            tNum <= 36 ? 'sovereign' :
+            tNum <= 39 ? 'zenith' : 'legend';
           dom.rankupOverlay.classList.toggle('is-radiant', isRad);
           dom.rankupOverlay.classList.toggle('is-post-radiant', isPostRad);
+          dom.rankupOverlay.classList.toggle('is-legend', isLegend);
           if (ruFam) dom.rankupOverlay.setAttribute('data-ru-family', ruFam);
           else dom.rankupOverlay.removeAttribute('data-ru-family');
           document.documentElement.classList.add('intro-fullscreen-lock');
@@ -30950,10 +31301,10 @@
             SoundFX.playRankUp();
           }
 
-          // Normal ranks: 5.4s smooth 3-phase showcase; Radiant & Post-Radiant: 6.8s
+          // Normal ranks: 5.4s; Radiant & Post-Radiant: 6.8s; LEGEND (Server Highest): 9.6s
           autoCloseTimer = setTimeout(() => {
             dismissRankUp();
-          }, (isRad || isPostRad) ? 6800 : 5400);
+          }, isLegend ? 9600 : (isRad || isPostRad) ? 6800 : 5400);
         }
 
         function init() {
@@ -36071,17 +36422,26 @@
       }
 
       const stageCreditCounts = Object.create(null);
-function awardStagePracticeCredits(word, stageNum) {
-  if (!word) return 0;
-  if (getWordPracticeCount(word) > 0 && isReviewScBlocked()) {
+function awardStagePracticeCredits(word, stageNum, opts = {}) {
+  const isRad = Boolean(opts && opts.isRadical);
+  const radId = isRad && opts.radicalId ? String(opts.radicalId) : '';
+  const unitKey = isRad ? (radId || word) : word;
+  if (!unitKey) return 0;
+  const prevPracticedCount = isRad
+    ? (typeof RadicalsEngine !== 'undefined' && RadicalsEngine.getCount && radId ? RadicalsEngine.getCount(radId) : 0)
+    : getWordPracticeCount(word);
+  if (prevPracticedCount > 0 && isReviewScBlocked()) {
     notifyReviewScBlockedOnce();
     return 0;
   }
-  const key = `${stageNum}:${word}`;
-  const prev = stageCreditCounts[key] || 0;
-  const next = prev + 1;
-  stageCreditCounts[key] = next;
-  const delta = next === 1 ? 5 : next === 2 ? 1 : 0;
+  const key = `${isRad ? 'rad:' : ''}${stageNum}:${unitKey}`;
+  const prevSession = stageCreditCounts[key] || 0;
+  const nextSession = prevSession + 1;
+  stageCreditCounts[key] = nextSession;
+  // Already practiced words/radicals only earn +1 SC once per stage (never +5 SC)
+  const delta = prevPracticedCount > 0
+    ? (nextSession === 1 ? 1 : 0)
+    : (nextSession === 1 ? 5 : nextSession === 2 ? 1 : 0);
   if (delta > 0 && typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
     UserProfile.awardCredits(delta);
   }
@@ -36132,9 +36492,10 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         if (state.stage === 1 || state.stage === 2) {
-          if (!isRadicalsMode) {
-            awardStagePracticeCredits(item.word, state.stage);
-          }
+          awardStagePracticeCredits(item.word, state.stage, {
+            isRadical: isRadicalsMode,
+            radicalId: item.radicalMeta && item.radicalMeta.id,
+          });
         }
 
         if (state.stage === 3) {
@@ -43211,6 +43572,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'vanguard', name: '赤龙盘御', kind: 'rank', minSc: 13500, reqLabel: '先锋一 (13500 SC)', dot: '#b81d25', ink: '#8f1118', inkSoft: 'rgba(217,35,46,0.42)', accent: '#ff4238', petal: '#ffd67a', style: 'vanguard' },
         { id: 'sovereign', name: '紫金双龙', kind: 'rank', minSc: 36500, reqLabel: '圣皇一 (36500 SC)', dot: '#7d26ad', ink: '#5e1785', inkSoft: 'rgba(168,67,214,0.40)', accent: '#e08aff', petal: '#ffe082', style: 'sovereign' },
         { id: 'zenith', name: '极境神龙', kind: 'rank', minSc: 61500, reqLabel: '巅峰一 (61500 SC)', dot: '#14131a', ink: '#d4a336', inkSoft: 'rgba(247,215,116,0.38)', accent: '#fff4c2', petal: '#ffffff', style: 'zenith' },
+        { id: 'legend', name: '传奇至尊', kind: 'rank', minSc: 80000, reqLabel: '传奇 (80000 SC)', dot: '#d99b18', ink: '#fde047', inkSoft: 'rgba(192,132,252,0.42)', accent: '#fff4c2', petal: '#e9d5ff', style: 'legend' },
       ];
 
       const FRAME_MAP = Object.create(null);
@@ -43693,6 +44055,8 @@ function handleWordCompleted(item, opts = {}) {
           } else if (style === 'zenith') {
             growTree(rng, -8, 24, 0.30, minDim * 0.33, 5.2, 0, 2, 0.03, 'peonyGold', 1.28);
             growTree(rng, w + 8, h - 24, Math.PI + 0.30, minDim * 0.33, 5.2, 0, 2, 0.12, 'peonyPro', 1.25);
+          } else if (style === 'legend') {
+            // LEGEND frame: bespoke cosmic-imperial inner art (no generic peony trees)
           } else if (style === 'pro') {
             // PRO frame: clean gold-obsidian without growing tree branches
           } else if (style === 'admin') {
@@ -44152,6 +44516,66 @@ function handleWordCompleted(item, opts = {}) {
               ctx.fill();
             });
             ctx.restore();
+          } else if (def.style === 'legend') {
+            // LEGEND INNER (传奇至尊 · 80,000 SC): Royal Cosmic Silk Slash + Giant '传/奇' Gold Watermark + Prismatic Starfield
+            ctx.save();
+            // Twin sweeping celestial gold-amethyst brush arcs
+            const arc1 = ctx.createLinearGradient(0, h * 0.86, w, h * 0.12);
+            arc1.addColorStop(0, 'rgba(147, 51, 234, 0.04)');
+            arc1.addColorStop(0.32, 'rgba(192, 132, 252, 0.22)');
+            arc1.addColorStop(0.62, 'rgba(253, 224, 71, 0.24)');
+            arc1.addColorStop(1, 'rgba(56, 189, 248, 0.05)');
+            ctx.strokeStyle = arc1;
+            ctx.lineWidth = 26;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.03, h * 0.86);
+            ctx.bezierCurveTo(w * 0.30, h * 0.56, w * 0.68, h * 0.42, w * 0.97, h * 0.12);
+            ctx.stroke();
+
+            const arc2 = ctx.createLinearGradient(w, h * 0.82, 0, h * 0.18);
+            arc2.addColorStop(0, 'rgba(56, 189, 248, 0.03)');
+            arc2.addColorStop(0.45, 'rgba(253, 224, 71, 0.14)');
+            arc2.addColorStop(1, 'rgba(168, 85, 247, 0.04)');
+            ctx.strokeStyle = arc2;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.96, h * 0.78);
+            ctx.bezierCurveTo(w * 0.62, h * 0.60, w * 0.36, h * 0.34, w * 0.04, h * 0.18);
+            ctx.stroke();
+
+            // Subtle imperial calligraphy watermark '传' & '奇'
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.085)';
+            ctx.font = '400 92px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('传', w * 0.23, h * 0.28);
+            ctx.fillText('奇', w * 0.77, h * 0.72);
+
+            // Drifting prismatic 4-point celestial sparkles (gold, white, amethyst, cyan)
+            const lgCols = ['#fef08a', '#ffffff', '#d8b4fe', '#7dd3fc'];
+            const starCnt = isLdm ? 8 : 24;
+            for (let i = 0; i < starCnt; i++) {
+              const gx = ((i * 59.7 + 7) % 90 + 5) * 0.01 * w + (isLdm ? 0 : Math.sin(t * 1.1 + i) * 4);
+              const baseGy = ((i * 41.3 + 9) % 88 + 6) * 0.01 * h;
+              const gy = isLdm ? baseGy : (baseGy - t * (7 + (i % 4) * 2.8) + h * 4) % h;
+              const tw = isLdm ? 0.6 : 0.28 + 0.68 * Math.abs(Math.sin(t * 1.9 + i * 1.3));
+              const sr = 2.4 + (i % 3) * 1.5;
+              ctx.globalAlpha = tw;
+              ctx.fillStyle = lgCols[i % lgCols.length];
+              ctx.beginPath();
+              ctx.moveTo(gx, gy - sr);
+              ctx.lineTo(gx + sr * 0.28, gy - sr * 0.28);
+              ctx.lineTo(gx + sr, gy);
+              ctx.lineTo(gx + sr * 0.28, gy + sr * 0.28);
+              ctx.lineTo(gx, gy + sr);
+              ctx.lineTo(gx - sr * 0.28, gy + sr * 0.28);
+              ctx.lineTo(gx - sr, gy);
+              ctx.lineTo(gx - sr * 0.28, gy - sr * 0.28);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
           } else if (def.style === 'hsk3_calli') {
             // HSK 3 INNER: Black Xuan Gold-Leaf Paper (黑宣洒金) + Diagonal Wild-Cursive Slash + Rising Gold Embers
             ctx.save();
@@ -44400,7 +44824,7 @@ function handleWordCompleted(item, opts = {}) {
           }
 
           // Smooth Tapered Chasing Perimeter LED Beams for VIP & Post-Radiant frames
-          if (!isLdm && ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith'].includes(def.style)) {
+          if (!isLdm && ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend'].includes(def.style)) {
             const pad = 4;
             const topL = Math.max(10, w - pad * 2);
             const rightL = Math.max(10, h - pad * 2);
@@ -44755,8 +45179,8 @@ function handleWordCompleted(item, opts = {}) {
         function start(frameId) {
           stop();
           activeFrame = FRAME_MAP[frameId] ? frameId : 'iron';
-          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
-          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
+          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
+          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
           if (cardEl) {
             cardEl.setAttribute('data-pframe', activeFrame);
             cardEl.classList.toggle('is-elite-3d', isElite);
@@ -45629,6 +46053,252 @@ function handleWordCompleted(item, opts = {}) {
               ctx.restore();
             }
             ctx.restore();
+          }
+
+          // ------------------------------------------------------------
+          // STYLE 4B: LEGEND (传奇至尊 · 80,000 SC) — Supreme Server-Highest Imperial Stepped Arch,
+          //           Sculpted Winged Crown Seal, Swaying Royal Gold-Violet Tassels, Corner Spires & Engraved Plaque
+          // ------------------------------------------------------------
+          else if (frameId === 'legend') {
+            const pTop = easeOut3(t / 0.80);
+            const pBot = easeOut3((t - 0.22) / 0.66);
+            const pWings = easeOut3((t - 0.34) / 0.50);
+            const pSeal = easeOut3((t - 0.48) / 0.44);
+            const sway = isLdm ? 0 : Math.sin(t * 2.0) * 3.4;
+            const pulse = isLdm ? 1 : 0.84 + 0.16 * Math.sin(t * 2.8);
+
+            ctx.save();
+            ctx.shadowColor = '#a855f7';
+            ctx.shadowBlur = isLdm ? 0 : 14;
+
+            // Top Imperial stepped chamfered cosmic-gold arch tracing outward from top-center
+            const topL = [
+              [w * 0.5, pad - 11],
+              [w * 0.36, pad - 11],
+              [w * 0.31, pad - 5],
+              [pad + 16, pad - 5],
+              [pad - 5, pad + 16],
+              [pad - 5, h * 0.46],
+            ];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.6, '#7e22ce');
+            strokeGrowPoly(ctx, topR, pTop, 3.6, '#7e22ce');
+            strokeGrowPoly(ctx, topL, pTop, 1.8, '#fde047');
+            strokeGrowPoly(ctx, topR, pTop, 1.8, '#fde047');
+            strokeGrowPoly(ctx, topL, pTop, 0.7, '#ffffff');
+            strokeGrowPoly(ctx, topR, pTop, 0.7, '#ffffff');
+
+            // Double chamfered corner wing ticks at top
+            const tickTL1 = [[pad + 14, pad - 10], [pad - 10, pad + 14]];
+            const tickTR1 = tickTL1.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickTL1, easeOut3((t - 0.32) / 0.40), 1.8, '#fde047');
+            strokeGrowPoly(ctx, tickTR1, easeOut3((t - 0.32) / 0.40), 1.8, '#fde047');
+            const tickTL2 = [[pad + 20, pad - 13], [pad - 13, pad + 20]];
+            const tickTR2 = tickTL2.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickTL2, easeOut3((t - 0.40) / 0.40), 1.1, '#c084fc');
+            strokeGrowPoly(ctx, tickTR2, easeOut3((t - 0.40) / 0.40), 1.1, '#c084fc');
+
+            // Bottom Imperial stepped chamfered cosmic-gold arch
+            const botL = [
+              [w * 0.5, h - pad + 10],
+              [w * 0.36, h - pad + 10],
+              [w * 0.31, h - pad + 5],
+              [pad + 16, h - pad + 5],
+              [pad - 5, h - pad - 16],
+              [pad - 5, h * 0.54],
+            ];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 3.4, '#6b21a8');
+            strokeGrowPoly(ctx, botR, pBot, 3.4, '#6b21a8');
+            strokeGrowPoly(ctx, botL, pBot, 1.65, '#fbbf24');
+            strokeGrowPoly(ctx, botR, pBot, 1.65, '#fbbf24');
+            strokeGrowPoly(ctx, botL, pBot, 0.65, '#fef9c3');
+            strokeGrowPoly(ctx, botR, pBot, 0.65, '#fef9c3');
+
+            const tickBL = [[pad + 14, h - pad + 10], [pad - 10, h - pad - 14]];
+            const tickBR = tickBL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, tickBL, easeOut3((t - 0.42) / 0.40), 1.6, '#fde047');
+            strokeGrowPoly(ctx, tickBR, easeOut3((t - 0.42) / 0.40), 1.6, '#fde047');
+            ctx.restore();
+
+            // Mid-side celestial crystal diamond nodes (Left & Right)
+            if (pWings > 0.02) {
+              const drawSideGem = (sx, sy) => {
+                ctx.save();
+                ctx.globalAlpha = pWings;
+                ctx.translate(sx, sy);
+                ctx.fillStyle = '#3b0764';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, -10); ctx.lineTo(6, 0); ctx.lineTo(0, 10); ctx.lineTo(-6, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = `rgba(125, 211, 252, ${(0.9 * pulse).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(0, -5); ctx.lineTo(3, 0); ctx.lineTo(0, 5); ctx.lineTo(-3, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              };
+              drawSideGem(pad - 5, h * 0.5);
+              drawSideGem(w - pad + 5, h * 0.5);
+            }
+
+            // Bottom-Left & Bottom-Right Sculpted Golden Wing-Spires
+            if (pWings > 0.02) {
+              const drawCornerWing = (bx, by, flip) => {
+                ctx.save();
+                ctx.globalAlpha = pWings;
+                ctx.translate(bx, by);
+                ctx.scale(flip, 1);
+                ctx.fillStyle = 'rgba(20, 7, 40, 0.94)';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(10, -24);
+                ctx.lineTo(22, -11);
+                ctx.lineTo(38, -28);
+                ctx.lineTo(54, -4);
+                ctx.lineTo(62, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                // Inner violet wing vein
+                ctx.strokeStyle = '#c084fc';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(8, -4); ctx.lineTo(34, -20);
+                ctx.stroke();
+                ctx.restore();
+              };
+              drawCornerWing(pad - 6, h - pad + 5, 1);
+              drawCornerWing(w - pad + 6, h - pad + 5, -1);
+            }
+
+            if (pSeal > 0.02) {
+              // Swaying Royal Gold & Amethyst Silk Tassels from Top Shoulders
+              const drawLegendTassel = (tx, ty, phaseSign) => {
+                ctx.save();
+                ctx.globalAlpha = pSeal;
+                const dx = sway * phaseSign;
+                // Golden tassel cap bead
+                ctx.fillStyle = '#fde047';
+                ctx.strokeStyle = '#9333ea';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(tx, ty, 4.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.lineCap = 'round';
+                for (let s = -2; s <= 2; s++) {
+                  ctx.strokeStyle = s === 0 ? '#fef08a' : (Math.abs(s) === 1 ? '#c084fc' : '#f59e0b');
+                  ctx.lineWidth = s === 0 ? 1.5 : 1.2;
+                  ctx.beginPath();
+                  ctx.moveTo(tx + s * 1.1, ty + 3.5);
+                  ctx.quadraticCurveTo(tx + s * 1.7 + dx * 0.5, ty + 20, tx + s * 2.2 + dx, ty + 36);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              };
+              drawLegendTassel(pad - 5, pad + 18, 1);
+              drawLegendTassel(w - pad + 5, pad + 18, -1);
+
+              // Top-Center Grand Winged Imperial Crown + '传奇' Prismatic Medallion
+              const dScaleLg = pad <= 18 ? 0.84 : 1.0;
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 9);
+              ctx.scale(pSeal * dScaleLg, pSeal * dScaleLg);
+              ctx.shadowColor = '#fde047';
+              ctx.shadowBlur = isLdm ? 0 : 14;
+
+              // Sweeping golden wings flanking top crown
+              [-1, 1].forEach((dir) => {
+                ctx.fillStyle = '#fde047';
+                ctx.strokeStyle = '#7e22ce';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(dir * 16, 2);
+                ctx.lineTo(dir * 42, -9);
+                ctx.lineTo(dir * 34, 1);
+                ctx.lineTo(dir * 48, -2);
+                ctx.lineTo(dir * 26, 7);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+              });
+
+              // Crown spikes above diamond seal
+              ctx.fillStyle = '#fde047';
+              ctx.strokeStyle = '#7e22ce';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(-16, -3);
+              ctx.lineTo(-13, -15);
+              ctx.lineTo(-5, -8);
+              ctx.lineTo(0, -21);
+              ctx.lineTo(5, -8);
+              ctx.lineTo(13, -15);
+              ctx.lineTo(16, -3);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+
+              // Central Royal Amethyst-Gold Diamond Medallion
+              ctx.fillStyle = '#1e0b3b';
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 1.9;
+              ctx.beginPath();
+              ctx.moveTo(0, -14);
+              ctx.lineTo(16, 2);
+              ctx.lineTo(0, 18);
+              ctx.lineTo(-16, 2);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fffbeb';
+              ctx.font = '700 11px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('传', 0, -2.5);
+              ctx.fillText('奇', 0, 7.5);
+              ctx.restore();
+
+              // Bottom-Center Engraved Imperial Legend Plaque
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 196, tagH = 26;
+              const tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#14062b';
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 1.8;
+              ctx.shadowColor = '#a855f7';
+              ctx.shadowBlur = isLdm ? 0 : 12;
+              // Chamfered imperial plaque shape
+              const ch = 6;
+              ctx.beginPath();
+              ctx.moveTo(tx + ch, ty);
+              ctx.lineTo(tx + tagW - ch, ty);
+              ctx.lineTo(tx + tagW, ty + ch);
+              ctx.lineTo(tx + tagW, ty + tagH - ch);
+              ctx.lineTo(tx + tagW - ch, ty + tagH);
+              ctx.lineTo(tx + ch, ty + tagH);
+              ctx.lineTo(tx, ty + tagH - ch);
+              ctx.lineTo(tx, ty + ch);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef08a';
+              ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('✦ 传奇至尊 · LEGEND ✦', w * 0.5, ty + tagH * 0.52);
+              ctx.restore();
+            }
           }
 
           // ------------------------------------------------------------
@@ -49453,6 +50123,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'rk_sv1', label: 'Thánh Hoàng', cat: 'rank', cls: 't-rank', needSc: 36500, hint: 'Đạt Sovereign 1 (36.500 SC)' },
         { id: 'rk_ap1', label: 'Đỉnh Phong', cat: 'rank', cls: 't-rank', needSc: 61500, hint: 'Đạt Apex 1 (61.500 SC)' },
         { id: 'rk_ap3', label: 'Vô Đối', cat: 'rank', cls: 't-rank', needSc: 70000, hint: 'Đạt Apex 3 (70.000 SC)' },
+        { id: 'rk_legend', label: '传奇 · Chí Tôn Truyền Kỳ', cat: 'rank', cls: 't-legend', needSc: 80000, hint: 'Đạt Legend (80.000 SC)' },
         { id: 'sc_10k', label: 'Vạn Điểm', cat: 'sc', cls: 't-sc', needSc: 10000, hint: 'Đạt 10.000 SC' },
         { id: 'sc_25k', label: 'Chiến Thần', cat: 'sc', cls: 't-sc', needSc: 25000, hint: 'Đạt 25.000 SC' },
         { id: 'sc_50k', label: 'Bất Tử Mực', cat: 'sc', cls: 't-sc', needSc: 50000, hint: 'Đạt 50.000 SC' },
