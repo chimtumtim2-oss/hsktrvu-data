@@ -10850,15 +10850,33 @@
     .shop-test-pad-canvas-wrap[data-preview-metallic="gold"]::after,
     html[data-ink-metallic="violet"] .writer-box::after,
     html[data-ink-metallic="violet"] .fg-freehand-pad::after,
-    .shop-test-pad-canvas-wrap[data-preview-metallic="violet"]::after {
+    .shop-test-pad-canvas-wrap[data-preview-metallic="violet"]::after,
+    html[data-ink-metallic="frost"] .writer-box::after,
+    html[data-ink-metallic="frost"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="frost"]::after,
+    html[data-ink-metallic="flame"] .writer-box::after,
+    html[data-ink-metallic="flame"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="flame"]::after,
+    html[data-ink-metallic="sakura"] .writer-box::after,
+    html[data-ink-metallic="sakura"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="sakura"]::after,
+    html[data-ink-metallic="moonlight"] .writer-box::after,
+    html[data-ink-metallic="moonlight"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="moonlight"]::after,
+    html[data-ink-metallic="rainbow"] .writer-box::after,
+    html[data-ink-metallic="rainbow"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="rainbow"]::after,
+    html[data-ink-metallic="blackgold"] .writer-box::after,
+    html[data-ink-metallic="blackgold"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="blackgold"]::after {
       content: "";
       position: absolute;
       inset: 0;
-      width: 55%;
+      width: 62%;
       pointer-events: none;
       z-index: 5;
       will-change: transform, opacity;
-      animation: inkMetallicSweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: inkMetallicSweep 2.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     html[data-ink-metallic="gold"] .writer-box::after,
     html[data-ink-metallic="gold"] .fg-freehand-pad::after,
@@ -10869,6 +10887,36 @@
     html[data-ink-metallic="violet"] .fg-freehand-pad::after,
     .shop-test-pad-canvas-wrap[data-preview-metallic="violet"]::after {
       background: linear-gradient(90deg, transparent 0%, rgba(196, 181, 253, 0.44) 48%, rgba(125, 211, 252, 0.36) 58%, transparent 100%);
+    }
+    html[data-ink-metallic="frost"] .writer-box::after,
+    html[data-ink-metallic="frost"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="frost"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.42) 44%, rgba(224, 242, 254, 0.56) 54%, transparent 100%);
+    }
+    html[data-ink-metallic="flame"] .writer-box::after,
+    html[data-ink-metallic="flame"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="flame"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.36) 38%, rgba(251, 146, 60, 0.48) 52%, rgba(253, 224, 71, 0.44) 64%, transparent 100%);
+    }
+    html[data-ink-metallic="sakura"] .writer-box::after,
+    html[data-ink-metallic="sakura"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="sakura"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(244, 114, 182, 0.44) 36%, rgba(255, 241, 242, 0.62) 52%, rgba(251, 182, 206, 0.44) 66%, transparent 100%);
+    }
+    html[data-ink-metallic="moonlight"] .writer-box::after,
+    html[data-ink-metallic="moonlight"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="moonlight"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.46) 40%, rgba(255, 255, 255, 0.72) 52%, rgba(148, 163, 184, 0.36) 66%, transparent 100%);
+    }
+    html[data-ink-metallic="rainbow"] .writer-box::after,
+    html[data-ink-metallic="rainbow"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="rainbow"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(244, 114, 182, 0.42) 28%, rgba(251, 191, 36, 0.48) 44%, rgba(52, 211, 153, 0.46) 58%, rgba(96, 165, 250, 0.46) 72%, transparent 100%);
+    }
+    html[data-ink-metallic="blackgold"] .writer-box::after,
+    html[data-ink-metallic="blackgold"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="blackgold"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.38) 38%, rgba(254, 240, 138, 0.68) 52%, rgba(180, 83, 9, 0.36) 66%, transparent 100%);
     }
     body.ultra-ldm-mode .writer-box::after,
     body.ultra-ldm-mode .fg-freehand-pad::after,
@@ -18504,6 +18552,61 @@
       max-height: calc(100dvh - 28px);
       overflow: hidden; padding: 18px 22px 20px;
     }
+    .shop-split-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .shop-preview-pane {
+      display: none;
+    }
+    @media (min-width: 920px) {
+      .shop-dialog {
+        max-width: min(1090px, 95vw);
+      }
+      .shop-split-layout {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 18px;
+      }
+      .shop-split-layout > #shop-body {
+        flex: 1 1 0;
+        min-width: 0;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      .shop-preview-pane {
+        display: flex;
+        flex-direction: column;
+        width: 332px;
+        flex-shrink: 0;
+        border-left: 1px solid rgba(45, 38, 30, 0.12);
+        padding-left: 16px;
+        overflow-y: auto;
+      }
+      .shop-preview-pane .shop-test-pad-box {
+        margin: 0;
+      }
+      .shop-preview-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 28px 18px;
+        border-radius: 14px;
+        border: 1.5px dashed rgba(154, 112, 26, 0.34);
+        background: rgba(255, 253, 246, 0.72);
+        color: var(--ink-muted);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        min-height: 220px;
+      }
+    }
     .shop-balance-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding: 10px 14px; border-radius: 12px;
@@ -19131,6 +19234,937 @@
       background: rgba(0, 0, 0, 0.38) !important;
       border-color: rgba(251, 191, 36, 0.24) !important;
       color: #fef3c7 !important;
+    }
+
+    /* ============================================================
+       V147: SHOP EXPANSION — WRITER PAPERS, CUSTOM STAMPS, COLORED NAMES,
+             PHOENIX (朱雀) & WHITE TIGER (白虎) 3D FRAMES
+    ============================================================ */
+    /* 1A. Writer Box Papers (html[data-writer-paper="..."]) */
+    html[data-writer-paper="paper_xuan"] .writer-box {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 250, 232, 0.9) 0%, transparent 60%),
+        linear-gradient(155deg, #f7eed6 0%, #efe1be 56%, #e7d5aa 100%) !important;
+      border-color: rgba(164, 72, 42, 0.44);
+      box-shadow: 0 6px 22px rgba(84, 58, 24, 0.12), inset 0 0 26px rgba(176, 134, 68, 0.22);
+    }
+    html[data-writer-paper="paper_xuan"] .mizige-svg line,
+    html[data-writer-paper="paper_xuan"] .mizige-svg rect {
+      stroke: rgba(181, 56, 42, 0.32) !important;
+    }
+
+    html[data-writer-paper="paper_gold"] .writer-box {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(253, 224, 71, 0.32) 0%, transparent 18%),
+        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.26) 0%, transparent 16%),
+        radial-gradient(circle at 74% 78%, rgba(253, 224, 71, 0.28) 0%, transparent 20%),
+        radial-gradient(circle at 28% 76%, rgba(217, 119, 6, 0.20) 0%, transparent 16%),
+        linear-gradient(148deg, #fffaf0 0%, #f7ebcb 54%, #eddba8 100%) !important;
+      border: 2px solid rgba(196, 141, 22, 0.62);
+      box-shadow: 0 8px 26px rgba(180, 122, 16, 0.18), inset 0 0 24px rgba(245, 185, 58, 0.24);
+    }
+    html[data-writer-paper="paper_gold"] .mizige-svg line,
+    html[data-writer-paper="paper_gold"] .mizige-svg rect {
+      stroke: rgba(184, 134, 30, 0.36) !important;
+    }
+
+    /* Upgraded Hắc Tuyên Ánh Kim (Obsidian Black + Brushed Gold Dust + Metallic Gold Sheen) */
+    @keyframes paperJadeGoldSheen {
+      0%, 64% { transform: translateX(-145%) skewX(-24deg); opacity: 0; }
+      78% { opacity: 0.52; }
+      100% { transform: translateX(250%) skewX(-24deg); opacity: 0; }
+    }
+    html[data-writer-paper="paper_black"] .writer-box {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(253, 224, 71, 0.55) 0%, transparent 1.6%),
+        radial-gradient(circle at 22% 11%, rgba(245, 158, 11, 0.45) 0%, transparent 1.2%),
+        radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.50) 0%, transparent 1.6%),
+        radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.52) 0%, transparent 1.8%),
+        radial-gradient(circle at 16% 86%, rgba(253, 224, 71, 0.48) 0%, transparent 1.5%),
+        radial-gradient(ellipse at 50% 42%, #231c10 0%, #120f09 52%, #070604 100%) !important;
+      border: 2px solid #d4a63c;
+      box-shadow:
+        0 0 0 1px rgba(253, 224, 71, 0.45),
+        0 10px 28px rgba(10, 8, 4, 0.62),
+        inset 0 0 26px rgba(217, 160, 42, 0.16),
+        inset 0 0 0 3px rgba(253, 224, 71, 0.14);
+    }
+    html[data-writer-paper="paper_black"] .writer-box::before,
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_black"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 56%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.22) 34%, rgba(254, 240, 138, 0.42) 52%, rgba(217, 119, 6, 0.20) 70%, transparent 100%);
+      animation: paperJadeGoldSheen 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    html[data-writer-paper="paper_black"] .writer-box.active {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.32), 0 12px 30px rgba(10, 8, 4, 0.68), inset 0 0 30px rgba(234, 179, 8, 0.22);
+    }
+    html[data-writer-paper="paper_black"] .mizige-svg line,
+    html[data-writer-paper="paper_black"] .mizige-svg rect {
+      stroke: rgba(245, 208, 108, 0.42) !important;
+    }
+    html[data-writer-paper="paper_black"] .writer-box-index {
+      color: rgba(254, 243, 199, 0.78);
+    }
+
+    /* V151: 5 New Writer Papers */
+    html[data-writer-paper="paper_peach"] .writer-box {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(244, 114, 182, 0.20) 0%, transparent 32%),
+        radial-gradient(circle at 86% 84%, rgba(251, 113, 133, 0.18) 0%, transparent 34%),
+        linear-gradient(155deg, #fff5f7 0%, #fce7ee 56%, #f9d8e3 100%) !important;
+      border: 1.8px solid rgba(219, 39, 119, 0.38);
+      box-shadow: 0 6px 20px rgba(190, 24, 93, 0.10), inset 0 0 22px rgba(244, 114, 182, 0.14);
+    }
+    html[data-writer-paper="paper_peach"] .mizige-svg line,
+    html[data-writer-paper="paper_peach"] .mizige-svg rect {
+      stroke: rgba(219, 39, 119, 0.28) !important;
+    }
+
+    html[data-writer-paper="paper_bamboo"] .writer-box {
+      background:
+        radial-gradient(circle at 84% 16%, rgba(16, 185, 129, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 16% 86%, rgba(5, 150, 105, 0.14) 0%, transparent 36%),
+        linear-gradient(155deg, #f2fbf6 0%, #e1f5eb 56%, #d0eddf 100%) !important;
+      border: 1.8px solid rgba(16, 122, 86, 0.44);
+      box-shadow: 0 6px 20px rgba(16, 98, 72, 0.10), inset 0 0 22px rgba(16, 185, 129, 0.12);
+    }
+    html[data-writer-paper="paper_bamboo"] .mizige-svg line,
+    html[data-writer-paper="paper_bamboo"] .mizige-svg rect {
+      stroke: rgba(20, 118, 86, 0.30) !important;
+    }
+
+    html[data-writer-paper="paper_classic"] .writer-box {
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 48px, rgba(181, 56, 42, 0.08) 48px, rgba(181, 56, 42, 0.08) 49.5px),
+        linear-gradient(160deg, #fbf4e2 0%, #f3e5c4 100%) !important;
+      border: 2.5px double rgba(168, 42, 30, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(251, 244, 226, 0.9), inset 0 0 0 4.5px rgba(168, 42, 30, 0.44), 0 8px 22px rgba(96, 52, 22, 0.14);
+    }
+    html[data-writer-paper="paper_classic"] .mizige-svg line,
+    html[data-writer-paper="paper_classic"] .mizige-svg rect {
+      stroke: rgba(168, 42, 30, 0.30) !important;
+    }
+
+    html[data-writer-paper="paper_porcelain"] .writer-box {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.18) 0%, transparent 28%),
+        radial-gradient(circle at 88% 88%, rgba(29, 78, 216, 0.18) 0%, transparent 28%),
+        linear-gradient(155deg, #ffffff 0%, #eff6ff 58%, #dbeafe 100%) !important;
+      border: 2px solid rgba(30, 64, 175, 0.48);
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.12), inset 0 0 22px rgba(59, 130, 246, 0.12);
+    }
+    html[data-writer-paper="paper_porcelain"] .mizige-svg line,
+    html[data-writer-paper="paper_porcelain"] .mizige-svg rect {
+      stroke: rgba(37, 99, 235, 0.28) !important;
+    }
+
+    @keyframes paperGoldTwinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.56; }
+    }
+    @keyframes paperNebulaTwinkle {
+      0%, 100% { opacity: 0.20; transform: scale(1); }
+      50% { opacity: 0.58; transform: scale(1.02); }
+    }
+    html[data-writer-paper="paper_black"] .writer-box::before,
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_black"]::before {
+      width: 100% !important;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.85) 0%, transparent 1.6%),
+        radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.80) 0%, transparent 1.5%),
+        radial-gradient(circle at 20% 82%, rgba(253, 224, 71, 0.78) 0%, transparent 1.6%),
+        radial-gradient(circle at 84% 84%, rgba(254, 240, 138, 0.85) 0%, transparent 1.8%),
+        radial-gradient(circle at 52% 10%, rgba(245, 158, 11, 0.65) 0%, transparent 1.2%),
+        radial-gradient(circle at 10% 52%, rgba(254, 240, 138, 0.65) 0%, transparent 1.2%),
+        radial-gradient(circle at 90% 54%, rgba(250, 204, 21, 0.65) 0%, transparent 1.2%) !important;
+      animation: paperGoldTwinkle 2.8s ease-in-out infinite !important;
+    }
+    html[data-writer-paper="paper_nebula"] .writer-box {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(216, 180, 254, 0.24) 0%, transparent 18%),
+        radial-gradient(circle at 78% 26%, rgba(125, 211, 252, 0.20) 0%, transparent 18%),
+        radial-gradient(circle at 72% 80%, rgba(244, 114, 182, 0.18) 0%, transparent 20%),
+        radial-gradient(circle at 50% 45%, #231644 0%, #140d2a 58%, #0a0618 100%) !important;
+      border: 2px solid rgba(192, 132, 252, 0.68);
+      box-shadow: 0 10px 28px rgba(24, 10, 56, 0.52), inset 0 0 28px rgba(168, 85, 247, 0.22);
+    }
+    html[data-writer-paper="paper_nebula"] .writer-box::before,
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_nebula"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(233, 213, 255, 0.90) 0%, transparent 1.6%),
+        radial-gradient(circle at 84% 18%, rgba(125, 211, 252, 0.85) 0%, transparent 1.6%),
+        radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.80) 0%, transparent 1.5%),
+        radial-gradient(circle at 82% 80%, rgba(233, 213, 255, 0.88) 0%, transparent 1.7%),
+        radial-gradient(circle at 48% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 1.2%),
+        radial-gradient(circle at 90% 48%, rgba(192, 132, 252, 0.78) 0%, transparent 1.4%),
+        radial-gradient(circle at 10% 46%, rgba(125, 211, 252, 0.72) 0%, transparent 1.3%);
+      animation: paperNebulaTwinkle 3.2s ease-in-out infinite;
+    }
+    html[data-writer-paper="paper_nebula"] .writer-box.active {
+      border-color: #e9d5ff;
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.30), 0 12px 30px rgba(24, 10, 56, 0.6);
+    }
+    html[data-writer-paper="paper_nebula"] .mizige-svg line,
+    html[data-writer-paper="paper_nebula"] .mizige-svg rect {
+      stroke: rgba(216, 180, 254, 0.30) !important;
+    }
+    html[data-writer-paper="paper_nebula"] .writer-box-index {
+      color: rgba(233, 213, 255, 0.78);
+    }
+
+    html[data-writer-paper="paper_pattern"] .writer-box {
+      background:
+        linear-gradient(155deg, #fffdf8 0%, #f8f2e4 100%) !important;
+      border: 2px double rgba(138, 52, 34, 0.65);
+      box-shadow:
+        0 0 0 3px rgba(247, 240, 224, 0.92),
+        0 0 0 4.5px rgba(138, 52, 34, 0.38),
+        0 8px 24px rgba(45, 32, 20, 0.12),
+        inset 0 0 0 4px rgba(181, 56, 42, 0.08);
+    }
+    html[data-writer-paper="paper_pattern"] .mizige-svg line,
+    html[data-writer-paper="paper_pattern"] .mizige-svg rect {
+      stroke: rgba(138, 52, 34, 0.26) !important;
+    }
+
+    /* 1B. Custom Completion Stamps */
+    .stamp-seal-pop.stamp-style-oval {
+      border-radius: 50%;
+      width: 56px;
+      height: 64px;
+      border-color: #9f1d1d;
+      background: linear-gradient(145deg, rgba(181, 45, 32, 0.14), rgba(245, 185, 58, 0.14));
+      box-shadow: inset 0 0 0 2px rgba(217, 119, 6, 0.55), 0 4px 14px rgba(159, 29, 29, 0.28);
+    }
+    .stamp-seal-pop.stamp-style-imperial {
+      border: 2.8px solid #d97706;
+      background: linear-gradient(145deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1.5px rgba(254, 240, 138, 0.65), 0 0 18px rgba(245, 158, 11, 0.55);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+    .stamp-seal-pop.stamp-style-custom {
+      font-family: 'Be Vietnam Pro', var(--font-brand), sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      border-color: #8f1d1d;
+      background: rgba(181, 45, 32, 0.12);
+    }
+    .stamp-seal-pop.stamp-style-wen {
+      width: 52px;
+      height: 52px;
+      border: 2px solid #991b1b;
+      border-radius: 5px;
+      background: rgba(185, 28, 28, 0.08);
+      color: #991b1b;
+      font-size: 1.82rem;
+    }
+    .stamp-seal-pop.stamp-style-round-solid {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid #7f1d1d;
+      background: radial-gradient(circle at 35% 30%, #dc2626 0%, #991b1b 100%);
+      color: #fffbeb;
+      box-shadow: inset 0 0 0 2px rgba(255, 251, 235, 0.55), 0 4px 12px rgba(153, 27, 27, 0.34);
+    }
+    .stamp-seal-pop.stamp-style-ba {
+      width: 66px;
+      height: 66px;
+      font-size: 2.25rem;
+      border: 3.4px dashed #7f1d1d;
+      border-radius: 6px;
+      background: rgba(153, 27, 27, 0.14);
+      color: #7f1d1d;
+      box-shadow: inset 0 0 0 2px rgba(153, 27, 27, 0.42), 0 6px 16px rgba(127, 29, 29, 0.28);
+    }
+    .stamp-seal-pop.stamp-style-tall {
+      width: 46px;
+      height: 76px;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 1.48rem;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      border: 2.4px solid #d97706;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1.5px rgba(254, 240, 138, 0.55), 0 6px 16px rgba(153, 27, 27, 0.34);
+    }
+    .stamp-seal-pop.stamp-style-yulan {
+      width: 68px;
+      height: 68px;
+      font-size: 1.46rem;
+      letter-spacing: 0.04em;
+      border: 3px double #facc15;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #450a0a 0%, #991b1b 55%, #b45309 100%);
+      color: #fef08a;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.65), 0 0 24px rgba(250, 204, 21, 0.62), inset 0 0 0 2px rgba(254, 240, 138, 0.72);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+    /* V153: Tiered Stamp Slam Animations (Tier 1: crisp bounce, Tier 2: heavy slam + shockwave, Tier 3: imperial drop + gold halo + shine) */
+    @keyframes stampSlamT1 {
+      0% { opacity: 0; transform: scale(1.75) rotate(-14deg); }
+      65% { opacity: 1; transform: scale(0.94) rotate(-5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+    }
+    @keyframes stampSlamT2 {
+      0% { opacity: 0; transform: translateY(-22px) scale(2.2) rotate(-18deg); }
+      52% { opacity: 1; transform: translateY(2px) scale(0.90) rotate(-4deg); }
+      72% { transform: translateY(-2px) scale(1.06) rotate(-8deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-7deg); }
+    }
+    @keyframes stampSlamT3 {
+      0% { opacity: 0; transform: translateY(-34px) scale(2.6) rotate(-24deg); filter: brightness(1.6); }
+      48% { opacity: 1; transform: translateY(3px) scale(0.88) rotate(-3deg); filter: brightness(1.3); }
+      68% { transform: translateY(-3px) scale(1.10) rotate(-9deg); filter: brightness(1.15); }
+      85% { transform: translateY(1px) scale(0.98) rotate(-6deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-7deg); filter: brightness(1); }
+    }
+    @keyframes stampRingPop {
+      0% { opacity: 0.85; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(2.15); }
+    }
+    @keyframes stampSheenSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      35% { opacity: 0.85; }
+      100% { transform: translateX(220%) skewX(-24deg); opacity: 0; }
+    }
+    .stamp-seal-pop.stamp-anim-t1 {
+      animation: stampSlamT1 340ms cubic-bezier(0.22, 1.32, 0.36, 1) both !important;
+    }
+    .stamp-seal-pop.stamp-anim-t2 {
+      animation: stampSlamT2 440ms cubic-bezier(0.22, 1.32, 0.36, 1) both !important;
+    }
+    .stamp-seal-pop.stamp-anim-t2::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      border: 2.5px solid rgba(220, 38, 38, 0.72);
+      pointer-events: none;
+      animation: stampRingPop 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+    }
+    .stamp-seal-pop.stamp-anim-t3 {
+      overflow: visible;
+      animation: stampSlamT3 560ms cubic-bezier(0.22, 1.35, 0.36, 1) both !important;
+    }
+    .stamp-seal-pop.stamp-anim-t3::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: inherit;
+      border: 3px solid rgba(250, 204, 21, 0.92);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+      pointer-events: none;
+      animation: stampRingPop 680ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+    }
+    .stamp-seal-pop.stamp-anim-t3::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+      pointer-events: none;
+      animation: stampSheenSweep 720ms ease-out 260ms both;
+    }
+
+    /* 1C. Colored Name Cosmetics (Leaderboard & Profile Card) */
+    /* V155: Seamless Unidirectional Left-to-Right Loop (200% -> 0%, zero reverse!) */
+    @keyframes nameFlowLTR {
+      0%   { background-position: 200% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes nameOrnPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.92); }
+      50%      { opacity: 1; transform: scale(1.16); }
+    }
+    @keyframes nameOrnSpin {
+      0%   { transform: rotate(0deg) scale(0.96); opacity: 0.80; }
+      50%  { transform: rotate(180deg) scale(1.12); opacity: 1; }
+      100% { transform: rotate(360deg) scale(0.96); opacity: 0.80; }
+    }
+    @keyframes nameChipSweepLTR {
+      0%   { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
+      18%  { opacity: 0.65; }
+      42%  { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+    }
+    /* Static Name Colors (250–320 xu) */
+    .name-fx-gold {
+      background-image: linear-gradient(120deg, #b47308 0%, #f59e0b 40%, #fef08a 56%, #d97706 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      font-weight: 800 !important;
+    }
+    .name-fx-cinnabar {
+      background-image: linear-gradient(120deg, #6b0f1a 0%, #991b1b 45%, #dc2626 78%, #7f1d1d 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      font-weight: 800 !important;
+    }
+    .name-fx-jade {
+      background-image: linear-gradient(120deg, #059669 0%, #10b981 42%, #6ee7b7 64%, #047857 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      font-weight: 800 !important;
+    }
+    .name-fx-frost {
+      background-image: linear-gradient(120deg, #0284c7 0%, #38bdf8 38%, #e0f2fe 58%, #0369a1 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      font-weight: 800 !important;
+    }
+    /* Animated Themed Name Colors (520–750 xu) — Slow, seamless Left-to-Right loop + ornament + glowing energy underline */
+    .name-fx-flame,
+    .name-fx-sakura,
+    .name-fx-aurora,
+    .name-fx-blackgold {
+      position: relative;
+      display: inline-block;
+      background-size: 200% 100% !important;
+      background-repeat: repeat-x !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+    }
+    .name-fx-flame {
+      background-image: linear-gradient(90deg, #dc2626 0%, #f97316 25%, #fef08a 50%, #f97316 75%, #dc2626 100%) !important;
+      font-weight: 800 !important;
+      filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.48));
+      animation: nameFlowLTR 5.2s linear infinite;
+    }
+    .name-fx-flame::before {
+      content: "✦";
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.76em;
+      vertical-align: 0.05em;
+      background: none !important;
+      -webkit-text-fill-color: #f97316 !important;
+      color: #f97316 !important;
+      animation: nameOrnPulse 2.4s ease-in-out infinite;
+    }
+    .name-fx-sakura {
+      background-image: linear-gradient(90deg, #db2777 0%, #f472b6 26%, #fff1f2 50%, #f472b6 74%, #db2777 100%) !important;
+      font-weight: 800 !important;
+      filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.45));
+      animation: nameFlowLTR 6.0s linear infinite;
+    }
+    .name-fx-sakura::before {
+      content: "❀";
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.78em;
+      vertical-align: 0.04em;
+      background: none !important;
+      -webkit-text-fill-color: #f472b6 !important;
+      color: #f472b6 !important;
+      animation: nameOrnSpin 7.5s linear infinite;
+    }
+    .name-fx-aurora {
+      background-image: linear-gradient(90deg, #9333ea 0%, #ec4899 25%, #fbbf24 50%, #06b6d4 75%, #9333ea 100%) !important;
+      font-weight: 800 !important;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.46));
+      animation: nameFlowLTR 6.4s linear infinite;
+    }
+    .name-fx-aurora::before {
+      content: "✧";
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.80em;
+      vertical-align: 0.04em;
+      background: none !important;
+      -webkit-text-fill-color: #38bdf8 !important;
+      color: #38bdf8 !important;
+      animation: nameOrnPulse 2.8s ease-in-out infinite;
+    }
+    .name-fx-blackgold {
+      background-image: linear-gradient(90deg, #17130d 0%, #78350f 24%, #facc15 44%, #ffffff 50%, #facc15 56%, #78350f 76%, #17130d 100%) !important;
+      font-weight: 900 !important;
+      filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.52));
+      animation: nameFlowLTR 5.6s linear infinite;
+    }
+    .name-fx-blackgold::before {
+      content: "❖";
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.76em;
+      vertical-align: 0.05em;
+      background: none !important;
+      -webkit-text-fill-color: #eab308 !important;
+      color: #eab308 !important;
+      animation: nameOrnPulse 2.6s ease-in-out infinite;
+    }
+    /* V155: Nameplate Card Aura & Metallic/Themed Sheen Sweep (Shop Preview Chips + Header Profile Card) */
+    .shop-live-name-chip[data-name-fx],
+    .profile-card-box[data-name-fx] {
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-live-name-chip[data-name-fx="name_flame"],
+    .profile-card-box[data-name-fx="name_flame"] {
+      border-color: rgba(249, 115, 22, 0.65) !important;
+      box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.28), 0 6px 18px rgba(234, 88, 12, 0.20) !important;
+    }
+    .shop-live-name-chip[data-name-fx="name_sakura"],
+    .profile-card-box[data-name-fx="name_sakura"] {
+      border-color: rgba(244, 114, 182, 0.65) !important;
+      box-shadow: 0 0 0 1px rgba(251, 207, 232, 0.36), 0 6px 18px rgba(236, 72, 153, 0.18) !important;
+    }
+    .shop-live-name-chip[data-name-fx="name_aurora"],
+    .profile-card-box[data-name-fx="name_aurora"] {
+      border-color: rgba(168, 85, 247, 0.65) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.32), 0 6px 20px rgba(147, 51, 234, 0.22) !important;
+    }
+    .shop-live-name-chip[data-name-fx="name_blackgold"],
+    .profile-card-box[data-name-fx="name_blackgold"] {
+      border-color: rgba(217, 164, 38, 0.85) !important;
+      box-shadow: 0 0 0 1px rgba(254, 240, 138, 0.42), 0 6px 20px rgba(180, 120, 16, 0.26) !important;
+    }
+    .shop-live-name-chip[data-name-fx="name_flame"]::before,
+    .profile-card-box[data-name-fx="name_flame"]::before,
+    .shop-live-name-chip[data-name-fx="name_sakura"]::before,
+    .profile-card-box[data-name-fx="name_sakura"]::before,
+    .shop-live-name-chip[data-name-fx="name_aurora"]::before,
+    .profile-card-box[data-name-fx="name_aurora"]::before,
+    .shop-live-name-chip[data-name-fx="name_blackgold"]::before,
+    .profile-card-box[data-name-fx="name_blackgold"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      pointer-events: none;
+      z-index: 2;
+      animation: nameChipSweepLTR 5.6s linear infinite;
+    }
+    .shop-live-name-chip[data-name-fx="name_flame"]::before,
+    .profile-card-box[data-name-fx="name_flame"]::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 146, 60, 0.32) 48%, rgba(254, 240, 138, 0.42) 55%, transparent 100%);
+    }
+    .shop-live-name-chip[data-name-fx="name_sakura"]::before,
+    .profile-card-box[data-name-fx="name_sakura"]::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(244, 114, 182, 0.28) 46%, rgba(255, 241, 242, 0.56) 54%, transparent 100%);
+    }
+    .shop-live-name-chip[data-name-fx="name_aurora"]::before,
+    .profile-card-box[data-name-fx="name_aurora"]::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.28) 38%, rgba(56, 189, 248, 0.38) 54%, rgba(251, 191, 36, 0.28) 68%, transparent 100%);
+    }
+    .shop-live-name-chip[data-name-fx="name_blackgold"]::before,
+    .profile-card-box[data-name-fx="name_blackgold"]::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.26) 40%, rgba(254, 249, 195, 0.58) 52%, rgba(217, 119, 6, 0.24) 64%, transparent 100%);
+    }
+    .profile-score-card .name-fx-gold,
+    .profile-score-card .name-fx-jade,
+    .profile-score-card .name-fx-aurora,
+    .profile-score-card .name-fx-cinnabar,
+    .profile-score-card .name-fx-frost,
+    .profile-score-card .name-fx-flame,
+    .profile-score-card .name-fx-sakura,
+    .profile-score-card .name-fx-blackgold {
+      display: inline-block;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+    }
+
+    /* 1D. Supreme 3D Shop Frames: Phoenix (朱雀 · 900 xu) & White Tiger (白虎 · 1200 xu) */
+    .profile-score-card[data-pframe="shop_phoenix"] {
+      background:
+        radial-gradient(circle at 50% 8%, rgba(251, 146, 60, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(220, 38, 38, 0.28) 0%, transparent 52%),
+        linear-gradient(155deg, #240707 0%, #430e0b 50%, #140404 100%) !important;
+      border: 2px solid #fb923c !important;
+      padding-bottom: 38px !important;
+      color: #fff7ed !important;
+      box-shadow:
+        0 0 0 1.5px rgba(253, 224, 71, 0.55),
+        0 16px 40px rgba(68, 12, 8, 0.72),
+        0 0 32px rgba(234, 88, 12, 0.52),
+        inset 0 0 32px rgba(251, 146, 60, 0.16);
+      --glare-col: rgba(254, 215, 170, 0.46);
+      --edge-col: rgba(253, 224, 71, 0.96);
+    }
+    .profile-score-card[data-pframe="shop_tiger"] {
+      background:
+        radial-gradient(circle at 24% 10%, rgba(224, 242, 254, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 80% 84%, rgba(56, 189, 248, 0.22) 0%, transparent 54%),
+        linear-gradient(155deg, #0b1320 0%, #162336 52%, #070d17 100%) !important;
+      border: 2px solid #bae6fd !important;
+      padding-bottom: 38px !important;
+      color: #f0f9ff !important;
+      box-shadow:
+        0 0 0 1.5px rgba(125, 211, 252, 0.58),
+        0 16px 40px rgba(7, 16, 30, 0.72),
+        0 0 32px rgba(56, 189, 248, 0.48),
+        inset 0 0 32px rgba(186, 230, 253, 0.14);
+      --glare-col: rgba(224, 242, 254, 0.48);
+      --edge-col: rgba(186, 230, 253, 0.98);
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-score-val,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-player-name,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-name,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-title,
+    .profile-score-card[data-pframe="shop_phoenix"] .modal-title,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-score-val,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-player-name,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-name,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-title,
+    .profile-score-card[data-pframe="shop_tiger"] .modal-title {
+      color: #ffffff !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.68);
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-score-label,
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-rr-head,
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-rank-next,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-stats-row,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-stats {
+      color: rgba(255, 237, 213, 0.9) !important;
+    }
+    .profile-score-card[data-pframe="shop_tiger"] .profile-score-label,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-rr-head,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-rank-next,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-stats-row,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-stats {
+      color: rgba(224, 242, 254, 0.9) !important;
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-peak-row,
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-cabinet-btn,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-peak-row,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-cabinet-btn {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-cabinet-drawer,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-cabinet-drawer {
+      background: rgba(12, 10, 16, 0.84);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .popout-peak-item,
+    .profile-score-card[data-pframe="shop_tiger"] .popout-peak-item {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-recent-box,
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-favsong-box,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-recent-box,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-favsong-box {
+      background: rgba(12, 12, 18, 0.72);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] .modal-close-x,
+    .profile-score-card[data-pframe="shop_tiger"] .modal-close-x {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    /* V148: External Radiating Aura for Phoenix (朱雀) & White Tiger (白虎) 3D Frames */
+    @keyframes phoenixAuraPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(253, 224, 71, 0.68),
+          0 0 26px rgba(234, 88, 12, 0.62),
+          0 0 58px rgba(220, 38, 38, 0.44),
+          0 18px 46px rgba(68, 12, 8, 0.86),
+          inset 0 0 34px rgba(251, 146, 60, 0.22);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2.5px rgba(254, 240, 138, 0.92),
+          0 0 40px rgba(249, 115, 22, 0.85),
+          0 0 82px rgba(239, 68, 68, 0.62),
+          0 22px 54px rgba(68, 12, 8, 0.92),
+          inset 0 0 42px rgba(253, 224, 71, 0.28);
+      }
+    }
+    @keyframes tigerAuraPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(186, 230, 253, 0.72),
+          0 0 28px rgba(56, 189, 248, 0.56),
+          0 0 60px rgba(14, 165, 233, 0.38),
+          0 18px 48px rgba(7, 16, 30, 0.88),
+          inset 0 0 34px rgba(186, 230, 253, 0.18);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2.5px rgba(255, 255, 255, 0.94),
+          0 0 44px rgba(125, 211, 252, 0.84),
+          0 0 86px rgba(56, 189, 248, 0.58),
+          0 22px 56px rgba(7, 16, 30, 0.94),
+          inset 0 0 42px rgba(224, 242, 254, 0.28);
+      }
+    }
+    .profile-score-card[data-pframe="shop_phoenix"] {
+      animation: phoenixAuraPulse 2.8s ease-in-out infinite;
+    }
+    .profile-score-card[data-pframe="shop_tiger"] {
+      animation: tigerAuraPulse 3.0s ease-in-out infinite;
+    }
+    /* V152: 4 New 3D Profile Frames (Thanh Liên, Cúc Thu, Huyền Vũ, Kỳ Lân) */
+    .profile-score-card[data-pframe="shop_lotus"] {
+      background:
+        radial-gradient(circle at 22% 14%, rgba(244, 114, 182, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 80% 82%, rgba(20, 184, 166, 0.24) 0%, transparent 52%),
+        linear-gradient(155deg, #ecfdf5 0%, #d1fae5 52%, #a7f3d0 100%) !important;
+      border: 2px solid #0d9488 !important;
+      color: #064e3b !important;
+      box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.35), 0 14px 36px rgba(13, 148, 136, 0.22), inset 0 0 28px rgba(20, 184, 166, 0.14);
+      --glare-col: rgba(251, 207, 232, 0.50);
+      --edge-col: rgba(45, 212, 191, 0.92);
+    }
+    .profile-score-card[data-pframe="shop_autumn"] {
+      background:
+        radial-gradient(circle at 20% 14%, rgba(254, 240, 138, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 84% 84%, rgba(217, 119, 6, 0.22) 0%, transparent 54%),
+        linear-gradient(155deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%) !important;
+      border: 2px solid #b45309 !important;
+      color: #451a03 !important;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 14px 36px rgba(180, 83, 9, 0.22), inset 0 0 28px rgba(245, 158, 11, 0.16);
+      --glare-col: rgba(254, 240, 138, 0.56);
+      --edge-col: rgba(245, 158, 11, 0.96);
+    }
+    @keyframes xuanwuAuraPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.68), 0 0 28px rgba(13, 148, 136, 0.58), 0 0 60px rgba(6, 95, 70, 0.46), 0 18px 46px rgba(4, 20, 28, 0.88), inset 0 0 34px rgba(45, 212, 191, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 0 2.5px rgba(153, 246, 228, 0.92), 0 0 42px rgba(20, 184, 166, 0.84), 0 0 84px rgba(14, 116, 144, 0.58), 0 22px 54px rgba(4, 20, 28, 0.94), inset 0 0 42px rgba(94, 234, 212, 0.26);
+      }
+    }
+    @keyframes qilinAuraPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.78), 0 0 30px rgba(168, 85, 247, 0.65), 0 0 68px rgba(234, 179, 8, 0.44), 0 18px 50px rgba(14, 6, 30, 0.92), inset 0 0 36px rgba(192, 132, 252, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 2.8px rgba(254, 240, 138, 0.98), 0 0 46px rgba(192, 132, 252, 0.90), 0 0 92px rgba(250, 204, 21, 0.64), 0 22px 58px rgba(14, 6, 30, 0.96), inset 0 0 44px rgba(253, 224, 71, 0.28);
+      }
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] {
+      background:
+        radial-gradient(circle at 22% 12%, rgba(45, 212, 191, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 80% 84%, rgba(14, 116, 144, 0.28) 0%, transparent 54%),
+        linear-gradient(155deg, #06181f 0%, #0b2930 52%, #041016 100%) !important;
+      border: 2px solid #2dd4bf !important;
+      padding-bottom: 38px !important;
+      color: #ecfeff !important;
+      animation: xuanwuAuraPulse 3.0s ease-in-out infinite;
+      --glare-col: rgba(153, 246, 228, 0.46);
+      --edge-col: rgba(45, 212, 191, 0.96);
+    }
+    .profile-score-card[data-pframe="shop_qilin"] {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(250, 204, 21, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 20% 84%, rgba(168, 85, 247, 0.30) 0%, transparent 52%),
+        radial-gradient(circle at 84% 78%, rgba(234, 179, 8, 0.22) 0%, transparent 48%),
+        linear-gradient(155deg, #120822 0%, #22103c 50%, #090412 100%) !important;
+      border: 2px solid #facc15 !important;
+      padding-bottom: 38px !important;
+      color: #fefce8 !important;
+      animation: qilinAuraPulse 2.7s ease-in-out infinite;
+      --glare-col: rgba(254, 240, 138, 0.52);
+      --edge-col: rgba(250, 204, 21, 0.98);
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-score-val,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-player-name,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-name,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-title,
+    .profile-score-card[data-pframe="shop_xuanwu"] .modal-title,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-score-val,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-player-name,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-name,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-title,
+    .profile-score-card[data-pframe="shop_qilin"] .modal-title {
+      color: #ffffff !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-score-label,
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-rr-head,
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-rank-next,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-stats-row,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-stats,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-score-label,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-rr-head,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-rank-next,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-stats-row,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-stats {
+      color: rgba(240, 249, 255, 0.9) !important;
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-peak-row,
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-cabinet-btn,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-peak-row,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-btn {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-cabinet-drawer,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-drawer {
+      background: rgba(12, 10, 18, 0.84);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .popout-peak-item,
+    .profile-score-card[data-pframe="shop_qilin"] .popout-peak-item {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-recent-box,
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-recent-box,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box {
+      background: rgba(10, 12, 20, 0.72);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+    .profile-score-card[data-pframe="shop_xuanwu"] .modal-close-x,
+    .profile-score-card[data-pframe="shop_qilin"] .modal-close-x {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    /* V148: Live Paper Preview inside Shop Test Pad */
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_xuan"] {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 250, 232, 0.9) 0%, transparent 60%),
+        linear-gradient(155deg, #f7eed6 0%, #efe1be 56%, #e7d5aa 100%) !important;
+      border-color: rgba(164, 72, 42, 0.48) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_gold"] {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(253, 224, 71, 0.35) 0%, transparent 18%),
+        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.28) 0%, transparent 16%),
+        radial-gradient(circle at 74% 78%, rgba(253, 224, 71, 0.3) 0%, transparent 20%),
+        linear-gradient(148deg, #fffaf0 0%, #f7ebcb 54%, #eddba8 100%) !important;
+      border: 2px solid rgba(196, 141, 22, 0.65) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_black"] {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(253, 224, 71, 0.55) 0%, transparent 1.8%),
+        radial-gradient(circle at 22% 11%, rgba(245, 158, 11, 0.45) 0%, transparent 1.4%),
+        radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.50) 0%, transparent 1.8%),
+        radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.52) 0%, transparent 2.0%),
+        radial-gradient(circle at 16% 86%, rgba(253, 224, 71, 0.48) 0%, transparent 1.6%),
+        radial-gradient(ellipse at 50% 42%, #231c10 0%, #120f09 52%, #070604 100%) !important;
+      border: 2px solid #d4a63c !important;
+      box-shadow: inset 0 0 26px rgba(217, 160, 42, 0.18), inset 0 0 0 3px rgba(253, 224, 71, 0.16);
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_black"] .mizige-svg line {
+      stroke: rgba(245, 208, 108, 0.44) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_peach"] {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(244, 114, 182, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 86% 84%, rgba(251, 113, 133, 0.18) 0%, transparent 34%),
+        linear-gradient(155deg, #fff5f7 0%, #fce7ee 56%, #f9d8e3 100%) !important;
+      border: 1.8px solid rgba(219, 39, 119, 0.42) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_bamboo"] {
+      background:
+        radial-gradient(circle at 84% 16%, rgba(16, 185, 129, 0.18) 0%, transparent 36%),
+        radial-gradient(circle at 16% 86%, rgba(5, 150, 105, 0.16) 0%, transparent 36%),
+        linear-gradient(155deg, #f2fbf6 0%, #e1f5eb 56%, #d0eddf 100%) !important;
+      border: 1.8px solid rgba(16, 122, 86, 0.48) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_classic"] {
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 44px, rgba(181, 56, 42, 0.10) 44px, rgba(181, 56, 42, 0.10) 45.5px),
+        linear-gradient(160deg, #fbf4e2 0%, #f3e5c4 100%) !important;
+      border: 2.5px double rgba(168, 42, 30, 0.72) !important;
+      box-shadow: inset 0 0 0 3px rgba(251, 244, 226, 0.9), inset 0 0 0 4.5px rgba(168, 42, 30, 0.44);
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_porcelain"] {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.20) 0%, transparent 28%),
+        radial-gradient(circle at 88% 88%, rgba(29, 78, 216, 0.20) 0%, transparent 28%),
+        linear-gradient(155deg, #ffffff 0%, #eff6ff 58%, #dbeafe 100%) !important;
+      border: 2px solid rgba(30, 64, 175, 0.50) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_nebula"] {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(216, 180, 254, 0.30) 0%, transparent 14%),
+        radial-gradient(circle at 78% 26%, rgba(125, 211, 252, 0.26) 0%, transparent 14%),
+        radial-gradient(circle at 72% 80%, rgba(244, 114, 182, 0.24) 0%, transparent 18%),
+        radial-gradient(circle at 50% 45%, #231644 0%, #140d2a 58%, #0a0618 100%) !important;
+      border: 2px solid rgba(192, 132, 252, 0.72) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_nebula"] .mizige-svg line {
+      stroke: rgba(216, 180, 254, 0.34) !important;
+    }
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_pattern"] {
+      background: linear-gradient(155deg, #fffdf8 0%, #f8f2e4 100%) !important;
+      border: 2px double rgba(138, 52, 34, 0.68) !important;
+      box-shadow: 0 0 0 3px rgba(247, 240, 224, 0.92), 0 0 0 4.5px rgba(138, 52, 34, 0.42), inset 0 0 0 4px rgba(181, 56, 42, 0.08);
+    }
+
+    /* V148: Live Preview Showcase Stage for Stamp / Sound / Name Color inside Shop */
+    .shop-live-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 118px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 253, 246, 0.94);
+      border: 1.4px dashed rgba(154, 112, 26, 0.42);
+      text-align: center;
+    }
+    .shop-live-name-dual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .shop-live-name-chip {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      border: 1px solid rgba(45, 38, 30, 0.16);
+    }
+    .shop-live-name-chip.is-light {
+      background: #fffef9;
+      color: #181511;
+    }
+    .shop-live-name-chip.is-dark {
+      background: linear-gradient(135deg, #14111c, #241936);
+      border-color: rgba(253, 224, 71, 0.38);
+      color: #fffbeb;
     }
 
   
@@ -22221,7 +23255,7 @@
        SUPABASE GLOBAL LIVE LEADERBOARD MODAL (风云榜)
   ============================================================ -->
   <div id="leaderboard-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title" aria-hidden="true">
-    <div class="modal-dialog" style="max-width:520px;">
+    <div class="modal-dialog" style="max-width:min(840px, 95vw);">
       <div class="modal-header">
         <h2 id="leaderboard-modal-title" class="modal-title bi-inline">
           <span class="zh-main">风云榜</span>
@@ -23780,9 +24814,42 @@
           clearTimeout(stampClearTimer);
           overlay.innerHTML = '';
 
-          const sealChar = state.stampToggle++ % 2 === 0 ? '过' : '善';
+          const stId = window.__moyunStampId || 'stamp_default';
+          let sealChar = state.stampToggle++ % 2 === 0 ? '过' : '善';
+          let extraStampCls = '';
+          if (stId === 'stamp_jue') {
+            sealChar = '绝';
+          } else if (stId === 'stamp_ding') {
+            sealChar = '顶';
+            extraStampCls = ' stamp-style-oval';
+          } else if (stId === 'stamp_wen') {
+            sealChar = '稳';
+            extraStampCls = ' stamp-style-wen stamp-anim-t1';
+          } else if (stId === 'stamp_cai') {
+            sealChar = '才';
+            extraStampCls = ' stamp-style-round-solid stamp-anim-t1';
+          } else if (stId === 'stamp_ba') {
+            sealChar = '霸';
+            extraStampCls = ' stamp-style-ba stamp-anim-t2';
+          } else if (stId === 'stamp_zhuangyuan') {
+            sealChar = '状元';
+            extraStampCls = ' stamp-style-tall stamp-anim-t2';
+          } else if (stId === 'stamp_yulan') {
+            sealChar = '御览';
+            extraStampCls = ' stamp-style-yulan stamp-anim-t3';
+          } else if (stId === 'stamp_shen') {
+            sealChar = '神';
+            extraStampCls = ' stamp-style-imperial stamp-anim-t2';
+          } else if (stId === 'stamp_custom') {
+            const rawNm = (state.userProfile && state.userProfile.name) ? String(state.userProfile.name).trim() : '墨';
+            const parts = rawNm.split(/\s+/).filter(Boolean);
+            sealChar = parts.length >= 2
+              ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+              : Array.from(rawNm).slice(0, 2).join('').toUpperCase() || '印';
+            extraStampCls = ' stamp-style-custom';
+          }
           const seal = document.createElement('div');
-          seal.className = 'stamp-seal-pop';
+          seal.className = 'stamp-seal-pop' + extraStampCls;
           seal.textContent = sealChar;
           if (showPlusOne) {
             const plus = document.createElement('span');
@@ -26820,10 +27887,128 @@
           return audioCtx;
         }
 
-        function playWordSuccess() {
+        let strokeNoteIdx = 0;
+
+        function playStrokeHit(packOverride) {
+          const pack = packOverride || window.__moyunSoundPack || 'sound_default';
+          if (pack === 'sound_default') return;
           const ctx = getCtx();
           if (!ctx) return;
           const now = ctx.currentTime;
+          try {
+            if (pack === 'sound_guzheng') {
+              // Pentatonic Guzheng pluck cycling C5, D5, E5, G5, A5, C6
+              const pent = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+              const freq = pent[strokeNoteIdx++ % pent.length];
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.18, now + 0.005);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(now); osc.stop(now + 0.48);
+            } else if (pack === 'sound_chime') {
+              const chimes = [1318.5, 1567.98, 1760.0, 2093.0];
+              const freq = chimes[strokeNoteIdx++ % chimes.length];
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.11, now + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.0006, now + 0.52);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(now); osc.stop(now + 0.55);
+            } else if (pack === 'sound_muyu') {
+              // Crisp hollow wooden-fish "cốc!" knock
+              const osc = ctx.createOscillator();
+              const bp = ctx.createBiquadFilter();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              const pitch = 680 + (strokeNoteIdx++ % 3) * 45;
+              osc.frequency.setValueAtTime(pitch, now);
+              osc.frequency.exponentialRampToValueAtTime(pitch * 0.62, now + 0.08);
+              bp.type = 'bandpass';
+              bp.frequency.setValueAtTime(860, now);
+              bp.Q.setValueAtTime(3.2, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.32, now + 0.004);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              osc.connect(bp); bp.connect(g); g.connect(ctx.destination);
+              osc.start(now); osc.stop(now + 0.13);
+            }
+          } catch (_) {}
+        }
+
+        function playWordSuccess(packOverride) {
+          const ctx = getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const pack = packOverride || window.__moyunSoundPack || 'sound_default';
+          if (pack === 'sound_guzheng') {
+            // Sweeping pentatonic Guzheng glissando chord
+            const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+            notes.forEach((f, idx) => {
+              const st = now + idx * 0.045;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.linearRampToValueAtTime(0.14, st + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.0007, st + 0.85);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(st); osc.stop(st + 0.9);
+            });
+            return;
+          }
+          if (pack === 'sound_chime') {
+            // Resonant temple bronze bell + harmonic shimmer
+            const freqs = [1046.5, 1567.98, 2093.0, 2637.0];
+            freqs.forEach((f, idx) => {
+              const st = now + idx * 0.05;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.linearRampToValueAtTime(0.11 / (1 + idx * 0.25), st + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0006, st + 1.15);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(st); osc.stop(st + 1.2);
+            });
+            return;
+          }
+          if (pack === 'sound_muyu') {
+            // Double wooden-fish knock + warm ceremonial mini-drum hit
+            [0, 0.09].forEach((off, k) => {
+              const st = now + off;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(740 + k * 90, st);
+              osc.frequency.exponentialRampToValueAtTime(480, st + 0.08);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.linearRampToValueAtTime(0.24, st + 0.004);
+              g.gain.exponentialRampToValueAtTime(0.001, st + 0.11);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(st); osc.stop(st + 0.12);
+            });
+            const dSt = now + 0.19;
+            const dOsc = ctx.createOscillator();
+            const dG = ctx.createGain();
+            dOsc.type = 'sine';
+            dOsc.frequency.setValueAtTime(190, dSt);
+            dOsc.frequency.exponentialRampToValueAtTime(72, dSt + 0.26);
+            dG.gain.setValueAtTime(0.0001, dSt);
+            dG.gain.linearRampToValueAtTime(0.32, dSt + 0.006);
+            dG.gain.exponentialRampToValueAtTime(0.001, dSt + 0.34);
+            dOsc.connect(dG); dG.connect(ctx.destination);
+            dOsc.start(dSt); dOsc.stop(dSt + 0.36);
+            return;
+          }
           const notes = [587.33, 659.25, 880.0, 987.77, 1174.66];
           const master = ctx.createGain();
           master.gain.setValueAtTime(0.22, now);
@@ -26956,8 +28141,9 @@
           } catch (_) {}
         }
 
-        return { playWordSuccess, playCharComplete, playMistake, playRankUp };
+        return { playWordSuccess, playCharComplete, playMistake, playRankUp, playStrokeHit };
       })();
+      window.SoundFX = SoundFX;
 
       // ============================================================
       // 1. HSK 3.0 DICTIONARY + GITHUB STATIC DATA LOADER (hsk1-3.json)
@@ -31963,7 +33149,7 @@
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
                 `<div class="lb-name-primary">` +
-                `<span class="lb-name">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                `<span class="lb-name${isSelf && window.__moyunNameColorCls ? ' ' + window.__moyunNameColorCls : ''}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
                 (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
                 pokeBtnHtml +
                 `</div>` +
@@ -35501,21 +36687,99 @@
             ? window.__moyunGetInkPaint(ctx, size, size, window.__moyunInkId)
             : null;
           const core = fxPaint ? fxPaint.fill : (colorCore !== undefined ? colorCore : pal.handCore);
+          const isBlackGoldInk = window.__moyunInkId === 'ink_blackgold';
           const isKaishu = brushMode === 'kaishu';
-          ctx.fillStyle = core;
+          const isFeibai = brushMode === 'feibai';
+          const isStarlight = brushMode === 'starlight';
+          if (isBlackGoldInk) {
+            // Crisp razor-sharp gold-leaf border behind pure obsidian lacquer (zero muddy blur!)
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillStyle = '#d9a426';
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = Math.min(1, alpha);
+            ctx.beginPath();
+            if (isKaishu) ctx.ellipse(x, y, r * 1.24 + 1.25, Math.max(0.5, r * 0.68 + 1.1), -0.68, 0, Math.PI * 2);
+            else ctx.arc(x, y, r + 1.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = isBlackGoldInk ? '#0d0c0a' : core;
           ctx.globalAlpha = alpha;
           ctx.beginPath();
           if (isKaishu) {
-            // Expressive Kaishu wolf-hair brush nib tilted at ~-40 deg
             ctx.ellipse(x, y, r * 1.24, Math.max(0.35, r * 0.68), -0.68, 0, Math.PI * 2);
             ctx.fill();
-            // Subtle dry-brush bristle streaks (飞白) on fast sweeps
             if ((velHint || 0) > 0.72 && r > 1.4) {
               ctx.globalAlpha = alpha * 0.26;
               ctx.beginPath();
               ctx.ellipse(x + r * 0.55, y - r * 0.35, r * 0.42, Math.max(0.25, r * 0.2), -0.68, 0, Math.PI * 2);
               ctx.fill();
             }
+          } else if (isFeibai) {
+            // Hành Thư Phi Bạch (飞白): bold sweeping calligraphy core + parallel dry-bristle streaks
+            const v = velHint || 0;
+            const dry = Math.min(1, Math.max(0, (v - 0.32) / 0.85));
+            // Solid bold center stroke (continuous, never dotted)
+            ctx.globalAlpha = alpha * (0.96 - dry * 0.16);
+            ctx.beginPath();
+            ctx.ellipse(x, y, r * (1.28 - dry * 0.22), Math.max(0.55, r * (0.54 - dry * 0.16)), -0.58, 0, Math.PI * 2);
+            ctx.fill();
+            // Parallel dry-bristle outer hair tracks flanking the main stroke
+            const gap = r * (0.42 + dry * 0.42);
+            [-1, 1].forEach((sgn) => {
+              ctx.globalAlpha = alpha * (0.44 - dry * 0.12);
+              ctx.beginPath();
+              ctx.ellipse(x + sgn * gap * 0.82, y - sgn * gap * 0.56, Math.max(0.5, r * 0.62), Math.max(0.28, r * 0.20), -0.58, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            if (dry > 0.28) {
+              ctx.globalAlpha = alpha * 0.24;
+              ctx.beginPath();
+              ctx.ellipse(x + gap * 1.45, y - gap * 0.95, Math.max(0.4, r * 0.42), Math.max(0.22, r * 0.14), -0.58, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (isStarlight) {
+            // Bút Dạ Quang Tinh Vân (星光笔): vivid dual-tone neon nebula aura + white-gold core + 4-pt star glints
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.22;
+            ctx.fillStyle = isErrColor ? core : '#a855f7';
+            ctx.beginPath();
+            ctx.arc(x, y, r * 2.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = alpha * 0.36;
+            ctx.fillStyle = isErrColor ? core : '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(x, y, r * 1.48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = core;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 0.92, 0, Math.PI * 2);
+            ctx.fill();
+            if (!isErrColor) {
+              ctx.globalAlpha = alpha * 0.85;
+              ctx.fillStyle = '#fffbeb';
+              ctx.beginPath();
+              ctx.arc(x, y, Math.max(0.6, r * 0.38), 0, Math.PI * 2);
+              ctx.fill();
+              if (Math.sin(x * 0.42 + y * 0.39) > 0.72) {
+                const sx = x + Math.cos(y * 0.8) * r * 2.1;
+                const sy = y + Math.sin(x * 0.8) * r * 2.1;
+                const sr = Math.max(1.8, r * 0.88);
+                ctx.fillStyle = Math.cos(x) > 0 ? '#fef08a' : '#e0f2fe';
+                ctx.globalAlpha = 0.95;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - sr); ctx.lineTo(sx + sr * 0.28, sy - sr * 0.28);
+                ctx.lineTo(sx + sr, sy); ctx.lineTo(sx + sr * 0.28, sy + sr * 0.28);
+                ctx.lineTo(sx, sy + sr); ctx.lineTo(sx - sr * 0.28, sy + sr * 0.28);
+                ctx.lineTo(sx - sr, sy); ctx.lineTo(sx - sr * 0.28, sy - sr * 0.28);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+            ctx.restore();
           } else {
             ctx.arc(x, y, r, 0, Math.PI * 2);
             ctx.fill();
@@ -35608,8 +36872,8 @@
           lastVel = 0.25;
           // Slightly scaled brush thickness for the Mi-zi-ge box size
           const baseScale = Math.max(0.9, size / 220);
-          const bMode = window.__moyunBrushStyle === 'kaishu' ? 'kaishu' : 'normal';
-          lastRadius = (bMode === 'kaishu' ? 4.4 : 1.65) * baseScale;
+          const bMode = window.__moyunBrushStyle || 'normal';
+          lastRadius = ((bMode === 'kaishu' || bMode === 'feibai') ? 4.4 : (bMode === 'starlight' ? 2.4 : 1.65)) * baseScale;
 
           const pt = { x: pos.x, y: pos.y, r: lastRadius, a: bMode === 'kaishu' ? 0.98 : 0.95, m: bMode, v: 0 };
           activeStroke = [pt];
@@ -35633,9 +36897,10 @@
           lastVel = lastVel * 0.55 + (dist / dt) * 0.45;
 
           const baseScale = Math.max(0.9, size / 220);
-          const bMode = (activeStroke[0] && activeStroke[0].m) || (window.__moyunBrushStyle === 'kaishu' ? 'kaishu' : 'normal');
-          const minR = (bMode === 'kaishu' ? 1.15 : 1.35) * baseScale;
-          const maxR = (bMode === 'kaishu' ? 6.2 : 3.1) * baseScale;
+          const bMode = (activeStroke[0] && activeStroke[0].m) || (window.__moyunBrushStyle || 'normal');
+          const isExpressive = bMode === 'kaishu' || bMode === 'feibai';
+          const minR = (isExpressive ? 1.15 : 1.35) * baseScale;
+          const maxR = (isExpressive ? 6.2 : (bMode === 'starlight' ? 3.5 : 3.1)) * baseScale;
           const normV = Math.min(1, Math.max(0, (lastVel - 0.05) / (bMode === 'kaishu' ? 1.15 : 1.35)));
           let targetR = maxR - Math.pow(normV, bMode === 'kaishu' ? 0.68 : 0.8) * (maxR - minR);
           if (bMode === 'kaishu') {
@@ -35986,17 +37251,37 @@
         dom.mistakeCounterBadge.classList.remove('hidden');
       }
 
-      // Stage 3 "偷看 Xem thoáng": flashes active character's outline for 1.8s ONLY when user clicks
+      // Stage 3 "偷看 Xem thoáng": flashes active character's outline (3.2s + full word flash if Free Peek Talisman active)
       function peekCurrentCharacter() {
         if (state.stage !== 3) return;
         const idx = state.charIdx;
         const writer = state.activeWriters[idx];
         if (!writer || typeof writer.showOutline !== 'function') return;
 
+        let peekMs = 1800;
+        let usedTalisman = false;
+        if (window.MoyunBatch2 && typeof window.MoyunBatch2.consumeFreePeek === 'function') {
+          const left = window.MoyunBatch2.consumeFreePeek();
+          if (left >= 0) {
+            usedTalisman = true;
+            peekMs = 3200;
+            if (typeof showStageBanner === 'function') {
+              showStageBanner('灵眼符发动 · Bùa Soi Nét', `Hiện nét 3.2 giây không tính lỗi (còn ${left} lần)`, 2400);
+            }
+          }
+        }
+
         clearPeekTimer();
         writer.showOutline();
+        if (usedTalisman && dom.promptRevealedHanzi && state.practiceQueue[state.wordIdx]) {
+          dom.promptRevealedHanzi.textContent = state.practiceQueue[state.wordIdx].word;
+          dom.promptRevealedHanzi.classList.remove('hidden');
+        }
         state.peekTimer = setTimeout(() => {
           state.peekTimer = null;
+          if (usedTalisman && dom.promptRevealedHanzi) {
+            dom.promptRevealedHanzi.classList.add('hidden');
+          }
           if (
             state.stage === 3 &&
             state.activeWriters[state.charIdx] === writer &&
@@ -36004,7 +37289,7 @@
           ) {
             try { writer.hideOutline(); } catch (_) {}
           }
-        }, 1800);
+        }, peekMs);
       }
 
       let practiceTurnSeq = 0;
@@ -36351,6 +37636,9 @@
             if (isDualLayer) {
               // Keep the user's real brush stroke permanently on canvas — NO auto-snapping!
               handLayer.commitCorrectStroke();
+            }
+            if (typeof SoundFX !== 'undefined' && SoundFX.playStrokeHit) {
+              SoundFX.playStrokeHit();
             }
             // Trigger equipped shop burst at exact pen-up tip for every correct stroke (handwriting only)
             if (typeof window.__moyunSpawnBurst === 'function') {
@@ -43559,6 +44847,12 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'shop_bamboo', name: '竹林幽韵 · Trúc Lâm', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (380 墨币)', dot: '#1f6b50', ink: '#1b5e46', inkSoft: 'rgba(31,107,80,0.24)', accent: '#2e8f70', petal: '#a7f3d0', style: 'shop_bamboo' },
         { id: 'shop_plum', name: '雪梅映丹 · Tuyết Mai', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (520 墨币)', dot: '#b5384a', ink: '#8f2234', inkSoft: 'rgba(181,56,74,0.24)', accent: '#e14b63', petal: '#ffe4e8', style: 'shop_plum' },
         { id: 'shop_dragon', name: '墨龙凌霄 · Thủy Mặc Long', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (700 墨币)', dot: '#d97706', ink: '#d49b24', inkSoft: 'rgba(217,119,6,0.34)', accent: '#fbbf24', petal: '#fef3c7', style: 'shop_dragon' },
+        { id: 'shop_phoenix', name: '朱雀浴火 · Phượng Hoàng Lửa', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (1120 墨币)', dot: '#ea580c', ink: '#fb923c', inkSoft: 'rgba(234,88,12,0.36)', accent: '#fde047', petal: '#fed7aa', style: 'shop_phoenix' },
+        { id: 'shop_lotus', name: '青莲池韵 · Thanh Liên', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (150 墨币)', dot: '#14b8a6', ink: '#0f766e', inkSoft: 'rgba(20,184,166,0.28)', accent: '#f472b6', petal: '#fbcfe8', style: 'shop_lotus' },
+        { id: 'shop_autumn', name: '秋菊金韵 · Cúc Thu', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (150 墨币)', dot: '#d97706', ink: '#92400e', inkSoft: 'rgba(217,119,6,0.28)', accent: '#f59e0b', petal: '#fde047', style: 'shop_autumn' },
+        { id: 'shop_tiger', name: '白虎啸雪 · Bạch Hổ Tuyết', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (1420 墨币)', dot: '#38bdf8', ink: '#bae6fd', inkSoft: 'rgba(56,189,248,0.34)', accent: '#e0f2fe', petal: '#ffffff', style: 'shop_tiger' },
+        { id: 'shop_xuanwu', name: '玄武镇海 · Huyền Vũ', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (1570 墨币)', dot: '#2dd4bf', ink: '#5eead4', inkSoft: 'rgba(45,212,191,0.34)', accent: '#99f6e4', petal: '#38bdf8', style: 'shop_xuanwu' },
+        { id: 'shop_qilin', name: '麒麟圣兽 · Kỳ Lân Đế Vương', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (2220 墨币)', dot: '#facc15', ink: '#fde047', inkSoft: 'rgba(168,85,247,0.38)', accent: '#e9d5ff', petal: '#fef08a', style: 'shop_qilin' },
         { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
         { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
         { id: 'silver', name: '银雪寒梅', kind: 'rank', minSc: 600, reqLabel: '白银一 (600 SC)', dot: '#6e7c8a', ink: '#435363', inkSoft: 'rgba(110,124,138,0.28)', accent: '#d8e4f0', petal: '#ffffff', style: 'silver' },
@@ -44728,6 +46022,155 @@ function handleWordCompleted(item, opts = {}) {
               ctx.restore();
             }
             ctx.restore();
+          } else if (def.style === 'shop_phoenix') {
+            // SHOP PHOENIX INNER (朱雀浴火): Blazing vermilion-gold flame arc + faint '凤' + rising fire sparks
+            ctx.save();
+            const fArc = ctx.createLinearGradient(0, h * 0.85, w, h * 0.14);
+            fArc.addColorStop(0, 'rgba(185, 28, 28, 0.08)');
+            fArc.addColorStop(0.42, 'rgba(234, 88, 12, 0.28)');
+            fArc.addColorStop(0.76, 'rgba(253, 224, 71, 0.28)');
+            fArc.addColorStop(1, 'rgba(239, 68, 68, 0.05)');
+            ctx.strokeStyle = fArc;
+            ctx.lineWidth = 24;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.04, h * 0.84);
+            ctx.bezierCurveTo(w * 0.34, h * 0.42, w * 0.66, h * 0.64, w * 0.96, h * 0.14);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(251, 146, 60, 0.10)';
+            ctx.font = '400 130px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('凤', w * 0.5, h * 0.45);
+
+            for (let i = 0; i < (isLdm ? 7 : 18); i++) {
+              const p = ((t * (0.20 + (i % 4) * 0.04) + i * 0.12) % 1);
+              const gx = (w * 0.08 + ((i * 61) % (w * 0.84))) + Math.sin(t * 2.2 + i) * 7;
+              const gy = h - p * (h + 16) + 8;
+              ctx.globalAlpha = Math.sin(p * Math.PI) * 0.82;
+              ctx.fillStyle = i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#fb923c' : '#ef4444');
+              ctx.beginPath();
+              ctx.arc(gx, gy, 1.8 + (i % 3) * 0.9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          } else if (def.style === 'shop_tiger') {
+            // SHOP WHITE TIGER INNER (白虎啸雪): Icy frost-silver slash + faint '虎' + drifting snow crystals
+            ctx.save();
+            const tArc = ctx.createLinearGradient(0, h * 0.16, w, h * 0.84);
+            tArc.addColorStop(0, 'rgba(224, 242, 254, 0.06)');
+            tArc.addColorStop(0.45, 'rgba(125, 211, 252, 0.24)');
+            tArc.addColorStop(0.75, 'rgba(255, 255, 255, 0.22)');
+            tArc.addColorStop(1, 'rgba(56, 189, 248, 0.04)');
+            ctx.strokeStyle = tArc;
+            ctx.lineWidth = 22;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.05, h * 0.20);
+            ctx.bezierCurveTo(w * 0.36, h * 0.52, w * 0.64, h * 0.36, w * 0.95, h * 0.82);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.095)';
+            ctx.font = '400 130px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('虎', w * 0.5, h * 0.45);
+
+            for (let i = 0; i < (isLdm ? 7 : 20); i++) {
+              const p = ((t * (0.14 + (i % 4) * 0.03) + i * 0.11) % 1);
+              const gx = (w * 0.06 + ((i * 53) % (w * 0.88))) + Math.sin(t * 1.4 + i) * 8;
+              const gy = p * (h + 16) - 8;
+              ctx.globalAlpha = Math.sin(p * Math.PI) * 0.78;
+              ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#7dd3fc';
+              ctx.beginPath();
+              ctx.arc(gx, gy, 1.5 + (i % 3) * 0.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          } else if (def.style === 'shop_lotus') {
+            ctx.save();
+            for (let r = 0; r < 3; r++) {
+              const p = (t * 0.22 + r * 0.33) % 1;
+              ctx.strokeStyle = `rgba(13,148,136,${((1 - p) * 0.22).toFixed(3)})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.arc(w * 0.5, h * 0.52, 22 + p * Math.min(w, h) * 0.44, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            for (let i = 0; i < 10; i++) {
+              const p = (t * 0.14 + i * 0.17) % 1;
+              const px = w * (0.1 + ((i * 37) % 80) / 100) + Math.sin(t * 1.4 + i) * 10;
+              const py = p * (h + 16) - 8;
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(t * 0.9 + i);
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(244,114,182,0.42)' : 'rgba(20,184,166,0.34)';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, 5.2, 2.4, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (def.style === 'shop_autumn') {
+            ctx.save();
+            for (let i = 0; i < 12; i++) {
+              const p = (t * 0.16 + i * 0.14) % 1;
+              const gx = ((i * 61 + Math.sin(t * 1.2 + i) * 18) % (w + 16)) - 8;
+              const gy = p * (h + 20) - 10;
+              ctx.save();
+              ctx.translate(gx, gy);
+              ctx.rotate(t * 1.1 + i * 0.8);
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(217,119,6,0.42)' : 'rgba(245,158,11,0.48)';
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.arc(0, 0, 6.2, -2.3, -0.8);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (def.style === 'shop_xuanwu') {
+            ctx.save();
+            for (let wv = 0; wv < 3; wv++) {
+              ctx.strokeStyle = `rgba(45,212,191,${(0.16 + wv * 0.05).toFixed(2)})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              for (let x = 0; x <= w; x += 14) {
+                const y = h * (0.68 + wv * 0.10) + Math.sin(x * 0.035 + t * 2.0 + wv * 1.4) * 6;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+            for (let i = 0; i < 14; i++) {
+              const p = (t * 0.22 + i * 0.16) % 1;
+              const bx = ((i * 59) % Math.max(20, w - 20)) + 10 + Math.sin(t * 1.8 + i) * 8;
+              const by = h - p * (h + 16);
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(94,234,212,0.58)' : 'rgba(56,189,248,0.52)';
+              ctx.beginPath();
+              ctx.arc(bx, by, 1.5 + (i % 3) * 0.9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          } else if (def.style === 'shop_qilin') {
+            ctx.save();
+            const qGrad = ctx.createLinearGradient(0, h, w, 0);
+            qGrad.addColorStop(0, 'rgba(168,85,247,0)');
+            qGrad.addColorStop(0.45, 'rgba(250,204,21,0.16)');
+            qGrad.addColorStop(0.55, 'rgba(192,132,252,0.22)');
+            qGrad.addColorStop(1, 'rgba(250,204,21,0)');
+            ctx.fillStyle = qGrad;
+            ctx.fillRect(0, 0, w, h);
+            for (let i = 0; i < 18; i++) {
+              const sx = ((i * 67 + 19) % Math.max(20, w - 16)) + 8;
+              const sy = ((i * 43 + 17) % Math.max(20, h - 16)) + 8;
+              const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.4 + i * 1.1));
+              ctx.fillStyle = i % 3 === 0 ? `rgba(254,240,138,${tw.toFixed(2)})` : `rgba(216,180,254,${(tw * 0.85).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, 1.2 + (i % 3) * 0.85, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
           }
           if (def.style === 'platinum') {
             ctx.save();
@@ -44824,7 +46267,7 @@ function handleWordCompleted(item, opts = {}) {
           }
 
           // Smooth Tapered Chasing Perimeter LED Beams for VIP & Post-Radiant frames
-          if (!isLdm && ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend'].includes(def.style)) {
+          if (!isLdm && ['pro', 'admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin'].includes(def.style)) {
             const pad = 4;
             const topL = Math.max(10, w - pad * 2);
             const rightL = Math.max(10, h - pad * 2);
@@ -44836,6 +46279,14 @@ function handleWordCompleted(item, opts = {}) {
                 ? { count: 2, speed: 185, tail: 78, steps: 20, colTail: '#1d74d8', colHead: '#bae6fd', glow: '#2589f5', width: 2.9 }
                 : def.style === 'dev'
                 ? { count: 2, speed: 225, tail: 62, steps: 18, colTail: '#a1a1aa', colHead: '#ffffff', glow: '#ffffff', width: 2.2 }
+                : def.style === 'shop_phoenix'
+                ? { count: 3, speed: 220, tail: 74, steps: 20, colTail: '#f97316', colHead: '#fef08a', glow: '#fb923c', width: 3.0 }
+                : def.style === 'shop_tiger'
+                ? { count: 3, speed: 215, tail: 74, steps: 20, colTail: '#38bdf8', colHead: '#ffffff', glow: '#7dd3fc', width: 3.0 }
+                : def.style === 'shop_xuanwu'
+                ? { count: 3, speed: 205, tail: 78, steps: 20, colTail: '#0d9488', colHead: '#99f6e4', glow: '#2dd4bf', width: 3.0 }
+                : def.style === 'shop_qilin'
+                ? { count: 4, speed: 235, tail: 82, steps: 22, colTail: '#a855f7', colHead: '#fef08a', glow: '#facc15', width: 3.2 }
                 : { count: 2, speed: 175, tail: 70, steps: 20, colTail: '#e6b235', colHead: '#fff7cc', glow: '#f6d67a', width: 2.5 };
 
             const pointOnPerim = (d) => {
@@ -45179,8 +46630,8 @@ function handleWordCompleted(item, opts = {}) {
         function start(frameId) {
           stop();
           activeFrame = FRAME_MAP[frameId] ? frameId : 'iron';
-          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
-          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon'].includes(activeFrame);
+          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_lotus', 'shop_autumn', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin'].includes(activeFrame);
+          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin'].includes(activeFrame);
           if (cardEl) {
             cardEl.setAttribute('data-pframe', activeFrame);
             cardEl.classList.toggle('is-elite-3d', isElite);
@@ -45510,7 +46961,14 @@ function handleWordCompleted(item, opts = {}) {
         const songArtist = document.getElementById('popout-favsong-artist');
 
         const roleBadge = window.MoyunAccount ? window.MoyunAccount.renderRoleBadge(rowRole, 'md') : '';
-        if (nameEl) nameEl.innerHTML = `${roleBadge}<span>${nameStr.replace(/</g, '&lt;')}</span>`;
+        const brSelf = window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile;
+        const accSess = window.MoyunAccount && window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
+        const isOwnPop = row.id === 'shop_preview'
+          || (brSelf && row.id && row.id === brSelf.id)
+          || (accSess && accSess.username && String(row.id || '').toLowerCase() === ('acc_' + accSess.username).toLowerCase())
+          || (brSelf && brSelf.name && nameStr === brSelf.name);
+        const popNameCls = (isOwnPop && window.__moyunNameColorCls) ? ` class="${window.__moyunNameColorCls}"` : '';
+        if (nameEl) nameEl.innerHTML = `${roleBadge}<span${popNameCls}>${nameStr.replace(/</g, '&lt;')}</span>`;
         if (window.MoyunTitles && window.MoyunTitles.renderPopout) window.MoyunTitles.renderPopout(meta, sc, rowRole);
         if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
         if (scEl) scEl.textContent = `${sc.toLocaleString('vi-VN')} SC`;
@@ -47433,6 +48891,453 @@ function handleWordCompleted(item, opts = {}) {
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText('❖ 墨龙凌霄 ❖', w * 0.5, ty + tagH / 2 + 0.5);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (frameId === 'shop_phoenix') {
+            // SHOP PHOENIX OUTER (朱雀浴火 · 900 xu): Clean unclipped flame wisps, flapping wings & imperial arch
+            const pTop = easeOut3(t / 0.76);
+            const pBot = easeOut3((t - 0.18) / 0.62);
+            const pSeal = easeOut3((t - 0.36) / 0.44);
+            const sway = isLdm ? 0 : Math.sin(t * 2.4) * 3.5;
+
+            ctx.save();
+            // 1. Floating external fire embers & flame wisps safely within canvas bleed
+            if (!isLdm && pTop > 0.25) {
+              const maxOff = Math.max(6, pad - 10);
+              for (let i = 0; i < 16; i++) {
+                const cyc = (t * (0.40 + (i % 4) * 0.08) + i * 0.17) % 1;
+                const side = i % 4;
+                let fx = 0, fy = 0;
+                if (side === 0) {
+                  fx = pad - 5 - Math.sin(cyc * Math.PI) * (maxOff * 0.65);
+                  fy = h - pad - cyc * (h - pad * 2);
+                } else if (side === 1) {
+                  fx = w - pad + 5 + Math.sin(cyc * Math.PI) * (maxOff * 0.65);
+                  fy = h - pad - cyc * (h - pad * 2);
+                } else if (side === 2) {
+                  fx = pad + 12 + ((i * 53) % Math.max(20, w - pad * 2 - 24)) + Math.sin(t * 2.6 + i) * 4;
+                  fy = pad - 4 - cyc * (maxOff * 0.72);
+                } else {
+                  fx = pad + 12 + ((i * 67) % Math.max(20, w - pad * 2 - 24));
+                  fy = h - pad + 4 + Math.sin(cyc * Math.PI) * (maxOff * 0.55);
+                }
+                const fa = Math.sin(cyc * Math.PI) * 0.88 * pTop;
+                ctx.save();
+                ctx.globalAlpha = fa;
+                ctx.translate(fx, fy);
+                ctx.rotate(Math.sin(t * 2.8 + i) * 0.4);
+                const fSize = 2.6 + (i % 3) * 1.2;
+                ctx.fillStyle = i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#fb923c' : '#ef4444');
+                ctx.beginPath();
+                ctx.moveTo(0, -fSize * 1.35);
+                ctx.quadraticCurveTo(fSize * 0.85, 0, 0, fSize);
+                ctx.quadraticCurveTo(-fSize * 0.85, 0, 0, -fSize * 1.35);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+
+            // 2. Imperial stepped fire-gold arch (crisp shadowBlur = 6 so zero canvas edge clipping!)
+            ctx.shadowColor = '#f97316';
+            ctx.shadowBlur = isLdm ? 0 : 6;
+            const topL = [[w * 0.5, pad - 9], [w * 0.35, pad - 9], [w * 0.30, pad - 4], [pad + 15, pad - 4], [pad - 4, pad + 15], [pad - 4, h * 0.46]];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.6, '#dc2626');
+            strokeGrowPoly(ctx, topR, pTop, 3.6, '#dc2626');
+            strokeGrowPoly(ctx, topL, pTop, 1.8, '#fb923c');
+            strokeGrowPoly(ctx, topR, pTop, 1.8, '#fb923c');
+            strokeGrowPoly(ctx, topL, pTop, 0.75, '#fef08a');
+            strokeGrowPoly(ctx, topR, pTop, 0.75, '#fef08a');
+
+            const botL = [[w * 0.5, h - pad + 9], [w * 0.35, h - pad + 9], [w * 0.30, h - pad + 4], [pad + 15, h - pad + 4], [pad - 4, h - pad - 15], [pad - 4, h * 0.54]];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 3.4, '#b91c1c');
+            strokeGrowPoly(ctx, botR, pBot, 3.4, '#b91c1c');
+            strokeGrowPoly(ctx, botL, pBot, 1.6, '#fbbf24');
+            strokeGrowPoly(ctx, botR, pBot, 1.6, '#fbbf24');
+
+            if (pSeal > 0.02) {
+              // Swaying dual-layer phoenix fire tassels
+              [-1, 1].forEach((sgn) => {
+                const tx = sgn < 0 ? pad - 4 : w - pad + 4;
+                const ty = pad + 18;
+                ctx.save();
+                ctx.globalAlpha = pSeal;
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath(); ctx.arc(tx, ty, 3.8, 0, Math.PI * 2); ctx.fill();
+                for (let s = -2; s <= 2; s++) {
+                  ctx.strokeStyle = s === 0 ? '#fef08a' : (Math.abs(s) === 1 ? '#fb923c' : '#dc2626');
+                  ctx.lineWidth = s === 0 ? 1.5 : 1.2;
+                  ctx.beginPath();
+                  ctx.moveTo(tx + s * 1.0, ty + 3);
+                  ctx.quadraticCurveTo(tx + s * 1.6 + sway * sgn * 0.55, ty + 20, tx + s * 2.0 + sway * sgn, ty + 36);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              });
+              // Top Articulated Dual-Layer Phoenix Wing Crest
+              const flap = isLdm ? 0 : Math.sin(t * 2.6) * 0.06;
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 7);
+              ctx.scale(pSeal * (pad <= 18 ? 0.84 : 1), pSeal * (pad <= 18 ? 0.84 : 1));
+              [-1, 1].forEach((dir) => {
+                ctx.save();
+                ctx.rotate(dir * flap);
+                ctx.fillStyle = '#dc2626';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(dir * 12, 3);
+                ctx.lineTo(dir * 52, -13);
+                ctx.lineTo(dir * 40, -2);
+                ctx.lineTo(dir * 60, -4);
+                ctx.lineTo(dir * 42, 5);
+                ctx.lineTo(dir * 50, 8);
+                ctx.lineTo(dir * 22, 9);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#fb923c';
+                ctx.beginPath();
+                ctx.moveTo(dir * 14, 2);
+                ctx.lineTo(dir * 40, -8);
+                ctx.lineTo(dir * 30, 1);
+                ctx.lineTo(dir * 44, -1);
+                ctx.lineTo(dir * 22, 6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              });
+              ctx.fillStyle = '#7f1d1d';
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 1.9;
+              ctx.beginPath();
+              ctx.moveTo(0, -16); ctx.lineTo(16, 0); ctx.lineTo(0, 16); ctx.lineTo(-16, 0);
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef08a';
+              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('凤', 0, 1);
+              ctx.restore();
+
+              // Bottom Engraved Phoenix Plaque
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 196, tagH = 26, tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#2d0806';
+              ctx.strokeStyle = '#fb923c';
+              ctx.lineWidth = 1.8;
+              ctx.fillRect(tx, ty, tagW, tagH);
+              ctx.strokeRect(tx, ty, tagW, tagH);
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef08a';
+              ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('🔥 朱雀浴火 · PHOENIX 🔥', w * 0.5, ty + tagH * 0.52);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (frameId === 'shop_tiger') {
+            // SHOP WHITE TIGER OUTER (白虎啸雪 · 1200 xu): Clean unclipped blizzard crystals, platinum arch & winged crest (no corner triangles!)
+            const pTop = easeOut3(t / 0.76);
+            const pBot = easeOut3((t - 0.18) / 0.62);
+            const pSeal = easeOut3((t - 0.36) / 0.44);
+
+            ctx.save();
+            // 1. Swirling external blizzard crystals safely within canvas bleed
+            if (!isLdm && pTop > 0.25) {
+              const maxOff = Math.max(6, pad - 10);
+              for (let i = 0; i < 18; i++) {
+                const cyc = (t * (0.36 + (i % 4) * 0.08) + i * 0.15) % 1;
+                const side = i % 4;
+                let sx = 0, sy = 0;
+                if (side === 0) {
+                  sx = pad - 5 - Math.sin(cyc * Math.PI) * (maxOff * 0.65);
+                  sy = pad + cyc * (h - pad * 2);
+                } else if (side === 1) {
+                  sx = w - pad + 5 + Math.sin(cyc * Math.PI) * (maxOff * 0.65);
+                  sy = pad + cyc * (h - pad * 2);
+                } else if (side === 2) {
+                  sx = pad + 12 + ((i * 49) % Math.max(20, w - pad * 2 - 24)) + Math.cos(t * 2.2 + i) * 5;
+                  sy = pad - 4 - Math.sin(cyc * Math.PI) * (maxOff * 0.68);
+                } else {
+                  sx = pad + 12 + ((i * 63) % Math.max(20, w - pad * 2 - 24)) - Math.cos(t * 2.2 + i) * 5;
+                  sy = h - pad + 4 + Math.sin(cyc * Math.PI) * (maxOff * 0.6);
+                }
+                const sa = Math.sin(cyc * Math.PI) * 0.9 * pTop;
+                const sr = 2.4 + (i % 3) * 1.2;
+                ctx.save();
+                ctx.globalAlpha = sa;
+                ctx.translate(sx, sy);
+                ctx.rotate(t * 1.8 + i);
+                ctx.fillStyle = i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#bae6fd' : '#38bdf8');
+                ctx.beginPath();
+                ctx.moveTo(0, -sr * 1.35); ctx.lineTo(sr * 0.55, 0);
+                ctx.lineTo(0, sr * 1.35); ctx.lineTo(-sr * 0.55, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+
+            // 2. Platinum-Ice Stepped Imperial Arch (crisp shadowBlur = 6, zero canvas edge clipping!)
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = isLdm ? 0 : 6;
+            const topL = [[w * 0.5, pad - 9], [w * 0.35, pad - 9], [w * 0.30, pad - 4], [pad + 15, pad - 4], [pad - 4, pad + 15], [pad - 4, h * 0.46]];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.6, '#0284c7');
+            strokeGrowPoly(ctx, topR, pTop, 3.6, '#0284c7');
+            strokeGrowPoly(ctx, topL, pTop, 1.8, '#bae6fd');
+            strokeGrowPoly(ctx, topR, pTop, 1.8, '#bae6fd');
+            strokeGrowPoly(ctx, topL, pTop, 0.75, '#ffffff');
+            strokeGrowPoly(ctx, topR, pTop, 0.75, '#ffffff');
+
+            const botL = [[w * 0.5, h - pad + 9], [w * 0.35, h - pad + 9], [w * 0.30, h - pad + 4], [pad + 15, h - pad + 4], [pad - 4, h - pad - 15], [pad - 4, h * 0.54]];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 3.4, '#0369a1');
+            strokeGrowPoly(ctx, botR, pBot, 3.4, '#0369a1');
+            strokeGrowPoly(ctx, botL, pBot, 1.6, '#e0f2fe');
+            strokeGrowPoly(ctx, botR, pBot, 1.6, '#e0f2fe');
+
+            if (pSeal > 0.02) {
+              // Side Frost Crystal Blades (Mid Left & Mid Right)
+              [-1, 1].forEach((dir) => {
+                const sx = dir < 0 ? pad - 5 : w - pad + 5;
+                ctx.save();
+                ctx.globalAlpha = pSeal;
+                ctx.translate(sx, h * 0.5);
+                ctx.fillStyle = '#0c4a6e';
+                ctx.strokeStyle = '#bae6fd';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, -13); ctx.lineTo(dir * 10, 0); ctx.lineTo(0, 13); ctx.lineTo(-dir * 4, 0);
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.restore();
+              });
+              // Top White Tiger Winged Crest
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 7);
+              ctx.scale(pSeal * (pad <= 18 ? 0.84 : 1), pSeal * (pad <= 18 ? 0.84 : 1));
+              [-1, 1].forEach((dir) => {
+                ctx.fillStyle = '#bae6fd';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(dir * 14, 1);
+                ctx.lineTo(dir * 44, -10);
+                ctx.lineTo(dir * 32, 0);
+                ctx.lineTo(dir * 50, 2);
+                ctx.lineTo(dir * 24, 8);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+              });
+              ctx.fillStyle = '#0c192c';
+              ctx.strokeStyle = '#e0f2fe';
+              ctx.lineWidth = 2.0;
+              ctx.beginPath();
+              ctx.moveTo(0, -16); ctx.lineTo(16, 0); ctx.lineTo(0, 16); ctx.lineTo(-16, 0);
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('虎', 0, 1);
+              ctx.restore();
+
+              // Bottom Engraved White Tiger Plaque
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 204, tagH = 26, tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#081221';
+              ctx.strokeStyle = '#7dd3fc';
+              ctx.lineWidth = 1.8;
+              ctx.fillRect(tx, ty, tagW, tagH);
+              ctx.strokeRect(tx, ty, tagW, tagH);
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#e0f2fe';
+              ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('❄️ 白虎啸雪 · WHITE TIGER ❄️', w * 0.5, ty + tagH * 0.52);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (frameId === 'shop_xuanwu') {
+            const pTop = easeOut3(t / 0.76);
+            const pBot = easeOut3((t - 0.18) / 0.62);
+            const pSeal = easeOut3((t - 0.36) / 0.44);
+            ctx.save();
+            if (!isLdm && pTop > 0.25) {
+              const maxOff = Math.max(6, pad - 10);
+              for (let i = 0; i < 16; i++) {
+                const cyc = (t * (0.34 + (i % 4) * 0.07) + i * 0.17) % 1;
+                const side = i % 2;
+                const bx = side === 0 ? pad - 5 - Math.sin(cyc * Math.PI) * (maxOff * 0.6) : w - pad + 5 + Math.sin(cyc * Math.PI) * (maxOff * 0.6);
+                const by = h - pad - cyc * (h - pad * 2);
+                ctx.save();
+                ctx.globalAlpha = Math.sin(cyc * Math.PI) * 0.85 * pTop;
+                ctx.fillStyle = i % 3 === 0 ? '#99f6e4' : '#2dd4bf';
+                ctx.beginPath(); ctx.arc(bx, by, 2.2 + (i % 3) * 1.0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+              }
+            }
+            ctx.shadowColor = '#14b8a6';
+            ctx.shadowBlur = isLdm ? 0 : 6;
+            const topL = [[w * 0.5, pad - 9], [w * 0.34, pad - 9], [w * 0.29, pad - 4], [pad + 15, pad - 4], [pad - 4, pad + 15], [pad - 4, h * 0.46]];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.6, '#0f766e');
+            strokeGrowPoly(ctx, topR, pTop, 3.6, '#0f766e');
+            strokeGrowPoly(ctx, topL, pTop, 1.8, '#2dd4bf');
+            strokeGrowPoly(ctx, topR, pTop, 1.8, '#2dd4bf');
+            strokeGrowPoly(ctx, topL, pTop, 0.75, '#ccfbf1');
+            strokeGrowPoly(ctx, topR, pTop, 0.75, '#ccfbf1');
+
+            const botL = [[w * 0.5, h - pad + 9], [w * 0.34, h - pad + 9], [w * 0.29, h - pad + 4], [pad + 15, h - pad + 4], [pad - 4, h - pad - 15], [pad - 4, h * 0.54]];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 3.4, '#115e59');
+            strokeGrowPoly(ctx, botR, pBot, 3.4, '#115e59');
+            strokeGrowPoly(ctx, botL, pBot, 1.6, '#5eead4');
+            strokeGrowPoly(ctx, botR, pBot, 1.6, '#5eead4');
+
+            if (pSeal > 0.02) {
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 7);
+              ctx.scale(pSeal * (pad <= 18 ? 0.84 : 1), pSeal * (pad <= 18 ? 0.84 : 1));
+              [-1, 1].forEach((dir) => {
+                ctx.fillStyle = '#0f766e';
+                ctx.strokeStyle = '#99f6e4';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(dir * 13, 2);
+                ctx.quadraticCurveTo(dir * 32, -14, dir * 48, -2);
+                ctx.quadraticCurveTo(dir * 34, 8, dir * 15, 7);
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+              });
+              ctx.fillStyle = '#042f2e';
+              ctx.strokeStyle = '#5eead4';
+              ctx.lineWidth = 2.0;
+              ctx.beginPath();
+              for (let k = 0; k < 6; k++) {
+                const a = (Math.PI / 3) * k - Math.PI / 2;
+                const hx = Math.cos(a) * 16, hy = Math.sin(a) * 16;
+                if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+              }
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#ccfbf1';
+              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('玄', 0, 1);
+              ctx.restore();
+
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 196, tagH = 26, tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#042024';
+              ctx.strokeStyle = '#2dd4bf';
+              ctx.lineWidth = 1.8;
+              ctx.fillRect(tx, ty, tagW, tagH);
+              ctx.strokeRect(tx, ty, tagW, tagH);
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#ccfbf1';
+              ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('🐢 玄武镇海 · XUANWU 🐢', w * 0.5, ty + tagH * 0.52);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (frameId === 'shop_qilin') {
+            const pTop = easeOut3(t / 0.76);
+            const pBot = easeOut3((t - 0.18) / 0.62);
+            const pSeal = easeOut3((t - 0.36) / 0.44);
+            ctx.save();
+            if (!isLdm && pTop > 0.25) {
+              const maxOff = Math.max(6, pad - 10);
+              for (let i = 0; i < 20; i++) {
+                const cyc = (t * (0.38 + (i % 4) * 0.08) + i * 0.14) % 1;
+                const side = i % 4;
+                let qx = 0, qy = 0;
+                if (side === 0) { qx = pad - 5 - Math.sin(cyc * Math.PI) * (maxOff * 0.68); qy = h - pad - cyc * (h - pad * 2); }
+                else if (side === 1) { qx = w - pad + 5 + Math.sin(cyc * Math.PI) * (maxOff * 0.68); qy = h - pad - cyc * (h - pad * 2); }
+                else if (side === 2) { qx = pad + 14 + ((i * 53) % Math.max(20, w - pad * 2 - 28)); qy = pad - 4 - Math.sin(cyc * Math.PI) * (maxOff * 0.65); }
+                else { qx = pad + 14 + ((i * 61) % Math.max(20, w - pad * 2 - 28)); qy = h - pad + 4 + Math.sin(cyc * Math.PI) * (maxOff * 0.58); }
+                const qa = Math.sin(cyc * Math.PI) * 0.92 * pTop;
+                const qr = 2.4 + (i % 3) * 1.2;
+                ctx.save();
+                ctx.globalAlpha = qa;
+                ctx.translate(qx, qy);
+                ctx.rotate(t * 2.2 + i);
+                ctx.fillStyle = i % 2 === 0 ? '#fef08a' : '#c084fc';
+                ctx.beginPath();
+                ctx.moveTo(0, -qr * 1.4); ctx.lineTo(qr * 0.45, -qr * 0.45); ctx.lineTo(qr * 1.4, 0);
+                ctx.lineTo(qr * 0.45, qr * 0.45); ctx.lineTo(0, qr * 1.4); ctx.lineTo(-qr * 0.45, qr * 0.45);
+                ctx.lineTo(-qr * 1.4, 0); ctx.lineTo(-qr * 0.45, -qr * 0.45);
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+              }
+            }
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = isLdm ? 0 : 6;
+            const topL = [[w * 0.5, pad - 10], [w * 0.34, pad - 10], [w * 0.28, pad - 4], [pad + 15, pad - 4], [pad - 4, pad + 15], [pad - 4, h * 0.46]];
+            const topR = topL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, topL, pTop, 3.8, '#7e22ce');
+            strokeGrowPoly(ctx, topR, pTop, 3.8, '#7e22ce');
+            strokeGrowPoly(ctx, topL, pTop, 2.0, '#facc15');
+            strokeGrowPoly(ctx, topR, pTop, 2.0, '#facc15');
+            strokeGrowPoly(ctx, topL, pTop, 0.8, '#fef9c3');
+            strokeGrowPoly(ctx, topR, pTop, 0.8, '#fef9c3');
+
+            const botL = [[w * 0.5, h - pad + 10], [w * 0.34, h - pad + 10], [w * 0.28, h - pad + 4], [pad + 15, h - pad + 4], [pad - 4, h - pad - 15], [pad - 4, h * 0.54]];
+            const botR = botL.map(([x, y]) => [w - x, y]);
+            strokeGrowPoly(ctx, botL, pBot, 3.6, '#6b21a8');
+            strokeGrowPoly(ctx, botR, pBot, 3.6, '#6b21a8');
+            strokeGrowPoly(ctx, botL, pBot, 1.8, '#fde047');
+            strokeGrowPoly(ctx, botR, pBot, 1.8, '#fde047');
+
+            if (pSeal > 0.02) {
+              ctx.save();
+              ctx.translate(w * 0.5, pad - 8);
+              ctx.scale(pSeal * (pad <= 18 ? 0.84 : 1), pSeal * (pad <= 18 ? 0.84 : 1));
+              [-1, 1].forEach((dir) => {
+                ctx.fillStyle = '#9333ea';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.moveTo(dir * 13, 3);
+                ctx.lineTo(dir * 54, -14);
+                ctx.lineTo(dir * 42, -1);
+                ctx.lineTo(dir * 62, -2);
+                ctx.lineTo(dir * 38, 7);
+                ctx.lineTo(dir * 18, 9);
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+              });
+              ctx.fillStyle = '#1e0b36';
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(0, -17); ctx.lineTo(17, 0); ctx.lineTo(0, 17); ctx.lineTo(-17, 0);
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef08a';
+              ctx.font = '700 13.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('麒', 0, 1);
+              ctx.restore();
+
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = 194, tagH = 26, tx = w * 0.5 - tagW / 2, ty = h - pad - 6;
+              ctx.fillStyle = '#160829';
+              ctx.strokeStyle = '#facc15';
+              ctx.lineWidth = 1.9;
+              ctx.fillRect(tx, ty, tagW, tagH);
+              ctx.strokeRect(tx, ty, tagW, tagH);
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef08a';
+              ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('👑 麒麟圣兽 · QILIN 👑', w * 0.5, ty + tagH * 0.52);
               ctx.restore();
             }
             ctx.restore();
@@ -51781,7 +53686,16 @@ function handleWordCompleted(item, opts = {}) {
         <button type="button" id="btn-shop-disable-all" class="btn btn-secondary shop-act-btn" style="font-size:0.76rem;padding:4px 10px;">🚫 Không dùng đồ Shop</button>
       </div>
 
-      <div id="shop-body" class="shop-body"></div>
+      <div class="shop-split-layout">
+        <div id="shop-body" class="shop-body"></div>
+        <aside id="shop-preview-pane" class="shop-preview-pane" aria-label="Khung thử đồ Shop">
+          <div class="shop-preview-empty">
+            <div style="font-size:1.75rem;">🖌️</div>
+            <strong style="color:var(--ink-deep);font-size:0.92rem;">Khung Test Trực Tiếp</strong>
+            <span>Bấm vào bất kỳ thẻ <b>Mực, Bút, Giấy, Ấn Triện, Hiệu ứng, Âm Thanh</b> hoặc <b>Màu Tên</b> bên trái để vẽ &amp; nghe thử ngay tại đây mà không cần cuộn trang!</span>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 
@@ -51843,24 +53757,50 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
+      const SHOP_DEFAULTS = ['ink_default', 'brush_normal', 'burst_default', 'paper_default', 'stamp_default', 'sound_default', 'name_default'];
       function readShop() {
         try {
           const raw = localStorage.getItem(SHOP_KEY);
           const obj = raw ? JSON.parse(raw) : null;
           if (obj && typeof obj === 'object') {
-            const owned = Array.isArray(obj.owned) ? obj.owned : ['ink_default', 'brush_normal', 'burst_default'];
-            if (!owned.includes('ink_default')) owned.push('ink_default');
-            if (!owned.includes('brush_normal')) owned.push('brush_normal');
-            if (!owned.includes('burst_default')) owned.push('burst_default');
+            const owned = Array.isArray(obj.owned) ? obj.owned.slice() : SHOP_DEFAULTS.slice();
+            SHOP_DEFAULTS.forEach((d) => { if (!owned.includes(d)) owned.push(d); });
             return {
               coins: Math.max(0, Math.floor(Number(obj.coins) || 0)),
               owned,
-              equipped: Object.assign({ ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, obj.equipped || {}),
+              equipped: Object.assign({
+                ink: 'ink_default',
+                brush: 'brush_normal',
+                burst: 'burst_default',
+                paper: 'paper_default',
+                stamp: 'stamp_default',
+                sound: 'sound_default',
+                namecolor: 'name_default',
+                frame: null,
+              }, obj.equipped || {}),
+              doubleCoinsUntil: Math.max(0, Number(obj.doubleCoinsUntil) || 0),
+              freePeeks: Math.max(0, Math.floor(Number(obj.freePeeks) || 0)),
               updatedAt: Number(obj.updatedAt) || 0,
             };
           }
         } catch (_) {}
-        return { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, updatedAt: 0 };
+        return {
+          coins: 0,
+          owned: SHOP_DEFAULTS.slice(),
+          equipped: {
+            ink: 'ink_default',
+            brush: 'brush_normal',
+            burst: 'burst_default',
+            paper: 'paper_default',
+            stamp: 'stamp_default',
+            sound: 'sound_default',
+            namecolor: 'name_default',
+            frame: null,
+          },
+          doubleCoinsUntil: 0,
+          freePeeks: 0,
+          updatedAt: 0,
+        };
       }
 
       function writeShop(sh) {
@@ -52020,27 +53960,136 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'ink_indigo', cat: 'ink', name: 'Thanh Hoa Lam (青花)', desc: 'Men lam gốm Minh chuyển sắc, vệt nước chàm mượt theo bút.', price: 80, hex: '#25548a', bleed: 'rgba(37, 84, 138, 0.18)' },
         { id: 'ink_gold', cat: 'ink', name: 'Vàng Kim Hoàng Gia', desc: 'Ánh kim đồng vàng cổ trầm sang, bụi vàng lấp lánh & tia sáng lướt nét.', price: 120, hex: '#9a670c', bleed: 'rgba(154, 103, 12, 0.16)' },
         { id: 'ink_violet', cat: 'ink', name: 'Tử Vi Tinh (紫微)', desc: 'Ánh tím tinh vân chuyển sắc, bụi sao lấp lánh & ánh trăng lướt nét.', price: 120, hex: '#5b5fc7', bleed: 'rgba(91, 95, 199, 0.2)' },
+        { id: 'ink_frost', cat: 'ink', name: 'Băng Lam Hàn Băng (寒冰)', desc: 'Mực băng lam chuyển sắc pha lê, ánh sương lướt nét & tinh thể băng rơi theo bút.', price: 180, hex: '#0284c7', bleed: 'rgba(56, 189, 248, 0.24)' },
+        { id: 'ink_flame', cat: 'ink', name: 'Hỏa Diễm Chu Tước (烈焰)', desc: 'Mực đỏ rực chuyển sắc dung nham-vàng kim, sóng nhiệt lướt nét & tàn lửa bay lên theo bút.', price: 220, hex: '#dc2626', bleed: 'rgba(249, 115, 22, 0.26)' },
+        { id: 'ink_amber', cat: 'ink', name: 'Hổ Phách Trà (琥珀茶)', desc: 'Mực nâu trà mật ong chuyển sắc ấm áp, tỏa bụi hổ phách nhẹ theo bút.', price: 140, hex: '#b45309', bleed: 'rgba(217, 119, 6, 0.22)' },
+        { id: 'ink_emerald', cat: 'ink', name: 'Lục Bảo Thạch (祖母绿)', desc: 'Sắc xanh lục bảo sâu ánh pha lê, thả bụi lục bảo theo đường bút.', price: 200, hex: '#047857', bleed: 'rgba(16, 185, 129, 0.24)' },
+        { id: 'ink_sakura_pink', cat: 'ink', name: 'Đào Hoa Lưu Ly (樱粉 · Hồng)', desc: 'Mực hồng anh đào ánh ngọc trai chuyển sắc, vệt sáng hồng kim & cánh hoa đào nhỏ rơi trực tiếp từ đầu bút.', price: 280, hex: '#db2777', bleed: 'rgba(244, 114, 182, 0.28)' },
+        { id: 'ink_moonlight', cat: 'ink', name: 'Mực Nguyệt Bạch (月白银)', desc: 'Ánh bạc ánh trăng phát sáng nhẹ, rơi sương bạc & cực hợp viết trên Hắc Tuyên.', price: 320, hex: '#64748b', bleed: 'rgba(186, 230, 253, 0.30)' },
+        { id: 'ink_rainbow', cat: 'ink', name: 'Cửu Sắc Lưu Quang (流光)', desc: 'Chuyển sắc ngũ sắc mượt theo nét, vệt sáng cầu vồng & sao 4 cánh lấp lánh.', price: 480, hex: '#ec4899', bleed: 'rgba(168, 85, 247, 0.28)' },
+        { id: 'ink_blackgold', cat: 'ink', name: 'Hắc Kim Đế Vương (黑金)', desc: 'Mực đen huyền ánh vàng kim đế vương, lướt tia vàng & rơi vảy vàng lá theo đầu bút.', price: 550, hex: '#292014', bleed: 'rgba(234, 179, 8, 0.32)' },
         { id: 'brush_normal', cat: 'brush', name: 'Nét Bút Thường (常规)', desc: 'Nét viết tròn đều gọn gàng mặc định.', price: 0, icon: '✒️' },
         { id: 'brush_kaishu', cat: 'brush', name: 'Bút Lông Khải Thư (楷书)', desc: 'Nét thanh đậm có mũi bút nhọn, nhấn mực & vệt lông thư pháp.', price: 50, icon: '🖌️' },
-        { id: 'burst_default', cat: 'burst', name: 'Mực Loang Cổ Điển', desc: 'Hiệu ứng mặc định khi hoàn thành chữ.', price: 0, icon: '⚫' },
-        { id: 'burst_sakura', cat: 'burst', name: 'Hoa Đào Rơi', desc: 'Bung cánh hoa đào hồng khi viết xong chữ.', price: 200, icon: '🌸', colors: ['#f472b6', '#fbcfe8', '#e11d48'] },
+
+        { id: 'paper_default', cat: 'paper', name: 'Giấy Trắng Mặc Định', desc: 'Ô tập viết nền trắng sáng tiêu chuẩn.', price: 0, icon: '📄' },
+        { id: 'paper_xuan', cat: 'paper', name: 'Giấy Tuyên Vàng Cổ (宣纸)', desc: 'Nền giấy ngà ấm cổ điển, lưới Mễ Tự màu chu sa nhạt.', price: 100, icon: '📜' },
+        { id: 'paper_gold', cat: 'paper', name: 'Giấy Tuyên Kim Sa (洒金宣)', desc: 'Giấy kem điểm ánh nhũ vàng sang trọng.', price: 100, icon: '✨' },
+        { id: 'paper_pattern', cat: 'paper', name: 'Khung Ô Hồi Văn Cổ (回纹格)', desc: 'Viền kép hồi văn cổ điển bao quanh ô luyện viết.', price: 220, icon: '🏛️' },
+        { id: 'paper_peach', cat: 'paper', name: 'Giấy Tuyên Hoa Đào (桃花笺)', desc: 'Nền giấy hồng phấn nhẹ điểm ánh hoa đào, lưới Mễ Tự sắc hồng son.', price: 180, icon: '🌸' },
+        { id: 'paper_bamboo', cat: 'paper', name: 'Giấy Tuyên Thanh Trúc (竹韵笺)', desc: 'Nền giấy xanh ngọc thanh mát, lưới Mễ Tự màu lục trầm dễ nhìn.', price: 180, icon: '🎋' },
+        { id: 'paper_classic', cat: 'paper', name: 'Giấy Sách Cổ Kẻ Cột (古籍格)', desc: 'Viền kép đỏ son & kẻ cột dọc chuẩn phong cách sách mộc bản cổ.', price: 260, icon: '📕' },
+        { id: 'paper_porcelain', cat: 'paper', name: 'Lụa Thanh Hoa Lam (青花绢)', desc: 'Nền trắng sứ ánh men lam Thanh Hoa góc ô tinh tế.', price: 340, icon: '🏺' },
+        { id: 'paper_black', cat: 'paper', name: 'Hắc Tuyên Ánh Kim (黑宣金)', desc: 'Nền đen tuyền ánh vàng đồng hoàng gia rắc bụi kim sa, tia vàng lướt nhẹ & tự nổi mực sáng.', price: 360, icon: '🖤' },
+        { id: 'paper_nebula', cat: 'paper', name: 'Tử Tuyên Tinh Không (紫宣)', desc: 'Nền tím tinh vân điểm ánh sao mờ, tự đổi mực sáng sang chảnh.', price: 450, icon: '🌌' },
+
+        { id: 'stamp_default', cat: 'stamp', name: 'Ấn Cổ Điển (过 / 善)', desc: 'Con dấu đỏ mặc định khi hoàn thành từ.', price: 0, icon: '🏮' },
+        { id: 'stamp_jue', cat: 'stamp', name: 'Ấn "Tuyệt" (绝)', desc: 'Đóng dấu vuông chu sa khắc chữ 绝 cực chất.', price: 120, icon: '🟥' },
+        { id: 'stamp_ding', cat: 'stamp', name: 'Ấn "Đỉnh" (顶)', desc: 'Dấu bầu dục cổ viền vàng khắc chữ 顶.', price: 160, icon: '🏅' },
+        { id: 'stamp_shen', cat: 'stamp', name: 'Ấn "Thần" (神)', desc: 'Ngọc tỷ nền son chữ vàng phát sáng ✦ 神 ✦.', price: 200, icon: '👑' },
+        { id: 'stamp_wen', cat: 'stamp', name: 'Ấn "Ổn" (稳)', desc: 'Dấu vuông nhỏ gọn nét khắc mảnh sắc nét.', price: 140, icon: '🎯' },
+        { id: 'stamp_cai', cat: 'stamp', name: 'Ấn "Tài" (才)', desc: 'Dấu tròn bạch văn cổ khắc chữ trắng trên nền đỏ son.', price: 180, icon: '🔴' },
+        { id: 'stamp_ba', cat: 'stamp', name: 'Ấn "Bá" (霸)', desc: 'Dấu vuông cỡ lớn viền tàn biên cổ cực uy lực.', price: 280, icon: '🔥' },
+        { id: 'stamp_zhuangyuan', cat: 'stamp', name: 'Ấn "Trạng Nguyên" (状元)', desc: 'Dấu chữ nhật dọc 2 chữ nền son viền vàng kim.', price: 380, icon: '📜' },
+        { id: 'stamp_custom', cat: 'stamp', name: 'Ấn "Tự Khắc Tên" (私印)', desc: 'Khắc 2 chữ cái đầu tên bạn lên con dấu hoàn thành.', price: 450, icon: '✍️' },
+        { id: 'stamp_yulan', cat: 'stamp', name: 'Ấn "Ngự Tỷ" (御览)', desc: 'Dấu hoàng gia viền kép vàng kim phát hào quang rực rỡ.', price: 520, icon: '👑' },
+
+        { id: 'burst_default', cat: 'burst', name: 'Mực Loang Cổ Điển', desc: 'Hiệu ứng mặc định khi hoàn thành nét.', price: 0, icon: '⚫' },
+        { id: 'burst_sakura', cat: 'burst', name: 'Hoa Đào Rơi', desc: 'Bung cánh hoa đào hồng khi viết đúng nét.', price: 200, icon: '🌸', colors: ['#f472b6', '#fbcfe8', '#e11d48'] },
         { id: 'burst_ginkgo', cat: 'burst', name: 'Lá Ngân Hạnh Vàng', desc: 'Mưa ánh vàng ngân hạnh mùa thu.', price: 200, icon: '🍂', colors: ['#eab308', '#f59e0b', '#fde047'] },
         { id: 'burst_firework', cat: 'burst', name: 'Pháo Hoa Chu Sa', desc: 'Bùng nổ tia pháo đỏ vàng rực rỡ.', price: 125, icon: '✨', colors: ['#ef4444', '#f59e0b', '#fbbf24', '#ffffff'] },
+        { id: 'burst_inkwave', cat: 'burst', name: 'Lá Trúc Bay (竹叶)', desc: 'Bung tỏa lá trúc xanh ngọc 360° kèm sương trúc nhẹ nhàng.', price: 180, icon: '🎋', colors: ['#10b981', '#34d399', '#059669'] },
+        { id: 'burst_snow', cat: 'burst', name: 'Tuyết Rơi Băng Tinh (飞雪)', desc: 'Bông tuyết 6 cánh & tinh thể băng lam bung tỏa xoay nhẹ.', price: 220, icon: '❄️', colors: ['#e0f2fe', '#7dd3fc', '#ffffff'] },
+        { id: 'burst_lantern', cat: 'burst', name: 'Đèn Khổng Minh (孔明灯)', desc: '2–3 chiếc đèn lồng phát sáng bay bổng lên trời kèm tàn vàng.', price: 220, icon: '🏮', colors: ['#fb923c', '#fde047', '#f59e0b'] },
+        { id: 'burst_thunder', cat: 'burst', name: 'Sét Thanh Long (青龙雷)', desc: 'Tia sét xanh lam giật sáng chói ngay đầu bút.', price: 240, icon: '⚡', colors: ['#38bdf8', '#7dd3fc', '#ffffff'] },
+        { id: 'burst_lotus', cat: 'burst', name: 'Cánh Sen Hồng (莲韵)', desc: 'Cánh hoa sen hồng bung nở cùng vòng gợn sóng nước trong trẻo.', price: 280, icon: '🪷', colors: ['#f9a8d4', '#f472b6', '#fda4af'] },
+        { id: 'burst_butterfly', cat: 'burst', name: 'Bướm Thủy Mặc (墨蝶)', desc: 'Đàn bướm thủy mặc ánh ngọc vỗ cánh bay tỏa ra từ đầu bút.', price: 350, icon: '🦋', colors: ['#1e293b', '#38bdf8', '#34d399'] },
+        { id: 'burst_phoenix', cat: 'burst', name: 'Hỏa Phượng Vũ (凤羽)', desc: 'Lông vũ đỏ-vàng bốc tàn lửa rực rỡ bung tỏa 360°.', price: 420, icon: '🪶', colors: ['#ef4444', '#f97316', '#fde047'] },
+        { id: 'burst_galaxy', cat: 'burst', name: 'Tinh Hà Bùng Nổ (星河)', desc: 'Sóng tinh vân tím-lam kèm chùm sao 4 cánh & vệt sao băng.', price: 480, icon: '🌠', colors: ['#a855f7', '#38bdf8', '#fef08a'] },
+
+        { id: 'sound_default', cat: 'sound', name: 'Âm Thanh Mặc Định', desc: 'Âm báo nhẹ mặc định khi hoàn thành từ.', price: 0, icon: '🔔' },
+        { id: 'sound_muyu', cat: 'sound', name: 'Gõ Mõ & Trống Chầu (木鱼)', desc: 'Gõ mõ "cốc!" mỗi nét đúng, trống chầu khi xong từ.', price: 160, icon: '🥁' },
+        { id: 'sound_chime', cat: 'sound', name: 'Chuông Gió Đền Cổ (风铃)', desc: 'Tiếng chuông đồng ngân thanh tao theo từng nét.', price: 180, icon: '🎐' },
+        { id: 'sound_guzheng', cat: 'sound', name: 'Cổ Tranh Ngũ Cung (古筝)', desc: 'Mỗi nét gảy 1 nốt ngũ cung, xong từ rải hợp âm đàn.', price: 220, icon: '🪕' },
+
+        { id: 'name_default', cat: 'namecolor', name: 'Màu Tên Mặc Định', desc: 'Màu mực tiêu chuẩn trên Hồ sơ & BXH.', price: 0, icon: '🏷️' },
+        { id: 'name_gold', cat: 'namecolor', name: 'Tên Ánh Hoàng Kim (鎏金)', desc: 'Tên ánh kim vàng rực trên Hồ sơ & BXH.', price: 250, icon: '✨' },
+        { id: 'name_cinnabar', cat: 'namecolor', name: 'Tên Chu Sa Đỏ (朱砂)', desc: 'Sắc đỏ son trầm cổ điển thuần chất trên Hồ sơ & BXH.', price: 260, icon: '❤️‍🔥' },
+        { id: 'name_jade', cat: 'namecolor', name: 'Tên Ngọc Bích (翡翠)', desc: 'Tên chuyển sắc xanh ngọc bích thanh tao.', price: 280, icon: '💚' },
+        { id: 'name_frost', cat: 'namecolor', name: 'Tên Băng Lam (寒冰)', desc: 'Xanh băng chuyển sắc trắng tuyết phối bộ Bạch Hổ.', price: 320, icon: '🧊' },
+        { id: 'name_flame', cat: 'namecolor', name: 'Tên Hỏa Diễm (烈焰)', desc: 'Chuyển sắc đỏ–cam–vàng rực lửa chảy động.', price: 520, icon: '🔥' },
+        { id: 'name_sakura', cat: 'namecolor', name: 'Tên Anh Đào Ngọc Trai (樱粉)', desc: 'Hồng anh đào ánh ngọc trai lấp lánh tinh tế.', price: 580, icon: '🌸' },
+        { id: 'name_aurora', cat: 'namecolor', name: 'Tên Tinh Vân Ngũ Sắc (星云)', desc: 'Tên gradient tím-vàng-lam chuyển động cực nổi.', price: 600, icon: '🌈' },
+        { id: 'name_blackgold', cat: 'namecolor', name: 'Tên Hắc Kim Hoàng Gia (黑金)', desc: 'Chữ đen đồng quét tia vàng kim đế vương cực hiếm.', price: 750, icon: '👑' },
+
         { id: 'shop_bamboo', cat: 'frame', name: 'Khung Trúc Lâm · 竹林', desc: 'Khung 3D giấy trúc ngọc bích theo tên.', price: 380, icon: '🎋' },
         { id: 'shop_plum', cat: 'frame', name: 'Khung Tuyết Mai · 雪梅', desc: 'Khung 3D sắc mai son ánh tuyết theo tên.', price: 520, icon: '🌺' },
         { id: 'shop_dragon', cat: 'frame', name: 'Khung Thủy Mặc Long · 墨龙', desc: 'Khung 3D hắc tuyên nhũ vàng kim theo tên.', price: 700, icon: '🐉' },
-        { id: 'streak_freeze', cat: 'item', name: 'Thẻ Bảo Vệ Streak (护符)', desc: 'Giá tăng dần: 180 → 280 → 480+ xu.', price: 180, icon: '🛡️' },
+        { id: 'shop_lotus', cat: 'frame', name: 'Khung Thanh Liên · 青莲', desc: 'Khung 3D đầm sen xanh ngọc, gợn sóng nước & cánh sen hồng trôi.', price: 150, icon: '🪷' },
+        { id: 'shop_autumn', cat: 'frame', name: 'Khung Cúc Thu · 秋菊', desc: 'Khung 3D vàng mật ong chiều thu cùng lá ngân hạnh rơi viền đồng.', price: 150, icon: '🍂' },
+        { id: 'shop_phoenix', cat: 'frame', name: 'Khung Phượng Hoàng Lửa · 朱雀', desc: 'Khung 3D Tứ Tượng hỏa diễm cánh vàng cao cấp.', price: 1120, icon: '🔥' },
+        { id: 'shop_tiger', cat: 'frame', name: 'Khung Bạch Hổ Tuyết · 白虎', desc: 'Khung 3D Tứ Tượng băng tuyết bạch kim tối thượng.', price: 1420, icon: '❄️' },
+        { id: 'shop_xuanwu', cat: 'frame', name: 'Khung Huyền Vũ · 玄武', desc: 'Hoàn thiện bộ Tứ Tượng: sóng biển thâm lam, lục giác giáp ngọc & aura tỏa ngoài khung.', price: 1570, icon: '🐢' },
+        { id: 'shop_qilin', cat: 'frame', name: 'Khung Kỳ Lân Đế Vương · 麒麟', desc: 'Khung 3D tối thượng nền tinh vân tím–vàng kim, cánh Kỳ Lân & hào quang hoàng gia.', price: 2220, icon: '👑' },
+
+        { id: 'streak_freeze', cat: 'item', name: 'Thẻ Bảo Vệ Streak (护符)', desc: 'Tự cứu chuỗi ngày học khi quên (180 → 280 → 480+ xu).', price: 180, icon: '🛡️' },
+        { id: 'free_peek_pack', cat: 'item', name: 'Bùa Soi Nét ×5 (灵眼符)', desc: '180 xu/cái · Gói 5 lần soi nét Cấp 3 lâu 3.2s + hiện chữ không tính lỗi.', price: 900, icon: '🔮' },
+        { id: 'rename_card', cat: 'item', name: 'Thẻ Đổi Tên Ngay (改名卡)', desc: 'Xóa ngay thời gian chờ khóa đổi tên hiển thị.', price: 300, icon: '🪪' },
       ];
 
       function applyEquippedCosmetics() {
         const sh = readShop();
-        window.__moyunBrushStyle = (sh.equipped && sh.equipped.brush === 'brush_kaishu') ? 'kaishu' : 'normal';
-        const inkItem = SHOP_CATALOG.find((x) => x.id === sh.equipped.ink) || SHOP_CATALOG[0];
+        const eq = sh.equipped || {};
+        const brId = eq.brush || 'brush_normal';
+        window.__moyunBrushStyle = brId === 'brush_kaishu' ? 'kaishu' : 'normal';
+
+        const paperId = eq.paper || 'paper_default';
+        document.documentElement.dataset.writerPaper = paperId === 'paper_default' ? '' : paperId;
+
+        window.__moyunStampId = eq.stamp || 'stamp_default';
+        window.__moyunSoundPack = eq.sound || 'sound_default';
+
+        const ncId = eq.namecolor || 'name_default';
+        const ALL_NAME_FX = ['name-fx-gold', 'name-fx-jade', 'name-fx-aurora', 'name-fx-cinnabar', 'name-fx-frost', 'name-fx-flame', 'name-fx-sakura', 'name-fx-blackgold'];
+        const ncCls = ncId === 'name_gold' ? 'name-fx-gold'
+          : ncId === 'name_jade' ? 'name-fx-jade'
+          : ncId === 'name_aurora' ? 'name-fx-aurora'
+          : ncId === 'name_cinnabar' ? 'name-fx-cinnabar'
+          : ncId === 'name_frost' ? 'name-fx-frost'
+          : ncId === 'name_flame' ? 'name-fx-flame'
+          : ncId === 'name_sakura' ? 'name-fx-sakura'
+          : ncId === 'name_blackgold' ? 'name-fx-blackgold' : '';
+        window.__moyunNameColorCls = ncCls;
+        document.querySelectorAll('.profile-card-name').forEach((el) => {
+          el.classList.remove(...ALL_NAME_FX);
+          if (ncCls) el.classList.add(ncCls);
+        });
+        document.querySelectorAll('.profile-card-box').forEach((boxEl) => {
+          if (ncId && ncId !== 'name_default') boxEl.setAttribute('data-name-fx', ncId);
+          else boxEl.removeAttribute('data-name-fx');
+        });
+
+        const inkItem = SHOP_CATALOG.find((x) => x.id === eq.ink) || SHOP_CATALOG[0];
         window.__moyunInkId = inkItem ? inkItem.id : 'ink_default';
         document.documentElement.dataset.inkMetallic =
-          window.__moyunInkId === 'ink_gold' ? 'gold' : (window.__moyunInkId === 'ink_violet' ? 'violet' : '');
-        if (inkItem && window.__moyunBridge && window.__moyunBridge.setWriterInkColor) {
-          window.__moyunBridge.setWriterInkColor(inkItem.hex, inkItem.bleed);
+          window.__moyunInkId === 'ink_gold' ? 'gold'
+          : window.__moyunInkId === 'ink_violet' ? 'violet'
+          : window.__moyunInkId === 'ink_frost' ? 'frost'
+          : window.__moyunInkId === 'ink_flame' ? 'flame'
+          : window.__moyunInkId === 'ink_sakura_pink' ? 'sakura'
+          : window.__moyunInkId === 'ink_moonlight' ? 'moonlight'
+          : window.__moyunInkId === 'ink_rainbow' ? 'rainbow'
+          : window.__moyunInkId === 'ink_blackgold' ? 'blackgold' : '';
+
+        // Auto-contrast ink on dark papers (paper_black / paper_nebula) if user is on default dark ink
+        const isDarkPaper = paperId === 'paper_black' || paperId === 'paper_nebula';
+        const effHex = (isDarkPaper && window.__moyunInkId === 'ink_default')
+          ? (paperId === 'paper_nebula' ? '#f3e8ff' : '#f7e6b5')
+          : (inkItem ? inkItem.hex : '#191613');
+        const effBleed = (isDarkPaper && window.__moyunInkId === 'ink_default')
+          ? (paperId === 'paper_nebula' ? 'rgba(216, 180, 254, 0.26)' : 'rgba(247, 230, 181, 0.22)')
+          : (inkItem ? inkItem.bleed : null);
+        if (window.__moyunBridge && window.__moyunBridge.setWriterInkColor) {
+          window.__moyunBridge.setWriterInkColor(effHex, effBleed);
         }
         const scoreCard = document.getElementById('profile-score-card');
         if (scoreCard) scoreCard.removeAttribute('data-shop-frame');
@@ -52234,6 +54283,141 @@ function handleWordCompleted(item, opts = {}) {
               ctx.moveTo(-len, 0);
               ctx.lineTo(1.5, 0);
               ctx.stroke();
+            } else if (pt.kind === 'lantern') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(Math.sin(t * pt.swayFreq + pt.phase) * 0.14);
+              const s = pt.size;
+              ctx.shadowColor = 'rgba(251, 146, 60, 0.92)';
+              ctx.shadowBlur = 12;
+              const lg = ctx.createLinearGradient(0, -s * 1.2, 0, s * 0.9);
+              lg.addColorStop(0, '#dc2626');
+              lg.addColorStop(0.45, '#f97316');
+              lg.addColorStop(0.85, '#fde047');
+              lg.addColorStop(1, '#fffbeb');
+              ctx.fillStyle = lg;
+              ctx.beginPath();
+              ctx.moveTo(-s * 0.72, -s * 0.95);
+              ctx.quadraticCurveTo(0, -s * 1.35, s * 0.72, -s * 0.95);
+              ctx.lineTo(s * 0.46, s * 0.75);
+              ctx.lineTo(-s * 0.46, s * 0.75);
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(0, s * 0.42, s * 0.24, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (pt.kind === 'bamboo') {
+              // Slender pointed bamboo leaf fluttering 360°
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              const flip = 0.4 + 0.6 * Math.abs(Math.cos(t * pt.flipFreq + pt.phase));
+              ctx.scale(1, flip);
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 5;
+              ctx.fillStyle = pt.color;
+              ctx.beginPath();
+              ctx.moveTo(-pt.size * 1.15, 0);
+              ctx.quadraticCurveTo(0, -pt.size * 0.46, pt.size * 1.25, 0);
+              ctx.quadraticCurveTo(0, pt.size * 0.46, -pt.size * 1.15, 0);
+              ctx.closePath();
+              ctx.fill();
+            } else if (pt.kind === 'snowflake') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              ctx.strokeStyle = pt.color;
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 6;
+              ctx.lineWidth = 1.2;
+              ctx.lineCap = 'round';
+              const s = pt.size;
+              for (let k = 0; k < 3; k++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+                ctx.stroke();
+              }
+            } else if (pt.kind === 'butterfly') {
+              const spd = Math.hypot(pt.vx, pt.vy);
+              const ang = spd > 1 ? Math.atan2(pt.vy, pt.vx) + Math.PI * 0.5 : pt.rot;
+              const flap = 0.25 + 0.75 * Math.abs(Math.sin(t * 14 + pt.phase));
+              const s = pt.size;
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(ang);
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 6;
+              ctx.fillStyle = pt.color;
+              [-1, 1].forEach((dir) => {
+                ctx.save();
+                ctx.scale(dir * flap, 1);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(s * 0.9, -s * 0.85, s * 1.25, -s * 0.1, s * 0.45, s * 0.12);
+                ctx.bezierCurveTo(s * 0.85, s * 0.35, s * 0.55, s * 0.9, 0, s * 0.35);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              });
+            } else if (pt.kind === 'feather') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              const flip = 0.45 + 0.55 * Math.abs(Math.cos(t * pt.flipFreq + pt.phase));
+              ctx.scale(1, flip);
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 8;
+              const s = pt.size;
+              ctx.fillStyle = pt.color;
+              ctx.beginPath();
+              ctx.moveTo(-s * 1.25, 0);
+              ctx.quadraticCurveTo(-s * 0.1, -s * 0.52, s * 1.3, 0);
+              ctx.quadraticCurveTo(-s * 0.1, s * 0.52, -s * 1.25, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = '#fef08a';
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(-s * 1.1, 0); ctx.lineTo(s * 1.0, 0);
+              ctx.stroke();
+            } else if (pt.kind === 'lotusflower') {
+              // Recognizable stylized pink lotus blossom (cupped 5-petal lotus silhouette + golden heart + jade calyx)
+              const bloom = easeOutCubic(Math.min(1, prog * 2.1));
+              const R = pt.size * (0.45 + 0.65 * bloom);
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              ctx.shadowColor = 'rgba(236, 72, 153, 0.45)';
+              ctx.shadowBlur = 4;
+              const drawLotusPetal = (ang, len, wid, col) => {
+                ctx.save();
+                ctx.rotate(ang);
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.moveTo(0, R * 0.22);
+                ctx.quadraticCurveTo(wid, -len * 0.32, 0, -len);
+                ctx.quadraticCurveTo(-wid, -len * 0.32, 0, R * 0.22);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              };
+              // Outer wide side petals (soft blush pink)
+              drawLotusPetal(-1.02, R * 0.88, R * 0.34, '#fbcfe8');
+              drawLotusPetal( 1.02, R * 0.88, R * 0.34, '#fbcfe8');
+              // Mid cupped petals (medium lotus pink)
+              drawLotusPetal(-0.52, R * 1.02, R * 0.38, '#f472b6');
+              drawLotusPetal( 0.52, R * 1.02, R * 0.38, '#f472b6');
+              // Center tall lotus petal (vivid rose pink)
+              drawLotusPetal(0, R * 1.15, R * 0.40, '#ec4899');
+              // Inner pearl highlight on center petal
+              drawLotusPetal(0, R * 0.68, R * 0.20, '#fff1f2');
+              // Tiny golden stamen heart at base
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fde047';
+              ctx.beginPath();
+              ctx.arc(0, R * 0.14, R * 0.17, 0, Math.PI * 2);
+              ctx.fill();
+              // Delicate jade lotus calyx cup underneath
+              ctx.fillStyle = '#10b981';
+              ctx.beginPath();
+              ctx.ellipse(0, R * 0.32, R * 0.42, R * 0.12, 0, 0, Math.PI * 2);
+              ctx.fill();
             } else if (pt.kind === 'star') {
               ctx.translate(pt.x, pt.y);
               ctx.rotate(pt.rot);
@@ -52371,6 +54555,235 @@ function handleWordCompleted(item, opts = {}) {
             return;
           }
 
+          if (id === 'burst_inkwave') {
+            // Lá Trúc Bay (竹叶): Jade-green bamboo leaves radiating cleanly 360° with light jade mist
+            rings.push({ x: cx, y: cy, r0: 5, r1: 38, dur: 0.64, delay: 0, age: 0, alpha: 0.34, strokeAlpha: 0.52, lw: 1.1, rgb: '16, 185, 129' });
+            const bCols = ['#059669', '#10b981', '#34d399', '#6ee7b7'];
+            for (let i = 0; i < 14; i++) {
+              const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.32;
+              const spd = 56 + Math.random() * 68;
+              parts.push({
+                kind: 'bamboo', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 8,
+                drag: 0.935, grav: 16, swayFreq: 4.0 + Math.random() * 2.2, swayAmp: 10 + Math.random() * 8,
+                phase: Math.random() * Math.PI * 2,
+                rot: ang, vrot: (Math.random() - 0.5) * 3.8,
+                flipFreq: 4.2 + Math.random() * 2.4,
+                size: 4.8 + Math.random() * 2.6, alpha: 0.84,
+                color: bCols[i % bCols.length], glow: 'rgba(16, 185, 129, 0.58)',
+                dur: 0.72 + Math.random() * 0.26, delay: Math.random() * 0.04, age: 0,
+              });
+            }
+            for (let s = 0; s < 6; s++) {
+              const ang = (Math.PI * 2 * s) / 6 + Math.random() * 0.5;
+              const spd = 34 + Math.random() * 44;
+              parts.push({
+                kind: 'spark', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 10,
+                drag: 0.92, grav: 8, swayFreq: 0, swayAmp: 0, phase: 0,
+                rot: 0, vrot: 0, flipFreq: 0,
+                size: 1.6 + Math.random() * 1.0, alpha: 0.65,
+                color: '#d1fae5', glow: 'rgba(52, 211, 153, 0.8)',
+                dur: 0.54 + Math.random() * 0.2, delay: 0.03, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_snow') {
+            rings.push({ x: cx, y: cy, r0: 5, r1: 42, dur: 0.68, delay: 0, age: 0, alpha: 0.36, strokeAlpha: 0.58, lw: 1.1, rgb: '125, 211, 252' });
+            const snCols = ['#ffffff', '#e0f2fe', '#7dd3fc', '#bae6fd'];
+            for (let i = 0; i < 14; i++) {
+              const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.38;
+              const spd = 48 + Math.random() * 64;
+              parts.push({
+                kind: i % 3 === 0 ? 'star' : 'snowflake', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 8,
+                drag: 0.94, grav: 20, swayFreq: 3.6 + Math.random() * 2, swayAmp: 10 + Math.random() * 8,
+                phase: Math.random() * Math.PI * 2, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 3.5, flipFreq: 0,
+                size: 4.2 + Math.random() * 2.4, alpha: 0.88,
+                color: snCols[i % snCols.length], glow: 'rgba(56, 189, 248, 0.78)',
+                dur: 0.82 + Math.random() * 0.3, delay: Math.random() * 0.04, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_lotus') {
+            // Cánh Sen Hồng (莲韵): 5 crisp stylized pink lotus flowers blooming outward + 2 serene aqua water ripples
+            rings.push({ x: cx, y: cy, r0: 5, r1: 38, dur: 0.64, delay: 0, age: 0, alpha: 0.34, strokeAlpha: 0.56, lw: 1.3, rgb: '45, 212, 191' });
+            rings.push({ x: cx, y: cy, r0: 8, r1: 56, dur: 0.84, delay: 0.14, age: 0, alpha: 0.22, strokeAlpha: 0.40, lw: 1.0, rgb: '244, 114, 182' });
+            const flowerCnt = 5;
+            for (let i = 0; i < flowerCnt; i++) {
+              const ang = (Math.PI * 2 * i) / flowerCnt - Math.PI * 0.5 + (Math.random() - 0.5) * 0.20;
+              const spd = 44 + Math.random() * 26;
+              parts.push({
+                kind: 'lotusflower', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 8,
+                drag: 0.92, grav: 6, swayFreq: 2.6, swayAmp: 4,
+                phase: i * 1.2, rot: (Math.random() - 0.5) * 0.45, vrot: (Math.random() - 0.5) * 0.65,
+                flipFreq: 0, size: 10.5 + Math.random() * 2.2, alpha: 0.95,
+                color: '#ec4899', glow: 'rgba(236, 72, 153, 0.55)',
+                dur: 0.86 + Math.random() * 0.20, delay: i * 0.03, age: 0,
+              });
+            }
+            for (let d = 0; d < 6; d++) {
+              const ang = (Math.PI * 2 * d) / 6 + 0.3;
+              const spd = 24 + Math.random() * 24;
+              parts.push({
+                kind: 'spark', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 12,
+                drag: 0.94, grav: -10, swayFreq: 0, swayAmp: 0, phase: 0,
+                rot: 0, vrot: 0, flipFreq: 0,
+                size: 1.6 + Math.random() * 0.9, alpha: 0.82,
+                color: d % 2 === 0 ? '#fde047' : '#a7f3d0', glow: 'rgba(45, 212, 191, 0.82)',
+                dur: 0.65 + Math.random() * 0.2, delay: 0.05, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_butterfly') {
+            rings.push({ x: cx, y: cy, r0: 4, r1: 40, dur: 0.62, delay: 0, age: 0, alpha: 0.32, strokeAlpha: 0.48, lw: 1.1, rgb: '56, 189, 248' });
+            const bfCols = ['#1e293b', '#0f766e', '#0284c7', '#334155'];
+            for (let i = 0; i < 5; i++) {
+              const ang = (Math.PI * 2 * i) / 5 - Math.PI * 0.5 + (Math.random() - 0.5) * 0.45;
+              const spd = 54 + Math.random() * 44;
+              parts.push({
+                kind: 'butterfly', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 14,
+                drag: 0.96, grav: -10, swayFreq: 5.2 + Math.random() * 2, swayAmp: 16,
+                phase: i * 1.3, rot: ang, vrot: 0, flipFreq: 0,
+                size: 6.4 + Math.random() * 2.4, alpha: 0.9,
+                color: bfCols[i % bfCols.length], glow: 'rgba(56, 189, 248, 0.72)',
+                dur: 0.98 + Math.random() * 0.3, delay: i * 0.035, age: 0,
+              });
+            }
+            for (let s = 0; s < 8; s++) {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = 28 + Math.random() * 44;
+              parts.push({
+                kind: 'spark', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                drag: 0.92, grav: 6, swayFreq: 0, swayAmp: 0, phase: 0, rot: 0, vrot: 0, flipFreq: 0,
+                size: 1.6 + Math.random() * 1.1, alpha: 0.72,
+                color: '#7dd3fc', glow: 'rgba(56, 189, 248, 0.85)',
+                dur: 0.62 + Math.random() * 0.22, delay: 0.04, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_phoenix') {
+            rings.push({ x: cx, y: cy, r0: 5, r1: 46, dur: 0.56, delay: 0, age: 0, alpha: 0.46, strokeAlpha: 0.72, lw: 1.5, rgb: '249, 115, 22' });
+            rings.push({ x: cx, y: cy, r0: 7, r1: 58, dur: 0.72, delay: 0.08, age: 0, alpha: 0.30, strokeAlpha: 0.48, lw: 1.0, rgb: '253, 224, 71' });
+            const phCols = ['#dc2626', '#f97316', '#f59e0b', '#fb923c'];
+            for (let i = 0; i < 12; i++) {
+              const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.3;
+              const spd = 64 + Math.random() * 68;
+              parts.push({
+                kind: 'feather', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 14,
+                drag: 0.93, grav: 12, swayFreq: 4.0, swayAmp: 10,
+                phase: i, rot: ang, vrot: (Math.random() - 0.5) * 3.6, flipFreq: 4.0,
+                size: 5.8 + Math.random() * 2.6, alpha: 0.9,
+                color: phCols[i % phCols.length], glow: 'rgba(249, 115, 22, 0.88)',
+                dur: 0.82 + Math.random() * 0.28, delay: Math.random() * 0.03, age: 0,
+              });
+            }
+            for (let s = 0; s < 10; s++) {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = 44 + Math.random() * 66;
+              parts.push({
+                kind: 'spark', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 22,
+                drag: 0.93, grav: -16, swayFreq: 0, swayAmp: 0, phase: 0, rot: 0, vrot: 0, flipFreq: 0,
+                size: 1.9 + Math.random() * 1.4, alpha: 0.88,
+                color: s % 2 === 0 ? '#fef08a' : '#fb923c', glow: 'rgba(253, 224, 71, 0.92)',
+                dur: 0.68 + Math.random() * 0.26, delay: 0.02, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_galaxy') {
+            rings.push({ x: cx, y: cy, r0: 4, r1: 48, dur: 0.56, delay: 0, age: 0, alpha: 0.48, strokeAlpha: 0.78, lw: 1.6, rgb: '168, 85, 247' });
+            rings.push({ x: cx, y: cy, r0: 6, r1: 62, dur: 0.74, delay: 0.08, age: 0, alpha: 0.34, strokeAlpha: 0.56, lw: 1.1, rgb: '56, 189, 248' });
+            const gxCols = ['#c084fc', '#38bdf8', '#fde047', '#f472b6', '#ffffff'];
+            for (let i = 0; i < 16; i++) {
+              const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.26;
+              const spd = 68 + Math.random() * 78;
+              parts.push({
+                kind: i % 3 === 0 ? 'streak' : 'star', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                drag: 0.92, grav: 4, swayFreq: 0, swayAmp: 0, phase: 0,
+                rot: ang, vrot: (Math.random() - 0.5) * 5.0, flipFreq: 0,
+                size: i % 3 === 0 ? (7.2 + Math.random() * 4.2) : (3.8 + Math.random() * 2.6), lw: 1.6, alpha: 0.92,
+                color: gxCols[i % gxCols.length], glow: 'rgba(168, 85, 247, 0.88)',
+                dur: 0.74 + Math.random() * 0.26, delay: Math.random() * 0.03, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_lantern') {
+            // Đèn Khổng Minh (孔明灯): 2-3 graceful glowing sky lanterns rising with gentle embers
+            rings.push({ x: cx, y: cy, r0: 5, r1: 36, dur: 0.64, delay: 0, age: 0, alpha: 0.32, strokeAlpha: 0.45, lw: 1.2, rgb: '249, 115, 22' });
+            const lanternCount = Math.random() < 0.5 ? 2 : 3;
+            for (let i = 0; i < lanternCount; i++) {
+              const spreadX = (i - (lanternCount - 1) / 2) * 20 + (Math.random() - 0.5) * 10;
+              parts.push({
+                kind: 'lantern', x: cx + spreadX, y: cy + (Math.random() - 0.5) * 8,
+                vx: (Math.random() - 0.5) * 16, vy: -42 - Math.random() * 28,
+                drag: 0.988, grav: -24, swayFreq: 2.6 + Math.random() * 1.2, swayAmp: 12 + Math.random() * 8,
+                phase: Math.random() * Math.PI * 2, rot: 0, vrot: 0, flipFreq: 0,
+                size: 6.4 + Math.random() * 2.4, alpha: 0.95,
+                color: '#fb923c', glow: 'rgba(251, 146, 60, 0.92)',
+                dur: 1.2 + Math.random() * 0.35, delay: i * 0.07, age: 0,
+              });
+            }
+            for (let s = 0; s < 7; s++) {
+              parts.push({
+                kind: 'star', x: cx + (Math.random() - 0.5) * 24, y: cy + (Math.random() - 0.5) * 10,
+                vx: (Math.random() - 0.5) * 24, vy: -26 - Math.random() * 38,
+                drag: 0.96, grav: -16, swayFreq: 3.5, swayAmp: 6, phase: s,
+                rot: Math.random() * Math.PI, vrot: 2.2, flipFreq: 0,
+                size: 2.0 + Math.random() * 1.4, alpha: 0.78,
+                color: s % 2 === 0 ? '#fef08a' : '#fb923c', glow: 'rgba(253, 224, 71, 0.85)',
+                dur: 0.82 + Math.random() * 0.3, delay: Math.random() * 0.1, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'burst_thunder') {
+            rings.push({ x: cx, y: cy, r0: 3, r1: 44, dur: 0.42, delay: 0, age: 0, alpha: 0.48, strokeAlpha: 0.78, lw: 1.6, rgb: '56, 189, 248' });
+            rings.push({ x: cx, y: cy, r0: 5, r1: 56, dur: 0.52, delay: 0.06, age: 0, alpha: 0.3, strokeAlpha: 0.5, lw: 1.0, rgb: '224, 242, 254' });
+            const thCols = ['#38bdf8', '#7dd3fc', '#ffffff'];
+            for (let i = 0; i < 16; i++) {
+              const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+              const spd = 95 + Math.random() * 85;
+              parts.push({
+                kind: 'streak', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                drag: 0.89, grav: 0, swayFreq: 18, swayAmp: 14, phase: i,
+                rot: ang, vrot: 0, flipFreq: 0,
+                size: 8 + Math.random() * 5, lw: 1.8, alpha: 0.88,
+                color: thCols[i % thCols.length], glow: 'rgba(56, 189, 248, 0.95)',
+                dur: 0.38 + Math.random() * 0.16, delay: 0, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
           // burst_firework (Pháo Hoa Chu Sa): silky dual ring + delicate glowing comet streaks + 2nd-stage soft embers
           rings.push({ x: cx, y: cy, r0: 4, r1: 38, dur: 0.52, delay: 0, age: 0, alpha: 0.42, strokeAlpha: 0.65, lw: 1.2, rgb: '239, 68, 68' });
           rings.push({ x: cx, y: cy, r0: 5, r1: 46, dur: 0.62, delay: 0.08, age: 0, alpha: 0.3, strokeAlpha: 0.52, lw: 1, rgb: '251, 191, 36' });
@@ -52457,6 +54870,85 @@ function handleWordCompleted(item, opts = {}) {
             glow: 'rgba(167, 139, 250, 0.85)',
             metallic: true,
           },
+          ink_frost: {
+            stops: ['#0c4a6e', '#0284c7', '#38bdf8', '#bae6fd', '#0369a1'],
+            bleed: 'rgba(56, 189, 248, 0.26)',
+            spec: 'rgba(224, 242, 254, 0.72)',
+            ringRgb: '56, 189, 248',
+            motes: ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8'],
+            glow: 'rgba(56, 189, 248, 0.75)',
+            metallic: true,
+            trailKind: 'frost',
+          },
+          ink_flame: {
+            stops: ['#7f1d1d', '#dc2626', '#f97316', '#fde047', '#b91c1c'],
+            bleed: 'rgba(249, 115, 22, 0.28)',
+            spec: 'rgba(254, 240, 138, 0.72)',
+            ringRgb: '249, 115, 22',
+            motes: ['#fef08a', '#fb923c', '#ef4444', '#ffffff'],
+            glow: 'rgba(249, 115, 22, 0.78)',
+            metallic: true,
+            trailKind: 'flame',
+          },
+          ink_amber: {
+            stops: ['#78350f', '#b45309', '#f59e0b', '#92400e'],
+            bleed: 'rgba(217, 119, 6, 0.22)',
+            spec: 'rgba(254, 243, 199, 0.55)',
+            ringRgb: '217, 119, 6',
+            motes: ['#fbbf24', '#f59e0b', '#fde68a'],
+            glow: 'rgba(245, 158, 11, 0.62)',
+            metallic: false,
+          },
+          ink_emerald: {
+            stops: ['#064e3b', '#047857', '#10b981', '#34d399', '#065f46'],
+            bleed: 'rgba(16, 185, 129, 0.24)',
+            spec: 'rgba(209, 250, 229, 0.65)',
+            ringRgb: '16, 185, 129',
+            motes: ['#34d399', '#6ee7b7', '#a7f3d0', '#ffffff'],
+            glow: 'rgba(16, 185, 129, 0.72)',
+            metallic: true,
+          },
+          ink_sakura_pink: {
+            stops: ['#9d174d', '#db2777', '#f472b6', '#fbcfe8', '#ec4899'],
+            bleed: 'rgba(244, 114, 182, 0.30)',
+            spec: 'rgba(255, 241, 242, 0.78)',
+            ringRgb: '244, 114, 182',
+            motes: ['#fbcfe8', '#f472b6', '#fda4af', '#fff1f2', '#fde047'],
+            glow: 'rgba(244, 114, 182, 0.82)',
+            metallic: true,
+            trailKind: 'sakura',
+          },
+          ink_moonlight: {
+            stops: ['#475569', '#94a3b8', '#e0f2fe', '#cbd5e1', '#7dd3fc'],
+            bleed: 'rgba(186, 230, 253, 0.34)',
+            spec: 'rgba(255, 255, 255, 0.85)',
+            ringRgb: '186, 230, 253',
+            motes: ['#ffffff', '#e0f2fe', '#bae6fd', '#cbd5e1'],
+            glow: 'rgba(186, 230, 253, 0.85)',
+            metallic: true,
+            trailKind: 'frost',
+          },
+          ink_rainbow: {
+            stops: ['#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#a855f7'],
+            bleed: 'rgba(168, 85, 247, 0.28)',
+            spec: 'rgba(255, 255, 255, 0.82)',
+            ringRgb: '168, 85, 247',
+            motes: ['#f472b6', '#fbbf24', '#34d399', '#38bdf8', '#c084fc', '#ffffff'],
+            glow: 'rgba(168, 85, 247, 0.85)',
+            metallic: true,
+            trailKind: 'rainbow',
+          },
+          ink_blackgold: {
+            stops: ['#0a0908', '#1c1812', '#0d0b09', '#241d13', '#090807'],
+            bleed: 'rgba(14, 12, 10, 0.14)',
+            spec: 'rgba(254, 240, 138, 0.95)',
+            ringRgb: '234, 179, 8',
+            motes: ['#fef08a', '#f5c542', '#eab308', '#ffffff'],
+            glow: 'rgba(245, 197, 66, 0.92)',
+            metallic: true,
+            goldRim: true,
+            trailKind: 'blackgold',
+          },
         };
 
         let lastTrailTs = 0;
@@ -52477,32 +54969,40 @@ function handleWordCompleted(item, opts = {}) {
           if (parts.length > 44) return;
           ensureCanvas();
 
-          const ang = Math.random() * Math.PI * 2;
-          const spd = (fx.metallic ? 12 : 8) + Math.random() * (fx.metallic ? 18 : 12);
-          const isStar = fx.metallic;
-          parts.push({
-            kind: isStar ? 'star' : 'spark',
-            noShadow: true,
-            x: cx + (Math.random() - 0.5) * 5,
-            y: cy + (Math.random() - 0.5) * 5,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - (fx.metallic ? 6 : 2),
-            drag: 0.91,
-            grav: fx.metallic ? 6 : 12,
-            swayFreq: 3.0,
-            swayAmp: fx.metallic ? 5 : 2,
-            phase: Math.random() * Math.PI * 2,
-            rot: Math.random() * Math.PI,
-            vrot: (Math.random() - 0.5) * 4.5,
-            flipFreq: 0,
-            size: isStar ? (2.6 + Math.random() * 2.0) : (1.3 + Math.random() * 1.2),
-            alpha: fx.metallic ? 0.82 : 0.52,
-            color: fx.motes[Math.floor(Math.random() * fx.motes.length)],
-            glow: 'transparent',
-            dur: (fx.metallic ? 0.42 : 0.32) + Math.random() * 0.16,
-            delay: 0,
-            age: 0,
-          });
+          const tKind = fx.trailKind || '';
+          const burstCnt = (tKind === 'sakura' || tKind === 'rainbow' || tKind === 'blackgold') ? 3 : (tKind === 'flame' || tKind === 'frost' ? 2 : 1);
+          for (let k = 0; k < burstCnt; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = (fx.metallic ? 16 : 8) + Math.random() * (fx.metallic ? 24 : 12);
+            const pKind = tKind === 'sakura'
+              ? (k === 0 ? 'petal' : 'star')
+              : (tKind === 'flame' ? (k === 0 ? 'streak' : 'spark')
+              : (fx.metallic ? 'star' : 'spark'));
+            parts.push({
+              kind: pKind,
+              noShadow: !tKind,
+              x: cx + (Math.random() - 0.5) * 8,
+              y: cy + (Math.random() - 0.5) * 8,
+              vx: Math.cos(ang) * spd,
+              vy: tKind === 'flame' ? (-26 - Math.random() * 34) : (Math.sin(ang) * spd - (tKind === 'sakura' ? 10 : 5)),
+              drag: tKind === 'sakura' ? 0.94 : 0.91,
+              grav: tKind === 'flame' ? -22 : (tKind === 'sakura' ? 38 : (tKind === 'frost' ? 18 : (fx.metallic ? 6 : 12))),
+              swayFreq: tKind === 'sakura' ? 4.8 : 3.2,
+              swayAmp: tKind === 'sakura' ? 14 : (fx.metallic ? 6 : 2),
+              phase: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 5.0,
+              flipFreq: tKind === 'sakura' ? 4.6 : 0,
+              size: pKind === 'petal' ? (3.8 + Math.random() * 2.2) : (pKind === 'streak' ? (5.2 + Math.random() * 2.5) : (fx.metallic ? (2.8 + Math.random() * 2.1) : (1.3 + Math.random() * 1.2))),
+              lw: 1.5,
+              alpha: tKind ? 0.92 : (fx.metallic ? 0.82 : 0.52),
+              color: fx.motes[Math.floor(Math.random() * fx.motes.length)],
+              glow: tKind ? fx.glow : 'transparent',
+              dur: (tKind === 'sakura' ? 0.72 : (tKind ? 0.54 : (fx.metallic ? 0.42 : 0.32))) + Math.random() * 0.2,
+              delay: 0,
+              age: 0,
+            });
+          }
           ensureLoop();
         }
 
@@ -52583,16 +55083,20 @@ function handleWordCompleted(item, opts = {}) {
         if (!shopBody) return;
 
         const sections = [
-          { key: 'ink', title: '🖌 Màu mực viết tay (Screen 3 & Game rơi chữ)' },
+          { key: 'ink', title: '🖌 Màu mực viết tay' },
           { key: 'brush', title: '✒️ Kiểu nét bút viết tay (Bút pháp)' },
-          { key: 'burst', title: '✨ Hiệu ứng hoàn thành chữ' },
-          { key: 'frame', title: '🖼 Khung thẻ Profile Thủy Mặc' },
-          { key: 'item', title: '🛡️ Vật phẩm hỗ trợ Streak' },
+          { key: 'paper', title: '📜 Giấy viết & Ô Mễ Tự (Bấm thẻ để vẽ thử)' },
+          { key: 'stamp', title: '🏮 Ấn Triện Hoàn Thành (Bấm thẻ để xem trước)' },
+          { key: 'burst', title: '✨ Hiệu ứng hoàn thành nét' },
+          { key: 'sound', title: '🎵 Gói Âm Thanh Phản Hồi (Bấm thẻ để nghe thử)' },
+          { key: 'namecolor', title: '🌈 Màu Tên Hiển Thị (Hồ sơ & BXH · Bấm thẻ để xem trước)' },
+          { key: 'frame', title: '🖼 Khung thẻ Profile 3D Thủy Mặc & Tứ Tượng' },
+          { key: 'item', title: '🛡️ Vật phẩm tiêu hao & Hỗ trợ' },
         ];
 
         shopBody.innerHTML = sections
           .map((sec) => {
-            const items = SHOP_CATALOG.filter((x) => x.cat === sec.key);
+            const items = SHOP_CATALOG.filter((x) => x.cat === sec.key).sort((a, b) => (a.price || 0) - (b.price || 0));
             const cards = items
               .map((it) => {
                 const isConsumable = it.cat === 'item';
@@ -52603,18 +55107,24 @@ function handleWordCompleted(item, opts = {}) {
                   : `<span class="shop-swatch" style="background:rgba(45,38,30,0.06);">${it.icon || '🏮'}</span>`;
 
                 let btnHtml = '';
+                const isFreezeItem = isConsumable && it.id === 'streak_freeze';
                 const pCount = Number(st.freezePurchases) || 0;
-                const effPrice = isConsumable
+                const effPrice = isFreezeItem
                   ? (pCount === 0 ? 180 : (pCount === 1 ? 280 : 480 + (pCount - 2) * 120))
                   : it.price;
-                if (isConsumable) {
+                if (isFreezeItem) {
                   btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua #${pCount + 1} (có ${st.freezeTokens})</button>`;
+                } else if (isConsumable && it.id === 'free_peek_pack') {
+                  btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua +5 (có ${sh.freePeeks || 0})</button>`;
+
+                } else if (isConsumable && it.id === 'rename_card') {
+                  btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua & Mở khóa tên</button>`;
                 } else if (it.cat === 'frame' && owned) {
                   btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Đã mở · Chọn ở Hồ sơ</button>`;
                 } else if (equipped) {
                   if (it.cat === 'burst') {
                     btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" data-shop-unequip="${it.cat}">Đang dùng · Tắt</button>`;
-                  } else if (it.id !== 'ink_default' && it.id !== 'brush_normal') {
+                  } else if (!SHOP_DEFAULTS.includes(it.id)) {
                     btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" data-shop-unequip="${it.cat}">Đang dùng · Mặc định</button>`;
                   } else {
                     btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Mặc định</button>`;
@@ -52694,9 +55204,24 @@ function handleWordCompleted(item, opts = {}) {
               st.freezeTokens = (Number(st.freezeTokens) || 0) + 1;
               st.freezePurchases = pCount + 1;
               writeStreak(st);
+            } else if (item.id === 'free_peek_pack') {
+              sh.freePeeks = (Number(sh.freePeeks) || 0) + 5;
+
+            } else if (item.id === 'rename_card') {
+              try {
+                if (window.__moyunBridge && window.__moyunBridge.setLocalLastNameChange) {
+                  window.__moyunBridge.setLocalLastNameChange(null);
+                }
+                if (window.__moyunBridge && window.__moyunBridge.syncNameLockUi) {
+                  window.__moyunBridge.syncNameLockUi();
+                }
+              } catch (_) {}
             } else {
               if (!sh.owned.includes(item.id)) sh.owned.push(item.id);
               if (item.cat !== 'frame') sh.equipped[item.cat] = item.id;
+              if (item.cat === 'sound' && window.SoundFX && window.SoundFX.playWordSuccess) {
+                window.SoundFX.playWordSuccess(item.id);
+              }
             }
             writeShop(sh);
             applyEquippedCosmetics();
@@ -52724,6 +55249,9 @@ function handleWordCompleted(item, opts = {}) {
             sh.equipped[item.cat] = id;
             writeShop(sh);
             applyEquippedCosmetics();
+            if (item.cat === 'sound' && window.SoundFX && window.SoundFX.playWordSuccess) {
+              window.SoundFX.playWordSuccess(id);
+            }
             renderShopModal();
             if (shopFeedback) {
               shopFeedback.className = 'modal-feedback';
@@ -52734,7 +55262,16 @@ function handleWordCompleted(item, opts = {}) {
 
           if (unEqBtn) {
             const cat = unEqBtn.dataset.shopUnequip;
-            sh.equipped[cat] = cat === 'ink' ? 'ink_default' : (cat === 'brush' ? 'brush_normal' : null);
+            const defByCat = {
+              ink: 'ink_default',
+              brush: 'brush_normal',
+              paper: 'paper_default',
+              stamp: 'stamp_default',
+              sound: 'sound_default',
+              namecolor: 'name_default',
+              burst: null,
+            };
+            sh.equipped[cat] = Object.prototype.hasOwnProperty.call(defByCat, cat) ? defByCat[cat] : null;
             writeShop(sh);
             applyEquippedCosmetics();
             renderShopModal();
@@ -52750,7 +55287,7 @@ function handleWordCompleted(item, opts = {}) {
       if (btnShopDisableAll) {
         btnShopDisableAll.addEventListener('click', () => {
           const sh = readShop();
-          sh.equipped = { ink: 'ink_default', brush: 'brush_normal', burst: null, frame: null };
+          sh.equipped = { ink: 'ink_default', brush: 'brush_normal', burst: null, paper: 'paper_default', stamp: 'stamp_default', sound: 'sound_default', namecolor: 'name_default', frame: null };
           writeShop(sh);
           const br = window.__moyunBridge;
           if (br && br.state && br.state.userProfile && String(br.state.userProfile.frame || '').startsWith('shop_')) {
@@ -52823,11 +55360,20 @@ function handleWordCompleted(item, opts = {}) {
         applyEquippedCosmetics();
       }
 
+      function consumeFreePeek() {
+        const sh = readShop();
+        if ((Number(sh.freePeeks) || 0) <= 0) return -1;
+        sh.freePeeks = Math.max(0, Math.floor(sh.freePeeks) - 1);
+        writeShop(sh);
+        return sh.freePeeks;
+      }
+
       window.MoyunBatch2 = {
         onActivityReward,
         openShopModal,
         renderHeatmap,
         syncAllUi,
+        consumeFreePeek,
       };
 
       setTimeout(syncAllUi, 650);
@@ -52847,12 +55393,73 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'ink_indigo', name: 'Thanh Hoa', zh: '青花', hex: '#25548a', bleed: 'rgba(37, 84, 138, 0.18)' },
         { id: 'ink_gold', name: 'Vàng Kim', zh: '鎏金', hex: '#9a670c', bleed: 'rgba(154, 103, 12, 0.16)' },
         { id: 'ink_violet', name: 'Tử Vi', zh: '紫微', hex: '#5b5fc7', bleed: 'rgba(91, 95, 199, 0.2)' },
+        { id: 'ink_frost', name: 'Băng Lam Hàn Băng', zh: '寒冰', hex: '#0284c7', bleed: 'rgba(56, 189, 248, 0.24)' },
+        { id: 'ink_flame', name: 'Hỏa Diễm Chu Tước', zh: '烈焰', hex: '#dc2626', bleed: 'rgba(249, 115, 22, 0.26)' },
+        { id: 'ink_amber', name: 'Hổ Phách Trà', zh: '琥珀茶', hex: '#b45309', bleed: 'rgba(217, 119, 6, 0.22)' },
+        { id: 'ink_emerald', name: 'Lục Bảo Thạch', zh: '祖母绿', hex: '#047857', bleed: 'rgba(16, 185, 129, 0.24)' },
+        { id: 'ink_sakura_pink', name: 'Đào Hoa Lưu Ly (Hồng)', zh: '樱粉', hex: '#db2777', bleed: 'rgba(244, 114, 182, 0.28)' },
+        { id: 'ink_moonlight', name: 'Mực Nguyệt Bạch', zh: '月白银', hex: '#64748b', bleed: 'rgba(186, 230, 253, 0.30)' },
+        { id: 'ink_rainbow', name: 'Cửu Sắc Lưu Quang', zh: '流光', hex: '#ec4899', bleed: 'rgba(168, 85, 247, 0.28)' },
+        { id: 'ink_blackgold', name: 'Hắc Kim Đế Vương', zh: '黑金', hex: '#292014', bleed: 'rgba(234, 179, 8, 0.32)' },
       ];
+      const PAPER_ITEMS = [
+        { id: 'paper_default', name: 'Giấy Trắng Mặc Định' },
+        { id: 'paper_xuan', name: 'Giấy Tuyên Vàng Cổ (宣纸)' },
+        { id: 'paper_gold', name: 'Giấy Tuyên Kim Sa (洒金宣)' },
+        { id: 'paper_peach', name: 'Giấy Tuyên Hoa Đào (桃花笺)' },
+        { id: 'paper_bamboo', name: 'Giấy Tuyên Thanh Trúc (竹韵笺)' },
+        { id: 'paper_pattern', name: 'Khung Ô Hồi Văn Cổ (回纹格)' },
+        { id: 'paper_classic', name: 'Giấy Sách Cổ Kẻ Cột (古籍格)' },
+        { id: 'paper_porcelain', name: 'Lụa Thanh Hoa Lam (青花绢)' },
+        { id: 'paper_black', name: 'Hắc Tuyên Ánh Kim (黑宣金)' },
+        { id: 'paper_nebula', name: 'Tử Tuyên Tinh Không (紫宣)' },
+      ];
+      const STAMP_ITEMS = [
+        { id: 'stamp_default', name: 'Ấn Cổ Điển (过 / 善)', ch: '过', cls: 'stamp-anim-t1', tier: 1 },
+        { id: 'stamp_jue', name: 'Ấn "Tuyệt" (绝)', ch: '绝', cls: 'stamp-anim-t1', tier: 1 },
+        { id: 'stamp_wen', name: 'Ấn "Ổn" (稳)', ch: '稳', cls: 'stamp-style-wen stamp-anim-t1', tier: 1 },
+        { id: 'stamp_ding', name: 'Ấn "Đỉnh" (顶)', ch: '顶', cls: 'stamp-style-oval stamp-anim-t1', tier: 1 },
+        { id: 'stamp_cai', name: 'Ấn "Tài" (才)', ch: '才', cls: 'stamp-style-round-solid stamp-anim-t1', tier: 1 },
+        { id: 'stamp_shen', name: 'Ấn "Thần" (神)', ch: '神', cls: 'stamp-style-imperial stamp-anim-t2', tier: 2 },
+        { id: 'stamp_ba', name: 'Ấn "Bá" (霸)', ch: '霸', cls: 'stamp-style-ba stamp-anim-t2', tier: 2 },
+        { id: 'stamp_zhuangyuan', name: 'Ấn "Trạng Nguyên" (状元)', ch: '状元', cls: 'stamp-style-tall stamp-anim-t2', tier: 2 },
+        { id: 'stamp_custom', name: 'Ấn "Tự Khắc Tên" (私印)', ch: 'ME', cls: 'stamp-style-custom stamp-anim-t3', tier: 3 },
+        { id: 'stamp_yulan', name: 'Ấn "Ngự Tỷ" (御览)', ch: '御览', cls: 'stamp-style-yulan stamp-anim-t3', tier: 3 },
+      ];
+      const SOUND_ITEMS = [
+        { id: 'sound_default', name: 'Âm Thanh Mặc Định' },
+        { id: 'sound_muyu', name: 'Gõ Mõ & Trống Chầu (木鱼)' },
+        { id: 'sound_chime', name: 'Chuông Gió Đền Cổ (风铃)' },
+        { id: 'sound_guzheng', name: 'Cổ Tranh Ngũ Cung (古筝)' },
+      ];
+      const NAMECOLOR_ITEMS = [
+        { id: 'name_default', name: 'Màu Tên Mặc Định', cls: '' },
+        { id: 'name_gold', name: 'Tên Ánh Hoàng Kim (鎏金)', cls: 'name-fx-gold' },
+        { id: 'name_cinnabar', name: 'Tên Chu Sa Đỏ (朱砂)', cls: 'name-fx-cinnabar' },
+        { id: 'name_jade', name: 'Tên Ngọc Bích (翡翠)', cls: 'name-fx-jade' },
+        { id: 'name_frost', name: 'Tên Băng Lam (寒冰)', cls: 'name-fx-frost' },
+        { id: 'name_flame', name: 'Tên Hỏa Diễm (烈焰)', cls: 'name-fx-flame' },
+        { id: 'name_sakura', name: 'Tên Anh Đào Ngọc Trai (樱粉)', cls: 'name-fx-sakura' },
+        { id: 'name_aurora', name: 'Tên Tinh Vân Ngũ Sắc (星云)', cls: 'name-fx-aurora' },
+        { id: 'name_blackgold', name: 'Tên Hắc Kim Hoàng Gia (黑金)', cls: 'name-fx-blackgold' },
+      ];
+      let shopTestPaper = PAPER_ITEMS[0];
+      let shopTestStamp = STAMP_ITEMS[0];
+      let shopTestSound = SOUND_ITEMS[0];
+      let shopTestNameColor = NAMECOLOR_ITEMS[0];
       const BURST_ITEMS = [
         { id: 'burst_default', name: 'Mực Loang', zh: '墨韵', colors: ['#2d2822', '#5b4331', '#a87718'] },
         { id: 'burst_sakura', name: 'Hoa Đào Rơi', zh: '落樱', colors: ['#f472b6', '#fbcfe8', '#e11d48'] },
         { id: 'burst_ginkgo', name: 'Lá Ngân Hạnh', zh: '银杏', colors: ['#eab308', '#f59e0b', '#fde047'] },
         { id: 'burst_firework', name: 'Pháo Hoa Chu Sa', zh: '烟花', colors: ['#ef4444', '#f59e0b', '#fbbf24', '#ffffff'] },
+        { id: 'burst_inkwave', name: 'Lá Trúc Bay', zh: '竹叶', colors: ['#10b981', '#34d399', '#059669'] },
+        { id: 'burst_snow', name: 'Tuyết Rơi Băng Tinh', zh: '飞雪', colors: ['#e0f2fe', '#7dd3fc', '#ffffff'] },
+        { id: 'burst_lantern', name: 'Đèn Khổng Minh', zh: '孔明灯', colors: ['#fb923c', '#fde047', '#f59e0b'] },
+        { id: 'burst_thunder', name: 'Sét Thanh Long', zh: '青龙雷', colors: ['#38bdf8', '#7dd3fc', '#ffffff'] },
+        { id: 'burst_lotus', name: 'Cánh Sen Hồng', zh: '莲韵', colors: ['#f9a8d4', '#f472b6', '#fda4af'] },
+        { id: 'burst_butterfly', name: 'Bướm Thủy Mặc', zh: '墨蝶', colors: ['#1e293b', '#38bdf8', '#34d399'] },
+        { id: 'burst_phoenix', name: 'Hỏa Phượng Vũ', zh: '凤羽', colors: ['#ef4444', '#f97316', '#fde047'] },
+        { id: 'burst_galaxy', name: 'Tinh Hà Bùng Nổ', zh: '星河', colors: ['#a855f7', '#38bdf8', '#fef08a'] },
       ];
       const BRUSH_ITEMS = [
         { id: 'brush_normal', name: 'Nét Bút Thường (常规)', mode: 'normal' },
@@ -52863,6 +55470,12 @@ function handleWordCompleted(item, opts = {}) {
         shop_bamboo: { vi: 'Khung Trúc Lâm', zh: '竹林清韵框' },
         shop_plum: { vi: 'Khung Tuyết Mai', zh: '雪梅映雪框' },
         shop_dragon: { vi: 'Khung Thủy Mặc Long', zh: '水墨游龙框' },
+        shop_lotus: { vi: 'Khung Thanh Liên', zh: '青莲池韵框' },
+        shop_autumn: { vi: 'Khung Cúc Thu', zh: '秋菊金韵框' },
+        shop_phoenix: { vi: 'Khung Phượng Hoàng Lửa', zh: '朱雀浴火框' },
+        shop_tiger: { vi: 'Khung Bạch Hổ Tuyết', zh: '白虎啸雪框' },
+        shop_xuanwu: { vi: 'Khung Huyền Vũ', zh: '玄武镇海框' },
+        shop_qilin: { vi: 'Khung Kỳ Lân Đế Vương', zh: '麒麟圣兽框' },
       };
 
       function isZhOnly() {
@@ -52932,28 +55545,131 @@ function handleWordCompleted(item, opts = {}) {
 
       function renderShopTestPad() {
         if (!shopBody) return;
+        const previewPane = document.getElementById('shop-preview-pane');
+        const useSidePane = Boolean(previewPane && window.innerWidth >= 920);
+        const emptyHint = previewPane ? previewPane.querySelector('.shop-preview-empty') : null;
         let box = document.getElementById('shop-test-pad-box');
         if (!shopTestOpen) {
           if (box) box.remove();
+          if (emptyHint) emptyHint.style.display = '';
           return;
         }
+        if (emptyHint) emptyHint.style.display = 'none';
         if (!box) {
           box = document.createElement('div');
           box.id = 'shop-test-pad-box';
           box.className = 'shop-test-pad-box';
-          shopBody.prepend(box);
         }
+        if (useSidePane) {
+          if (box.parentElement !== previewPane) previewPane.appendChild(box);
+        } else {
+          if (box.parentElement !== shopBody) shopBody.prepend(box);
+          try { shopBody.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { shopBody.scrollTop = 0; }
+        }
+        if (shopTestMode === 'stamp' || shopTestMode === 'sound' || shopTestMode === 'namecolor') {
+          const br = window.__moyunBridge;
+          const rawName = (br && br.state && br.state.userProfile && br.state.userProfile.name) || '墨韵 Học Viên';
+          if (shopTestMode === 'stamp') {
+            const parts = String(rawName).trim().split(/\s+/).filter(Boolean);
+            const customCh = parts.length >= 2
+              ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+              : (Array.from(String(rawName).trim()).slice(0, 2).join('').toUpperCase() || '印');
+            const dispCh = shopTestStamp.id === 'stamp_custom' ? customCh : shopTestStamp.ch;
+            box.innerHTML = `
+              <div class="shop-test-pad-head">
+                <span>🏮 Xem trước Ấn Triện: ${shopTestStamp.name}</span>
+                <button type="button" id="btn-shop-test-close" class="btn btn-secondary shop-act-btn">Đóng</button>
+              </div>
+              <div class="shop-live-showcase">
+                <div id="shop-stamp-preview-seal" class="stamp-seal-pop ${shopTestStamp.cls}">${dispCh}</div>
+                <button type="button" id="btn-shop-replay-stamp" class="btn btn-primary shop-act-btn">🏮 Đóng dấu thử lại</button>
+              </div>
+            `;
+            const btnClose = document.getElementById('btn-shop-test-close');
+            if (btnClose) btnClose.onclick = () => { shopTestOpen = false; renderShopTestPad(); markFrameCards(); };
+            const btnReplay = document.getElementById('btn-shop-replay-stamp');
+            if (btnReplay) btnReplay.onclick = () => {
+              const sEl = document.getElementById('shop-stamp-preview-seal');
+              if (!sEl) return;
+              sEl.style.animation = 'none';
+              void sEl.offsetWidth;
+              sEl.style.animation = '';
+            };
+            return;
+          }
+          if (shopTestMode === 'sound') {
+            const playSample = () => {
+              const sfx = window.SoundFX;
+              if (!sfx) return;
+              if (sfx.playStrokeHit) {
+                sfx.playStrokeHit(shopTestSound.id);
+                setTimeout(() => sfx.playStrokeHit(shopTestSound.id), 220);
+                setTimeout(() => sfx.playStrokeHit(shopTestSound.id), 440);
+              }
+              if (sfx.playWordSuccess) {
+                setTimeout(() => sfx.playWordSuccess(shopTestSound.id), 680);
+              }
+            };
+            box.innerHTML = `
+              <div class="shop-test-pad-head">
+                <span>🎵 Nghe thử Âm Thanh: ${shopTestSound.name}</span>
+                <button type="button" id="btn-shop-test-close" class="btn btn-secondary shop-act-btn">Đóng</button>
+              </div>
+              <div class="shop-live-showcase">
+                <div style="font-size:0.9rem;color:var(--ink-muted);">Đang phát thử 3 nét viết đúng + âm hoàn thành từ...</div>
+                <button type="button" id="btn-shop-replay-sound" class="btn btn-primary shop-act-btn">🔊 Nghe thử lại</button>
+              </div>
+            `;
+            playSample();
+            const btnClose = document.getElementById('btn-shop-test-close');
+            if (btnClose) btnClose.onclick = () => { shopTestOpen = false; renderShopTestPad(); markFrameCards(); };
+            const btnReplay = document.getElementById('btn-shop-replay-sound');
+            if (btnReplay) btnReplay.onclick = playSample;
+            return;
+          }
+          if (shopTestMode === 'namecolor') {
+            box.innerHTML = `
+              <div class="shop-test-pad-head">
+                <span>🌈 Xem trước Màu Tên: ${shopTestNameColor.name}</span>
+                <button type="button" id="btn-shop-test-close" class="btn btn-secondary shop-act-btn">Đóng</button>
+              </div>
+              <div class="shop-live-showcase">
+                <div class="shop-live-name-dual">
+                  <div class="shop-live-name-chip is-light" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${rawName}</span></div>
+                  <div class="shop-live-name-chip is-dark" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${rawName}</span></div>
+                </div>
+                <div style="font-size:0.78rem;color:var(--ink-muted);">Hiển thị trên cả nền giấy sáng (BXH / Header) & khung nền tối (Hồ sơ 3D)</div>
+              </div>
+            `;
+            const btnClose = document.getElementById('btn-shop-test-close');
+            if (btnClose) btnClose.onclick = () => { shopTestOpen = false; renderShopTestPad(); markFrameCards(); };
+            return;
+          }
+        }
+
         const title = shopTestMode === 'burst'
           ? `✨ Vẽ & Test hiệu ứng: ${shopTestBurst.name}`
-          : (shopTestMode === 'brush'
+          : shopTestMode === 'brush'
             ? `✒️ Vẽ thử bút pháp: ${shopTestBrush.name}`
-            : `✍ Vẽ thử trực tiếp: ${shopTestInk.name}`);
+            : shopTestMode === 'paper'
+              ? `📜 Vẽ thử trên giấy: ${shopTestPaper.name}`
+              : `✍ Vẽ thử trực tiếp: ${shopTestInk.name}`;
+        const metallicTag =
+          shopTestInk.id === 'ink_gold' ? 'gold'
+          : shopTestInk.id === 'ink_violet' ? 'violet'
+          : shopTestInk.id === 'ink_frost' ? 'frost'
+          : shopTestInk.id === 'ink_flame' ? 'flame'
+          : shopTestInk.id === 'ink_sakura_pink' ? 'sakura'
+          : shopTestInk.id === 'ink_moonlight' ? 'moonlight'
+          : shopTestInk.id === 'ink_rainbow' ? 'rainbow'
+          : shopTestInk.id === 'ink_blackgold' ? 'blackgold' : '';
+        const previewPaperAttr = shopTestMode === 'paper' ? shopTestPaper.id : (document.documentElement.dataset.writerPaper || '');
         box.innerHTML = `
           <div class="shop-test-pad-head">
             <span>${title}</span>
             <button type="button" id="btn-shop-test-close" class="btn btn-secondary shop-act-btn">Đóng</button>
           </div>
-          <div class="shop-test-pad-canvas-wrap" data-preview-metallic="${shopTestInk.id === 'ink_gold' ? 'gold' : (shopTestInk.id === 'ink_violet' ? 'violet' : '')}">
+          <div class="shop-test-pad-canvas-wrap" data-preview-metallic="${metallicTag}" data-preview-paper="${previewPaperAttr}">
             <svg class="mizige-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(168,52,40,0.22)" stroke-width="0.8" stroke-dasharray="3,3"/>
               <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(168,52,40,0.22)" stroke-width="0.8" stroke-dasharray="3,3"/>
@@ -52979,7 +55695,7 @@ function handleWordCompleted(item, opts = {}) {
           let lastV = 0.25;
           const activeBrushMode = () => {
             if (shopTestMode === 'brush') return shopTestBrush.mode;
-            return window.__moyunBrushStyle === 'kaishu' ? 'kaishu' : 'normal';
+            return window.__moyunBrushStyle || 'normal';
           };
           const getPt = (ev) => {
             const r = cvs.getBoundingClientRect();
@@ -53003,10 +55719,29 @@ function handleWordCompleted(item, opts = {}) {
               ctx.fill();
               ctx.restore();
             }
-            ctx.fillStyle = fxPaint ? fxPaint.fill : shopTestInk.hex;
+            const isPadBlackGold = shopTestInk.id === 'ink_blackgold';
+            if (isPadBlackGold) {
+              // Crisp razor-sharp gold-leaf border behind pure obsidian lacquer (zero muddy blur!)
+              ctx.save();
+              ctx.globalCompositeOperation = 'destination-over';
+              ctx.fillStyle = '#d9a426';
+              ctx.shadowColor = 'transparent';
+              ctx.shadowBlur = 0;
+              ctx.globalAlpha = 1;
+              ctx.beginPath();
+              if (mode === 'kaishu') ctx.ellipse(x, y, r * 1.24 + 1.25, Math.max(0.5, r * 0.68 + 1.1), -0.68, 0, Math.PI * 2);
+              else ctx.arc(x, y, r + 1.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.fillStyle = isPadBlackGold ? '#0d0c0a' : (fxPaint ? fxPaint.fill : shopTestInk.hex);
             ctx.shadowColor = 'transparent';
             ctx.shadowBlur = 0;
             ctx.beginPath();
+            const curPadPaper = shopTestMode === 'paper' ? shopTestPaper.id : document.documentElement.dataset.writerPaper;
+            if ((curPadPaper === 'paper_black' || curPadPaper === 'paper_nebula') && shopTestInk.id === 'ink_default') {
+              ctx.fillStyle = curPadPaper === 'paper_nebula' ? '#f3e8ff' : '#f7e6b5';
+            }
             if (mode === 'kaishu') {
               ctx.ellipse(x, y, r * 1.24, Math.max(0.35, r * 0.68), -0.68, 0, Math.PI * 2);
               ctx.fill();
@@ -53018,6 +55753,56 @@ function handleWordCompleted(item, opts = {}) {
                 ctx.fill();
                 ctx.restore();
               }
+            } else if (mode === 'feibai') {
+              const v = vel || 0;
+              const dry = Math.min(1, Math.max(0, (v - 0.32) / 0.85));
+              ctx.save();
+              ctx.globalAlpha = 0.96 - dry * 0.16;
+              ctx.beginPath();
+              ctx.ellipse(x, y, r * (1.28 - dry * 0.22), Math.max(0.55, r * (0.54 - dry * 0.16)), -0.58, 0, Math.PI * 2);
+              ctx.fill();
+              const gap = r * (0.42 + dry * 0.42);
+              [-1, 1].forEach((sgn) => {
+                ctx.globalAlpha = 0.44 - dry * 0.12;
+                ctx.beginPath();
+                ctx.ellipse(x + sgn * gap * 0.82, y - sgn * gap * 0.56, Math.max(0.5, r * 0.62), Math.max(0.28, r * 0.20), -0.58, 0, Math.PI * 2);
+                ctx.fill();
+              });
+              if (dry > 0.28) {
+                ctx.globalAlpha = 0.24;
+                ctx.beginPath();
+                ctx.ellipse(x + gap * 1.45, y - gap * 0.95, Math.max(0.4, r * 0.42), Math.max(0.22, r * 0.14), -0.58, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            } else if (mode === 'starlight') {
+              ctx.save();
+              ctx.globalAlpha = 0.22;
+              ctx.fillStyle = '#a855f7';
+              ctx.beginPath(); ctx.arc(x, y, r * 2.35, 0, Math.PI * 2); ctx.fill();
+              ctx.globalAlpha = 0.36;
+              ctx.fillStyle = '#38bdf8';
+              ctx.beginPath(); ctx.arc(x, y, r * 1.48, 0, Math.PI * 2); ctx.fill();
+              ctx.globalAlpha = 1;
+              ctx.fillStyle = fxPaint ? fxPaint.fill : (isBlackPaper && shopTestInk.id === 'ink_default' ? '#f7e6b5' : shopTestInk.hex);
+              ctx.beginPath(); ctx.arc(x, y, r * 0.92, 0, Math.PI * 2); ctx.fill();
+              ctx.globalAlpha = 0.85;
+              ctx.fillStyle = '#fffbeb';
+              ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, r * 0.38), 0, Math.PI * 2); ctx.fill();
+              if (Math.sin(x * 0.42 + y * 0.39) > 0.72) {
+                const sx = x + Math.cos(y * 0.8) * r * 2.1;
+                const sy = y + Math.sin(x * 0.8) * r * 2.1;
+                const sr = Math.max(1.8, r * 0.88);
+                ctx.fillStyle = Math.cos(x) > 0 ? '#fef08a' : '#e0f2fe';
+                ctx.globalAlpha = 0.95;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - sr); ctx.lineTo(sx + sr * 0.28, sy - sr * 0.28);
+                ctx.lineTo(sx + sr, sy); ctx.lineTo(sx + sr * 0.28, sy + sr * 0.28);
+                ctx.lineTo(sx, sy + sr); ctx.lineTo(sx - sr * 0.28, sy + sr * 0.28);
+                ctx.lineTo(sx - sr, sy); ctx.lineTo(sx - sr * 0.28, sy - sr * 0.28);
+                ctx.closePath(); ctx.fill();
+              }
+              ctx.restore();
             } else {
               ctx.arc(x, y, r, 0, Math.PI * 2);
               ctx.fill();
@@ -53054,8 +55839,8 @@ function handleWordCompleted(item, opts = {}) {
             const dt = Math.max(1, now - lastT);
             lastV = lastV * 0.55 + (dist / dt) * 0.45;
             const mode = activeBrushMode();
-            let targetR = 2.75;
-            if (mode === 'kaishu') {
+            let targetR = mode === 'starlight' ? 3.2 : 2.75;
+            if (mode === 'kaishu' || mode === 'feibai') {
               const normV = Math.min(1, Math.max(0, (lastV - 0.05) / 1.15));
               targetR = 6.8 - Math.pow(normV, 0.68) * (6.8 - 1.2);
             }
@@ -53147,6 +55932,34 @@ function handleWordCompleted(item, opts = {}) {
             delete card.dataset.testInk;
             delete card.dataset.testBrush;
             card.classList.toggle('is-previewing', Boolean(shopTestOpen && shopTestMode === 'burst' && shopTestBurst && shopTestBurst.id === itemId));
+            return;
+          }
+
+          if (cat === 'paper') {
+            card.classList.add('is-testable-card');
+            card.dataset.testPaper = itemId;
+            card.classList.toggle('is-previewing', Boolean(shopTestOpen && shopTestMode === 'paper' && shopTestPaper && shopTestPaper.id === itemId));
+            return;
+          }
+
+          if (cat === 'stamp') {
+            card.classList.add('is-testable-card');
+            card.dataset.testStamp = itemId;
+            card.classList.toggle('is-previewing', Boolean(shopTestOpen && shopTestMode === 'stamp' && shopTestStamp && shopTestStamp.id === itemId));
+            return;
+          }
+
+          if (cat === 'sound') {
+            card.classList.add('is-testable-card');
+            card.dataset.testSound = itemId;
+            card.classList.toggle('is-previewing', Boolean(shopTestOpen && shopTestMode === 'sound' && shopTestSound && shopTestSound.id === itemId));
+            return;
+          }
+
+          if (cat === 'namecolor') {
+            card.classList.add('is-testable-card');
+            card.dataset.testNameColor = itemId;
+            card.classList.toggle('is-previewing', Boolean(shopTestOpen && shopTestMode === 'namecolor' && shopTestNameColor && shopTestNameColor.id === itemId));
           }
         });
       }
@@ -53197,6 +56010,30 @@ function handleWordCompleted(item, opts = {}) {
               shopTestBurst = curEqBurst ? (BURST_ITEMS.find((x) => x.id === curEqBurst) || BURST_ITEMS[0]) : null;
               shopTestInk = INK_ITEMS.find((x) => x.id === testCard.dataset.testInk) || INK_ITEMS[0];
               shopTestMode = 'ink';
+              shopTestOpen = true;
+              renderShopTestPad();
+              markFrameCards();
+            } else if (testCard.dataset.testPaper) {
+              shopTestPaper = PAPER_ITEMS.find((x) => x.id === testCard.dataset.testPaper) || PAPER_ITEMS[0];
+              shopTestMode = 'paper';
+              shopTestOpen = true;
+              renderShopTestPad();
+              markFrameCards();
+            } else if (testCard.dataset.testStamp) {
+              shopTestStamp = STAMP_ITEMS.find((x) => x.id === testCard.dataset.testStamp) || STAMP_ITEMS[0];
+              shopTestMode = 'stamp';
+              shopTestOpen = true;
+              renderShopTestPad();
+              markFrameCards();
+            } else if (testCard.dataset.testSound) {
+              shopTestSound = SOUND_ITEMS.find((x) => x.id === testCard.dataset.testSound) || SOUND_ITEMS[0];
+              shopTestMode = 'sound';
+              shopTestOpen = true;
+              renderShopTestPad();
+              markFrameCards();
+            } else if (testCard.dataset.testNameColor) {
+              shopTestNameColor = NAMECOLOR_ITEMS.find((x) => x.id === testCard.dataset.testNameColor) || NAMECOLOR_ITEMS[0];
+              shopTestMode = 'namecolor';
               shopTestOpen = true;
               renderShopTestPad();
               markFrameCards();
