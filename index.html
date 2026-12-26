@@ -56436,9 +56436,21 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
+      const RADICAL_SPEAK_MAP = {
+        '宀': '家',
+        '辶': '走',
+        '彳': '行',
+        '攵': '文',
+        '疒': '病',
+        '艹': '草',
+        '纟': '丝',
+        '犭': '犬',
+      };
+
       async function speakChineseV108(text, btnEl, opts = {}) {
-        const clean = String(text || '').trim();
-        if (!clean) return;
+        const raw = String(text || '').trim();
+        if (!raw) return;
+        const clean = RADICAL_SPEAK_MAP[raw] || raw;
         const silentFail = Boolean(opts && opts.silentFail);
 
         stopAllTts();
