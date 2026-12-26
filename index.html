@@ -2670,6 +2670,17 @@
 
     .article-trans-card.hidden { display: none; }
 
+    @keyframes shuiMoSpringRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .article-trans-card.trans-spring-open {
       animation: shuiMoSpringRise 420ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
     }
@@ -10924,11 +10935,11 @@
       display: none !important;
     }
 
-    /* UltraLDM: Strip 100% of animations, transitions, canvas, SVG art, blur, 3D tilt, shadows & ripples (100% instant) */
+    /* UltraLDM: Strip 100% of animations, transitions, canvas, SVG art, blur, 3D tilt, shadows & ripples (100% instant), preserving .rankup-overlay */
     body.ultra-ldm-mode:not(:has(.rankup-overlay.open)),
     body.ultra-ldm-mode *:not(.rankup-overlay):not(.rankup-overlay *),
-    body.ultra-ldm-mode *::before,
-    body.ultra-ldm-mode *::after {
+    body.ultra-ldm-mode *:not(.rankup-overlay):not(.rankup-overlay *)::before,
+    body.ultra-ldm-mode *:not(.rankup-overlay):not(.rankup-overlay *)::after {
       animation: none !important;
       animation-duration: 0ms !important;
       transition: none !important;
@@ -10937,14 +10948,6 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       scroll-behavior: auto !important;
-    }
-    body.ultra-ldm-mode .rankup-overlay,
-    body.ultra-ldm-mode .rankup-overlay *,
-    body.ultra-ldm-mode .rankup-overlay *::before,
-    body.ultra-ldm-mode .rankup-overlay *::after {
-      animation: revert !important;
-      transition: revert !important;
-      filter: revert !important;
     }
     body.ultra-ldm-mode .paper-tint-layer {
       transition: none !important;
@@ -18646,50 +18649,6 @@
     .shop-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
     .shop-price { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.78rem; font-weight: 800; color: #9c6d12; }
     .shop-act-btn { padding: 4px 10px !important; min-height: 30px !important; font-size: 0.76rem !important; border-radius: 999px !important; }
-    /* HSK-caliber 3D Shop Frames (380 / 520 / 700) */
-    .profile-score-card[data-shop-frame="shop_bamboo"] {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 253, 245, 0.92) 0%, transparent 52%),
-        radial-gradient(circle at 84% 86%, rgba(35, 110, 86, 0.14) 0%, transparent 54%),
-        linear-gradient(155deg, #f3faf5 0%, #dff0e6 52%, #cae4d6 100%) !important;
-      border: 1.8px solid rgba(25, 92, 68, 0.66) !important;
-      padding-bottom: 36px !important;
-      box-shadow:
-        0 0 0 1px rgba(46, 143, 112, 0.28),
-        0 14px 34px rgba(25, 92, 68, 0.24),
-        inset 0 0 28px rgba(35, 110, 86, 0.16) !important;
-      color: #132820 !important;
-    }
-    .profile-score-card[data-shop-frame="shop_plum"] {
-      background:
-        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.88) 0%, transparent 50%),
-        radial-gradient(circle at 16% 86%, rgba(181, 56, 74, 0.16) 0%, transparent 54%),
-        linear-gradient(155deg, #fff6f7 0%, #fae3e7 52%, #f1ccd4 100%) !important;
-      border: 1.8px solid rgba(154, 34, 54, 0.66) !important;
-      padding-bottom: 36px !important;
-      box-shadow:
-        0 0 0 1px rgba(214, 72, 96, 0.3),
-        0 14px 36px rgba(138, 28, 48, 0.24),
-        inset 0 0 28px rgba(181, 56, 74, 0.14) !important;
-      color: #2c1017 !important;
-    }
-    .profile-score-card[data-shop-frame="shop_dragon"] {
-      background:
-        radial-gradient(circle at 50% 8%, rgba(245, 158, 11, 0.2) 0%, transparent 48%),
-        radial-gradient(circle at 18% 84%, rgba(168, 32, 24, 0.28) 0%, transparent 52%),
-        linear-gradient(155deg, #110b09 0%, #1e130e 52%, #0a0605 100%) !important;
-      border: 1.9px solid rgba(245, 185, 58, 0.86) !important;
-      padding-bottom: 36px !important;
-      color: #fff8e7 !important;
-      box-shadow:
-        0 0 0 1px rgba(185, 28, 28, 0.48),
-        0 16px 42px rgba(14, 5, 4, 0.88),
-        0 0 26px rgba(217, 119, 6, 0.32),
-        inset 0 0 30px rgba(245, 158, 11, 0.12) !important;
-    }
-    .profile-score-card[data-shop-frame="shop_dragon"] .profile-score-val { color: #ffd875 !important; }
-    .profile-score-card[data-shop-frame="shop_dragon"] .profile-score-label,
-    .profile-score-card[data-shop-frame="shop_dragon"] .profile-rr-head { color: rgba(255, 246, 220, 0.84) !important; }
 
   
     /* ============================================================
@@ -19795,8 +19754,15 @@
       -webkit-text-fill-color: transparent !important;
       text-shadow: none !important;
     }
+    .profile-score-card[data-pframe="shop_dragon"] .name-fx-blackgold,
+    .profile-score-card[data-pframe="shop_qilin"] .name-fx-blackgold,
+    .profile-score-card[data-pframe="shop_xuanwu"] .name-fx-blackgold,
+    .profile-score-card[data-pframe="shop_phoenix"] .name-fx-blackgold {
+      background-image: linear-gradient(90deg, #b8860b 0%, #f5c542 26%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #f5c542 74%, #b8860b 100%) !important;
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.72));
+    }
 
-    /* 1D. Supreme 3D Shop Frames: Phoenix (朱雀 · 900 xu) & White Tiger (白虎 · 1200 xu) */
+    /* 1D. Supreme 3D Shop Frames: Phoenix (朱雀 · 1120 xu) & White Tiger (白虎 · 1420 xu) */
     .profile-score-card[data-pframe="shop_phoenix"] {
       background:
         radial-gradient(circle at 50% 8%, rgba(251, 146, 60, 0.28) 0%, transparent 48%),
@@ -20329,6 +20295,12 @@
       font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      #listen-yt-input {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
@@ -23913,14 +23885,6 @@
         ttsToast: document.getElementById('tts-toast'),
         scToastLayer: document.getElementById('sc-toast-layer'),
         introOverlay: document.getElementById('intro-overlay'),
-        accessLockOverlay: document.getElementById('access-lock-overlay'),
-        accessLockCard: document.getElementById('access-lock-card'),
-        lockSealEmblem: document.getElementById('lock-seal-emblem'),
-        lockSealGlyph: document.getElementById('lock-seal-glyph'),
-        accessLockForm: document.getElementById('access-lock-form'),
-        lockCodeInput: document.getElementById('lock-code-input'),
-        btnUnlockAccess: document.getElementById('btn-unlock-access'),
-        lockErrorMsg: document.getElementById('lock-error-msg'),
         songAudio: document.getElementById('song-audio'),
         miniPlayer: document.getElementById('mini-player'),
         miniPlayerSlotSetup: document.getElementById('mini-player-slot-setup'),
@@ -23962,7 +23926,6 @@
         rankupOldIcon: document.getElementById('rankup-old-icon'),
         rankupNewIcon: document.getElementById('rankup-new-icon'),
         rankupTierTitle: document.getElementById('rankup-tier-title'),
-        rankupSubHint: document.getElementById('rankup-sub-hint'),
 
         // Global Live Leaderboard (Supabase) DOM
         leaderboardModal: document.getElementById('leaderboard-modal'),
@@ -24286,12 +24249,6 @@
         progBar3: document.getElementById('prog-bar-3'),
         btnRefreshDict: document.getElementById('btn-refresh-dict'),
         dictCacheNote: document.getElementById('dict-cache-note'),
-        btnCopyBackup: document.getElementById('btn-copy-backup'),
-        btnDownloadBackup: document.getElementById('btn-download-backup'),
-        importCodeInput: document.getElementById('import-code-input'),
-        btnImportCode: document.getElementById('btn-import-code'),
-        importFileInput: document.getElementById('import-file-input'),
-        btnImportFile: document.getElementById('btn-import-file'),
         modalFeedback: document.getElementById('modal-feedback'),
         btnResetPrompt: document.getElementById('btn-reset-prompt'),
         resetConfirmBox: document.getElementById('reset-confirm-box'),
@@ -32983,6 +32940,7 @@
           saveNameFromInput,
           syncNameLockUi,
           setLocalLastNameChange,
+          getRemainingLockMs,
         };
       })();
 
@@ -38646,8 +38604,7 @@ function handleWordCompleted(item, opts = {}) {
             document.execCommand('copy');
             setModalFeedback(dom.modalFeedback, 'Đã sao chép mã sao lưu! Bạn có thể gửi qua Zalo sang thiết bị khác.');
           } catch (__) {
-            dom.importCodeInput.value = str;
-            setModalFeedback(dom.modalFeedback, 'Mã đã được đặt vào ô bên dưới để bạn copy tay.', true);
+            setModalFeedback(dom.modalFeedback, 'Không thể tự động sao chép vào khay nhớ tạm.', true);
           }
           document.body.removeChild(ta);
         }
@@ -39658,37 +39615,6 @@ function handleWordCompleted(item, opts = {}) {
           if (e.target === dom.progressModal) closeProgressModal();
         });
         dom.btnRefreshDict.addEventListener('click', handleRefreshDictionary);
-        if (dom.btnCopyBackup) dom.btnCopyBackup.addEventListener('click', copyBackupToClipboard);
-        if (dom.btnDownloadBackup) dom.btnDownloadBackup.addEventListener('click', downloadBackupFile);
-
-        if (dom.btnImportCode) dom.btnImportCode.addEventListener('click', () => {
-          const val = dom.importCodeInput ? dom.importCodeInput.value.trim() : '';
-          if (!val) {
-            setModalFeedback(dom.modalFeedback, 'Vui lòng dán mã sao lưu JSON vào ô trước khi nạp.', true);
-            return;
-          }
-          const res = mergeImportedBackup(val);
-          setModalFeedback(dom.modalFeedback, res.message, !res.ok);
-          if (res.ok) {
-            if (dom.importCodeInput) dom.importCodeInput.value = '';
-            RoadmapEngine.refresh(false);
-          }
-        });
-
-        if (dom.btnImportFile && dom.importFileInput) dom.btnImportFile.addEventListener('click', () => dom.importFileInput.click());
-        if (dom.importFileInput) dom.importFileInput.addEventListener('change', (e) => {
-          const f = e.target.files && e.target.files[0];
-          if (!f) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            const res = mergeImportedBackup(String(reader.result || ''));
-            setModalFeedback(dom.modalFeedback, res.message, !res.ok);
-            dom.importFileInput.value = '';
-            if (res.ok) RoadmapEngine.refresh(false);
-          };
-          reader.onerror = () => setModalFeedback(dom.modalFeedback, 'Không thể đọc file .json đã chọn.', true);
-          reader.readAsText(f, 'utf-8');
-        });
 
         dom.btnResetPrompt.addEventListener('click', () => dom.resetConfirmBox.classList.toggle('hidden'));
         dom.btnCancelReset.addEventListener('click', () => dom.resetConfirmBox.classList.add('hidden'));
@@ -39702,7 +39628,6 @@ function handleWordCompleted(item, opts = {}) {
         });
 
         document.addEventListener('keydown', (e) => {
-          if (dom.accessLockOverlay && dom.accessLockOverlay.classList.contains('open')) return;
 
           const clickVisible = (el) => {
             if (el && !el.disabled && !el.classList.contains('hidden')) {
@@ -39871,6 +39796,7 @@ function handleWordCompleted(item, opts = {}) {
         },
         syncNameLockUi: () => UserProfile.syncNameLockUi && UserProfile.syncNameLockUi(),
         setLocalLastNameChange: (iso) => UserProfile.setLocalLastNameChange && UserProfile.setLocalLastNameChange(iso),
+        getRemainingLockMs: () => (UserProfile.getRemainingLockMs ? UserProfile.getRemainingLockMs() : 0),
         getHskCompletionStatus: () => {
           const out = { 1: false, 2: false, 3: false, stats: {} };
           [1, 2, 3].forEach((lv) => {
@@ -39970,16 +39896,23 @@ function handleWordCompleted(item, opts = {}) {
             });
           }
           if (snap.shopData && typeof snap.shopData === 'object') {
-            const defEq = { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null };
-            const locSh = safeGetJson('moyun_shop_v1', { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: defEq, updatedAt: 0 });
-            const ownedSet = new Set(['ink_default', 'brush_normal', 'burst_default', ...(locSh.owned || []), ...(snap.shopData.owned || [])]);
+            const defEq = { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', paper: 'paper_default', stamp: 'stamp_default', sound: 'sound_default', namecolor: 'name_default', frame: null };
+            const defOwned = ['ink_default', 'brush_normal', 'burst_default', 'paper_default', 'stamp_default', 'sound_default', 'name_default'];
+            const locSh = safeGetJson('moyun_shop_v1', { coins: 0, freePeeks: 0, owned: defOwned, equipped: defEq, updatedAt: 0 });
+            const ownedSet = new Set([...defOwned, ...(locSh.owned || []), ...(snap.shopData.owned || [])]);
             const locShTs = Number(locSh.updatedAt) || 0;
             const cloudShTs = Number(snap.shopData.updatedAt) || 0;
-            // Last-write-wins for mutable coins/equipped so spending coins never resurrects on another device
+            // Last-write-wins for mutable coins/equipped/freePeeks so spending coins never resurrects on another device
             // shortcut: relies on device clocks; upgrade to server-side updated_at if cross-device clock skew matters
             const useCloudShop = cloudShTs > 0 ? cloudShTs >= locShTs : (locShTs === 0 && snap.shopData.coins != null);
+            const cloudPeeks = snap.shopData.freePeeks != null ? Number(snap.shopData.freePeeks) : null;
+            const locPeeks = locSh.freePeeks != null ? Number(locSh.freePeeks) : 0;
+            const mergedPeeks = useCloudShop
+              ? (cloudPeeks !== null ? cloudPeeks : locPeeks)
+              : locPeeks;
             safeSetJson('moyun_shop_v1', {
               coins: Math.max(0, Math.floor(Number(useCloudShop ? snap.shopData.coins : locSh.coins) || 0)),
+              freePeeks: Math.max(0, Math.floor(Number(mergedPeeks) || 0)),
               owned: Array.from(ownedSet),
               equipped: useCloudShop
                 ? Object.assign({}, defEq, locSh.equipped || {}, snap.shopData.equipped || {})
@@ -54080,19 +54013,27 @@ function handleWordCompleted(item, opts = {}) {
           : window.__moyunInkId === 'ink_rainbow' ? 'rainbow'
           : window.__moyunInkId === 'ink_blackgold' ? 'blackgold' : '';
 
-        // Auto-contrast ink on dark papers (paper_black / paper_nebula) if user is on default dark ink
+        // Auto-contrast dark inks on dark papers (paper_black / paper_nebula) for crisp legibility
         const isDarkPaper = paperId === 'paper_black' || paperId === 'paper_nebula';
-        const effHex = (isDarkPaper && window.__moyunInkId === 'ink_default')
-          ? (paperId === 'paper_nebula' ? '#f3e8ff' : '#f7e6b5')
-          : (inkItem ? inkItem.hex : '#191613');
-        const effBleed = (isDarkPaper && window.__moyunInkId === 'ink_default')
-          ? (paperId === 'paper_nebula' ? 'rgba(216, 180, 254, 0.26)' : 'rgba(247, 230, 181, 0.22)')
-          : (inkItem ? inkItem.bleed : null);
+        const DARK_PAPER_INK_MAP = {
+          ink_default: {
+            hex: paperId === 'paper_nebula' ? '#f3e8ff' : '#f7e6b5',
+            bleed: paperId === 'paper_nebula' ? 'rgba(216, 180, 254, 0.26)' : 'rgba(247, 230, 181, 0.22)',
+          },
+          ink_blackgold: { hex: '#facc15', bleed: 'rgba(250, 204, 21, 0.34)' },
+          ink_indigo: { hex: '#60a5fa', bleed: 'rgba(96, 165, 250, 0.28)' },
+          ink_jade: { hex: '#34d399', bleed: 'rgba(52, 211, 153, 0.26)' },
+          ink_emerald: { hex: '#10b981', bleed: 'rgba(16, 185, 129, 0.28)' },
+          ink_gold: { hex: '#fbbf24', bleed: 'rgba(251, 191, 36, 0.26)' },
+          ink_cinnabar: { hex: '#f87171', bleed: 'rgba(248, 113, 113, 0.26)' },
+          ink_amber: { hex: '#f59e0b', bleed: 'rgba(245, 158, 11, 0.26)' },
+        };
+        const darkOverride = isDarkPaper ? DARK_PAPER_INK_MAP[window.__moyunInkId] : null;
+        const effHex = darkOverride ? darkOverride.hex : (inkItem ? inkItem.hex : '#191613');
+        const effBleed = darkOverride ? darkOverride.bleed : (inkItem ? inkItem.bleed : null);
         if (window.__moyunBridge && window.__moyunBridge.setWriterInkColor) {
           window.__moyunBridge.setWriterInkColor(effHex, effBleed);
         }
-        const scoreCard = document.getElementById('profile-score-card');
-        if (scoreCard) scoreCard.removeAttribute('data-shop-frame');
       }
 
       function spawnInkSpreadRing(cx, cy) {
@@ -55118,7 +55059,12 @@ function handleWordCompleted(item, opts = {}) {
                   btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua +5 (có ${sh.freePeeks || 0})</button>`;
 
                 } else if (isConsumable && it.id === 'rename_card') {
-                  btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua & Mở khóa tên</button>`;
+                  const remLockMs = window.__moyunBridge && window.__moyunBridge.getRemainingLockMs
+                    ? Number(window.__moyunBridge.getRemainingLockMs()) || 0
+                    : 0;
+                  btnHtml = remLockMs > 0
+                    ? `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua & Mở khóa tên</button>`
+                    : `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Đang mở đổi tên</button>`;
                 } else if (it.cat === 'frame' && owned) {
                   btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Đã mở · Chọn ở Hồ sơ</button>`;
                 } else if (equipped) {
@@ -55190,6 +55136,18 @@ function handleWordCompleted(item, opts = {}) {
             const effPrice = isFreeze
               ? (pCount === 0 ? 180 : (pCount === 1 ? 280 : 480 + (pCount - 2) * 120))
               : item.price;
+            if (item.id === 'rename_card') {
+              const remMs = window.__moyunBridge && window.__moyunBridge.getRemainingLockMs
+                ? Number(window.__moyunBridge.getRemainingLockMs()) || 0
+                : 0;
+              if (remMs <= 0) {
+                if (shopFeedback) {
+                  shopFeedback.className = 'modal-feedback error';
+                  shopFeedback.textContent = 'Bạn hiện không bị khóa đổi tên — có thể vào Hồ sơ để đổi tên miễn phí!';
+                }
+                return;
+              }
+            }
             if (sh.coins < effPrice) {
               if (shopFeedback) {
                 shopFeedback.className = 'modal-feedback error';
@@ -55214,6 +55172,9 @@ function handleWordCompleted(item, opts = {}) {
                 }
                 if (window.__moyunBridge && window.__moyunBridge.syncNameLockUi) {
                   window.__moyunBridge.syncNameLockUi();
+                }
+                if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+                  window.MoyunAccount.scheduleCloudSync();
                 }
               } catch (_) {}
             } else {
@@ -55965,10 +55926,17 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       if (shopBody) {
+        let isSyncingShopBody = false;
         const obs = new MutationObserver(() => {
-          markFrameCards();
-          if (shopTestOpen && !document.getElementById('shop-test-pad-box')) {
-            renderShopTestPad();
+          if (isSyncingShopBody) return;
+          isSyncingShopBody = true;
+          try {
+            markFrameCards();
+            if (shopTestOpen && !document.getElementById('shop-test-pad-box')) {
+              renderShopTestPad();
+            }
+          } finally {
+            isSyncingShopBody = false;
           }
         });
         obs.observe(shopBody, { childList: true });
@@ -56042,120 +56010,7 @@ function handleWordCompleted(item, opts = {}) {
         });
       }
 
-      // ------------------------------------------------------------
-      // 2. DEV CONSOLE: HANDWRITING INK PAD & BURST EFFECT TESTER
-      // ------------------------------------------------------------
-      const devInkSwatches = document.getElementById('dev-ink-swatches');
-      const devBurstBtns = document.getElementById('dev-burst-btns');
-      const devInkPad = document.getElementById('dev-ink-pad');
-      const devClearPad = document.getElementById('btn-dev-clear-ink-pad');
-      const devCosStatus = document.getElementById('dev-cos-status');
-
-      let activeTestInk = INK_ITEMS[0];
-
-      function triggerTestBurst(colors, label) {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight * 0.45;
-        for (let i = 0; i < 18; i++) {
-          const el = document.createElement('span');
-          el.className = 'burst-particle';
-          const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.35;
-          const dist = 55 + Math.random() * 85;
-          el.style.left = `${cx}px`;
-          el.style.top = `${cy}px`;
-          el.style.width = '9px';
-          el.style.height = '9px';
-          el.style.background = colors[i % colors.length];
-          el.style.setProperty('--bx', `${Math.round(Math.cos(ang) * dist)}px`);
-          el.style.setProperty('--by', `${Math.round(Math.sin(ang) * dist - 24)}px`);
-          el.style.setProperty('--bd', `${560 + Math.round(Math.random() * 260)}ms`);
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 880);
-        }
-        if (devCosStatus) devCosStatus.textContent = `✓ Đang test hiệu ứng: ${label}`;
-      }
-
-      if (devInkSwatches) {
-        devInkSwatches.innerHTML = INK_ITEMS.map((it, idx) => `
-          <button type="button" class="dev-btn${idx === 0 ? ' dev-btn-solid' : ''}" data-dev-ink="${it.id}">
-            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${it.hex};margin-right:4px;vertical-align:middle;"></span>${it.name}
-          </button>
-        `).join('');
-
-        devInkSwatches.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-dev-ink]');
-          if (!btn) return;
-          const item = INK_ITEMS.find((x) => x.id === btn.dataset.devInk);
-          if (!item) return;
-          activeTestInk = item;
-          devInkSwatches.querySelectorAll('.dev-btn').forEach((b) => b.classList.toggle('dev-btn-solid', b === btn));
-          window.__moyunInkId = item.id;
-          document.documentElement.dataset.inkMetallic =
-            item.id === 'ink_gold' ? 'gold' : (item.id === 'ink_violet' ? 'violet' : '');
-          if (window.__moyunBridge && window.__moyunBridge.setWriterInkColor) {
-            window.__moyunBridge.setWriterInkColor(item.hex, item.bleed);
-          }
-          if (devCosStatus) devCosStatus.textContent = `✓ Đã áp dụng màu mực test: ${item.name} (${item.hex})`;
-        });
-      }
-
-      if (devBurstBtns) {
-        devBurstBtns.innerHTML = BURST_ITEMS.map((it) => `
-          <button type="button" class="dev-btn" data-dev-burst="${it.id}">▶ ${it.name}</button>
-        `).join('');
-
-        devBurstBtns.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-dev-burst]');
-          if (!btn) return;
-          const item = BURST_ITEMS.find((x) => x.id === btn.dataset.devBurst);
-          if (!item) return;
-          if (item.id === 'burst_default') {
-            for (let r = 0; r < 2; r++) {
-              const ring = document.createElement('span');
-              ring.className = 'ink-spread-ring';
-              ring.style.left = `${window.innerWidth / 2}px`;
-              ring.style.top = `${window.innerHeight * 0.46}px`;
-              ring.style.animationDelay = `${r * 110}ms`;
-              document.body.appendChild(ring);
-              setTimeout(() => ring.remove(), 900);
-            }
-          }
-          triggerTestBurst(item.colors, item.name);
-        });
-      }
-
-      if (devInkPad) {
-        const ctx = devInkPad.getContext('2d');
-        let drawing = false;
-        let lastPt = null;
-        const getPt = (e) => {
-          const r = devInkPad.getBoundingClientRect();
-          const sx = devInkPad.width / r.width;
-          const sy = devInkPad.height / r.height;
-          return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
-        };
-        devInkPad.addEventListener('pointerdown', (e) => {
-          drawing = true;
-          devInkPad.setPointerCapture(e.pointerId);
-          lastPt = getPt(e);
-        });
-        devInkPad.addEventListener('pointermove', (e) => {
-          if (!drawing || !lastPt) return;
-          const pt = getPt(e);
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = activeTestInk.hex;
-          ctx.lineWidth = 4.5;
-          ctx.beginPath(); ctx.moveTo(lastPt.x, lastPt.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
-          lastPt = pt;
-        });
-        const stopDraw = () => { drawing = false; lastPt = null; };
-        devInkPad.addEventListener('pointerup', stopDraw);
-        devInkPad.addEventListener('pointercancel', stopDraw);
-        if (devClearPad) {
-          devClearPad.addEventListener('click', () => ctx.clearRect(0, 0, devInkPad.width, devInkPad.height));
-        }
-      }
+      // (Legacy Dev Console Ink Pad & Burst Tester removed — replaced by Shop Live Test Pad)
 
       // ------------------------------------------------------------
       // 3. SYNC 中文 (ZH-ONLY UI LANGUAGE) FOR ALL NEW BATCH 1 & 2 MODES
@@ -56619,19 +56474,22 @@ function handleWordCompleted(item, opts = {}) {
       const SHOP_KEY = 'moyun_shop_v1';
 
       function readShopRaw() {
+        const defEq = { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', paper: 'paper_default', stamp: 'stamp_default', sound: 'sound_default', namecolor: 'name_default', frame: null };
+        const defOwned = ['ink_default', 'brush_normal', 'burst_default', 'paper_default', 'stamp_default', 'sound_default', 'name_default'];
         try {
           const raw = localStorage.getItem(SHOP_KEY);
           const obj = raw ? JSON.parse(raw) : null;
           if (obj && typeof obj === 'object') {
-            return {
+            return Object.assign({}, obj, {
               coins: Math.max(0, Math.floor(Number(obj.coins) || 0)),
-              owned: Array.isArray(obj.owned) ? obj.owned : ['ink_default', 'brush_normal', 'burst_default'],
-              equipped: Object.assign({ ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, obj.equipped || {}),
+              freePeeks: Math.max(0, Math.floor(Number(obj.freePeeks) || 0)),
+              owned: Array.isArray(obj.owned) ? obj.owned : defOwned,
+              equipped: Object.assign({}, defEq, obj.equipped || {}),
               updatedAt: Number(obj.updatedAt) || 0,
-            };
+            });
           }
         } catch (_) {}
-        return { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, updatedAt: 0 };
+        return { coins: 0, freePeeks: 0, owned: defOwned, equipped: defEq, updatedAt: 0 };
       }
 
       function writeShopRaw(sh) {
