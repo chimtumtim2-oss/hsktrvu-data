@@ -19618,7 +19618,6 @@
     .name-fx-flame {
       background-image: linear-gradient(90deg, #dc2626 0%, #f97316 25%, #fef08a 50%, #f97316 75%, #dc2626 100%) !important;
       font-weight: 800 !important;
-      filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.48));
       animation: nameFlowLTR 5.2s linear infinite;
     }
     .name-fx-flame::before {
@@ -19635,7 +19634,6 @@
     .name-fx-sakura {
       background-image: linear-gradient(90deg, #db2777 0%, #f472b6 26%, #fff1f2 50%, #f472b6 74%, #db2777 100%) !important;
       font-weight: 800 !important;
-      filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.45));
       animation: nameFlowLTR 6.0s linear infinite;
     }
     .name-fx-sakura::before {
@@ -19652,7 +19650,6 @@
     .name-fx-aurora {
       background-image: linear-gradient(90deg, #9333ea 0%, #ec4899 25%, #fbbf24 50%, #06b6d4 75%, #9333ea 100%) !important;
       font-weight: 800 !important;
-      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.46));
       animation: nameFlowLTR 6.4s linear infinite;
     }
     .name-fx-aurora::before {
@@ -19669,7 +19666,6 @@
     .name-fx-blackgold {
       background-image: linear-gradient(90deg, #17130d 0%, #78350f 24%, #facc15 44%, #ffffff 50%, #facc15 56%, #78350f 76%, #17130d 100%) !important;
       font-weight: 900 !important;
-      filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.52));
       animation: nameFlowLTR 5.6s linear infinite;
     }
     .name-fx-blackgold::before {
@@ -19759,7 +19755,6 @@
     .profile-score-card[data-pframe="shop_xuanwu"] .name-fx-blackgold,
     .profile-score-card[data-pframe="shop_phoenix"] .name-fx-blackgold {
       background-image: linear-gradient(90deg, #b8860b 0%, #f5c542 26%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #f5c542 74%, #b8860b 100%) !important;
-      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.72));
     }
 
     /* 1D. Supreme 3D Shop Frames: Phoenix (朱雀 · 1120 xu) & White Tiger (白虎 · 1420 xu) */
@@ -20012,6 +20007,25 @@
       background: rgba(10, 12, 20, 0.72);
       border-color: rgba(255, 255, 255, 0.24);
       color: #f8fafc;
+    }
+    .profile-score-card[data-pframe="shop_dragon"] .profile-favsong-box {
+      background: rgba(18, 10, 8, 0.74);
+      border-color: rgba(251, 191, 36, 0.28);
+      color: #fef3c7;
+    }
+    .profile-score-card[data-pframe="shop_dragon"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-track {
+      color: #ffffff !important;
+    }
+    .profile-score-card[data-pframe="shop_dragon"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="shop_phoenix"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="shop_tiger"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-artist {
+      color: rgba(241, 245, 249, 0.78) !important;
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .modal-close-x,
     .profile-score-card[data-pframe="shop_qilin"] .modal-close-x {
@@ -20814,14 +20828,14 @@
                   <div class="bg-fx-pop-divider" aria-hidden="true"></div>
                   <div class="bg-fx-pop-title">
                     <span class="zh-main">发音引擎</span>
-                    <span class="vi-sub">Nguồn phát âm (Pinyin+Thanh)</span>
+                    <span class="vi-sub">Nguồn phát âm (Bản xứ · Audio-CMN)</span>
                   </div>
                   <div id="tts-engine-bar" class="bg-fx-bar" aria-label="Chọn nguồn phát âm tiếng Trung">
                     <div class="bg-fx-seg tts-eng-seg" role="group" aria-label="Chọn nguồn phát âm">
-                      <button type="button" class="bg-fx-btn active" data-tts-engine="pinyin" aria-pressed="true" title="Mặc định: phát âm toàn bộ bằng giọng Pinyin + Thanh điệu chuẩn (đơn từ, từ ghép &amp; câu)">Pinyin</button>
-                      <button type="button" class="bg-fx-btn" data-tts-engine="auto" aria-pressed="false" title="Tự động: Pinyin+Thanh cho từ đơn, Từ điển cho cụm/câu">Tự động</button>
+                      <button type="button" class="bg-fx-btn active" data-tts-engine="native" aria-pressed="true" title="Mặc định: giọng người bản xứ thật (Audio-CMN), tự fallback về giọng máy &amp; Youdao">Bản xứ</button>
                       <button type="button" class="bg-fx-btn" data-tts-engine="dict" aria-pressed="false" title="Ưu tiên từ điển Youdao">Từ điển</button>
-                      <button type="button" class="bg-fx-btn" data-tts-engine="local" aria-pressed="false" title="Chỉ dùng giọng tiếng Trung (zh-CN/cmn) trên máy">Giọng máy</button>
+                      <button type="button" class="bg-fx-btn" data-tts-engine="local" aria-pressed="false" title="Ưu tiên giọng tiếng Trung tự nhiên trên trình duyệt/máy">Giọng máy</button>
+                      <button type="button" class="bg-fx-btn" data-tts-engine="pinyin" aria-pressed="false" title="Ghép từng âm tiết Pinyin + Thanh điệu chuẩn">Pinyin</button>
                     </div>
                   </div>
                 </div>
@@ -27626,6 +27640,8 @@
             return;
           }
           rafId = requestAnimationFrame(tick);
+          // Cap decorative background canvas (~60-72fps) so 144Hz stays dedicated to UI & brush strokes
+          if (now - lastTime < 13.5) return;
 
           const dt = Math.min((now - lastTime) / 1000, 0.05);
           lastTime = now;
@@ -45484,6 +45500,10 @@ function handleWordCompleted(item, opts = {}) {
           const def = FRAME_MAP[activeFrame] || FRAME_MAP.iron;
           const sprites = getSprites();
           const isLdm = document.body && document.body.classList.contains('ldm-mode');
+          if (!isLdm && sceneTime > 0 && now - lastTs < 13.5) {
+            rafId = requestAnimationFrame(drawFrameScene);
+            return;
+          }
 
           const dt = isLdm ? 0 : Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
           lastTs = now;
@@ -47154,6 +47174,7 @@ function handleWordCompleted(item, opts = {}) {
         let cachedW = 0;
         let cachedH = 0;
         let frameTick = 0;
+        let lastDrawTs = 0;
         const draw = (now) => {
           if (!document.body.contains(canvas)) { stopOverflowFrame(cardEl); return; }
           const ctx = canvas.getContext('2d');
@@ -47162,6 +47183,12 @@ function handleWordCompleted(item, opts = {}) {
             inst.raf = 0;
             return;
           }
+          const _isLdmCap = document.body.classList.contains('ldm-mode');
+          if (!_isLdmCap && lastDrawTs > 0 && now - lastDrawTs < 13.5) {
+            inst.raf = requestAnimationFrame(draw);
+            return;
+          }
+          lastDrawTs = now;
           // Only re-measure layout on first frame and every 24 frames (eliminates 60fps forced reflow!)
           if (cachedW < 20 || cachedH < 20 || frameTick % 24 === 0) {
             const rect = canvas.getBoundingClientRect();
@@ -56088,12 +56115,15 @@ function handleWordCompleted(item, opts = {}) {
     (function initMoyunV108TtsUpgrade() {
       'use strict';
 
-      // V111: Default all Chinese TTS across the entire app to Pinyin+Tone voice
-      const TTS_PREF_KEY = 'moyun_tts_engine_v2';
-      let ttsMode = 'pinyin'; // 'pinyin' (default) | 'auto' | 'dict' | 'local'
+      // V161: Default to hugolpz/audio-cmn native Mandarin MP3 (CC-BY-SA 4.0) via jsDelivr, auto-fallback to free voices
+      const TTS_PREF_KEY = 'moyun_tts_engine_v4';
+      const AUDIOCMN_BASE = 'https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/hsk/cmn-';
+      const audioCmnMiss = new Set();
+
+      let ttsMode = 'native'; // 'native' (default) | 'dict' | 'local' | 'pinyin'
       try {
         const saved = localStorage.getItem(TTS_PREF_KEY);
-        if (saved && ['pinyin', 'auto', 'dict', 'local'].includes(saved)) ttsMode = saved;
+        if (saved && ['native', 'dict', 'local', 'pinyin'].includes(saved)) ttsMode = saved;
       } catch (_) {}
 
       // Cache resolved working audio URL per key (full-text or individual syllable)
@@ -56233,32 +56263,51 @@ function handleWordCompleted(item, opts = {}) {
         return /^[\u4e00-\u9fff]$/.test(str);
       }
 
-      function findStrictChineseVoice() {
-        refreshVoices();
-        if (!cachedVoices.length) return null;
-        const lower = (v) => String(v && v.lang || '').toLowerCase().replace('_', '-');
-        return (
-          cachedVoices.find((v) => lower(v) === 'zh-cn') ||
-          cachedVoices.find((v) => lower(v).startsWith('zh-cn')) ||
-          cachedVoices.find((v) => lower(v).startsWith('cmn')) ||
-          cachedVoices.find((v) => lower(v) === 'zh-tw' || lower(v) === 'zh-hk') ||
-          cachedVoices.find((v) => lower(v).startsWith('zh-')) ||
-          null
-        );
+      function scoreChineseVoice(v, preferMale) {
+        if (!v) return -1;
+        const lang = String(v.lang || '').toLowerCase().replace('_', '-');
+        if (!lang.startsWith('zh') && !lang.startsWith('cmn')) return -1;
+        const name = String(v.name || '');
+        let score = lang === 'zh-cn' || lang.startsWith('zh-cn') || lang.startsWith('cmn') ? 15 : 5;
+        if (/natural|online/i.test(name)) score += 100;
+        else if (/google/i.test(name)) score += 70;
+        else if (/ting-?ting|meijia|sinji|xiaoxiao|yunxi|yunjian|xiaoyi/i.test(name)) score += 55;
+        if (preferMale && /yunxi|yunjian|yunyang|kangkang|male/i.test(name)) score += 20;
+        if (!preferMale && /xiaoxiao|xiaoyi|ting-?ting|meijia|female/i.test(name)) score += 20;
+        return score;
       }
 
-      function speakStrictBrowserTts(cleanText, btnEl, mySeq, silentFail) {
-        if (mySeq !== runSeq) return;
-        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          clearBtnUI();
-          if (!silentFail) showToast('Trình duyệt không hỗ trợ phát âm — hãy dùng Chrome/Edge/Safari.');
-          return;
+      function findStrictChineseVoice(preferMale = false, minScore = 0) {
+        refreshVoices();
+        if (!cachedVoices.length) return null;
+        let best = null;
+        let bestScore = minScore - 1;
+        for (let i = 0; i < cachedVoices.length; i++) {
+          const s = scoreChineseVoice(cachedVoices[i], preferMale);
+          if (s > bestScore) {
+            bestScore = s;
+            best = cachedVoices[i];
+          }
         }
-        const zhVoice = findStrictChineseVoice();
+        return best;
+      }
+
+      function speakStrictBrowserTts(cleanText, btnEl, mySeq, silentFail, preferMale = false, minScore = 0) {
+        if (mySeq !== runSeq) return false;
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          if (minScore === 0) {
+            clearBtnUI();
+            if (!silentFail) showToast('Trình duyệt không hỗ trợ phát âm — hãy dùng Chrome/Edge/Safari.');
+          }
+          return false;
+        }
+        const zhVoice = findStrictChineseVoice(preferMale, minScore);
         if (!zhVoice) {
-          clearBtnUI();
-          if (!silentFail) showToast('Máy chưa cài giọng tiếng Trung (zh-CN) — không đọc bằng giọng tiếng Anh.');
-          return;
+          if (minScore === 0) {
+            clearBtnUI();
+            if (!silentFail) showToast('Máy chưa cài giọng tiếng Trung (zh-CN) — không đọc bằng giọng tiếng Anh.');
+          }
+          return false;
         }
         try {
           const synth = window.speechSynthesis;
@@ -56277,8 +56326,10 @@ function handleWordCompleted(item, opts = {}) {
             }
           };
           synth.speak(u);
+          return true;
         } catch (_) {
           clearBtnUI();
+          return false;
         }
       }
 
@@ -56372,6 +56423,19 @@ function handleWordCompleted(item, opts = {}) {
         return playedAny;
       }
 
+      async function playAudioCmn(clean, mySeq) {
+        // Audio-CMN only holds HSK vocab words (1-6 hanzi); skip long sentences immediately
+        if (!/^[一-鿿]{1,6}$/.test(clean) || audioCmnMiss.has(clean)) return false;
+        const url = `${AUDIOCMN_BASE}${encodeURIComponent(clean)}.mp3`;
+        try {
+          await playUrlWithTimeout(url, mySeq, 2200, 1.0, 1.0);
+          return true;
+        } catch (_) {
+          if (mySeq === runSeq) audioCmnMiss.add(clean);
+          return false;
+        }
+      }
+
       async function speakChineseV108(text, btnEl, opts = {}) {
         const clean = String(text || '').trim();
         if (!clean) return;
@@ -56382,37 +56446,40 @@ function handleWordCompleted(item, opts = {}) {
         activeBtn = btnEl || null;
         if (btnEl) btnEl.classList.add('speaking');
 
+        // 1. Native human speaker (hugolpz/audio-cmn) -> Natural/Google/Apple browser voice -> Youdao -> any zh-CN
+        if (ttsMode === 'native') {
+          const ok = await playAudioCmn(clean, mySeq);
+          if (mySeq !== runSeq) return;
+          if (ok) {
+            clearBtnUI();
+            return;
+          }
+          if (speakStrictBrowserTts(clean, btnEl, mySeq, true, false, 50)) return;
+        }
+
+        // 2. Local browser voice mode (prefers Natural/Google/Apple zh-CN)
         if (ttsMode === 'local') {
-          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail);
-          return;
+          if (speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
         }
 
-        // V111: In 'pinyin' mode (default), speak ALL Chinese text (single, compound, phrases) via Pinyin+Tone MP3
-        const syllables = extractPinyinSyllables(clean);
-        if (ttsMode === 'pinyin' && syllables.length) {
-          const ok = await playPinyinSequence(syllables, mySeq);
-          if (mySeq !== runSeq) return;
-          if (ok) {
-            clearBtnUI();
-            return;
+        // 3. Pinyin+Tone stitched syllable mode (optional)
+        if (ttsMode === 'pinyin') {
+          const syllables = extractPinyinSyllables(clean);
+          if (syllables.length) {
+            const ok = await playPinyinSequence(syllables, mySeq);
+            if (mySeq !== runSeq) return;
+            if (ok) {
+              clearBtnUI();
+              return;
+            }
           }
         }
 
-        // 'auto' mode: Pinyin+Tone for single char, Youdao for multi-char
-        if (ttsMode === 'auto' && isSingleHanzi(clean) && syllables.length === 1) {
-          const ok = await playPinyinSequence(syllables, mySeq);
-          if (mySeq !== runSeq) return;
-          if (ok) {
-            clearBtnUI();
-            return;
-          }
-        }
-
-        // Fallback / 'dict' mode: Youdao dictvoice -> strict zh-CN browser voice
+        // 4. Fallback / 'dict' mode: Youdao dictvoice -> any strict zh-CN browser voice
         const cacheKey = `dict:${clean}`;
         const cached = ttsResolvedCache.get(cacheKey);
         if (cached === 'speech') {
-          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail);
+          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
           return;
         }
 
@@ -56436,7 +56503,7 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         if (mySeq === runSeq) {
-          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail);
+          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
         }
       }
 
@@ -56457,7 +56524,7 @@ function handleWordCompleted(item, opts = {}) {
         bar.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-tts-engine]');
           if (!btn) return;
-          ttsMode = btn.dataset.ttsEngine || 'pinyin';
+          ttsMode = btn.dataset.ttsEngine || 'native';
           try { localStorage.setItem(TTS_PREF_KEY, ttsMode); } catch (_) {}
           syncEngineButtons();
           showToast(`Đã chuyển nguồn phát âm: ${btn.textContent.trim()}`);
