@@ -11283,6 +11283,8 @@
     body.ultra-ldm-mode .paper-vignette-layer,
     body.ultra-ldm-mode .profile-frame-canvas,
     body.ultra-ldm-mode .profile-overflow-canvas,
+    body.ultra-ldm-mode .ziwei-paper-stars-canvas,
+    body.ultra-ldm-mode .ziwei-name-galaxy-canvas,
     body.ultra-ldm-mode .click-ink-ripple,
     body.ultra-ldm-mode .burst-particle {
       display: none !important;
@@ -21011,11 +21013,11 @@
       100% { background-position: 0% 50%, 100% 50%; }
     }
     .name-fx-ziwei {
-      background-image: linear-gradient(90deg, #3b0764 0%, #6d28d9 18%, #a855f7 36%, #e9d5ff 47%, #fde047 52%, #e9d5ff 58%, #a855f7 72%, #6d28d9 88%, #3b0764 100%) !important;
+      background-image: linear-gradient(90deg, #3b0764 0%, #6d28d9 18%, #9333ea 36%, #b45309 47%, #d97706 52%, #9333ea 62%, #6d28d9 82%, #3b0764 100%) !important;
       font-weight: 900 !important;
       letter-spacing: 0.015em;
       animation: nameFlowLTR 5.2s linear infinite;
-      filter: drop-shadow(0 0 6px rgba(147, 51, 234, 0.32));
+      filter: drop-shadow(0 0 4px rgba(147, 51, 234, 0.24));
     }
     .name-fx-ziwei::before {
       content: "✦";
@@ -21041,28 +21043,41 @@
       filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.92));
       animation: ziweiStarOrbitB 3.6s ease-in-out infinite;
     }
-    /* Surrounding Milky Way Galaxy Ribbon & Starfield Halo on Leaderboard / Popout / Header / Shop Preview */
-    .lb-name-primary:has(.name-fx-ziwei),
-    .popout-player-name:has(.name-fx-ziwei) {
+    /* Dedicated Name-Only Live Constellation Galaxy Pill (wraps ONLY the player name — never 'Bạn', poke icons, or role badges) */
+    .ziwei-name-pill {
       position: relative;
-      padding: 2px 10px 2px 8px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at 12% 24%, rgba(254, 240, 138, 0.92) 0%, transparent 6%),
-        radial-gradient(circle at 88% 76%, rgba(192, 132, 252, 0.90) 0%, transparent 7%),
-        radial-gradient(circle at 52% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 5%),
-        radial-gradient(circle at 76% 22%, rgba(253, 224, 71, 0.76) 0%, transparent 5%),
-        linear-gradient(110deg, rgba(88, 28, 135, 0.14) 0%, rgba(168, 85, 247, 0.22) 38%, rgba(250, 204, 21, 0.16) 62%, rgba(109, 40, 217, 0.14) 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 220% 100%;
-      border: 1px solid rgba(168, 85, 247, 0.44);
-      box-shadow: 0 0 12px rgba(147, 51, 234, 0.22), inset 0 0 10px rgba(216, 180, 254, 0.22);
-      animation: ziweiGalaxyRibbonDrift 6.5s ease-in-out infinite;
-    }
-    .popout-player-name:has(.name-fx-ziwei) {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 14px;
+      overflow: hidden;
+      max-width: 100%;
+      min-width: 0;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: linear-gradient(110deg, rgba(88, 28, 135, 0.08) 0%, rgba(168, 85, 247, 0.14) 44%, rgba(250, 204, 21, 0.10) 64%, rgba(109, 40, 217, 0.08) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.44);
+      box-shadow: 0 0 12px rgba(147, 51, 234, 0.18), inset 0 0 10px rgba(216, 180, 254, 0.16);
+      vertical-align: middle;
+    }
+    .popout-player-name .ziwei-name-pill {
+      padding: 3px 13px;
+    }
+    .ziwei-name-galaxy-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      display: block;
+      border-radius: inherit;
+      opacity: 0.65;
+    }
+    .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"] > :not(.ziwei-name-galaxy-canvas),
+    .profile-card-box[data-name-fx="name_ziwei_galaxy"] > :not(.ziwei-name-galaxy-canvas),
+    .ziwei-name-pill > :not(.ziwei-name-galaxy-canvas) {
+      position: relative;
+      z-index: 2;
     }
     /* V155: Nameplate Card Aura & Metallic/Themed Sheen Sweep (Shop Preview Chips + Header Profile Card) */
     .shop-live-name-chip[data-name-fx],
@@ -21098,21 +21113,11 @@
         0 0 18px rgba(147, 51, 234, 0.30),
         0 6px 22px rgba(76, 29, 149, 0.22) !important;
     }
+    /* Live Constellation Canvas replaces static dots on name_ziwei_galaxy chips & header profile card */
     .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"]::after,
     .profile-card-box[data-name-fx="name_ziwei_galaxy"]::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background:
-        radial-gradient(circle at 12% 22%, rgba(254, 240, 138, 0.92) 0%, transparent 3.4%),
-        radial-gradient(circle at 86% 24%, rgba(192, 132, 252, 0.95) 0%, transparent 3.8%),
-        radial-gradient(circle at 22% 82%, rgba(216, 180, 254, 0.88) 0%, transparent 3.2%),
-        radial-gradient(circle at 78% 80%, rgba(253, 224, 71, 0.88) 0%, transparent 3.4%),
-        radial-gradient(circle at 52% 14%, rgba(255, 255, 255, 0.86) 0%, transparent 2.6%),
-        radial-gradient(ellipse 90% 42% at 50% 50%, rgba(147, 51, 234, 0.14) 0%, rgba(250, 204, 21, 0.08) 52%, transparent 78%);
-      animation: ziweiCornerGlint 2.8s ease-in-out infinite;
+      display: none !important;
+      content: none !important;
     }
     .shop-live-name-chip[data-name-fx="name_flame"]::before,
     .profile-card-box[data-name-fx="name_flame"]::before,
@@ -35786,7 +35791,9 @@
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
                 `<div class="lb-name-primary">` +
-                `<span class="lb-name${rowNcCls ? ' ' + rowNcCls : ''}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                (rowNcCls && rowNcCls.includes('name-fx-ziwei')
+                  ? `<span class="ziwei-name-pill"><span class="lb-name ${rowNcCls}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span></span>`
+                  : `<span class="lb-name${rowNcCls ? ' ' + rowNcCls : ''}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>`) +
                 (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
                 pokeBtnHtml +
                 `</div>` +
@@ -50084,7 +50091,10 @@ function handleWordCompleted(item, opts = {}) {
           ? window.__moyunResolveNameColorCls(popNcId)
           : (isOwnPop && window.__moyunNameColorCls ? window.__moyunNameColorCls : '');
         const popNameCls = popResolvedCls ? ` class="${popResolvedCls}"` : '';
-        if (nameEl) nameEl.innerHTML = `${roleBadge}<span${popNameCls}>${window.escHtml(nameStr)}</span>`;
+        const popNameSpan = popResolvedCls && popResolvedCls.includes('name-fx-ziwei')
+          ? `<span class="ziwei-name-pill"><span${popNameCls}>${window.escHtml(nameStr)}</span></span>`
+          : `<span${popNameCls}>${window.escHtml(nameStr)}</span>`;
+        if (nameEl) nameEl.innerHTML = `${roleBadge}${popNameSpan}`;
         if (window.MoyunTitles && window.MoyunTitles.renderPopout) window.MoyunTitles.renderPopout(meta, sc, rowRole);
         if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
         if (scEl) scEl.textContent = `${sc.toLocaleString('vi-VN')} SC`;
@@ -59130,6 +59140,217 @@ function handleWordCompleted(item, opts = {}) {
         return { sync };
       })();
       window.__moyunSyncZiweiPaperStars = ZiweiPaperStarEngine.sync;
+
+      // V179: Live Connected-Star Constellation Galaxy Engine for Mythic 9999 Name Color 'Ngân Hà Tử Tinh' (name_ziwei_galaxy)
+      const ZiweiNameGalaxyEngine = (() => {
+        const activeHosts = new Map();
+        let rafId = 0;
+        let lastTs = 0;
+
+        function isHostDark(hostEl) {
+          if (!hostEl) return false;
+          if (hostEl.classList.contains('is-dark')) return true;
+          const card = hostEl.closest('.profile-score-card');
+          if (card) {
+            const pf = card.getAttribute('data-pframe') || '';
+            if (['shop_ziwei_galaxy', 'shop_qilin', 'shop_dragon', 'shop_xuanwu', 'shop_phoenix', 'dev', 'admin', 'pro', 'hsk3_calli', 'vanguard', 'sovereign', 'zenith', 'legend'].includes(pf)) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        function createNode(w, h, i) {
+          return {
+            x: 5 + Math.random() * Math.max(12, w - 10),
+            y: 4 + Math.random() * Math.max(8, h - 8),
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.5) * 9,
+            size: i % 3 === 0 ? (2.5 + Math.random() * 1.4) : (1.7 + Math.random() * 1.1),
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 2.0,
+            phase: Math.random() * Math.PI * 2,
+            twFreq: 1.9 + Math.random() * 2.2,
+            gold: i % 3 === 0,
+            major: i % 4 === 0,
+          };
+        }
+
+        function drawStar4(c, x, y, r, rot, col, alpha) {
+          c.save();
+          c.globalAlpha = alpha;
+          c.translate(x, y);
+          c.rotate(rot);
+          c.fillStyle = col;
+          c.beginPath();
+          c.moveTo(0, -r); c.lineTo(r * 0.25, -r * 0.25); c.lineTo(r, 0);
+          c.lineTo(r * 0.25, r * 0.25); c.lineTo(0, r); c.lineTo(-r * 0.25, r * 0.25);
+          c.lineTo(-r, 0); c.lineTo(-r * 0.25, -r * 0.25);
+          c.closePath();
+          c.fill();
+          c.restore();
+        }
+
+        function mountHost(hostEl) {
+          if (!hostEl || activeHosts.has(hostEl)) return;
+          const cvs = document.createElement('canvas');
+          cvs.className = 'ziwei-name-galaxy-canvas';
+          cvs.setAttribute('aria-hidden', 'true');
+          hostEl.insertBefore(cvs, hostEl.firstChild);
+          const w = Math.max(64, Math.round(hostEl.offsetWidth || 140));
+          const h = Math.max(26, Math.round(hostEl.offsetHeight || 42));
+          const count = w > 210 ? 15 : 11;
+          const stars = Array.from({ length: count }, (_, i) => createNode(w, h, i));
+          activeHosts.set(hostEl, { canvas: cvs, ctx: cvs.getContext('2d'), stars, w, h });
+          ensureLoop();
+        }
+
+        function unmountHost(hostEl) {
+          const st = activeHosts.get(hostEl);
+          if (st) {
+            if (st.canvas && st.canvas.parentNode) st.canvas.remove();
+            activeHosts.delete(hostEl);
+          }
+        }
+
+        function sync() {
+          const isUldm = document.body && document.body.classList.contains('ultra-ldm-mode');
+          const desired = new Set();
+          if (!isUldm) {
+            document.querySelectorAll('.shop-live-name-chip[data-name-fx="name_ziwei_galaxy"], .profile-card-box[data-name-fx="name_ziwei_galaxy"], .ziwei-name-pill').forEach((el) => desired.add(el));
+          }
+          for (const host of Array.from(activeHosts.keys())) {
+            if (!host.isConnected || !desired.has(host)) unmountHost(host);
+          }
+          desired.forEach((host) => mountHost(host));
+        }
+
+        function tick(now) {
+          if (activeHosts.size === 0 || (document.body && document.body.classList.contains('ultra-ldm-mode'))) {
+            rafId = 0;
+            return;
+          }
+          const dt = Math.min(0.04, Math.max(0.008, (now - lastTs) / 1000));
+          lastTs = now;
+          const t = now * 0.001;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (const [host, st] of activeHosts.entries()) {
+            if (!host.isConnected) { unmountHost(host); continue; }
+            const w = Math.round(host.offsetWidth || 0);
+            const h = Math.round(host.offsetHeight || 0);
+            if (w < 24 || h < 14) continue;
+            const cw = Math.round(w * dpr);
+            const ch = Math.round(h * dpr);
+            if (st.canvas.width !== cw || st.canvas.height !== ch) {
+              st.canvas.width = cw;
+              st.canvas.height = ch;
+              st.w = w;
+              st.h = h;
+              st.stars.forEach((p) => {
+                p.x = Math.max(4, Math.min(w - 4, p.x));
+                p.y = Math.max(3, Math.min(h - 3, p.y));
+              });
+            }
+            const c = st.ctx;
+            if (!c) continue;
+            const dark = isHostDark(host);
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c.clearRect(0, 0, w, h);
+
+            // 1. Subtle sweeping Milky Way galaxy band curving behind the name
+            c.save();
+            const drift = Math.sin(t * 0.7) * (h * 0.14);
+            const mw = c.createLinearGradient(0, h * 0.9, w, h * 0.1);
+            if (dark) {
+              mw.addColorStop(0, 'rgba(147, 51, 234, 0.04)');
+              mw.addColorStop(0.35, 'rgba(192, 132, 252, 0.28)');
+              mw.addColorStop(0.55, 'rgba(253, 224, 71, 0.22)');
+              mw.addColorStop(0.78, 'rgba(168, 85, 247, 0.24)');
+              mw.addColorStop(1, 'rgba(88, 28, 135, 0.04)');
+            } else {
+              mw.addColorStop(0, 'rgba(124, 58, 237, 0.03)');
+              mw.addColorStop(0.35, 'rgba(147, 51, 234, 0.20)');
+              mw.addColorStop(0.55, 'rgba(234, 179, 8, 0.18)');
+              mw.addColorStop(0.78, 'rgba(168, 85, 247, 0.18)');
+              mw.addColorStop(1, 'rgba(124, 58, 237, 0.03)');
+            }
+            c.strokeStyle = mw;
+            c.lineWidth = Math.max(10, h * 0.44);
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-6, h * 0.78 + drift);
+            c.bezierCurveTo(w * 0.34, h * 0.35 - drift, w * 0.66, h * 0.65 + drift, w + 6, h * 0.22 - drift);
+            c.stroke();
+            c.restore();
+
+            // 2. Smoothly drifting star nodes inside nameplate bounds
+            for (let i = 0; i < st.stars.length; i++) {
+              const p = st.stars[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+              if (p.x < 4) { p.x = 4; p.vx = Math.abs(p.vx); }
+              else if (p.x > w - 4) { p.x = w - 4; p.vx = -Math.abs(p.vx); }
+              if (p.y < 3) { p.y = 3; p.vy = Math.abs(p.vy); }
+              else if (p.y > h - 3) { p.y = h - 3; p.vy = -Math.abs(p.vy); }
+            }
+
+            // 3. Connected-star constellation threads (same signature style as Ziwei Ink / Paper / Frame)
+            const linkD = Math.min(54, Math.max(34, w * 0.32));
+            c.save();
+            c.lineWidth = 0.75;
+            for (let i = 0; i < st.stars.length; i++) {
+              const a = st.stars[i];
+              let cnt = 0;
+              for (let j = i + 1; j < st.stars.length && cnt < 3; j++) {
+                const b = st.stars[j];
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d > 5 && d < linkD) {
+                  cnt++;
+                  const la = (1 - d / linkD) * (dark ? 0.56 : 0.44);
+                  if (a.gold || b.gold) {
+                    c.strokeStyle = dark ? `rgba(253, 224, 71, ${la.toFixed(3)})` : `rgba(217, 119, 6, ${la.toFixed(3)})`;
+                  } else {
+                    c.strokeStyle = dark ? `rgba(216, 180, 254, ${la.toFixed(3)})` : `rgba(124, 58, 237, ${la.toFixed(3)})`;
+                  }
+                  c.beginPath();
+                  c.moveTo(a.x, a.y);
+                  c.lineTo(b.x, b.y);
+                  c.stroke();
+                }
+              }
+            }
+            c.restore();
+
+            // 4. Crisp twinkling 4-point stars
+            for (let i = 0; i < st.stars.length; i++) {
+              const p = st.stars[i];
+              const tw = 0.36 + 0.64 * Math.abs(Math.sin(t * p.twFreq + p.phase));
+              const col = dark
+                ? (p.gold ? '#fef08a' : (p.major ? '#ffffff' : '#d8b4fe'))
+                : (p.gold ? '#d97706' : (p.major ? '#6d28d9' : '#9333ea'));
+              drawStar4(c, p.x, p.y, p.size * (0.82 + 0.28 * tw), p.rot, col, tw * (dark ? 0.95 : 0.88));
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function ensureLoop() {
+          if (!rafId && activeHosts.size > 0) {
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        if (typeof MutationObserver !== 'undefined' && !window.__moyunZiweiNameObs) {
+          window.__moyunZiweiNameObs = new MutationObserver(() => { sync(); });
+          window.__moyunZiweiNameObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-name-fx', 'class'] });
+        }
+        setTimeout(sync, 280);
+        return { sync };
+      })();
+      window.__moyunSyncZiweiNameGalaxy = ZiweiNameGalaxyEngine.sync;
 
       const shopModal = document.getElementById('shop-modal');
       const shopBody = document.getElementById('shop-body');
