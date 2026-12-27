@@ -23943,6 +23943,18 @@
       }
       window.escHtml = escapeHtml;
 
+      function getSharedSupabaseClient() {
+        if (window.__moyunSbClient) return window.__moyunSbClient;
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') return null;
+        try {
+          window.__moyunSbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          return window.__moyunSbClient;
+        } catch (_) {
+          return null;
+        }
+      }
+      window.__moyunGetSupabaseClient = getSharedSupabaseClient;
+
       const LEGACY_STATIC_CACHE_KEYS = [
         'moyun_hsk30_static_vi_v1',
         'moyun_hsk30_static_vi_v2_topics',
@@ -34144,21 +34156,8 @@
 
         function getClient() {
           if (client) return client;
-          if (window.__moyunSbClient) {
-            client = window.__moyunSbClient;
-            return client;
-          }
-          if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-            return null;
-          }
-          try {
-            window.__moyunSbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            client = window.__moyunSbClient;
-            return client;
-          } catch (_) {
-            client = null;
-            return null;
-          }
+          client = getSharedSupabaseClient();
+          return client;
         }
 
         function setLiveStatus(statusKind, text) {
@@ -40950,13 +40949,7 @@ function handleWordCompleted(item, opts = {}) {
       window.__moyunBridge = {
         state,
         STORAGE_KEYS,
-        getSupabaseClient: () => {
-          if (!window.supabase || typeof window.supabase.createClient !== 'function') return null;
-          if (!window.__moyunSbClient) {
-            window.__moyunSbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          }
-          return window.__moyunSbClient;
-        },
+        getSupabaseClient: () => getSharedSupabaseClient(),
         getLocalSnapshot: () => ({
           version: 1,
           updatedAt: new Date().toISOString(),
@@ -41909,7 +41902,8 @@ function handleWordCompleted(item, opts = {}) {
 
       function normalizeRole(rawRole, uname, cloudProgress) {
         const r = String(rawRole || 'free').toLowerCase();
-        if (r === 'dev') return 'dev';
+        const cloudIsDev = Boolean(cloudProgress && cloudProgress.isDevOwner === true && (r === 'admin' || r === 'dev'));
+        if (r === 'dev' || cloudIsDev) return 'dev';
         if (r === 'admin') return 'admin';
         if (r === 'pro' || Boolean(cloudProgress && cloudProgress.userProfile && cloudProgress.userProfile.isTestAccount === true)) return 'pro';
         return 'free';
