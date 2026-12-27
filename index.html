@@ -51436,7 +51436,7 @@ function handleWordCompleted(item, opts = {}) {
             committedPairs.push({ tpl: res.T, usr: res.U });
             strokeIdx += 1;
             if (typeof window.__moyunSpawnBurst === 'function') {
-              window.__moyunSpawnBurst();
+              window.__moyunSpawnBurst(undefined, e && typeof e.clientX === 'number' ? e.clientX : undefined, e && typeof e.clientY === 'number' ? e.clientY : undefined);
             }
             showFb('', false);
             if (strokeIdx >= curMedians.length) {
@@ -55258,14 +55258,30 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
-      // Track exact pen-up coordinates so completion effects explode right where the brush stops
+      // Track exact pen-up coordinates across Mouse, Pointer & Mobile Touch (touchend fires BEFORE pointerup on iOS/Android!)
       if (!window.__moyunPenTrackerBound) {
         window.__moyunPenTrackerBound = true;
-        document.addEventListener('pointerup', (ev) => {
-          if (ev && typeof ev.clientX === 'number' && typeof ev.clientY === 'number') {
-            window.__moyunLastPenUp = { x: ev.clientX, y: ev.clientY, ts: Date.now() };
+        const recordPenPos = (x, y) => {
+          if (typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)) {
+            window.__moyunLastPenUp = { x, y, ts: Date.now() };
           }
+        };
+        document.addEventListener('pointerup', (ev) => {
+          if (ev) recordPenPos(ev.clientX, ev.clientY);
         }, true);
+        document.addEventListener('pointermove', (ev) => {
+          if (ev && (ev.pointerType !== 'mouse' || ev.buttons !== 0)) {
+            recordPenPos(ev.clientX, ev.clientY);
+          }
+        }, { capture: true, passive: true });
+        document.addEventListener('touchend', (ev) => {
+          const t = ev && ev.changedTouches && ev.changedTouches[0];
+          if (t) recordPenPos(t.clientX, t.clientY);
+        }, { capture: true, passive: true });
+        document.addEventListener('touchmove', (ev) => {
+          const t = ev && ev.touches && ev.touches[0];
+          if (t) recordPenPos(t.clientX, t.clientY);
+        }, { capture: true, passive: true });
       }
 
       // 60fps Canvas-driven Completion Burst Engine (silky smooth, delicate scale & soft translucency)
@@ -55273,6 +55289,8 @@ function handleWordCompleted(item, opts = {}) {
         let cvs = null;
         let ctx = null;
         let dpr = 1;
+        let cssW = 0;
+        let cssH = 0;
         let rafId = 0;
         let lastTs = 0;
         const rings = [];
@@ -55284,7 +55302,8 @@ function handleWordCompleted(item, opts = {}) {
           if (!cvs) {
             cvs = document.createElement('canvas');
             cvs.id = 'moyun-fx-canvas';
-            cvs.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9960;';
+            // Use inset:0 + width/height:100% (NEVER 100vh!) so mobile browser toolbars never stretch Y coords
+            cvs.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:9960;';
             document.body.appendChild(cvs);
           }
           resize();
@@ -55293,16 +55312,34 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         function resize() {
-          if (!cvs) return;
+          if (!cvs) return null;
           dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
-            cvs.width = Math.round(w * dpr);
-            cvs.height = Math.round(h * dpr);
+          const rect = cvs.getBoundingClientRect();
+          const w = Math.max(1, Math.round(rect.width || window.innerWidth));
+          const h = Math.max(1, Math.round(rect.height || window.innerHeight));
+          cssW = w;
+          cssH = h;
+          const bw = Math.round(w * dpr);
+          const bh = Math.round(h * dpr);
+          if (cvs.width !== bw || cvs.height !== bh) {
+            cvs.width = bw;
+            cvs.height = bh;
           }
+          return rect;
         }
+
+        function toCanvasPt(clientX, clientY) {
+          ensureCanvas();
+          const rect = resize();
+          const ox = rect ? rect.left : 0;
+          const oy = rect ? rect.top : 0;
+          return { x: clientX - ox, y: clientY - oy };
+        }
+
         window.addEventListener('resize', resize, { passive: true });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', resize, { passive: true });
+        }
 
         function easeOutCubic(t) {
           const u = 1 - Math.max(0, Math.min(1, t));
@@ -55325,7 +55362,7 @@ function handleWordCompleted(item, opts = {}) {
           lastTs = now;
 
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          ctx.clearRect(0, 0, cssW || window.innerWidth, cssH || window.innerHeight);
 
           // 1. Soft radial glow rings
           for (let i = rings.length - 1; i >= 0; i--) {
@@ -55614,8 +55651,10 @@ function handleWordCompleted(item, opts = {}) {
           }
         }
 
-        function spawn(id, cx, cy) {
-          ensureCanvas();
+        function spawn(id, rawX, rawY) {
+          const pt = toCanvasPt(rawX, rawY);
+          const cx = pt.x;
+          const cy = pt.y;
           if (id === 'burst_default') {
             rings.push({ x: cx, y: cy, r0: 3, r1: 20, dur: 0.48, delay: 0, age: 0, alpha: 0.22, strokeAlpha: 0.26, lw: 0.85, rgb: '38, 33, 28' });
             rings.push({ x: cx, y: cy, r0: 4, r1: 28, dur: 0.58, delay: 0.06, age: 0, alpha: 0.13, strokeAlpha: 0.18, lw: 0.7, rgb: '76, 66, 54' });
@@ -56108,17 +56147,19 @@ function handleWordCompleted(item, opts = {}) {
 
         const paintCache = new WeakMap();
 
-        function spawnTrail(inkId, cx, cy) {
+        function spawnTrail(inkId, rawX, rawY) {
           if (document.body.classList.contains('ultra-ldm-mode')) return;
           const fx = INK_FX[inkId];
           if (!fx) return;
           const now = performance.now();
-          if (now - lastTrailTs < 48 || Math.hypot(cx - lastTrailX, cy - lastTrailY) < 16) return;
+          if (now - lastTrailTs < 48 || Math.hypot(rawX - lastTrailX, rawY - lastTrailY) < 16) return;
           lastTrailTs = now;
-          lastTrailX = cx;
-          lastTrailY = cy;
+          lastTrailX = rawX;
+          lastTrailY = rawY;
           if (parts.length > 44) return;
-          ensureCanvas();
+          const pt = toCanvasPt(rawX, rawY);
+          const cx = pt.x;
+          const cy = pt.y;
 
           const tKind = fx.trailKind || '';
           const burstCnt = (tKind === 'sakura' || tKind === 'rainbow' || tKind === 'blackgold') ? 3 : (tKind === 'flame' || tKind === 'frost' ? 2 : 1);
