@@ -19487,6 +19487,28 @@
       background: rgba(91, 95, 199, 0.09);
       color: #3f439c;
     }
+    .stage-quiz-cta-btn.is-done,
+    .srs-cta-btn.is-done {
+      border-color: rgba(35, 110, 86, 0.48);
+      background: rgba(35, 110, 86, 0.11);
+      color: #1c624b;
+    }
+    .rm-act-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(35, 110, 86, 0.16);
+      border: 1px solid rgba(35, 110, 86, 0.36);
+      color: #185741;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .rm-act-badge.hidden { display: none !important; }
     .srs-due-pill {
       display: inline-flex;
       align-items: center;
@@ -23537,12 +23559,6 @@
                       <span class="vi-sub">Luyện 10 từ chưa học</span>
                     </span>
                   </button>
-                  <button type="button" id="btn-rm-practice-all" class="btn btn-secondary">
-                    <span class="bi-nowrap">
-                      <span class="zh-main">全关练习</span>
-                      <span class="vi-sub">Luyện cả 10 từ</span>
-                    </span>
-                  </button>
                   <button type="button" id="btn-rm-falling-game" class="btn btn-secondary falling-cta-btn" title="Chơi Game rơi chữ toàn bộ ải này (full ải)">
                     <span class="bi-nowrap">
                       <span class="zh-main">落字</span>
@@ -23554,12 +23570,14 @@
                       <span class="zh-main">测验</span>
                       <span class="vi-sub">Kiểm tra (A/B/C)</span>
                     </span>
+                    <span id="rm-stage-quiz-badge" class="rm-act-badge hidden"></span>
                   </button>
                   <button type="button" id="btn-rm-stage-srs" class="btn btn-secondary srs-cta-btn" title="Ôn nhanh ải này bằng thẻ lật Flashcard SRS (PRO)">
                     <span class="bi-nowrap">
                       <span class="zh-main">记忆卡</span>
                       <span class="vi-sub">Lật thẻ SRS</span>
                     </span>
+                    <span id="rm-stage-srs-badge" class="rm-act-badge hidden"></span>
                   </button>
                   <button type="button" id="btn-rm-practice-selected" class="btn btn-secondary hidden">
                     <span id="btn-rm-practice-selected-label" class="bi-nowrap">
@@ -26156,7 +26174,6 @@
         roadmapFilterBtns: Array.from(document.querySelectorAll('.rm-filter-btn')),
         btnRmPracticeUnlearned: document.getElementById('btn-rm-practice-unlearned'),
         btnRmPracticeUnlearnedLabel: document.getElementById('btn-rm-practice-unlearned-label'),
-        btnRmPracticeAll: document.getElementById('btn-rm-practice-all'),
         btnRmPracticeSelected: document.getElementById('btn-rm-practice-selected'),
         btnRmPracticeSelectedLabel: document.getElementById('btn-rm-practice-selected-label'),
         roadmapWordGrid: document.getElementById('roadmap-word-grid'),
@@ -33745,6 +33762,9 @@
             : `HSK ${state.roadmapLevel} · 第 ${stageNumStr} 关`;
           dom.roadmapDetailProgress.textContent = `${learnedCount}/${total} từ đã luyện`;
           dom.roadmapDetailSeal.classList.toggle('hidden', !cleared);
+          if (window.MoyunBatch1 && window.MoyunBatch1.refreshStageActivityBadges) {
+            window.MoyunBatch1.refreshStageActivityBadges(state.roadmapLevel, idx);
+          }
           const detailTheoryBtn = document.getElementById('btn-rm-detail-theory');
           if (detailTheoryBtn) {
             const lm = String(stageObj.topicName || '').match(/^Bài\s*(\d+)/i);
@@ -34073,16 +34093,6 @@
               const target = unlearned.length > 0 ? unlearned : st.words;
               const numStr = String(state.roadmapStageIdx + 1).padStart(2, '0');
               launchPracticeFromRoadmap(target, `HSK ${state.roadmapLevel} · 第 ${numStr} 关`, state.roadmapStageIdx);
-            });
-          }
-
-          if (dom.btnRmPracticeAll) {
-            dom.btnRmPracticeAll.addEventListener('click', () => {
-              const stages = getStagesForLevel(state.roadmapLevel);
-              const st = stages[state.roadmapStageIdx];
-              if (!st) return;
-              const numStr = String(state.roadmapStageIdx + 1).padStart(2, '0');
-              launchPracticeFromRoadmap(st.words, `HSK ${state.roadmapLevel} · 第 ${numStr} 关`, state.roadmapStageIdx);
             });
           }
 
@@ -41409,10 +41419,12 @@ function handleWordCompleted(item, opts = {}) {
       function buildBackupJsonString() {
         return JSON.stringify({
           app: 'moyun-hsk30',
-          version: 4,
+          version: 5,
           exportedAt: new Date().toISOString(),
           practiceCounts: buildPlainPracticeCounts(),
           words: state.practiceMap,
+          srsMap: safeGetJson('moyun_srs_v1', {}),
+          roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {}, levels: {} }),
         });
       }
 
@@ -41459,6 +41471,12 @@ function handleWordCompleted(item, opts = {}) {
         });
 
         persistPracticeProgress();
+        if (parsed.srsMap && typeof parsed.srsMap === 'object') {
+          window.__moyunBridge && window.__moyunBridge.mergeSrsMap && window.__moyunBridge.mergeSrsMap(parsed.srsMap);
+        }
+        if (parsed.roadmapMilestones && typeof parsed.roadmapMilestones === 'object') {
+          window.__moyunBridge && window.__moyunBridge.mergeRoadmapMilestones && window.__moyunBridge.mergeRoadmapMilestones(parsed.roadmapMilestones);
+        }
         if (!dom.screenMap.classList.contains('hidden')) syncMapTokenStyles();
 
         return {
@@ -42789,6 +42807,53 @@ function handleWordCompleted(item, opts = {}) {
           loadTrackAt(newIdx, autoplay);
           return newIdx;
         },
+        mergeSrsMap: (incomingMap) => {
+          if (!incomingMap || typeof incomingMap !== 'object') return;
+          const curSrs = safeGetJson('moyun_srs_v1', {});
+          const mergedSrs = Object.assign({}, curSrs);
+          Object.keys(incomingMap).forEach((k) => {
+            const a = mergedSrs[k];
+            const b = incomingMap[k];
+            if (k.startsWith('__stage_') && a && b) {
+              mergedSrs[k] = {
+                count: Math.max(Number(a.count) || 0, Number(b.count) || 0),
+                bestPct: Math.max(Number(a.bestPct) || 0, Number(b.bestPct) || 0),
+                updatedAt: Math.max(Number(a.updatedAt) || 0, Number(b.updatedAt) || 0),
+              };
+            } else if (k === '__starred_srs_sc' && a && b) {
+              const dA = String(a.lastDate || '');
+              const dB = String(b.lastDate || '');
+              mergedSrs[k] = {
+                lastDate: dB > dA ? dB : dA,
+                count: Math.max(Number(a.count) || 0, Number(b.count) || 0),
+                updatedAt: Math.max(Number(a.updatedAt) || 0, Number(b.updatedAt) || 0),
+              };
+            } else if (!a || Number(b && b.updatedAt || 0) >= Number(a && a.updatedAt || 0)) {
+              mergedSrs[k] = b;
+            }
+          });
+          safeSetJson('moyun_srs_v1', mergedSrs);
+          if (window.MoyunBatch1 && window.MoyunBatch1.refreshSrsBadges) window.MoyunBatch1.refreshSrsBadges();
+        },
+        mergeRoadmapMilestones: (incomingMs) => {
+          if (!incomingMs || typeof incomingMs !== 'object') return;
+          const curMs = safeGetJson(STORAGE_KEYS.roadmapMilestones, {}) || {};
+          const mergeMap = (locObj, cloudObj) => {
+            const out = Object.assign({}, locObj && typeof locObj === 'object' ? locObj : {});
+            if (cloudObj && typeof cloudObj === 'object') {
+              Object.entries(cloudObj).forEach(([k, ts]) => {
+                const n = Number(ts) || 0;
+                if (n > 0 && (!out[k] || n < Number(out[k]))) out[k] = n;
+              });
+            }
+            return out;
+          };
+          safeSetJson(STORAGE_KEYS.roadmapMilestones, {
+            stages: mergeMap(curMs.stages, incomingMs.stages),
+            lessons: mergeMap(curMs.lessons, incomingMs.lessons),
+            levels: mergeMap(curMs.levels, incomingMs.levels),
+          });
+        },
         applyCloudSnapshot: (snap) => {
           if (!snap || typeof snap !== 'object') return;
           if (Array.isArray(snap.adminCloudTracks)) {
@@ -42796,17 +42861,7 @@ function handleWordCompleted(item, opts = {}) {
             if (window.MoyunAdminCloudMp3) window.MoyunAdminCloudMp3.render();
           }
           if (snap.srsMap && typeof snap.srsMap === 'object') {
-            const curSrs = safeGetJson('moyun_srs_v1', {});
-            const mergedSrs = Object.assign({}, curSrs);
-            Object.keys(snap.srsMap).forEach((k) => {
-              const a = mergedSrs[k];
-              const b = snap.srsMap[k];
-              if (!a || Number(b && b.updatedAt || 0) >= Number(a && a.updatedAt || 0)) {
-                mergedSrs[k] = b;
-              }
-            });
-            safeSetJson('moyun_srs_v1', mergedSrs);
-            if (window.MoyunBatch1 && window.MoyunBatch1.refreshSrsBadges) window.MoyunBatch1.refreshSrsBadges();
+            window.__moyunBridge.mergeSrsMap(snap.srsMap);
           }
           if (snap.streakData && typeof snap.streakData === 'object') {
             const locS = safeGetJson('moyun_streak_v1', { days: {}, freezeTokens: 0, freezePurchases: 0, updatedAt: 0 });
@@ -42954,22 +43009,7 @@ function handleWordCompleted(item, opts = {}) {
             safeSetJson(STORAGE_KEYS.lessonTheoryDone, mergedLt);
           }
           if (snap.roadmapMilestones && typeof snap.roadmapMilestones === 'object') {
-            const curMs = safeGetJson(STORAGE_KEYS.roadmapMilestones, {}) || {};
-            const mergeMap = (locObj, cloudObj) => {
-              const out = Object.assign({}, locObj && typeof locObj === 'object' ? locObj : {});
-              if (cloudObj && typeof cloudObj === 'object') {
-                Object.entries(cloudObj).forEach(([k, ts]) => {
-                  const n = Number(ts) || 0;
-                  if (n > 0 && (!out[k] || n < Number(out[k]))) out[k] = n;
-                });
-              }
-              return out;
-            };
-            safeSetJson(STORAGE_KEYS.roadmapMilestones, {
-              stages: mergeMap(curMs.stages, snap.roadmapMilestones.stages),
-              lessons: mergeMap(curMs.lessons, snap.roadmapMilestones.lessons),
-              levels: mergeMap(curMs.levels, snap.roadmapMilestones.levels),
-            });
+            window.__moyunBridge.mergeRoadmapMilestones(snap.roadmapMilestones);
           }
           if (snap.starredTheory && typeof snap.starredTheory === 'object') {
             const curSt = safeGetJson(STORAGE_KEYS.starredTheory, {}) || {};
@@ -43916,6 +43956,10 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       async function saveCloudNow(silent = true) {
+        if (syncTimer) {
+          clearTimeout(syncTimer);
+          syncTimer = null;
+        }
         if (!session || !window.__moyunBridge) return false;
         const snap = window.__moyunBridge.getLocalSnapshot();
         const res = await callRpc('moyun_save_progress', {
@@ -43968,9 +44012,17 @@ function handleWordCompleted(item, opts = {}) {
         if (!session) return;
         clearTimeout(syncTimer);
         syncTimer = setTimeout(() => {
+          syncTimer = null;
           saveCloudNow(true);
         }, 2200);
       }
+
+      // Flush pending Cloud sync if user switches tab / closes app before the 2.2s debounce fires
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && session && syncTimer) {
+          saveCloudNow(true);
+        }
+      });
 
       function resolveCloudSc(res) {
         if (!res) return null;
@@ -44398,7 +44450,10 @@ function handleWordCompleted(item, opts = {}) {
 
         const logoutBtn = document.getElementById('btn-acc-logout');
         if (logoutBtn) {
-          logoutBtn.addEventListener('click', () => {
+          logoutBtn.addEventListener('click', async () => {
+            if (session && syncTimer) {
+              await saveCloudNow(true);
+            }
             toggleChangePwForm(false);
             saveSession(null);
             if (window.__moyunBridge && window.__moyunBridge.resetLocalUserData) {
@@ -56563,6 +56618,7 @@ function handleWordCompleted(item, opts = {}) {
 
         sqState = {
           lv: data.lv,
+          stageIdx: data.stageIdx,
           stageNum: data.stageIdx + 1,
           stageLabel: formatStageLabel(data.lv, data.stageObj, data.stageIdx),
           queue: shuffleArr(items),
@@ -56695,21 +56751,35 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         let scReward = 0;
-        if (pct >= 80) scReward = 15;
-        else if (pct >= 50) scReward = 5;
+        let doneCount = 0;
+        let isFirstPass = false;
+        if (pct >= 50) {
+          const rec = recordStageActivity('quiz', sqState.lv, sqState.stageIdx, pct);
+          doneCount = rec.count;
+          isFirstPass = rec.isFirst;
+          scReward = isFirstPass ? (pct >= 80 ? 15 : 5) : 2;
+        }
 
         if (scReward > 0 && window.__moyunBridge && window.__moyunBridge.awardCredits) {
           window.__moyunBridge.awardCredits(scReward);
         }
+        if (pct >= 50 && window.MoyunAccount && window.MoyunAccount.saveCloudNow) {
+          window.MoyunAccount.saveCloudNow(true);
+        }
 
         if (sqSummaryMsg) {
-          sqSummaryMsg.textContent =
-            pct >= 80
-              ? `Xuất sắc! Đạt ${pct}% — thưởng +${scReward} Social Credits.`
-              : pct >= 50
-              ? `Khá tốt! Đạt ${pct}% — thưởng +${scReward} Social Credits. Hãy ôn kỹ các từ sai bên dưới.`
-              : `Đạt ${pct}%. Bạn cần đạt từ 50% trở lên để nhận thưởng Social Credits.`;
+          if (pct < 50) {
+            sqSummaryMsg.textContent = `Đạt ${pct}%. Cần đạt từ 50% trở lên để hoàn thành bài kiểm tra và nhận Social Credits.`;
+          } else if (isFirstPass) {
+            sqSummaryMsg.textContent =
+              pct >= 80
+                ? `Xuất sắc! Đạt ${pct}% — thưởng +${scReward} Social Credits (Lượt ×${doneCount}).`
+                : `Khá tốt! Đạt ${pct}% — thưởng +${scReward} Social Credits (Lượt ×${doneCount}). Hãy ôn kỹ các từ sai bên dưới.`;
+          } else {
+            sqSummaryMsg.textContent = `Hoàn thành lượt ×${doneCount} (${pct}%) — thưởng +${scReward} Social Credits ôn lại!`;
+          }
         }
+        refreshStageActivityBadges(sqState.lv, sqState.stageIdx);
 
         if (sqWrongList) {
           if (sqState.wrongItems.length === 0) {
@@ -56797,7 +56867,51 @@ function handleWordCompleted(item, opts = {}) {
         }
       }
 
+      function getStageActivityKey(kind, lv, stageIdx) {
+        return `__stage_${kind}:${Number(lv) || 1}:${Number(stageIdx) || 0}`;
+      }
+
+      function recordStageActivity(kind, lv, stageIdx, pct = 0) {
+        const srsMap = readSrsMap();
+        const key = getStageActivityKey(kind, lv, stageIdx);
+        const prev = srsMap[key] || {};
+        const prevCount = Math.max(0, Math.floor(Number(prev.count) || 0));
+        const nextCount = prevCount + 1;
+        srsMap[key] = {
+          count: nextCount,
+          bestPct: Math.max(Number(prev.bestPct) || 0, Number(pct) || 0),
+          updatedAt: Date.now(),
+        };
+        writeSrsMap(srsMap);
+        return { count: nextCount, isFirst: prevCount === 0 };
+      }
+
+      function refreshStageActivityBadges(lv, stageIdx) {
+        const br = window.__moyunBridge;
+        const st = br && br.state;
+        const curLv = lv !== undefined && lv !== null ? Number(lv) : (st ? Number(st.roadmapLevel) || 1 : 1);
+        const curIdx = stageIdx !== undefined && stageIdx !== null
+          ? Number(stageIdx)
+          : (st && st.roadmapStageIdx !== null && st.roadmapStageIdx !== undefined ? Number(st.roadmapStageIdx) : null);
+        if (curIdx === null) return;
+
+        const srsMap = readSrsMap();
+        const syncOne = (btnId, badgeId, kind) => {
+          const btn = document.getElementById(btnId);
+          const badge = document.getElementById(badgeId);
+          if (!btn || !badge) return;
+          const rec = srsMap[getStageActivityKey(kind, curLv, curIdx)];
+          const count = Math.max(0, Math.floor(Number(rec && rec.count) || 0));
+          btn.classList.toggle('is-done', count >= 1);
+          badge.classList.toggle('hidden', count === 0);
+          badge.textContent = count >= 1 ? `✓ ×${count}` : '';
+        };
+        syncOne('btn-rm-stage-quiz', 'rm-stage-quiz-badge', 'quiz');
+        syncOne('btn-rm-stage-srs', 'rm-stage-srs-badge', 'srs');
+      }
+
       function refreshSrsBadges() {
+        refreshStageActivityBadges();
         if (!srsDueBadge) return;
         const starred = getStarredWordList();
         const srsMap = readSrsMap();
@@ -56831,10 +56945,14 @@ function handleWordCompleted(item, opts = {}) {
         const now = Date.now();
         let cards = [];
         let label = '';
+        let stageLv = null;
+        let stageIdx = null;
 
         if (source === 'stage') {
           const data = getCurrentStageData();
           if (!data || !data.stageWords.length) return;
+          stageLv = data.lv;
+          stageIdx = data.stageIdx;
           label = formatStageLabel(data.lv, data.stageObj, data.stageIdx);
           cards = data.stageWords.map((it) => {
             const w = String(it && it.word ? it.word : it).trim();
@@ -56868,6 +56986,9 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         srsState = {
+          source,
+          lv: stageLv,
+          stageIdx,
           label,
           queue: shuffleArr(cards),
           totalInitial: cards.length,
@@ -56982,13 +57103,42 @@ function handleWordCompleted(item, opts = {}) {
         if (srsPlayWrap) srsPlayWrap.classList.add('hidden');
         if (srsDoneWrap) srsDoneWrap.classList.remove('hidden');
         let bonusTxt = '';
+        let stageCountTxt = '';
         const minForBonus = Math.min(5, Math.max(1, Number(srsState.totalInitial) || 5));
-        if (reviewed >= minForBonus && window.__moyunBridge && window.__moyunBridge.awardCredits) {
+        const qualified = reviewed >= minForBonus;
+        let canAwardSc = false;
+
+        if (srsState.source === 'stage' && srsState.stageIdx !== null) {
+          const rec = recordStageActivity('srs', srsState.lv, srsState.stageIdx);
+          stageCountTxt = ` (Ải này: ✓ ×${rec.count})`;
+          // Anti-spam: only award SC on the first completed SRS round per stage
+          canAwardSc = qualified && rec.isFirst;
+          if (qualified && !rec.isFirst) {
+            bonusTxt = ' SC chỉ thưởng lần đầu mỗi ải để tránh spam.';
+          }
+        } else if (qualified) {
+          // Starred SRS anti-spam: at most 1 SC bonus per calendar day
+          const today = new Date().toISOString().slice(0, 10);
+          const srsMap = readSrsMap();
+          const prev = srsMap.__starred_srs_sc || {};
+          if (prev.lastDate !== today) {
+            canAwardSc = true;
+            srsMap.__starred_srs_sc = { lastDate: today, count: (Number(prev.count) || 0) + 1, updatedAt: Date.now() };
+            writeSrsMap(srsMap);
+          } else {
+            bonusTxt = ' Hôm nay đã nhận thưởng SRS Ôn sao rồi (tối đa 1 lần/ngày).';
+          }
+        }
+
+        if (canAwardSc && window.__moyunBridge && window.__moyunBridge.awardCredits) {
           window.__moyunBridge.awardCredits(10);
           bonusTxt = ' Thưởng +10 Social Credits!';
         }
+        if (window.MoyunAccount && window.MoyunAccount.saveCloudNow) {
+          window.MoyunAccount.saveCloudNow(true);
+        }
         if (srsDoneMsg) {
-          srsDoneMsg.textContent = `Bạn đã hoàn thành ${reviewed} thẻ SRS. Lịch ôn tập đã được tự động đồng bộ Cloud.${bonusTxt}`;
+          srsDoneMsg.textContent = `Bạn đã hoàn thành ${reviewed} thẻ SRS${stageCountTxt}. Lịch ôn tập đã được tự động đồng bộ Cloud.${bonusTxt}`;
         }
         refreshSrsBadges();
       }
@@ -57237,6 +57387,7 @@ function handleWordCompleted(item, opts = {}) {
         openSrsSession,
         openGrammarModal,
         refreshSrsBadges,
+        refreshStageActivityBadges,
       };
 
       setTimeout(refreshSrsBadges, 600);
