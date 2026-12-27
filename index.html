@@ -26121,7 +26121,9 @@
       // ============================================================
       const MotionSystem = (() => {
         const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const anyFinePointerMq = window.matchMedia('(any-pointer: fine)');
         const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const isMobileUa = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
         let stampFadeTimer = null;
         let stampClearTimer = null;
         let gsapRegistered = false;
@@ -26156,12 +26158,16 @@
           return reducedMotionMq.matches || isUltraLdm();
         }
 
+        function hasDesktopPointer() {
+          return finePointerMq.matches || anyFinePointerMq.matches || !isMobileUa();
+        }
+
         function isDesktopRichMotion() {
-          return finePointerMq.matches && !isReducedMotion() && window.innerWidth > 768;
+          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth > 768;
         }
 
         function isPcLivingBg() {
-          return finePointerMq.matches && !isReducedMotion() && window.innerWidth >= 1024;
+          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth >= 1024;
         }
 
         // Inject 4 classical SVG vector corner brackets (⌜ ⌝ ⌞ ⌟) into every .ink-box
@@ -29309,8 +29315,12 @@
           renderFrame(now);
         }
 
+        function isBgAnimActive() {
+          return !quality.ultra && !quality.ldm;
+        }
+
         function startLoop() {
-          if (!rafId && !document.hidden && !MotionSystem.isReducedMotion()) {
+          if (!rafId && !document.hidden && isBgAnimActive()) {
             lastTime = performance.now();
             rafId = requestAnimationFrame(tick);
           }
@@ -29383,7 +29393,7 @@
             }
             sceneTime = 4;
             renderFrame(performance.now());
-          } else if (!MotionSystem.isReducedMotion()) {
+          } else if (isBgAnimActive()) {
             startLoop();
           }
         }
@@ -29391,7 +29401,7 @@
         function redraw() {
           generateScene(currentMode);
           resetCreatures(currentMode);
-          if (quality.ldm || MotionSystem.isReducedMotion()) {
+          if (!isBgAnimActive()) {
             sceneTime = 4;
             renderFrame(performance.now());
           }
@@ -29408,7 +29418,7 @@
           transition.active = false;
           transition.progress = 0;
           morphTimer = 0;
-          if (canvas && animateWave && !MotionSystem.isReducedMotion()) {
+          if (canvas && animateWave && isBgAnimActive()) {
             canvas.style.opacity = '0.18';
             requestAnimationFrame(() => {
               if (canvas) canvas.style.opacity = '1';
@@ -29419,14 +29429,14 @@
           resetCreatures(next);
           syncParticleCount();
 
-          if (quality.ldm || MotionSystem.isReducedMotion()) {
+          if (!isBgAnimActive()) {
             sceneTime = 4;
             renderFrame(performance.now());
           }
         }
 
         function triggerBurstRing(clientX, clientY) {
-          if (MotionSystem.isReducedMotion()) return;
+          if (!isBgAnimActive()) return;
           burstRings.push({
             x: clientX,
             y: clientY,
@@ -29491,7 +29501,7 @@
           });
 
           syncLdmClass();
-          if (quality.ldm || MotionSystem.isReducedMotion()) {
+          if (!isBgAnimActive()) {
             sceneTime = 4;
             renderFrame(performance.now());
           } else {
@@ -31909,7 +31919,7 @@
       }
 
       function setMode(mode, clearOldInputs = false) {
-        const canDev = !!(window.MoyunAccount && window.MoyunAccount.isAdmin && window.MoyunAccount.isAdmin());
+        const canDev = !!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev());
         const nextMode =
           mode === 'dev' && canDev
             ? 'dev'
@@ -35462,13 +35472,17 @@
                   ? `<button type="button" class="lb-poke-btn" data-poke-id="${escapeHtml(rowId)}" data-poke-name="${escapeHtml(targetName)}" title="Chọt Admin ${escapeHtml(targetName)}" aria-label="Chọt Admin ${escapeHtml(targetName)}">👆</button>` +
                     `<button type="button" class="lb-msg-btn" data-msg-id="${escapeHtml(rowId)}" data-msg-name="${escapeHtml(targetName)}" title="Gửi tin nhắn realtime tới ${escapeHtml(targetName)}" aria-label="Gửi tin nhắn tới ${escapeHtml(targetName)}">💬</button>`
                   : '';
+              const rowNcId = (r.profile_meta && r.profile_meta.nameColor) || (isSelf ? window.__moyunNameColorId : '');
+              const rowNcCls = window.__moyunResolveNameColorCls
+                ? window.__moyunResolveNameColorCls(rowNcId)
+                : (isSelf && window.__moyunNameColorCls ? window.__moyunNameColorCls : '');
               return (
                 `<div class="lb-row${rankClass}${isSelf ? ' is-self' : ''}${rowRole === 'dev' ? ' is-dev-row' : rowRole === 'admin' ? ' is-admin-row' : rowRole === 'pro' ? ' is-pro-row' : ''}" data-lb-id="${escapeHtml(rowId)}" title="Bấm để xem hồ sơ">` +
                 `<span class="lb-rank-badge">#${rank}</span>` +
                 `<div class="lb-info">` +
                 `<div class="lb-name-line">` +
                 `<div class="lb-name-primary">` +
-                `<span class="lb-name${isSelf && window.__moyunNameColorCls ? ' ' + window.__moyunNameColorCls : ''}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
+                `<span class="lb-name${rowNcCls ? ' ' + rowNcCls : ''}">${escapeHtml(r.display_name || r.id || 'Ẩn danh')}</span>` +
                 (isSelf ? '<span class="lb-self-tag">Bạn</span>' : '') +
                 pokeBtnHtml +
                 `</div>` +
@@ -35520,6 +35534,7 @@
             role: userRole,
             profile_meta: {
               frame: state.userProfile.frame || 'iron',
+              nameColor: window.__moyunNameColorId || 'name_default',
               recent: state.userProfile.recent || null,
               favSong: state.userProfile.favSong || null,
               hskDone: (() => {
@@ -43320,11 +43335,13 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         updateLockChips();
-        const adminActive = isAdmin();
-        document.body.classList.toggle('has-dev-tab', adminActive);
+        const devActive = isDev();
+        document.body.classList.toggle('has-dev-tab', devActive);
         const devTabBtn = document.getElementById('btn-mode-dev');
-        if (devTabBtn) devTabBtn.classList.toggle('hidden', !adminActive);
-        if (!adminActive && document.body.getAttribute('data-mode') === 'dev' && window.__moyunBridge && window.__moyunBridge.setMode) {
+        if (devTabBtn) devTabBtn.classList.toggle('hidden', !devActive);
+        const devPanelEl = document.getElementById('dev-panel');
+        if (!devActive && devPanelEl) devPanelEl.classList.add('hidden');
+        if (!devActive && document.body.getAttribute('data-mode') === 'dev' && window.__moyunBridge && window.__moyunBridge.setMode) {
           window.__moyunBridge.setMode('song');
         }
         if (window.__moyunBridge && window.__moyunBridge.syncNameLockUi) {
@@ -45674,7 +45691,7 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function getAdminAuth() {
-        if (!window.MoyunAccount || !window.MoyunAccount.isAdmin()) return null;
+        if (!window.MoyunAccount || !window.MoyunAccount.isDev || !window.MoyunAccount.isDev()) return null;
         const sess = window.MoyunAccount.getSession ? window.MoyunAccount.getSession() : null;
         if (!sess || !sess.username || !sess.token) return null;
         return { p_admin_username: sess.username, p_admin_token: sess.token };
@@ -45682,7 +45699,7 @@ function handleWordCompleted(item, opts = {}) {
 
       async function adminRpc(fnName, extra = {}) {
         const auth = getAdminAuth();
-        if (!auth) return { ok: false, error: 'Chỉ tài khoản ADMIN mới được phép thực thi.' };
+        if (!auth) return { ok: false, error: 'Chỉ tài khoản DEV mới được phép thực thi.' };
         return window.MoyunAccount.callRpc(fnName, { ...auth, ...extra });
       }
 
@@ -46362,6 +46379,7 @@ function handleWordCompleted(item, opts = {}) {
                     localStorage.setItem('moyun_shop_v1', JSON.stringify(sh));
                   } catch (_) {}
                   if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
+                  if (typeof window.__moyunShopSync === 'function') window.__moyunShopSync();
                 }
                 setFb(`Đã đặt Mực Xu của @${u} thành ${nextCoins} 墨币!`, 'ok');
               } else {
@@ -49602,7 +49620,11 @@ function handleWordCompleted(item, opts = {}) {
           || (brSelf && row.id && row.id === brSelf.id)
           || (accSess && accSess.username && String(row.id || '').toLowerCase() === ('acc_' + accSess.username).toLowerCase())
           || (brSelf && brSelf.name && nameStr === brSelf.name);
-        const popNameCls = (isOwnPop && window.__moyunNameColorCls) ? ` class="${window.__moyunNameColorCls}"` : '';
+        const popNcId = (meta && meta.nameColor) || (isOwnPop ? window.__moyunNameColorId : '');
+        const popResolvedCls = window.__moyunResolveNameColorCls
+          ? window.__moyunResolveNameColorCls(popNcId)
+          : (isOwnPop && window.__moyunNameColorCls ? window.__moyunNameColorCls : '');
+        const popNameCls = popResolvedCls ? ` class="${popResolvedCls}"` : '';
         if (nameEl) nameEl.innerHTML = `${roleBadge}<span${popNameCls}>${window.escHtml(nameStr)}</span>`;
         if (window.MoyunTitles && window.MoyunTitles.renderPopout) window.MoyunTitles.renderPopout(meta, sc, rowRole);
         if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
@@ -56703,16 +56725,23 @@ function handleWordCompleted(item, opts = {}) {
         window.__moyunStampId = eq.stamp || 'stamp_default';
         window.__moyunSoundPack = eq.sound || 'sound_default';
 
+        const NAME_COLOR_CLASS_MAP = {
+          name_gold: 'name-fx-gold',
+          name_jade: 'name-fx-jade',
+          name_aurora: 'name-fx-aurora',
+          name_cinnabar: 'name-fx-cinnabar',
+          name_frost: 'name-fx-frost',
+          name_flame: 'name-fx-flame',
+          name_sakura: 'name-fx-sakura',
+          name_blackgold: 'name-fx-blackgold',
+        };
+        window.__moyunResolveNameColorCls = (id) => NAME_COLOR_CLASS_MAP[String(id || '')] || '';
+
+        const prevNcId = window.__moyunNameColorId;
         const ncId = eq.namecolor || 'name_default';
-        const ALL_NAME_FX = ['name-fx-gold', 'name-fx-jade', 'name-fx-aurora', 'name-fx-cinnabar', 'name-fx-frost', 'name-fx-flame', 'name-fx-sakura', 'name-fx-blackgold'];
-        const ncCls = ncId === 'name_gold' ? 'name-fx-gold'
-          : ncId === 'name_jade' ? 'name-fx-jade'
-          : ncId === 'name_aurora' ? 'name-fx-aurora'
-          : ncId === 'name_cinnabar' ? 'name-fx-cinnabar'
-          : ncId === 'name_frost' ? 'name-fx-frost'
-          : ncId === 'name_flame' ? 'name-fx-flame'
-          : ncId === 'name_sakura' ? 'name-fx-sakura'
-          : ncId === 'name_blackgold' ? 'name-fx-blackgold' : '';
+        const ALL_NAME_FX = Object.values(NAME_COLOR_CLASS_MAP);
+        const ncCls = window.__moyunResolveNameColorCls(ncId);
+        window.__moyunNameColorId = ncId;
         window.__moyunNameColorCls = ncCls;
         document.querySelectorAll('.profile-card-name').forEach((el) => {
           el.classList.remove(...ALL_NAME_FX);
@@ -56722,6 +56751,9 @@ function handleWordCompleted(item, opts = {}) {
           if (ncId && ncId !== 'name_default') boxEl.setAttribute('data-name-fx', ncId);
           else boxEl.removeAttribute('data-name-fx');
         });
+        if (prevNcId !== undefined && prevNcId !== ncId && window.__moyunBridge && window.__moyunBridge.refreshProfileAndLeaderboard) {
+          window.__moyunBridge.refreshProfileAndLeaderboard();
+        }
 
         const inkItem = SHOP_CATALOG.find((x) => x.id === eq.ink) || SHOP_CATALOG[0];
         window.__moyunInkId = inkItem ? inkItem.id : 'ink_default';
@@ -59483,53 +59515,6 @@ function handleWordCompleted(item, opts = {}) {
         }, 3200);
       }
       window.__moyunShowClaimCelebration = showClaimCelebration;
-
-      function injectDevCoinsEditor() {
-        const devFb = document.getElementById('dev-global-feedback');
-        if (!devFb || document.getElementById('dev-coins-editor-row')) return;
-
-        const row = document.createElement('div');
-        row.id = 'dev-coins-editor-row';
-        row.className = 'dev-actions-row';
-        row.style.marginTop = '8px';
-        row.innerHTML = `
-          <span class="dev-cos-lbl" style="margin:0;">Mực Xu (test):</span>
-          <input type="number" id="dev-coins-input" class="dev-role-select" min="0" max="999999" step="50" style="width:110px;" aria-label="Số Mực Xu test" />
-          <button type="button" id="btn-dev-set-coins" class="dev-btn dev-btn-solid">Áp dụng Xu</button>
-          <button type="button" id="btn-dev-add-500-coins" class="dev-btn">+500 墨币</button>
-        `;
-        devFb.parentNode.insertBefore(row, devFb);
-
-        const inp = document.getElementById('dev-coins-input');
-        const btnSet = document.getElementById('btn-dev-set-coins');
-        const btnAdd = document.getElementById('btn-dev-add-500-coins');
-
-        const syncInput = () => {
-          const sh = readShopRaw();
-          if (inp) inp.value = String(sh.coins);
-        };
-        syncInput();
-
-        const applyCoins = (val) => {
-          const sh = readShopRaw();
-          sh.coins = Math.max(0, Math.floor(Number(val) || 0));
-          writeShopRaw(sh);
-          if (inp) inp.value = String(sh.coins);
-          devFb.textContent = `✓ Đã cập nhật Mực Xu test: ${sh.coins} 墨币`;
-          if (typeof window.__moyunShopSync === 'function') {
-            window.__moyunShopSync();
-          }
-        };
-
-        if (btnSet) btnSet.addEventListener('click', () => applyCoins(inp ? inp.value : 0));
-        if (btnAdd) btnAdd.addEventListener('click', () => applyCoins(readShopRaw().coins + 500));
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectDevCoinsEditor);
-      } else {
-        injectDevCoinsEditor();
-      }
     })();
   </script>
   <!-- REST REMINDER FULLSCREEN ALERT (休息提醒 · IM LẶNG HOÀN TOÀN) -->
