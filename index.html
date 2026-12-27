@@ -14442,20 +14442,25 @@
       100% { width: 40%; }
     }
 
-    /* 6. Linh vật: Tap [换] -> Cat switches to Mouse -> Chat bubble + voice pops */
+    /* 6. Linh vật: Start centered -> Tap [换] & swap -> Slide left -> Chat bubble pops on right */
     .gs-buddy-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
+      position: relative;
       width: 100%;
+      max-width: 420px;
+      height: 116px;
+      margin: 0 auto;
     }
 
     .gs-buddy-col {
+      position: absolute;
+      top: 50%;
+      left: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
+      transform: translate(-50%, -50%);
+      animation: gsBuddySlideLeft 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-avatar {
@@ -14490,43 +14495,81 @@
       border: 1px solid rgba(156, 74, 95, 0.4);
       background: #fff6f8;
       color: #9c4a5f;
+      white-space: nowrap;
       animation: gsChipHitBuddy 5.6s ease-in-out infinite;
     }
 
     .gs-buddy-bubble {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 225px;
+      max-width: 58%;
       background: rgba(255, 254, 250, 0.97);
       border: 1.3px solid rgba(156, 74, 95, 0.36);
       border-radius: 12px 12px 12px 4px;
       padding: 8px 11px;
       font-size: 0.75rem;
       color: var(--ink-body);
-      max-width: 235px;
       box-shadow: 0 3px 10px rgba(45, 38, 30, 0.06);
-      animation: gsRevealB 5.6s ease-in-out infinite;
+      opacity: 0;
+      transform: translate(-34px, -50%) scale(0.92);
+      animation: gsBuddyBubbleIn 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes gsBuddySlideLeft {
+      0%, 34% { transform: translate(-50%, -50%); }
+      46%, 88% { transform: translate(calc(-50% - 108px), -50%); }
+      96%, 100% { transform: translate(-50%, -50%); }
+    }
+
+    @keyframes gsBuddyBubbleIn {
+      0%, 42% { opacity: 0; transform: translate(-24px, -50%) scale(0.9); }
+      52%, 86% { opacity: 1; transform: translate(-44px, -50%) scale(1); }
+      94%, 100% { opacity: 0; transform: translate(-24px, -50%) scale(0.9); }
+    }
+
+    @media (max-width: 480px) {
+      @keyframes gsBuddySlideLeft {
+        0%, 34% { transform: translate(-50%, -50%); }
+        46%, 88% { transform: translate(calc(-50% - 88px), -50%); }
+        96%, 100% { transform: translate(-50%, -50%); }
+      }
+      .gs-buddy-bubble {
+        width: 178px;
+        font-size: 0.7rem;
+        padding: 6px 8px;
+      }
+      @keyframes gsBuddyBubbleIn {
+        0%, 42% { opacity: 0; transform: translate(-18px, -50%) scale(0.9); }
+        52%, 86% { opacity: 1; transform: translate(-32px, -50%) scale(1); }
+        94%, 100% { opacity: 0; transform: translate(-18px, -50%) scale(0.9); }
+      }
     }
 
     @keyframes gsBuddyCat {
-      0%, 34% { opacity: 1; transform: scale(1); }
-      40%, 92% { opacity: 0; transform: scale(0.75) rotate(-10deg); }
+      0%, 26% { opacity: 1; transform: scale(1); }
+      32%, 94% { opacity: 0; transform: scale(0.75) rotate(-10deg); }
       100% { opacity: 1; transform: scale(1); }
     }
 
     @keyframes gsBuddyMouse {
-      0%, 36% { opacity: 0; transform: scale(0.75) rotate(10deg); }
-      44%, 92% { opacity: 1; transform: scale(1) rotate(0deg); }
+      0%, 28% { opacity: 0; transform: scale(0.75) rotate(10deg); }
+      36%, 94% { opacity: 1; transform: scale(1) rotate(0deg); }
       100% { opacity: 0; transform: scale(0.75); }
     }
 
     @keyframes gsChipHitBuddy {
-      0%, 26% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
-      32% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
-      40%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      0%, 18% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      24% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
+      32%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
     }
 
     /* 7. Shop (PRO): Click item -> Live ink stroke draws on test pad -> Equipped badge */
     .gs-shop-split {
       width: 100%;
       max-width: 430px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 9px;
@@ -14687,7 +14730,7 @@
     .gs-flex-pills {
       display: flex;
       gap: 6px;
-      margin-bottom: 8px;
+      margin: 0 auto 8px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -14709,6 +14752,7 @@
     .gs-flex-card {
       width: 100%;
       max-width: 340px;
+      margin: 0 auto;
       padding: 9px 13px;
       border-radius: 13px;
       background: linear-gradient(135deg, #211834 0%, #37255c 100%);
@@ -14780,6 +14824,7 @@
       .gs-lab-ok,
       .gs-quest-fill,
       .gs-quest-gold,
+      .gs-buddy-col,
       .gs-buddy-cat,
       .gs-buddy-mouse,
       .gs-buddy-switch,
