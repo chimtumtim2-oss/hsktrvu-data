@@ -20687,6 +20687,50 @@
         overflow-y: auto;
       }
     }
+  
+    /* ============================================================
+       V174: PC HEADER ALIGNMENT ([?][⚙] SNUG BESIDE PROFILE) & FULL-WIDTH 5-MODE BAR
+    ============================================================ */
+    @media (min-width: 769px) {
+      .mode-switch {
+        max-width: 100% !important;
+      }
+      .hero-top-right {
+        display: grid !important;
+        grid-template-columns: auto auto auto;
+        align-items: center !important;
+        justify-content: end;
+        gap: 6px 8px !important;
+      }
+      .hero-profile-stack {
+        display: contents !important;
+      }
+      .hero-top-right > #btn-open-guide {
+        grid-row: 1;
+        grid-column: 1;
+      }
+      .hero-top-right > .hero-settings-wrap {
+        grid-row: 1;
+        grid-column: 2;
+      }
+      .hero-profile-stack > .profile-card-box {
+        grid-row: 1;
+        grid-column: 3;
+      }
+      .hero-profile-stack > .hero-profile-subrow {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        width: auto;
+      }
+      .setup-hero-tiers .hero-utility-group {
+        gap: 7px;
+      }
+      .setup-hero-tiers .btn-pill-util {
+        padding: 6px 11px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 <body data-mode="song">
@@ -42114,8 +42158,35 @@ function handleWordCompleted(item, opts = {}) {
           if (!silent) setFeedback('Đã đồng bộ tiến trình lên Cloud thành công!');
           return true;
         }
+        if (res && res.invalid_session) {
+          handleSessionKicked();
+          return false;
+        }
         if (!silent) setFeedback(res.error || 'Chưa đồng bộ được Cloud.', true);
         return false;
+      }
+
+      function handleSessionKicked() {
+        if (!session) return;
+        toggleChangePwForm(false);
+        saveSession(null);
+        if (window.__moyunBridge && window.__moyunBridge.resetLocalUserData) {
+          window.__moyunBridge.resetLocalUserData();
+        }
+        const curMode = document.body.getAttribute('data-mode');
+        if ((curMode === 'starred' || curMode === 'dev') && window.__moyunBridge && window.__moyunBridge.setMode) {
+          window.__moyunBridge.setMode('song');
+        }
+        renderAccountUi();
+        const msg = 'Tài khoản đã đăng nhập ở thiết bị khác — đã tự động đăng xuất và đặt lại dữ liệu tạm.';
+        setFeedback(msg, true);
+        const toastEl = document.getElementById('tts-toast');
+        if (toastEl) {
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          clearTimeout(window.__moyunKickToastTimer);
+          window.__moyunKickToastTimer = setTimeout(() => toastEl.classList.remove('show'), 4500);
+        }
       }
 
       function scheduleCloudSync() {
@@ -42164,8 +42235,7 @@ function handleWordCompleted(item, opts = {}) {
           renderAccountUi();
           if (isAdmin()) loadAdminCodes();
         } else if (res && res.invalid_session) {
-          saveSession(null);
-          renderAccountUi();
+          handleSessionKicked();
         }
       }
 
@@ -42769,8 +42839,7 @@ function handleWordCompleted(item, opts = {}) {
               }
             }
           } else if (res && res.invalid_session) {
-            saveSession(null);
-            renderAccountUi();
+            handleSessionKicked();
           }
         } catch (_) {
           // Silent ignore on transient network hiccup
