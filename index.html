@@ -14103,7 +14103,8 @@
       border-color: #b8861e;
       background: linear-gradient(135deg, #fff8e3, #f6e7bd);
       color: #6b470c;
-      animation: gsLbTrigger 6.4s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsLbTrigger 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-list {
@@ -14113,7 +14114,8 @@
       flex-direction: column;
       gap: 5px;
       opacity: 0;
-      animation: gsLbList 6.4s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsLbList 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-row {
@@ -14133,7 +14135,7 @@
     .gs-lb-row.top1 {
       border-color: rgba(184, 134, 30, 0.6);
       background: linear-gradient(90deg, rgba(255, 248, 224, 0.96), rgba(255, 254, 250, 0.98));
-      animation: gsLbRowTap 6.4s ease-in-out infinite;
+      animation: gsLbRowTap 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-sc {
@@ -14157,34 +14159,35 @@
       flex-direction: column;
       gap: 4px;
       opacity: 0;
+      will-change: transform, opacity, filter;
       transform: translate(-50%, -44%) scale(0.86);
-      animation: gsLbPopout 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      animation: gsLbPopout 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
     @keyframes gsLbTrigger {
-      0%, 10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      14% { opacity: 1; transform: translate(-50%, -50%) scale(0.91); }
-      20%, 96% { opacity: 0; transform: translate(-50%, -50%) scale(0.88); }
-      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      0%, 10% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+      14% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(0.91); }
+      20%, 95% { opacity: 0; filter: blur(3px); transform: translate(-50%, -50%) scale(0.84); }
+      100% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
     }
 
     @keyframes gsLbList {
-      0%, 17% { opacity: 0; transform: translateY(10px); }
-      24%, 52% { opacity: 1; transform: translateY(0); }
-      58%, 94% { opacity: 0.22; transform: scale(0.96); }
-      100% { opacity: 0; transform: translateY(10px); }
+      0%, 16% { opacity: 0; filter: blur(3px); transform: translateY(12px); }
+      24%, 50% { opacity: 1; filter: blur(0); transform: translateY(0); }
+      58%, 93% { opacity: 0.25; filter: blur(1.5px); transform: scale(0.96); }
+      100% { opacity: 0; filter: blur(3px); transform: translateY(12px); }
     }
 
     @keyframes gsLbRowTap {
-      0%, 40% { transform: scale(1); box-shadow: none; }
-      46% { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.34); }
-      52%, 100% { transform: scale(1); box-shadow: none; }
+      0%, 38% { transform: scale(1); box-shadow: none; }
+      44% { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.34); }
+      50%, 100% { transform: scale(1); box-shadow: none; }
     }
 
     @keyframes gsLbPopout {
-      0%, 50% { opacity: 0; transform: translate(-50%, -44%) scale(0.86); }
-      58%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      95%, 100% { opacity: 0; transform: translate(-50%, -54%) scale(0.92); }
+      0%, 48% { opacity: 0; filter: blur(4px); transform: translate(-50%, -40%) scale(0.84); }
+      56%, 88% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+      95%, 100% { opacity: 0; filter: blur(3px); transform: translate(-50%, -56%) scale(0.9); }
     }
 
     /* 2. Khẩu ngữ: Topic pill tap -> Textbook vs Real Spoken reveal + audio pulse */
@@ -14192,6 +14195,7 @@
       display: flex;
       gap: 6px;
       margin-bottom: 7px;
+      justify-content: center;
     }
 
     .gs-sp-chip {
@@ -14205,44 +14209,47 @@
     }
 
     .gs-sp-chip.hit {
-      animation: gsChipHit 5.4s ease-in-out infinite;
+      animation: gsChipHit 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-split-2 {
       width: 100%;
       max-width: 440px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
     .gs-sp-book {
-      animation: gsRevealA 5.4s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsRevealA 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-sp-real {
       border-color: rgba(43, 110, 95, 0.45);
       background: rgba(240, 251, 247, 0.97);
-      animation: gsRevealB 5.4s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsRevealB 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsChipHit {
       0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
       16% { transform: scale(0.92); }
-      22%, 90% { background: #2b6e5f; color: #f3fbf8; border-color: #2b6e5f; transform: scale(1); }
+      22%, 88% { background: #2b6e5f; color: #f3fbf8; border-color: #2b6e5f; transform: scale(1); }
       100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
     }
 
     @keyframes gsRevealA {
-      0%, 18% { opacity: 0.25; transform: translateY(6px); }
-      28%, 90% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0.25; transform: translateY(6px); }
+      0%, 16% { opacity: 0.15; filter: blur(3px); transform: translateY(8px); }
+      26%, 88% { opacity: 1; filter: blur(0); transform: translateY(0); }
+      100% { opacity: 0.15; filter: blur(3px); transform: translateY(8px); }
     }
 
     @keyframes gsRevealB {
-      0%, 38% { opacity: 0; transform: translateX(12px); }
-      50%, 90% { opacity: 1; transform: translateX(0); }
-      100% { opacity: 0; transform: translateX(12px); }
+      0%, 34% { opacity: 0; filter: blur(3.5px); transform: translateX(16px); }
+      46%, 88% { opacity: 1; filter: blur(0); transform: translateX(0); }
+      100% { opacity: 0; filter: blur(3.5px); transform: translateX(16px); }
     }
 
     /* 3. Ngữ pháp: Tap HSK 2 filter -> Formula pops -> Example & note slide up */
@@ -14250,6 +14257,7 @@
       display: flex;
       gap: 5px;
       margin-bottom: 6px;
+      justify-content: center;
     }
 
     .gs-gr-pill {
@@ -14263,7 +14271,7 @@
     }
 
     .gs-gr-pill.hit {
-      animation: gsGrHit 5.4s ease-in-out infinite;
+      animation: gsGrHit 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-gram-formula {
@@ -14277,20 +14285,23 @@
       color: #2c3960;
       font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 6px;
-      animation: gsRevealA 5.4s ease-in-out infinite;
+      margin: 0 auto 6px;
+      will-change: transform, opacity, filter;
+      animation: gsRevealA 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-gr-ex {
       width: 100%;
       max-width: 410px;
-      animation: gsRevealB 5.4s ease-in-out infinite;
+      margin: 0 auto;
+      will-change: transform, opacity, filter;
+      animation: gsRevealB 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsGrHit {
       0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
       16% { transform: scale(0.92); }
-      22%, 90% { background: #3f4e7a; color: #f4f7ff; border-color: #3f4e7a; transform: scale(1); }
+      22%, 88% { background: #3f4e7a; color: #f4f7ff; border-color: #3f4e7a; transform: scale(1); }
       100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
     }
 
@@ -14298,12 +14309,12 @@
     .gs-lab-top {
       width: 100%;
       max-width: 360px;
+      margin: 0 auto 4px;
       display: flex;
       justify-content: space-between;
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-bottom: 4px;
     }
 
     .gs-lab-bar {
@@ -14313,13 +14324,14 @@
       border-radius: 999px;
       background: rgba(107, 66, 152, 0.14);
       overflow: hidden;
-      margin-bottom: 8px;
+      margin: 0 auto 8px;
     }
 
     .gs-lab-bar-fill {
       height: 100%;
       background: linear-gradient(90deg, #6b4298, #b5382a);
-      animation: gsLabTimer 5.2s linear infinite;
+      will-change: width;
+      animation: gsLabTimer 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lab-pair {
@@ -14339,7 +14351,8 @@
     }
 
     .gs-lab-box.correct {
-      animation: gsLabPick 5.2s ease-in-out infinite;
+      will-change: transform, filter;
+      animation: gsLabPick 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lab-hz {
@@ -14360,32 +14373,35 @@
       font-size: 0.73rem;
       font-weight: 700;
       color: #236e56;
+      text-align: center;
       opacity: 0;
-      animation: gsPopAfter 5.2s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsLabTimer {
       0% { width: 100%; }
-      45%, 100% { width: 58%; }
+      44%, 100% { width: 58%; }
     }
 
     @keyframes gsLabPick {
-      0%, 34% { transform: scale(1); border-color: rgba(107, 66, 152, 0.28); background: rgba(255, 254, 250, 0.96); }
-      40% { transform: scale(0.93); }
-      48%, 90% { transform: scale(1.04); border-color: #236e56; background: rgba(235, 250, 243, 0.98); box-shadow: 0 4px 12px rgba(35, 110, 86, 0.2); }
-      100% { transform: scale(1); border-color: rgba(107, 66, 152, 0.28); }
+      0%, 32% { transform: scale(1); filter: blur(0); border-color: rgba(107, 66, 152, 0.28); background: rgba(255, 254, 250, 0.96); }
+      38% { transform: scale(0.92); filter: blur(1px); }
+      46%, 88% { transform: scale(1.04); filter: blur(0); border-color: #236e56; background: rgba(235, 250, 243, 0.98); box-shadow: 0 4px 12px rgba(35, 110, 86, 0.2); }
+      100% { transform: scale(1); filter: blur(0); border-color: rgba(107, 66, 152, 0.28); }
     }
 
     @keyframes gsPopAfter {
-      0%, 44% { opacity: 0; transform: translateY(5px); }
-      54%, 90% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(5px); }
+      0%, 40% { opacity: 0; filter: blur(3px); transform: translateY(7px); }
+      52%, 88% { opacity: 1; filter: blur(0); transform: translateY(0); }
+      100% { opacity: 0; filter: blur(3px); transform: translateY(7px); }
     }
 
     /* 5. Nhiệm vụ: Quest progress bar fills -> Checkmark pops -> Golden hour x1.5 SC glows */
     .gs-stack {
       width: 100%;
       max-width: 420px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -14420,7 +14436,7 @@
     .gs-quest-fill {
       height: 100%;
       background: linear-gradient(90deg, #c98629, #236e56);
-      animation: gsQuestFill 5.2s ease-in-out infinite;
+      animation: gsQuestFill 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-quest-gold {
@@ -14433,16 +14449,17 @@
       font-weight: 700;
       text-align: center;
       opacity: 0;
-      animation: gsPopAfter 5.2s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsQuestFill {
-      0%, 12% { width: 40%; }
-      45%, 88% { width: 100%; }
-      100% { width: 40%; }
+      0%, 10% { width: 38%; }
+      42%, 88% { width: 100%; }
+      100% { width: 38%; }
     }
 
-    /* 6. Linh vật: Start centered -> Tap [换] & swap -> Slide left -> Chat bubble pops on right */
+    /* 6. Linh vật: Start centered -> Tap [换] & swap -> Slide left with motion blur -> Chat bubble pops on right */
     .gs-buddy-wrap {
       position: relative;
       width: 100%;
@@ -14459,8 +14476,9 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
+      will-change: transform, filter;
       transform: translate(-50%, -50%);
-      animation: gsBuddySlideLeft 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: gsBuddySlideLeft 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-avatar {
@@ -14478,13 +14496,15 @@
 
     .gs-buddy-cat {
       position: absolute;
-      animation: gsBuddyCat 5.6s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsBuddyCat 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-mouse {
       position: absolute;
       opacity: 0;
-      animation: gsBuddyMouse 5.6s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsBuddyMouse 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-switch {
@@ -14496,7 +14516,7 @@
       background: #fff6f8;
       color: #9c4a5f;
       white-space: nowrap;
-      animation: gsChipHitBuddy 5.6s ease-in-out infinite;
+      animation: gsChipHitBuddy 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-bubble {
@@ -14513,27 +14533,32 @@
       color: var(--ink-body);
       box-shadow: 0 3px 10px rgba(45, 38, 30, 0.06);
       opacity: 0;
-      transform: translate(-34px, -50%) scale(0.92);
-      animation: gsBuddyBubbleIn 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity, filter;
+      transform: translate(-24px, -50%) scale(0.9);
+      animation: gsBuddyBubbleIn 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsBuddySlideLeft {
-      0%, 34% { transform: translate(-50%, -50%); }
-      46%, 88% { transform: translate(calc(-50% - 108px), -50%); }
-      96%, 100% { transform: translate(-50%, -50%); }
+      0%, 30% { transform: translate(-50%, -50%); filter: blur(0); }
+      37% { transform: translate(calc(-50% - 62px), -50%); filter: blur(2.2px); }
+      44%, 86% { transform: translate(calc(-50% - 108px), -50%); filter: blur(0); }
+      93% { transform: translate(calc(-50% - 45px), -50%); filter: blur(1.8px); }
+      100% { transform: translate(-50%, -50%); filter: blur(0); }
     }
 
     @keyframes gsBuddyBubbleIn {
-      0%, 42% { opacity: 0; transform: translate(-24px, -50%) scale(0.9); }
-      52%, 86% { opacity: 1; transform: translate(-44px, -50%) scale(1); }
-      94%, 100% { opacity: 0; transform: translate(-24px, -50%) scale(0.9); }
+      0%, 40% { opacity: 0; filter: blur(3.5px); transform: translate(-18px, -50%) scale(0.88); }
+      50%, 84% { opacity: 1; filter: blur(0); transform: translate(-44px, -50%) scale(1); }
+      92%, 100% { opacity: 0; filter: blur(3px); transform: translate(-18px, -50%) scale(0.88); }
     }
 
     @media (max-width: 480px) {
       @keyframes gsBuddySlideLeft {
-        0%, 34% { transform: translate(-50%, -50%); }
-        46%, 88% { transform: translate(calc(-50% - 88px), -50%); }
-        96%, 100% { transform: translate(-50%, -50%); }
+        0%, 30% { transform: translate(-50%, -50%); filter: blur(0); }
+        37% { transform: translate(calc(-50% - 50px), -50%); filter: blur(2px); }
+        44%, 86% { transform: translate(calc(-50% - 88px), -50%); filter: blur(0); }
+        93% { transform: translate(calc(-50% - 38px), -50%); filter: blur(1.5px); }
+        100% { transform: translate(-50%, -50%); filter: blur(0); }
       }
       .gs-buddy-bubble {
         width: 178px;
@@ -14541,28 +14566,28 @@
         padding: 6px 8px;
       }
       @keyframes gsBuddyBubbleIn {
-        0%, 42% { opacity: 0; transform: translate(-18px, -50%) scale(0.9); }
-        52%, 86% { opacity: 1; transform: translate(-32px, -50%) scale(1); }
-        94%, 100% { opacity: 0; transform: translate(-18px, -50%) scale(0.9); }
+        0%, 40% { opacity: 0; filter: blur(3px); transform: translate(-14px, -50%) scale(0.88); }
+        50%, 84% { opacity: 1; filter: blur(0); transform: translate(-32px, -50%) scale(1); }
+        92%, 100% { opacity: 0; filter: blur(2.5px); transform: translate(-14px, -50%) scale(0.88); }
       }
     }
 
     @keyframes gsBuddyCat {
-      0%, 26% { opacity: 1; transform: scale(1); }
-      32%, 94% { opacity: 0; transform: scale(0.75) rotate(-10deg); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 22% { opacity: 1; filter: blur(0); transform: scale(1); }
+      28%, 94% { opacity: 0; filter: blur(2.5px); transform: scale(0.72) rotate(-10deg); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1); }
     }
 
     @keyframes gsBuddyMouse {
-      0%, 28% { opacity: 0; transform: scale(0.75) rotate(10deg); }
-      36%, 94% { opacity: 1; transform: scale(1) rotate(0deg); }
-      100% { opacity: 0; transform: scale(0.75); }
+      0%, 24% { opacity: 0; filter: blur(2.5px); transform: scale(0.72) rotate(10deg); }
+      32%, 94% { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
+      100% { opacity: 0; filter: blur(2.5px); transform: scale(0.72); }
     }
 
     @keyframes gsChipHitBuddy {
-      0%, 18% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
-      24% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
-      32%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      0%, 14% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      20% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
+      28%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
     }
 
     /* 7. Shop (PRO): Click item -> Live ink stroke draws on test pad -> Equipped badge */
@@ -14585,7 +14610,7 @@
       flex-direction: column;
       gap: 4px;
       font-size: 0.74rem;
-      animation: gsShopTap 5.4s ease-in-out infinite;
+      animation: gsShopTap 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-shop-pad {
@@ -14608,7 +14633,7 @@
       stroke-linecap: round;
       stroke-dasharray: 120;
       stroke-dashoffset: 120;
-      animation: gsShopDraw 5.4s ease-in-out infinite;
+      animation: gsShopDraw 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-shop-eq {
@@ -14622,18 +14647,19 @@
       background: #236e56;
       color: #fff;
       opacity: 0;
-      animation: gsPopAfter 5.4s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsShopTap {
-      0%, 12% { transform: scale(1); }
-      18% { transform: scale(0.94); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.3); }
-      26%, 100% { transform: scale(1); box-shadow: none; }
+      0%, 10% { transform: scale(1); }
+      16% { transform: scale(0.93); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.3); }
+      24%, 100% { transform: scale(1); box-shadow: none; }
     }
 
     @keyframes gsShopDraw {
-      0%, 22% { stroke-dashoffset: 120; }
-      52%, 90% { stroke-dashoffset: 0; }
+      0%, 20% { stroke-dashoffset: 120; filter: blur(1px); }
+      48%, 88% { stroke-dashoffset: 0; filter: blur(0); }
       100% { stroke-dashoffset: 120; }
     }
 
@@ -14652,26 +14678,27 @@
       border-radius: 6px;
       background: rgba(181, 69, 36, 0.14);
       border: 1px solid rgba(181, 69, 36, 0.25);
+      will-change: transform, filter;
     }
 
-    .gs-streak-cell.d1 { animation: gsCellLit 5.2s ease-in-out 0.0s infinite; }
-    .gs-streak-cell.d2 { animation: gsCellLit 5.2s ease-in-out 0.2s infinite; }
-    .gs-streak-cell.d3 { animation: gsCellLit 5.2s ease-in-out 0.4s infinite; }
-    .gs-streak-cell.d4 { animation: gsCellLit 5.2s ease-in-out 0.6s infinite; }
-    .gs-streak-cell.d5 { animation: gsCellLit 5.2s ease-in-out 0.8s infinite; }
-    .gs-streak-cell.d6 { animation: gsCellLit 5.2s ease-in-out 1.0s infinite; }
-    .gs-streak-cell.d7 { animation: gsCellToday 5.2s ease-in-out infinite; }
+    .gs-streak-cell.d1 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.00s infinite; }
+    .gs-streak-cell.d2 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s infinite; }
+    .gs-streak-cell.d3 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s infinite; }
+    .gs-streak-cell.d4 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s infinite; }
+    .gs-streak-cell.d5 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.56s infinite; }
+    .gs-streak-cell.d6 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.70s infinite; }
+    .gs-streak-cell.d7 { animation: gsCellToday 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
     @keyframes gsCellLit {
-      0%, 10% { background: rgba(181, 69, 36, 0.14); }
-      25%, 90% { background: rgba(181, 69, 36, 0.72); }
-      100% { background: rgba(181, 69, 36, 0.14); }
+      0%, 8% { background: rgba(181, 69, 36, 0.14); transform: scale(0.92); filter: blur(1px); }
+      22%, 88% { background: rgba(181, 69, 36, 0.74); transform: scale(1); filter: blur(0); }
+      100% { background: rgba(181, 69, 36, 0.14); transform: scale(0.92); }
     }
 
     @keyframes gsCellToday {
-      0%, 42% { background: rgba(181, 69, 36, 0.14); transform: scale(1); }
-      52% { background: #b54524; transform: scale(1.16); box-shadow: 0 0 10px rgba(181, 69, 36, 0.45); }
-      62%, 90% { background: #b54524; transform: scale(1); box-shadow: none; }
+      0%, 38% { background: rgba(181, 69, 36, 0.14); transform: scale(1); filter: blur(0); }
+      48% { background: #b54524; transform: scale(1.18); filter: blur(0.8px); box-shadow: 0 0 12px rgba(181, 69, 36, 0.48); }
+      58%, 88% { background: #b54524; transform: scale(1); filter: blur(0); box-shadow: none; }
       100% { background: rgba(181, 69, 36, 0.14); }
     }
 
@@ -14694,14 +14721,15 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: #243e4d;
+      will-change: transform, opacity, filter;
     }
 
     .gs-acc-dev.old {
-      animation: gsDevKick 5.8s ease-in-out infinite;
+      animation: gsDevKick 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-acc-dev.new {
-      animation: gsDevActive 5.8s ease-in-out infinite;
+      animation: gsDevActive 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-acc-cloud {
@@ -14715,15 +14743,17 @@
     }
 
     @keyframes gsDevKick {
-      0%, 36% { opacity: 1; border-color: rgba(35, 110, 86, 0.5); }
-      48%, 90% { opacity: 0.45; border-color: rgba(181, 56, 42, 0.65); background: rgba(255, 240, 238, 0.95); }
-      100% { opacity: 1; }
+      0%, 30% { opacity: 1; filter: blur(0); transform: scale(1); border-color: rgba(35, 110, 86, 0.5); }
+      40% { filter: blur(2px); transform: translateX(-6px) scale(0.95); }
+      46%, 88% { opacity: 0.48; filter: blur(0.6px); transform: translateX(0) scale(0.95); border-color: rgba(181, 56, 42, 0.65); background: rgba(255, 240, 238, 0.95); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1); }
     }
 
     @keyframes gsDevActive {
-      0%, 36% { opacity: 0.55; transform: scale(0.96); }
-      48%, 90% { opacity: 1; transform: scale(1.04); border-color: #236e56; background: rgba(238, 251, 245, 0.98); }
-      100% { opacity: 0.55; transform: scale(0.96); }
+      0%, 30% { opacity: 0.5; filter: blur(1.5px); transform: scale(0.94); }
+      40% { filter: blur(2px); transform: scale(1.06); }
+      46%, 88% { opacity: 1; filter: blur(0); transform: scale(1.03); border-color: #236e56; background: rgba(238, 251, 245, 0.98); }
+      100% { opacity: 0.5; filter: blur(1.5px); transform: scale(0.94); }
     }
 
     /* 10. Cách gắn flex: Click Khung / Danh hiệu / Bài hát -> Profile card lights up */
@@ -14745,9 +14775,9 @@
       color: #462d6e;
     }
 
-    .gs-flex-pill.p1 { animation: gsFlexTap 6s ease-in-out 0.0s infinite; }
-    .gs-flex-pill.p2 { animation: gsFlexTap 6s ease-in-out 0.9s infinite; }
-    .gs-flex-pill.p3 { animation: gsFlexTap 6s ease-in-out 1.8s infinite; }
+    .gs-flex-pill.p1 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.00s infinite; }
+    .gs-flex-pill.p2 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite; }
+    .gs-flex-pill.p3 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 1.10s infinite; }
 
     .gs-flex-card {
       width: 100%;
@@ -14762,7 +14792,8 @@
       flex-direction: column;
       gap: 4px;
       box-shadow: 0 6px 18px rgba(55, 37, 92, 0.26);
-      animation: gsFlexCardGlow 6s ease-in-out infinite;
+      will-change: transform, filter;
+      animation: gsFlexCardGlow 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-flex-badge {
@@ -14778,20 +14809,21 @@
       font-size: 0.7rem;
       color: #e4d5ff;
       opacity: 0;
-      animation: gsPopAfter 6s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      animation: gsPopAfter 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsFlexTap {
-      0%, 10% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
-      18% { transform: scale(0.92); background: #5b3b8c; color: #fff; }
-      28%, 88% { transform: scale(1); background: #5b3b8c; color: #fff; }
+      0%, 8% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
+      15% { transform: scale(0.91); background: #5b3b8c; color: #fff; }
+      24%, 86% { transform: scale(1); background: #5b3b8c; color: #fff; }
       100% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
     }
 
     @keyframes gsFlexCardGlow {
-      0%, 28% { border-color: rgba(169, 134, 235, 0.35); box-shadow: none; }
-      45%, 88% { border-color: #d8b8ff; box-shadow: 0 8px 22px rgba(91, 59, 140, 0.36); }
-      100% { border-color: rgba(169, 134, 235, 0.35); }
+      0%, 24% { border-color: rgba(169, 134, 235, 0.35); filter: blur(0.6px); transform: scale(0.97); box-shadow: none; }
+      38%, 86% { border-color: #d8b8ff; filter: blur(0); transform: scale(1); box-shadow: 0 8px 22px rgba(91, 59, 140, 0.36); }
+      100% { border-color: rgba(169, 134, 235, 0.35); transform: scale(0.97); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -14839,6 +14871,7 @@
       .gs-flex-card,
       .gs-flex-song {
         animation: none !important;
+        filter: none !important;
       }
       .gs-lb-trigger { display: none !important; }
       .gs-lb-list, .gs-lb-popout, .gs-sp-real, .gs-gr-ex, .gs-lab-ok, .gs-quest-gold, .gs-buddy-bubble, .gs-shop-eq, .gs-flex-song { opacity: 1 !important; transform: none !important; }
