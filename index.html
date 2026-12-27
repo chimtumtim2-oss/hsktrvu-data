@@ -14038,50 +14038,82 @@
         gap: 6px;
       }
 
-      .gs-shop-row {
-        gap: 5px;
+      .gs-lb-popout {
+        width: 196px;
+        padding: 8px 10px;
       }
 
-      .gs-shop-item {
-        padding: 6px 5px;
-        font-size: 0.7rem;
+      .gs-flex-pills {
+        gap: 4px;
       }
     }
 
-    /* Extended Guide Scenes (10 new feature mini-animations) */
-    .gs-stack {
+    /* Extended Guide Scenes (10 multi-step CSS storyboard animations) */
+    .gs-stage-box {
+      position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
+      height: 150px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
 
-    .gs-split-2 {
-      width: 100%;
-      max-width: 460px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .gs-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 254, 249, 0.96);
+      border: 1.3px solid rgba(45, 38, 30, 0.24);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      box-shadow: 0 2px 8px rgba(40, 31, 20, 0.08);
     }
 
     .gs-mini-card {
-      background: rgba(255, 254, 249, 0.94);
+      background: rgba(255, 254, 249, 0.95);
       border: 1px solid rgba(45, 38, 30, 0.16);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       box-shadow: 0 2px 8px rgba(40, 31, 20, 0.05);
     }
 
     .gs-mini-tag {
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink-muted);
       text-transform: uppercase;
+    }
+
+    /* 1. BXH: Click BXH btn -> List appears -> Click #1 name -> 3D Frame Popout opens */
+    .gs-lb-trigger {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-color: #b8861e;
+      background: linear-gradient(135deg, #fff8e3, #f6e7bd);
+      color: #6b470c;
+      animation: gsLbTrigger 6.4s ease-in-out infinite;
+    }
+
+    .gs-lb-list {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      opacity: 0;
+      animation: gsLbList 6.4s ease-in-out infinite;
     }
 
     .gs-lb-row {
@@ -14091,17 +14123,17 @@
       gap: 8px;
       padding: 6px 10px;
       border-radius: 9px;
-      background: rgba(255, 254, 250, 0.94);
+      background: rgba(255, 254, 250, 0.95);
       border: 1px solid rgba(45, 38, 30, 0.14);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--ink-body);
     }
 
     .gs-lb-row.top1 {
-      border-color: rgba(184, 134, 30, 0.55);
-      background: linear-gradient(90deg, rgba(255, 248, 224, 0.95), rgba(255, 254, 250, 0.96));
-      animation: gsLbPulse 3.2s ease-in-out infinite;
+      border-color: rgba(184, 134, 30, 0.6);
+      background: linear-gradient(90deg, rgba(255, 248, 224, 0.96), rgba(255, 254, 250, 0.98));
+      animation: gsLbRowTap 6.4s ease-in-out infinite;
     }
 
     .gs-lb-sc {
@@ -14110,199 +14142,587 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .gs-spoken-real {
-      border-color: rgba(43, 110, 95, 0.42);
-      background: rgba(242, 251, 247, 0.96);
-      animation: gsFloatSoft 3s ease-in-out infinite;
+    .gs-lb-popout {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 245px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1f1a15 0%, #342919 100%);
+      border: 1.8px solid #d4a644;
+      box-shadow: 0 10px 26px rgba(26, 20, 12, 0.34), inset 0 0 12px rgba(244, 205, 114, 0.22);
+      color: #fdf6e3;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.86);
+      animation: gsLbPopout 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes gsLbTrigger {
+      0%, 10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      14% { opacity: 1; transform: translate(-50%, -50%) scale(0.91); }
+      20%, 96% { opacity: 0; transform: translate(-50%, -50%) scale(0.88); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes gsLbList {
+      0%, 17% { opacity: 0; transform: translateY(10px); }
+      24%, 52% { opacity: 1; transform: translateY(0); }
+      58%, 94% { opacity: 0.22; transform: scale(0.96); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes gsLbRowTap {
+      0%, 40% { transform: scale(1); box-shadow: none; }
+      46% { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.34); }
+      52%, 100% { transform: scale(1); box-shadow: none; }
+    }
+
+    @keyframes gsLbPopout {
+      0%, 50% { opacity: 0; transform: translate(-50%, -44%) scale(0.86); }
+      58%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      95%, 100% { opacity: 0; transform: translate(-50%, -54%) scale(0.92); }
+    }
+
+    /* 2. Khẩu ngữ: Topic pill tap -> Textbook vs Real Spoken reveal + audio pulse */
+    .gs-sp-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .gs-sp-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid rgba(43, 110, 95, 0.28);
+      background: rgba(255, 254, 249, 0.9);
+      color: var(--ink-muted);
+    }
+
+    .gs-sp-chip.hit {
+      animation: gsChipHit 5.4s ease-in-out infinite;
+    }
+
+    .gs-split-2 {
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gs-sp-book {
+      animation: gsRevealA 5.4s ease-in-out infinite;
+    }
+
+    .gs-sp-real {
+      border-color: rgba(43, 110, 95, 0.45);
+      background: rgba(240, 251, 247, 0.97);
+      animation: gsRevealB 5.4s ease-in-out infinite;
+    }
+
+    @keyframes gsChipHit {
+      0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
+      16% { transform: scale(0.92); }
+      22%, 90% { background: #2b6e5f; color: #f3fbf8; border-color: #2b6e5f; transform: scale(1); }
+      100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
+    }
+
+    @keyframes gsRevealA {
+      0%, 18% { opacity: 0.25; transform: translateY(6px); }
+      28%, 90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0.25; transform: translateY(6px); }
+    }
+
+    @keyframes gsRevealB {
+      0%, 38% { opacity: 0; transform: translateX(12px); }
+      50%, 90% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(12px); }
+    }
+
+    /* 3. Ngữ pháp: Tap HSK 2 filter -> Formula pops -> Example & note slide up */
+    .gs-gr-filter {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .gs-gr-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      border: 1px solid rgba(63, 78, 122, 0.26);
+      background: rgba(255, 254, 249, 0.9);
+      color: var(--ink-muted);
+    }
+
+    .gs-gr-pill.hit {
+      animation: gsGrHit 5.4s ease-in-out infinite;
     }
 
     .gs-gram-formula {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(63, 78, 122, 0.1);
-      border: 1px solid rgba(63, 78, 122, 0.3);
-      color: #2f3c63;
-      font-size: 0.82rem;
+      background: rgba(63, 78, 122, 0.12);
+      border: 1.2px solid rgba(63, 78, 122, 0.34);
+      color: #2c3960;
+      font-size: 0.8rem;
       font-weight: 700;
-      align-self: center;
-      animation: gsLbPulse 3.4s ease-in-out infinite;
+      margin-bottom: 6px;
+      animation: gsRevealA 5.4s ease-in-out infinite;
+    }
+
+    .gs-gr-ex {
+      width: 100%;
+      max-width: 410px;
+      animation: gsRevealB 5.4s ease-in-out infinite;
+    }
+
+    @keyframes gsGrHit {
+      0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
+      16% { transform: scale(0.92); }
+      22%, 90% { background: #3f4e7a; color: #f4f7ff; border-color: #3f4e7a; transform: scale(1); }
+      100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
+    }
+
+    /* 4. Luyện sâu: 10s timer drains -> Option clicked -> Correct green badge */
+    .gs-lab-top {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .gs-lab-bar {
+      width: 100%;
+      max-width: 360px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(107, 66, 152, 0.14);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .gs-lab-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6b4298, #b5382a);
+      animation: gsLabTimer 5.2s linear infinite;
     }
 
     .gs-lab-pair {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .gs-lab-box {
-      width: 82px;
-      padding: 8px 6px;
+      width: 88px;
+      padding: 7px 6px;
       border-radius: 11px;
       background: rgba(255, 254, 250, 0.96);
-      border: 1.4px solid rgba(107, 66, 152, 0.34);
+      border: 1.4px solid rgba(107, 66, 152, 0.28);
       text-align: center;
-      animation: gsFloatSoft 3.2s ease-in-out infinite;
     }
 
-    .gs-lab-box.b2 {
-      animation-delay: 1.6s;
+    .gs-lab-box.correct {
+      animation: gsLabPick 5.2s ease-in-out infinite;
     }
 
     .gs-lab-hz {
       font-family: var(--font-hanzi);
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       line-height: 1.1;
       color: var(--ink-deep);
     }
 
     .gs-lab-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
 
+    .gs-lab-ok {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #236e56;
+      opacity: 0;
+      animation: gsPopAfter 5.2s ease-in-out infinite;
+    }
+
+    @keyframes gsLabTimer {
+      0% { width: 100%; }
+      45%, 100% { width: 58%; }
+    }
+
+    @keyframes gsLabPick {
+      0%, 34% { transform: scale(1); border-color: rgba(107, 66, 152, 0.28); background: rgba(255, 254, 250, 0.96); }
+      40% { transform: scale(0.93); }
+      48%, 90% { transform: scale(1.04); border-color: #236e56; background: rgba(235, 250, 243, 0.98); box-shadow: 0 4px 12px rgba(35, 110, 86, 0.2); }
+      100% { transform: scale(1); border-color: rgba(107, 66, 152, 0.28); }
+    }
+
+    @keyframes gsPopAfter {
+      0%, 44% { opacity: 0; transform: translateY(5px); }
+      54%, 90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(5px); }
+    }
+
+    /* 5. Nhiệm vụ: Quest progress bar fills -> Checkmark pops -> Golden hour x1.5 SC glows */
+    .gs-stack {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .gs-quest-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: rgba(255, 254, 250, 0.95);
-      border: 1px solid rgba(168, 91, 24, 0.22);
-      font-size: 0.76rem;
-    }
-
-    .gs-quest-done {
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       gap: 4px;
-      color: #236e56;
-      font-weight: 700;
-      animation: gsPopTick 3s ease-in-out infinite;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255, 254, 250, 0.96);
+      border: 1px solid rgba(168, 91, 24, 0.24);
+      font-size: 0.75rem;
     }
 
+    .gs-quest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .gs-quest-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(168, 91, 24, 0.14);
+      overflow: hidden;
+    }
+
+    .gs-quest-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c98629, #236e56);
+      animation: gsQuestFill 5.2s ease-in-out infinite;
+    }
+
+    .gs-quest-gold {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(255, 244, 206, 0.96), rgba(255, 251, 235, 0.96));
+      border: 1px solid rgba(184, 134, 30, 0.45);
+      color: #8f5c10;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      animation: gsPopAfter 5.2s ease-in-out infinite;
+    }
+
+    @keyframes gsQuestFill {
+      0%, 12% { width: 40%; }
+      45%, 88% { width: 100%; }
+      100% { width: 40%; }
+    }
+
+    /* 6. Linh vật: Tap [换] -> Cat switches to Mouse -> Chat bubble + voice pops */
     .gs-buddy-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
+      width: 100%;
     }
 
-    .gs-buddy-svg {
-      width: 68px;
-      height: 68px;
-      flex-shrink: 0;
-      animation: gsBuddyBob 2.6s ease-in-out infinite;
+    .gs-buddy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gs-buddy-avatar {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 250, 243, 0.96);
+      border: 1.5px solid rgba(156, 74, 95, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+
+    .gs-buddy-cat {
+      position: absolute;
+      animation: gsBuddyCat 5.6s ease-in-out infinite;
+    }
+
+    .gs-buddy-mouse {
+      position: absolute;
+      opacity: 0;
+      animation: gsBuddyMouse 5.6s ease-in-out infinite;
+    }
+
+    .gs-buddy-switch {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      border: 1px solid rgba(156, 74, 95, 0.4);
+      background: #fff6f8;
+      color: #9c4a5f;
+      animation: gsChipHitBuddy 5.6s ease-in-out infinite;
     }
 
     .gs-buddy-bubble {
-      background: rgba(255, 254, 250, 0.96);
-      border: 1.3px solid rgba(156, 74, 95, 0.34);
+      background: rgba(255, 254, 250, 0.97);
+      border: 1.3px solid rgba(156, 74, 95, 0.36);
       border-radius: 12px 12px 12px 4px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 8px 11px;
+      font-size: 0.75rem;
       color: var(--ink-body);
-      max-width: 240px;
+      max-width: 235px;
       box-shadow: 0 3px 10px rgba(45, 38, 30, 0.06);
-      animation: gsLbPulse 3.2s ease-in-out infinite;
+      animation: gsRevealB 5.6s ease-in-out infinite;
     }
 
-    .gs-shop-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    @keyframes gsBuddyCat {
+      0%, 34% { opacity: 1; transform: scale(1); }
+      40%, 92% { opacity: 0; transform: scale(0.75) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gsBuddyMouse {
+      0%, 36% { opacity: 0; transform: scale(0.75) rotate(10deg); }
+      44%, 92% { opacity: 1; transform: scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: scale(0.75); }
+    }
+
+    @keyframes gsChipHitBuddy {
+      0%, 26% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      32% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
+      40%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+    }
+
+    /* 7. Shop (PRO): Click item -> Live ink stroke draws on test pad -> Equipped badge */
+    .gs-shop-split {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 9px;
+      align-items: center;
     }
 
-    .gs-shop-item {
-      background: rgba(255, 254, 250, 0.95);
-      border: 1px solid rgba(184, 134, 30, 0.34);
+    .gs-shop-card {
+      padding: 8px 10px;
       border-radius: 10px;
-      padding: 8px 7px;
-      text-align: center;
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--ink-body);
-      animation: gsFloatSoft 3.4s ease-in-out infinite;
+      background: rgba(255, 254, 250, 0.96);
+      border: 1.4px solid rgba(184, 134, 30, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+      animation: gsShopTap 5.4s ease-in-out infinite;
     }
 
-    .gs-shop-item:nth-child(2) { animation-delay: 0.6s; }
-    .gs-shop-item:nth-child(3) { animation-delay: 1.2s; }
+    .gs-shop-pad {
+      height: 92px;
+      border-radius: 10px;
+      background: #fbf6e8;
+      border: 1.3px dashed rgba(184, 134, 30, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
 
+    .gs-shop-stroke {
+      fill: none;
+      stroke: #b8861e;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      animation: gsShopDraw 5.4s ease-in-out infinite;
+    }
+
+    .gs-shop-eq {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #236e56;
+      color: #fff;
+      opacity: 0;
+      animation: gsPopAfter 5.4s ease-in-out infinite;
+    }
+
+    @keyframes gsShopTap {
+      0%, 12% { transform: scale(1); }
+      18% { transform: scale(0.94); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.3); }
+      26%, 100% { transform: scale(1); box-shadow: none; }
+    }
+
+    @keyframes gsShopDraw {
+      0%, 22% { stroke-dashoffset: 120; }
+      52%, 90% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 120; }
+    }
+
+    /* 8. Streak (PRO): Heatmap lights up day 1->7 -> Today flashes -> Flame + Shield */
     .gs-streak-grid {
       display: grid;
-      grid-template-columns: repeat(7, 26px);
+      grid-template-columns: repeat(7, 28px);
       gap: 5px;
       justify-content: center;
-      margin-top: 4px;
+      margin: 6px 0;
     }
 
     .gs-streak-cell {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
-      background: rgba(181, 69, 36, 0.16);
-      border: 1px solid rgba(181, 69, 36, 0.28);
-      animation: gsHeatGlow 3.2s ease-in-out infinite;
+      background: rgba(181, 69, 36, 0.14);
+      border: 1px solid rgba(181, 69, 36, 0.25);
     }
 
-    .gs-streak-cell.l2 { background: rgba(181, 69, 36, 0.42); animation-delay: 0.25s; }
-    .gs-streak-cell.l3 { background: rgba(181, 69, 36, 0.72); animation-delay: 0.5s; }
-    .gs-streak-cell.l4 { background: #b54524; animation-delay: 0.75s; }
+    .gs-streak-cell.d1 { animation: gsCellLit 5.2s ease-in-out 0.0s infinite; }
+    .gs-streak-cell.d2 { animation: gsCellLit 5.2s ease-in-out 0.2s infinite; }
+    .gs-streak-cell.d3 { animation: gsCellLit 5.2s ease-in-out 0.4s infinite; }
+    .gs-streak-cell.d4 { animation: gsCellLit 5.2s ease-in-out 0.6s infinite; }
+    .gs-streak-cell.d5 { animation: gsCellLit 5.2s ease-in-out 0.8s infinite; }
+    .gs-streak-cell.d6 { animation: gsCellLit 5.2s ease-in-out 1.0s infinite; }
+    .gs-streak-cell.d7 { animation: gsCellToday 5.2s ease-in-out infinite; }
 
+    @keyframes gsCellLit {
+      0%, 10% { background: rgba(181, 69, 36, 0.14); }
+      25%, 90% { background: rgba(181, 69, 36, 0.72); }
+      100% { background: rgba(181, 69, 36, 0.14); }
+    }
+
+    @keyframes gsCellToday {
+      0%, 42% { background: rgba(181, 69, 36, 0.14); transform: scale(1); }
+      52% { background: #b54524; transform: scale(1.16); box-shadow: 0 0 10px rgba(181, 69, 36, 0.45); }
+      62%, 90% { background: #b54524; transform: scale(1); box-shadow: none; }
+      100% { background: rgba(181, 69, 36, 0.14); }
+    }
+
+    /* 9. Tài khoản: New device logs in -> Cloud sync beam -> Old device kicked (invalid_session) */
     .gs-acc-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
+      width: 100%;
     }
 
-    .gs-acc-node {
-      padding: 7px 11px;
+    .gs-acc-dev {
+      width: 112px;
+      padding: 7px 8px;
       border-radius: 10px;
-      background: rgba(255, 254, 250, 0.95);
-      border: 1px solid rgba(45, 77, 94, 0.3);
-      font-size: 0.76rem;
-      font-weight: 600;
+      background: rgba(255, 254, 250, 0.96);
+      border: 1.3px solid rgba(45, 77, 94, 0.3);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: #243e4d;
     }
 
-    .gs-acc-sync {
+    .gs-acc-dev.old {
+      animation: gsDevKick 5.8s ease-in-out infinite;
+    }
+
+    .gs-acc-dev.new {
+      animation: gsDevActive 5.8s ease-in-out infinite;
+    }
+
+    .gs-acc-cloud {
       padding: 5px 10px;
       border-radius: 999px;
       background: rgba(35, 110, 86, 0.12);
       border: 1px solid rgba(35, 110, 86, 0.36);
       color: #1f604b;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      animation: gsLbPulse 2.8s ease-in-out infinite;
     }
 
-    .gs-flex-card {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #211834 0%, #37255c 100%);
-      border: 1.5px solid #a986eb;
-      color: #faf6ff;
-      font-size: 0.82rem;
+    @keyframes gsDevKick {
+      0%, 36% { opacity: 1; border-color: rgba(35, 110, 86, 0.5); }
+      48%, 90% { opacity: 0.45; border-color: rgba(181, 56, 42, 0.65); background: rgba(255, 240, 238, 0.95); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes gsDevActive {
+      0%, 36% { opacity: 0.55; transform: scale(0.96); }
+      48%, 90% { opacity: 1; transform: scale(1.04); border-color: #236e56; background: rgba(238, 251, 245, 0.98); }
+      100% { opacity: 0.55; transform: scale(0.96); }
+    }
+
+    /* 10. Cách gắn flex: Click Khung / Danh hiệu / Bài hát -> Profile card lights up */
+    .gs-flex-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gs-flex-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(55, 37, 92, 0.24);
-      animation: gsLbPulse 3s ease-in-out infinite;
+      border: 1px solid rgba(91, 59, 140, 0.34);
+      background: rgba(255, 254, 249, 0.95);
+      color: #462d6e;
+    }
+
+    .gs-flex-pill.p1 { animation: gsFlexTap 6s ease-in-out 0.0s infinite; }
+    .gs-flex-pill.p2 { animation: gsFlexTap 6s ease-in-out 0.9s infinite; }
+    .gs-flex-pill.p3 { animation: gsFlexTap 6s ease-in-out 1.8s infinite; }
+
+    .gs-flex-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #211834 0%, #37255c 100%);
+      border: 1.8px solid #a986eb;
+      color: #faf6ff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 6px 18px rgba(55, 37, 92, 0.26);
+      animation: gsFlexCardGlow 6s ease-in-out infinite;
     }
 
     .gs-flex-badge {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       padding: 2px 6px;
       border-radius: 5px;
       background: rgba(169, 134, 235, 0.28);
@@ -14310,29 +14730,24 @@
       color: #f3e8ff;
     }
 
-    @keyframes gsLbPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
+    .gs-flex-song {
+      font-size: 0.7rem;
+      color: #e4d5ff;
+      opacity: 0;
+      animation: gsPopAfter 6s ease-in-out infinite;
     }
 
-    @keyframes gsFloatSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+    @keyframes gsFlexTap {
+      0%, 10% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
+      18% { transform: scale(0.92); background: #5b3b8c; color: #fff; }
+      28%, 88% { transform: scale(1); background: #5b3b8c; color: #fff; }
+      100% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
     }
 
-    @keyframes gsBuddyBob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(-2deg); }
-    }
-
-    @keyframes gsPopTick {
-      0%, 100% { opacity: 0.82; transform: scale(0.98); }
-      50% { opacity: 1; transform: scale(1.05); }
-    }
-
-    @keyframes gsHeatGlow {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
+    @keyframes gsFlexCardGlow {
+      0%, 28% { border-color: rgba(169, 134, 235, 0.35); box-shadow: none; }
+      45%, 88% { border-color: #d8b8ff; box-shadow: 0 8px 22px rgba(91, 59, 140, 0.36); }
+      100% { border-color: rgba(169, 134, 235, 0.35); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -14350,19 +14765,41 @@
       .gs-star-banner,
       .gs-duel-fill-me,
       .gs-duel-fill-opp,
+      .gs-lb-trigger,
+      .gs-lb-list,
       .gs-lb-row.top1,
-      .gs-spoken-real,
+      .gs-lb-popout,
+      .gs-sp-chip.hit,
+      .gs-sp-book,
+      .gs-sp-real,
+      .gs-gr-pill.hit,
       .gs-gram-formula,
-      .gs-lab-box,
-      .gs-quest-done,
-      .gs-buddy-svg,
+      .gs-gr-ex,
+      .gs-lab-bar-fill,
+      .gs-lab-box.correct,
+      .gs-lab-ok,
+      .gs-quest-fill,
+      .gs-quest-gold,
+      .gs-buddy-cat,
+      .gs-buddy-mouse,
+      .gs-buddy-switch,
       .gs-buddy-bubble,
-      .gs-shop-item,
+      .gs-shop-card,
+      .gs-shop-stroke,
+      .gs-shop-eq,
       .gs-streak-cell,
-      .gs-acc-sync,
-      .gs-flex-card {
+      .gs-acc-dev.old,
+      .gs-acc-dev.new,
+      .gs-flex-pill,
+      .gs-flex-card,
+      .gs-flex-song {
         animation: none !important;
       }
+      .gs-lb-trigger { display: none !important; }
+      .gs-lb-list, .gs-lb-popout, .gs-sp-real, .gs-gr-ex, .gs-lab-ok, .gs-quest-gold, .gs-buddy-bubble, .gs-shop-eq, .gs-flex-song { opacity: 1 !important; transform: none !important; }
+      .gs-lb-popout { position: static !important; margin-top: 4px; }
+      .gs-shop-stroke { stroke-dashoffset: 0 !important; }
+      .gs-quest-fill { width: 100% !important; }
       .gs-rad-stroke { stroke-dashoffset: 0 !important; }
       .gs-rm-fill { width: 100% !important; }
       .gs-rm-stamp { opacity: 1 !important; transform: rotate(-7deg) scale(1) !important; }
@@ -44431,201 +44868,240 @@ function handleWordCompleted(item, opts = {}) {
         leaderboard: {
           tryLabel: 'Mở BXH →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 排行榜 BXH</span>
+            <span class="guide-loop-badge">Mô phỏng · Bấm BXH → Bấm tên → Hiện khung</span>
             <div class="guide-scene">
-              <div class="gs-stack">
-                <div class="gs-lb-row top1"><span>🥇 #1 · 墨韵学者 <small style="color:#8f6214;">(PRO)</small></span><span class="gs-lb-sc">24.850 SC · +12</span></div>
-                <div class="gs-lb-row"><span>🥈 #2 · 陈武</span><span class="gs-lb-sc">18.420 SC</span></div>
-                <div class="gs-lb-row"><span>🥉 #3 · 小明</span><span class="gs-lb-sc">12.100 SC</span></div>
+              <div class="gs-stage-box">
+                <div class="gs-pill-btn gs-lb-trigger">🏆 榜 Bảng xếp hạng</div>
+                <div class="gs-lb-list">
+                  <div class="gs-lb-row top1"><span>🥇 #1 · 墨韵学者</span><span class="gs-lb-sc">24.850 SC</span></div>
+                  <div class="gs-lb-row"><span>🥈 #2 · 陈武</span><span class="gs-lb-sc">18.420 SC</span></div>
+                  <div class="gs-lb-row"><span>🥉 #3 · 小明</span><span class="gs-lb-sc">12.100 SC</span></div>
+                </div>
+                <div class="gs-lb-popout">
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+                    <span>✨ 墨韵学者</span>
+                    <span style="font-size:0.65rem;padding:1px 6px;border-radius:4px;background:rgba(212,166,68,0.28);color:#ffe7a8;">PRO</span>
+                  </div>
+                  <div style="font-size:0.69rem;color:#f4d68c;">🏅 Danh hiệu: 墨客 · 24.850 SC</div>
+                  <div style="font-size:0.67rem;color:#e6dcc8;">♪ 后来 · 刘若英</div>
+                </div>
               </div>
             </div>`,
           steps: [
-            '<strong>排行榜 · BXH trực tuyến:</strong> xếp hạng học viên theo tổng điểm <strong>Social Credits (SC)</strong> và bậc rank tự động nâng cấp.',
-            '<strong>计分 · Cách tính điểm:</strong> hoàn thành viết tay, gõ phím, qua ải Lộ trình, Bộ thủ hay thắng 1v1 đều cộng SC trực tiếp.',
-            '<strong>同步 · Đồng bộ tài khoản:</strong> đăng nhập để lưu tên, khung, danh hiệu và tự đẩy thứ hạng lên Supabase Live.'
+            '<strong>排行榜 · Mở BXH trực tuyến:</strong> bấm nút <strong>榜 Bảng xếp hạng</strong> để xem thứ hạng theo điểm <strong>Social Credits (SC)</strong> và bậc rank.',
+            '<strong>点击查看 · Bấm vào tên xem khung:</strong> chạm vào bất kỳ người chơi nào trên BXH để mở thẻ hồ sơ nổi hiện <strong>khung nền, danh hiệu và bài hát yêu thích</strong>.',
+            '<strong>同步 · Đồng bộ tài khoản:</strong> đăng nhập để tự động cập nhật điểm SC, thứ hạng và hồ sơ của bạn lên BXH trực tuyến.'
           ]
         },
         spoken: {
           tryLabel: 'Mở Khẩu ngữ →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 口语 Khẩu ngữ</span>
+            <span class="guide-loop-badge">Mô phỏng · Lọc chủ đề → So sánh Sách vs Thực tế</span>
             <div class="guide-scene">
+              <div class="gs-sp-bar">
+                <span class="gs-sp-chip hit">Chào hỏi</span>
+                <span class="gs-sp-chip">Ăn uống</span>
+                <span class="gs-sp-chip">Cảm xúc</span>
+              </div>
               <div class="gs-split-2">
-                <div class="gs-mini-card">
+                <div class="gs-mini-card gs-sp-book">
                   <span class="gs-mini-tag">书本 · Trong sách</span>
-                  <div style="font-family:var(--font-hanzi);font-size:0.96rem;">你吃饭了吗？</div>
-                  <div style="font-size:0.72rem;color:var(--ink-muted);">Bạn ăn cơm chưa?</div>
+                  <div style="font-family:var(--font-hanzi);font-size:0.94rem;">你吃饭了吗？</div>
+                  <div style="font-size:0.7rem;color:var(--ink-muted);">Bạn ăn cơm chưa?</div>
                 </div>
-                <div class="gs-mini-card gs-spoken-real">
-                  <span class="gs-mini-tag" style="color:#2b6e5f;">口语 · Thực tế</span>
-                  <div style="font-family:var(--font-hanzi);font-size:0.96rem;color:#1b4d42;">吃了吗您？/ 吃了没？</div>
-                  <div style="font-size:0.72rem;color:#2b6e5f;">Tự nhiên như người bản xứ</div>
+                <div class="gs-mini-card gs-sp-real">
+                  <span class="gs-mini-tag" style="color:#2b6e5f;">口语 · Thực tế 🔊</span>
+                  <div style="font-family:var(--font-hanzi);font-size:0.94rem;color:#1b4d42;">吃了吗您？/ 吃了没？</div>
+                  <div style="font-size:0.7rem;color:#2b6e5f;">Cách nói tự nhiên ngoài đời</div>
                 </div>
               </div>
             </div>`,
           steps: [
-            '<strong>对比 · Văn viết vs Thực tế:</strong> đặt cạnh nhau cách nói trong sách giáo khoa và câu người Trung hay dùng ngoài đời.',
-            '<strong>筛选 · Lọc chủ đề & tìm kiếm:</strong> chọn nhanh theo tình huống giao tiếp hoặc gõ từ khóa Hán/Pinyin/Việt.',
-            '<strong>听读 · Nghe phát âm & ghi chú:</strong> bấm loa để nghe đọc chuẩn và xem lưu ý ngữ cảnh dùng câu.'
+            '<strong>对比 · Trong sách vs Thực tế (PRO):</strong> đối chiếu câu văn viết trong giáo trình với cách người Trung giao tiếp tự nhiên hằng ngày.',
+            '<strong>筛选 · Lọc chủ đề & tìm kiếm:</strong> chọn theo 6 chủ đề giao tiếp hoặc nhập chữ Hán / Pinyin / tiếng Việt để tra nhanh.',
+            '<strong>听读 · Nghe phát âm & ghi chú:</strong> bấm nút loa nghe đọc chuẩn và xem phần ghi chú ngữ cảnh dùng câu.'
           ]
         },
         grammar: {
           tryLabel: 'Mở Ngữ pháp →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 语法 Ngữ pháp</span>
+            <span class="guide-loop-badge">Mô phỏng · Chọn cấp HSK → Hiện công thức & ví dụ</span>
             <div class="guide-scene">
-              <div class="gs-stack" style="align-items:center;">
-                <div class="gs-gram-formula">HSK 2 · A + 比 + B + 形容词</div>
-                <div class="gs-mini-card" style="width:100%;">
-                  <div style="font-family:var(--font-hanzi);font-size:0.95rem;">今天<strong>比</strong>昨天更暖和。</div>
-                  <div style="font-size:0.74rem;color:var(--ink-muted);">Hôm nay ấm hơn hôm qua. · <em>Lưu ý: không dùng kèm 很</em></div>
-                </div>
+              <div class="gs-gr-filter">
+                <span class="gs-gr-pill">HSK 1</span>
+                <span class="gs-gr-pill hit">HSK 2</span>
+                <span class="gs-gr-pill">HSK 3</span>
+              </div>
+              <div class="gs-gram-formula">A + 比 + B + 形容词 (So sánh hơn)</div>
+              <div class="gs-mini-card gs-gr-ex">
+                <div style="font-family:var(--font-hanzi);font-size:0.94rem;">今天<strong>比</strong>昨天更暖和。</div>
+                <div style="font-size:0.72rem;color:var(--ink-muted);">Hôm nay ấm hơn hôm qua. · <em>Lưu ý: không dùng kèm 很</em></div>
               </div>
             </div>`,
           steps: [
-            '<strong>分级 · Theo cấp HSK 1–3:</strong> tra cứu nhanh các cấu trúc ngữ pháp cốt lõi phân theo cấp độ và công thức rõ ràng.',
-            '<strong>例句 · Ví dụ song ngữ:</strong> mỗi điểm ngữ pháp kèm câu mẫu chữ Hán, Pinyin và nghĩa tiếng Việt dễ áp dụng.',
-            '<strong>注意 · Ghi chú tránh sai:</strong> xem các lỗi hay gặp khi đặt câu để dùng đúng trật tự từ.'
+            '<strong>分级 · Sổ tay Ngữ pháp HSK 1–3 (PRO):</strong> lọc cấu trúc theo từng cấp HSK hoặc tìm nhanh theo từ khóa.',
+            '<strong>例句 · Công thức & ví dụ song ngữ:</strong> mỗi mục đều có khung công thức rõ ràng kèm câu mẫu Hán – Pinyin – Việt.',
+            '<strong>注意 · Ghi chú tránh lỗi sai:</strong> xem phần lưu ý cách dùng để đặt câu đúng trật tự từ.'
           ]
         },
         hsklab: {
           tryLabel: 'Mở Luyện sâu →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 精练 Luyện sâu</span>
+            <span class="guide-loop-badge">Mô phỏng · Đếm ngược 10s → Chọn đúng chữ</span>
             <div class="guide-scene">
+              <div class="gs-lab-top"><span>Cặp dễ nhầm · Nghĩa: "mua"</span><span style="color:#b5382a;">⏱ 10.0s</span></div>
+              <div class="gs-lab-bar"><div class="gs-lab-bar-fill"></div></div>
               <div class="gs-lab-pair">
-                <div class="gs-lab-box">
+                <div class="gs-lab-box correct">
                   <div class="gs-lab-hz">买</div>
-                  <div class="gs-lab-sub">mǎi · mua</div>
+                  <div class="gs-lab-sub">mǎi</div>
                 </div>
-                <span style="font-weight:800;color:#6b4298;font-size:0.85rem;">VS</span>
-                <div class="gs-lab-box b2">
+                <div class="gs-lab-box">
                   <div class="gs-lab-hz">卖</div>
-                  <div class="gs-lab-sub">mài · bán</div>
+                  <div class="gs-lab-sub">mài</div>
                 </div>
               </div>
+              <div class="gs-lab-ok">✓ Chính xác! Chuỗi đúng +1</div>
             </div>`,
           steps: [
-            '<strong>辨析 · Phân biệt chữ dễ nhầm:</strong> luyện các cặp chữ gần nét/gần âm (như 买/卖, 已/己) tránh viết sai khi thi.',
-            '<strong>拼字 · Ghép bộ thủ:</strong> chọn đúng bộ thủ cấu thành chữ Hán để nhớ sâu mặt chữ thay vì học vẹt.',
-            '<strong>提示 · Lưu ý luyện tập:</strong> nên học sau khi quen HSK 1 để tăng tốc nhận diện mặt chữ và cộng thêm SC.'
+            '<strong>易混字 · Cặp dễ nhầm (10s):</strong> luyện phản xạ nhanh trong 10 giây giữa các chữ dễ nhầm nét/âm (như 买/卖, 已/己) và giữ chuỗi đúng.',
+            '<strong>词典 · Từ điển dễ nhầm:</strong> tra cứu danh sách các cặp chữ hay nhầm kèm mẹo phân biệt nhanh.',
+            '<strong>拼字 · Ghép bộ thủ:</strong> ghép đúng các bộ thủ tạo thành chữ Hán hoàn chỉnh để nhớ sâu mặt chữ.'
           ]
         },
         quests: {
           tryLabel: 'Mở Nhiệm vụ →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 任务 Nhiệm vụ</span>
+            <span class="guide-loop-badge">Mô phỏng · Hoàn thành nhiệm vụ → Giờ vàng ×1.5 SC</span>
             <div class="guide-scene">
               <div class="gs-stack">
-                <div class="gs-quest-row"><span>① Viết hoàn chỉnh 5 từ HSK</span><span class="gs-quest-done">✓ 5/5</span></div>
-                <div class="gs-quest-row"><span>② Luyện gõ phím 1 lượt</span><span class="gs-quest-done">✓ 1/1</span></div>
-                <div class="gs-quest-row"><span>③ Nhận thưởng hoàn thành 3/3</span><span style="color:#a85b18;font-weight:700;">+50 墨币</span></div>
+                <div class="gs-quest-row">
+                  <div class="gs-quest-head"><span>① Viết hoàn chỉnh 5 từ HSK</span><span style="color:#236e56;">5/5 ✓</span></div>
+                  <div class="gs-quest-track"><div class="gs-quest-fill"></div></div>
+                </div>
+                <div class="gs-quest-gold">✨ Giờ vàng HSK (07:00–09:00 &amp; 19:00–21:00) · Thưởng ×1.5 SC</div>
               </div>
             </div>`,
           steps: [
-            '<strong>每日任务 · 3 nhiệm vụ mỗi ngày:</strong> hệ thống tự giao 3 mục tiêu ngắn gọn và tự làm mới mỗi ngày.',
-            '<strong>进度 · Theo dõi tiến độ tự động:</strong> mọi lượt viết tay, gõ phím hay ôn tập đều tự cộng vào thanh nhiệm vụ.',
-            '<strong>奖励 · Nhận thưởng Mực Xu & SC:</strong> xong từng mục bấm nhận thưởng để tích <strong>墨币 (Mực Xu)</strong> mua đồ Shop.'
+            '<strong>每日任务 · 3 nhiệm vụ hằng ngày:</strong> mỗi ngày hệ thống giao 3 mục tiêu ngắn gọn (viết tay, gõ phím, ôn tập) và tự làm mới sang ngày hôm sau.',
+            '<strong>进度 · Tự động tính tiến độ:</strong> mọi lượt học đều cộng thẳng vào thanh tiến độ — xong mục nào nhận thưởng SC ngay mục đó.',
+            '<strong>黄金时段 · Giờ vàng HSK:</strong> học vào khung <strong>07:00–09:00</strong> hoặc <strong>19:00–21:00</strong> được nhân <strong>×1.5 SC</strong> thưởng.'
           ]
         },
         buddy: {
           tryLabel: 'Bật / Mở Linh vật →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 灵宠 Linh vật</span>
+            <span class="guide-loop-badge">Mô phỏng · Bấm 换 đổi linh vật → Hiện lời cổ vũ</span>
             <div class="guide-scene">
               <div class="gs-buddy-wrap">
-                <svg class="gs-buddy-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <path d="M16 26L11 12L25 19" fill="#f7efe3" stroke="#9c4a5f" stroke-width="2.4" stroke-linejoin="round"/>
-                  <path d="M48 26L53 12L39 19" fill="#f7efe3" stroke="#9c4a5f" stroke-width="2.4" stroke-linejoin="round"/>
-                  <rect x="13" y="18" width="38" height="34" rx="16" fill="#fffaf3" stroke="#9c4a5f" stroke-width="2.4"/>
-                  <circle cx="25" cy="34" r="2.6" fill="#2d2420"/>
-                  <circle cx="39" cy="34" r="2.6" fill="#2d2420"/>
-                  <path d="M28 41C30 43.2 34 43.2 36 41" stroke="#9c4a5f" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-                <div class="gs-buddy-bubble"><strong>加油！(Jiāyóu!)</strong><br/>Chạm vào mình để nghe câu cổ vũ & đổi linh vật nhé!</div>
+                <div class="gs-buddy-col">
+                  <div class="gs-buddy-avatar" aria-hidden="true">
+                    <span class="gs-buddy-cat">🐱</span>
+                    <span class="gs-buddy-mouse">🐭</span>
+                  </div>
+                  <span class="gs-buddy-switch">换 Đổi · 🔊</span>
+                </div>
+                <div class="gs-buddy-bubble">
+                  <div style="font-family:var(--font-hanzi);font-weight:700;color:#9c4a5f;">鼠道友 · 加油！(Jiāyóu!)</div>
+                  <div style="font-size:0.71rem;color:var(--ink-muted);margin-top:2px;">Cố lên nào! Chạm vào mình để nghe phát âm nhé.</div>
+                </div>
               </div>
             </div>`,
           steps: [
-            '<strong>开关 · Bật/tắt linh vật:</strong> bấm nút <strong>灵宠 Linh vật</strong> trên thanh công cụ để gọi hoặc ẩn bạn đồng hành góc màn hình.',
-            '<strong>切换 · Đổi linh vật:</strong> mở bảng linh vật (PRO/ADMIN/DEV) để đổi ngoại hình và kéo thả vị trí thoải mái.',
-            '<strong>互动 · Tương tác & âm đọc:</strong> chạm vào linh vật để nhận lời khích lệ tiếng Trung kèm âm đọc TTS vui tai.'
+            '<strong>开关 · Bật/tắt linh vật (PRO):</strong> bấm nút <strong>灵宠 Linh vật</strong> trên thanh công cụ để gọi hoặc ẩn linh vật đồng hành góc màn hình.',
+            '<strong>切换 · Đổi 2 linh vật:</strong> bấm nút <strong>换</strong> bên dưới linh vật để đổi giữa <strong>白眉猫仙</strong> và <strong>鼠道友</strong> (mobile có nút <strong>−</strong> thu gọn).',
+            '<strong>互动 · Chọc tương tác & âm đọc:</strong> chạm vào linh vật để nhận câu cổ vũ Trung – Pinyin – Việt và bật/tắt nút <strong>Loa</strong> nghe đọc.'
           ]
         },
         shop: {
           tryLabel: 'Mở Cửa hàng →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 墨币商城 Shop</span>
+            <span class="guide-loop-badge">Mô phỏng · Chọn đồ Shop (PRO) → Vẽ thử → Trang bị</span>
             <div class="guide-scene">
-              <div class="gs-shop-row">
-                <div class="gs-shop-item">🖼️ Khung 3D<br/><span style="color:#8f6214;font-size:0.68rem;">PRO · 墨币</span></div>
-                <div class="gs-shop-item">✒️ Bút & Mực<br/><span style="color:#236e56;font-size:0.68rem;">FREE / PRO</span></div>
-                <div class="gs-shop-item">✨ Hiệu ứng nổ<br/><span style="color:#6b4298;font-size:0.68rem;">PRO / DEV</span></div>
+              <div class="gs-shop-split">
+                <div class="gs-shop-card">
+                  <span class="gs-mini-tag" style="color:#8f6214;">PRO · 墨币商城</span>
+                  <strong>✒️ Mực Vàng Kim</strong>
+                  <span style="color:#8f6214;font-weight:700;">🏮 120 墨币</span>
+                </div>
+                <div class="gs-shop-pad">
+                  <svg viewBox="0 0 140 70" width="130" height="62" aria-hidden="true">
+                    <path class="gs-shop-stroke" d="M22 48 C44 18, 72 18, 86 42 C96 56, 112 24, 122 20" />
+                  </svg>
+                  <span class="gs-shop-eq">✓ Đang dùng</span>
+                </div>
               </div>
             </div>`,
           steps: [
-            '<strong>墨币 · Kiếm Mực Xu:</strong> hoàn thành bài viết, nhiệm vụ hằng ngày và giữ chuỗi Streak để tích lũy <strong>墨币</strong>.',
-            '<strong>商品 · Danh mục vật phẩm:</strong> chọn mua khung hồ sơ, màu tên, kiểu bút, màu mực, giấy tuyên, dấu triện và hiệu ứng nổ.',
-            '<strong>权限 · Quy tắc mở khóa:</strong> một số vật phẩm cơ bản dùng cho <strong>FREE</strong>, đồ cao cấp mở cho <strong>PRO</strong> và vật phẩm đặc quyền dành riêng <strong>DEV</strong>.'
+            '<strong>专属权限 · Dành cho tài khoản PRO trở lên:</strong> Cửa hàng Mực Xu (<strong>墨币商城</strong>) mở khóa cho thành viên từ gói <strong>PRO</strong> trở lên.',
+            '<strong>墨币 · Kiếm & tiêu không tụt Rank:</strong> tích <strong>墨币 (Mực Xu)</strong> qua luyện viết, kiểm tra, ôn SRS & giữ Streak — tiêu xu mua đồ không làm giảm điểm SC.',
+            '<strong>试用 · Vẽ & nghe thử trực tiếp:</strong> bấm vào Mực, Bút, Giấy, Ấn triện, Hiệu ứng nổ, Âm thanh, Màu tên hoặc <strong>Thẻ Bảo Vệ Streak (护符)</strong> để test ngay trước khi mua.'
           ]
         },
         streak: {
           tryLabel: 'Mở Chuỗi Streak →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 打卡 Streak</span>
+            <span class="guide-loop-badge">Mô phỏng · Biểu đồ nhiệt thắp sáng → Giữ chuỗi ngày</span>
             <div class="guide-scene">
               <div class="gs-stack" style="align-items:center;">
-                <div style="font-size:0.84rem;font-weight:700;color:#b54524;">🔥 打卡 Chuỗi hiện tại: 7 ngày liên tiếp</div>
+                <div style="font-size:0.82rem;font-weight:700;color:#b54524;">🔥 打卡 Chuỗi học: 7 ngày · 🛡️ 护符 Sẵn sàng</div>
                 <div class="gs-streak-grid" aria-hidden="true">
-                  <span class="gs-streak-cell l2"></span>
-                  <span class="gs-streak-cell l3"></span>
-                  <span class="gs-streak-cell l2"></span>
-                  <span class="gs-streak-cell l4"></span>
-                  <span class="gs-streak-cell l3"></span>
-                  <span class="gs-streak-cell l4"></span>
-                  <span class="gs-streak-cell l4"></span>
+                  <span class="gs-streak-cell d1"></span>
+                  <span class="gs-streak-cell d2"></span>
+                  <span class="gs-streak-cell d3"></span>
+                  <span class="gs-streak-cell d4"></span>
+                  <span class="gs-streak-cell d5"></span>
+                  <span class="gs-streak-cell d6"></span>
+                  <span class="gs-streak-cell d7"></span>
                 </div>
+                <div style="font-size:0.7rem;color:var(--ink-muted);">T2 · T3 · T4 · T5 · T6 · T7 · <strong>CN (Hôm nay)</strong></div>
               </div>
             </div>`,
           steps: [
-            '<strong>连续打卡 · Chuỗi ngày học:</strong> mỗi ngày hoàn thành tối thiểu 1 lượt học/viết để nối dài số ngày Streak.',
-            '<strong>热力图 · Biểu đồ nhiệt:</strong> theo dõi cường độ học theo từng ngày — ô càng đậm chứng tỏ hôm đó luyện càng nhiều từ.',
-            '<strong>保持 · Giữ chuỗi đều đặn:</strong> học 5 phút mỗi ngày và đồng bộ Cloud để không bị đứt chuỗi khi đổi thiết bị.'
+            '<strong>连续打卡 · Chuỗi ngày học (PRO):</strong> học tối thiểu 1 lượt mỗi ngày để nối dài chuỗi Streak và nhận thưởng Mực Xu.',
+            '<strong>热力图 · Biểu đồ nhiệt:</strong> quan sát lịch sử học từng ngày — ô càng đậm chứng tỏ hôm đó bạn luyện càng nhiều từ.',
+            '<strong>护符 · Bảo vệ chuỗi:</strong> có thể mua <strong>Thẻ Bảo Vệ Streak (护符)</strong> trong Shop để tự động cứu chuỗi khi lỡ quên 1 ngày.'
           ]
         },
         account: {
           tryLabel: 'Mở Tài khoản →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 账号 Tài khoản</span>
+            <span class="guide-loop-badge">Mô phỏng · Máy mới đăng nhập → Đồng bộ & đá phiên cũ</span>
             <div class="guide-scene">
               <div class="gs-acc-row">
-                <div class="gs-acc-node">💻 Máy tính</div>
-                <div class="gs-acc-sync">☁️ Cloud Sync · 1 phiên</div>
-                <div class="gs-acc-node">📱 iPhone</div>
+                <div class="gs-acc-dev old">💻 Máy cũ<br/><span style="font-size:0.65rem;color:#b5382a;">invalid_session</span></div>
+                <div class="gs-acc-cloud">☁️ Cloud Sync</div>
+                <div class="gs-acc-dev new">📱 Máy mới<br/><span style="font-size:0.65rem;color:#236e56;">✓ Đang hoạt động</span></div>
               </div>
             </div>`,
           steps: [
-            '<strong>登录注册 · Đăng nhập & Cloud Sync:</strong> tạo tài khoản trong mục Hồ sơ để tự đồng bộ tiến độ HSK, Mực Xu và vật phẩm lên Cloud.',
-            '<strong>单设备保护 · Đá phiên (<code>invalid_session</code>):</strong> mỗi tài khoản chỉ giữ 1 phiên đăng nhập hoạt động; đăng nhập máy mới sẽ tự đăng xuất máy cũ để bảo vệ dữ liệu.',
-            '<strong>改名 · Đổi tên hiển thị:</strong> có thể đổi tên hiển thị trong Hồ sơ (áp dụng thời gian chờ giữa các lần đổi để giữ BXH ổn định).'
+            '<strong>登录注册 · Đăng nhập & đồng bộ Cloud:</strong> mở Hồ sơ → tab <strong>Tài khoản</strong> để đăng ký/đăng nhập, tự lưu tiến độ HSK, SC và vật phẩm lên Cloud.',
+            '<strong>单设备保护 · Đá phiên (<code>invalid_session</code>):</strong> mỗi tài khoản chỉ giữ 1 phiên đăng nhập duy nhất; đăng nhập ở máy khác sẽ tự đăng xuất máy cũ.',
+            '<strong>改名 · Đổi tên hiển thị:</strong> có thể đổi tên hiển thị trong Hồ sơ (mỗi lần đổi cách nhau <strong>7 ngày</strong> để giữ BXH ổn định).'
           ]
         },
         flex: {
           tryLabel: 'Mở Hồ sơ & Gắn flex →',
           scene: `
-            <span class="guide-loop-badge">Mô phỏng · 佩戴 Cách gắn flex</span>
+            <span class="guide-loop-badge">Mô phỏng · Chọn Khung + Danh hiệu + Bài hát → Lên Hồ sơ</span>
             <div class="guide-scene">
-              <div class="gs-stack" style="align-items:center;">
-                <div class="gs-flex-card">
-                  <span class="gs-flex-badge">DEV / PRO</span>
-                  <span>墨韵 · Danh hiệu + Khung 3D</span>
+              <div class="gs-flex-pills">
+                <span class="gs-flex-pill p1">🖼️ Khung nền</span>
+                <span class="gs-flex-pill p2">🏅 Danh hiệu</span>
+                <span class="gs-flex-pill p3">♪ Bài hát yêu thích</span>
+              </div>
+              <div class="gs-flex-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.79rem;font-weight:700;">
+                  <span>墨韵学者</span>
+                  <span class="gs-flex-badge">🏅 墨客 · Danh hiệu</span>
                 </div>
-                <div style="font-size:0.73rem;color:var(--ink-muted);">Hồ sơ & Shop → Tự hiển thị trên <strong>BXH</strong> & <strong>Phòng đấu 1v1</strong></div>
+                <div class="gs-flex-song">♪ Đang gắn: 后来 · 刘若英 → Hiện trên BXH &amp; 1v1</div>
               </div>
             </div>`,
           steps: [
-            '<strong>佩戴称号与边框 · Gắn danh hiệu & khung:</strong> vào <strong>Hồ sơ</strong> (hoặc <strong>墨币商城 Shop</strong>) chọn khung, màu tên, danh hiệu đã mở khóa rồi bấm <strong>Trang bị</strong>.',
-            '<strong>笔迹特效 · Gắn nét mực & hiệu ứng nổ:</strong> trong Shop chọn kiểu bút, màu mực, dấu đóng và hiệu ứng nổ — có thể bấm vẽ thử ngay trước khi dùng.',
-            '<strong>展示 · Hiển thị toàn hệ thống:</strong> sau khi trang bị và sync Cloud, khung + danh hiệu của bạn sẽ nổi bật trên <strong>Header, BXH và Phòng đấu 1v1</strong>.'
+            '<strong>边框 · Gắn khung nền:</strong> mở <strong>Hồ sơ</strong> (bấm vào thẻ tên trên Header), chọn khung nền đã mở khóa theo Rank / HSK / Shop rồi bấm <strong>Lưu</strong>.',
+            '<strong>称号 · Gắn danh hiệu:</strong> chọn danh hiệu bạn đã đạt được trong phần <strong>Danh hiệu</strong> ngay trong Hồ sơ để hiện kèm dưới tên.',
+            '<strong>最爱歌曲 · Gắn bài hát yêu thích:</strong> bấm biểu tượng <strong>♥</strong> ở bài hát bạn thích rồi chọn gắn lên Hồ sơ — cả 3 mục sẽ tự hiển thị khi người khác bấm tên bạn trên <strong>BXH</strong>.'
           ]
         }
       };
