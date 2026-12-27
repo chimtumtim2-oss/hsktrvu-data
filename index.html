@@ -6206,6 +6206,294 @@
       white-space: nowrap;
     }
 
+    .roadmap-topic-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rm-theory-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(53, 88, 118, 0.34);
+      background: rgba(53, 88, 118, 0.08);
+      color: #2b4c68;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-release);
+    }
+    .rm-theory-btn:active { transform: scale(0.96); }
+    .rm-theory-btn.is-done {
+      border-color: rgba(35, 110, 86, 0.45);
+      background: rgba(35, 110, 86, 0.11);
+      color: #1c624b;
+    }
+    .rm-theory-btn.hidden { display: none !important; }
+    @media (hover: hover) and (pointer: fine) {
+      .rm-theory-btn:hover {
+        background: rgba(53, 88, 118, 0.16);
+        border-color: rgba(53, 88, 118, 0.56);
+      }
+      .rm-theory-btn.is-done:hover {
+        background: rgba(35, 110, 86, 0.18);
+        border-color: rgba(35, 110, 86, 0.62);
+      }
+    }
+
+    .lt-dialog {
+      max-width: min(640px, 95vw);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 28px);
+      overflow: hidden;
+      padding: 18px 22px 20px;
+    }
+    .lt-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 3px;
+    }
+    .lt-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .lt-grammar-card {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid rgba(53, 88, 118, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lt-g-title {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      margin: 0;
+    }
+    .lt-g-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lt-sec-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .starred-subtabs {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(91, 95, 199, 0.1);
+      border: 1px solid #D4D7EE;
+      width: 100%;
+    }
+    .starred-subtab-btn {
+      border: none;
+      background: transparent;
+      color: #5a5d84;
+      border-radius: 9px;
+      padding: 8px 12px;
+      min-height: 38px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-release);
+    }
+    .starred-subtab-btn:active { transform: scale(0.97); }
+    .starred-subtab-btn.active {
+      background: #5B5FC7;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(91, 95, 199, 0.25);
+    }
+    .starred-subtab-cnt {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(91, 95, 199, 0.14);
+      color: #4A4EB5;
+      font-variant-numeric: tabular-nums;
+    }
+    .starred-subtab-btn.active .starred-subtab-cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .starred-theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 13px;
+      width: 100%;
+    }
+    .starred-theory-grid.hidden,
+    .starred-hub-controls.hidden,
+    #starred-vocab-actions.hidden,
+    #starred-fg-pickbar.hidden,
+    #starred-grid.hidden {
+      display: none !important;
+    }
+    .starred-theory-card {
+      background: #F4F5FC;
+      border: 1px solid #D4D7EE;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 14px rgba(39, 41, 74, 0.05);
+      padding: 14px 15px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: #27294A;
+    }
+    .starred-theory-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .starred-theory-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .starred-theory-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed #D4D7EE;
+    }
+    @media (max-width: 768px) {
+      .starred-theory-grid { grid-template-columns: 1fr; }
+      .starred-subtab-btn { font-size: 0.78rem; padding: 7px 6px; gap: 4px; }
+    }
+    .lt-g-pattern {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(53, 88, 118, 0.1);
+      border-left: 2.5px solid #355876;
+      font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #244561;
+    }
+    .lt-g-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+    .lt-ex-list, .lt-dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lt-ex-row, .lt-dlg-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(45, 38, 30, 0.04);
+      border: 1px solid rgba(45, 38, 30, 0.09);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .lt-dlg-row.is-playing {
+      background: rgba(35, 110, 86, 0.11);
+      border-color: rgba(35, 110, 86, 0.45);
+    }
+    .lt-line-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .lt-zh {
+      font-family: var(--font-hanzi);
+      font-size: 1.12rem;
+      color: var(--ink-deep);
+      line-height: 1.35;
+    }
+    .lt-py {
+      font-family: var(--font-pinyin);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.28;
+    }
+    .lt-vi {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ink-body);
+      line-height: 1.38;
+    }
+    .lt-spk {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 2px;
+      background: rgba(53, 88, 118, 0.14);
+      color: #2b4c68;
+    }
+    .lt-spk.spk-b {
+      background: rgba(35, 110, 86, 0.14);
+      color: #1c624b;
+    }
+    .lt-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .lt-footer-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
     .roadmap-detail-card {
       gap: 20px;
     }
@@ -21563,6 +21851,7 @@
                     <h2 id="roadmap-detail-title" class="roadmap-detail-title">HSK 1 · 第 01 关</h2>
                     <span id="roadmap-detail-progress" class="roadmap-detail-progress">0/10 từ đã luyện</span>
                     <span id="roadmap-detail-seal" class="stage-cleared-seal stage-detail-seal hidden" aria-label="Đã thông quan">通关</span>
+                    <button type="button" id="btn-rm-detail-theory" class="rm-theory-btn hidden" title="Ngữ pháp & Hội thoại mẫu của bài"></button>
                   </div>
                 </div>
 
@@ -21709,7 +21998,7 @@
                 </div>
               </div>
 
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div id="starred-vocab-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <button type="button" id="btn-starred-falling-game" class="btn btn-secondary falling-cta-btn" title="Mini-game từ rơi bảo vệ linh vật (Từ ôn tập)">
                   <span class="bi-nowrap"><span class="zh-main">落字</span><span class="vi-sub">Game rơi chữ</span></span>
                 </button>
@@ -21726,7 +22015,20 @@
               </div>
             </div>
 
-            <div class="starred-hub-controls">
+            <div id="starred-subtabs" class="starred-subtabs" role="tablist" aria-label="Phân mục Ôn tập">
+              <button type="button" class="starred-subtab-btn active" data-star-tab="vocab" role="tab" aria-selected="true">
+                <span class="zh-main">词汇</span>
+                <span>Từ vựng</span>
+                <span id="starred-tab-vocab-cnt" class="starred-subtab-cnt">0</span>
+              </button>
+              <button type="button" class="starred-subtab-btn" data-star-tab="theory" role="tab" aria-selected="false">
+                <span class="zh-main">语法</span>
+                <span>Ngữ pháp</span>
+                <span id="starred-tab-theory-cnt" class="starred-subtab-cnt">0</span>
+              </button>
+            </div>
+
+            <div id="starred-vocab-controls" class="starred-hub-controls">
               <div id="starred-filter-group" class="starred-filter-group" role="tablist" aria-label="Bộ lọc từ sao">
                 <button type="button" class="starred-filter-btn active" data-star-filter="all" role="tab" aria-selected="true">Tất cả</button>
                 <button type="button" class="starred-filter-btn" data-star-filter="mistakes" role="tab" aria-selected="false">Sai nhiều</button>
@@ -21740,6 +22042,10 @@
                 </span>
                 <span>Tự gắn sao (sai ≥ 3)</span>
               </label>
+            </div>
+
+            <div id="starred-theory-controls" class="starred-hub-controls hidden">
+              <span style="font-size:0.8rem;color:#5a5d84;">Bấm <strong>★</strong> ở từng điểm ngữ pháp trong <strong>Lộ trình</strong> để lưu lại ôn tập tại đây.</span>
             </div>
           </div>
 
@@ -21755,6 +22061,7 @@
             </div>
           </div>
           <div id="starred-grid" class="starred-grid" aria-label="Danh sách từ đã gắn sao"></div>
+          <div id="starred-theory-grid" class="starred-theory-grid hidden" aria-label="Danh sách ngữ pháp và hội thoại đã gắn sao"></div>
         </section>
         <!-- ============================================================
              MODE 6 (HIDDEN · ADMIN ONLY): DEV MODE CONSOLE (MONOCHROME IT)
@@ -22604,6 +22911,28 @@
   <!-- ============================================================
        PROGRESS, DICTIONARY REFRESH & BACKUP/RESTORE MODAL
   ============================================================ -->
+  <div id="lesson-theory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lt-modal-title" aria-hidden="true">
+    <div class="modal-dialog lt-dialog">
+      <div class="modal-header">
+        <h2 id="lt-modal-title" class="modal-title bi-inline">
+          <span class="zh-main">语法与对话</span>
+          <span class="vi-sub">Ngữ pháp &amp; Hội thoại mẫu</span>
+        </h2>
+        <button type="button" id="btn-lt-close" class="modal-close-x" aria-label="Đóng">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="lt-modal-body" class="lt-scroll"></div>
+      <div class="lt-footer">
+        <span id="lt-footer-note" class="lt-footer-note">Đọc ngữ pháp &amp; nghe hội thoại xong bấm xác nhận để nhận thưởng.</span>
+        <button type="button" id="btn-lt-mark-done" class="btn btn-primary"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="progress-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="progress-modal-title" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -23471,6 +23800,9 @@
         accessUnlocked: 'ink_access_unlocked_v1',
         musicLibrary: 'moyun_music_library_v1',
         rmPracticeMode: 'moyun_rm_practice_mode_v1',
+        lessonTheoryDone: 'moyun_lesson_theory_done_v1',
+        roadmapMilestones: 'moyun_rm_milestones_v1',
+        starredTheory: 'moyun_starred_theory_v1',
         favSongs: 'moyun_fav_songs_v1',
         userProfile: 'moyun_user_profile_v2',
         valRanksCache: 'moyun_val_ranks_v1',
@@ -30476,6 +30808,558 @@
       // ============================================================
       // 3B. HSK 3.0 ROADMAP ENGINE (修习模式 · TOPIC GROUPS + 10 WORDS / STAGE + WRITE/TYPE)
       // ============================================================
+      const LessonTheory = (() => {
+        const DATA = {"1:1":{"g":[{"t":"Chào hỏi & Kính ngữ 你 / 您","p":"你好！ / 您好！","n":"Dùng 你 với bạn bè, người ngang hàng; dùng 您 với thầy cô, người lớn tuổi hoặc khách để thể hiện sự tôn trọng.","e":[["老师，您好！","Lǎoshī, nín hǎo!","Chào thầy/cô ạ!"],["你好，我叫大卫。","Nǐ hǎo, wǒ jiào Dàwèi.","Xin chào, tôi tên là David."]]},{"t":"Cảm ơn, Xin lỗi & Hỏi lại với 呢","p":"A，你呢？ / 谢谢 → 不客气 / 对不起 → 没关系","n":"Đặt 呢 ở cuối cụm danh từ/đại từ để hỏi ngược lại câu vừa nêu ('còn ... thì sao?').","e":[["我很好，你呢？","Wǒ hěn hǎo, nǐ ne?","Tôi rất khỏe, còn bạn thì sao?"],["对不起！— 没关系。","Duìbuqǐ! — Méi guānxi.","Xin lỗi! — Không sao đâu."]]}],"d":[["A","你好！","Nǐ hǎo!","Xin chào!"],["B","你好！你忙吗？","Nǐ hǎo! Nǐ máng ma?","Chào bạn! Bạn có bận không?"],["A","我不忙，你呢？","Wǒ bù máng, nǐ ne?","Tôi không bận, còn bạn?"],["B","我也不忙。谢谢你，再见！","Wǒ yě bù máng. Xièxie nǐ, zàijiàn!","Tôi cũng không bận. Cảm ơn bạn, tạm biệt!"]]},"1:2":{"g":[{"t":"Câu chữ 是 & Câu hỏi với 吗","p":"Chủ ngữ + 是 + Danh từ (+ 吗？)","n":"是 dùng để nối hai danh từ ('là'). Thêm 吗 vào cuối câu trần thuật để tạo câu hỏi Có/Không; phủ định dùng 不是.","e":[["我是大学生。","Wǒ shì dàxuéshēng.","Tôi là sinh viên đại học."],["你是中国人吗？","Nǐ shì Zhōngguórén ma?","Bạn là người Trung Quốc phải không?"]]},{"t":"Đại từ nghi vấn 什么 / 哪","p":"你叫什么名字？ / 你是哪国人？","n":"Từ để hỏi giữ nguyên vị trí của câu trả lời, không đảo lên đầu câu và không dùng kèm 吗.","e":[["请问你叫什么名字？","Qǐngwèn nǐ jiào shénme míngzi?","Xin hỏi bạn tên là gì?"],["你是哪国人？— 我是越南人。","Nǐ shì nǎ guó rén? — Wǒ shì Yuènánrén.","Bạn là người nước nào? — Tôi là người Việt Nam."]]}],"d":[["A","请问，你叫什么名字？","Qǐngwèn, nǐ jiào shénme míngzi?","Xin hỏi bạn tên là gì?"],["B","我叫明武。你呢？","Wǒ jiào Míngwǔ. Nǐ ne?","Tôi tên là Minh Vũ. Còn bạn?"],["A","我叫王兰。你是中国人吗？","Wǒ jiào Wáng Lán. Nǐ shì Zhōngguórén ma?","Tôi tên là Vương Lan. Bạn là người Trung Quốc à?"],["B","不是，我是越南大学生，我正在学汉语。","Bú shì, wǒ shì Yuènán dàxuéshēng, wǒ zhèngzài xué Hànyǔ.","Không phải, tôi là sinh viên Việt Nam, tôi đang học tiếng Trung."]]},"1:3":{"g":[{"t":"Trợ từ sở hữu 的","p":"Người/Vật sở hữu + 的 + Danh từ","n":"Biểu thị quan hệ sở hữu ('của'). Với người thân hoặc bạn bè gần gũi đôi khi có thể lược bỏ 的 (我朋友).","e":[["她是我的汉语老师。","Tā shì wǒ de Hànyǔ lǎoshī.","Cô ấy là giáo viên tiếng Trung của tôi."],["这是谁的书？","Zhè shì shéi de shū?","Đây là sách của ai?"]]},{"t":"Hỏi người bằng 谁 & Phân biệt 他 / 她","p":"他是谁？ / 她是……","n":"他 (anh ấy) và 她 (cô ấy) phát âm giống hệt nhau (tā), chỉ khác bộ thủ 亻 (nhân) và 女 (nữ) khi viết.","e":[["他是谁？— 他是我的同学。","Tā shì shéi? — Tā shì wǒ de tóngxué.","Anh ấy là ai? — Anh ấy là bạn học của tôi."],["很高兴认识你们！","Hěn gāoxìng rènshi nǐmen!","Rất vui được quen biết các bạn!"]]}],"d":[["A","她是谁？","Tā shì shéi?","Cô ấy là ai vậy?"],["B","她是我的汉语老师，李老师。","Tā shì wǒ de Hànyǔ lǎoshī, Lǐ lǎoshī.","Cô ấy là giáo viên tiếng Trung của tôi, cô Lý."],["A","那他呢？他也是老师吗？","Nà tā ne? Tā yě shì lǎoshī ma?","Thế còn anh ấy? Anh ấy cũng là giáo viên à?"],["B","不是，他是我的好朋友，我们都是学生。","Bú shì, tā shì wǒ de hǎo péngyou, wǒmen dōu shì xuésheng.","Không, anh ấy là bạn thân của tôi, chúng tôi đều là học sinh."]]},"1:4":{"g":[{"t":"Hỏi số lượng ít với 几 & Phân biệt 二 / 两","p":"几 + Lượng từ + Danh từ / 两 + Lượng từ","n":"几 dùng hỏi số nhỏ (<10) hoặc hỏi tuổi. Trước lượng từ (口, 个, 本) dùng 两 thay vì 二.","e":[["你家有几口人？— 我家有四口人。","Nǐ jiā yǒu jǐ kǒu rén? — Wǒ jiā yǒu sì kǒu rén.","Nhà bạn có mấy người? — Nhà tôi có 4 người."],["我有两个哥哥。","Wǒ yǒu liǎng gè gēge.","Tôi có hai người anh trai."]]},{"t":"Hỏi tuổi: 几岁 vs 多大","p":"Chủ ngữ + 几岁了？ / 多大了？","n":"Trẻ nhỏ dưới 10 tuổi hỏi 几岁; người lớn hoặc bạn bè cùng trang lứa hỏi 多大 cho tự nhiên.","e":[["小朋友，你今年几岁了？","Xiǎopéngyou, nǐ jīnnián jǐ suì le?","Bé ơi, năm nay cháu mấy tuổi rồi?"],["我今年二十一岁。","Wǒ jīnnián èrshíyī suì.","Năm nay tôi 21 tuổi."]]}],"d":[["A","你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Nhà bạn có mấy người?"],["B","我家有四口人：爸爸、妈妈、弟弟和我。","Wǒ jiā yǒu sì kǒu rén: bàba, māma, dìdi hé wǒ.","Nhà tôi có 4 người: bố, mẹ, em trai và tôi."],["A","你弟弟今年几岁了？","Nǐ dìdi jīnnián jǐ suì le?","Em trai bạn năm nay mấy tuổi rồi?"],["B","他十二岁了，是一名中学生。","Tā shí'èr suì le, shì yì míng zhōngxuéshēng.","Em ấy 12 tuổi rồi, là học sinh trung học."]]},"1:5":{"g":[{"t":"Động từ 有 và Phủ định 没有","p":"Chủ ngữ + 有 / 没有 + Danh từ","n":"Phủ định của 有 luôn dùng 没 (没有), tuyệt đối không nói 不有.","e":[["我有一只小猫。","Wǒ yǒu yì zhī xiǎo māo.","Tôi có một con mèo nhỏ."],["我没有姐姐，我有一个妹妹。","Wǒ méiyǒu jiějie, wǒ yǒu yí gè mèimei.","Tôi không có chị gái, tôi có một em gái."]]},{"t":"Lượng từ 个 và 只","p":"Số từ + 个 / 只 + Danh từ","n":"个 dùng phổ biến cho người và nhiều đồ vật; 只 dùng cho động vật nhỏ (猫, 狗).","e":[["我家有两只狗。","Wǒ jiā yǒu liǎng zhī gǒu.","Nhà tôi có hai con chó."],["妹妹很喜欢小猫。","Mèimei hěn xǐhuan xiǎo māo.","Em gái rất thích mèo con."]]}],"d":[["A","你有哥哥或者姐姐吗？","Nǐ yǒu gēge huòzhě jiějie ma?","Bạn có anh trai hay chị gái không?"],["B","没有，我只有一个妹妹，她是小学生。","Méiyǒu, wǒ zhǐ yǒu yí gè mèimei, tā shì xiǎoxuéshēng.","Không có, tôi chỉ có một em gái, bé là học sinh tiểu học."],["A","你们家有猫或者狗吗？","Nǐmen jiā yǒu māo huòzhě gǒu ma?","Nhà bạn có nuôi mèo hay chó không?"],["B","有！我们有一只小猫，它很喜欢和妹妹玩。","Yǒu! Wǒmen yǒu yì zhī xiǎo māo, tā hěn xǐhuan hé mèimei wán.","Có chứ! Nhà tôi có một con mèo nhỏ, nó rất thích chơi với em gái."]]},"1:6":{"g":[{"t":"Cặp động từ ly hợp 上课 / 下课 & 上学","p":"Thời gian + 上课 / 下课 / 上学","n":"上 mang nghĩa bắt đầu/lên (lớp, học), 下 mang nghĩa kết thúc/xuống (tan học).","e":[["我们早上八点上课。","Wǒmen zǎoshang bā diǎn shàngkè.","Chúng tôi vào học lúc 8 giờ sáng."],["十一点半下课。","Shíyī diǎn bàn xiàkè.","11 giờ rưỡi tan học."]]},{"t":"Hỏi cách làm / cách đọc với 怎么","p":"Chủ ngữ + 怎么 + Động từ？","n":"Đặt 怎么 ngay trước động từ để hỏi cách thức ('làm thế nào / đọc thế nào / viết thế nào').","e":[["老师，这个汉字怎么读？","Lǎoshī, zhège Hànzì zěnme dú?","Thầy ơi, chữ Hán này đọc thế nào ạ?"],["这个字怎么写？","Zhège zì zěnme xiě?","Chữ này viết như thế nào?"]]}],"d":[["A","你每天都在学校学习汉语吗？","Nǐ měitiān dōu zài xuéxiào xuéxí Hànyǔ ma?","Ngày nào bạn cũng học tiếng Trung ở trường à?"],["B","是啊，我早上八点上课，十一点下课。","Shì a, wǒ zǎoshang bā diǎn shàngkè, shíyī diǎn xiàkè.","Đúng rồi, sáng 8 giờ tôi vào học, 11 giờ tan học."],["A","请问，这个汉字怎么读？","Qǐngwèn, zhège Hànzì zěnme dú?","Cho hỏi chữ Hán này đọc thế nào?"],["B","这个字读 'shū'，读书的 '书'。","Zhège zì dú 'shū', dúshū de 'shū'.","Chữ này đọc là 'shū', chữ 'thư' trong 'đọc sách'."]]},"1:7":{"g":[{"t":"Trật tự thời gian từ Lớn → Nhỏ","p":"Năm (年) + Tháng (月) + Ngày (号/日) + Thứ (星期...)","n":"Tiếng Trung luôn xếp đơn vị thời gian lớn trước, nhỏ sau (ngược với tiếng Việt).","e":[["今天是2026年12月27日星期天。","Jīntiān shì 2026 nián 12 yuè 27 rì xīngqītiān.","Hôm nay là Chủ Nhật ngày 27 tháng 12 năm 2026."],["明天星期几？— 明天星期一。","Míngtiān xīngqī jǐ? — Míngtiān xīngqīyī.","Ngày mai thứ mấy? — Ngày mai thứ Hai."]]},{"t":"Hỏi ngày tháng: 几月几号 & 星期几","p":"今天几月几号？ / 今天星期几？","n":"Văn nói dùng 号, văn viết dùng 日. Chủ Nhật nói 星期天 (văn nói) hoặc 星期日 (trang trọng).","e":[["今天几月几号？— 五月十号。","Jīntiān jǐ yuè jǐ hào? — Wǔ yuè shí hào.","Hôm nay ngày mấy tháng mấy? — Ngày 10 tháng 5."],["星期天我不上课。","Xīngqītiān wǒ bú shàngkè.","Chủ Nhật tôi không có tiết học."]]}],"d":[["A","请问，今天几月几号？","Qǐngwèn, jīntiān jǐ yuè jǐ hào?","Xin hỏi hôm nay ngày mấy tháng mấy?"],["B","今天十二月二十七号，星期天。","Jīntiān shí'èr yuè èrshíqī hào, xīngqītiān.","Hôm nay 27 tháng 12, Chủ Nhật."],["A","明天上午你有汉语课吗？","Míngtiān shàngwǔ nǐ yǒu Hànyǔ kè ma?","Sáng mai bạn có tiết tiếng Trung không?"],["B","有，星期一上午九点我有课。","Yǒu, xīngqīyī shàngwǔ jiǔ diǎn wǒ yǒu kè.","Có, 9 giờ sáng thứ Hai tôi có tiết."]]},"1:8":{"g":[{"t":"Cách nói giờ giấc với 点, 分, 半","p":"Giờ + 点 + Phút + 分 / Giờ + 点半","n":"2 giờ nói 两点 (không nói 二点). Phút lẻ dưới 10 đọc thêm 零 (八点零五分).","e":[["现在几点了？— 现在七点半。","Xiànzài jǐ diǎn le? — Xiànzài qī diǎn bàn.","Bây giờ mấy giờ rồi? — 7 giờ rưỡi."],["我每天六点二十分起床。","Wǒ měitiān liù diǎn èrshí fēn qǐchuáng.","Mỗi ngày tôi dậy lúc 6 giờ 20."]]},{"t":"Vị trí trạng ngữ chỉ thời gian","p":"Chủ ngữ + Thời gian + Động từ (hoặc Thời gian + Chủ ngữ + Động từ)","n":"Thời gian luôn đứng TRƯỚC động từ, không đặt ở cuối câu như tiếng Việt.","e":[["我早上七点吃早饭。","Wǒ zǎoshang qī diǎn chī zǎofàn.","Tôi ăn sáng lúc 7 giờ sáng."],["你什么时候下班？— 下午五点。","Nǐ shénme shíhou xiàbān? — Xiàwǔ wǔ diǎn.","Khi nào bạn tan làm? — 5 giờ chiều."]]}],"d":[["A","你每天几点起床？","Nǐ měitiān jǐ diǎn qǐchuáng?","Mỗi ngày bạn dậy lúc mấy giờ?"],["B","我六点半起床，七点吃早饭。","Wǒ liù diǎn bàn qǐchuáng, qī diǎn chī zǎofàn.","Tôi dậy lúc 6 giờ rưỡi, 7 giờ ăn sáng."],["A","你几点去公司上班？","Nǐ jǐ diǎn qù gōngsī shàngbān?","Mấy giờ bạn đến công ty làm việc?"],["B","八点上班，下午五点半下班回家休息。","Bā diǎn shàngbān, xiàwǔ wǔ diǎn bàn xiàbān huíjiā xiūxi.","8 giờ vào làm, 5 giờ rưỡi chiều tan làm về nhà nghỉ ngơi."]]},"1:9":{"g":[{"t":"Động từ muốn 想 vs 要 khi gọi món","p":"Chủ ngữ + 想 + Động từ / 要 + Món ăn","n":"想 diễn tả mong muốn trong lòng ('muốn ăn...'); 要 mang sắc thái quyết định, gọi món trực tiếp ('cho tôi lấy...').","e":[["中午你想吃什么？— 我想吃面条儿。","Zhōngwǔ nǐ xiǎng chī shénme? — Wǒ xiǎng chī miàntiáor.","Trưa nay bạn muốn ăn gì? — Tôi muốn ăn mì."],["我要一碗米饭和一杯茶。","Wǒ yào yì wǎn mǐfàn hé yì bēi chá.","Cho tôi một bát cơm trắng và một cốc trà."]]},{"t":"Cấu trúc khen ngợi 很 / 真 + 好吃","p":"Món ăn + 很好吃 / 真好吃！","n":"Tính từ làm vị ngữ trong câu khẳng định thường đi kèm phó từ chỉ mức độ (很, 非常, 真) cho tự nhiên.","e":[["妈妈做的饺子很好吃。","Māma zuò de jiǎozi hěn hǎochī.","Sủi cảo mẹ làm rất ngon."],["这个苹果真好吃！","Zhège píngguǒ zhēn hǎochī!","Quả táo này ngon thật đấy!"]]}],"d":[["A","中午你想吃什么？","Zhōngwǔ nǐ xiǎng chī shénme?","Trưa nay bạn muốn ăn gì?"],["B","我想吃饺子，这里的饺子很好吃。","Wǒ xiǎng chī jiǎozi, zhèlǐ de jiǎozi hěn hǎochī.","Tôi muốn ăn sủi cảo, sủi cảo ở đây rất ngon."],["A","你想喝什么？茶还是牛奶？","Nǐ xiǎng hē shénme? Chá háishi niúnǎi?","Bạn muốn uống gì? Trà hay sữa?"],["B","我要一杯热茶，谢谢！","Wǒ yào yì bēi rè chá, xièxie!","Cho tôi một cốc trà nóng, cảm ơn!"]]},"1:10":{"g":[{"t":"Hỏi giá tiền với 多少钱","p":"Đồ vật + 多少钱？","n":"多少 dùng hỏi số lượng lớn hoặc giá tiền (có thể lược lượng từ). Đơn vị tiền văn nói dùng 块, văn viết dùng 元.","e":[["这件衣服多少钱？— 一百二十块。","Zhè jiàn yīfu duōshao qián? — Yìbǎi èrshí kuài.","Chiếc áo này bao nhiêu tiền? — 120 tệ."],["这些苹果怎么卖？","Zhèxiē píngguǒ zěnme mài?","Mấy quả táo này bán thế nào?"]]},{"t":"Đại từ chỉ thị 这个 / 那个 & 这些 / 那些","p":"这/那/哪 + 个 (số ít) | + 些 (số nhiều)","n":"个 chỉ 1 đơn vị, 些 chỉ nhiều đơn vị ('những cái này/kia/nào').","e":[["这个杯子很漂亮，我要这个。","Zhège bēizi hěn piàoliang, wǒ yào zhège.","Cái cốc này rất đẹp, tôi lấy cái này."],["那些东西太贵了，我不要。","Nàxiē dōngxi tài guì le, wǒ bú yào.","Mấy thứ kia đắt quá, tôi không lấy đâu."]]}],"d":[["A","请问，这件新衣服多少钱？","Qǐngwèn, zhè jiàn xīn yīfu duōshao qián?","Xin hỏi chiếc áo mới này bao nhiêu tiền?"],["B","这件两百块，很漂亮。","Zhè jiàn liǎngbǎi kuài, hěn piàoliang.","Chiếc này 200 tệ, rất đẹp."],["A","有点儿贵。那个呢？","Yǒudiǎnr guì. Nàge ne?","Hơi đắt nhỉ. Thế còn chiếc kia?"],["B","那个便宜，只要九十块。","Nàge piányi, zhǐ yào jiǔshí kuài.","Chiếc kia rẻ hơn, chỉ 90 tệ thôi."]]},"1:11":{"g":[{"t":"Động từ 在 chỉ vị trí & Phương vị từ","p":"Người/Vật + 在 + Địa điểm (+ 上/下/前/后/里/外)","n":"在 nghĩa là 'ở tại'. Khi chỉ vị trí cụ thể trên/dưới/trong/ngoài đồ vật, đặt phương vị từ sau danh từ.","e":[["手机在桌子上。","Shǒujī zài zhuōzi shang.","Điện thoại ở trên bàn."],["小猫在椅子下面。","Xiǎo māo zài yǐzi xiàmiàn.","Mèo con ở dưới ghế."]]},{"t":"Câu tồn tại với 有 (Ở đâu có cái gì)","p":"Địa điểm + 有 + Người/Vật","n":"Đưa địa điểm lên đầu câu để diễn tả sự tồn tại ở nơi đó.","e":[["房间里有一张桌子和两把椅子。","Fángjiān lǐ yǒu yì zhāng zhuōzi hé liǎng bǎ yǐzi.","Trong phòng có một cái bàn và hai cái ghế."],["超市旁边有书店吗？","Chāoshì pángbiān yǒu shūdiàn ma?","Cạnh siêu thị có hiệu sách không?"]]}],"d":[["A","请问，你住在哪里？","Qǐngwèn, nǐ zhù zài nǎlǐ?","Xin hỏi bạn sống ở đâu?"],["B","我住在学校旁边，这里有超市和书店。","Wǒ zhù zài xuéxiào pángbiān, zhèlǐ yǒu chāoshì hé shūdiàn.","Tôi sống cạnh trường, ở đây có siêu thị và hiệu sách."],["A","你的电脑在房间里吗？","Nǐ de diànnǎo zài fángjiān lǐ ma?","Máy tính của bạn ở trong phòng à?"],["B","对，就在桌子上，杯子旁边。","Duì, jiù zài zhuōzi shang, bēizi pángbiān.","Đúng rồi, ở ngay trên bàn, cạnh cái cốc."]]},"1:12":{"g":[{"t":"Bổ ngữ kết quả 看见 & 听见","p":"看 + 见 (nhìn thấy) / 听 + 见 (nghe thấy)","n":"看/听 chỉ hành động nhìn/nghe; thêm 见 nhấn mạnh kết quả đã nhìn thấy/nghe thấy. Phủ định dùng 没看见 / 没听见.","e":[["你看见我的手机了吗？","Nǐ kànjiàn wǒ de shǒujī le ma?","Bạn có nhìn thấy điện thoại của tôi không?"],["外边太吵，我没听见。","Wàibian tài chǎo, wǒ méi tīngjiàn.","Bên ngoài ồn quá, tôi không nghe thấy."]]},{"t":"Cấu trúc 给 ai làm gì","p":"Chủ ngữ + 给 + Người + Động từ","n":"给 vừa là động từ ('đưa cho'), vừa là giới từ ('cho ai') đứng trước động từ chính.","e":[["请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Làm ơn cho tôi một cốc nước."],["晚上我给你打电话。","Wǎnshang wǒ gěi nǐ dǎ diànhuà.","Buổi tối tôi gọi điện cho bạn."]]}],"d":[["A","你看见我的杯子了吗？","Nǐ kànjiàn wǒ de bēizi le ma?","Bạn có thấy cái cốc của tôi đâu không?"],["B","在那边桌子上，我去给你拿。","Zài nàbiān zhuōzi shang, wǒ qù gěi nǐ ná.","Ở trên bàn bên kia kìa, để tôi lấy cho bạn."],["A","谢谢！刚才你听见电话响了吗？","Xièxie! Gāngcái nǐ tīngjiàn diànhuà xiǎng le ma?","Cảm ơn! Vừa nãy bạn có nghe chuông điện thoại không?"],["B","听见了，是王老师找你说话。","Tīngjiàn le, shì Wáng lǎoshī zhǎo nǐ shuōhuà.","Nghe thấy rồi, thầy Vương tìm bạn nói chuyện đấy."]]},"1:13":{"g":[{"t":"Phân biệt 3 động từ năng nguyện 会 / 能 / 可以","p":"会 (biết kỹ năng) | 能 (có khả năng/điều kiện) | 可以 (được phép)","n":"会 là kỹ năng học được (nói tiếng Trung); 能 là khả năng/điều kiện; 可以 thường dùng khi xin phép lịch sự.","e":[["我会说一点儿汉语。","Wǒ huì shuō yìdiǎnr Hànyǔ.","Tôi biết nói một chút tiếng Trung."],["我可以坐这里吗？— 可以。","Wǒ kěyǐ zuò zhèlǐ ma? — Kěyǐ.","Tôi có thể ngồi đây không? — Được chứ."]]},{"t":"Hành động đang diễn ra 正在 & Trợ từ 了","p":"正在 + Động từ (+ 呢) / Động từ + 了","n":"正在 nhấn mạnh việc đang làm ngay lúc nói; 了 sau động từ hoặc cuối câu báo sự hoàn thành / thay đổi trạng thái.","e":[["我正在学习汉语呢。","Wǒ zhèngzài xuéxí Hànyǔ ne.","Tôi đang học tiếng Trung đây."],["我买了一些水果。","Wǒ mǎi le yìxiē shuǐguǒ.","Tôi đã mua một ít trái cây rồi."]]}],"d":[["A","喂，你现在正在做什么呢？","Wèi, nǐ xiànzài zhèngzài zuò shénme ne?","Alo, bây giờ bạn đang làm gì thế?"],["B","我正在看书。你明天能来学校吗？","Wǒ zhèngzài kànshū. Nǐ míngtiān néng lái xuéxiào ma?","Tôi đang đọc sách. Ngày mai bạn có thể đến trường không?"],["A","明天可以！我觉得有些汉字还不太会写。","Míngtiān kěyǐ! Wǒ juéde yǒuxiē Hànzì hái bú tài huì xiě.","Ngày mai được đấy! Tôi thấy có vài chữ Hán vẫn chưa viết thạo."],["B","没问题，明天我们一起练习。","Méi wèntí, míngtiān wǒmen yìqǐ liànxí.","Không vấn đề, mai chúng ta cùng luyện."]]},"1:14":{"g":[{"t":"Cấu trúc cảm thán 太……了","p":"太 + Tính từ + 了！","n":"Diễn tả mức độ cao ('quá... rồi!'), dùng cho cả khen ngợi (太好了) lẫn than phiền (太冷了).","e":[["今天天气太冷了！","Jīntiān tiānqì tài lěng le!","Hôm nay trời lạnh quá!"],["这首歌太好听了！","Zhè shǒu gē tài hǎotīng le!","Bài hát này hay quá đi!"]]},{"t":"Phân biệt 一点儿 và 有点儿","p":"Động/Tính từ + 一点儿 | 有点儿 + Tính từ","n":"一点儿 đứng SAU động/tính từ ('một chút'); 有点儿 đứng TRƯỚC tính từ, thường mang sắc thái hơi không hài lòng.","e":[["今天有点儿热。","Jīntiān yǒudiǎnr rè.","Hôm nay trời hơi nóng."],["请说慢一点儿。","Qǐng shuō màn yìdiǎnr.","Xin hãy nói chậm một chút."]]}],"d":[["A","今天天气怎么样？","Jīntiān tiānqì zěnmeyàng?","Thời tiết hôm nay thế nào?"],["B","今天有点儿冷，而且下雨了。","Jīntiān yǒudiǎnr lěng, érqiě xià yǔ le.","Hôm nay hơi lạnh, hơn nữa lại mưa rồi."],["A","那我们不去电影院了，在家看电视吧。","Nà wǒmen bú qù diànyǐngyuàn le, zài jiā kàn diànshì ba.","Thế mình không ra rạp nữa, ở nhà xem tivi đi."],["B","太好了！顺便听听新歌，真好玩儿。","Tài hǎo le! Shùnbiàn tīngting xīn gē, zhēn hǎowánr.","Tuyệt quá! Tiện thể nghe nhạc mới, vui thật đấy."]]},"1:15":{"g":[{"t":"Cách nói phương tiện đi lại","p":"坐 + Phương tiện + 去/来 + Địa điểm","n":"Phương tiện đặt TRƯỚC động từ 去/来 (ngược tiếng Việt 'đi ... bằng ...'). Tự lái ô tô dùng 开车.","e":[["我坐出租车去医院。","Wǒ zuò chūzūchē qù yīyuàn.","Tôi đi bệnh viện bằng taxi."],["明天我坐飞机去北京。","Míngtiān wǒ zuò fēijī qù Běijīng.","Ngày mai tôi bay đi Bắc Kinh."]]},{"t":"Khẩu ngữ miền Bắc 这儿 / 那儿 / 哪儿","p":"这儿 (= 这里) · 那儿 (= 那里) · 哪儿 (= 哪里)","n":"Thêm âm uốn lưỡi 儿 dùng cực phổ biến trong khẩu ngữ và bài nghe HSK 1, nghĩa tương đương 这里/那里/哪里.","e":[["请问，医院在哪儿？","Qǐngwèn, yīyuàn zài nǎr?","Xin hỏi bệnh viện ở đâu ạ?"],["你生病了吗？快坐这儿休息吧。","Nǐ shēngbìng le ma? Kuài zuò zhèr xiūxi ba.","Bạn bị ốm à? Mau ngồi đây nghỉ đi."]]}],"d":[["A","你怎么了？生病了吗？","Nǐ zěnme le? Shēngbìng le ma?","Bạn sao thế? Bị ốm à?"],["B","有点儿不舒服，我想去医院看病。","Yǒudiǎnr bù shūfu, wǒ xiǎng qù yīyuàn kànbìng.","Hơi không khỏe, tôi muốn đi bệnh viện khám."],["A","医院离这儿远吗？怎么去？","Yīyuàn lí zhèr yuǎn ma? Zěnme qù?","Bệnh viện cách đây xa không? Đi bằng gì?"],["B","有点儿远，我们坐出租车去吧。","Yǒudiǎnr yuǎn, wǒmen zuò chūzūchē qù ba.","Hơi xa, chúng ta đi taxi đi."]]},"2:1":{"g":[{"t":"Hỏi họ lịch sự 您贵姓 & Lượng từ 位","p":"请问您贵姓？ / 这位是……","n":"贵姓 chỉ dùng hỏi người khác, tự trả lời chỉ cần nói 我姓 + Họ. 位 là lượng từ lịch sự cho người.","e":[["请问您贵姓？— 免贵姓陈。","Qǐngwèn nín guìxìng? — Miǎnguì xìng Chén.","Xin hỏi ngài họ gì? — Tôi họ Trần."],["我来介绍一下，这位是王老师。","Wǒ lái jièshào yíxià, zhè wèi shì Wáng lǎoshī.","Để tôi giới thiệu, vị này là thầy Vương."]]},{"t":"Động từ hai tân ngữ 告诉 & Đại từ phản thân 自己","p":"告诉 + Ai + Việc gì / Chủ ngữ + 自己 + Động từ","n":"告诉 nhận trực tiếp cả người nghe lẫn nội dung phía sau. 自己 nhấn mạnh 'tự mình làm'.","e":[["请告诉我你的姓名和电话。","Qǐng gàosu wǒ nǐ de xìngmíng hé diànhuà.","Hãy cho tôi biết họ tên và số điện thoại của bạn."],["爷爷奶奶自己做饭。","Yéye nǎinai zìjǐ zuòfàn.","Ông bà nội tự nấu cơm."]]}],"d":[["A","您好！我来介绍一下，这位是我爷爷。","Nín hǎo! Wǒ lái jièshào yíxià, zhè wèi shì wǒ yéye.","Chào bạn! Để tôi giới thiệu, đây là ông nội tôi."],["B","爷爷您好！请问您贵姓？","Yéye nín hǎo! Qǐngwèn nín guìxìng?","Cháu chào ông ạ! Xin hỏi ông họ gì ạ?"],["A","我爷爷姓陈，明天是他的生日啊！","Wǒ yéye xìng Chén, míngtiān shì tā de shēngrì a!","Ông tôi họ Trần, ngày mai là sinh nhật ông đấy!"],["B","祝爷爷生日快乐，身体健康！","Zhù yéye shēngrì kuàilè, shēntǐ jiànkāng!","Cháu chúc ông sinh nhật vui vẻ, sức khỏe dồi dào!"]]},"2:2":{"g":[{"t":"Câu so sánh hơn với 比","p":"A + 比 + B + Tính từ (+ 一点儿 / 得多 / Số lượng)","n":"Không dùng 很/非常 trước tính từ trong câu 比. Nếu muốn nói 'hơn một chút' đặt 一点儿 ở cuối câu.","e":[["哥哥比我高一点儿。","Gēge bǐ wǒ gāo yìdiǎnr.","Anh trai cao hơn tôi một chút."],["今天比昨天冷得多。","Jīntiān bǐ zuótiān lěng de duō.","Hôm nay lạnh hơn hôm qua nhiều."]]},{"t":"So sánh nhất với 最 & Phó từ 不错","p":"最 + Tính từ / Động từ tâm lý","n":"最 đặt trước tính từ hoặc động từ như 喜欢, 爱. 不错 nghĩa là 'không tệ, khá tốt'.","e":[["我最喜欢白色的衣服。","Wǒ zuì xǐhuan báisè de yīfu.","Tôi thích quần áo màu trắng nhất."],["这条黑色的裤子不错。","Zhè tiáo hēisè de kùzi búcuò.","Chiếc quần màu đen này khá ổn đấy."]]}],"d":[["A","你觉得这条黑色的裤子怎么样？","Nǐ juéde zhè tiáo hēisè de kùzi zěnmeyàng?","Bạn thấy chiếc quần màu đen này thế nào?"],["B","很不错，比那条白色的好看。","Hěn búcuò, bǐ nà tiáo báisè de hǎokàn.","Khá đẹp đấy, đẹp hơn chiếc màu trắng kia."],["A","你最喜欢什么颜色？","Nǐ zuì xǐhuan shénme yánsè?","Bạn thích màu gì nhất?"],["B","我最喜欢绿色，看起来很舒服。","Wǒ zuì xǐhuan lǜsè, kàn qǐlái hěn shūfu.","Tôi thích màu xanh lá nhất, nhìn rất dễ chịu."]]},"2:3":{"g":[{"t":"Bổ ngữ trạng thái với 得","p":"Động từ + 得 + 很/非常/真 + Tính từ","n":"Dùng để đánh giá mức độ/kết quả của hành động. Nếu động từ có tân ngữ thì lặp lại động từ (说汉语说得很好).","e":[["他说汉语说得很快。","Tā shuō Hànyǔ shuō de hěn kuài.","Anh ấy nói tiếng Trung rất nhanh."],["这个字你写得真好看！","Zhège zì nǐ xiě de zhēn hǎokàn!","Chữ này bạn viết đẹp thật!"]]},{"t":"Bổ ngữ kết quả 完 / 懂 / 错","p":"Động từ + 完 (xong) / 懂 (hiểu) / 错 (sai)","n":"Gắn trực tiếp sau động từ để báo hành động đã hoàn thành, hiểu hay bị nhầm. Phủ định dùng 没 + Động từ + Kết quả.","e":[["今天的生词我记完了。","Jīntiān de shēngcí wǒ jì wán le.","Từ mới hôm nay tôi nhớ xong rồi."],["老师讲的题你听懂了吗？","Lǎoshī jiǎng de tí nǐ tīng dǒng le ma?","Bài thầy giảng bạn nghe hiểu chưa?"]]}],"d":[["A","下周的考试你准备好了吗？","Xià zhōu de kǎoshì nǐ zhǔnbèi hǎo le ma?","Kỳ thi tuần sau bạn chuẩn bị xong chưa?"],["B","差不多了，不过有些词我总是忘。","Chàbuduō le, búguò yǒuxiē cí wǒ zǒngshì wàng.","Gần xong rồi, nhưng có vài từ tôi cứ hay quên."],["A","这道题你听懂了吗？","Zhè dào tí nǐ tīng dǒng le ma?","Câu này bạn nghe hiểu chưa?"],["B","听懂了！王老师教得非常清楚。","Tīng dǒng le! Wáng lǎoshī jiāo de fēicháng qīngchu.","Hiểu rồi! Thầy Vương dạy rất rõ ràng."]]},"2:4":{"g":[{"t":"Câu hỏi lựa chọn với 还是","p":"A + 还是 + B？","n":"Dùng trong câu hỏi để đối phương chọn 1 trong 2 phương án (không thêm 吗 ở cuối câu).","e":[["你喝红茶还是绿茶？","Nǐ hē hóngchá háishi lǜchá?","Bạn uống hồng trà hay trà xanh?"],["我们去饭馆吃还是在家做？","Wǒmen qù fànguǎn chī háishi zài jiā zuò?","Mình ra quán ăn hay nấu ở nhà?"]]},{"t":"Giới từ 跟 & Phó từ 一起 / 每","p":"A + 跟 + B + 一起 + Động từ / 每 + Lượng từ + 都...","n":"跟...一起 nghĩa là 'cùng với ai làm gì'. 每 thường đi cặp với 都 ở phía sau.","e":[["周末我跟朋友一起去商场。","Zhōumò wǒ gēn péngyou yìqǐ qù shāngchǎng.","Cuối tuần tôi đi trung tâm thương mại cùng bạn."],["我每天早上都自己泡咖啡。","Wǒ měitiān zǎoshang dōu zìjǐ pào kāfēi.","Mỗi sáng tôi đều tự pha cà phê."]]}],"d":[["A","这家饭馆的鱼很好吃，我们点一条吧。","Zhè jiā fànguǎn de yú hěn hǎochī, wǒmen diǎn yì tiáo ba.","Cá quán này ngon lắm, mình gọi một con nhé."],["B","好啊！你想喝咖啡还是奶茶？","Hǎo a! Nǐ xiǎng hē kāfēi háishi nǎichá?","Được thôi! Bạn muốn uống cà phê hay trà sữa?"],["A","我要一杯绿茶。请问洗手间在哪儿？","Wǒ yào yì bēi lǜchá. Qǐngwèn xǐshǒujiān zài nǎr?","Tôi lấy một cốc trà xanh. Xin hỏi nhà vệ sinh ở đâu ạ?"],["B","在那边右边，你先去洗手吧。","Zài nàbiān yòubian, nǐ xiān qù xǐshǒu ba.","Ở bên phải đằng kia, bạn ra rửa tay trước đi."]]},"2:5":{"g":[{"t":"Chỉ khoảng cách với 离 & Hướng với 往","p":"A + 离 + B + 很近/很远 / 往 + Hướng + Động từ","n":"离 đo khoảng cách giữa 2 địa điểm; 往 đặt trước hướng (左, 右, 前) để chỉ đường.","e":[["我家离学校很近。","Wǒ jiā lí xuéxiào hěn jìn.","Nhà tôi rất gần trường học."],["一直往前走，然后往左转。","Yìzhí wǎng qián zǒu, ránhòu wǎng zuǒ zhuǎn.","Cứ đi thẳng rồi rẽ trái."]]},{"t":"Bổ ngữ xu hướng 出来 / 出去 / 进来 / 进去","p":"Động từ + 出/进 + 来 (về phía người nói) / 去 (rời xa)","n":"来 luôn hướng về phía người đang nói, 去 hướng ra xa người đang nói.","e":[["外面冷，请进来坐吧。","Wàimiàn lěng, qǐng jìnlái zuò ba.","Ngoài trời lạnh, mời vào trong ngồi đi."],["我在门口等你，快出来吧！","Wǒ zài ménkǒu děng nǐ, kuài chūlái ba!","Tôi đợi bạn ở cổng, mau ra đây đi!"]]}],"d":[["A","请问，书店离这里远吗？","Qǐngwèn, shūdiàn lí zhèlǐ yuǎn ma?","Xin hỏi hiệu sách cách đây có xa không?"],["B","不远，从门口出去，往右边走五分钟。","Bù yuǎn, cóng ménkǒu chūqù, wǎng yòubian zǒu wǔ fēnzhōng.","Không xa, ra khỏi cổng rồi đi về bên phải 5 phút."],["A","书店在几楼？","Shūdiàn zài jǐ lóu?","Hiệu sách ở tầng mấy vậy?"],["B","在一楼里面，门开着呢，很容易找到。","Zài yī lóu lǐmiàn, mén kāi zhe ne, hěn róngyì zhǎodào.","Ở trong tầng 1, cửa đang mở đấy, rất dễ tìm."]]},"2:6":{"g":[{"t":"Phương tiện công cộng & Vé (车 / 站 / 票)","p":"坐公交车 / 坐地铁 / 打车 / 买机票","n":"Đi phương tiện công cộng dùng 坐, gọi taxi dùng 打车; kết hợp với 站 (trạm/ga) và 票 (vé).","e":[["坐地铁去机场最快。","Zuò dìtiě qù jīchǎng zuì kuài.","Đi tàu điện ngầm ra sân bay là nhanh nhất."],["我已经买好去北京的机票了。","Wǒ yǐjīng mǎi hǎo qù Běijīng de jīpiào le.","Tôi đã mua xong vé máy bay đi Bắc Kinh rồi."]]},{"t":"Xu hướng di chuyển 回来 / 回去 & 过来 / 过去","p":"回来 (về đây) / 回去 (về kia) · 过来 (lại đây) / 过去 (sang kia)","n":"Dùng 来 khi điểm đích là nơi người nói đang đứng, dùng 去 khi đi sang chỗ khác.","e":[["你什么时候回来？","Nǐ shénme shíhou huílái?","Khi nào bạn quay về đây?"],["地铁站在马路对面，我们走过去吧。","Dìtiězhàn zài mǎlù duìmiàn, wǒmen zǒu guòqù ba.","Ga tàu điện ở bên kia đường, mình đi bộ sang nhé."]]}],"d":[["A","下个月你打算去外国旅游吗？","Xià gè yuè nǐ dǎsuàn qù wàiguó lǚyóu ma?","Tháng sau bạn định đi du lịch nước ngoài à?"],["B","对，我已经订好机票和酒店了。","Duì, wǒ yǐjīng dìng hǎo jīpiào hé jiǔdiàn le.","Đúng rồi, tôi đã đặt xong vé máy bay và khách sạn."],["A","你坐地铁去机场还是打车去？","Nǐ zuò dìtiě qù jīchǎng háishi dǎchē qù?","Bạn đi tàu điện ra sân bay hay bắt taxi?"],["B","行李不多，我坐地铁过去，很快！","Xíngli bù duō, wǒ zuò dìtiě guòqù, hěn kuài!","Hành lý không nhiều, tôi đi tàu điện sang đó, nhanh lắm!"]]},"2:7":{"g":[{"t":"Bổ ngữ xu hướng 上来 / 上去 / 下来 / 下去","p":"Động từ + 上/下 + 来/去","n":"上/下 chỉ chiều lên xuống; 来/去 chỉ hướng tiến lại gần hay ra xa người nói.","e":[["我在三楼，你上来吧。","Wǒ zài sān lóu, nǐ shànglái ba.","Tôi ở tầng 3, bạn lên đây đi."],["我们在楼下等你，快下来！","Wǒmen zài lóuxià děng nǐ, kuài xiàlái!","Bọn tôi đợi bạn dưới lầu, mau xuống đi!"]]},{"t":"Bổ ngữ 起来 & Khoảng thời gian ngắn 一会儿","p":"Động/Tính từ + 起来 / Động từ + 一会儿","n":"起来 chỉ hành động hướng lên hoặc bắt đầu một trạng thái (热起来了). 一会儿 nghĩa là 'một lát'.","e":[["请等我一会儿，我马上下来。","Qǐng děng wǒ yíhuìr, wǒ mǎshàng xiàlái.","Đợi tôi một lát, tôi xuống ngay."],["天气暖和起来了。","Tiānqì nuǎnhuo qǐlái le.","Thời tiết bắt đầu ấm lên rồi."]]}],"d":[["A","喂，你出门了吗？","Wèi, nǐ chūmén le ma?","Alo, bạn ra khỏi nhà chưa?"],["B","刚出门，请等我一会儿，我马上跑下来。","Gāng chūmén, qǐng děng wǒ yíhuìr, wǒ mǎshàng pǎo xiàlái.","Vừa ra cửa rồi, đợi tôi một lát, tôi chạy xuống ngay."],["A","别跑那么快，慢慢走。","Bié pǎo nàme kuài, mànmàn zǒu.","Đừng chạy nhanh thế, cứ đi từ từ thôi."],["B","好，我拿了礼物送给你！","Hǎo, wǒ ná le lǐwù sòng gěi nǐ!","Ừ, tôi có mang quà tặng bạn nữa!"]]},"2:8":{"g":[{"t":"Động từ thể thao 打 vs 踢","p":"打 + Bóng dùng tay (篮球) | 踢 + Bóng dùng chân (足球)","n":"Nhớ nhanh theo bộ thủ: 打 có bộ 扌 (tay), 踢 có bộ ⻊ (chân).","e":[["下午我们去打篮球吧。","Xiàwǔ wǒmen qù dǎ lánqiú ba.","Chiều nay mình đi chơi bóng rổ nhé."],["男孩子很喜欢踢足球。","Nánháizi hěn xǐhuan tī zúqiú.","Con trai rất thích đá bóng."]]},{"t":"Nhận xét thú vị: 有意思 / 没意思","p":"Việc gì + 很有意思 / 没意思","n":"意思 là 'ý nghĩa'; 有意思 là 'thú vị/hay', 没意思 là 'nhàm chán'.","e":[["学习汉字非常有意思。","Xuéxí Hànzì fēicháng yǒu yìsi.","Học chữ Hán vô cùng thú vị."],["一个人在家上网没意思。","Yí gè rén zài jiā shàngwǎng méi yìsi.","Ở nhà một mình lướt mạng chán lắm."]]}],"d":[["A","你平时有什么爱好？","Nǐ píngshí yǒu shénme àihào?","Ngày thường bạn có sở thích gì?"],["B","我喜欢运动，每天早上跑步，周末去游泳。","Wǒ xǐhuan yùndòng, měitiān zǎoshang pǎobù, zhōumò qù yóuyǒng.","Tôi thích thể thao, sáng nào cũng chạy bộ, cuối tuần đi bơi."],["A","你会打篮球或者踢足球吗？","Nǐ huì dǎ lánqiú huòzhě tī zúqiú ma?","Bạn có biết chơi bóng rổ hay đá bóng không?"],["B","会打篮球！我觉得和朋友一起打球很有意思。","Huì dǎ lánqiú! Wǒ juéde hé péngyou yìqǐ dǎqiú hěn yǒu yìsi.","Biết bóng rổ! Tôi thấy chơi bóng cùng bạn bè rất thú vị."]]},"2:9":{"g":[{"t":"Câu cầu khiến khuyên ngăn với 别 & Câu kiêm ngữ 让","p":"别 + Động từ (+ 了) / A + 让 + B + Động từ","n":"别 nghĩa là 'đừng'. 让 nghĩa là 'bảo / để cho ai làm gì'.","e":[["你太累了，别工作了，快休息吧。","Nǐ tài lèi le, bié gōngzuò le, kuài xiūxi ba.","Bạn mệt quá rồi, đừng làm việc nữa, nghỉ đi."],["医生让我按时吃药。","Yīshēng ràng wǒ ànshí chīyào.","Bác sĩ bảo tôi uống thuốc đúng giờ."]]},{"t":"Động từ ly hợp 帮忙 & Ước đoán 可能","p":"帮 + Ai + 忙 / Chủ ngữ + 可能 + Động từ","n":"帮忙 là động từ ly hợp, khi thêm đối tượng phải tách ra: 帮我一个忙 (không nói 帮忙我).","e":[["不好意思，你能帮我一个忙吗？","Bù hǎoyìsi, nǐ néng bāng wǒ yí gè máng ma?","Ngại quá, bạn giúp tôi một việc được không?"],["今天天很阴，可能会下雨。","Jīntiān tiān hěn yīn, kěnéng huì xià yǔ.","Hôm nay trời âm u lắm, có lẽ sẽ mưa."]]}],"d":[["A","你怎么看起来这么累？身体不舒服吗？","Nǐ zěnme kàn qǐlái zhème lèi? Shēntǐ bù shūfu ma?","Sao trông bạn mệt thế? Trong người không khỏe à?"],["B","嗯，今天有点儿头疼。","Ng, jīntiān yǒudiǎnr tóuténg.","Ừ, hôm nay hơi đau đầu."],["A","别太累了，我去药店帮你买点儿药吧。","Bié tài lèi le, wǒ qù yàodiàn bāng nǐ mǎi diǎnr yào ba.","Đừng gắng quá, để tôi ra hiệu thuốc mua ít thuốc cho bạn."],["B","真不好意思，谢谢你来帮忙！","Zhēn bù hǎoyìsi, xièxie nǐ lái bāngmáng!","Ngại quá đi, cảm ơn bạn đã giúp!"]]},"2:10":{"g":[{"t":"Trợ từ động thái 过 (đã từng) & 着 (đang duy trì)","p":"Động từ + 过 (phủ định: 没...过) | Động từ + 着","n":"过 chỉ trải nghiệm trong quá khứ (từng đi/từng ăn). 着 chỉ trạng thái đang tiếp diễn (mặc áo, mở cửa).","e":[["我去过中国两次。","Wǒ qù guo Zhōngguó liǎng cì.","Tôi đã từng đi Trung Quốc hai lần."],["门开着呢，请进吧。","Mén kāi zhe ne, qǐng jìn ba.","Cửa đang mở đấy, mời vào."]]},{"t":"Cặp liên từ 因为…所以… & 虽然…但是…","p":"因为 + Nguyên nhân，所以 + Kết quả / 虽然 + A，但是 + B","n":"Khác tiếng Việt, tiếng Trung thường dùng đủ cả hai vế 因为...所以... và 虽然...但是... trong cùng một câu.","e":[["因为下雨，所以我没去跑步。","Yīnwèi xià yǔ, suǒyǐ wǒ méi qù pǎobù.","Vì trời mưa nên tôi không đi chạy bộ."],["虽然汉字有点儿难，但是很有意思。","Suīrán Hànzì yǒudiǎnr nán, dànshì hěn yǒu yìsi.","Tuy chữ Hán hơi khó nhưng rất thú vị."]]}],"d":[["A","你去过北京吗？","Nǐ qù guo Běijīng ma?","Bạn đã từng đến Bắc Kinh chưa?"],["B","去过一次，从小我就很喜欢中国文化。","Qù guo yí cì, cóngxiǎo wǒ jiù hěn xǐhuan Zhōngguó wénhuà.","Đi một lần rồi, từ nhỏ tôi đã rất thích văn hóa Trung Quốc."],["A","你为什么学汉语？","Nǐ wèi shénme xué Hànyǔ?","Tại sao bạn học tiếng Trung?"],["B","因为我想去中国留学，虽然有点儿难，但是我会坚持。","Yīnwèi wǒ xiǎng qù Zhōngguó liúxué, suīrán yǒudiǎnr nán, dànshì wǒ huì jiānchí.","Vì tôi muốn sang Trung Quốc du học, tuy hơi khó nhưng tôi sẽ kiên trì."]]},"3:1":{"g":[{"t":"Miêu tả ngoại hình với 又…又… & Lặp tính từ","p":"Chủ ngữ + 又 + A + 又 + B / Tính từ lặp (胖胖的)","n":"又...又... nối 2 đặc điểm cùng tồn tại. Lặp tính từ + 的 mang sắc thái dễ thương, nhẹ nhàng.","e":[["姐姐的头发又长又黑。","Jiějie de tóufa yòu cháng yòu hēi.","Tóc chị gái vừa dài vừa đen."],["这只小猫胖胖的，很可爱。","Zhè zhī xiǎo māo pàngpàng de, hěn kě'ài.","Con mèo này mũm mĩm, rất dễ thương."]]},{"t":"Cách nói chiều cao & độ tuổi","p":"身高 + X 米 Y / 年轻 ↔ 老","n":"1m80 nói 一米八 (lược số 0 cuối); 1m75 nói 一米七五.","e":[["那个男生身高一米八。","Nàge nánshēng shēngāo yì mǐ bā.","Bạn nam kia cao 1 mét 8."],["阿姨虽然五十岁了，但看起来很年轻。","Āyí suīrán wǔshí suì le, dàn kàn qǐlái hěn niánqīng.","Cô ấy tuy 50 tuổi rồi nhưng trông rất trẻ."]]}],"d":[["A","照片里那个高个子男生是谁？","Zhàopiàn lǐ nàge gāo gèzi nánshēng shì shéi?","Bạn nam cao cao trong ảnh là ai thế?"],["B","那是我哥哥，他身高一米八，明年要结婚了。","Nà shì wǒ gēge, tā shēngāo yì mǐ bā, míngnián yào jiéhūn le.","Đó là anh trai tôi, anh ấy cao 1m8, sang năm sắp cưới rồi."],["A","旁边那个长头发女生是他爱人吗？","Pángbiān nàge cháng tóufa nǚshēng shì tā àiren ma?","Bạn nữ tóc dài bên cạnh là vợ sắp cưới của anh ấy à?"],["B","对，他们很般配，叔叔阿姨都很满意。","Duì, tāmen hěn bānpèi, shūshu āyí dōu hěn mǎnyì.","Đúng rồi, họ rất xứng đôi, chú dì đều rất ưng ý."]]},"3:2":{"g":[{"t":"Cấu trúc 对 + Ai/Việc + Tính từ","p":"A + 对 + B + 满意 / 热情 / 关心","n":"Giới từ 对 dẫn ra đối tượng chịu tác động của thái độ hoặc cảm xúc.","e":[["老师对我们的成绩很满意。","Lǎoshī duì wǒmen de chéngjì hěn mǎnyì.","Thầy giáo rất hài lòng với thành tích của chúng tôi."],["这里的人对游客非常热情。","Zhèlǐ de rén duì yóukè fēicháng rèqíng.","Người ở đây rất nhiệt tình với du khách."]]},{"t":"Cặp cảm xúc đối lập 担心 / 放心 & 开心 / 难过","p":"别担心 / 你放心吧 / 别生气了","n":"Thường đi kèm 别 để an ủi hoặc động viên cực tự nhiên trong giao tiếp hằng ngày.","e":[["别担心，我会照顾好自己的。","Bié dānxīn, wǒ huì zhàogù hǎo zìjǐ de.","Đừng lo, tôi sẽ tự chăm sóc tốt cho mình."],["听到你考好了，我心里很开心。","Tīngdào nǐ kǎo hǎo le, wǒ xīnlǐ hěn kāixīn.","Nghe tin bạn thi tốt, trong lòng tôi rất vui."]]}],"d":[["A","你怎么看起来有点儿难过？","Nǐ zěnme kàn qǐlái yǒudiǎnr nánguò?","Sao trông bạn có vẻ hơi buồn thế?"],["B","我有点儿担心明天的汉语考试。","Wǒ yǒudiǎnr dānxīn míngtiān de Hànyǔ kǎoshì.","Tôi hơi lo cho kỳ thi tiếng Trung ngày mai."],["A","你平时学习那么认真努力，放心吧！","Nǐ píngshí xuéxí nàme rènzhēn nǔlì, fàngxīn ba!","Ngày thường bạn học chăm chỉ nghiêm túc thế cơ mà, yên tâm đi!"],["B","谢谢你这么关心我，我愿意再努力复习一遍。","Xièxie nǐ zhème guānxīn wǒ, wǒ yuànyì zài nǔlì fùxí yí biàn.","Cảm ơn bạn quan tâm, tôi sẽ cố ôn thêm một lượt nữa."]]},"3:3":{"g":[{"t":"Câu chữ 把 đơn giản với 放 / 打扫","p":"Chủ ngữ + 把 + Đồ vật + Động từ + Kết quả/Vị trí","n":"Dùng khi muốn nhấn mạnh tác động làm thay đổi vị trí hoặc trạng thái của một đồ vật xác định.","e":[["请把脏衣服放进洗衣机里。","Qǐng bǎ zāng yīfu fàng jìn xǐyījī lǐ.","Hãy bỏ quần áo bẩn vào trong máy giặt."],["我把屋子打扫干净了。","Wǒ bǎ wūzi dǎsǎo gānjìng le.","Tôi đã dọn căn phòng sạch sẽ rồi."]]},{"t":"Nói số tầng & di chuyển trong tòa nhà","p":"住在 + Số + 层 / 坐电梯 ↔ 走楼梯","n":"层 và 楼 đều chỉ tầng nhà (五层 / 五楼); đi thang máy dùng 坐电梯, leo thang bộ dùng 走楼梯/爬楼梯.","e":[["我家住在十层，每天坐电梯。","Wǒ jiā zhù zài shí céng, měitiān zuò diàntī.","Nhà tôi ở tầng 10, ngày nào cũng đi thang máy."],["出门别忘了关灯和空调。","Chūmén bié wàng le guān dēng hé kōngtiáo.","Ra khỏi nhà đừng quên tắt đèn và điều hòa."]]}],"d":[["A","听说你上周末搬家了，新房子怎么样？","Tīngshuō nǐ shàng zhōumò bānjiā le, xīn fángzi zěnmeyàng?","Nghe nói cuối tuần trước bạn chuyển nhà, nhà mới thế nào?"],["B","小区很安静，冰箱、空调和洗衣机都有。","Xiǎoqū hěn ānjìng, bīngxiāng, kōngtiáo hé xǐyījī dōu yǒu.","Khu chung cư rất yên tĩnh, tủ lạnh, điều hòa, máy giặt đều đủ cả."],["A","你住在几层？有电梯吗？","Nǐ zhù zài jǐ céng? Yǒu diàntī ma?","Bạn ở tầng mấy? Có thang máy không?"],["B","在六层，有电梯。明天来我家坐沙发喝茶吧！","Zài liù céng, yǒu diàntī. Míngtiān lái wǒ jiā zuò shāfā hēchá ba!","Ở tầng 6, có thang máy. Mai sang nhà tôi ngồi sofa uống trà nhé!"]]},"3:4":{"g":[{"t":"Nói cấp học, khối lớp & học kỳ","p":"上初中 / 大学三年级 / 新学期","n":"Ghép tên bậc học + 年级 để chỉ năm học (大学二年级 = sinh viên năm 2).","e":[["我是大学三年级学生。","Wǒ shì dàxué sān niánjí xuésheng.","Tôi là sinh viên năm ba đại học."],["新学期我打算多去图书馆。","Xīn xuéqī wǒ dǎsuàn duō qù túshūguǎn.","Học kỳ mới tôi định đi thư viện nhiều hơn."]]},{"t":"Cụm động từ học tập trên lớp","p":"记笔记 / 查词典 / 写作业 / 翻到第 X 页","n":"Nắm cụm cố định để nói trôi chảy tình huống trong lớp học.","e":[["请大家打开课本第十五页。","Qǐng dàjiā dǎkāi kèběn dì shíwǔ yè.","Mời cả lớp mở sách giáo khoa trang 15."],["不懂的词可以查手机词典。","Bù dǒng de cí kěyǐ chá shǒujī cídiǎn.","Từ không hiểu có thể tra từ điển điện thoại."]]}],"d":[["A","放学后你去哪儿？","Fàngxué hòu nǐ qù nǎr?","Tan học xong bạn đi đâu?"],["B","我去图书馆写作业，顺便复习今天的课文。","Wǒ qù túshūguǎn xiě zuòyè, shùnbiàn fùxí jīntiān de kèwén.","Tôi ra thư viện làm bài tập, tiện ôn bài khóa hôm nay."],["A","你借我看看你的笔记行吗？","Nǐ jiè wǒ kànkan nǐ de bǐjì xíng ma?","Cho tôi mượn xem vở ghi của bạn được không?"],["B","没问题，都在这个笔记本里，还有几页电子书资料。","Méi wèntí, dōu zài zhège bǐjìběn lǐ, hái yǒu jǐ yè diànzǐshū zīliào.","Không vấn đề, đều trong quyển sổ này, còn mấy trang tài liệu e-book nữa."]]},"3:5":{"g":[{"t":"Lượng từ động lượng 遍 vs 次","p":"读一遍 / 检查两遍","n":"次 chỉ số lần nói chung; 遍 nhấn mạnh làm trọn vẹn từ đầu đến cuối (đọc hết 1 lượt, xem hết 1 lượt).","e":[["这篇对话请大家再读一遍。","Zhè piān duìhuà qǐng dàjiā zài dú yí biàn.","Đoạn hội thoại này mời mọi người đọc lại một lượt."],["交作业前再检查一遍。","Jiāo zuòyè qián zài jiǎnchá yí biàn.","Trước khi nộp bài kiểm tra lại một lượt."]]},{"t":"Động từ 坚持 + V & 提高 + Danh từ","p":"坚持每天练习 / 提高汉语水平","n":"坚持 đi trực tiếp với cụm động từ thể hiện sự bền bỉ; 提高 thường đi với 水平 (trình độ) hoặc 成绩 (thành tích).","e":[["只要坚持练习，水平一定会提高。","Zhǐyào jiānchí liànxí, shuǐpíng yídìng huì tígāo.","Chỉ cần kiên trì luyện tập, trình độ nhất định sẽ tăng."],["这个常用句子很简单。","Zhège chángyòng jùzi hěn jiǎndān.","Câu thông dụng này rất đơn giản."]]}],"d":[["A","你的汉语水平提高得真快，有什么秘诀？","Nǐ de Hànyǔ shuǐpíng tígāo de zhēn kuài, yǒu shénme mìjué?","Trình độ tiếng Trung của bạn tiến bộ nhanh thật, có bí quyết gì thế?"],["B","其实很简单，就是坚持每天复习和练习。","Qíshí hěn jiǎndān, jiùshì jiānchí měitiān fùxí hé liànxí.","Thật ra đơn giản lắm, chỉ là kiên trì ôn và luyện mỗi ngày."],["A","你觉得写汉字容易吗？","Nǐ juéde xiě Hànzì róngyì ma?","Bạn thấy viết chữ Hán có dễ không?"],["B","开始有点儿难，多写几遍就明白规律、不容易忘记了。","Kāishǐ yǒudiǎnr nán, duō xiě jǐ biàn jiù míngbai guīlǜ, bù róngyì wàngjì le.","Mới đầu hơi khó, viết nhiều lượt sẽ hiểu quy luật và khó quên hơn."]]},"3:6":{"g":[{"t":"Lặp động từ 尝尝 (thử một chút)","p":"Động từ lặp AA / A一A (尝尝 / 尝一尝)","n":"Lặp động từ làm giọng điệu nhẹ nhàng, thân mật, mang nghĩa 'thử xem chút'.","e":[["你尝尝这个菜，非常新鲜！","Nǐ chángchang zhège cài, fēicháng xīnxiān!","Bạn nếm thử món này đi, rất tươi ngon!"],["这个西瓜又甜又凉快，你也尝一尝。","Zhège xīguā yòu tián yòu liángkuai, nǐ yě cháng yi cháng.","Dưa hấu này vừa ngọt vừa mát, bạn cũng thử đi."]]},{"t":"Từ vựng bàn ăn & Ứng xử mời khách","p":"今天我请客 / 去朋友家做客 / 一碗… / 一瓶…","n":"请客 là mình bao/trả tiền; 做客 là đến nhà người khác làm khách.","e":[["今天我请客，大家别客气！","Jīntiān wǒ qǐngkè, dàjiā bié kèqi!","Hôm nay tôi mời, mọi người đừng khách sáo!"],["我不喝酒，给我一瓶矿泉水吧。","Wǒ bù hējiǔ, gěi wǒ yì píng kuàngquánshuǐ ba.","Tôi không uống rượu, cho tôi một chai nước khoáng nhé."]]}],"d":[["A","我饿了，今天我们点外卖还是去饭馆？","Wǒ è le, jīntiān wǒmen diǎn wàimài háishi qù fànguǎn?","Tôi đói rồi, hôm nay mình đặt ship hay ra quán ăn?"],["B","去新开的那家饭馆吧，今天我请客！","Qù xīn kāi de nà jiā fànguǎn ba, jīntiān wǒ qǐngkè!","Ra quán mới mở kia đi, hôm nay tôi khao!"],["A","太好了！菜单上有什么好吃的？","Tài hǎo le! Càidān shang yǒu shénme hǎochī de?","Tuyệt quá! Trên thực đơn có món gì ngon?"],["B","点两个热菜、两碗米饭，再来一瓶矿泉水，我不喝酒。","Diǎn liǎng gè rè cài, liǎng wǎn mǐfàn, zài lái yì píng kuàngquánshuǐ, wǒ bù hējiǔ.","Gọi hai món nóng, hai bát cơm, thêm chai nước khoáng, tôi không uống rượu."]]},"3:7":{"g":[{"t":"Lượng từ mua sắm 双 / 张 / 种 / 斤 / 公斤","p":"一双鞋 · 一张桌子 · 这种衣服 · 两斤苹果","n":"Lưu ý: 1 斤 (cân Trung Quốc) = 0,5 公斤 (kg). Khi mua hoa quả ở Trung Quốc giá thường tính theo 斤.","e":[["苹果五块钱一斤，我买两斤。","Píngguǒ wǔ kuài qián yì jīn, wǒ mǎi liǎng jīn.","Táo 5 tệ một cân (0,5 kg), tôi mua 2 cân."],["我想试一下这双运动鞋。","Wǒ xiǎng shì yíxià zhè shuāng yùndòngxié.","Tôi muốn thử đôi giày thể thao này."]]},{"t":"Thử đồ, đổi cỡ & tính tổng 一共","p":"大小合适 / 换大一点儿的 / 一共多少钱？","n":"一共 đứng trước động từ hoặc trực tiếp trước số tiền để chốt tổng cộng.","e":[["这件衬衫大小正好合适。","Zhè jiàn chènshān dàxiǎo zhènghǎo héshì.","Chiếc sơ mi này kích cỡ vừa in."],["这件上衣和这双鞋一共多少钱？","Zhè jiàn shàngyī hé zhè shuāng xié yígòng duōshao qián?","Cái áo này và đôi giày này tổng cộng bao nhiêu tiền?"]]}],"d":[["A","请问，我可以试一下这件蓝衬衫吗？","Qǐngwèn, wǒ kěyǐ shì yíxià zhè jiàn lán chènshān ma?","Xin hỏi tôi có thể thử chiếc sơ mi xanh này không?"],["B","当然可以，试衣间在那边。","Dāngrán kěyǐ, shìyījiān zài nàbiān.","Tất nhiên rồi, phòng thử đồ ở đằng kia."],["A","大小有点儿短，能换大一点儿的吗？","Dàxiǎo yǒudiǎnr duǎn, néng huàn dà yìdiǎnr de ma?","Cỡ này hơi ngắn, đổi cái to hơn chút được không?"],["B","这件很合适！和您选的那双鞋一共三百五十块。","Zhè jiàn hěn héshì! Hé nín xuǎn de nà shuāng xié yígòng sānbǎi wǔshí kuài.","Chiếc này rất vừa! Cùng đôi giày anh chọn tổng cộng 350 tệ."]]},"3:8":{"g":[{"t":"Giới từ 向 + Phương hướng (东/南/西/北)","p":"向 + 东/南/西/北/前 + Động từ","n":"向 tương tự 往 nhưng dùng được rộng hơn cả trong nghĩa bóng (向老师请教 = hỏi thăm thầy giáo).","e":[["前面路口向右转就是地铁站。","Qiánmiàn lùkǒu xiàng yòu zhuǎn jiùshì dìtiězhàn.","Ngã tư phía trước rẽ phải là ga tàu điện ngầm."],["我们好像走错方向了，看看地图吧。","Wǒmen hǎoxiàng zǒu cuò fāngxiàng le, kànkan dìtú ba.","Hình như mình đi nhầm hướng rồi, xem bản đồ đi."]]},{"t":"Cụm từ đi sân bay / nhà ga","p":"出发 → 检票 → 起飞 / 晚点","n":"Nắm trình tự 4 động từ cố định khi đi tàu cao tốc (高铁) hoặc máy bay.","e":[["飞机九点半起飞，我们七点出发。","Fēijī jiǔ diǎn bàn qǐfēi, wǒmen qī diǎn chūfā.","Máy bay 9 rưỡi cất cánh, 7 giờ mình xuất phát."],["不好意思，这趟高铁晚点了十分钟。","Bù hǎoyìsi, zhè tàng gāotiě wǎndiǎn le shí fēnzhōng.","Xin lỗi, chuyến tàu cao tốc này bị trễ 10 phút."]]}],"d":[["A","司机师傅，去高铁站大概还要多久？","Sījī shīfu, qù gāotiězhàn dàgài hái yào duōjiǔ?","Bác tài ơi, ra ga tàu cao tốc còn khoảng bao lâu nữa?"],["B","前面红绿灯往东转，十分钟就到了。","Qiánmiàn hóng-lǜdēng wǎng dōng zhuǎn, shí fēnzhōng jiù dào le.","Đèn giao thông phía trước rẽ hướng đông, 10 phút là tới."],["A","太好了，希望今天不要晚点。","Tài hǎo le, xīwàng jīntiān búyào wǎndiǎn.","May quá, hy vọng hôm nay tàu không bị trễ."],["B","放心，时间还早，别忘了拿好行李去检票。","Fàngxīn, shíjiān hái zǎo, bié wàng le ná hǎo xíngli qù jiǎnpiào.","Yên tâm, giờ còn sớm, nhớ cầm kỹ hành lý vào soát vé nhé."]]},"3:9":{"g":[{"t":"Bốn phương phụ 东北 / 东南 / 西北 / 西南","p":"东/西 đứng TRƯỚC, 南/北 đứng SAU","n":"Khác tiếng Việt nói 'Đông Bắc, Tây Nam' giống nhau, nhưng chú ý thứ tự chữ Hán luôn đặt 东/西 lên trước.","e":[["中国东北冬天非常冷。","Zhōngguó Dōngběi dōngtiān fēicháng lěng.","Vùng Đông Bắc Trung Quốc mùa đông rất lạnh."],["公园在宾馆的东南边。","Gōngyuán zài bīnguǎn de dōngnánbiān.","Công viên ở phía đông nam khách sạn."]]},{"t":"Phân biệt 地方 vs 地点 & 放假 vs 休假","p":"地方 (nơi chốn nói chung) | 地点 (địa điểm cụ thể hẹn gặp)","n":"放假 là kỳ nghỉ chung (nghỉ lễ/nghỉ học); 休假 là tự xin nghỉ phép đi du lịch/nghỉ ngơi.","e":[["这个地方风景真美，游客很多。","Zhège dìfang fēngjǐng zhēn měi, yóukè hěn duō.","Nơi này cảnh đẹp thật, rất đông du khách."],["请告诉我见面的时间和地点。","Qǐng gàosu wǒ jiànmiàn de shíjiān hé dìdiǎn.","Cho tôi biết thời gian và địa điểm gặp mặt nhé."]]}],"d":[["A","这个假期你打算去哪个城市旅游？","Zhège jiàqī nǐ dǎsuàn qù nǎge chéngshì lǚyóu?","Kỳ nghỉ này bạn định đi du lịch thành phố nào?"],["B","我想去外地玩几天，顺便带上相机拍照片。","Wǒ xiǎng qù wàidì wán jǐ tiān, shùnbiàn dài shang xiàngjī pāi zhàopiàn.","Tôi muốn đi tỉnh khác chơi vài ngày, tiện mang máy ảnh chụp hình."],["A","你订好宾馆了吗？最好选在附近交通方便的地点。","Nǐ dìng hǎo bīnguǎn le ma? Zuìhǎo xuǎn zài fùjìn jiāotōng fāngbiàn de dìdiǎn.","Bạn đặt khách sạn chưa? Tốt nhất chọn chỗ gần giao thông thuận tiện."],["B","订好了，就在市中心中间，去哪儿都近！","Dìng hǎo le, jiù zài shìzhōngxīn zhōngjiān, qù nǎr dōu jìn!","Đặt xong rồi, ngay giữa trung tâm thành phố, đi đâu cũng gần!"]]},"3:10":{"g":[{"t":"Miêu tả thời tiết & bốn mùa","p":"春天开花 · 夏天热 · 秋天凉快 · 冬天刮风/结冰","n":"Động từ đi với gió là 刮 (刮大风 = gió lớn thổi), không dùng 下 như mưa/tuyết.","e":[["外面刮大风了，快关窗户吧。","Wàimiàn guā dà fēng le, kuài guān chuānghu ba.","Ngoài trời nổi gió to rồi, mau đóng cửa sổ đi."],["秋天不冷不热，非常凉快。","Qiūtiān bù lěng bú rè, fēicháng liángkuai.","Mùa thu không lạnh không nóng, rất mát mẻ."]]},{"t":"Tả cảnh thiên nhiên với 满 / 很多","p":"公园里有很多树和草地 / 动物园里有大熊猫","n":"Dùng cấu trúc câu tồn tại 'Địa điểm + 有 / 开着 + Cảnh vật' để miêu tả sinh động.","e":[["春天到了，花园里开了很多花。","Chūntiān dào le, huāyuán lǐ kāi le hěn duō huā.","Xuân đến rồi, trong vườn nở rất nhiều hoa."],["周末我们去爬山或者看海吧。","Zhōumò wǒmen qù páshān huòzhě kàn hǎi ba.","Cuối tuần mình đi leo núi hoặc ngắm biển nhé."]]}],"d":[["A","一年四季，你最喜欢哪个季节？","Yì nián sìjì, nǐ zuì xǐhuan nǎge jìjié?","Bốn mùa trong năm, bạn thích mùa nào nhất?"],["B","我最喜欢秋天，天气凉快，太阳也不太大。","Wǒ zuì xǐhuan qiūtiān, tiānqì liángkuai, tàiyáng yě bú tài dà.","Tôi thích mùa thu nhất, trời mát mẻ, nắng cũng không gắt."],["A","这个周末不下雨，我们去动物园看大熊猫吧！","Zhège zhōumò bú xià yǔ, wǒmen qù dòngwùyuán kàn dàxióngmāo ba!","Cuối tuần này không mưa, mình đi sở thú xem gấu trúc đi!"],["B","太好了！还可以去旁边的公园草地上坐一会儿。","Tài hǎo le! Hái kěyǐ qù pángbiān de gōngyuán cǎodì shang zuò yíhuìr.","Tuyệt quá! Còn ra bãi cỏ công viên bên cạnh ngồi chơi lát nữa."]]},"3:11":{"g":[{"t":"Phó từ tần suất: 总是 > 常常/常 > 一般/平时","p":"Chủ ngữ + 总是 / 常常 / 一般 + Động từ","n":"Tất cả phó từ tần suất đều đặt TRƯỚC động từ. 总是 (luôn luôn) hay dùng khi nhắc nhở hoặc phàn nàn nhẹ.","e":[["我平时一般七点起床锻炼身体。","Wǒ píngshí yìbān qī diǎn qǐchuáng duànliàn shēntǐ.","Ngày thường tôi hay dậy lúc 7 giờ tập thể dục."],["你怎么总是忘记带水？","Nǐ zěnme zǒngshì wàngjì dài shuǐ?","Sao bạn lúc nào cũng quên mang nước thế?"]]},{"t":"Động từ 习惯 (quen với) & Sức khỏe 感冒 / 发烧","p":"习惯 + Danh từ/Động từ | 住院 ↔ 出院","n":"习惯 vừa là danh từ (好习惯 = thói quen tốt) vừa là động từ (习惯了这里的生活).","e":[["早睡早起是一个好习惯。","Zǎoshuì zǎoqǐ shì yí gè hǎo xíguàn.","Ngủ sớm dậy sớm là một thói quen tốt."],["我感冒了，有点儿发烧，得多喝热水。","Wǒ gǎnmào le, yǒudiǎnr fāshāo, děi duō hē rèshuǐ.","Tôi bị cảm rồi, hơi sốt, phải uống nhiều nước ấm."]]}],"d":[["A","听说你前几天感冒发烧了，现在好点儿了吗？","Tīngshuō nǐ qián jǐ tiān gǎnmào fāshāo le, xiànzài hǎo diǎnr le ma?","Nghe nói mấy hôm trước bạn bị cảm sốt, giờ đỡ hơn chưa?"],["B","好多了，不用住院，在家休息两天就行。","Hǎo duō le, búyòng zhùyuàn, zài jiā xiūxi liǎng tiān jiù xíng.","Đỡ nhiều rồi, không cần nhập viện, nghỉ ở nhà hai hôm là ổn."],["A","平时工作再忙也要坚持锻炼身体啊。","Píngshí gōngzuò zài máng yě yào jiānchí duànliàn shēntǐ a.","Ngày thường công việc bận mấy cũng phải kiên trì tập thể dục nhé."],["B","你说得对，我以后一定养成早睡的好习惯。","Nǐ shuō de duì, wǒ yǐhòu yídìng yǎngchéng zǎoshuì de hǎo xíguàn.","Bạn nói đúng, sau này tôi nhất định tập thói quen ngủ sớm."]]},"3:12":{"g":[{"t":"Cấu trúc 对…感兴趣 (có hứng thú với…)","p":"Chủ ngữ + 对 + Đối tượng + (很/非常/不) 感兴趣","n":"Dùng giới từ 对 nối đối tượng. Không nói 我感兴趣音乐, phải nói 我对音乐感兴趣.","e":[["我对打羽毛球非常感兴趣。","Wǒ duì dǎ yǔmáoqiú fēicháng gǎn xìngqù.","Tôi rất có hứng thú với môn cầu lông."],["你对这个游戏感兴趣吗？","Nǐ duì zhège yóuxì gǎn xìngqù ma?","Bạn có hứng thú với trò chơi này không?"]]},{"t":"Cấu trúc 难 + Động từ (难看 / 难听)","p":"难 + 看 (xấu) / 听 (khó nghe) ↔ 好 + 看 / 听","n":"难 đứng trước động từ giác quan tạo tính từ mang nghĩa tiêu cực, đối lập trực tiếp với 好.","e":[["我写的字有点儿难看，得多练。","Wǒ xiě de zì yǒudiǎnr nánkàn, děi duō liàn.","Chữ tôi viết hơi xấu, phải luyện nhiều hơn."],["外面的声音太吵，真难听。","Wàimiàn de shēngyīn tài chǎo, zhēn nántīng.","Tiếng bên ngoài ồn quá, thật khó nghe."]]}],"d":[["A","下周学校开运动会，你参加什么比赛？","Xià zhōu xuéxiào kāi yùndònghuì, nǐ cānjiā shénme bǐsài?","Tuần sau trường mở hội thao, bạn tham gia môn nào?"],["B","我参加羽毛球比赛，我对羽毛球最感兴趣。","Wǒ cānjiā yǔmáoqiú bǐsài, wǒ duì yǔmáoqiú zuì gǎn xìngqù.","Tôi thi cầu lông, tôi mê cầu lông nhất."],["A","太棒了！到时候我去体育馆帮你拍照加油！","Tài bàng le! Dào shíhou wǒ qù tǐyùguǎn bāng nǐ pāizhào jiāyóu!","Tuyệt vời! Đến lúc đó tôi ra nhà thi đấu chụp ảnh cổ vũ bạn!"],["B","一言为定，希望我能多得分！","Yìyán-wéidìng, xīwàng wǒ néng duō défēn!","Chốt kèo nhé, hy vọng tôi sẽ ghi được nhiều điểm!"]]},"3:13":{"g":[{"t":"Cách dùng 过节 & Miêu tả văn hóa / lễ hội","p":"过节 / 过新年 / 参加晚会 / 表演节目","n":"过 + tên lễ hội nghĩa là 'đón/ăn lễ đó' (过年, 过节). 节目 dùng cho cả tiết mục biểu diễn lẫn chương trình TV.","e":[["过节的时候大家一起看晚会节目。","Guòjié de shíhou dàjiā yìqǐ kàn wǎnhuì jiémù.","Dịp lễ mọi người cùng nhau xem chương trình dạ hội."],["这位画家在国内外都很有名。","Zhè wèi huàjiā zài guónèiwài dōu hěn yǒumíng.","Vị họa sĩ này nổi tiếng cả trong lẫn ngoài nước."]]},{"t":"Động từ ly hợp 见面 & 聊天儿","p":"A + 和/跟 + B + 见面 / 聊天儿","n":"见面 và 聊天儿 không mang tân ngữ trực tiếp phía sau; muốn nói gặp ai/trò chuyện với ai phải dùng 跟/和.","e":[["好久不见，周末我们见面聊聊天儿吧！","Hǎojiǔ bújiàn, zhōumò wǒmen jiànmiàn liáoliáo tiānr ba!","Lâu rồi không gặp, cuối tuần gặp nhau tán gẫu nhé!"],["我每天都在网站上看新闻。","Wǒ měitiān dōu zài wǎngzhàn shang kàn xīnwén.","Ngày nào tôi cũng đọc tin tức trên trang web."]]}],"d":[["A","下周学校有新年晚会，你准备了什么节目？","Xià zhōu xuéxiào yǒu xīnnián wǎnhuì, nǐ zhǔnbèi le shénme jiémù?","Tuần sau trường có dạ hội năm mới, bạn chuẩn bị tiết mục gì?"],["B","我跟朋友一起表演唱中文歌，还准备了小礼物。","Wǒ gēn péngyou yìqǐ biǎoyǎn chàng Zhōngwén gē, hái zhǔnbèi le xiǎo lǐwù.","Tôi cùng bạn biểu diễn hát nhạc Trung, còn chuẩn bị quà nhỏ nữa."],["A","真棒！我对东方文化和历史特别感兴趣。","Zhēn bàng! Wǒ duì Dōngfāng wénhuà hé lìshǐ tèbié gǎn xìngqù.","Hay quá! Tôi đặc biệt thích văn hóa và lịch sử phương Đông."],["B","那晚会结束后我们见面喝茶聊天儿吧！","Nà wǎnhuì jiéshù hòu wǒmen jiànmiàn hēchá liáotiānr ba!","Thế kết thúc dạ hội mình gặp nhau uống trà trò chuyện nhé!"]]},"3:14":{"g":[{"t":"Diễn tả kế hoạch & quyết định: 打算 vs 决定","p":"Chủ ngữ + 打算 / 决定 + Động từ","n":"打算 là 'dự định' (có thể đổi); 决定 là 'quyết định' (chắc chắn hơn). Cả hai cũng dùng được làm danh từ.","e":[["周末你有什么打算？","Zhōumò nǐ yǒu shénme dǎsuàn?","Cuối tuần bạn có dự định gì?"],["我决定明年考HSK三级。","Wǒ juédìng míngnián kǎo HSK sānjí.","Tôi quyết định sang năm thi HSK 3."]]},{"t":"Phân biệt 办法 vs 方法 & Hỏi cách giải quyết 怎么办","p":"想办法解决难题 / 找对学习方法 / 怎么办？","n":"办法 thiên về cách xử lý một rắc rối cụ thể; 方法 thiên về phương pháp có hệ thống (học tập, làm việc).","e":[["手机不见了，怎么办？","Shǒujī bújiàn le, zěnme bàn?","Điện thoại mất rồi, làm sao bây giờ?"],["别着急，我们一起想办法解决。","Bié zháojí, wǒmen yìqǐ xiǎng bànfǎ jiějué.","Đừng vội, chúng ta cùng nghĩ cách giải quyết."]]}],"d":[["A","王经理在办公室吗？","Wáng jīnglǐ zài bàngōngshì ma?","Giám đốc Vương có trong văn phòng không?"],["B","他正在开会，会议十一点结束。","Tā zhèngzài kāihuì, huìyì shíyī diǎn jiéshù.","Anh ấy đang họp, cuộc họp kết thúc lúc 11 giờ."],["A","后天我想请假一天，不知道经理同不同意。","Hòutiān wǒ xiǎng qǐngjià yì tiān, bù zhīdào jīnglǐ tóng bù tóngyì.","Ngày kia tôi muốn xin nghỉ phép một ngày, không biết sếp có đồng ý không."],["B","只要把重要的工作先办完，经理一定会同意的。","Zhǐyào bǎ zhòngyào de gōngzuò xiān bàn wán, jīnglǐ yídìng huì tóngyì de.","Chỉ cần làm xong việc quan trọng trước, sếp nhất định đồng ý thôi."]]},"3:15":{"g":[{"t":"Phân biệt 借 (mượn) & 还 (trả) với hướng 给 / 向","p":"向 A 借 B (mượn của A) | 借给 A (cho A mượn) | 还给 A (trả cho A)","n":"Chữ 还 đọc là huán khi mang nghĩa 'trả lại' (khác với hái = vẫn còn).","e":[["明天我把书还给你。","Míngtiān wǒ bǎ shū huán gěi nǐ.","Ngày mai tôi trả sách lại cho bạn."],["能借我用一下你的充电器吗？","Néng jiè wǒ yòng yíxià nǐ de chōngdiànqì ma?","Cho tôi mượn sạc của bạn dùng chút được không?"]]},{"t":"Động từ giao nhận 发 / 收 / 收到 / 接 & 不用","p":"发邮件 → 收到邮件 / 接电话 / 不用客气","n":"不用 (= 不需要) nghĩa là 'không cần', lịch sự và tự nhiên hơn 不要.","e":[["我已经把文件发到你邮箱了，收到了吗？","Wǒ yǐjīng bǎ wénjiàn fā dào nǐ yóuxiāng le, shōudào le ma?","Tôi đã gửi tài liệu vào email của bạn rồi, nhận được chưa?"],["明天放假，不用早起。","Míngtiān fàngjià, búyòng zǎoqǐ.","Ngày mai nghỉ lễ, không cần dậy sớm."]]}],"d":[["A","喂，你刚才给我发邮件了吗？","Wèi, nǐ gāngcái gěi wǒ fā yóujiàn le ma?","Alo, vừa nãy bạn gửi email cho tôi à?"],["B","发了，你收到没有？我怕发错邮箱号码。","Fā le, nǐ shōudào méiyǒu? Wǒ pà fā cuò yóuxiāng hàomǎ.","Gửi rồi, bạn nhận được chưa? Tôi sợ gửi nhầm địa chỉ email."],["A","收到了！刚才我手机关机了，现在刚开机。","Shōudào le! Gāngcái wǒ shǒujī guānjī le, xiànzài gāng kāijī.","Nhận được rồi! Vừa nãy máy tôi tắt nguồn, giờ mới bật lên."],["B","太好了，这批资料非常有用，你明天带去银行吧。","Tài hǎo le, zhè pī zīliào fēicháng yǒuyòng, nǐ míngtiān dài qù yínháng ba.","May quá, bộ tài liệu này rất hữu ích, mai bạn mang ra ngân hàng nhé."]]},"3:16":{"g":[{"t":"Phân biệt 刚 / 刚刚 (phó từ) vs 刚才 (danh từ thời gian)","p":"Chủ ngữ + 刚/刚刚 + Động từ | 刚才 + Chủ ngữ + Động từ","n":"刚才 đứng được đầu câu và làm định ngữ (刚才的话); 刚/刚刚 chỉ đứng ngay trước động từ và có thể đo độ dài ngắn (刚来两天).","e":[["刚才谁给你打电话？","Gāngcái shéi gěi nǐ dǎ diànhuà?","Vừa nãy ai gọi điện cho bạn thế?"],["我刚到家，还没吃饭呢。","Wǒ gāng dào jiā, hái méi chīfàn ne.","Tôi vừa mới về tới nhà, vẫn chưa ăn cơm."]]},{"t":"Nhấn mạnh sự chậm trễ / muộn với 才 vs 就","p":"Thời gian + 才 + Động từ (chậm/muộn) ↔ 就 (sớm/nhanh)","n":"才 biểu thị cảm giác 'mãi đến lúc đó mới...' (không dùng 了 cuối câu khi đi với 才).","e":[["昨晚我十一点才回家。","Zuówǎn wǒ shíyī diǎn cái huíjiā.","Tối qua 11 giờ tôi mới về nhà."],["等了半天，车终于来了！","Děng le bàntiān, chē zhōngyú lái le!","Đợi mãi nửa ngày, xe cuối cùng cũng tới!"]]}],"d":[["A","好久不见！你最近一直很忙吗？","Hǎojiǔ bújiàn! Nǐ zuìjìn yìzhí hěn máng ma?","Lâu lắm không gặp! Dạo này bạn bận suốt à?"],["B","是啊，以前我六点就下班，最近总是九点才回家。","Shì a, yǐqián wǒ liù diǎn jiù xiàbān, zuìjìn zǒngshì jiǔ diǎn cái huíjiā.","Ừ, trước đây 6 giờ tôi đã tan làm, dạo này toàn 9 giờ mới về."],["A","刚才天气突然变冷了，你多穿点儿。","Gāngcái tiānqì tūrán biàn lěng le, nǐ duō chuān diǎnr.","Vừa nãy trời đột nhiên trở lạnh, bạn mặc thêm áo nhé."],["B","谢谢！等这个项目结束以后，我们马上约吃饭。","Xièxie! Děng zhège xiàngmù jiéshù yǐhòu, wǒmen mǎshàng yuē chīfàn.","Cảm ơn! Đợi xong dự án này mình hẹn đi ăn ngay nhé."]]},"3:17":{"g":[{"t":"Câu chữ 把 và Câu bị động 被","p":"A + 把 + B + Động từ + Kết quả | B + 被 (+ A) + Động từ + Kết quả","n":"把 nhấn mạnh chủ thể xử lý đối tượng; 被 nhấn mạnh đối tượng bị/được tác động. Cả hai đều cần thành phần kết quả/bổ ngữ sau động từ.","e":[["请把书放在桌子上。","Qǐng bǎ shū fàng zài zhuōzi shang.","Hãy đặt quyển sách lên bàn."],["我的伞被朋友借走了。","Wǒ de sǎn bèi péngyou jiè zǒu le.","Ô của tôi bị bạn mượn mất rồi."]]},{"t":"Động từ tình thái 应该 / 必须 / 得 (děi)","p":"应该 (nên) < 得 (phải, văn nói) < 必须 (bắt buộc)","n":"Phủ định của 必须 là 不必 / 不用 (không cần), không nói 不必须.","e":[["学完新词应该马上复习。","Xué wán xīncí yīnggāi mǎshàng fùxí.","Học xong từ mới nên ôn lại ngay."],["太晚了，我得回家了。","Tài wǎn le, wǒ děi huíjiā le.","Muộn quá rồi, tôi phải về nhà đây."]]}],"d":[["A","这几年这座城市的变化真大！","Zhè jǐ nián zhè zuò chéngshì de biànhuà zhēn dà!","Mấy năm nay thành phố này thay đổi lớn thật!"],["B","是啊，发展得非常快，以前的旧路都变成了大马路。","Shì a, fāzhǎn de fēicháng kuài, yǐqián de jiù lù dōu biànchéng le dà mǎlù.","Đúng vậy, phát triển nhanh lắm, đường cũ trước kia đều thành đường lớn cả."],["A","对了，刚才我在书店遇到王老师了。","Duì le, gāngcái wǒ zài shūdiàn yùdào Wáng lǎoshī le.","À đúng rồi, vừa nãy tôi tình cờ gặp thầy Vương ở hiệu sách."],["B","真的吗？我们应该找个时间去看看他。","Zhēn de ma? Wǒmen yīnggāi zhǎo gè shíjiān qù kànkan tā.","Thật à? Chúng ta nên tranh thủ lúc nào đó đi thăm thầy."]]},"3:18":{"g":[{"t":"Cấu trúc tăng tiến 越 A 越 B & So sánh 更","p":"Chủ ngữ + 越 + V/Adj + 越 + Adj | A + 比 + B + 更 + Adj","n":"越...越... nghĩa là 'càng... càng...'; 越来越 + Adj nghĩa là 'ngày càng...'.","e":[["汉语越学越有意思。","Hànyǔ yuè xué yuè yǒu yìsi.","Tiếng Trung càng học càng thú vị."],["今天比昨天更凉快。","Jīntiān bǐ zuótiān gèng liángkuai.","Hôm nay còn mát hơn hôm qua."]]},{"t":"So sánh ngang bằng A 跟 B 一样 & Mức độ 极了","p":"A + 跟 + B + 一样 (+ Adj) | Adj + 极了！","n":"不一样 là 'không giống nhau'. 极了 đặt sau tính từ diễn tả mức độ cực điểm ('cực kỳ!').","e":[["我和他身高差不多，几乎一样高。","Wǒ hé tā shēngāo chàbuduō, jīhū yíyàng gāo.","Tôi và cậu ấy cao xấp xỉ nhau, gần như cao bằng nhau."],["今天天气好极了！","Jīntiān tiānqì hǎo jíle!","Thời tiết hôm nay đẹp cực kỳ!"]]}],"d":[["A","你觉得新换的这台电脑怎么样？","Nǐ juéde xīn huàn de zhè tái diànnǎo zěnmeyàng?","Bạn thấy chiếc máy tính mới đổi này thế nào?"],["B","挺好用的，比以前那台更快、更安静。","Tǐng hǎoyòng de, bǐ yǐqián nà tái gèng kuài, gèng ānjìng.","Khá mượt đấy, nhanh và êm hơn máy cũ nhiều."],["A","价钱大概多少？和我的差不多吗？","Jiàqián dàgài duōshao? Hé wǒ de chàbuduō ma?","Giá khoảng bao nhiêu? Có xấp xỉ máy tôi không?"],["B","差不多，而且屏幕特别清楚，看电影舒服极了！","Chàbuduō, érqiě píngmù tèbié qīngchu, kàn diànyǐng shūfu jíle!","Xấp xỉ thôi, hơn nữa màn hình cực nét, xem phim sướng cực kỳ!"]]},"3:19":{"g":[{"t":"Phân biệt 认为 (cho rằng) vs 以为 (tưởng nhầm)","p":"我认为 + Quan điểm | 我以为 + Sự việc tưởng nhầm","n":"认为 nêu quan điểm cá nhân trung lập; 以为 hầu như luôn dùng khi thực tế khác với điều mình nghĩ.","e":[["我认为坚持锻炼最重要。","Wǒ rènwéi jiānchí duànliàn zuì zhòngyào.","Tôi cho rằng kiên trì tập thể dục là quan trọng nhất."],["我以为你已经回家了。","Wǒ yǐwéi nǐ yǐjīng huíjiā le.","Tôi cứ tưởng bạn đã về nhà rồi."]]},{"t":"Cấu trúc 根据… / 关于… & Đại từ 咱们","p":"根据 + Căn cứ，…… | 关于 + Chủ đề，……","n":"咱们 bao gồm cả người nói lẫn người nghe ('chúng ta'), nghe thân mật hơn 我们.","e":[["根据天气预报，明天最好带伞。","Gēnjù tiānqì yùbào, míngtiān zuìhǎo dài sǎn.","Theo dự báo thời tiết, mai tốt nhất nên mang ô."],["周末咱们一块儿去玩吧！","Zhōumò zánmen yíkuàir qù wán ba!","Cuối tuần chúng ta cùng đi chơi nhé!"]]}],"d":[["A","我以为你周末去外地了呢！","Wǒ yǐwéi nǐ zhōumò qù wàidì le ne!","Tôi cứ tưởng cuối tuần bạn đi tỉnh khác rồi chứ!"],["B","其实我没去，只是在家看了一些关于中国文化的书。","Qíshí wǒ méi qù, zhǐshì zài jiā kàn le yìxiē guānyú Zhōngguó wénhuà de shū.","Thực ra tôi không đi, chỉ ở nhà đọc mấy quyển sách về văn hóa Trung Quốc."],["A","听说你很了解茶文化，比如绿茶和乌龙茶？","Tīngshuō nǐ hěn liǎojiě chá wénhuà, bǐrú lǜchá hé wūlóngchá?","Nghe nói bạn rất rành văn hóa trà, ví dụ trà xanh với ô long?"],["B","当然啦，下午咱们一块儿喝茶聊吧！","Dāngrán la, xiàwǔ zánmen yíkuàir hēchá liáo ba!","Đương nhiên rồi, chiều nay chúng mình cùng uống trà trò chuyện nhé!"]]},"3:20":{"g":[{"t":"Cặp liên từ điều kiện 只要…就… vs 只有…才…","p":"只要 + Điều kiện đủ，就 + Kết quả | 只有 + Điều kiện duy nhất，才 + Kết quả","n":"只要...就... ('chỉ cần... là...') nhấn mạnh điều kiện dễ đạt; 只有...才... ('chỉ có... mới...') nhấn mạnh điều kiện bắt buộc duy nhất.","e":[["只要每天练习，就能学好汉语。","Zhǐyào měitiān liànxí, jiù néng xuéhǎo Hànyǔ.","Chỉ cần luyện tập mỗi ngày là có thể học giỏi tiếng Trung."],["只有坚持，才能成功。","Zhǐyǒu jiānchí, cái néng chénggōng.","Chỉ có kiên trì mới có thể thành công."]]},{"t":"Câu ghép tăng tiến 不但…而且… & Giả thiết 如果…(的话)","p":"不但 + A，而且 + B | 如果 + Giả thiết (+ 的话)，就 + Kết quả","n":"Mệnh đề có chung chủ ngữ thì đặt chủ ngữ trước 不但. 为了 đặt đầu câu chỉ mục đích ('để...').","e":[["他不但会说汉语，而且会写汉字。","Tā búdàn huì shuō Hànyǔ, érqiě huì xiě Hànzì.","Anh ấy không những biết nói tiếng Trung mà còn biết viết chữ Hán."],["为了考过HSK，我每天一边听歌一边练字。","Wèile kǎo guò HSK, wǒ měitiān yìbiān tīnggē yìbiān liànzì.","Để thi đỗ HSK, mỗi ngày tôi vừa nghe nhạc vừa luyện chữ."]]}],"d":[["A","为了明年考过HSK三级，你有什么计划？","Wèile míngnián kǎo guò HSK sānjí, nǐ yǒu shénme jìhuà?","Để sang năm thi đỗ HSK 3, bạn có kế hoạch gì?"],["B","我先复习完所有生词，然后每天做练习。","Wǒ xiān fùxí wán suǒyǒu shēngcí, ránhòu měitiān zuò liànxí.","Tôi ôn hết toàn bộ từ mới trước, sau đó ngày nào cũng làm bài tập."],["A","除了写字以外，听力也很重要啊。","Chúle xiězì yǐwài, tīnglì yě hěn zhòngyào a.","Ngoài viết chữ ra, kỹ năng nghe cũng rất quan trọng đấy."],["B","没错！如果每天坚持的话，只要不放弃，就一定能考过！","Méicuò! Rúguǒ měitiān jiānchí dehuà, zhǐyào bú fàngqì, jiù yídìng néng kǎo guò!","Chuẩn luôn! Nếu ngày nào cũng kiên trì, chỉ cần không bỏ cuộc thì nhất định sẽ đỗ!"]]}};
+        const modal = document.getElementById('lesson-theory-modal');
+        const titleEl = document.getElementById('lt-modal-title');
+        const bodyEl = document.getElementById('lt-modal-body');
+        const noteEl = document.getElementById('lt-footer-note');
+        const markBtn = document.getElementById('btn-lt-mark-done');
+        const closeBtn = document.getElementById('btn-lt-close');
+
+        let curKey = '';
+        let curTitle = '';
+        let seqRunId = 0;
+
+        function getDoneMap() {
+          const m = safeGetJson(STORAGE_KEYS.lessonTheoryDone, {});
+          return m && typeof m === 'object' ? m : {};
+        }
+        function keyOf(lv, num) { return `${Number(lv)}:${Number(num)}`; }
+        function has(lv, num) { return Boolean(DATA[keyOf(lv, num)]); }
+        function isDone(lv, num) { return Boolean(getDoneMap()[keyOf(lv, num)]); }
+
+        function stopSeq() {
+          stopSeqAll();
+        }
+
+        // Silent 1-sample WAV unlocks shared #tts-audio inside the user click gesture for iOS Safari & Zalo WebView
+        const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+        function unlockSharedTtsAudio() {
+          const a = document.getElementById('tts-audio');
+          if (!a) return Promise.resolve();
+          return new Promise((resolve) => {
+            const done = () => {
+              try {
+                if (a.src === SILENT_WAV) a.pause();
+                a.muted = false;
+              } catch (_) {}
+              resolve();
+            };
+            try {
+              a.muted = true;
+              a.src = SILENT_WAV;
+              const p = a.play();
+              if (p && typeof p.then === 'function') {
+                Promise.race([p, new Promise((r) => setTimeout(r, 150))]).then(done, done);
+              } else {
+                done();
+              }
+            } catch (_) {
+              done();
+            }
+          });
+        }
+
+        let activeSeqBtn = null;
+        let activeSeqContainer = null;
+
+        function stopSeqAll() {
+          seqRunId += 1;
+          if (activeSeqContainer) {
+            activeSeqContainer.querySelectorAll('.lt-dlg-row.is-playing').forEach((r) => r.classList.remove('is-playing'));
+          }
+          if (activeSeqBtn) {
+            activeSeqBtn.dataset.playing = '0';
+            activeSeqBtn.textContent = '▶ Nghe cả đoạn';
+          }
+          activeSeqBtn = null;
+          activeSeqContainer = null;
+        }
+
+        async function playDialogueSeq(btnEl, containerEl) {
+          const scope = containerEl || bodyEl;
+          if (!scope) return;
+          const rows = Array.from(scope.querySelectorAll('.lt-dlg-row'));
+          if (!rows.length) return;
+          if (btnEl.dataset.playing === '1') {
+            stopSeqAll();
+            if (typeof stopTts === 'function') stopTts();
+            return;
+          }
+          await unlockSharedTtsAudio();
+          stopSeqAll();
+          const mySeq = seqRunId;
+          activeSeqBtn = btnEl;
+          activeSeqContainer = scope;
+          btnEl.dataset.playing = '1';
+          btnEl.textContent = '⏹ Dừng nghe';
+
+          for (let i = 0; i < rows.length; i++) {
+            if (mySeq !== seqRunId) break;
+            const row = rows[i];
+            const spkBtn = row.querySelector('.lt-spk-btn');
+            const zh = row.dataset.zh || '';
+            rows.forEach((r) => r.classList.toggle('is-playing', r === row));
+            if (spkBtn && zh) {
+              const spkPromise = Promise.resolve(speakChinese(zh, spkBtn));
+              // shortcut: 15s safety ceiling in case offline speechSynthesis hangs on some Android WebViews
+              await Promise.race([spkPromise, new Promise((r) => setTimeout(r, 15000))]);
+              if (mySeq !== seqRunId) break;
+              await new Promise((r) => setTimeout(r, 280));
+            }
+          }
+          if (mySeq === seqRunId) {
+            stopSeqAll();
+          }
+        }
+
+        const STAR_SVG = '<svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+        let activeStarredTab = 'vocab'; // 'vocab' | 'theory'
+        let activeTheoryFilter = 'all'; // 'all' | 'grammar' | 'dialogue'
+
+        function getStarredMap() {
+          const raw = safeGetJson(STORAGE_KEYS.starredTheory, {});
+          return raw && typeof raw === 'object' ? raw : {};
+        }
+
+        function showTheoryStarToast(msg) {
+          const el = dom.starToast || document.getElementById('star-toast');
+          if (!el || !msg) return;
+          clearTimeout(el.__ltStarTimer);
+          el.textContent = msg;
+          el.classList.add('show');
+          el.__ltStarTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function toggleStar(itemId, lessonTitle) {
+          const map = getStarredMap();
+          const wasStarred = Boolean(map[itemId]);
+          if (wasStarred) {
+            delete map[itemId];
+          } else {
+            map[itemId] = { ts: Date.now(), title: String(lessonTitle || '') };
+          }
+          safeSetJson(STORAGE_KEYS.starredTheory, map);
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
+          showTheoryStarToast(wasStarred ? 'Đã bỏ gắn sao ngữ pháp này' : '★ Đã lưu vào Ôn tập › Ngữ pháp');
+          renderStarredTheory();
+          return !wasStarred;
+        }
+
+        function makeStarBtn(itemId, lessonTitle, label) {
+          const map = getStarredMap();
+          const starred = Boolean(map[itemId]);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `btn-star-toggle${starred ? ' is-starred' : ''}`;
+          b.setAttribute('aria-pressed', String(starred));
+          b.setAttribute('aria-label', label || 'Đánh dấu sao');
+          b.title = starred ? 'Bỏ gắn sao' : 'Gắn sao để ôn tập';
+          b.innerHTML = STAR_SVG;
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const nowStarred = toggleStar(itemId, lessonTitle);
+            b.classList.toggle('is-starred', nowStarred);
+            b.setAttribute('aria-pressed', String(nowStarred));
+            b.title = nowStarred ? 'Bỏ gắn sao' : 'Gắn sao để ôn tập';
+          });
+          return b;
+        }
+
+        function makeSpkBtn(text) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'icon-circle-btn lt-spk-btn';
+          b.setAttribute('aria-label', 'Nghe phát âm');
+          b.innerHTML = '<svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            stopSeq();
+            const pBtn = document.getElementById('btn-lt-play-all');
+            if (pBtn) pBtn.dataset.playing = '0';
+            speakChinese(text, b);
+          });
+          return b;
+        }
+
+        function syncMarkBtn() {
+          if (!markBtn) return;
+          const done = Boolean(getDoneMap()[curKey]);
+          markBtn.disabled = done;
+          markBtn.innerHTML = done
+            ? '<span class="bi-nowrap"><span class="zh-main">已掌握</span><span class="vi-sub">Đã hoàn thành (+10 SC)</span></span>'
+            : '<span class="bi-nowrap"><span class="zh-main">已理解</span><span class="vi-sub">Đánh dấu đã hiểu (+10 SC)</span></span>';
+          if (noteEl) {
+            noteEl.textContent = done
+              ? 'Bạn đã nhận thưởng +10 SC bài này. Có thể mở xem lại bất cứ lúc nào.'
+              : 'Xem ngữ pháp & nghe hội thoại mẫu xong bấm xác nhận để nhận +10 SC.';
+          }
+        }
+
+        function open(lv, num, topicTitle) {
+          const k = keyOf(lv, num);
+          const rec = DATA[k];
+          if (!rec || !modal || !bodyEl) return;
+          stopSeq();
+          curKey = k;
+          curTitle = topicTitle || `Bài ${num}`;
+
+          if (titleEl) {
+            titleEl.innerHTML = `<span class="zh-main">HSK ${lv}</span><span class="vi-sub">${curTitle}</span>`;
+          }
+
+          bodyEl.innerHTML = '';
+
+          // Section 1: Grammar Points
+          const gSec = document.createElement('div');
+          const gHead = document.createElement('div');
+          gHead.className = 'lt-sec-head';
+          gHead.innerHTML = '<h3 class="modal-sec-title" style="margin:0;"><span class="zh-main">语法要点</span><span class="vi-sub">Lý thuyết Ngữ pháp</span></h3>';
+          gSec.appendChild(gHead);
+
+          const gWrap = document.createElement('div');
+          gWrap.style.display = 'flex';
+          gWrap.style.flexDirection = 'column';
+          gWrap.style.gap = '10px';
+
+          rec.g.forEach((gp, idx) => {
+            const card = document.createElement('div');
+            card.className = 'lt-grammar-card';
+
+            const gh = document.createElement('div');
+            gh.className = 'lt-g-head';
+            const h = document.createElement('h4');
+            h.className = 'lt-g-title';
+            h.textContent = `${idx + 1}. ${gp.t}`;
+            gh.appendChild(h);
+            gh.appendChild(makeStarBtn(`g:${lv}:${num}:${idx}`, curTitle, `Gắn sao ngữ pháp ${gp.t}`));
+            card.appendChild(gh);
+
+            const pat = document.createElement('div');
+            pat.className = 'lt-g-pattern';
+            pat.textContent = gp.p;
+            card.appendChild(pat);
+
+            const note = document.createElement('p');
+            note.className = 'lt-g-note';
+            note.textContent = gp.n;
+            card.appendChild(note);
+
+            const exList = document.createElement('div');
+            exList.className = 'lt-ex-list';
+            gp.e.forEach(([zh, py, vi]) => {
+              const row = document.createElement('div');
+              row.className = 'lt-ex-row';
+              const main = document.createElement('div');
+              main.className = 'lt-line-main';
+              main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
+              row.appendChild(main);
+              row.appendChild(makeSpkBtn(zh));
+              exList.appendChild(row);
+            });
+            card.appendChild(exList);
+            gWrap.appendChild(card);
+          });
+          gSec.appendChild(gWrap);
+          bodyEl.appendChild(gSec);
+
+          // Section 2: Sample Dialogue
+          const dSec = document.createElement('div');
+          const dHead = document.createElement('div');
+          dHead.className = 'lt-sec-head';
+          dHead.innerHTML = '<h3 class="modal-sec-title" style="margin:0;"><span class="zh-main">情景对话</span><span class="vi-sub">Hội thoại mẫu</span></h3>';
+          const dAct = document.createElement('div');
+          dAct.className = 'lt-sec-actions';
+          const playAllBtn = document.createElement('button');
+          playAllBtn.type = 'button';
+          playAllBtn.id = 'btn-lt-play-all';
+          playAllBtn.className = 'rm-theory-btn';
+          playAllBtn.textContent = '▶ Nghe cả đoạn';
+          playAllBtn.addEventListener('click', () => playDialogueSeq(playAllBtn, dList));
+          dAct.appendChild(playAllBtn);
+          dHead.appendChild(dAct);
+          dSec.appendChild(dHead);
+
+          const dList = document.createElement('div');
+          dList.className = 'lt-dlg-list';
+          rec.d.forEach(([spk, zh, py, vi]) => {
+            const row = document.createElement('div');
+            row.className = 'lt-dlg-row';
+            row.dataset.zh = zh;
+
+            const spkEl = document.createElement('span');
+            spkEl.className = `lt-spk${spk === 'B' ? ' spk-b' : ''}`;
+            spkEl.textContent = spk;
+
+            const main = document.createElement('div');
+            main.className = 'lt-line-main';
+            main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
+
+            row.appendChild(spkEl);
+            row.appendChild(main);
+            row.appendChild(makeSpkBtn(zh));
+            dList.appendChild(row);
+          });
+          dSec.appendChild(dList);
+          bodyEl.appendChild(dSec);
+
+          syncMarkBtn();
+          bodyEl.scrollTop = 0;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function close() {
+          stopSeq();
+          if (modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (modal) {
+          modal.addEventListener('click', (ev) => {
+            if (ev.target === modal) close();
+          });
+        }
+        if (markBtn) {
+          markBtn.addEventListener('click', () => {
+            if (!curKey) return;
+            const doneMap = getDoneMap();
+            if (doneMap[curKey]) return;
+            doneMap[curKey] = Date.now();
+            safeSetJson(STORAGE_KEYS.lessonTheoryDone, doneMap);
+            if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) window.MoyunAccount.scheduleCloudSync();
+            if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+              UserProfile.awardCredits(10);
+            }
+            syncMarkBtn();
+            if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.refresh) {
+              RoadmapEngine.refresh();
+            }
+          });
+        }
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && modal && modal.classList.contains('open')) close();
+        });
+
+        function getStarredEntries() {
+          const map = getStarredMap();
+          const list = [];
+          Object.entries(map).forEach(([id, meta]) => {
+            const parts = String(id).split(':');
+            const kind = parts[0];
+            const lv = Number(parts[1]);
+            const num = Number(parts[2]);
+            const rec = DATA[`${lv}:${num}`];
+            if (!rec) return;
+            const ts = Number(meta && meta.ts) || 0;
+            const lessonTitle = (meta && meta.title) || `Bài ${num}`;
+            if (kind === 'g') {
+              const gIdx = Number(parts[3]);
+              const gp = rec.g && rec.g[gIdx];
+              if (gp) list.push({ id, kind: 'grammar', lv, num, gIdx, lessonTitle, gp, ts });
+            }
+          });
+          list.sort((a, b) => (b.ts - a.ts) || (a.lv - b.lv) || (a.num - b.num));
+          return list;
+        }
+
+        function setStarredSubtab(tab) {
+          activeStarredTab = tab === 'theory' ? 'theory' : 'vocab';
+          const isTheory = activeStarredTab === 'theory';
+          const subtabs = document.getElementById('starred-subtabs');
+          if (subtabs) {
+            subtabs.querySelectorAll('.starred-subtab-btn').forEach((btn) => {
+              const act = btn.dataset.starTab === activeStarredTab;
+              btn.classList.toggle('active', act);
+              btn.setAttribute('aria-selected', String(act));
+            });
+          }
+          const vActions = document.getElementById('starred-vocab-actions');
+          const vControls = document.getElementById('starred-vocab-controls');
+          const vPickbar = document.getElementById('starred-fg-pickbar');
+          const vGrid = document.getElementById('starred-grid');
+          const tControls = document.getElementById('starred-theory-controls');
+          const tGrid = document.getElementById('starred-theory-grid');
+          if (vActions) vActions.classList.toggle('hidden', isTheory);
+          if (vControls) vControls.classList.toggle('hidden', isTheory);
+          if (vPickbar) vPickbar.classList.toggle('hidden', isTheory);
+          if (vGrid) vGrid.classList.toggle('hidden', isTheory);
+          if (tControls) tControls.classList.toggle('hidden', !isTheory);
+          if (tGrid) tGrid.classList.toggle('hidden', !isTheory);
+          if (isTheory) renderStarredTheory();
+        }
+
+        function renderStarredTheory() {
+          const allEntries = getStarredEntries();
+          const cntEl = document.getElementById('starred-tab-theory-cnt');
+          if (cntEl) cntEl.textContent = String(allEntries.length);
+
+          const filterGroup = document.getElementById('starred-theory-filter-group');
+          if (filterGroup) {
+            filterGroup.querySelectorAll('[data-st-filter]').forEach((btn) => {
+              const act = btn.dataset.stFilter === activeTheoryFilter;
+              btn.classList.toggle('active', act);
+              btn.setAttribute('aria-selected', String(act));
+            });
+          }
+
+          const grid = document.getElementById('starred-theory-grid');
+          if (!grid) return;
+
+          const items = allEntries.filter((it) => activeTheoryFilter === 'all' || it.kind === activeTheoryFilter);
+          grid.innerHTML = '';
+
+          if (items.length === 0) {
+            const box = document.createElement('div');
+            box.className = 'starred-empty-box';
+            box.innerHTML =
+              '<div class="starred-empty-ico" aria-hidden="true">★</div>' +
+              '<div class="starred-empty-title">Chưa có Ngữ pháp nào được gắn sao</div>' +
+              '<div class="starred-empty-desc">Mở nút <strong>📖 Ngữ pháp &amp; Hội thoại</strong> trong từng bài ở <strong>Lộ trình</strong>, bấm biểu tượng <strong>★</strong> ở điểm ngữ pháp bạn muốn lưu để ôn lại tại đây.</div>';
+            grid.appendChild(box);
+            return;
+          }
+
+          const frag = document.createDocumentFragment();
+          items.forEach((it) => {
+            const card = document.createElement('article');
+            card.className = 'starred-theory-card';
+
+            const head = document.createElement('div');
+            head.className = 'starred-theory-card-head';
+
+            const meta = document.createElement('div');
+            meta.className = 'starred-theory-meta';
+            const hskBadge = document.createElement('span');
+            hskBadge.className = `hsk-badge lv-${Math.min(3, Math.max(1, it.lv))}`;
+            hskBadge.textContent = `HSK ${it.lv} · Bài ${String(it.num).padStart(2, '0')}`;
+            const kindBadge = document.createElement('span');
+            kindBadge.className = 'starred-pass-badge';
+            kindBadge.textContent = it.kind === 'grammar' ? 'Ngữ pháp' : 'Hội thoại';
+            meta.appendChild(hskBadge);
+            meta.appendChild(kindBadge);
+
+            head.appendChild(meta);
+            head.appendChild(makeStarBtn(it.id, it.lessonTitle, 'Bỏ gắn sao'));
+            card.appendChild(head);
+
+            let dlgListEl = null;
+            if (it.kind === 'grammar') {
+              const title = document.createElement('h4');
+              title.className = 'lt-g-title';
+              title.textContent = it.gp.t;
+              card.appendChild(title);
+
+              const pat = document.createElement('div');
+              pat.className = 'lt-g-pattern';
+              pat.textContent = it.gp.p;
+              card.appendChild(pat);
+
+              const note = document.createElement('p');
+              note.className = 'lt-g-note';
+              note.textContent = it.gp.n;
+              card.appendChild(note);
+
+              const exList = document.createElement('div');
+              exList.className = 'lt-ex-list';
+              it.gp.e.forEach(([zh, py, vi]) => {
+                const row = document.createElement('div');
+                row.className = 'lt-ex-row';
+                const main = document.createElement('div');
+                main.className = 'lt-line-main';
+                main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
+                row.appendChild(main);
+                row.appendChild(makeSpkBtn(zh));
+                exList.appendChild(row);
+              });
+              card.appendChild(exList);
+            } else {
+              const title = document.createElement('h4');
+              title.className = 'lt-g-title';
+              title.textContent = it.lessonTitle;
+              card.appendChild(title);
+
+              dlgListEl = document.createElement('div');
+              dlgListEl.className = 'lt-dlg-list';
+              it.lines.forEach(([spk, zh, py, vi]) => {
+                const row = document.createElement('div');
+                row.className = 'lt-dlg-row';
+                row.dataset.zh = zh;
+                const spkEl = document.createElement('span');
+                spkEl.className = `lt-spk${spk === 'B' ? ' spk-b' : ''}`;
+                spkEl.textContent = spk;
+                const main = document.createElement('div');
+                main.className = 'lt-line-main';
+                main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
+                row.appendChild(spkEl);
+                row.appendChild(main);
+                row.appendChild(makeSpkBtn(zh));
+                dlgListEl.appendChild(row);
+              });
+              card.appendChild(dlgListEl);
+            }
+
+            const foot = document.createElement('div');
+            foot.className = 'starred-theory-foot';
+
+            if (it.kind === 'dialogue' && dlgListEl) {
+              const playBtn = document.createElement('button');
+              playBtn.type = 'button';
+              playBtn.className = 'rm-theory-btn';
+              playBtn.textContent = '▶ Nghe cả đoạn';
+              playBtn.addEventListener('click', () => playDialogueSeq(playBtn, dlgListEl));
+              foot.appendChild(playBtn);
+            } else {
+              const lbl = document.createElement('span');
+              lbl.style.fontSize = '0.76rem';
+              lbl.style.color = '#5a5d84';
+              lbl.textContent = it.lessonTitle;
+              foot.appendChild(lbl);
+            }
+
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'btn btn-secondary starred-practice-one-btn';
+            openBtn.textContent = 'Mở cả bài';
+            openBtn.addEventListener('click', () => open(it.lv, it.num, it.lessonTitle));
+            foot.appendChild(openBtn);
+
+            card.appendChild(foot);
+            frag.appendChild(card);
+          });
+          grid.appendChild(frag);
+        }
+
+        // Wire 2-tab switcher & theory filter inside #starred-panel
+        const subtabsEl = document.getElementById('starred-subtabs');
+        if (subtabsEl) {
+          subtabsEl.addEventListener('click', (ev) => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('.starred-subtab-btn') : null;
+            if (!btn) return;
+            setStarredSubtab(btn.dataset.starTab);
+          });
+        }
+        const stFilterEl = document.getElementById('starred-theory-filter-group');
+        if (stFilterEl) {
+          stFilterEl.addEventListener('click', (ev) => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-st-filter]') : null;
+            if (!btn) return;
+            activeTheoryFilter = btn.dataset.stFilter || 'all';
+            renderStarredTheory();
+          });
+        }
+        renderStarredTheory();
+
+        return { has, isDone, open, close, renderStarredTheory, setStarredSubtab };
+      })();
+
       const RoadmapEngine = (() => {
         const STAGE_SIZE = 8; // max words per balanced stage (5-8 words)
         let toastTimer = null;
@@ -30575,6 +31459,57 @@
           const stageObj = stages[stageIdx];
           if (!stageObj || !stageObj.words || stageObj.words.length === 0) return false;
           return stageObj.words.every((w) => getWordPracticeCount(w.word) >= 1);
+        }
+
+        function getMilestones() {
+          const raw = safeGetJson(STORAGE_KEYS.roadmapMilestones, null);
+          return {
+            stages: raw && raw.stages && typeof raw.stages === 'object' ? raw.stages : {},
+            lessons: raw && raw.lessons && typeof raw.lessons === 'object' ? raw.lessons : {},
+          };
+        }
+
+        function checkAndAwardMilestones(word, levelHint) {
+          const lv = Number(levelHint || state.roadmapLevel || 1);
+          if (lv < 1 || lv > 3) return;
+          const { hasTopics, groups, stages, wordToStageIdx } = getTopicStructureForLevel(lv);
+          const sIdx = wordToStageIdx.get(word);
+          if (sIdx === undefined) return;
+          const st = stages[sIdx];
+          if (!st || !st.words.length) return;
+
+          const ms = getMilestones();
+          let changed = false;
+
+          const stageKey = `${lv}:${st.topicIndex}:${st.localNum}`;
+          if (!ms.stages[stageKey] && st.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
+            ms.stages[stageKey] = Date.now();
+            changed = true;
+            if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+              UserProfile.awardCredits(20);
+            }
+            showToast(`Thông quan Ải ${st.localNum}/${st.localTotal} · Thưởng +20 SC!`);
+          }
+
+          if (hasTopics) {
+            const grp = groups[st.topicIndex - 1];
+            const lessonKey = `${lv}:${st.topicIndex}`;
+            if (grp && grp.words.length && !ms.lessons[lessonKey] && grp.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
+              ms.lessons[lessonKey] = Date.now();
+              changed = true;
+              if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+                UserProfile.awardCredits(50);
+              }
+              const lm = String(grp.topicName || '').match(/^Bài\s*(\d+)/i);
+              const lTag = lm ? `Bài ${String(lm[1]).padStart(2, '0')}` : `Chủ đề ${st.topicIndex}`;
+              showToast(`Hoàn thành ${lTag} (HSK ${lv}) · Thưởng +50 SC!`);
+            }
+          }
+
+          if (changed) {
+            safeSetJson(STORAGE_KEYS.roadmapMilestones, ms);
+            if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) window.MoyunAccount.scheduleCloudSync();
+          }
         }
 
         function showToast(msg) {
@@ -30926,10 +31861,29 @@
 
               const stats = document.createElement('span');
               stats.className = 'roadmap-topic-stats';
-              stats.textContent = `${groupPracticed}/${group.words.length} từ · ${groupClearedStages}/${group.stages.length} ải thông quan`;
+              const lessonCleared = group.stages.length > 0 && groupClearedStages === group.stages.length;
+              stats.textContent = `${groupPracticed}/${group.words.length} từ · ${groupClearedStages}/${group.stages.length} ải${lessonCleared ? ' · ✓ Hoàn thành' : ''}`;
 
+              const rightWrap = document.createElement('div');
+              rightWrap.className = 'roadmap-topic-right';
+
+              const lessonNum = lessonMatch ? Number(lessonMatch[1]) : group.topicIndex;
+              if (typeof LessonTheory !== 'undefined' && LessonTheory.has(state.roadmapLevel, lessonNum)) {
+                const tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                const done = LessonTheory.isDone(state.roadmapLevel, lessonNum);
+                tBtn.className = `rm-theory-btn${done ? ' is-done' : ''}`;
+                tBtn.textContent = done ? '✓ Ngữ pháp & Hội thoại' : '📖 Ngữ pháp & Hội thoại';
+                tBtn.addEventListener('click', (ev) => {
+                  ev.stopPropagation();
+                  LessonTheory.open(state.roadmapLevel, lessonNum, group.topicName);
+                });
+                rightWrap.appendChild(tBtn);
+              }
+
+              rightWrap.appendChild(stats);
               head.appendChild(titleWrap);
-              head.appendChild(stats);
+              head.appendChild(rightWrap);
               section.appendChild(head);
               section.appendChild(grid);
               frag.appendChild(section);
@@ -31009,6 +31963,19 @@
             : `HSK ${state.roadmapLevel} · 第 ${stageNumStr} 关`;
           dom.roadmapDetailProgress.textContent = `${learnedCount}/${total} từ đã luyện`;
           dom.roadmapDetailSeal.classList.toggle('hidden', !cleared);
+          const detailTheoryBtn = document.getElementById('btn-rm-detail-theory');
+          if (detailTheoryBtn) {
+            const lm = String(stageObj.topicName || '').match(/^Bài\s*(\d+)/i);
+            const lNum = lm ? Number(lm[1]) : stageObj.topicIndex;
+            const hasLt = hasTopics && typeof LessonTheory !== 'undefined' && LessonTheory.has(state.roadmapLevel, lNum);
+            detailTheoryBtn.classList.toggle('hidden', !hasLt);
+            if (hasLt) {
+              const done = LessonTheory.isDone(state.roadmapLevel, lNum);
+              detailTheoryBtn.classList.toggle('is-done', done);
+              detailTheoryBtn.textContent = done ? '✓ Ngữ pháp & Hội thoại' : '📖 Ngữ pháp & Hội thoại';
+              detailTheoryBtn.onclick = () => LessonTheory.open(state.roadmapLevel, lNum, stageObj.topicName);
+            }
+          }
 
           // Sync filter buttons
           dom.roadmapFilterBtns.forEach((b) => {
@@ -31377,6 +32344,7 @@
           setPracticeMode,
           launchPracticeFromRoadmap,
           getStagesForLevel,
+          checkAndAwardMilestones,
         };
       })();
 
@@ -34718,6 +35686,9 @@
           const totalMistakes = starredList.reduce((acc, it) => acc + Math.max(0, Number(it.wrongCount || 0)), 0);
 
           if (dom.starredTotalCount) dom.starredTotalCount.textContent = String(totalCount);
+          const tabVocabCnt = document.getElementById('starred-tab-vocab-cnt');
+          if (tabVocabCnt) tabVocabCnt.textContent = String(totalCount);
+          if (typeof LessonTheory !== 'undefined' && LessonTheory.renderStarredTheory) LessonTheory.renderStarredTheory();
           if (dom.starredTotalMistakes) dom.starredTotalMistakes.textContent = String(totalMistakes);
           if (dom.chkAutostarToggle) dom.chkAutostarToggle.checked = autoStarEnabled;
 
@@ -36062,6 +37033,9 @@
         persistPracticeProgress();
         if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.markDirty) {
           RoadmapEngine.markDirty();
+        }
+        if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.checkAndAwardMilestones) {
+          RoadmapEngine.checkAndAwardMilestones(word, lv);
         }
         if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('wordsPracticed', 1);
         let creditDelta = prevCount === 0 ? 10 : 3;
@@ -39847,6 +40821,9 @@ function handleWordCompleted(item, opts = {}) {
             isTestAccount: Boolean(state.userProfile.isTestAccount),
           },
           practiceMap: state.practiceMap || {},
+          lessonTheoryDone: safeGetJson(STORAGE_KEYS.lessonTheoryDone, {}),
+          roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {} }),
+          starredTheory: safeGetJson(STORAGE_KEYS.starredTheory, {}),
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
           starredWords: safeGetJson(STORAGE_KEYS.starredWords, []),
           favSongs: safeGetJson(STORAGE_KEYS.favSongs, []),
@@ -40094,6 +41071,48 @@ function handleWordCompleted(item, opts = {}) {
               words: state.practiceMap,
             });
           }
+          // 2b. Merge lessonTheoryDone & roadmapMilestones (union of completed lessons/stages)
+          if (snap.lessonTheoryDone && typeof snap.lessonTheoryDone === 'object') {
+            const curLt = safeGetJson(STORAGE_KEYS.lessonTheoryDone, {}) || {};
+            const mergedLt = Object.assign({}, curLt);
+            Object.entries(snap.lessonTheoryDone).forEach(([k, ts]) => {
+              const n = Number(ts) || 0;
+              if (n > 0 && (!mergedLt[k] || n < Number(mergedLt[k]))) mergedLt[k] = n;
+            });
+            safeSetJson(STORAGE_KEYS.lessonTheoryDone, mergedLt);
+          }
+          if (snap.roadmapMilestones && typeof snap.roadmapMilestones === 'object') {
+            const curMs = safeGetJson(STORAGE_KEYS.roadmapMilestones, {}) || {};
+            const mergeMap = (locObj, cloudObj) => {
+              const out = Object.assign({}, locObj && typeof locObj === 'object' ? locObj : {});
+              if (cloudObj && typeof cloudObj === 'object') {
+                Object.entries(cloudObj).forEach(([k, ts]) => {
+                  const n = Number(ts) || 0;
+                  if (n > 0 && (!out[k] || n < Number(out[k]))) out[k] = n;
+                });
+              }
+              return out;
+            };
+            safeSetJson(STORAGE_KEYS.roadmapMilestones, {
+              stages: mergeMap(curMs.stages, snap.roadmapMilestones.stages),
+              lessons: mergeMap(curMs.lessons, snap.roadmapMilestones.lessons),
+            });
+          }
+          if (snap.starredTheory && typeof snap.starredTheory === 'object') {
+            const curSt = safeGetJson(STORAGE_KEYS.starredTheory, {}) || {};
+            const mergedSt = Object.assign({}, curSt);
+            Object.entries(snap.starredTheory).forEach(([k, val]) => {
+              if (!val || typeof val !== 'object') return;
+              const ts = Number(val.ts) || Date.now();
+              if (!mergedSt[k] || ts > Number(mergedSt[k].ts || 0)) {
+                mergedSt[k] = { ts, title: String(val.title || '') };
+              }
+            });
+            safeSetJson(STORAGE_KEYS.starredTheory, mergedSt);
+            if (typeof LessonTheory !== 'undefined' && LessonTheory.renderStarredTheory) {
+              try { LessonTheory.renderStarredTheory(); } catch (_) {}
+            }
+          }
           // 3. Merge radicals
           if (snap.radicals && typeof snap.radicals === 'object') {
             const localRad = safeGetJson(STORAGE_KEYS.radicals, {}) || {};
@@ -40185,8 +41204,11 @@ function handleWordCompleted(item, opts = {}) {
           }
           UserProfile.render();
           updateProgressUI();
-          if (state.mode === 'roadmap' && typeof RoadmapEngine !== 'undefined' && RoadmapEngine.renderOverview) {
-            try { RoadmapEngine.renderOverview(false); } catch (_) {}
+          if (typeof RoadmapEngine !== 'undefined') {
+            try {
+              if (state.mode === 'roadmap' && RoadmapEngine.refresh) RoadmapEngine.refresh(false);
+              else if (RoadmapEngine.markDirty) RoadmapEngine.markDirty();
+            } catch (_) {}
           }
           LiveLeaderboard.syncProfile();
         },
@@ -40223,6 +41245,12 @@ function handleWordCompleted(item, opts = {}) {
 
           state.practiceMap = {};
           safeRemoveKey(STORAGE_KEYS.mastered);
+          safeRemoveKey(STORAGE_KEYS.lessonTheoryDone);
+          safeRemoveKey(STORAGE_KEYS.roadmapMilestones);
+          safeRemoveKey(STORAGE_KEYS.starredTheory);
+          if (typeof LessonTheory !== 'undefined' && LessonTheory.renderStarredTheory) {
+            try { LessonTheory.renderStarredTheory(); } catch (_) {}
+          }
 
           safeRemoveKey(STORAGE_KEYS.radicals);
           if (typeof RadicalsEngine !== 'undefined' && RadicalsEngine.load) {
@@ -40249,8 +41277,11 @@ function handleWordCompleted(item, opts = {}) {
           if (dom.profileNameInput) dom.profileNameInput.value = '';
           UserProfile.render();
           updateProgressUI();
-          if (state.mode === 'roadmap' && typeof RoadmapEngine !== 'undefined' && RoadmapEngine.renderOverview) {
-            try { RoadmapEngine.renderOverview(false); } catch (_) {}
+          if (typeof RoadmapEngine !== 'undefined') {
+            try {
+              if (state.mode === 'roadmap' && RoadmapEngine.refresh) RoadmapEngine.refresh(false);
+              else if (RoadmapEngine.markDirty) RoadmapEngine.markDirty();
+            } catch (_) {}
           }
           if (state.mode === 'radicals' && typeof RadicalsEngine !== 'undefined' && RadicalsEngine.render) {
             try { RadicalsEngine.render(); } catch (_) {}
@@ -52933,7 +53964,16 @@ function handleWordCompleted(item, opts = {}) {
         const stageWords = stageObj && Array.isArray(stageObj.words)
           ? stageObj.words
           : allLvWords.slice(stageIdx * 8, (stageIdx + 1) * 8);
-        return { lv, stageIdx, stageWords, allLvWords, st };
+        return { lv, stageIdx, stageObj, stageWords, allLvWords, st };
+      }
+
+      function formatStageLabel(lv, stageObj, stageIdx) {
+        if (stageObj && stageObj.topicName) {
+          const m = String(stageObj.topicName).match(/^Bài\s*(\d+)/i);
+          const lTag = m ? `Bài ${String(m[1]).padStart(2, '0')}` : `Chủ đề ${stageObj.topicIndex}`;
+          return `HSK ${lv} · ${lTag} · Ải ${stageObj.localNum}/${stageObj.localTotal}`;
+        }
+        return `HSK ${lv} · Ải ${(stageIdx || 0) + 1}`;
       }
 
       function getWordRecord(wordStr) {
@@ -53015,6 +54055,7 @@ function handleWordCompleted(item, opts = {}) {
         sqState = {
           lv: data.lv,
           stageNum: data.stageIdx + 1,
+          stageLabel: formatStageLabel(data.lv, data.stageObj, data.stageIdx),
           queue: shuffleArr(items),
           pool: data.allLvWords,
           idx: 0,
@@ -53061,7 +54102,7 @@ function handleWordCompleted(item, opts = {}) {
         }
         const cur = queue[idx];
         sqState.locked = false;
-        if (sqStageTag) sqStageTag.textContent = `HSK ${lv} · Ải ${stageNum}`;
+        if (sqStageTag) sqStageTag.textContent = sqState.stageLabel || `HSK ${lv} · Ải ${stageNum}`;
         if (sqCounter) sqCounter.textContent = `Câu ${idx + 1} / ${queue.length} · Đúng ${correct}`;
         if (sqFill) sqFill.style.width = `${Math.round((idx / queue.length) * 100)}%`;
         if (sqQuestionVi) sqQuestionVi.textContent = cur.vi;
@@ -53285,7 +54326,7 @@ function handleWordCompleted(item, opts = {}) {
         if (source === 'stage') {
           const data = getCurrentStageData();
           if (!data || !data.stageWords.length) return;
-          label = `HSK ${data.lv} · Ải ${data.stageIdx + 1}`;
+          label = formatStageLabel(data.lv, data.stageObj, data.stageIdx);
           cards = data.stageWords.map((it) => {
             const w = String(it && it.word ? it.word : it).trim();
             return buildSrsCardItem(w, it && it.vi, it && it.pinyin);
@@ -53432,7 +54473,8 @@ function handleWordCompleted(item, opts = {}) {
         if (srsPlayWrap) srsPlayWrap.classList.add('hidden');
         if (srsDoneWrap) srsDoneWrap.classList.remove('hidden');
         let bonusTxt = '';
-        if (reviewed >= 5 && window.__moyunBridge && window.__moyunBridge.awardCredits) {
+        const minForBonus = Math.min(5, Math.max(1, Number(srsState.totalInitial) || 5));
+        if (reviewed >= minForBonus && window.__moyunBridge && window.__moyunBridge.awardCredits) {
           window.__moyunBridge.awardCredits(10);
           bonusTxt = ' Thưởng +10 Social Credits!';
         }
@@ -56252,6 +57294,7 @@ function handleWordCompleted(item, opts = {}) {
             activeAudio.onended = null;
             activeAudio.onerror = null;
             activeAudio.onloadedmetadata = null;
+            activeAudio.onplaying = null;
             activeAudio.pause();
             activeAudio.currentTime = 0;
             activeAudio.playbackRate = 1;
@@ -56368,13 +57411,13 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function speakStrictBrowserTts(cleanText, btnEl, mySeq, silentFail, preferMale = false, minScore = 0) {
-        if (mySeq !== runSeq) return false;
+        if (mySeq !== runSeq) return Promise.resolve(false);
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
           if (minScore === 0) {
             clearBtnUI();
             if (!silentFail) showToast('Trình duyệt không hỗ trợ phát âm — hãy dùng Chrome/Edge/Safari.');
           }
-          return false;
+          return Promise.resolve(false);
         }
         const zhVoice = findStrictChineseVoice(preferMale, minScore);
         if (!zhVoice) {
@@ -56382,30 +57425,41 @@ function handleWordCompleted(item, opts = {}) {
             clearBtnUI();
             if (!silentFail) showToast('Máy chưa cài giọng tiếng Trung (zh-CN) — không đọc bằng giọng tiếng Anh.');
           }
-          return false;
+          return Promise.resolve(false);
         }
-        try {
-          const synth = window.speechSynthesis;
-          if (synth.speaking || synth.pending) synth.cancel();
-          const spokenText = (isSingleHanzi(cleanText) && NEUTRAL_ANCHORS[cleanText]) ? NEUTRAL_ANCHORS[cleanText] : cleanText;
-          const u = new SpeechSynthesisUtterance(spokenText);
-          u.voice = zhVoice;
-          u.lang = zhVoice.lang || 'zh-CN';
-          u.rate = isSingleHanzi(cleanText) ? 0.82 : 0.88;
-          u.onstart = () => { if (mySeq === runSeq && btnEl) btnEl.classList.add('speaking'); };
-          u.onend = () => { if (mySeq === runSeq) clearBtnUI(); };
-          u.onerror = () => {
-            if (mySeq === runSeq) {
-              clearBtnUI();
-              if (!silentFail) showToast('Không phát được giọng tiếng Trung trên máy.');
-            }
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            clearInterval(cancelPoll);
+            clearTimeout(safetyTimer);
+            if (mySeq === runSeq) clearBtnUI();
+            resolve(ok);
           };
-          synth.speak(u);
-          return true;
-        } catch (_) {
-          clearBtnUI();
-          return false;
-        }
+          const cancelPoll = setInterval(() => {
+            if (mySeq !== runSeq) finish(false);
+          }, 120);
+          const safetyTimer = setTimeout(() => finish(true), Math.max(5000, cleanText.length * 650));
+          try {
+            const synth = window.speechSynthesis;
+            if (synth.speaking || synth.pending) synth.cancel();
+            const spokenText = (isSingleHanzi(cleanText) && NEUTRAL_ANCHORS[cleanText]) ? NEUTRAL_ANCHORS[cleanText] : cleanText;
+            const u = new SpeechSynthesisUtterance(spokenText);
+            u.voice = zhVoice;
+            u.lang = zhVoice.lang || 'zh-CN';
+            u.rate = isSingleHanzi(cleanText) ? 0.82 : 0.88;
+            u.onstart = () => { if (mySeq === runSeq && btnEl) btnEl.classList.add('speaking'); };
+            u.onend = () => finish(true);
+            u.onerror = () => {
+              if (mySeq === runSeq && !silentFail) showToast('Không phát được giọng tiếng Trung trên máy.');
+              finish(false);
+            };
+            synth.speak(u);
+          } catch (_) {
+            finish(false);
+          }
+        });
       }
 
       function playUrlWithTimeout(url, mySeq, timeoutMs, rate = 1, vol = 1) {
@@ -56428,6 +57482,7 @@ function handleWordCompleted(item, opts = {}) {
             audio.onended = null;
             audio.onerror = null;
             audio.onloadedmetadata = null;
+            audio.onplaying = null;
           };
 
           audio.onerror = () => {
@@ -56443,6 +57498,10 @@ function handleWordCompleted(item, opts = {}) {
             }
           };
 
+          audio.onplaying = () => {
+            clearTimeout(timer);
+          };
+
           audio.onended = () => {
             if (settled) return;
             settled = true;
@@ -56452,6 +57511,7 @@ function handleWordCompleted(item, opts = {}) {
 
           audio.src = url;
           try {
+            audio.muted = false;
             audio.playbackRate = rate;
             audio.volume = vol;
           } catch (_) {}
@@ -56533,7 +57593,7 @@ function handleWordCompleted(item, opts = {}) {
         activeBtn = btnEl || null;
         if (btnEl) btnEl.classList.add('speaking');
 
-        // 1. Native human speaker (hugolpz/audio-cmn) -> Natural/Google/Apple browser voice -> Youdao -> any zh-CN
+        // 1. Native human speaker (hugolpz/audio-cmn for 1-6 hanzi vocab) -> Youdao MP3 for sentences & fallback -> browser zh-CN
         if (ttsMode === 'native') {
           const ok = await playAudioCmn(clean, mySeq);
           if (mySeq !== runSeq) return;
@@ -56541,12 +57601,11 @@ function handleWordCompleted(item, opts = {}) {
             clearBtnUI();
             return;
           }
-          if (speakStrictBrowserTts(clean, btnEl, mySeq, true, false, 50)) return;
         }
 
         // 2. Local browser voice mode (prefers Natural/Google/Apple zh-CN)
         if (ttsMode === 'local') {
-          if (speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
+          if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
         }
 
         // 3. Pinyin+Tone stitched syllable mode (optional)
@@ -56566,7 +57625,7 @@ function handleWordCompleted(item, opts = {}) {
         const cacheKey = `dict:${clean}`;
         const cached = ttsResolvedCache.get(cacheKey);
         if (cached === 'speech') {
-          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
+          await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
           return;
         }
 
@@ -56578,7 +57637,7 @@ function handleWordCompleted(item, opts = {}) {
         for (let i = 0; i < urls.length; i++) {
           if (mySeq !== runSeq) return;
           try {
-            await playUrlWithTimeout(urls[i], mySeq, 2400, 1.0, 1.0);
+            await playUrlWithTimeout(urls[i], mySeq, clean.length > 6 ? 4200 : 2400, 1.0, 1.0);
             if (mySeq === runSeq) {
               ttsResolvedCache.set(cacheKey, urls[i]);
               clearBtnUI();
@@ -56590,7 +57649,7 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         if (mySeq === runSeq) {
-          speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
+          await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
         }
       }
 
