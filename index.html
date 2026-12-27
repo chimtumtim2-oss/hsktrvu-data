@@ -11192,7 +11192,10 @@
     .shop-test-pad-canvas-wrap[data-preview-metallic="rainbow"]::after,
     html[data-ink-metallic="blackgold"] .writer-box::after,
     html[data-ink-metallic="blackgold"] .fg-freehand-pad::after,
-    .shop-test-pad-canvas-wrap[data-preview-metallic="blackgold"]::after {
+    .shop-test-pad-canvas-wrap[data-preview-metallic="blackgold"]::after,
+    html[data-ink-metallic="ziwei"] .writer-box::after,
+    html[data-ink-metallic="ziwei"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="ziwei"]::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -11241,6 +11244,11 @@
     html[data-ink-metallic="blackgold"] .fg-freehand-pad::after,
     .shop-test-pad-canvas-wrap[data-preview-metallic="blackgold"]::after {
       background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.38) 38%, rgba(254, 240, 138, 0.68) 52%, rgba(180, 83, 9, 0.36) 66%, transparent 100%);
+    }
+    html[data-ink-metallic="ziwei"] .writer-box::after,
+    html[data-ink-metallic="ziwei"] .fg-freehand-pad::after,
+    .shop-test-pad-canvas-wrap[data-preview-metallic="ziwei"]::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(147, 51, 234, 0.28) 34%, rgba(216, 180, 254, 0.56) 48%, rgba(254, 240, 138, 0.62) 55%, rgba(168, 85, 247, 0.28) 70%, transparent 100%);
     }
     body.ultra-ldm-mode .writer-box::after,
     body.ultra-ldm-mode .fg-freehand-pad::after,
@@ -19814,6 +19822,27 @@
     .shop-item-card.is-equipped {
       border-color: #236e56; background: rgba(35, 110, 86, 0.07);
     }
+    .shop-item-card.is-mythic-9999 {
+      position: relative;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(192, 132, 252, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 8% 92%, rgba(250, 204, 21, 0.12) 0%, transparent 46%),
+        linear-gradient(155deg, #fdfbff 0%, #f6effe 58%, #f1e6fd 100%);
+      border: 1.6px solid rgba(139, 92, 246, 0.52);
+      box-shadow: 0 6px 20px rgba(88, 28, 135, 0.10), inset 0 0 0 1px rgba(254, 240, 138, 0.36);
+    }
+    .shop-item-card.is-mythic-9999.is-equipped {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 1.5px rgba(250, 204, 21, 0.55), 0 8px 22px rgba(109, 40, 217, 0.18);
+    }
+    .shop-item-card.is-mythic-9999 .shop-price {
+      color: #6d28d9;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(250, 204, 21, 0.18));
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
     .shop-item-head { display: flex; align-items: center; gap: 8px; }
     .shop-swatch {
       width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(0, 0, 0, 0.18); flex-shrink: 0;
@@ -20557,6 +20586,82 @@
       color: rgba(233, 213, 255, 0.78);
     }
 
+    /* V176 Mythic 9999 Paper: Bạch Ngọc Tử Hà (白玉紫霞) — Pearl-White Lavender Paper + Animated Luxury Galaxy Border */
+    @property --ziwei-border-ang {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes ziweiBorderOrbit {
+      0%   { --ziwei-border-ang: 0deg; }
+      100% { --ziwei-border-ang: 360deg; }
+    }
+    @keyframes ziweiCornerGlint {
+      0%, 100% { opacity: 0.46; }
+      50% { opacity: 0.96; }
+    }
+    html[data-writer-paper="paper_ziwei_pearl"] .writer-box,
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_ziwei_pearl"] {
+      border: 2.5px solid transparent !important;
+      background-color: transparent !important;
+      background-image:
+        radial-gradient(ellipse 68% 52% at 14% 12%, rgba(196, 181, 253, 0.18) 0%, transparent 56%),
+        radial-gradient(ellipse 64% 52% at 86% 88%, rgba(216, 180, 254, 0.20) 0%, transparent 58%),
+        radial-gradient(circle at 86% 14%, rgba(254, 240, 138, 0.14) 0%, transparent 38%),
+        linear-gradient(152deg, #ffffff 0%, #fcfaff 48%, #f6effe 82%, #efe4fd 100%),
+        conic-gradient(
+          from var(--ziwei-border-ang),
+          #4c1d95 0deg,
+          #7c3aed 55deg,
+          #c084fc 112deg,
+          #fde047 154deg,
+          #ffffff 178deg,
+          #e9d5ff 212deg,
+          #6d28d9 282deg,
+          #3b0764 326deg,
+          #4c1d95 360deg
+        ) !important;
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box !important;
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box !important;
+      box-shadow:
+        0 4px 12px rgba(88, 28, 135, 0.14),
+        inset 0 0 18px rgba(196, 181, 253, 0.22) !important;
+      animation: ziweiBorderOrbit 5.6s linear infinite !important;
+    }
+    html[data-writer-paper="paper_ziwei_pearl"] .writer-box.active {
+      box-shadow:
+        0 0 0 2px rgba(168, 85, 247, 0.30),
+        0 6px 16px rgba(88, 28, 135, 0.18),
+        inset 0 0 20px rgba(196, 181, 253, 0.26) !important;
+    }
+    .ziwei-paper-stars-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      display: block;
+      border-radius: inherit;
+      opacity: 0.65;
+    }
+    .shop-test-pad-canvas {
+      z-index: 3 !important;
+    }
+    html[data-writer-paper="paper_ziwei_pearl"] .mizige-svg line,
+    html[data-writer-paper="paper_ziwei_pearl"] .mizige-svg rect,
+    .shop-test-pad-canvas-wrap[data-preview-paper="paper_ziwei_pearl"] .mizige-svg line {
+      stroke: rgba(124, 58, 237, 0.24) !important;
+    }
+    html[data-writer-paper="paper_ziwei_pearl"] .writer-box-index {
+      color: rgba(109, 40, 217, 0.78);
+    }
+    html[data-writer-paper="paper_ziwei_pearl"] body.ultra-ldm-mode .writer-box,
+    body.ultra-ldm-mode .shop-test-pad-canvas-wrap[data-preview-paper="paper_ziwei_pearl"] {
+      border-color: #9333ea !important;
+      animation: none !important;
+    }
+
     html[data-writer-paper="paper_pattern"] .writer-box {
       background:
         linear-gradient(155deg, #fffdf8 0%, #f8f2e4 100%) !important;
@@ -20649,6 +20754,40 @@
       color: #fef08a;
       box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.65), 0 0 24px rgba(250, 204, 21, 0.62), inset 0 0 0 2px rgba(254, 240, 138, 0.72);
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+    @keyframes ziweiStampShowcaseShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-2px, 3px, 0); }
+      50% { transform: translate3d(2px, -2px, 0); }
+      75% { transform: translate3d(-1px, 1px, 0); }
+    }
+    .shop-live-showcase.is-ziwei-shake {
+      animation: ziweiStampShowcaseShake 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stamp-seal-pop.stamp-style-ziwei {
+      width: 74px;
+      height: 74px;
+      font-size: 1.54rem;
+      letter-spacing: 0.06em;
+      border: 3px double #fde047;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(254, 240, 138, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 80% 82%, rgba(192, 132, 252, 0.38) 0%, transparent 44%),
+        linear-gradient(145deg, #120426 0%, #3b0764 46%, #6d28d9 82%, #2e1065 100%);
+      color: #fef9c3;
+      box-shadow:
+        0 0 0 2px rgba(147, 51, 234, 0.82),
+        0 0 0 4.5px rgba(253, 224, 71, 0.38),
+        0 0 26px rgba(147, 51, 234, 0.76),
+        0 0 40px rgba(250, 204, 21, 0.42),
+        inset 0 0 0 2px rgba(254, 240, 138, 0.82),
+        inset 0 0 14px rgba(192, 132, 252, 0.42);
+      text-shadow: 0 0 10px rgba(253, 224, 71, 0.85), 0 1px 6px rgba(10, 3, 24, 0.92);
+    }
+    .stamp-seal-pop.stamp-style-ziwei.stamp-anim-t3::after {
+      border: 3px solid rgba(253, 224, 71, 0.96);
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.92), 0 0 42px rgba(250, 204, 21, 0.72);
     }
     /* V153: Tiered Stamp Slam Animations (Tier 1: crisp bounce, Tier 2: heavy slam + shockwave, Tier 3: imperial drop + gold halo + shine) */
     @keyframes stampSlamT1 {
@@ -20779,7 +20918,8 @@
     .name-fx-flame,
     .name-fx-sakura,
     .name-fx-aurora,
-    .name-fx-blackgold {
+    .name-fx-blackgold,
+    .name-fx-ziwei {
       position: relative;
       display: inline-block;
       background-size: 200% 100% !important;
@@ -20854,6 +20994,76 @@
       color: #eab308 !important;
       animation: nameOrnPulse 2.6s ease-in-out infinite;
     }
+    /* V176 Mythic 9999 Name Color: Ngân Hà Tử Tinh (银河紫星) — Flowing Violet-Gold Text + Orbiting Galaxy Starlight Halo */
+    @keyframes ziweiStarOrbitA {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.88); opacity: 0.75; }
+      50%  { transform: translate3d(0, -2.5px, 0) rotate(180deg) scale(1.18); opacity: 1; }
+      100% { transform: translate3d(0, 0, 0) rotate(360deg) scale(0.88); opacity: 0.75; }
+    }
+    @keyframes ziweiStarOrbitB {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.12); opacity: 1; }
+      50%  { transform: translate3d(0, 2px, 0) rotate(-180deg) scale(0.82); opacity: 0.68; }
+      100% { transform: translate3d(0, 0, 0) rotate(-360deg) scale(1.12); opacity: 1; }
+    }
+    @keyframes ziweiGalaxyRibbonDrift {
+      0%   { background-position: 0% 50%, 100% 50%; }
+      50%  { background-position: 100% 50%, 0% 50%; }
+      100% { background-position: 0% 50%, 100% 50%; }
+    }
+    .name-fx-ziwei {
+      background-image: linear-gradient(90deg, #3b0764 0%, #6d28d9 18%, #a855f7 36%, #e9d5ff 47%, #fde047 52%, #e9d5ff 58%, #a855f7 72%, #6d28d9 88%, #3b0764 100%) !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.015em;
+      animation: nameFlowLTR 5.2s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(147, 51, 234, 0.32));
+    }
+    .name-fx-ziwei::before {
+      content: "✦";
+      display: inline-block;
+      margin-right: 4px;
+      font-size: 0.80em;
+      vertical-align: 0.06em;
+      background: none !important;
+      -webkit-text-fill-color: #a855f7 !important;
+      color: #a855f7 !important;
+      filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.9));
+      animation: ziweiStarOrbitA 4.2s ease-in-out infinite;
+    }
+    .name-fx-ziwei::after {
+      content: "✧";
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.78em;
+      vertical-align: 0.08em;
+      background: none !important;
+      -webkit-text-fill-color: #eab308 !important;
+      color: #eab308 !important;
+      filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.92));
+      animation: ziweiStarOrbitB 3.6s ease-in-out infinite;
+    }
+    /* Surrounding Milky Way Galaxy Ribbon & Starfield Halo on Leaderboard / Popout / Header / Shop Preview */
+    .lb-name-primary:has(.name-fx-ziwei),
+    .popout-player-name:has(.name-fx-ziwei) {
+      position: relative;
+      padding: 2px 10px 2px 8px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 12% 24%, rgba(254, 240, 138, 0.92) 0%, transparent 6%),
+        radial-gradient(circle at 88% 76%, rgba(192, 132, 252, 0.90) 0%, transparent 7%),
+        radial-gradient(circle at 52% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 5%),
+        radial-gradient(circle at 76% 22%, rgba(253, 224, 71, 0.76) 0%, transparent 5%),
+        linear-gradient(110deg, rgba(88, 28, 135, 0.14) 0%, rgba(168, 85, 247, 0.22) 38%, rgba(250, 204, 21, 0.16) 62%, rgba(109, 40, 217, 0.14) 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 220% 100%;
+      border: 1px solid rgba(168, 85, 247, 0.44);
+      box-shadow: 0 0 12px rgba(147, 51, 234, 0.22), inset 0 0 10px rgba(216, 180, 254, 0.22);
+      animation: ziweiGalaxyRibbonDrift 6.5s ease-in-out infinite;
+    }
+    .popout-player-name:has(.name-fx-ziwei) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+    }
     /* V155: Nameplate Card Aura & Metallic/Themed Sheen Sweep (Shop Preview Chips + Header Profile Card) */
     .shop-live-name-chip[data-name-fx],
     .profile-card-box[data-name-fx] {
@@ -20880,6 +21090,30 @@
       border-color: rgba(217, 164, 38, 0.85) !important;
       box-shadow: 0 0 0 1px rgba(254, 240, 138, 0.42), 0 6px 20px rgba(180, 120, 16, 0.26) !important;
     }
+    .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"],
+    .profile-card-box[data-name-fx="name_ziwei_galaxy"] {
+      border-color: rgba(168, 85, 247, 0.76) !important;
+      box-shadow:
+        0 0 0 1px rgba(254, 240, 138, 0.44),
+        0 0 18px rgba(147, 51, 234, 0.30),
+        0 6px 22px rgba(76, 29, 149, 0.22) !important;
+    }
+    .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"]::after,
+    .profile-card-box[data-name-fx="name_ziwei_galaxy"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 12% 22%, rgba(254, 240, 138, 0.92) 0%, transparent 3.4%),
+        radial-gradient(circle at 86% 24%, rgba(192, 132, 252, 0.95) 0%, transparent 3.8%),
+        radial-gradient(circle at 22% 82%, rgba(216, 180, 254, 0.88) 0%, transparent 3.2%),
+        radial-gradient(circle at 78% 80%, rgba(253, 224, 71, 0.88) 0%, transparent 3.4%),
+        radial-gradient(circle at 52% 14%, rgba(255, 255, 255, 0.86) 0%, transparent 2.6%),
+        radial-gradient(ellipse 90% 42% at 50% 50%, rgba(147, 51, 234, 0.14) 0%, rgba(250, 204, 21, 0.08) 52%, transparent 78%);
+      animation: ziweiCornerGlint 2.8s ease-in-out infinite;
+    }
     .shop-live-name-chip[data-name-fx="name_flame"]::before,
     .profile-card-box[data-name-fx="name_flame"]::before,
     .shop-live-name-chip[data-name-fx="name_sakura"]::before,
@@ -20887,7 +21121,9 @@
     .shop-live-name-chip[data-name-fx="name_aurora"]::before,
     .profile-card-box[data-name-fx="name_aurora"]::before,
     .shop-live-name-chip[data-name-fx="name_blackgold"]::before,
-    .profile-card-box[data-name-fx="name_blackgold"]::before {
+    .profile-card-box[data-name-fx="name_blackgold"]::before,
+    .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"]::before,
+    .profile-card-box[data-name-fx="name_ziwei_galaxy"]::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -20912,6 +21148,10 @@
     .profile-card-box[data-name-fx="name_blackgold"]::before {
       background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.26) 40%, rgba(254, 249, 195, 0.58) 52%, rgba(217, 119, 6, 0.24) 64%, transparent 100%);
     }
+    .shop-live-name-chip[data-name-fx="name_ziwei_galaxy"]::before,
+    .profile-card-box[data-name-fx="name_ziwei_galaxy"]::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(147, 51, 234, 0.28) 32%, rgba(216, 180, 254, 0.52) 48%, rgba(254, 240, 138, 0.58) 56%, rgba(168, 85, 247, 0.24) 70%, transparent 100%);
+    }
     .profile-score-card .name-fx-gold,
     .profile-score-card .name-fx-jade,
     .profile-score-card .name-fx-aurora,
@@ -20919,7 +21159,8 @@
     .profile-score-card .name-fx-frost,
     .profile-score-card .name-fx-flame,
     .profile-score-card .name-fx-sakura,
-    .profile-score-card .name-fx-blackgold {
+    .profile-score-card .name-fx-blackgold,
+    .profile-score-card .name-fx-ziwei {
       display: inline-block;
       color: transparent !important;
       -webkit-text-fill-color: transparent !important;
@@ -20928,8 +21169,22 @@
     .profile-score-card[data-pframe="shop_dragon"] .name-fx-blackgold,
     .profile-score-card[data-pframe="shop_qilin"] .name-fx-blackgold,
     .profile-score-card[data-pframe="shop_xuanwu"] .name-fx-blackgold,
-    .profile-score-card[data-pframe="shop_phoenix"] .name-fx-blackgold {
+    .profile-score-card[data-pframe="shop_phoenix"] .name-fx-blackgold,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .name-fx-blackgold {
       background-image: linear-gradient(90deg, #b8860b 0%, #f5c542 26%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #f5c542 74%, #b8860b 100%) !important;
+    }
+    .shop-live-name-chip.is-dark .name-fx-ziwei,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="shop_qilin"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="shop_dragon"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="shop_xuanwu"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="shop_phoenix"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="dev"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="admin"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="pro"] .name-fx-ziwei,
+    .profile-score-card[data-pframe="hsk3_calli"] .name-fx-ziwei {
+      background-image: linear-gradient(90deg, #a855f7 0%, #d8b4fe 24%, #fef08a 46%, #ffffff 50%, #fef08a 54%, #d8b4fe 76%, #a855f7 100%) !important;
+      filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.65));
     }
 
     /* 1D. Supreme 3D Shop Frames: Phoenix (朱雀 · 1120 xu) & White Tiger (白虎 · 1420 xu) */
@@ -21132,6 +21387,37 @@
       --glare-col: rgba(254, 240, 138, 0.52);
       --edge-col: rgba(250, 204, 21, 0.98);
     }
+    @keyframes ziweiAuraPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(192, 132, 252, 0.82),
+          0 0 32px rgba(147, 51, 234, 0.72),
+          0 0 72px rgba(250, 204, 21, 0.36),
+          0 20px 54px rgba(10, 4, 26, 0.94),
+          inset 0 0 38px rgba(168, 85, 247, 0.26);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2.6px rgba(254, 240, 138, 0.95),
+          0 0 48px rgba(168, 85, 247, 0.92),
+          0 0 96px rgba(250, 204, 21, 0.52),
+          0 24px 60px rgba(10, 4, 26, 0.98),
+          inset 0 0 46px rgba(216, 180, 254, 0.34);
+      }
+    }
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] {
+      background:
+        radial-gradient(ellipse 72% 44% at 24% 16%, rgba(168, 85, 247, 0.32) 0%, transparent 56%),
+        radial-gradient(ellipse 68% 42% at 80% 82%, rgba(250, 204, 21, 0.20) 0%, transparent 54%),
+        radial-gradient(circle at 50% 48%, rgba(91, 33, 182, 0.28) 0%, transparent 62%),
+        linear-gradient(155deg, #0b041a 0%, #1b0a3b 48%, #070312 100%) !important;
+      border: 1.5px solid rgba(216, 180, 254, 0.52) !important;
+      padding-bottom: 40px !important;
+      color: #faf5ff !important;
+      animation: ziweiAuraPulse 3.0s ease-in-out infinite;
+      --glare-col: rgba(233, 213, 255, 0.52);
+      --edge-col: rgba(253, 224, 71, 0.94);
+    }
     .profile-score-card[data-pframe="shop_xuanwu"] .profile-score-val,
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-player-name,
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-name,
@@ -21141,7 +21427,12 @@
     .profile-score-card[data-pframe="shop_qilin"] .popout-player-name,
     .profile-score-card[data-pframe="shop_qilin"] .popout-name,
     .profile-score-card[data-pframe="shop_qilin"] .popout-title,
-    .profile-score-card[data-pframe="shop_qilin"] .modal-title {
+    .profile-score-card[data-pframe="shop_qilin"] .modal-title,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-score-val,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-player-name,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-name,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-title,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .modal-title {
       color: #ffffff !important;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
     }
@@ -21154,31 +21445,42 @@
     .profile-score-card[data-pframe="shop_qilin"] .profile-rr-head,
     .profile-score-card[data-pframe="shop_qilin"] .profile-rank-next,
     .profile-score-card[data-pframe="shop_qilin"] .popout-stats-row,
-    .profile-score-card[data-pframe="shop_qilin"] .popout-stats {
+    .profile-score-card[data-pframe="shop_qilin"] .popout-stats,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-score-label,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-rr-head,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-rank-next,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-stats-row,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-stats {
       color: rgba(240, 249, 255, 0.9) !important;
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-peak-row,
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-cabinet-btn,
     .profile-score-card[data-pframe="shop_qilin"] .popout-peak-row,
-    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-btn {
+    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-btn,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-peak-row,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-cabinet-btn {
       background: rgba(255, 255, 255, 0.13);
       border-color: rgba(255, 255, 255, 0.34);
       color: #ffffff;
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-cabinet-drawer,
-    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-drawer {
+    .profile-score-card[data-pframe="shop_qilin"] .popout-cabinet-drawer,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-cabinet-drawer {
       background: rgba(12, 10, 18, 0.84);
       border-color: rgba(255, 255, 255, 0.24);
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .popout-peak-item,
-    .profile-score-card[data-pframe="shop_qilin"] .popout-peak-item {
+    .profile-score-card[data-pframe="shop_qilin"] .popout-peak-item,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .popout-peak-item {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .profile-recent-box,
     .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box,
     .profile-score-card[data-pframe="shop_qilin"] .profile-recent-box,
-    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box {
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-recent-box,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-favsong-box {
       background: rgba(10, 12, 20, 0.72);
       border-color: rgba(255, 255, 255, 0.24);
       color: #f8fafc;
@@ -21192,18 +21494,21 @@
     .profile-score-card[data-pframe="shop_phoenix"] .profile-favsong-box .lrc-track,
     .profile-score-card[data-pframe="shop_tiger"] .profile-favsong-box .lrc-track,
     .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box .lrc-track,
-    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-track {
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-track,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-favsong-box .lrc-track {
       color: #ffffff !important;
     }
     .profile-score-card[data-pframe="shop_dragon"] .profile-favsong-box .lrc-artist,
     .profile-score-card[data-pframe="shop_phoenix"] .profile-favsong-box .lrc-artist,
     .profile-score-card[data-pframe="shop_tiger"] .profile-favsong-box .lrc-artist,
     .profile-score-card[data-pframe="shop_xuanwu"] .profile-favsong-box .lrc-artist,
-    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-artist {
+    .profile-score-card[data-pframe="shop_qilin"] .profile-favsong-box .lrc-artist,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .profile-favsong-box .lrc-artist {
       color: rgba(241, 245, 249, 0.78) !important;
     }
     .profile-score-card[data-pframe="shop_xuanwu"] .modal-close-x,
-    .profile-score-card[data-pframe="shop_qilin"] .modal-close-x {
+    .profile-score-card[data-pframe="shop_qilin"] .modal-close-x,
+    .profile-score-card[data-pframe="shop_ziwei_galaxy"] .modal-close-x {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(255, 255, 255, 0.28);
       color: #ffffff;
@@ -26458,6 +26763,9 @@
           } else if (stId === 'stamp_yulan') {
             sealChar = '御览';
             extraStampCls = ' stamp-style-yulan stamp-anim-t3';
+          } else if (stId === 'stamp_ziwei') {
+            sealChar = '紫微';
+            extraStampCls = ' stamp-style-ziwei stamp-anim-t3';
           } else if (stId === 'stamp_shen') {
             sealChar = '神';
             extraStampCls = ' stamp-style-imperial stamp-anim-t2';
@@ -26479,6 +26787,14 @@
             seal.appendChild(plus);
           }
           overlay.appendChild(seal);
+          if (stId === 'stamp_ziwei' && typeof window.__moyunSpawnBurst === 'function') {
+            setTimeout(() => {
+              const sr = seal.getBoundingClientRect();
+              if (sr.width > 0) {
+                window.__moyunSpawnBurst('stamp_ziwei_slam', sr.left + sr.width * 0.5, sr.top + sr.height * 0.5);
+              }
+            }, 145);
+          }
 
           // 2px crisp impact shake on writing stage
           stageEl.classList.remove('stamp-impact');
@@ -39052,9 +39368,23 @@
             : null;
           const core = fxPaint ? fxPaint.fill : (colorCore !== undefined ? colorCore : pal.handCore);
           const isBlackGoldInk = window.__moyunInkId === 'ink_blackgold';
+          const isZiweiInk = !isErrColor && window.__moyunInkId === 'ink_ziwei_galaxy';
           const isKaishu = brushMode === 'kaishu';
           const isFeibai = brushMode === 'feibai';
           const isStarlight = brushMode === 'starlight';
+          if (isZiweiInk) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-over';
+            ctx.fillStyle = 'rgba(216, 180, 254, 0.44)';
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = Math.min(0.85, alpha);
+            ctx.beginPath();
+            if (isKaishu) ctx.ellipse(x, y, r * 1.32 + 1.1, Math.max(0.5, r * 0.74 + 1.0), -0.68, 0, Math.PI * 2);
+            else ctx.arc(x, y, r + 1.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
           if (isBlackGoldInk) {
             // Crisp razor-sharp gold-leaf border behind pure obsidian lacquer (zero muddy blur!)
             ctx.save();
@@ -47538,6 +47868,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'shop_tiger', name: '白虎啸雪 · Bạch Hổ Tuyết', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (1420 墨币)', dot: '#38bdf8', ink: '#bae6fd', inkSoft: 'rgba(56,189,248,0.34)', accent: '#e0f2fe', petal: '#ffffff', style: 'shop_tiger' },
         { id: 'shop_xuanwu', name: '玄武镇海 · Huyền Vũ', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (1570 墨币)', dot: '#2dd4bf', ink: '#5eead4', inkSoft: 'rgba(45,212,191,0.34)', accent: '#99f6e4', petal: '#38bdf8', style: 'shop_xuanwu' },
         { id: 'shop_qilin', name: '麒麟圣兽 · Kỳ Lân Đế Vương', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (2220 墨币)', dot: '#facc15', ink: '#fde047', inkSoft: 'rgba(168,85,247,0.38)', accent: '#e9d5ff', petal: '#fef08a', style: 'shop_qilin' },
+        { id: 'shop_ziwei_galaxy', name: '紫微星河 · Tử Vi Tinh Hà', kind: 'shop', reqLabel: 'Cửa hàng Mực Xu (9999 墨币)', dot: '#a855f7', ink: '#d8b4fe', inkSoft: 'rgba(168,85,247,0.44)', accent: '#fde047', petal: '#fef9c3', style: 'shop_ziwei_galaxy' },
         { id: 'iron', name: '枯枝初墨', kind: 'rank', minSc: 0, reqLabel: '黑铁一 (0 SC)', dot: '#6b7075', ink: '#4c5157', inkSoft: 'rgba(107,112,117,0.28)', accent: '#6b7075', petal: '#8e949b', style: 'iron' },
         { id: 'bronze', name: '铜芦摇秋', kind: 'rank', minSc: 300, reqLabel: '青铜一 (300 SC)', dot: '#9c6b43', ink: '#7d502d', inkSoft: 'rgba(156,107,67,0.30)', accent: '#b88356', petal: '#dcb388', style: 'bronze' },
         { id: 'silver', name: '银雪寒梅', kind: 'rank', minSc: 600, reqLabel: '白银一 (600 SC)', dot: '#6e7c8a', ink: '#435363', inkSoft: 'rgba(110,124,138,0.28)', accent: '#d8e4f0', petal: '#ffffff', style: 'silver' },
@@ -47887,6 +48218,7 @@ function handleWordCompleted(item, opts = {}) {
         let sealFlash = 0;
         let isHovering = false;
         let lastTrailTs = 0;
+        let ziweiPhase = 0;
 
         function growTree(rng, x, y, angle, length, thickness, depth, maxDepth, startDelay, spriteKey, blossomScale) {
           const endX = x + Math.cos(angle) * length;
@@ -48249,6 +48581,7 @@ function handleWordCompleted(item, opts = {}) {
           } else {
             sceneTime += dt;
             elapsed += dt;
+            ziweiPhase += dt * (isHovering ? 1.25 : 0.72);
             if (windBoost !== 0) windBoost *= Math.pow(0.06, dt);
             if (Math.abs(windBoost) < 0.02) windBoost = 0;
             if (sealFlash > 0) sealFlash = Math.max(0, sealFlash - dt * 1.6);
@@ -48258,12 +48591,14 @@ function handleWordCompleted(item, opts = {}) {
           ctx.clearRect(0, 0, w, h);
 
           // Delicate hairline inner border
-          ctx.save();
-          ctx.strokeStyle = def.accent;
-          ctx.globalAlpha = def.style === 'radiant' || def.style === 'pro' || def.style === 'admin' ? 0.34 : 0.2;
-          ctx.lineWidth = 1.3;
-          ctx.strokeRect(5, 5, w - 10, h - 10);
-          ctx.restore();
+          if (def.style !== 'shop_ziwei_galaxy') {
+            ctx.save();
+            ctx.strokeStyle = def.accent;
+            ctx.globalAlpha = def.style === 'radiant' || def.style === 'pro' || def.style === 'admin' ? 0.34 : 0.2;
+            ctx.lineWidth = 1.3;
+            ctx.strokeRect(5, 5, w - 10, h - 10);
+            ctx.restore();
+          }
 
           // Special per-tier background atmospheric ribbons / water / shimmer (under branches)
           if (def.style === 'admin') {
@@ -48860,6 +49195,84 @@ function handleWordCompleted(item, opts = {}) {
               ctx.fill();
             }
             ctx.restore();
+          } else if (def.style === 'shop_ziwei_galaxy') {
+            ctx.save();
+            // Sweeping translucent Milky Way diagonal nebula band
+            const mw = ctx.createLinearGradient(0, h * 0.92, w, h * 0.08);
+            mw.addColorStop(0, 'rgba(109,40,217,0.03)');
+            mw.addColorStop(0.32, 'rgba(168,85,247,0.22)');
+            mw.addColorStop(0.52, 'rgba(253,224,71,0.16)');
+            mw.addColorStop(0.72, 'rgba(192,132,252,0.20)');
+            mw.addColorStop(1, 'rgba(88,28,135,0.03)');
+            ctx.strokeStyle = mw;
+            ctx.lineWidth = Math.max(26, Math.min(w, h) * 0.14);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.02, h * 0.86);
+            ctx.bezierCurveTo(w * 0.34, h * 0.56, w * 0.66, h * 0.42, w * 0.98, h * 0.14);
+            ctx.stroke();
+
+            // Subtle imperial calligraphy watermark '紫' & '微'
+            ctx.fillStyle = 'rgba(216, 180, 254, 0.075)';
+            ctx.font = '400 84px "Ma Shan Zheng", "ToneOZ-Tsuipita-TC", "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('紫', w * 0.20, h * 0.26);
+            ctx.fillText('微', w * 0.80, h * 0.74);
+
+            // Live DEV-inspired Violet-Gold Constellation Star-Network (continuous phase, zero hover jump)
+            const nStars = isLdm ? 10 : 22;
+            const zPts = [];
+            for (let i = 0; i < nStars; i++) {
+              const bx = ((i * 73.1 + 17) % 88 + 6) * 0.01 * w;
+              const by = ((i * 47.3 + 11) % 86 + 7) * 0.01 * h;
+              const dx = isLdm ? 0 : Math.sin(ziweiPhase * 0.52 + i * 1.7) * 14;
+              const dy = isLdm ? 0 : Math.cos(ziweiPhase * 0.44 + i * 2.1) * 11;
+              zPts.push({
+                x: clamp(bx + dx, 8, w - 8),
+                y: clamp(by + dy, 8, h - 8),
+                gold: i % 3 === 0,
+                major: i % 4 === 0,
+                tw: isLdm ? 0.72 : 0.38 + 0.62 * Math.abs(Math.sin(t * 2.1 + i * 1.3)),
+              });
+            }
+            const linkDist = Math.min(w, h) * 0.34;
+            ctx.lineWidth = 0.85;
+            for (let i = 0; i < zPts.length; i++) {
+              for (let j = i + 1; j < zPts.length; j++) {
+                const d = Math.hypot(zPts[i].x - zPts[j].x, zPts[i].y - zPts[j].y);
+                if (d < linkDist) {
+                  const la = (1 - d / linkDist) * 0.42 * Math.min(zPts[i].tw, zPts[j].tw);
+                  ctx.strokeStyle = (zPts[i].gold || zPts[j].gold)
+                    ? `rgba(253, 224, 71, ${la.toFixed(3)})`
+                    : `rgba(216, 180, 254, ${la.toFixed(3)})`;
+                  ctx.beginPath();
+                  ctx.moveTo(zPts[i].x, zPts[i].y);
+                  ctx.lineTo(zPts[j].x, zPts[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+            for (let i = 0; i < zPts.length; i++) {
+              const p = zPts[i];
+              ctx.globalAlpha = p.tw;
+              ctx.fillStyle = p.gold ? '#fef08a' : (p.major ? '#ffffff' : '#d8b4fe');
+              if (p.major) {
+                const sr = 3.6 + (i % 2) * 1.2;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y - sr); ctx.lineTo(p.x + sr * 0.26, p.y - sr * 0.26);
+                ctx.lineTo(p.x + sr, p.y); ctx.lineTo(p.x + sr * 0.26, p.y + sr * 0.26);
+                ctx.lineTo(p.x, p.y + sr); ctx.lineTo(p.x - sr * 0.26, p.y + sr * 0.26);
+                ctx.lineTo(p.x - sr, p.y); ctx.lineTo(p.x - sr * 0.26, p.y - sr * 0.26);
+                ctx.closePath();
+                ctx.fill();
+              } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 1.5 + (i % 2) * 0.7, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.restore();
           }
           if (def.style === 'platinum') {
             ctx.save();
@@ -48976,6 +49389,8 @@ function handleWordCompleted(item, opts = {}) {
                 ? { count: 3, speed: 205, tail: 78, steps: 20, colTail: '#0d9488', colHead: '#99f6e4', glow: '#2dd4bf', width: 3.0 }
                 : def.style === 'shop_qilin'
                 ? { count: 4, speed: 235, tail: 82, steps: 22, colTail: '#a855f7', colHead: '#fef08a', glow: '#facc15', width: 3.2 }
+                : def.style === 'shop_ziwei_galaxy'
+                ? { count: 4, speed: 220, tail: 86, steps: 24, colTail: '#9333ea', colHead: '#fef9c3', glow: '#d8b4fe', width: 3.2 }
                 : { count: 2, speed: 175, tail: 70, steps: 20, colTail: '#e6b235', colHead: '#fff7cc', glow: '#f6d67a', width: 2.5 };
 
             const pointOnPerim = (d) => {
@@ -49305,6 +49720,14 @@ function handleWordCompleted(item, opts = {}) {
             for (let i = 0; i < 6; i++) {
               fxQueue.push({ type: 'hex', x: x + (Math.random() - 0.5) * 44, y: y + (Math.random() - 0.5) * 24, vy: -26 - Math.random() * 24, ch: hex[Math.floor(Math.random() * hex.length)], age: 0, life: 0.65 });
             }
+          } else if (def.style === 'shop_ziwei_galaxy') {
+            fxQueue.push({ type: 'ring', x, y, maxR: 78, col: '#e9d5ff', age: 0, life: 0.66 });
+            fxQueue.push({ type: 'ring', x, y, maxR: 54, col: '#fef08a', age: 0, life: 0.52 });
+            for (let i = 0; i < 10; i++) {
+              const a = (i * Math.PI * 2) / 10 + Math.random() * 0.25;
+              const sp = 44 + Math.random() * 52;
+              fxQueue.push({ type: 'star', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size: 5.5 + Math.random() * 4, rot: a, vrot: 4.5, age: 0, life: 0.78 });
+            }
           }
         }
 
@@ -49319,8 +49742,8 @@ function handleWordCompleted(item, opts = {}) {
         function start(frameId) {
           stop();
           activeFrame = FRAME_MAP[frameId] ? frameId : 'iron';
-          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_lotus', 'shop_autumn', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin'].includes(activeFrame);
-          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin'].includes(activeFrame);
+          const isElite = ['admin', 'dev', 'radiant', 'radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_lotus', 'shop_autumn', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin', 'shop_ziwei_galaxy'].includes(activeFrame);
+          const hasOverflow = ['radiant_ember', 'vanguard', 'sovereign', 'zenith', 'legend', 'admin', 'dev', 'hsk1_calli', 'hsk2_calli', 'hsk3_calli', 'shop_bamboo', 'shop_plum', 'shop_dragon', 'shop_phoenix', 'shop_tiger', 'shop_xuanwu', 'shop_qilin', 'shop_ziwei_galaxy'].includes(activeFrame);
           if (cardEl) {
             cardEl.setAttribute('data-pframe', activeFrame);
             cardEl.classList.toggle('is-elite-3d', isElite);
@@ -49929,11 +50352,18 @@ function handleWordCompleted(item, opts = {}) {
             return;
           }
           lastDrawTs = now;
-          // Only re-measure layout on first frame and every 24 frames (eliminates 60fps forced reflow!)
+          // Only re-measure layout on first frame and every 24 frames (prefer offsetWidth/Height so 3D CSS tilt on hover never distorts canvas coords!)
           if (cachedW < 20 || cachedH < 20 || frameTick % 24 === 0) {
-            const rect = canvas.getBoundingClientRect();
-            cachedW = rect.width;
-            cachedH = rect.height;
+            const ow = canvas.offsetWidth;
+            const oh = canvas.offsetHeight;
+            if (ow >= 20 && oh >= 20) {
+              cachedW = ow;
+              cachedH = oh;
+            } else {
+              const rect = canvas.getBoundingClientRect();
+              cachedW = rect.width;
+              cachedH = rect.height;
+            }
           }
           frameTick++;
           if (cachedW < 20 || cachedH < 20) {
@@ -52038,6 +52468,246 @@ function handleWordCompleted(item, opts = {}) {
               ctx.font = '700 10.5px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
               ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
               ctx.fillText('👑 麒麟圣兽 · QILIN 👑', w * 0.5, ty + tagH * 0.52);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (frameId === 'shop_ziwei_galaxy') {
+            const pFrame = easeOut3(t / 0.72);
+            const pSeal = easeOut3((t - 0.24) / 0.48);
+            const pulse = isLdm ? 0.92 : 0.74 + 0.26 * Math.sin(t * 2.6);
+            const fx = pad - 2;
+            const fy = pad - 2;
+            const fw = Math.max(40, w - fx * 2);
+            const fh = Math.max(40, h - fy * 2);
+            const fr = 17;
+
+            // Helper: point along the exact rounded-rect perimeter (zero sharp-corner misalignment!)
+            const straightW = Math.max(1, fw - fr * 2);
+            const straightH = Math.max(1, fh - fr * 2);
+            const arcL = (Math.PI * 0.5) * fr;
+            const perim = 2 * straightW + 2 * straightH + 4 * arcL;
+            const ptOnRoundRect = (dist) => {
+              let d = ((dist % perim) + perim) % perim;
+              if (d < straightW) return [fx + fr + d, fy];
+              d -= straightW;
+              if (d < arcL) { const a = -Math.PI / 2 + (d / arcL) * (Math.PI / 2); return [fx + fw - fr + Math.cos(a) * fr, fy + fr + Math.sin(a) * fr]; }
+              d -= arcL;
+              if (d < straightH) return [fx + fw, fy + fr + d];
+              d -= straightH;
+              if (d < arcL) { const a = (d / arcL) * (Math.PI / 2); return [fx + fw - fr + Math.cos(a) * fr, fy + fh - fr + Math.sin(a) * fr]; }
+              d -= arcL;
+              if (d < straightW) return [fx + fw - fr - d, fy + fh];
+              d -= straightW;
+              if (d < arcL) { const a = Math.PI / 2 + (d / arcL) * (Math.PI / 2); return [fx + fr + Math.cos(a) * fr, fy + fh - fr + Math.sin(a) * fr]; }
+              d -= arcL;
+              if (d < straightH) return [fx, fy + fh - fr - d];
+              d -= straightH;
+              const a = Math.PI + (d / arcL) * (Math.PI / 2);
+              return [fx + fr + Math.cos(a) * fr, fy + fr + Math.sin(a) * fr];
+            };
+
+            const drawStar4 = (sx, sy, sr, col, rot) => {
+              ctx.save();
+              ctx.translate(sx, sy);
+              ctx.rotate(rot || 0);
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.moveTo(0, -sr); ctx.lineTo(sr * 0.28, -sr * 0.28); ctx.lineTo(sr, 0);
+              ctx.lineTo(sr * 0.28, sr * 0.28); ctx.lineTo(0, sr); ctx.lineTo(-sr * 0.28, sr * 0.28);
+              ctx.lineTo(-sr, 0); ctx.lineTo(-sr * 0.28, -sr * 0.28);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            };
+
+            ctx.save();
+
+            // 1. Orbiting 4-point purple & champagne-gold stars strictly clamped inside canvas bounds (zero edge clipping!)
+            if (!isLdm && pFrame > 0.2) {
+              const safeMargin = 7;
+              const driftSpan = Math.max(4, pad - 12);
+              for (let i = 0; i < 24; i++) {
+                const cyc = (t * (0.28 + (i % 5) * 0.05) + i * 0.13) % 1;
+                const baseD = ((i / 24) * perim + t * (i % 2 === 0 ? 18 : -14)) % perim;
+                const bp = ptOnRoundRect(baseD);
+                const outX = bp[0] < w * 0.5 ? -1 : 1;
+                const outY = bp[1] < h * 0.5 ? -1 : 1;
+                const off = 3 + Math.sin(cyc * Math.PI) * driftSpan;
+                const zx = Math.max(safeMargin, Math.min(w - safeMargin, bp[0] + outX * off * (Math.abs(bp[0] - w * 0.5) > fw * 0.36 ? 1 : 0.25)));
+                const zy = Math.max(safeMargin, Math.min(h - safeMargin, bp[1] + outY * off * (Math.abs(bp[1] - h * 0.5) > fh * 0.36 ? 1 : 0.25)));
+                const za = Math.sin(cyc * Math.PI) * 0.92 * pFrame;
+                const zr = 2.6 + (i % 3) * 1.2;
+                ctx.globalAlpha = za;
+                drawStar4(zx, zy, zr, i % 3 === 0 ? '#fef08a' : (i % 3 === 1 ? '#d8b4fe' : '#ffffff'), t * 1.6 + i);
+              }
+            }
+
+            // 2. Seamless Continuous 360° Rounded Double Celestial Border (perfectly aligned to the card!)
+            ctx.globalAlpha = pFrame;
+            ctx.shadowColor = '#a855f7';
+            ctx.shadowBlur = isLdm ? 0 : 9;
+            // Outer royal violet rail
+            ctx.strokeStyle = '#7c3aed';
+            ctx.lineWidth = 3.4;
+            ctx.beginPath();
+            ctx.roundRect(fx, fy, fw, fh, fr);
+            ctx.stroke();
+            // Mid luminous lavender silk line
+            ctx.strokeStyle = '#d8b4fe';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(fx, fy, fw, fh, fr);
+            ctx.stroke();
+            // Inner delicate champagne-gold filigree rail
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = isLdm ? 0 : 4;
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)';
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.roundRect(fx - 3.5, fy - 3.5, fw + 7, fh + 7, fr + 3);
+            ctx.stroke();
+
+            // 3. Smooth Chasing Celestial Comets gliding seamlessly along the rounded perimeter!
+            if (!isLdm && pFrame > 0.7) {
+              ctx.save();
+              ctx.lineCap = 'round';
+              const cometCount = 4;
+              const tailLen = 78;
+              const steps = 22;
+              for (let c = 0; c < cometCount; c++) {
+                const headD = (t * 175 + c * (perim / cometCount)) % perim;
+                const isGoldComet = c % 2 === 0;
+                let prev = ptOnRoundRect(headD - tailLen);
+                for (let s = 1; s <= steps; s++) {
+                  const u = s / steps;
+                  const cur = ptOnRoundRect(headD - tailLen + tailLen * u);
+                  ctx.strokeStyle = u > 0.72 ? '#ffffff' : (isGoldComet ? '#fde047' : '#c084fc');
+                  ctx.lineWidth = 0.7 + u * 2.3;
+                  ctx.globalAlpha = u * u * 0.92 * pFrame;
+                  ctx.shadowColor = isGoldComet ? '#facc15' : '#a855f7';
+                  ctx.shadowBlur = u > 0.7 ? 10 : 4;
+                  ctx.beginPath();
+                  ctx.moveTo(prev[0], prev[1]);
+                  ctx.lineTo(cur[0], cur[1]);
+                  ctx.stroke();
+                  prev = cur;
+                }
+                ctx.globalAlpha = 0.98 * pFrame;
+                drawStar4(prev[0], prev[1], 4.2, isGoldComet ? '#fef9c3' : '#f3e8ff', t * 3 + c);
+              }
+              ctx.restore();
+            }
+
+            // 4. Four Corner Celestial Star Clasps & Left/Right Mid Jewel Nodes
+            if (pSeal > 0.02) {
+              const corners = [
+                [fx + 5, fy + 5],
+                [fx + fw - 5, fy + 5],
+                [fx + 5, fy + fh - 5],
+                [fx + fw - 5, fy + fh - 5],
+              ];
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              ctx.shadowColor = '#fde047';
+              ctx.shadowBlur = isLdm ? 0 : 7;
+              corners.forEach(([cxp, cyp], idx) => {
+                drawStar4(cxp, cyp, 6.2 * pSeal, '#fde047', (idx % 2 === 0 ? 1 : -1) * (isLdm ? 0 : t * 0.4));
+                drawStar4(cxp, cyp, 3.4 * pSeal, '#ffffff', 0);
+              });
+              // Symmetric Left & Right Mid Star Nodes
+              [fx - 3.5, fx + fw + 3.5].forEach((nx) => {
+                ctx.fillStyle = '#180733';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.moveTo(nx, h * 0.5 - 8 * pSeal);
+                ctx.lineTo(nx + 4.5 * pSeal, h * 0.5);
+                ctx.lineTo(nx, h * 0.5 + 8 * pSeal);
+                ctx.lineTo(nx - 4.5 * pSeal, h * 0.5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                drawStar4(nx, h * 0.5, 3.0 * pSeal, '#fef9c3', 0);
+              });
+              ctx.restore();
+
+              // 5. Top-Center Celestial Astral Crown '紫微' (carefully positioned with full headroom — ZERO top clipping!)
+              ctx.save();
+              const crownY = fy - 1;
+              ctx.translate(w * 0.5, crownY);
+              const crownSc = pSeal * (pad <= 18 ? 0.76 : 0.92);
+              ctx.scale(crownSc, crownSc);
+              ctx.shadowColor = '#a855f7';
+              ctx.shadowBlur = isLdm ? 0 : 8;
+              [-1, 1].forEach((dir) => {
+                const wg = ctx.createLinearGradient(dir * 12, 0, dir * 60, -8);
+                wg.addColorStop(0, '#4c1d95');
+                wg.addColorStop(0.55, '#9333ea');
+                wg.addColorStop(1, '#e9d5ff');
+                ctx.fillStyle = wg;
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.moveTo(dir * 12, 2);
+                ctx.lineTo(dir * 52, -11);
+                ctx.lineTo(dir * 40, -1);
+                ctx.lineTo(dir * 60, -2);
+                ctx.lineTo(dir * 36, 7);
+                ctx.lineTo(dir * 16, 8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+              });
+              // Subtle glowing astral halo ring (radius 17 fits well inside pad=28!)
+              ctx.save();
+              ctx.globalAlpha = 0.58 * pulse;
+              ctx.strokeStyle = '#fef08a';
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.arc(0, 0, 17, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+
+              ctx.fillStyle = '#14062b';
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 2.0;
+              ctx.beginPath();
+              ctx.moveTo(0, -14.5); ctx.lineTo(14.5, 0); ctx.lineTo(0, 14.5); ctx.lineTo(-14.5, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef9c3';
+              ctx.font = '700 10.5px "Ma Shan Zheng", "Noto Serif SC", serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('紫微', 0, 0.8);
+              ctx.restore();
+
+              // 6. Bottom-Center Imperial Starlight Plaque (perfectly centered on bottom rail, zero clipping!)
+              ctx.save();
+              ctx.globalAlpha = pSeal;
+              const tagW = Math.min(212, fw - 24);
+              const tagH = 24;
+              const tx = w * 0.5 - tagW / 2;
+              const ty = fy + fh - tagH * 0.5;
+              const tg = ctx.createLinearGradient(tx, ty, tx + tagW, ty);
+              tg.addColorStop(0, '#14062b');
+              tg.addColorStop(0.5, '#2e1065');
+              tg.addColorStop(1, '#14062b');
+              ctx.fillStyle = tg;
+              ctx.strokeStyle = '#fde047';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.roundRect(tx, ty, tagW, tagH, 12);
+              ctx.fill();
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#fef9c3';
+              ctx.font = '700 10px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('✦ 紫微星河 · ZIWEI GALAXY ✦', w * 0.5, ty + tagH * 0.52);
               ctx.restore();
             }
             ctx.restore();
@@ -56682,6 +57352,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'ink_moonlight', cat: 'ink', name: 'Mực Nguyệt Bạch (月白银)', desc: 'Ánh bạc ánh trăng phát sáng nhẹ, rơi sương bạc & cực hợp viết trên Hắc Tuyên.', price: 320, hex: '#64748b', bleed: 'rgba(186, 230, 253, 0.30)' },
         { id: 'ink_rainbow', cat: 'ink', name: 'Cửu Sắc Lưu Quang (流光)', desc: 'Chuyển sắc ngũ sắc mượt theo nét, vệt sáng cầu vồng & sao 4 cánh lấp lánh.', price: 480, hex: '#ec4899', bleed: 'rgba(168, 85, 247, 0.28)' },
         { id: 'ink_blackgold', cat: 'ink', name: 'Hắc Kim Đế Vương (黑金)', desc: 'Mực đen huyền ánh vàng kim đế vương, lướt tia vàng & rơi vảy vàng lá theo đầu bút.', price: 550, hex: '#292014', bleed: 'rgba(234, 179, 8, 0.32)' },
+        { id: 'ink_ziwei_galaxy', cat: 'ink', name: 'Tử Vi Tinh Vân (紫微星云)', desc: '✦ Độc Tôn · Mực tím tinh hà chuyển sắc ánh vàng sao, tự động thả nút sao & nối chỉ chòm sao lung linh theo từng đường bút.', price: 9999, hex: '#6d28d9', swatch: 'linear-gradient(135deg, #3b0764 0%, #9333ea 52%, #fde047 100%)', bleed: 'rgba(168, 85, 247, 0.34)' },
         { id: 'brush_normal', cat: 'brush', name: 'Nét Bút Thường (常规)', desc: 'Nét viết tròn đều gọn gàng mặc định.', price: 0, icon: '✒️' },
         { id: 'brush_kaishu', cat: 'brush', name: 'Bút Lông Khải Thư (楷书)', desc: 'Nét thanh đậm có mũi bút nhọn, nhấn mực & vệt lông thư pháp.', price: 50, icon: '🖌️' },
 
@@ -56695,6 +57366,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'paper_porcelain', cat: 'paper', name: 'Lụa Thanh Hoa Lam (青花绢)', desc: 'Nền trắng sứ ánh men lam Thanh Hoa góc ô tinh tế.', price: 340, icon: '🏺' },
         { id: 'paper_black', cat: 'paper', name: 'Hắc Tuyên Ánh Kim (黑宣金)', desc: 'Nền đen tuyền ánh vàng đồng hoàng gia rắc bụi kim sa, tia vàng lướt nhẹ & tự nổi mực sáng.', price: 360, icon: '🖤' },
         { id: 'paper_nebula', cat: 'paper', name: 'Tử Tuyên Tinh Không (紫宣)', desc: 'Nền tím tinh vân điểm ánh sao mờ, tự đổi mực sáng sang chảnh.', price: 450, icon: '🌌' },
+        { id: 'paper_ziwei_pearl', cat: 'paper', name: 'Bạch Ngọc Tử Hà (白玉紫霞)', desc: '✦ Độc Tôn · Giấy trắng ngọc trai ánh tím thanh cao, viền ngoài chạy dải ngân hà tím–vàng kim xoay mượt & lấp lánh 4 góc sao.', price: 9999, icon: '💎' },
 
         { id: 'stamp_default', cat: 'stamp', name: 'Ấn Cổ Điển (过 / 善)', desc: 'Con dấu đỏ mặc định khi hoàn thành từ.', price: 0, icon: '🏮' },
         { id: 'stamp_jue', cat: 'stamp', name: 'Ấn "Tuyệt" (绝)', desc: 'Đóng dấu vuông chu sa khắc chữ 绝 cực chất.', price: 120, icon: '🟥' },
@@ -56706,6 +57378,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'stamp_zhuangyuan', cat: 'stamp', name: 'Ấn "Trạng Nguyên" (状元)', desc: 'Dấu chữ nhật dọc 2 chữ nền son viền vàng kim.', price: 380, icon: '📜' },
         { id: 'stamp_custom', cat: 'stamp', name: 'Ấn "Tự Khắc Tên" (私印)', desc: 'Khắc 2 chữ cái đầu tên bạn lên con dấu hoàn thành.', price: 450, icon: '✍️' },
         { id: 'stamp_yulan', cat: 'stamp', name: 'Ấn "Ngự Tỷ" (御览)', desc: 'Dấu hoàng gia viền kép vàng kim phát hào quang rực rỡ.', price: 520, icon: '👑' },
+        { id: 'stamp_ziwei', cat: 'stamp', name: 'Ấn "Tử Vi Đế" (紫微)', desc: '✦ Độc Tôn · Ngọc tỷ hoàng gia nền tím đêm sâu khắc chữ 紫微 ánh vàng sao, đóng dấu bung vòng hào quang tím–vàng.', price: 9999, icon: '🔮' },
 
         { id: 'burst_default', cat: 'burst', name: 'Mực Loang Cổ Điển', desc: 'Hiệu ứng mặc định khi hoàn thành nét.', price: 0, icon: '⚫' },
         { id: 'burst_sakura', cat: 'burst', name: 'Hoa Đào Rơi', desc: 'Bung cánh hoa đào hồng khi viết đúng nét.', price: 200, icon: '🌸', colors: ['#f472b6', '#fbcfe8', '#e11d48'] },
@@ -56719,6 +57392,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'burst_butterfly', cat: 'burst', name: 'Bướm Thủy Mặc (墨蝶)', desc: 'Đàn bướm thủy mặc ánh ngọc vỗ cánh bay tỏa ra từ đầu bút.', price: 350, icon: '🦋', colors: ['#1e293b', '#38bdf8', '#34d399'] },
         { id: 'burst_phoenix', cat: 'burst', name: 'Hỏa Phượng Vũ (凤羽)', desc: 'Lông vũ đỏ-vàng bốc tàn lửa rực rỡ bung tỏa 360°.', price: 420, icon: '🪶', colors: ['#ef4444', '#f97316', '#fde047'] },
         { id: 'burst_galaxy', cat: 'burst', name: 'Tinh Hà Bùng Nổ (星河)', desc: 'Sóng tinh vân tím-lam kèm chùm sao 4 cánh & vệt sao băng.', price: 480, icon: '🌠', colors: ['#a855f7', '#38bdf8', '#fef08a'] },
+        { id: 'burst_ziwei_trinity', cat: 'burst', name: 'Tử Vi Tam Biến (紫微三变)', desc: '✦ Độc Tôn · Phong cách chòm sao DEV ánh tím–vàng kim, tự động xoay vòng 3 hiệu ứng nổ khác nhau: Tinh Võng Tụ Quang · Ngân Hà Song Toàn · Tử Kim Lưu Tinh.', price: 9999, icon: '🌌', colors: ['#9333ea', '#c084fc', '#fde047', '#ffffff'] },
 
         { id: 'sound_default', cat: 'sound', name: 'Âm Thanh Mặc Định', desc: 'Âm báo nhẹ mặc định khi hoàn thành từ.', price: 0, icon: '🔔' },
         { id: 'sound_muyu', cat: 'sound', name: 'Gõ Mõ & Trống Chầu (木鱼)', desc: 'Gõ mõ "cốc!" mỗi nét đúng, trống chầu khi xong từ.', price: 160, icon: '🥁' },
@@ -56734,6 +57408,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'name_sakura', cat: 'namecolor', name: 'Tên Anh Đào Ngọc Trai (樱粉)', desc: 'Hồng anh đào ánh ngọc trai lấp lánh tinh tế.', price: 580, icon: '🌸' },
         { id: 'name_aurora', cat: 'namecolor', name: 'Tên Tinh Vân Ngũ Sắc (星云)', desc: 'Tên gradient tím-vàng-lam chuyển động cực nổi.', price: 600, icon: '🌈' },
         { id: 'name_blackgold', cat: 'namecolor', name: 'Tên Hắc Kim Hoàng Gia (黑金)', desc: 'Chữ đen đồng quét tia vàng kim đế vương cực hiếm.', price: 750, icon: '👑' },
+        { id: 'name_ziwei_galaxy', cat: 'namecolor', name: 'Ngân Hà Tử Tinh (银河紫星)', desc: '✦ Độc Tôn · Chữ chuyển sắc tím–vàng sao kèm dải ngân hà & ánh sao xoay quanh tên (đồng bộ Global trên BXH & Hồ sơ).', price: 9999, icon: '🌌' },
 
         { id: 'shop_bamboo', cat: 'frame', name: 'Khung Trúc Lâm · 竹林', desc: 'Khung 3D giấy trúc ngọc bích theo tên.', price: 380, icon: '🎋' },
         { id: 'shop_plum', cat: 'frame', name: 'Khung Tuyết Mai · 雪梅', desc: 'Khung 3D sắc mai son ánh tuyết theo tên.', price: 520, icon: '🌺' },
@@ -56744,6 +57419,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'shop_tiger', cat: 'frame', name: 'Khung Bạch Hổ Tuyết · 白虎', desc: 'Khung 3D Tứ Tượng băng tuyết bạch kim tối thượng.', price: 1420, icon: '❄️' },
         { id: 'shop_xuanwu', cat: 'frame', name: 'Khung Huyền Vũ · 玄武', desc: 'Hoàn thiện bộ Tứ Tượng: sóng biển thâm lam, lục giác giáp ngọc & aura tỏa ngoài khung.', price: 1570, icon: '🐢' },
         { id: 'shop_qilin', cat: 'frame', name: 'Khung Kỳ Lân Đế Vương · 麒麟', desc: 'Khung 3D tối thượng nền tinh vân tím–vàng kim, cánh Kỳ Lân & hào quang hoàng gia.', price: 2220, icon: '👑' },
+        { id: 'shop_ziwei_galaxy', cat: 'frame', name: 'Khung Tử Vi Tinh Hà · 紫微星河', desc: '✦ Độc Tôn · Khung 3D đêm tím ngân hà, mạng chòm sao nối chỉ sống động bên trong & vương miện sao tràn viền tím–vàng kim.', price: 9999, icon: '🌌' },
 
         { id: 'streak_freeze', cat: 'item', name: 'Thẻ Bảo Vệ Streak (护符)', desc: 'Tự cứu chuỗi ngày học khi quên (180 → 280 → 480+ xu).', price: 180, icon: '🛡️' },
         { id: 'free_peek_pack', cat: 'item', name: 'Bùa Soi Nét ×5 (灵眼符)', desc: '180 xu/cái · Gói 5 lần soi nét Cấp 3 lâu 3.2s + hiện chữ không tính lỗi.', price: 900, icon: '🔮' },
@@ -56771,6 +57447,7 @@ function handleWordCompleted(item, opts = {}) {
           name_flame: 'name-fx-flame',
           name_sakura: 'name-fx-sakura',
           name_blackgold: 'name-fx-blackgold',
+          name_ziwei_galaxy: 'name-fx-ziwei',
         };
         window.__moyunResolveNameColorCls = (id) => NAME_COLOR_CLASS_MAP[String(id || '')] || '';
 
@@ -56802,7 +57479,8 @@ function handleWordCompleted(item, opts = {}) {
           : window.__moyunInkId === 'ink_sakura_pink' ? 'sakura'
           : window.__moyunInkId === 'ink_moonlight' ? 'moonlight'
           : window.__moyunInkId === 'ink_rainbow' ? 'rainbow'
-          : window.__moyunInkId === 'ink_blackgold' ? 'blackgold' : '';
+          : window.__moyunInkId === 'ink_blackgold' ? 'blackgold'
+          : window.__moyunInkId === 'ink_ziwei_galaxy' ? 'ziwei' : '';
 
         // Auto-contrast dark inks on dark papers (paper_black / paper_nebula) for crisp legibility
         const isDarkPaper = paperId === 'paper_black' || paperId === 'paper_nebula';
@@ -56818,6 +57496,7 @@ function handleWordCompleted(item, opts = {}) {
           ink_gold: { hex: '#fbbf24', bleed: 'rgba(251, 191, 36, 0.26)' },
           ink_cinnabar: { hex: '#f87171', bleed: 'rgba(248, 113, 113, 0.26)' },
           ink_amber: { hex: '#f59e0b', bleed: 'rgba(245, 158, 11, 0.26)' },
+          ink_ziwei_galaxy: { hex: '#d8b4fe', bleed: 'rgba(216, 180, 254, 0.36)' },
         };
         const darkOverride = isDarkPaper ? DARK_PAPER_INK_MAP[window.__moyunInkId] : null;
         const effHex = darkOverride ? darkOverride.hex : (inkItem ? inkItem.hex : '#191613');
@@ -56985,8 +57664,17 @@ function handleWordCompleted(item, opts = {}) {
             if (t >= pt.dur) { parts.splice(i, 1); continue; }
             const prog = t / pt.dur;
 
-            // Smooth drag + gravity + gentle sway
+            // Smooth drag + gravity + optional galaxy spiral swirl + gentle sway
             const drag = Math.pow(pt.drag, dt * 60);
+            if (pt.swirl) {
+              const swAng = pt.swirl * dt;
+              const cosS = Math.cos(swAng);
+              const sinS = Math.sin(swAng);
+              const nvx = pt.vx * cosS - pt.vy * sinS;
+              const nvy = pt.vx * sinS + pt.vy * cosS;
+              pt.vx = nvx;
+              pt.vy = nvy;
+            }
             pt.vx *= drag;
             pt.vy = pt.vy * drag + pt.grav * dt;
             pt.x += (pt.vx + Math.sin(t * pt.swayFreq + pt.phase) * pt.swayAmp) * dt;
@@ -57187,6 +57875,106 @@ function handleWordCompleted(item, opts = {}) {
               ctx.beginPath();
               ctx.ellipse(0, R * 0.32, R * 0.42, R * 0.12, 0, 0, Math.PI * 2);
               ctx.fill();
+            } else if (pt.kind === 'constnode') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              const tw = 0.62 + 0.38 * Math.sin(t * 7.5 + pt.phase);
+              const r = pt.size * (0.72 + 0.36 * tw);
+              if (!pt.noShadow) {
+                ctx.shadowColor = pt.glow;
+                ctx.shadowBlur = 8;
+              }
+              ctx.fillStyle = pt.color;
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const rad = k % 2 === 0 ? r : r * 0.24;
+                const a = (k * Math.PI) / 4;
+                if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = '#ffffff';
+              ctx.globalAlpha = alpha * 0.92;
+              ctx.beginPath();
+              ctx.arc(0, 0, Math.max(0.7, r * 0.22), 0, Math.PI * 2);
+              ctx.fill();
+            } else if (pt.kind === 'astrolabe') {
+              // Imperial Celestial Astrolabe Sigil expanding & rotating behind Ziwei Seal impact
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              const R = pt.size * (0.28 + 0.88 * easeOutCubic(Math.min(1, prog * 1.45)));
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 12;
+              // Outer golden celestial circle
+              ctx.strokeStyle = pt.color;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(0, 0, R, 0, Math.PI * 2);
+              ctx.stroke();
+              // Inner dashed astral ring
+              ctx.strokeStyle = '#e9d5ff';
+              ctx.lineWidth = 1.1;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.arc(0, 0, R * 0.72, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              // Inscribed twin rotated squares (8-point celestial octagram)
+              ctx.strokeStyle = 'rgba(253, 224, 71, 0.72)';
+              ctx.lineWidth = 1.0;
+              for (let sq = 0; sq < 2; sq++) {
+                ctx.save();
+                ctx.rotate((sq * Math.PI) / 4);
+                const s = R * 0.68;
+                ctx.strokeRect(-s, -s, s * 2, s * 2);
+                ctx.restore();
+              }
+              // 8 cardinal star-spikes on the compass rim
+              ctx.fillStyle = '#fef9c3';
+              for (let k = 0; k < 8; k++) {
+                const a = (k * Math.PI) / 4;
+                const px = Math.cos(a) * R;
+                const py = Math.sin(a) * R;
+                const sr = k % 2 === 0 ? 4.4 : 2.6;
+                ctx.beginPath();
+                ctx.moveTo(px, py - sr); ctx.lineTo(px + sr * 0.3, py - sr * 0.3);
+                ctx.lineTo(px + sr, py); ctx.lineTo(px + sr * 0.3, py + sr * 0.3);
+                ctx.lineTo(px, py + sr); ctx.lineTo(px - sr * 0.3, py + sr * 0.3);
+                ctx.lineTo(px - sr, py); ctx.lineTo(px - sr * 0.3, py - sr * 0.3);
+                ctx.closePath();
+                ctx.fill();
+              }
+            } else if (pt.kind === 'starflare') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              const pulse = Math.sin(prog * Math.PI);
+              const R = pt.size * (0.35 + 0.85 * easeOutCubic(Math.min(1, prog * 2.2)));
+              ctx.shadowColor = pt.glow;
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = pt.color;
+              ctx.globalAlpha = alpha * (0.55 + 0.45 * pulse);
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const rad = k % 2 === 0 ? R : R * 0.14;
+                const a = (k * Math.PI) / 4;
+                if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              }
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.globalAlpha = alpha * 0.95;
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const rad = k % 2 === 0 ? R * 0.56 : R * 0.09;
+                const a = (k * Math.PI) / 4;
+                if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              }
+              ctx.closePath();
+              ctx.fill();
             } else if (pt.kind === 'star') {
               ctx.translate(pt.x, pt.y);
               ctx.rotate(pt.rot);
@@ -57213,6 +58001,46 @@ function handleWordCompleted(item, opts = {}) {
               ctx.beginPath();
               ctx.arc(pt.x, pt.y, pt.size * sc, 0, Math.PI * 2);
               ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // 2B. Constellation star-to-star luminous hairline web (DEV-style for Ziwei Galaxy Ink & Burst)
+          const constNodes = [];
+          for (let i = 0; i < parts.length; i++) {
+            const p = parts[i];
+            if (p.kind === 'constnode' && p.age >= p.delay && p.age < p.delay + p.dur) {
+              const prog = (p.age - p.delay) / p.dur;
+              const a = p.alpha * Math.min(1, prog / 0.14) * Math.pow(1 - prog, 1.35);
+              if (a > 0.03) constNodes.push({ x: p.x, y: p.y, a, group: p.linkGroup || 'trail', dist: p.linkDist || 68, gold: p.goldLink });
+            }
+          }
+          if (constNodes.length > 1) {
+            ctx.save();
+            ctx.lineCap = 'round';
+            for (let i = 0; i < constNodes.length; i++) {
+              const a = constNodes[i];
+              let linksForA = 0;
+              for (let j = i + 1; j < constNodes.length && linksForA < 3; j++) {
+                const b = constNodes[j];
+                if (a.group !== b.group) continue;
+                const maxD = Math.min(a.dist, b.dist);
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d > 6 && d < maxD) {
+                  linksForA++;
+                  const la = (1 - d / maxD) * Math.min(a.a, b.a) * 0.72;
+                  ctx.strokeStyle = (a.gold && b.gold)
+                    ? `rgba(253, 224, 71, ${la.toFixed(3)})`
+                    : (a.gold || b.gold)
+                      ? `rgba(233, 213, 255, ${la.toFixed(3)})`
+                      : `rgba(168, 85, 247, ${la.toFixed(3)})`;
+                  ctx.lineWidth = d < maxD * 0.45 ? 1.15 : 0.85;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+                }
+              }
             }
             ctx.restore();
           }
@@ -57503,6 +58331,170 @@ function handleWordCompleted(item, opts = {}) {
             return;
           }
 
+          if (id === 'burst_ziwei_trinity') {
+            // V176 Mythic 9999 Burst: Tử Vi Tam Biến (紫微三变) — Cycles cleanly through 3 distinct DEV-inspired violet-gold star animations
+            const variant = (window.__moyunZiweiBurstStep = ((window.__moyunZiweiBurstStep || 0) + 1) % 3);
+            const burstGrp = 'zwb_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+            const zwCols = ['#9333ea', '#c084fc', '#e9d5ff', '#fde047', '#fef08a', '#ffffff'];
+
+            if (variant === 1) {
+              // VARIANT 1 — Tinh Võng Tụ Quang (星网聚光 · DEV Constellation Web Burst)
+              rings.push({ x: cx, y: cy, r0: 4, r1: 58, dur: 0.62, delay: 0, age: 0, alpha: 0.50, strokeAlpha: 0.85, lw: 1.6, rgb: '147, 51, 234' });
+              rings.push({ x: cx, y: cy, r0: 7, r1: 74, dur: 0.82, delay: 0.07, age: 0, alpha: 0.34, strokeAlpha: 0.62, lw: 1.15, rgb: '250, 204, 21' });
+              for (let i = 0; i < 16; i++) {
+                const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.24;
+                const spd = 56 + (i % 3) * 28 + Math.random() * 26;
+                const isGold = i % 3 === 0;
+                parts.push({
+                  kind: 'constnode', linkGroup: burstGrp, linkDist: 78, goldLink: isGold,
+                  x: cx, y: cy,
+                  vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                  drag: 0.925, grav: 0, swayFreq: 2.2, swayAmp: 5, phase: i * 0.7,
+                  rot: ang, vrot: (Math.random() - 0.5) * 4.2, flipFreq: 0,
+                  size: isGold ? (4.4 + Math.random() * 2.2) : (3.6 + Math.random() * 2.4),
+                  alpha: 0.96,
+                  color: isGold ? '#fde047' : (i % 2 === 0 ? '#c084fc' : '#a855f7'),
+                  glow: isGold ? 'rgba(250, 204, 21, 0.92)' : 'rgba(168, 85, 247, 0.92)',
+                  dur: 0.95 + Math.random() * 0.28, delay: Math.random() * 0.03, age: 0,
+                });
+              }
+            } else if (variant === 2) {
+              // VARIANT 2 — Ngân Hà Song Toàn (银河双旋 · Twin Galaxy Spiral)
+              rings.push({ x: cx, y: cy, r0: 5, r1: 64, dur: 0.76, delay: 0, age: 0, alpha: 0.44, strokeAlpha: 0.76, lw: 1.5, rgb: '168, 85, 247' });
+              rings.push({ x: cx, y: cy, r0: 3, r1: 42, dur: 0.54, delay: 0.05, age: 0, alpha: 0.42, strokeAlpha: 0.72, lw: 1.2, rgb: '253, 224, 71' });
+              const spiralDir = Math.random() < 0.5 ? 1 : -1;
+              for (let arm = 0; arm < 2; arm++) {
+                const armBase = arm * Math.PI;
+                for (let k = 0; k < 10; k++) {
+                  const ang = armBase + k * 0.30 * spiralDir;
+                  const spd = 48 + k * 10.5;
+                  const isGold = (k + arm) % 3 === 0;
+                  parts.push({
+                    kind: k % 2 === 0 ? 'constnode' : 'spark',
+                    linkGroup: burstGrp + '_a' + arm, linkDist: 54, goldLink: isGold,
+                    swirl: 3.1 * spiralDir,
+                    x: cx, y: cy,
+                    vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                    drag: 0.935, grav: 0, swayFreq: 0, swayAmp: 0, phase: k * 0.5,
+                    rot: ang, vrot: 4.5 * spiralDir, flipFreq: 0,
+                    size: k % 2 === 0 ? (3.5 + (k % 3) * 1.1) : (1.9 + Math.random() * 1.3),
+                    alpha: 0.95,
+                    color: isGold ? '#fef08a' : zwCols[(k + arm) % zwCols.length],
+                    glow: isGold ? 'rgba(250, 204, 21, 0.92)' : 'rgba(168, 85, 247, 0.92)',
+                    dur: 0.88 + k * 0.025, delay: k * 0.015, age: 0,
+                  });
+                }
+              }
+            } else {
+              // VARIANT 3 — Tử Kim Lưu Tinh (紫金流星 · Astral Supernova Flare & Violet-Gold Meteors)
+              rings.push({ x: cx, y: cy, r0: 4, r1: 68, dur: 0.58, delay: 0, age: 0, alpha: 0.52, strokeAlpha: 0.88, lw: 1.8, rgb: '192, 132, 252' });
+              rings.push({ x: cx, y: cy, r0: 6, r1: 82, dur: 0.78, delay: 0.06, age: 0, alpha: 0.34, strokeAlpha: 0.64, lw: 1.1, rgb: '250, 204, 21' });
+              parts.push({
+                kind: 'starflare', x: cx, y: cy,
+                vx: 0, vy: 0, drag: 1, grav: 0, swayFreq: 0, swayAmp: 0, phase: 0,
+                rot: Math.PI / 4, vrot: 0.65, flipFreq: 0,
+                size: 32, alpha: 0.96,
+                color: '#fde047', glow: 'rgba(168, 85, 247, 0.95)',
+                dur: 0.52, delay: 0, age: 0,
+              });
+              for (let i = 0; i < 12; i++) {
+                const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.16;
+                const spd = 112 + Math.random() * 76;
+                const isGold = i % 2 === 0;
+                parts.push({
+                  kind: 'streak', x: cx, y: cy,
+                  vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                  drag: 0.915, grav: 6, swayFreq: 0, swayAmp: 0, phase: 0,
+                  rot: ang, vrot: 0, flipFreq: 0,
+                  size: 10.5 + Math.random() * 6.5, lw: isGold ? 1.9 : 1.7, alpha: 0.95,
+                  color: isGold ? '#fde047' : '#c084fc',
+                  glow: isGold ? 'rgba(250, 204, 21, 0.95)' : 'rgba(168, 85, 247, 0.95)',
+                  dur: 0.54 + Math.random() * 0.18, delay: 0, age: 0,
+                });
+              }
+              for (let s = 0; s < 12; s++) {
+                const ang = (Math.PI * 2 * s) / 12 + 0.18 + (Math.random() - 0.5) * 0.3;
+                const spd = 48 + Math.random() * 68;
+                const isGold = s % 3 === 0;
+                parts.push({
+                  kind: 'star', x: cx, y: cy,
+                  vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                  drag: 0.93, grav: 8, swayFreq: 2.5, swayAmp: 4, phase: s,
+                  rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 5.2, flipFreq: 0,
+                  size: 3.4 + Math.random() * 2.6, alpha: 0.92,
+                  color: isGold ? '#fef08a' : (s % 2 === 0 ? '#d8b4fe' : '#a855f7'),
+                  glow: isGold ? 'rgba(250, 204, 21, 0.90)' : 'rgba(168, 85, 247, 0.90)',
+                  dur: 0.78 + Math.random() * 0.28, delay: 0.06 + Math.random() * 0.06, age: 0,
+                });
+              }
+            }
+            ensureLoop();
+            return;
+          }
+
+          if (id === 'stamp_ziwei_slam') {
+            // Dramatic Imperial Ziwei Seal Slam Impact: Rotating Celestial Astrolabe + Triple Shockwave + Constellation Starburst + Meteors
+            const slamGrp = 'zw_slam_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+            rings.push({ x: cx, y: cy, r0: 12, r1: 86, dur: 0.62, delay: 0, age: 0, alpha: 0.56, strokeAlpha: 0.92, lw: 2.0, rgb: '147, 51, 234' });
+            rings.push({ x: cx, y: cy, r0: 14, r1: 110, dur: 0.84, delay: 0.06, age: 0, alpha: 0.42, strokeAlpha: 0.78, lw: 1.4, rgb: '250, 204, 21' });
+            rings.push({ x: cx, y: cy, r0: 18, r1: 132, dur: 1.02, delay: 0.12, age: 0, alpha: 0.26, strokeAlpha: 0.52, lw: 1.0, rgb: '216, 180, 254' });
+
+            // Expanding Celestial Astrolabe Sigil
+            parts.push({
+              kind: 'astrolabe', x: cx, y: cy,
+              vx: 0, vy: 0, drag: 1, grav: 0, swayFreq: 0, swayAmp: 0, phase: 0,
+              rot: 0, vrot: 1.15, flipFreq: 0,
+              size: 74, alpha: 0.94,
+              color: '#fde047', glow: 'rgba(168, 85, 247, 0.95)',
+              dur: 0.92, delay: 0, age: 0,
+            });
+            // Central crisp starflare flash
+            parts.push({
+              kind: 'starflare', x: cx, y: cy,
+              vx: 0, vy: 0, drag: 1, grav: 0, swayFreq: 0, swayAmp: 0, phase: 0,
+              rot: Math.PI / 8, vrot: -0.9, flipFreq: 0,
+              size: 46, alpha: 0.96,
+              color: '#fef08a', glow: 'rgba(250, 204, 21, 0.95)',
+              dur: 0.48, delay: 0, age: 0,
+            });
+            // 18 Violet-Gold Constellation Star Nodes weaving web on impact
+            for (let i = 0; i < 18; i++) {
+              const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.22;
+              const spd = 76 + (i % 3) * 32 + Math.random() * 28;
+              const isGold = i % 2 === 0;
+              parts.push({
+                kind: 'constnode', linkGroup: slamGrp, linkDist: 86, goldLink: isGold,
+                x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                drag: 0.92, grav: 2, swayFreq: 2.2, swayAmp: 4, phase: i * 0.6,
+                rot: ang, vrot: (Math.random() - 0.5) * 5.0, flipFreq: 0,
+                size: isGold ? (4.6 + Math.random() * 2.4) : (3.8 + Math.random() * 2.2),
+                alpha: 0.98,
+                color: isGold ? '#fde047' : (i % 3 === 1 ? '#c084fc' : '#e9d5ff'),
+                glow: isGold ? 'rgba(250, 204, 21, 0.95)' : 'rgba(168, 85, 247, 0.95)',
+                dur: 1.05 + Math.random() * 0.30, delay: Math.random() * 0.025, age: 0,
+              });
+            }
+            // 10 Imperial Comet Meteors slicing outward
+            for (let m = 0; m < 10; m++) {
+              const ang = (Math.PI * 2 * m) / 10 + 0.14;
+              const spd = 135 + Math.random() * 75;
+              const isGold = m % 2 === 0;
+              parts.push({
+                kind: 'streak', x: cx, y: cy,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                drag: 0.90, grav: 4, swayFreq: 0, swayAmp: 0, phase: 0,
+                rot: ang, vrot: 0, flipFreq: 0,
+                size: 12 + Math.random() * 7, lw: 2.0, alpha: 0.96,
+                color: isGold ? '#fef08a' : '#c084fc',
+                glow: isGold ? 'rgba(250, 204, 21, 0.95)' : 'rgba(168, 85, 247, 0.95)',
+                dur: 0.54 + Math.random() * 0.18, delay: 0, age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
+
           if (id === 'burst_lantern') {
             // Đèn Khổng Minh (孔明灯): 2-3 graceful glowing sky lanterns rising with gentle embers
             rings.push({ x: cx, y: cy, r0: 5, r1: 36, dur: 0.64, delay: 0, age: 0, alpha: 0.32, strokeAlpha: 0.45, lw: 1.2, rgb: '249, 115, 22' });
@@ -57720,6 +58712,16 @@ function handleWordCompleted(item, opts = {}) {
             goldRim: true,
             trailKind: 'blackgold',
           },
+          ink_ziwei_galaxy: {
+            stops: ['#2e1065', '#6d28d9', '#a855f7', '#e9d5ff', '#fde047', '#7c3aed', '#3b0764'],
+            bleed: 'rgba(147, 51, 234, 0.30)',
+            spec: 'rgba(254, 240, 138, 0.92)',
+            ringRgb: '168, 85, 247',
+            motes: ['#c084fc', '#fde047', '#e9d5ff', '#a855f7', '#ffffff'],
+            glow: 'rgba(168, 85, 247, 0.94)',
+            metallic: true,
+            trailKind: 'ziwei_galaxy',
+          },
         };
 
         let lastTrailTs = 0;
@@ -57743,6 +58745,65 @@ function handleWordCompleted(item, opts = {}) {
           const cy = pt.y;
 
           const tKind = fx.trailKind || '';
+          if (tKind === 'ziwei_galaxy') {
+            // Mythic Galaxy Constellation Star-Link Loop trailing the brush
+            const isGoldNode = Math.random() < 0.36;
+            parts.push({
+              kind: 'constnode',
+              linkGroup: 'ink_ziwei_trail',
+              linkDist: 72,
+              goldLink: isGoldNode,
+              noShadow: false,
+              x: cx + (Math.random() - 0.5) * 10,
+              y: cy + (Math.random() - 0.5) * 10,
+              vx: (Math.random() - 0.5) * 16,
+              vy: (Math.random() - 0.5) * 16 - 4,
+              drag: 0.955,
+              grav: 0,
+              swayFreq: 2.4,
+              swayAmp: 6,
+              phase: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI,
+              vrot: (Math.random() - 0.5) * 3.2,
+              flipFreq: 0,
+              size: isGoldNode ? (3.5 + Math.random() * 1.8) : (3.0 + Math.random() * 1.8),
+              alpha: 0.95,
+              color: isGoldNode ? '#fde047' : (Math.random() < 0.5 ? '#c084fc' : '#e9d5ff'),
+              glow: isGoldNode ? 'rgba(250, 204, 21, 0.92)' : 'rgba(168, 85, 247, 0.92)',
+              dur: 1.25 + Math.random() * 0.35,
+              delay: 0,
+              age: 0,
+            });
+            for (let k = 0; k < 2; k++) {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = 12 + Math.random() * 18;
+              parts.push({
+                kind: 'spark',
+                noShadow: true,
+                x: cx + (Math.random() - 0.5) * 8,
+                y: cy + (Math.random() - 0.5) * 8,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                drag: 0.93,
+                grav: 2,
+                swayFreq: 0,
+                swayAmp: 0,
+                phase: 0,
+                rot: 0,
+                vrot: 0,
+                flipFreq: 0,
+                size: 1.4 + Math.random() * 1.1,
+                alpha: 0.82,
+                color: k === 0 ? '#fef08a' : '#d8b4fe',
+                glow: 'transparent',
+                dur: 0.58 + Math.random() * 0.22,
+                delay: 0,
+                age: 0,
+              });
+            }
+            ensureLoop();
+            return;
+          }
           const burstCnt = (tKind === 'sakura' || tKind === 'rainbow' || tKind === 'blackgold') ? 3 : (tKind === 'flame' || tKind === 'frost' ? 2 : 1);
           for (let k = 0; k < burstCnt; k++) {
             const ang = Math.random() * Math.PI * 2;
@@ -57842,6 +58903,234 @@ function handleWordCompleted(item, opts = {}) {
       window.__moyunSpawnBurst = spawnCustomBurstIfEquipped;
       window.__moyunShopSync = () => { try { syncAllUi(); if (shopModal && shopModal.classList.contains('open')) renderShopModal(); } catch (_) {} };
 
+      // V177: Live Moving 4-Point Starfield Engine for Mythic 9999 Paper 'Bạch Ngọc Tử Hà' (paper_ziwei_pearl)
+      const ZiweiPaperStarEngine = (() => {
+        const activeHosts = new Map(); // hostEl -> { canvas, ctx, stars, shooter, w, h }
+        let rafId = 0;
+        let lastTs = 0;
+
+        function createStar(w, h, i) {
+          // Place stars predominantly along the outer border & corners (keeps center crisp for handwriting)
+          const zone = i % 5;
+          let x, y;
+          if (zone === 0) { x = 8 + Math.random() * (w - 16); y = 7 + Math.random() * Math.min(34, h * 0.22); }
+          else if (zone === 1) { x = 8 + Math.random() * (w - 16); y = h - 7 - Math.random() * Math.min(34, h * 0.22); }
+          else if (zone === 2) { x = 7 + Math.random() * Math.min(38, w * 0.22); y = 12 + Math.random() * (h - 24); }
+          else if (zone === 3) { x = w - 7 - Math.random() * Math.min(38, w * 0.22); y = 12 + Math.random() * (h - 24); }
+          else { x = 14 + Math.random() * (w - 28); y = 14 + Math.random() * (h - 28); }
+          const palette = ['#7c3aed', '#a855f7', '#eab308', '#c084fc', '#f59e0b'];
+          return {
+            x, y,
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.5) * 14,
+            size: zone === 4 ? (2.0 + Math.random() * 1.4) : (2.8 + Math.random() * 2.4),
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 1.8,
+            phase: Math.random() * Math.PI * 2,
+            twFreq: 1.8 + Math.random() * 2.2,
+            color: palette[i % palette.length],
+            gold: i % 3 === 0,
+            subtle: zone === 4,
+          };
+        }
+
+        function drawStar4(c, x, y, r, rot, col, alpha) {
+          c.save();
+          c.globalAlpha = alpha;
+          c.translate(x, y);
+          c.rotate(rot);
+          c.fillStyle = col;
+          c.beginPath();
+          c.moveTo(0, -r); c.lineTo(r * 0.24, -r * 0.24); c.lineTo(r, 0);
+          c.lineTo(r * 0.24, r * 0.24); c.lineTo(0, r); c.lineTo(-r * 0.24, r * 0.24);
+          c.lineTo(-r, 0); c.lineTo(-r * 0.24, -r * 0.24);
+          c.closePath();
+          c.fill();
+          c.fillStyle = '#ffffff';
+          c.globalAlpha = alpha * 0.85;
+          c.beginPath();
+          c.arc(0, 0, Math.max(0.45, r * 0.18), 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        function mountHost(hostEl) {
+          if (!hostEl || activeHosts.has(hostEl)) return;
+          const cvs = document.createElement('canvas');
+          cvs.className = 'ziwei-paper-stars-canvas';
+          cvs.setAttribute('aria-hidden', 'true');
+          hostEl.appendChild(cvs);
+          const rect = hostEl.getBoundingClientRect();
+          const w = Math.max(80, Math.round(rect.width || 220));
+          const h = Math.max(80, Math.round(rect.height || 180));
+          const stars = Array.from({ length: 22 }, (_, i) => createStar(w, h, i));
+          activeHosts.set(hostEl, { canvas: cvs, ctx: cvs.getContext('2d'), stars, shooter: null, nextShoot: 1.6 + Math.random() * 2.4, w, h });
+          ensureLoop();
+        }
+
+        function unmountHost(hostEl) {
+          const st = activeHosts.get(hostEl);
+          if (st) {
+            if (st.canvas && st.canvas.parentNode) st.canvas.remove();
+            activeHosts.delete(hostEl);
+          }
+        }
+
+        function sync() {
+          const isUldm = document.body && document.body.classList.contains('ultra-ldm-mode');
+          const wantGlobal = !isUldm && document.documentElement.dataset.writerPaper === 'paper_ziwei_pearl';
+          const desired = new Set();
+          if (wantGlobal) {
+            document.querySelectorAll('.writer-box, .fg-freehand-pad').forEach((el) => desired.add(el));
+          }
+          if (!isUldm) {
+            document.querySelectorAll('.shop-test-pad-canvas-wrap[data-preview-paper="paper_ziwei_pearl"]').forEach((el) => desired.add(el));
+          }
+          for (const host of Array.from(activeHosts.keys())) {
+            if (!host.isConnected || !desired.has(host)) unmountHost(host);
+          }
+          desired.forEach((host) => mountHost(host));
+        }
+
+        function tick(now) {
+          if (activeHosts.size === 0 || (document.body && document.body.classList.contains('ultra-ldm-mode'))) {
+            rafId = 0;
+            return;
+          }
+          const dt = Math.min(0.04, Math.max(0.008, (now - lastTs) / 1000));
+          lastTs = now;
+          const t = now * 0.001;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (const [host, st] of activeHosts.entries()) {
+            if (!host.isConnected) { unmountHost(host); continue; }
+            const rect = host.getBoundingClientRect();
+            if (rect.width < 20 || rect.height < 20) continue;
+            const w = Math.round(rect.width);
+            const h = Math.round(rect.height);
+            const cw = Math.round(w * dpr);
+            const ch = Math.round(h * dpr);
+            if (st.canvas.width !== cw || st.canvas.height !== ch) {
+              st.canvas.width = cw;
+              st.canvas.height = ch;
+              st.w = w;
+              st.h = h;
+            }
+            const c = st.ctx;
+            if (!c) continue;
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c.clearRect(0, 0, w, h);
+
+            // Move stars with soft wrap/bounce inside paper bounds
+            for (let i = 0; i < st.stars.length; i++) {
+              const p = st.stars[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+              if (p.x < 5) { p.x = 5; p.vx = Math.abs(p.vx); }
+              else if (p.x > w - 5) { p.x = w - 5; p.vx = -Math.abs(p.vx); }
+              if (p.y < 5) { p.y = 5; p.vy = Math.abs(p.vy); }
+              else if (p.y > h - 5) { p.y = h - 5; p.vy = -Math.abs(p.vy); }
+            }
+
+            // Delicate constellation threads between nearby perimeter stars
+            c.save();
+            c.lineWidth = 0.7;
+            for (let i = 0; i < st.stars.length; i++) {
+              const a = st.stars[i];
+              if (a.subtle) continue;
+              for (let j = i + 1; j < st.stars.length; j++) {
+                const b = st.stars[j];
+                if (b.subtle) continue;
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d > 8 && d < 46) {
+                  const la = (1 - d / 46) * 0.24;
+                  c.strokeStyle = (a.gold || b.gold) ? `rgba(234, 179, 8, ${la.toFixed(3)})` : `rgba(139, 92, 246, ${la.toFixed(3)})`;
+                  c.beginPath();
+                  c.moveTo(a.x, a.y);
+                  c.lineTo(b.x, b.y);
+                  c.stroke();
+                }
+              }
+            }
+            c.restore();
+
+            // Draw crisp twinkling 4-point stars
+            for (let i = 0; i < st.stars.length; i++) {
+              const p = st.stars[i];
+              const tw = 0.32 + 0.68 * Math.abs(Math.sin(t * p.twFreq + p.phase));
+              const alpha = (p.subtle ? 0.34 : 0.78) * tw;
+              drawStar4(c, p.x, p.y, p.size * (0.82 + 0.28 * tw), p.rot, p.color, alpha);
+            }
+
+            // Occasional gentle micro-meteor gliding across top/corner rim
+            st.nextShoot -= dt;
+            if (st.nextShoot <= 0 && !st.shooter) {
+              const fromLeft = Math.random() < 0.5;
+              st.shooter = {
+                x: fromLeft ? 10 : w - 10,
+                y: 8 + Math.random() * Math.min(34, h * 0.25),
+                vx: (fromLeft ? 1 : -1) * (88 + Math.random() * 44),
+                vy: 24 + Math.random() * 20,
+                age: 0,
+                dur: 0.55,
+              };
+              st.nextShoot = 2.6 + Math.random() * 3.0;
+            }
+            if (st.shooter) {
+              const sh = st.shooter;
+              sh.age += dt;
+              sh.x += sh.vx * dt;
+              sh.y += sh.vy * dt;
+              if (sh.age >= sh.dur) {
+                st.shooter = null;
+              } else {
+                const sp = sh.age / sh.dur;
+                const sa = Math.sin(sp * Math.PI) * 0.75;
+                c.save();
+                c.globalAlpha = sa;
+                const ang = Math.atan2(sh.vy, sh.vx);
+                const len = 24;
+                const tx = sh.x - Math.cos(ang) * len;
+                const ty = sh.y - Math.sin(ang) * len;
+                const g = c.createLinearGradient(tx, ty, sh.x, sh.y);
+                g.addColorStop(0, 'rgba(168, 85, 247, 0)');
+                g.addColorStop(0.65, 'rgba(168, 85, 247, 0.75)');
+                g.addColorStop(1, '#fde047');
+                c.strokeStyle = g;
+                c.lineWidth = 1.4;
+                c.lineCap = 'round';
+                c.beginPath();
+                c.moveTo(tx, ty);
+                c.lineTo(sh.x, sh.y);
+                c.stroke();
+                drawStar4(c, sh.x, sh.y, 3.2, t * 4, '#eab308', sa);
+                c.restore();
+              }
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function ensureLoop() {
+          if (!rafId && activeHosts.size > 0) {
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        // Observe DOM additions (when Screen 3 creates new .writer-box elements or Shop opens test pad)
+        if (typeof MutationObserver !== 'undefined' && !window.__moyunZiweiPaperObs) {
+          window.__moyunZiweiPaperObs = new MutationObserver(() => { sync(); });
+          window.__moyunZiweiPaperObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-preview-paper', 'class'] });
+          window.__moyunZiweiPaperHtmlObs = new MutationObserver(() => { sync(); });
+          window.__moyunZiweiPaperHtmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-writer-paper'] });
+        }
+        setTimeout(sync, 250);
+        return { sync };
+      })();
+      window.__moyunSyncZiweiPaperStars = ZiweiPaperStarEngine.sync;
+
       const shopModal = document.getElementById('shop-modal');
       const shopBody = document.getElementById('shop-body');
       const shopBalanceVal = document.getElementById('shop-balance-val');
@@ -57875,8 +59164,8 @@ function handleWordCompleted(item, opts = {}) {
                 const isConsumable = it.cat === 'item';
                 const owned = !isConsumable && sh.owned.includes(it.id);
                 const equipped = !isConsumable && it.cat !== 'frame' && sh.equipped[it.cat] === it.id;
-                const swatchHtml = it.hex
-                  ? `<span class="shop-swatch" style="background:${it.hex};"></span>`
+                const swatchHtml = (it.swatch || it.hex)
+                  ? `<span class="shop-swatch" style="background:${it.swatch || it.hex};"></span>`
                   : `<span class="shop-swatch" style="background:rgba(45,38,30,0.06);">${it.icon || '🏮'}</span>`;
 
                 let btnHtml = '';
@@ -57913,15 +59202,16 @@ function handleWordCompleted(item, opts = {}) {
                   btnHtml = `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua ngay</button>`;
                 }
 
+                const isMythic9999 = effPrice >= 9999;
                 return `
-                  <div class="shop-item-card${equipped ? ' is-equipped' : ''}" data-shop-item-id="${it.id}" data-shop-cat="${it.cat}">
+                  <div class="shop-item-card${equipped ? ' is-equipped' : ''}${isMythic9999 ? ' is-mythic-9999' : ''}" data-shop-item-id="${it.id}" data-shop-cat="${it.cat}">
                     <div class="shop-item-head">
                       ${swatchHtml}
                       <span class="shop-item-name">${it.name}</span>
                     </div>
                     <div class="shop-item-desc">${it.desc}</div>
                     <div class="shop-item-foot">
-                      <span class="shop-price">${effPrice === 0 ? 'Mặc định' : `${effPrice} 墨币`}</span>
+                      <span class="shop-price">${effPrice === 0 ? 'Mặc định' : (isMythic9999 ? `✦ ${effPrice.toLocaleString('vi-VN')} 墨币` : `${effPrice} 墨币`)}</span>
                       ${btnHtml}
                     </div>
                   </div>
@@ -58194,6 +59484,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'ink_moonlight', name: 'Mực Nguyệt Bạch', zh: '月白银', hex: '#64748b', bleed: 'rgba(186, 230, 253, 0.30)' },
         { id: 'ink_rainbow', name: 'Cửu Sắc Lưu Quang', zh: '流光', hex: '#ec4899', bleed: 'rgba(168, 85, 247, 0.28)' },
         { id: 'ink_blackgold', name: 'Hắc Kim Đế Vương', zh: '黑金', hex: '#292014', bleed: 'rgba(234, 179, 8, 0.32)' },
+        { id: 'ink_ziwei_galaxy', name: 'Tử Vi Tinh Vân (紫微星云)', zh: '紫微星云', hex: '#7c3aed', bleed: 'rgba(168, 85, 247, 0.34)' },
       ];
       const PAPER_ITEMS = [
         { id: 'paper_default', name: 'Giấy Trắng Mặc Định' },
@@ -58206,6 +59497,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'paper_porcelain', name: 'Lụa Thanh Hoa Lam (青花绢)' },
         { id: 'paper_black', name: 'Hắc Tuyên Ánh Kim (黑宣金)' },
         { id: 'paper_nebula', name: 'Tử Tuyên Tinh Không (紫宣)' },
+        { id: 'paper_ziwei_pearl', name: 'Bạch Ngọc Tử Hà (白玉紫霞)' },
       ];
       const STAMP_ITEMS = [
         { id: 'stamp_default', name: 'Ấn Cổ Điển (过 / 善)', ch: '过', cls: 'stamp-anim-t1', tier: 1 },
@@ -58218,6 +59510,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'stamp_zhuangyuan', name: 'Ấn "Trạng Nguyên" (状元)', ch: '状元', cls: 'stamp-style-tall stamp-anim-t2', tier: 2 },
         { id: 'stamp_custom', name: 'Ấn "Tự Khắc Tên" (私印)', ch: 'ME', cls: 'stamp-style-custom stamp-anim-t3', tier: 3 },
         { id: 'stamp_yulan', name: 'Ấn "Ngự Tỷ" (御览)', ch: '御览', cls: 'stamp-style-yulan stamp-anim-t3', tier: 3 },
+        { id: 'stamp_ziwei', name: 'Ấn "Tử Vi Đế" (紫微)', ch: '紫微', cls: 'stamp-style-ziwei stamp-anim-t3', tier: 3 },
       ];
       const SOUND_ITEMS = [
         { id: 'sound_default', name: 'Âm Thanh Mặc Định' },
@@ -58235,6 +59528,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'name_sakura', name: 'Tên Anh Đào Ngọc Trai (樱粉)', cls: 'name-fx-sakura' },
         { id: 'name_aurora', name: 'Tên Tinh Vân Ngũ Sắc (星云)', cls: 'name-fx-aurora' },
         { id: 'name_blackgold', name: 'Tên Hắc Kim Hoàng Gia (黑金)', cls: 'name-fx-blackgold' },
+        { id: 'name_ziwei_galaxy', name: 'Ngân Hà Tử Tinh (银河紫星)', cls: 'name-fx-ziwei' },
       ];
       let shopTestPaper = PAPER_ITEMS[0];
       let shopTestStamp = STAMP_ITEMS[0];
@@ -58253,6 +59547,7 @@ function handleWordCompleted(item, opts = {}) {
         { id: 'burst_butterfly', name: 'Bướm Thủy Mặc', zh: '墨蝶', colors: ['#1e293b', '#38bdf8', '#34d399'] },
         { id: 'burst_phoenix', name: 'Hỏa Phượng Vũ', zh: '凤羽', colors: ['#ef4444', '#f97316', '#fde047'] },
         { id: 'burst_galaxy', name: 'Tinh Hà Bùng Nổ', zh: '星河', colors: ['#a855f7', '#38bdf8', '#fef08a'] },
+        { id: 'burst_ziwei_trinity', name: 'Tử Vi Tam Biến (3 hiệu ứng)', zh: '紫微三变', colors: ['#9333ea', '#c084fc', '#fde047', '#ffffff'] },
       ];
       const BRUSH_ITEMS = [
         { id: 'brush_normal', name: 'Nét Bút Thường (常规)', mode: 'normal' },
@@ -58269,6 +59564,7 @@ function handleWordCompleted(item, opts = {}) {
         shop_tiger: { vi: 'Khung Bạch Hổ Tuyết', zh: '白虎啸雪框' },
         shop_xuanwu: { vi: 'Khung Huyền Vũ', zh: '玄武镇海框' },
         shop_qilin: { vi: 'Khung Kỳ Lân Đế Vương', zh: '麒麟圣兽框' },
+        shop_ziwei_galaxy: { vi: 'Khung Tử Vi Tinh Hà', zh: '紫微星河框' },
       };
 
       function isZhOnly() {
@@ -58378,6 +59674,25 @@ function handleWordCompleted(item, opts = {}) {
                 <button type="button" id="btn-shop-replay-stamp" class="btn btn-primary shop-act-btn">🏮 Đóng dấu thử lại</button>
               </div>
             `;
+            const fireStampPreviewFx = () => {
+              if (shopTestStamp.id !== 'stamp_ziwei') return;
+              const sEl = document.getElementById('shop-stamp-preview-seal');
+              const scEl = sEl ? sEl.closest('.shop-live-showcase') : null;
+              if (!sEl) return;
+              setTimeout(() => {
+                if (!sEl.isConnected) return;
+                const r = sEl.getBoundingClientRect();
+                if (r.width > 0 && typeof window.__moyunSpawnBurst === 'function') {
+                  window.__moyunSpawnBurst('stamp_ziwei_slam', r.left + r.width * 0.5, r.top + r.height * 0.5);
+                }
+                if (scEl) {
+                  scEl.classList.remove('is-ziwei-shake');
+                  void scEl.offsetWidth;
+                  scEl.classList.add('is-ziwei-shake');
+                }
+              }, 235);
+            };
+            fireStampPreviewFx();
             const btnClose = document.getElementById('btn-shop-test-close');
             if (btnClose) btnClose.onclick = () => { shopTestOpen = false; renderShopTestPad(); markFrameCards(); };
             const btnReplay = document.getElementById('btn-shop-replay-stamp');
@@ -58387,6 +59702,7 @@ function handleWordCompleted(item, opts = {}) {
               sEl.style.animation = 'none';
               void sEl.offsetWidth;
               sEl.style.animation = '';
+              fireStampPreviewFx();
             };
             return;
           }
@@ -58456,7 +59772,8 @@ function handleWordCompleted(item, opts = {}) {
           : shopTestInk.id === 'ink_sakura_pink' ? 'sakura'
           : shopTestInk.id === 'ink_moonlight' ? 'moonlight'
           : shopTestInk.id === 'ink_rainbow' ? 'rainbow'
-          : shopTestInk.id === 'ink_blackgold' ? 'blackgold' : '';
+          : shopTestInk.id === 'ink_blackgold' ? 'blackgold'
+          : shopTestInk.id === 'ink_ziwei_galaxy' ? 'ziwei' : '';
         const previewPaperAttr = shopTestMode === 'paper' ? shopTestPaper.id : (document.documentElement.dataset.writerPaper || '');
         box.innerHTML = `
           <div class="shop-test-pad-head">
@@ -58514,6 +59831,20 @@ function handleWordCompleted(item, opts = {}) {
               ctx.restore();
             }
             const isPadBlackGold = shopTestInk.id === 'ink_blackgold';
+            const isPadZiwei = shopTestInk.id === 'ink_ziwei_galaxy';
+            if (isPadZiwei) {
+              ctx.save();
+              ctx.globalCompositeOperation = 'destination-over';
+              ctx.fillStyle = 'rgba(216, 180, 254, 0.44)';
+              ctx.shadowColor = 'transparent';
+              ctx.shadowBlur = 0;
+              ctx.globalAlpha = 0.85;
+              ctx.beginPath();
+              if (mode === 'kaishu') ctx.ellipse(x, y, r * 1.32 + 1.1, Math.max(0.5, r * 0.74 + 1.0), -0.68, 0, Math.PI * 2);
+              else ctx.arc(x, y, r + 1.15, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
             if (isPadBlackGold) {
               // Crisp razor-sharp gold-leaf border behind pure obsidian lacquer (zero muddy blur!)
               ctx.save();
