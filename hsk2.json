@@ -17,24 +17,6 @@
     ],
     "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
   },
-  "姓名": {
-    "py": "xìngmíng",
-    "vi": "họ và tên",
-    "parts": "姓 (họ) + 名 (tên)",
-    "ex": "请写下你的姓名。",
-    "exVi": "Xin hãy viết họ tên của bạn.",
-    "exs": [
-      [
-        "请写下你的姓名。",
-        "Xin hãy viết họ tên của bạn."
-      ],
-      [
-        "表格上要填姓名。",
-        "Trên biểu mẫu cần điền họ tên."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
   "名": {
     "py": "míng",
     "vi": "tên; người (lượng từ trang trọng)",
@@ -85,6 +67,60 @@
       [
         "他给我介绍了一位朋友。",
         "Anh ấy giới thiệu cho tôi một người bạn."
+      ]
+    ],
+    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
+  },
+  "小孩儿": {
+    "py": "xiǎoháir",
+    "vi": "trẻ con, em bé",
+    "parts": "小 (nhỏ) + 孩儿 (trẻ em)",
+    "ex": "小孩儿都喜欢吃糖。",
+    "exVi": "Trẻ con đều thích ăn kẹo.",
+    "exs": [
+      [
+        "小孩儿都喜欢吃糖。",
+        "Trẻ con đều thích ăn kẹo."
+      ],
+      [
+        "别让小孩儿一个人在家。",
+        "Đừng để trẻ con ở nhà một mình."
+      ]
+    ],
+    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
+  },
+  "啊": {
+    "py": "a",
+    "vi": "à, ạ, nha (trợ từ ngữ khí cuối câu)",
+    "parts": "",
+    "ex": "今天天气真好啊！",
+    "exVi": "Hôm nay trời đẹp thật đấy!",
+    "exs": [
+      [
+        "今天天气真好啊！",
+        "Hôm nay trời đẹp thật đấy!"
+      ],
+      [
+        "好啊，我们一起去吧。",
+        "Được thôi, chúng ta cùng đi nhé."
+      ]
+    ],
+    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
+  },
+  "姓名": {
+    "py": "xìngmíng",
+    "vi": "họ và tên",
+    "parts": "姓 (họ) + 名 (tên)",
+    "ex": "请写下你的姓名。",
+    "exVi": "Xin hãy viết họ tên của bạn.",
+    "exs": [
+      [
+        "请写下你的姓名。",
+        "Xin hãy viết họ tên của bạn."
+      ],
+      [
+        "表格上要填姓名。",
+        "Trên biểu mẫu cần điền họ tên."
       ]
     ],
     "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
@@ -161,6 +197,24 @@
     ],
     "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
   },
+  "女孩儿": {
+    "py": "nǚháir",
+    "vi": "bé gái, cô bé",
+    "parts": "女 (nữ) + 孩儿 (trẻ em)",
+    "ex": "那个女孩儿笑得很开心。",
+    "exVi": "Cô bé kia cười rất vui.",
+    "exs": [
+      [
+        "那个女孩儿笑得很开心。",
+        "Cô bé kia cười rất vui."
+      ],
+      [
+        "这个女孩儿喜欢画画。",
+        "Cô bé này thích vẽ tranh."
+      ]
+    ],
+    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
+  },
   "丈夫": {
     "py": "zhàngfu",
     "vi": "chồng",
@@ -215,78 +269,6 @@
     ],
     "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
   },
-  "女孩儿": {
-    "py": "nǚháir",
-    "vi": "bé gái, cô bé",
-    "parts": "女 (nữ) + 孩儿 (trẻ em)",
-    "ex": "那个女孩儿笑得很开心。",
-    "exVi": "Cô bé kia cười rất vui.",
-    "exs": [
-      [
-        "那个女孩儿笑得很开心。",
-        "Cô bé kia cười rất vui."
-      ],
-      [
-        "这个女孩儿喜欢画画。",
-        "Cô bé này thích vẽ tranh."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
-  "小孩儿": {
-    "py": "xiǎoháir",
-    "vi": "trẻ con, em bé",
-    "parts": "小 (nhỏ) + 孩儿 (trẻ em)",
-    "ex": "小孩儿都喜欢吃糖。",
-    "exVi": "Trẻ con đều thích ăn kẹo.",
-    "exs": [
-      [
-        "小孩儿都喜欢吃糖。",
-        "Trẻ con đều thích ăn kẹo."
-      ],
-      [
-        "别让小孩儿一个人在家。",
-        "Đừng để trẻ con ở nhà một mình."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
-  "小时候": {
-    "py": "xiǎoshíhou",
-    "vi": "hồi nhỏ, lúc bé",
-    "parts": "小 (nhỏ) + 时候 (lúc)",
-    "ex": "我小时候住在这里。",
-    "exVi": "Hồi nhỏ tôi sống ở đây.",
-    "exs": [
-      [
-        "我小时候住在这里。",
-        "Hồi nhỏ tôi sống ở đây."
-      ],
-      [
-        "小时候我很喜欢喝牛奶。",
-        "Hồi nhỏ tôi rất thích uống sữa."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
-  "从小": {
-    "py": "cóngxiǎo",
-    "vi": "từ nhỏ",
-    "parts": "从 (từ) + 小 (nhỏ)",
-    "ex": "他从小就喜欢唱歌。",
-    "exVi": "Cậu ấy từ nhỏ đã thích ca hát.",
-    "exs": [
-      [
-        "他从小就喜欢唱歌。",
-        "Cậu ấy từ nhỏ đã thích ca hát."
-      ],
-      [
-        "我们是从小一起长大的朋友。",
-        "Chúng tôi là bạn lớn lên cùng nhau từ nhỏ."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
   "生日": {
     "py": "shēngrì",
     "vi": "sinh nhật",
@@ -337,24 +319,6 @@
       [
         "过年的时候大家都很高兴。",
         "Lúc ăn Tết mọi người đều rất vui."
-      ]
-    ],
-    "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
-  },
-  "啊": {
-    "py": "a",
-    "vi": "à, ạ, nha (trợ từ ngữ khí cuối câu)",
-    "parts": "",
-    "ex": "今天天气真好啊！",
-    "exVi": "Hôm nay trời đẹp thật đấy!",
-    "exs": [
-      [
-        "今天天气真好啊！",
-        "Hôm nay trời đẹp thật đấy!"
-      ],
-      [
-        "好啊，我们一起去吧。",
-        "Được thôi, chúng ta cùng đi nhé."
       ]
     ],
     "topic": "Bài 1: Giới thiệu, Họ tên & Gia đình mở rộng"
@@ -467,24 +431,6 @@
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
   },
-  "颜色": {
-    "py": "yánsè",
-    "vi": "màu sắc",
-    "parts": "颜 (màu/mặt) + 色 (sắc)",
-    "ex": "你喜欢什么颜色？",
-    "exVi": "Bạn thích màu gì?",
-    "exs": [
-      [
-        "你喜欢什么颜色？",
-        "Bạn thích màu gì?"
-      ],
-      [
-        "这件衣服的颜色很好看。",
-        "Màu sắc chiếc áo này rất đẹp."
-      ]
-    ],
-    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
-  },
   "红色": {
     "py": "hóngsè",
     "vi": "màu đỏ",
@@ -503,20 +449,20 @@
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
   },
-  "白色": {
-    "py": "báisè",
-    "vi": "màu trắng",
-    "parts": "白 (trắng) + 色 (màu)",
-    "ex": "白色的杯子是我的。",
-    "exVi": "Cái cốc màu trắng là của tôi.",
+  "颜色": {
+    "py": "yánsè",
+    "vi": "màu sắc",
+    "parts": "颜 (màu/mặt) + 色 (sắc)",
+    "ex": "你喜欢什么颜色？",
+    "exVi": "Bạn thích màu gì?",
     "exs": [
       [
-        "白色的杯子是我的。",
-        "Cái cốc màu trắng là của tôi."
+        "你喜欢什么颜色？",
+        "Bạn thích màu gì?"
       ],
       [
-        "雪是白色的。",
-        "Tuyết có màu trắng."
+        "这件衣服的颜色很好看。",
+        "Màu sắc chiếc áo này rất đẹp."
       ]
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
@@ -535,24 +481,6 @@
       [
         "我的手机是黑色的。",
         "Điện thoại của tôi màu đen."
-      ]
-    ],
-    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
-  },
-  "绿色": {
-    "py": "lǜsè",
-    "vi": "màu xanh lá cây",
-    "parts": "绿 (xanh lá) + 色 (màu)",
-    "ex": "春天树木都是绿色的。",
-    "exVi": "Mùa xuân cây cối đều màu xanh lá.",
-    "exs": [
-      [
-        "春天树木都是绿色的。",
-        "Mùa xuân cây cối đều màu xanh lá."
-      ],
-      [
-        "我喜欢绿色的书包。",
-        "Tôi thích chiếc cặp màu xanh lá."
       ]
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
@@ -589,6 +517,96 @@
       [
         "前面有一条大路。",
         "Phía trước có một con đường lớn."
+      ]
+    ],
+    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
+  },
+  "不错": {
+    "py": "búcuò",
+    "vi": "không tệ, khá tốt",
+    "parts": "不 (không) + 错 (sai/tệ)",
+    "ex": "你的汉语说得不错。",
+    "exVi": "Tiếng Trung của bạn nói khá tốt.",
+    "exs": [
+      [
+        "你的汉语说得不错。",
+        "Tiếng Trung của bạn nói khá tốt."
+      ],
+      [
+        "这家饭馆的菜不错。",
+        "Món ăn quán này không tệ đâu."
+      ]
+    ],
+    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
+  },
+  "坏": {
+    "py": "huài",
+    "vi": "hỏng, xấu",
+    "parts": "",
+    "ex": "我的电脑坏了。",
+    "exVi": "Máy tính của tôi hỏng rồi.",
+    "exs": [
+      [
+        "我的电脑坏了。",
+        "Máy tính của tôi hỏng rồi."
+      ],
+      [
+        "苹果放太久会变坏。",
+        "Táo để quá lâu sẽ bị hỏng."
+      ]
+    ],
+    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
+  },
+  "笑": {
+    "py": "xiào",
+    "vi": "cười",
+    "parts": "",
+    "ex": "她笑得很开心。",
+    "exVi": "Cô ấy cười rất vui.",
+    "exs": [
+      [
+        "她笑得很开心。",
+        "Cô ấy cười rất vui."
+      ],
+      [
+        "大家听完都笑了。",
+        "Mọi người nghe xong đều bật cười."
+      ]
+    ],
+    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
+  },
+  "白色": {
+    "py": "báisè",
+    "vi": "màu trắng",
+    "parts": "白 (trắng) + 色 (màu)",
+    "ex": "白色的杯子是我的。",
+    "exVi": "Cái cốc màu trắng là của tôi.",
+    "exs": [
+      [
+        "白色的杯子是我的。",
+        "Cái cốc màu trắng là của tôi."
+      ],
+      [
+        "雪是白色的。",
+        "Tuyết có màu trắng."
+      ]
+    ],
+    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
+  },
+  "绿色": {
+    "py": "lǜsè",
+    "vi": "màu xanh lá cây",
+    "parts": "绿 (xanh lá) + 色 (màu)",
+    "ex": "春天树木都是绿色的。",
+    "exVi": "Mùa xuân cây cối đều màu xanh lá.",
+    "exs": [
+      [
+        "春天树木都是绿色的。",
+        "Mùa xuân cây cối đều màu xanh lá."
+      ],
+      [
+        "我喜欢绿色的书包。",
+        "Tôi thích chiếc cặp màu xanh lá."
       ]
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
@@ -665,60 +683,6 @@
     ],
     "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
   },
-  "不错": {
-    "py": "búcuò",
-    "vi": "không tệ, khá tốt",
-    "parts": "不 (không) + 错 (sai/tệ)",
-    "ex": "你的汉语说得不错。",
-    "exVi": "Tiếng Trung của bạn nói khá tốt.",
-    "exs": [
-      [
-        "你的汉语说得不错。",
-        "Tiếng Trung của bạn nói khá tốt."
-      ],
-      [
-        "这家饭馆的菜不错。",
-        "Món ăn quán này không tệ đâu."
-      ]
-    ],
-    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
-  },
-  "坏": {
-    "py": "huài",
-    "vi": "hỏng, xấu",
-    "parts": "",
-    "ex": "我的电脑坏了。",
-    "exVi": "Máy tính của tôi hỏng rồi.",
-    "exs": [
-      [
-        "我的电脑坏了。",
-        "Máy tính của tôi hỏng rồi."
-      ],
-      [
-        "苹果放太久会变坏。",
-        "Táo để quá lâu sẽ bị hỏng."
-      ]
-    ],
-    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
-  },
-  "笑": {
-    "py": "xiào",
-    "vi": "cười",
-    "parts": "",
-    "ex": "她笑得很开心。",
-    "exVi": "Cô ấy cười rất vui.",
-    "exs": [
-      [
-        "她笑得很开心。",
-        "Cô ấy cười rất vui."
-      ],
-      [
-        "大家听完都笑了。",
-        "Mọi người nghe xong đều bật cười."
-      ]
-    ],
-    "topic": "Bài 2: Ngoại hình, Màu sắc & So sánh"
-  },
   "教": {
     "py": "jiāo",
     "vi": "dạy, giảng dạy",
@@ -733,24 +697,6 @@
       [
         "你能教我写这个字吗？",
         "Bạn có thể dạy tôi viết chữ này không?"
-      ]
-    ],
-    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
-  },
-  "教室": {
-    "py": "jiàoshì",
-    "vi": "phòng học, lớp học",
-    "parts": "教 (dạy) + 室 (phòng)",
-    "ex": "学生在教室里上课。",
-    "exVi": "Học sinh đang học trong phòng học.",
-    "exs": [
-      [
-        "学生在教室里上课。",
-        "Học sinh đang học trong phòng học."
-      ],
-      [
-        "这个教室很大很亮。",
-        "Phòng học này rất rộng và sáng."
       ]
     ],
     "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
@@ -809,24 +755,6 @@
     ],
     "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
   },
-  "开始": {
-    "py": "kāishǐ",
-    "vi": "bắt đầu",
-    "parts": "开 (mở) + 始 (ban đầu)",
-    "ex": "八点开始上课。",
-    "exVi": "8 giờ bắt đầu vào học.",
-    "exs": [
-      [
-        "八点开始上课。",
-        "8 giờ bắt đầu vào học."
-      ],
-      [
-        "我们开始练习吧。",
-        "Chúng ta bắt đầu luyện tập thôi."
-      ]
-    ],
-    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
-  },
   "完": {
     "py": "wán",
     "vi": "xong, hết (bổ ngữ kết quả)",
@@ -841,6 +769,78 @@
       [
         "这本书我看完了。",
         "Tôi đã đọc xong quyển sách này."
+      ]
+    ],
+    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
+  },
+  "考试": {
+    "py": "kǎoshì",
+    "vi": "kỳ thi; thi cử",
+    "parts": "考 (thi) + 试 (thử/kiểm tra)",
+    "ex": "下周我们有汉语考试。",
+    "exVi": "Tuần sau chúng tôi có kỳ thi tiếng Trung.",
+    "exs": [
+      [
+        "下周我们有汉语考试。",
+        "Tuần sau chúng tôi có kỳ thi tiếng Trung."
+      ],
+      [
+        "祝你考试顺利！",
+        "Chúc bạn thi thuận lợi!"
+      ]
+    ],
+    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
+  },
+  "得": {
+    "py": "de",
+    "vi": "được, đến mức (trợ từ bổ ngữ trạng thái)",
+    "parts": "",
+    "ex": "他说汉语说得很快。",
+    "exVi": "Anh ấy nói tiếng Trung rất nhanh.",
+    "exs": [
+      [
+        "他说汉语说得很快。",
+        "Anh ấy nói tiếng Trung rất nhanh."
+      ],
+      [
+        "你写得真好看！",
+        "Bạn viết đẹp thật đấy!"
+      ]
+    ],
+    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
+  },
+  "教室": {
+    "py": "jiàoshì",
+    "vi": "phòng học, lớp học",
+    "parts": "教 (dạy) + 室 (phòng)",
+    "ex": "学生在教室里上课。",
+    "exVi": "Học sinh đang học trong phòng học.",
+    "exs": [
+      [
+        "学生在教室里上课。",
+        "Học sinh đang học trong phòng học."
+      ],
+      [
+        "这个教室很大很亮。",
+        "Phòng học này rất rộng và sáng."
+      ]
+    ],
+    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
+  },
+  "开始": {
+    "py": "kāishǐ",
+    "vi": "bắt đầu",
+    "parts": "开 (mở) + 始 (ban đầu)",
+    "ex": "八点开始上课。",
+    "exVi": "8 giờ bắt đầu vào học.",
+    "exs": [
+      [
+        "八点开始上课。",
+        "8 giờ bắt đầu vào học."
+      ],
+      [
+        "我们开始练习吧。",
+        "Chúng ta bắt đầu luyện tập thôi."
       ]
     ],
     "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
@@ -953,24 +953,6 @@
     ],
     "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
   },
-  "考试": {
-    "py": "kǎoshì",
-    "vi": "kỳ thi; thi cử",
-    "parts": "考 (thi) + 试 (thử/kiểm tra)",
-    "ex": "下周我们有汉语考试。",
-    "exVi": "Tuần sau chúng tôi có kỳ thi tiếng Trung.",
-    "exs": [
-      [
-        "下周我们有汉语考试。",
-        "Tuần sau chúng tôi có kỳ thi tiếng Trung."
-      ],
-      [
-        "祝你考试顺利！",
-        "Chúc bạn thi thuận lợi!"
-      ]
-    ],
-    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
-  },
   "懂": {
     "py": "dǒng",
     "vi": "hiểu",
@@ -1057,24 +1039,6 @@
       [
         "你准备好了吗？",
         "Bạn đã chuẩn bị sẵn sàng chưa?"
-      ]
-    ],
-    "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
-  },
-  "得": {
-    "py": "de",
-    "vi": "được, đến mức (trợ từ bổ ngữ trạng thái)",
-    "parts": "",
-    "ex": "他说汉语说得很快。",
-    "exVi": "Anh ấy nói tiếng Trung rất nhanh.",
-    "exs": [
-      [
-        "他说汉语说得很快。",
-        "Anh ấy nói tiếng Trung rất nhanh."
-      ],
-      [
-        "你写得真好看！",
-        "Bạn viết đẹp thật đấy!"
       ]
     ],
     "topic": "Bài 3: Học tập, Thi cử & Đồ dùng học tập"
@@ -1169,24 +1133,6 @@
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
   },
-  "红茶": {
-    "py": "hóngchá",
-    "vi": "hồng trà, trà đen",
-    "parts": "红 (đỏ) + 茶 (trà)",
-    "ex": "冬天喝红茶很舒服。",
-    "exVi": "Mùa đông uống hồng trà rất dễ chịu.",
-    "exs": [
-      [
-        "冬天喝红茶很舒服。",
-        "Mùa đông uống hồng trà rất dễ chịu."
-      ],
-      [
-        "请给我一杯热红茶。",
-        "Cho tôi một cốc hồng trà nóng."
-      ]
-    ],
-    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
-  },
   "绿茶": {
     "py": "lǜchá",
     "vi": "trà xanh",
@@ -1205,20 +1151,20 @@
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
   },
-  "奶茶": {
-    "py": "nǎichá",
-    "vi": "trà sữa",
-    "parts": "奶 (sữa) + 茶 (trà)",
-    "ex": "女孩儿都喜欢喝奶茶。",
-    "exVi": "Con gái đều thích uống trà sữa.",
+  "红茶": {
+    "py": "hóngchá",
+    "vi": "hồng trà, trà đen",
+    "parts": "红 (đỏ) + 茶 (trà)",
+    "ex": "冬天喝红茶很舒服。",
+    "exVi": "Mùa đông uống hồng trà rất dễ chịu.",
     "exs": [
       [
-        "女孩儿都喜欢喝奶茶。",
-        "Con gái đều thích uống trà sữa."
+        "冬天喝红茶很舒服。",
+        "Mùa đông uống hồng trà rất dễ chịu."
       ],
       [
-        "我少喝一点儿奶茶。",
-        "Tôi uống ít trà sữa lại một chút."
+        "请给我一杯热红茶。",
+        "Cho tôi một cốc hồng trà nóng."
       ]
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
@@ -1277,20 +1223,56 @@
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
   },
-  "拿": {
-    "py": "ná",
-    "vi": "cầm, lấy",
-    "parts": "",
-    "ex": "请帮我拿一下杯子。",
-    "exVi": "Giúp tôi cầm cái cốc một chút.",
+  "洗手间": {
+    "py": "xǐshǒujiān",
+    "vi": "nhà vệ sinh",
+    "parts": "洗手 (rửa tay) + 间 (phòng)",
+    "ex": "请问，洗手间在哪里？",
+    "exVi": "Xin hỏi nhà vệ sinh ở đâu?",
     "exs": [
       [
-        "请帮我拿一下杯子。",
-        "Giúp tôi cầm cái cốc một chút."
+        "请问，洗手间在哪里？",
+        "Xin hỏi nhà vệ sinh ở đâu?"
       ],
       [
-        "他手里拿着一本书。",
-        "Trên tay anh ấy đang cầm một quyển sách."
+        "洗手间在右边。",
+        "Nhà vệ sinh ở bên phải."
+      ]
+    ],
+    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
+  },
+  "每": {
+    "py": "měi",
+    "vi": "mỗi, mọi",
+    "parts": "",
+    "ex": "我每天都学习汉语。",
+    "exVi": "Mỗi ngày tôi đều học tiếng Trung.",
+    "exs": [
+      [
+        "我每天都学习汉语。",
+        "Mỗi ngày tôi đều học tiếng Trung."
+      ],
+      [
+        "每个人都很高兴。",
+        "Mọi người đều rất vui."
+      ]
+    ],
+    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
+  },
+  "奶茶": {
+    "py": "nǎichá",
+    "vi": "trà sữa",
+    "parts": "奶 (sữa) + 茶 (trà)",
+    "ex": "女孩儿都喜欢喝奶茶。",
+    "exVi": "Con gái đều thích uống trà sữa.",
+    "exs": [
+      [
+        "女孩儿都喜欢喝奶茶。",
+        "Con gái đều thích uống trà sữa."
+      ],
+      [
+        "我少喝一点儿奶茶。",
+        "Tôi uống ít trà sữa lại một chút."
       ]
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
@@ -1309,24 +1291,6 @@
       [
         "周末我要洗衣服。",
         "Cuối tuần tôi phải giặt quần áo."
-      ]
-    ],
-    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
-  },
-  "洗手间": {
-    "py": "xǐshǒujiān",
-    "vi": "nhà vệ sinh",
-    "parts": "洗手 (rửa tay) + 间 (phòng)",
-    "ex": "请问，洗手间在哪里？",
-    "exVi": "Xin hỏi nhà vệ sinh ở đâu?",
-    "exs": [
-      [
-        "请问，洗手间在哪里？",
-        "Xin hỏi nhà vệ sinh ở đâu?"
-      ],
-      [
-        "洗手间在右边。",
-        "Nhà vệ sinh ở bên phải."
       ]
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
@@ -1367,24 +1331,6 @@
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
   },
-  "送": {
-    "py": "sòng",
-    "vi": "tặng; tiễn, đưa",
-    "parts": "",
-    "ex": "我送你一本书。",
-    "exVi": "Tôi tặng bạn một quyển sách.",
-    "exs": [
-      [
-        "我送你一本书。",
-        "Tôi tặng bạn một quyển sách."
-      ],
-      [
-        "我去机场送朋友。",
-        "Tôi ra sân bay tiễn bạn."
-      ]
-    ],
-    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
-  },
   "万": {
     "py": "wàn",
     "vi": "vạn (10.000)",
@@ -1403,60 +1349,6 @@
     ],
     "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
   },
-  "每": {
-    "py": "měi",
-    "vi": "mỗi, mọi",
-    "parts": "",
-    "ex": "我每天都学习汉语。",
-    "exVi": "Mỗi ngày tôi đều học tiếng Trung.",
-    "exs": [
-      [
-        "我每天都学习汉语。",
-        "Mỗi ngày tôi đều học tiếng Trung."
-      ],
-      [
-        "每个人都很高兴。",
-        "Mọi người đều rất vui."
-      ]
-    ],
-    "topic": "Bài 4: Đồ ăn, Quán xá & Thức uống"
-  },
-  "前面": {
-    "py": "qiánmiàn",
-    "vi": "phía trước, đằng trước",
-    "parts": "前 (trước) + 面 (mặt/phía)",
-    "ex": "学校前面有公交车站。",
-    "exVi": "Phía trước trường có trạm xe buýt.",
-    "exs": [
-      [
-        "学校前面有公交车站。",
-        "Phía trước trường có trạm xe buýt."
-      ],
-      [
-        "请看前面。",
-        "Xin hãy nhìn phía trước."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
-  "后面": {
-    "py": "hòumiàn",
-    "vi": "phía sau, đằng sau",
-    "parts": "后 (sau) + 面 (mặt/phía)",
-    "ex": "饭馆在超市后面。",
-    "exVi": "Quán ăn ở phía sau siêu thị.",
-    "exs": [
-      [
-        "饭馆在超市后面。",
-        "Quán ăn ở phía sau siêu thị."
-      ],
-      [
-        "谁坐在你后面？",
-        "Ai ngồi phía sau bạn?"
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
   "上面": {
     "py": "shàngmiàn",
     "vi": "phía trên, bên trên",
@@ -1471,42 +1363,6 @@
       [
         "书上面写着我的名字。",
         "Trên sách có viết tên của tôi."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
-  "下面": {
-    "py": "xiàmiàn",
-    "vi": "phía dưới, bên dưới",
-    "parts": "下 (dưới) + 面 (mặt/phía)",
-    "ex": "椅子下面有一只小猫。",
-    "exVi": "Dưới ghế có một con mèo nhỏ.",
-    "exs": [
-      [
-        "椅子下面有一只小猫。",
-        "Dưới ghế có một con mèo nhỏ."
-      ],
-      [
-        "请看下面的句子。",
-        "Xin xem câu bên dưới."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
-  "里面": {
-    "py": "lǐmiàn",
-    "vi": "bên trong",
-    "parts": "里 (trong) + 面 (mặt/phía)",
-    "ex": "书包里面有本子和笔。",
-    "exVi": "Trong cặp có vở và bút.",
-    "exs": [
-      [
-        "书包里面有本子和笔。",
-        "Trong cặp có vở và bút."
-      ],
-      [
-        "房间里面很暖和。",
-        "Bên trong phòng rất ấm áp."
       ]
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
@@ -1529,24 +1385,6 @@
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
   },
-  "旁边": {
-    "py": "pángbiān",
-    "vi": "bên cạnh",
-    "parts": "旁 (cạnh) + 边 (bên)",
-    "ex": "电影院在商场旁边。",
-    "exVi": "Rạp chiếu phim ở cạnh trung tâm thương mại.",
-    "exs": [
-      [
-        "电影院在商场旁边。",
-        "Rạp chiếu phim ở cạnh trung tâm thương mại."
-      ],
-      [
-        "他坐在我旁边。",
-        "Anh ấy ngồi bên cạnh tôi."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
   "左": {
     "py": "zuǒ",
     "vi": "trái, bên trái",
@@ -1561,24 +1399,6 @@
       [
         "我左手拿着杯子。",
         "Tay trái tôi đang cầm cốc."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
-  "左边": {
-    "py": "zuǒbian",
-    "vi": "bên trái",
-    "parts": "左 (trái) + 边 (bên)",
-    "ex": "洗手间在左边。",
-    "exVi": "Nhà vệ sinh ở bên trái.",
-    "exs": [
-      [
-        "洗手间在左边。",
-        "Nhà vệ sinh ở bên trái."
-      ],
-      [
-        "我左边坐着王同学。",
-        "Bên trái tôi là bạn Vương."
       ]
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
@@ -1601,20 +1421,92 @@
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
   },
-  "右边": {
-    "py": "yòubian",
-    "vi": "bên phải",
-    "parts": "右 (phải) + 边 (bên)",
-    "ex": "书店在马路右边。",
-    "exVi": "Hiệu sách ở bên phải đường.",
+  "出去": {
+    "py": "chūqù",
+    "vi": "đi ra ngoài (rời xa người nói)",
+    "parts": "出 (ra) + 去 (đi)",
+    "ex": "天气很好，我们出去玩吧。",
+    "exVi": "Trời đẹp lắm, chúng ta ra ngoài chơi đi.",
     "exs": [
       [
-        "书店在马路右边。",
-        "Hiệu sách ở bên phải đường."
+        "天气很好，我们出去玩吧。",
+        "Trời đẹp lắm, chúng ta ra ngoài chơi đi."
       ],
       [
-        "右边那个人是我哥哥。",
-        "Người bên phải kia là anh trai tôi."
+        "爸爸出去了，一会儿回来。",
+        "Bố ra ngoài rồi, lát nữa sẽ về."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "进来": {
+    "py": "jìnlái",
+    "vi": "đi vào (về phía người nói)",
+    "parts": "进 (vào) + 来 (đến)",
+    "ex": "外面冷，请进来坐吧。",
+    "exVi": "Bên ngoài lạnh, mời vào trong ngồi đi.",
+    "exs": [
+      [
+        "外面冷，请进来坐吧。",
+        "Bên ngoài lạnh, mời vào trong ngồi đi."
+      ],
+      [
+        "老师走进教室来了。",
+        "Thầy giáo bước vào lớp học rồi."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "进去": {
+    "py": "jìnqù",
+    "vi": "đi vào trong (rời xa người nói)",
+    "parts": "进 (vào) + 去 (đi)",
+    "ex": "我们进去买点儿东西。",
+    "exVi": "Chúng ta vào trong mua chút đồ đi.",
+    "exs": [
+      [
+        "我们进去买点儿东西。",
+        "Chúng ta vào trong mua chút đồ đi."
+      ],
+      [
+        "他已经进去了。",
+        "Anh ấy đã đi vào trong rồi."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "下面": {
+    "py": "xiàmiàn",
+    "vi": "phía dưới, bên dưới",
+    "parts": "下 (dưới) + 面 (mặt/phía)",
+    "ex": "椅子下面有一只小猫。",
+    "exVi": "Dưới ghế có một con mèo nhỏ.",
+    "exs": [
+      [
+        "椅子下面有一只小猫。",
+        "Dưới ghế có một con mèo nhỏ."
+      ],
+      [
+        "请看下面的句子。",
+        "Xin xem câu bên dưới."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "左边": {
+    "py": "zuǒbian",
+    "vi": "bên trái",
+    "parts": "左 (trái) + 边 (bên)",
+    "ex": "洗手间在左边。",
+    "exVi": "Nhà vệ sinh ở bên trái.",
+    "exs": [
+      [
+        "洗手间在左边。",
+        "Nhà vệ sinh ở bên trái."
+      ],
+      [
+        "我左边坐着王同学。",
+        "Bên trái tôi là bạn Vương."
       ]
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
@@ -1651,24 +1543,6 @@
       [
         "出门记得带手机。",
         "Ra khỏi nhà nhớ mang điện thoại."
-      ]
-    ],
-    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
-  },
-  "门口": {
-    "py": "ménkǒu",
-    "vi": "cổng, cửa ra vào",
-    "parts": "门 (cửa) + 口 (miệng/lối)",
-    "ex": "我在学校门口等你。",
-    "exVi": "Tôi đợi bạn ở cổng trường.",
-    "exs": [
-      [
-        "我在学校门口等你。",
-        "Tôi đợi bạn ở cổng trường."
-      ],
-      [
-        "门口停着一辆出租车。",
-        "Trước cổng có đậu một chiếc taxi."
       ]
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
@@ -1727,6 +1601,60 @@
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
   },
+  "里面": {
+    "py": "lǐmiàn",
+    "vi": "bên trong",
+    "parts": "里 (trong) + 面 (mặt/phía)",
+    "ex": "书包里面有本子和笔。",
+    "exVi": "Trong cặp có vở và bút.",
+    "exs": [
+      [
+        "书包里面有本子和笔。",
+        "Trong cặp có vở và bút."
+      ],
+      [
+        "房间里面很暖和。",
+        "Bên trong phòng rất ấm áp."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "右边": {
+    "py": "yòubian",
+    "vi": "bên phải",
+    "parts": "右 (phải) + 边 (bên)",
+    "ex": "书店在马路右边。",
+    "exVi": "Hiệu sách ở bên phải đường.",
+    "exs": [
+      [
+        "书店在马路右边。",
+        "Hiệu sách ở bên phải đường."
+      ],
+      [
+        "右边那个人是我哥哥。",
+        "Người bên phải kia là anh trai tôi."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "门口": {
+    "py": "ménkǒu",
+    "vi": "cổng, cửa ra vào",
+    "parts": "门 (cửa) + 口 (miệng/lối)",
+    "ex": "我在学校门口等你。",
+    "exVi": "Tôi đợi bạn ở cổng trường.",
+    "exs": [
+      [
+        "我在学校门口等你。",
+        "Tôi đợi bạn ở cổng trường."
+      ],
+      [
+        "门口停着一辆出租车。",
+        "Trước cổng có đậu một chiếc taxi."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
   "床": {
     "py": "chuáng",
     "vi": "cái giường",
@@ -1780,6 +1708,60 @@
       ]
     ],
     "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "出来": {
+    "py": "chūlái",
+    "vi": "đi ra (về phía người nói)",
+    "parts": "出 (ra) + 来 (đến)",
+    "ex": "你在里面吗？快出来吧。",
+    "exVi": "Bạn ở trong à? Mau ra đây đi.",
+    "exs": [
+      [
+        "你在里面吗？快出来吧。",
+        "Bạn ở trong à? Mau ra đây đi."
+      ],
+      [
+        "小猫从房间里跑出来了。",
+        "Mèo con chạy từ trong phòng ra rồi."
+      ]
+    ],
+    "topic": "Bài 5: Vị trí, Nhà cửa & Chỉ đường"
+  },
+  "前面": {
+    "py": "qiánmiàn",
+    "vi": "phía trước, đằng trước",
+    "parts": "前 (trước) + 面 (mặt/phía)",
+    "ex": "学校前面有公交车站。",
+    "exVi": "Phía trước trường có trạm xe buýt.",
+    "exs": [
+      [
+        "学校前面有公交车站。",
+        "Phía trước trường có trạm xe buýt."
+      ],
+      [
+        "请看前面。",
+        "Xin hãy nhìn phía trước."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "旁边": {
+    "py": "pángbiān",
+    "vi": "bên cạnh",
+    "parts": "旁 (cạnh) + 边 (bên)",
+    "ex": "电影院在商场旁边。",
+    "exVi": "Rạp chiếu phim ở cạnh trung tâm thương mại.",
+    "exs": [
+      [
+        "电影院在商场旁边。",
+        "Rạp chiếu phim ở cạnh trung tâm thương mại."
+      ],
+      [
+        "他坐在我旁边。",
+        "Anh ấy ngồi bên cạnh tôi."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
   "近": {
     "py": "jìn",
@@ -1835,60 +1817,6 @@
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
-  "路上": {
-    "py": "lùshang",
-    "vi": "trên đường",
-    "parts": "路 (đường) + 上 (trên)",
-    "ex": "路上小心！",
-    "exVi": "Đi đường cẩn thận nhé!",
-    "exs": [
-      [
-        "路上小心！",
-        "Đi đường cẩn thận nhé!"
-      ],
-      [
-        "上班路上我喜欢听歌。",
-        "Trên đường đi làm tôi thích nghe nhạc."
-      ]
-    ],
-    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
-  },
-  "走": {
-    "py": "zǒu",
-    "vi": "đi, đi bộ, rời đi",
-    "parts": "",
-    "ex": "我们走吧。",
-    "exVi": "Chúng ta đi thôi.",
-    "exs": [
-      [
-        "我们走吧。",
-        "Chúng ta đi thôi."
-      ],
-      [
-        "一直往前走。",
-        "Cứ đi thẳng về phía trước."
-      ]
-    ],
-    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
-  },
-  "走路": {
-    "py": "zǒulù",
-    "vi": "đi bộ",
-    "parts": "走 (đi) + 路 (đường)",
-    "ex": "我每天走路去上学。",
-    "exVi": "Mỗi ngày tôi đi bộ đến trường.",
-    "exs": [
-      [
-        "我每天走路去上学。",
-        "Mỗi ngày tôi đi bộ đến trường."
-      ],
-      [
-        "走路对身体很好。",
-        "Đi bộ rất tốt cho sức khỏe."
-      ]
-    ],
-    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
-  },
   "站": {
     "py": "zhàn",
     "vi": "trạm, bến, ga",
@@ -1903,6 +1831,60 @@
       [
         "公交车站在前面。",
         "Trạm xe buýt ở phía trước."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "过去": {
+    "py": "guòqù",
+    "vi": "đi qua kia, sang bên kia",
+    "parts": "过 (qua) + 去 (đi)",
+    "ex": "书店在那边，我们走过去吧。",
+    "exVi": "Hiệu sách ở bên kia, chúng ta đi bộ sang nhé.",
+    "exs": [
+      [
+        "书店在那边，我们走过去吧。",
+        "Hiệu sách ở bên kia, chúng ta đi bộ sang nhé."
+      ],
+      [
+        "时间过得真快，一年过去了。",
+        "Thời gian trôi nhanh quá, một năm đã qua rồi."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "后面": {
+    "py": "hòumiàn",
+    "vi": "phía sau, đằng sau",
+    "parts": "后 (sau) + 面 (mặt/phía)",
+    "ex": "饭馆在超市后面。",
+    "exVi": "Quán ăn ở phía sau siêu thị.",
+    "exs": [
+      [
+        "饭馆在超市后面。",
+        "Quán ăn ở phía sau siêu thị."
+      ],
+      [
+        "谁坐在你后面？",
+        "Ai ngồi phía sau bạn?"
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "路上": {
+    "py": "lùshang",
+    "vi": "trên đường",
+    "parts": "路 (đường) + 上 (trên)",
+    "ex": "路上小心！",
+    "exVi": "Đi đường cẩn thận nhé!",
+    "exs": [
+      [
+        "路上小心！",
+        "Đi đường cẩn thận nhé!"
+      ],
+      [
+        "上班路上我喜欢听歌。",
+        "Trên đường đi làm tôi thích nghe nhạc."
       ]
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
@@ -1925,24 +1907,6 @@
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
-  "公交车": {
-    "py": "gōngjiāochē",
-    "vi": "xe buýt công cộng",
-    "parts": "公交 (giao thông công cộng) + 车 (xe)",
-    "ex": "我坐公交车上班。",
-    "exVi": "Tôi đi xe buýt đi làm.",
-    "exs": [
-      [
-        "我坐公交车上班。",
-        "Tôi đi xe buýt đi làm."
-      ],
-      [
-        "公交车来了。",
-        "Xe buýt đến rồi."
-      ]
-    ],
-    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
-  },
   "地铁": {
     "py": "dìtiě",
     "vi": "tàu điện ngầm",
@@ -1961,20 +1925,92 @@
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
-  "打车": {
-    "py": "dǎchē",
-    "vi": "gọi taxi, bắt xe",
-    "parts": "打 (gọi/bắt) + 车 (xe)",
-    "ex": "太晚了，我们打车回家吧。",
-    "exVi": "Muộn quá rồi, chúng ta bắt taxi về nhé.",
+  "门票": {
+    "py": "ménpiào",
+    "vi": "vé vào cửa",
+    "parts": "门 (cửa) + 票 (vé)",
+    "ex": "公园的门票十块钱。",
+    "exVi": "Vé vào công viên 10 tệ.",
     "exs": [
       [
-        "太晚了，我们打车回家吧。",
-        "Muộn quá rồi, chúng ta bắt taxi về nhé."
+        "公园的门票十块钱。",
+        "Vé vào công viên 10 tệ."
       ],
       [
-        "下雨天很难打车。",
-        "Trời mưa rất khó gọi xe."
+        "这里不要门票。",
+        "Ở đây không cần vé vào cửa."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "回去": {
+    "py": "huíqù",
+    "vi": "quay về (rời xa người nói)",
+    "parts": "回 (về) + 去 (đi)",
+    "ex": "很晚了，我要回去了。",
+    "exVi": "Muộn rồi, tôi phải về thôi.",
+    "exs": [
+      [
+        "很晚了，我要回去了。",
+        "Muộn rồi, tôi phải về thôi."
+      ],
+      [
+        "下周我回去看父母。",
+        "Tuần sau tôi về thăm bố mẹ."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "过来": {
+    "py": "guòlái",
+    "vi": "đi qua đây, lại đây",
+    "parts": "过 (qua) + 来 (đến)",
+    "ex": "你过来一下。",
+    "exVi": "Bạn lại đây một chút.",
+    "exs": [
+      [
+        "你过来一下。",
+        "Bạn lại đây một chút."
+      ],
+      [
+        "公交车开过来了。",
+        "Xe buýt đang chạy tới rồi."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "走路": {
+    "py": "zǒulù",
+    "vi": "đi bộ",
+    "parts": "走 (đi) + 路 (đường)",
+    "ex": "我每天走路去上学。",
+    "exVi": "Mỗi ngày tôi đi bộ đến trường.",
+    "exs": [
+      [
+        "我每天走路去上学。",
+        "Mỗi ngày tôi đi bộ đến trường."
+      ],
+      [
+        "走路对身体很好。",
+        "Đi bộ rất tốt cho sức khỏe."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "公交车": {
+    "py": "gōngjiāochē",
+    "vi": "xe buýt công cộng",
+    "parts": "公交 (giao thông công cộng) + 车 (xe)",
+    "ex": "我坐公交车上班。",
+    "exVi": "Tôi đi xe buýt đi làm.",
+    "exs": [
+      [
+        "我坐公交车上班。",
+        "Tôi đi xe buýt đi làm."
+      ],
+      [
+        "公交车来了。",
+        "Xe buýt đến rồi."
       ]
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
@@ -2033,6 +2069,42 @@
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
+  "外国": {
+    "py": "wàiguó",
+    "vi": "nước ngoài",
+    "parts": "外 (ngoài) + 国 (nước)",
+    "ex": "我有很多外国朋友。",
+    "exVi": "Tôi có rất nhiều bạn nước ngoài.",
+    "exs": [
+      [
+        "我有很多外国朋友。",
+        "Tôi có rất nhiều bạn nước ngoài."
+      ],
+      [
+        "她在外国工作了三年。",
+        "Cô ấy đã làm việc ở nước ngoài 3 năm."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "打车": {
+    "py": "dǎchē",
+    "vi": "gọi taxi, bắt xe",
+    "parts": "打 (gọi/bắt) + 车 (xe)",
+    "ex": "太晚了，我们打车回家吧。",
+    "exVi": "Muộn quá rồi, chúng ta bắt taxi về nhé.",
+    "exs": [
+      [
+        "太晚了，我们打车回家吧。",
+        "Muộn quá rồi, chúng ta bắt taxi về nhé."
+      ],
+      [
+        "下雨天很难打车。",
+        "Trời mưa rất khó gọi xe."
+      ]
+    ],
+    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
   "机票": {
     "py": "jīpiào",
     "vi": "vé máy bay",
@@ -2047,24 +2119,6 @@
       [
         "去北京的机票贵吗？",
         "Vé máy bay đi Bắc Kinh có đắt không?"
-      ]
-    ],
-    "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
-  },
-  "门票": {
-    "py": "ménpiào",
-    "vi": "vé vào cửa",
-    "parts": "门 (cửa) + 票 (vé)",
-    "ex": "公园的门票十块钱。",
-    "exVi": "Vé vào công viên 10 tệ.",
-    "exs": [
-      [
-        "公园的门票十块钱。",
-        "Vé vào công viên 10 tệ."
-      ],
-      [
-        "这里不要门票。",
-        "Ở đây không cần vé vào cửa."
       ]
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
@@ -2123,23 +2177,77 @@
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
   },
-  "外国": {
-    "py": "wàiguó",
-    "vi": "nước ngoài",
-    "parts": "外 (ngoài) + 国 (nước)",
-    "ex": "我有很多外国朋友。",
-    "exVi": "Tôi có rất nhiều bạn nước ngoài.",
+  "回来": {
+    "py": "huílái",
+    "vi": "trở về (về phía người nói)",
+    "parts": "回 (về) + 来 (đến)",
+    "ex": "我回来了！",
+    "exVi": "Tôi về rồi đây!",
     "exs": [
       [
-        "我有很多外国朋友。",
-        "Tôi có rất nhiều bạn nước ngoài."
+        "我回来了！",
+        "Tôi về rồi đây!"
       ],
       [
-        "她在外国工作了三年。",
-        "Cô ấy đã làm việc ở nước ngoài 3 năm."
+        "你晚上几点回来？",
+        "Tối nay mấy giờ bạn về?"
       ]
     ],
     "topic": "Bài 6: Giao thông, Khoảng cách & Du lịch"
+  },
+  "拿": {
+    "py": "ná",
+    "vi": "cầm, lấy",
+    "parts": "",
+    "ex": "请帮我拿一下杯子。",
+    "exVi": "Giúp tôi cầm cái cốc một chút.",
+    "exs": [
+      [
+        "请帮我拿一下杯子。",
+        "Giúp tôi cầm cái cốc một chút."
+      ],
+      [
+        "他手里拿着一本书。",
+        "Trên tay anh ấy đang cầm một quyển sách."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
+  },
+  "送": {
+    "py": "sòng",
+    "vi": "tặng; tiễn, đưa",
+    "parts": "",
+    "ex": "我送你一本书。",
+    "exVi": "Tôi tặng bạn một quyển sách.",
+    "exs": [
+      [
+        "我送你一本书。",
+        "Tôi tặng bạn một quyển sách."
+      ],
+      [
+        "我去机场送朋友。",
+        "Tôi ra sân bay tiễn bạn."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
+  },
+  "走": {
+    "py": "zǒu",
+    "vi": "đi, đi bộ, rời đi",
+    "parts": "",
+    "ex": "我们走吧。",
+    "exVi": "Chúng ta đi thôi.",
+    "exs": [
+      [
+        "我们走吧。",
+        "Chúng ta đi thôi."
+      ],
+      [
+        "一直往前走。",
+        "Cứ đi thẳng về phía trước."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
   },
   "出": {
     "py": "chū",
@@ -2155,60 +2263,6 @@
       [
         "太阳出来了。",
         "Mặt trời mọc rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "出门": {
-    "py": "chūmén",
-    "vi": "ra khỏi nhà, ra ngoài",
-    "parts": "出 (ra) + 门 (cửa)",
-    "ex": "出门别忘了带伞。",
-    "exVi": "Ra khỏi nhà đừng quên mang ô.",
-    "exs": [
-      [
-        "出门别忘了带伞。",
-        "Ra khỏi nhà đừng quên mang ô."
-      ],
-      [
-        "我八点出门上班。",
-        "Tôi ra khỏi nhà đi làm lúc 8 giờ."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "出来": {
-    "py": "chūlái",
-    "vi": "đi ra (về phía người nói)",
-    "parts": "出 (ra) + 来 (đến)",
-    "ex": "你在里面吗？快出来吧。",
-    "exVi": "Bạn ở trong à? Mau ra đây đi.",
-    "exs": [
-      [
-        "你在里面吗？快出来吧。",
-        "Bạn ở trong à? Mau ra đây đi."
-      ],
-      [
-        "小猫从房间里跑出来了。",
-        "Mèo con chạy từ trong phòng ra rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "出去": {
-    "py": "chūqù",
-    "vi": "đi ra ngoài (rời xa người nói)",
-    "parts": "出 (ra) + 去 (đi)",
-    "ex": "天气很好，我们出去玩吧。",
-    "exVi": "Trời đẹp lắm, chúng ta ra ngoài chơi đi.",
-    "exs": [
-      [
-        "天气很好，我们出去玩吧。",
-        "Trời đẹp lắm, chúng ta ra ngoài chơi đi."
-      ],
-      [
-        "爸爸出去了，一会儿回来。",
-        "Bố ra ngoài rồi, lát nữa sẽ về."
       ]
     ],
     "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
@@ -2231,42 +2285,6 @@
     ],
     "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
   },
-  "进来": {
-    "py": "jìnlái",
-    "vi": "đi vào (về phía người nói)",
-    "parts": "进 (vào) + 来 (đến)",
-    "ex": "外面冷，请进来坐吧。",
-    "exVi": "Bên ngoài lạnh, mời vào trong ngồi đi.",
-    "exs": [
-      [
-        "外面冷，请进来坐吧。",
-        "Bên ngoài lạnh, mời vào trong ngồi đi."
-      ],
-      [
-        "老师走进教室来了。",
-        "Thầy giáo bước vào lớp học rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "进去": {
-    "py": "jìnqù",
-    "vi": "đi vào trong (rời xa người nói)",
-    "parts": "进 (vào) + 去 (đi)",
-    "ex": "我们进去买点儿东西。",
-    "exVi": "Chúng ta vào trong mua chút đồ đi.",
-    "exs": [
-      [
-        "我们进去买点儿东西。",
-        "Chúng ta vào trong mua chút đồ đi."
-      ],
-      [
-        "他已经进去了。",
-        "Anh ấy đã đi vào trong rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
   "上来": {
     "py": "shànglái",
     "vi": "đi lên (về phía người nói)",
@@ -2281,6 +2299,60 @@
       [
         "他走上来了。",
         "Anh ấy bước lên rồi."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
+  },
+  "下去": {
+    "py": "xiàqù",
+    "vi": "đi xuống (rời xa người nói)",
+    "parts": "下 (xuống) + 去 (đi)",
+    "ex": "我们下去吃午饭吧。",
+    "exVi": "Chúng ta xuống dưới ăn trưa đi.",
+    "exs": [
+      [
+        "我们下去吃午饭吧。",
+        "Chúng ta xuống dưới ăn trưa đi."
+      ],
+      [
+        "请一直坚持下去。",
+        "Xin hãy cứ tiếp tục kiên trì."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
+  },
+  "跑": {
+    "py": "pǎo",
+    "vi": "chạy",
+    "parts": "",
+    "ex": "他跑得非常快。",
+    "exVi": "Cậu ấy chạy vô cùng nhanh.",
+    "exs": [
+      [
+        "他跑得非常快。",
+        "Cậu ấy chạy vô cùng nhanh."
+      ],
+      [
+        "小狗在外面跑。",
+        "Chú chó con đang chạy ở ngoài."
+      ]
+    ],
+    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
+  },
+  "出门": {
+    "py": "chūmén",
+    "vi": "ra khỏi nhà, ra ngoài",
+    "parts": "出 (ra) + 门 (cửa)",
+    "ex": "出门别忘了带伞。",
+    "exVi": "Ra khỏi nhà đừng quên mang ô.",
+    "exs": [
+      [
+        "出门别忘了带伞。",
+        "Ra khỏi nhà đừng quên mang ô."
+      ],
+      [
+        "我八点出门上班。",
+        "Tôi ra khỏi nhà đi làm lúc 8 giờ."
       ]
     ],
     "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
@@ -2317,96 +2389,6 @@
       [
         "他从楼上走下来了。",
         "Anh ấy đi từ trên lầu xuống rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "下去": {
-    "py": "xiàqù",
-    "vi": "đi xuống (rời xa người nói)",
-    "parts": "下 (xuống) + 去 (đi)",
-    "ex": "我们下去吃午饭吧。",
-    "exVi": "Chúng ta xuống dưới ăn trưa đi.",
-    "exs": [
-      [
-        "我们下去吃午饭吧。",
-        "Chúng ta xuống dưới ăn trưa đi."
-      ],
-      [
-        "请一直坚持下去。",
-        "Xin hãy cứ tiếp tục kiên trì."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "回来": {
-    "py": "huílái",
-    "vi": "trở về (về phía người nói)",
-    "parts": "回 (về) + 来 (đến)",
-    "ex": "我回来了！",
-    "exVi": "Tôi về rồi đây!",
-    "exs": [
-      [
-        "我回来了！",
-        "Tôi về rồi đây!"
-      ],
-      [
-        "你晚上几点回来？",
-        "Tối nay mấy giờ bạn về?"
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "回去": {
-    "py": "huíqù",
-    "vi": "quay về (rời xa người nói)",
-    "parts": "回 (về) + 去 (đi)",
-    "ex": "很晚了，我要回去了。",
-    "exVi": "Muộn rồi, tôi phải về thôi.",
-    "exs": [
-      [
-        "很晚了，我要回去了。",
-        "Muộn rồi, tôi phải về thôi."
-      ],
-      [
-        "下周我回去看父母。",
-        "Tuần sau tôi về thăm bố mẹ."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "过来": {
-    "py": "guòlái",
-    "vi": "đi qua đây, lại đây",
-    "parts": "过 (qua) + 来 (đến)",
-    "ex": "你过来一下。",
-    "exVi": "Bạn lại đây một chút.",
-    "exs": [
-      [
-        "你过来一下。",
-        "Bạn lại đây một chút."
-      ],
-      [
-        "公交车开过来了。",
-        "Xe buýt đang chạy tới rồi."
-      ]
-    ],
-    "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
-  },
-  "过去": {
-    "py": "guòqù",
-    "vi": "đi qua kia, sang bên kia",
-    "parts": "过 (qua) + 去 (đi)",
-    "ex": "书店在那边，我们走过去吧。",
-    "exVi": "Hiệu sách ở bên kia, chúng ta đi bộ sang nhé.",
-    "exs": [
-      [
-        "书店在那边，我们走过去吧。",
-        "Hiệu sách ở bên kia, chúng ta đi bộ sang nhé."
-      ],
-      [
-        "时间过得真快，一年过去了。",
-        "Thời gian trôi nhanh quá, một năm đã qua rồi."
       ]
     ],
     "topic": "Bài 7: Bổ ngữ xu hướng (Ra/Vào, Lên/Xuống, Qua/Về)"
@@ -2537,42 +2519,6 @@
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
   },
-  "动": {
-    "py": "dòng",
-    "vi": "chuyển động, cử động",
-    "parts": "",
-    "ex": "别动，我给你拍张照。",
-    "exVi": "Đừng cử động, tôi chụp cho bạn tấm ảnh.",
-    "exs": [
-      [
-        "别动，我给你拍张照。",
-        "Đừng cử động, tôi chụp cho bạn tấm ảnh."
-      ],
-      [
-        "坐太久要起来动一动。",
-        "Ngồi lâu quá phải đứng dậy vận động chút."
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
-  "跑": {
-    "py": "pǎo",
-    "vi": "chạy",
-    "parts": "",
-    "ex": "他跑得非常快。",
-    "exVi": "Cậu ấy chạy vô cùng nhanh.",
-    "exs": [
-      [
-        "他跑得非常快。",
-        "Cậu ấy chạy vô cùng nhanh."
-      ],
-      [
-        "小狗在外面跑。",
-        "Chú chó con đang chạy ở ngoài."
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
   "跑步": {
     "py": "pǎobù",
     "vi": "chạy bộ",
@@ -2609,24 +2555,6 @@
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
   },
-  "游泳": {
-    "py": "yóuyǒng",
-    "vi": "bơi lội",
-    "parts": "游 (bơi) + 泳 (lội)",
-    "ex": "夏天我经常去游泳。",
-    "exVi": "Mùa hè tôi thường đi bơi.",
-    "exs": [
-      [
-        "夏天我经常去游泳。",
-        "Mùa hè tôi thường đi bơi."
-      ],
-      [
-        "你会游泳吗？",
-        "Bạn có biết bơi không?"
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
   "球": {
     "py": "qiú",
     "vi": "quả bóng",
@@ -2641,6 +2569,78 @@
       [
         "我们一起打球吧。",
         "Chúng ta cùng chơi bóng đi."
+      ]
+    ],
+    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
+  },
+  "网上": {
+    "py": "wǎngshang",
+    "vi": "trên mạng",
+    "parts": "网 (mạng) + 上 (trên)",
+    "ex": "我在网上买了一本书。",
+    "exVi": "Tôi đã mua một quyển sách trên mạng.",
+    "exs": [
+      [
+        "我在网上买了一本书。",
+        "Tôi đã mua một quyển sách trên mạng."
+      ],
+      [
+        "网上有很多中文课。",
+        "Trên mạng có rất nhiều khóa học tiếng Trung."
+      ]
+    ],
+    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
+  },
+  "没意思": {
+    "py": "méi yìsi",
+    "vi": "nhàm chán, không thú vị",
+    "parts": "没 (không có) + 意思 (ý vị)",
+    "ex": "一个人在家很没意思。",
+    "exVi": "Ở nhà một mình chán lắm.",
+    "exs": [
+      [
+        "一个人在家很没意思。",
+        "Ở nhà một mình chán lắm."
+      ],
+      [
+        "这个游戏没意思。",
+        "Trò chơi này chán quá."
+      ]
+    ],
+    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
+  },
+  "动": {
+    "py": "dòng",
+    "vi": "chuyển động, cử động",
+    "parts": "",
+    "ex": "别动，我给你拍张照。",
+    "exVi": "Đừng cử động, tôi chụp cho bạn tấm ảnh.",
+    "exs": [
+      [
+        "别动，我给你拍张照。",
+        "Đừng cử động, tôi chụp cho bạn tấm ảnh."
+      ],
+      [
+        "坐太久要起来动一动。",
+        "Ngồi lâu quá phải đứng dậy vận động chút."
+      ]
+    ],
+    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
+  },
+  "游泳": {
+    "py": "yóuyǒng",
+    "vi": "bơi lội",
+    "parts": "游 (bơi) + 泳 (lội)",
+    "ex": "夏天我经常去游泳。",
+    "exVi": "Mùa hè tôi thường đi bơi.",
+    "exs": [
+      [
+        "夏天我经常去游泳。",
+        "Mùa hè tôi thường đi bơi."
+      ],
+      [
+        "你会游泳吗？",
+        "Bạn có biết bơi không?"
       ]
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
@@ -2695,6 +2695,24 @@
       [
         "我们去踢球吧。",
         "Chúng ta đi đá bóng đi."
+      ]
+    ],
+    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
+  },
+  "有意思": {
+    "py": "yǒu yìsi",
+    "vi": "thú vị, hay",
+    "parts": "有 (có) + 意思 (ý vị)",
+    "ex": "这部电影非常有意思。",
+    "exVi": "Bộ phim này vô cùng thú vị.",
+    "exs": [
+      [
+        "这部电影非常有意思。",
+        "Bộ phim này vô cùng thú vị."
+      ],
+      [
+        "学习汉字很有意思。",
+        "Học chữ Hán rất thú vị."
       ]
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
@@ -2789,24 +2807,6 @@
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
   },
-  "网上": {
-    "py": "wǎngshang",
-    "vi": "trên mạng",
-    "parts": "网 (mạng) + 上 (trên)",
-    "ex": "我在网上买了一本书。",
-    "exVi": "Tôi đã mua một quyển sách trên mạng.",
-    "exs": [
-      [
-        "我在网上买了一本书。",
-        "Tôi đã mua một quyển sách trên mạng."
-      ],
-      [
-        "网上有很多中文课。",
-        "Trên mạng có rất nhiều khóa học tiếng Trung."
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
   "意思": {
     "py": "yìsi",
     "vi": "ý nghĩa, ý tứ",
@@ -2821,42 +2821,6 @@
       [
         "我明白你的意思。",
         "Tôi hiểu ý bạn rồi."
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
-  "有意思": {
-    "py": "yǒu yìsi",
-    "vi": "thú vị, hay",
-    "parts": "有 (có) + 意思 (ý vị)",
-    "ex": "这部电影非常有意思。",
-    "exVi": "Bộ phim này vô cùng thú vị.",
-    "exs": [
-      [
-        "这部电影非常有意思。",
-        "Bộ phim này vô cùng thú vị."
-      ],
-      [
-        "学习汉字很有意思。",
-        "Học chữ Hán rất thú vị."
-      ]
-    ],
-    "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
-  },
-  "没意思": {
-    "py": "méi yìsi",
-    "vi": "nhàm chán, không thú vị",
-    "parts": "没 (không có) + 意思 (ý vị)",
-    "ex": "一个人在家很没意思。",
-    "exVi": "Ở nhà một mình chán lắm.",
-    "exs": [
-      [
-        "一个人在家很没意思。",
-        "Ở nhà một mình chán lắm."
-      ],
-      [
-        "这个游戏没意思。",
-        "Trò chơi này chán quá."
       ]
     ],
     "topic": "Bài 8: Sở thích, Thể thao & Giải trí"
@@ -2951,6 +2915,24 @@
     ],
     "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
   },
+  "那样": {
+    "py": "nàyàng",
+    "vi": "như thế kia, kiểu kia",
+    "parts": "那 (kia) + 样 (dáng/kiểu)",
+    "ex": "不要那样说话。",
+    "exVi": "Đừng nói chuyện kiểu như thế.",
+    "exs": [
+      [
+        "不要那样说话。",
+        "Đừng nói chuyện kiểu như thế."
+      ],
+      [
+        "我也想买那样一个包。",
+        "Tôi cũng muốn mua một cái túi giống như thế."
+      ]
+    ],
+    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
+  },
   "药店": {
     "py": "yàodiàn",
     "vi": "hiệu thuốc, nhà thuốc",
@@ -3023,6 +3005,42 @@
     ],
     "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
   },
+  "别": {
+    "py": "bié",
+    "vi": "đừng (khuyên ngăn)",
+    "parts": "",
+    "ex": "别客气！",
+    "exVi": "Đừng khách sáo!",
+    "exs": [
+      [
+        "别客气！",
+        "Đừng khách sáo!"
+      ],
+      [
+        "明天别迟到了。",
+        "Ngày mai đừng đến muộn nhé."
+      ]
+    ],
+    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
+  },
+  "这样": {
+    "py": "zhèyàng",
+    "vi": "như thế này, kiểu này",
+    "parts": "这 (này) + 样 (dáng/kiểu)",
+    "ex": "这样做很好。",
+    "exVi": "Làm như thế này rất tốt.",
+    "exs": [
+      [
+        "这样做很好。",
+        "Làm như thế này rất tốt."
+      ],
+      [
+        "这样行吗？",
+        "Như thế này có được không?"
+      ]
+    ],
+    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
+  },
   "帮忙": {
     "py": "bāngmáng",
     "vi": "giúp một tay, giúp đỡ",
@@ -3055,24 +3073,6 @@
       [
         "不好意思，请问洗手间在哪儿？",
         "Xin lỗi, cho hỏi nhà vệ sinh ở đâu ạ?"
-      ]
-    ],
-    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
-  },
-  "别": {
-    "py": "bié",
-    "vi": "đừng (khuyên ngăn)",
-    "parts": "",
-    "ex": "别客气！",
-    "exVi": "Đừng khách sáo!",
-    "exs": [
-      [
-        "别客气！",
-        "Đừng khách sáo!"
-      ],
-      [
-        "明天别迟到了。",
-        "Ngày mai đừng đến muộn nhé."
       ]
     ],
     "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
@@ -3149,6 +3149,24 @@
     ],
     "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
   },
+  "小时候": {
+    "py": "xiǎoshíhou",
+    "vi": "hồi nhỏ, lúc bé",
+    "parts": "小 (nhỏ) + 时候 (lúc)",
+    "ex": "我小时候住在这里。",
+    "exVi": "Hồi nhỏ tôi sống ở đây.",
+    "exs": [
+      [
+        "我小时候住在这里。",
+        "Hồi nhỏ tôi sống ở đây."
+      ],
+      [
+        "小时候我很喜欢喝牛奶。",
+        "Hồi nhỏ tôi rất thích uống sữa."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
   "这么": {
     "py": "zhème",
     "vi": "như thế này, thế này",
@@ -3165,61 +3183,7 @@
         "Đừng nói nhanh như thế này."
       ]
     ],
-    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
-  },
-  "那么": {
-    "py": "nàme",
-    "vi": "như thế kia, vậy thì",
-    "parts": "那 (kia) + 么 (trợ từ)",
-    "ex": "他有那么高吗？",
-    "exVi": "Anh ấy cao đến thế cơ à?",
-    "exs": [
-      [
-        "他有那么高吗？",
-        "Anh ấy cao đến thế cơ à?"
-      ],
-      [
-        "那么，我们明天见。",
-        "Vậy thì ngày mai chúng ta gặp nhau nhé."
-      ]
-    ],
-    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
-  },
-  "这样": {
-    "py": "zhèyàng",
-    "vi": "như thế này, kiểu này",
-    "parts": "这 (này) + 样 (dáng/kiểu)",
-    "ex": "这样做很好。",
-    "exVi": "Làm như thế này rất tốt.",
-    "exs": [
-      [
-        "这样做很好。",
-        "Làm như thế này rất tốt."
-      ],
-      [
-        "这样行吗？",
-        "Như thế này có được không?"
-      ]
-    ],
-    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
-  },
-  "那样": {
-    "py": "nàyàng",
-    "vi": "như thế kia, kiểu kia",
-    "parts": "那 (kia) + 样 (dáng/kiểu)",
-    "ex": "不要那样说话。",
-    "exVi": "Đừng nói chuyện kiểu như thế.",
-    "exs": [
-      [
-        "不要那样说话。",
-        "Đừng nói chuyện kiểu như thế."
-      ],
-      [
-        "我也想买那样一个包。",
-        "Tôi cũng muốn mua một cái túi giống như thế."
-      ]
-    ],
-    "topic": "Bài 9: Sức khỏe, Thời tiết & Cảm xúc"
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
   },
   "过": {
     "py": "guò / guo",
@@ -3289,6 +3253,78 @@
       [
         "他穿着一件白衬衫。",
         "Anh ấy đang mặc một chiếc áo sơ mi trắng."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
+  "但": {
+    "py": "dàn",
+    "vi": "nhưng",
+    "parts": "",
+    "ex": "这件衣服很好看，但有点儿贵。",
+    "exVi": "Chiếc áo này rất đẹp nhưng hơi đắt.",
+    "exs": [
+      [
+        "这件衣服很好看，但有点儿贵。",
+        "Chiếc áo này rất đẹp nhưng hơi đắt."
+      ],
+      [
+        "我想去，但我今天很忙。",
+        "Tôi muốn đi nhưng hôm nay tôi bận lắm."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
+  "但是": {
+    "py": "dànshì",
+    "vi": "nhưng mà",
+    "parts": "但 (nhưng) + 是 (là)",
+    "ex": "今天虽然下雨，但是不冷。",
+    "exVi": "Hôm nay tuy mưa nhưng không lạnh.",
+    "exs": [
+      [
+        "今天虽然下雨，但是不冷。",
+        "Hôm nay tuy mưa nhưng không lạnh."
+      ],
+      [
+        "我喜欢喝咖啡，但是晚上不喝。",
+        "Tôi thích uống cà phê nhưng buổi tối không uống."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
+  "从小": {
+    "py": "cóngxiǎo",
+    "vi": "từ nhỏ",
+    "parts": "从 (từ) + 小 (nhỏ)",
+    "ex": "他从小就喜欢唱歌。",
+    "exVi": "Cậu ấy từ nhỏ đã thích ca hát.",
+    "exs": [
+      [
+        "他从小就喜欢唱歌。",
+        "Cậu ấy từ nhỏ đã thích ca hát."
+      ],
+      [
+        "我们是从小一起长大的朋友。",
+        "Chúng tôi là bạn lớn lên cùng nhau từ nhỏ."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
+  "那么": {
+    "py": "nàme",
+    "vi": "như thế kia, vậy thì",
+    "parts": "那 (kia) + 么 (trợ từ)",
+    "ex": "他有那么高吗？",
+    "exVi": "Anh ấy cao đến thế cơ à?",
+    "exs": [
+      [
+        "他有那么高吗？",
+        "Anh ấy cao đến thế cơ à?"
+      ],
+      [
+        "那么，我们明天见。",
+        "Vậy thì ngày mai chúng ta gặp nhau nhé."
       ]
     ],
     "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
@@ -3383,6 +3419,24 @@
     ],
     "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
   },
+  "因为": {
+    "py": "yīnwèi",
+    "vi": "bởi vì",
+    "parts": "因 (nguyên nhân) + 为 (vì)",
+    "ex": "因为下雨，我没去跑步。",
+    "exVi": "Vì trời mưa nên tôi không đi chạy bộ.",
+    "exs": [
+      [
+        "因为下雨，我没去跑步。",
+        "Vì trời mưa nên tôi không đi chạy bộ."
+      ],
+      [
+        "我喜欢这里，因为人很热情。",
+        "Tôi thích nơi này vì mọi người rất nhiệt tình."
+      ]
+    ],
+    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
+  },
   "时": {
     "py": "shí",
     "vi": "lúc, khi",
@@ -3473,24 +3527,6 @@
     ],
     "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
   },
-  "因为": {
-    "py": "yīnwèi",
-    "vi": "bởi vì",
-    "parts": "因 (nguyên nhân) + 为 (vì)",
-    "ex": "因为下雨，我没去跑步。",
-    "exVi": "Vì trời mưa nên tôi không đi chạy bộ.",
-    "exs": [
-      [
-        "因为下雨，我没去跑步。",
-        "Vì trời mưa nên tôi không đi chạy bộ."
-      ],
-      [
-        "我喜欢这里，因为人很热情。",
-        "Tôi thích nơi này vì mọi người rất nhiệt tình."
-      ]
-    ],
-    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
-  },
   "所以": {
     "py": "suǒyǐ",
     "vi": "cho nên, vì vậy",
@@ -3523,42 +3559,6 @@
       [
         "虽然很累，但是我很高兴。",
         "Tuy rất mệt nhưng tôi rất vui."
-      ]
-    ],
-    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
-  },
-  "但": {
-    "py": "dàn",
-    "vi": "nhưng",
-    "parts": "",
-    "ex": "这件衣服很好看，但有点儿贵。",
-    "exVi": "Chiếc áo này rất đẹp nhưng hơi đắt.",
-    "exs": [
-      [
-        "这件衣服很好看，但有点儿贵。",
-        "Chiếc áo này rất đẹp nhưng hơi đắt."
-      ],
-      [
-        "我想去，但我今天很忙。",
-        "Tôi muốn đi nhưng hôm nay tôi bận lắm."
-      ]
-    ],
-    "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"
-  },
-  "但是": {
-    "py": "dànshì",
-    "vi": "nhưng mà",
-    "parts": "但 (nhưng) + 是 (là)",
-    "ex": "今天虽然下雨，但是不冷。",
-    "exVi": "Hôm nay tuy mưa nhưng không lạnh.",
-    "exs": [
-      [
-        "今天虽然下雨，但是不冷。",
-        "Hôm nay tuy mưa nhưng không lạnh."
-      ],
-      [
-        "我喜欢喝咖啡，但是晚上不喝。",
-        "Tôi thích uống cà phê nhưng buổi tối không uống."
       ]
     ],
     "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"

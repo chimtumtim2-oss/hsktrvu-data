@@ -28619,7 +28619,7 @@
             : [];
         const hasStaticCache =
           cachedStatic &&
-          cachedStatic.v === 5 &&
+          cachedStatic.v === 6 &&
           cachedLv1Values.length > 100 &&
           cachedLv1Values.some((v) => v && Array.isArray(v.exs) && v.exs.length >= 2);
 
@@ -28683,7 +28683,7 @@
         }
         if (staticLevels) {
           await MoyunStaticIdb.set({
-            v: 5,
+            v: 6,
             updatedAt: new Date().toISOString(),
             levels: staticLevels,
           });
@@ -30477,7 +30477,7 @@
       // 3B. HSK 3.0 ROADMAP ENGINE (修习模式 · TOPIC GROUPS + 10 WORDS / STAGE + WRITE/TYPE)
       // ============================================================
       const RoadmapEngine = (() => {
-        const STAGE_SIZE = 10;
+        const STAGE_SIZE = 8; // max words per balanced stage (5-8 words)
         let toastTimer = null;
         let hasRenderedOverview = false;
         let overviewDirty = true;
@@ -30532,9 +30532,14 @@
           groupOrder.forEach((topicName, gIdx) => {
             const tWords = groupMap.get(topicName);
             const topicStages = [];
-            const localTotal = Math.ceil(tWords.length / STAGE_SIZE);
-            for (let i = 0; i < tWords.length; i += STAGE_SIZE) {
-              const slice = tWords.slice(i, i + STAGE_SIZE);
+            const localTotal = Math.max(1, Math.ceil(tWords.length / STAGE_SIZE));
+            const baseSize = Math.floor(tWords.length / localTotal);
+            const extraCount = tWords.length % localTotal;
+            let cursor = 0;
+            for (let sIdx = 0; sIdx < localTotal; sIdx++) {
+              const sz = baseSize + (sIdx < extraCount ? 1 : 0);
+              const slice = tWords.slice(cursor, cursor + sz);
+              cursor += sz;
               const globalIdx = stages.length;
               const stageObj = {
                 globalIdx,
@@ -31063,7 +31068,7 @@
             empty.style.gridColumn = '1 / -1';
             empty.textContent =
               state.roadmapFilter === 'unlearned'
-                ? 'Tuyệt vời! Bạn đã luyện qua toàn bộ 10 từ trong ải này.'
+                ? `Tuyệt vời! Bạn đã luyện qua toàn bộ ${total} từ trong ải này.`
                 : 'Chưa có từ nào đã luyện trong ải này.';
             dom.roadmapWordGrid.appendChild(empty);
           } else {
@@ -34167,7 +34172,7 @@
           isDirty = true;
           if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('radicalsDone', 1);
           // Award +5 Social Credits on first completion; +1 on review only when session has >= 5 radicals
-          let radCreditDelta = prev === 0 ? 5 : 1;
+          let radCreditDelta = prev === 0 ? 5 : 3;
           if (prev > 0 && isReviewScBlocked()) {
             radCreditDelta = 0;
             notifyReviewScBlockedOnce();
@@ -36059,7 +36064,7 @@
           RoadmapEngine.markDirty();
         }
         if (window.MoyunV51 && window.MoyunV51.trackQuest) window.MoyunV51.trackQuest('wordsPracticed', 1);
-        let creditDelta = prevCount === 0 ? 10 : 1;
+        let creditDelta = prevCount === 0 ? 10 : 3;
         if (prevCount > 0 && isReviewScBlocked()) {
           creditDelta = 0;
           notifyReviewScBlockedOnce();
@@ -37768,8 +37773,8 @@ function awardStagePracticeCredits(word, stageNum, opts = {}) {
   stageCreditCounts[key] = nextSession;
   // Already practiced words/radicals only earn +1 SC once per stage (never +5 SC)
   const delta = prevPracticedCount > 0
-    ? (nextSession === 1 ? 1 : 0)
-    : (nextSession === 1 ? 5 : nextSession === 2 ? 1 : 0);
+    ? (nextSession === 1 ? 3 : 0)
+    : (nextSession === 1 ? 5 : nextSession === 2 ? 3 : 0);
   if (delta > 0 && typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
     UserProfile.awardCredits(delta);
   }
@@ -39856,6 +39861,7 @@ function handleWordCompleted(item, opts = {}) {
         getAudioElement: () => dom.songAudio,
         setMode: (m) => setMode(m, false),
         awardCredits: (delta) => UserProfile.awardCredits && UserProfile.awardCredits(delta),
+        getStagesForLevel: (lv) => (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.getStagesForLevel ? RoadmapEngine.getStagesForLevel(lv) : []),
         setWriterInkColor: (hex, bleedRgba) => {
           if (!hex) return;
           WRITER_PALETTE.strokeColor = hex;
@@ -42856,9 +42862,9 @@ function handleWordCompleted(item, opts = {}) {
               </div>
             </div>`,
           steps: [
-            'Chọn cấp <strong>HSK 1 / 2 / 3</strong> — mỗi cấp chia sẵn thành từng chủ đề và ải nhỏ 10 từ dễ nuốt.',
+            'Chọn cấp <strong>HSK 1 / 2 / 3</strong> — mỗi cấp chia sẵn thành từng chủ đề và ải nhỏ 6–8 từ đều tay, dễ học.',
             'Chọn hình thức <strong>手写 Viết tay</strong> (tập tô theo nét) hoặc <strong>打字 Gõ phím</strong> (luyện phản xạ Pinyin).',
-            'Luyện đủ 10/10 từ để đóng dấu đỏ <strong>通关</strong> và cộng điểm Social Credits.'
+            'Luyện đủ các từ trong ải để đóng dấu đỏ <strong>通关</strong> và cộng điểm Social Credits.'
           ]
         },
         radicals: {
@@ -52922,9 +52928,11 @@ function handleWordCompleted(item, opts = {}) {
         const lv = Number(st.roadmapLevel) || 1;
         const stageIdx = Number(st.roadmapStageIdx) || 0;
         const allLvWords = (st.roadmapWordsByLevel && st.roadmapWordsByLevel[lv]) || [];
-        const STAGE_SIZE = 10;
-        const start = stageIdx * STAGE_SIZE;
-        const stageWords = allLvWords.slice(start, start + STAGE_SIZE);
+        const stages = br.getStagesForLevel ? br.getStagesForLevel(lv) : [];
+        const stageObj = stages[stageIdx];
+        const stageWords = stageObj && Array.isArray(stageObj.words)
+          ? stageObj.words
+          : allLvWords.slice(stageIdx * 8, (stageIdx + 1) * 8);
         return { lv, stageIdx, stageWords, allLvWords, st };
       }
 
