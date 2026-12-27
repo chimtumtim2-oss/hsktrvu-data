@@ -43530,6 +43530,17 @@ function handleWordCompleted(item, opts = {}) {
           const cloudSnap = authMode === 'login' ? res.progress_json || {} : {};
           window.__moyunBridge.replaceWithCloudSnapshot(cloudSnap, res.display_name || res.username);
         }
+        if (authMode === 'login') {
+          const loginCloudSc =
+            res.social_credits != null && !Number.isNaN(Number(res.social_credits))
+              ? Math.max(0, Math.floor(Number(res.social_credits)))
+              : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
+              ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
+              : null;
+          if (loginCloudSc !== null && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
+            window.__moyunBridge.setSocialCreditsSilent(loginCloudSc);
+          }
+        }
         renderAccountUi();
         setFeedback(
           authMode === 'register'
@@ -44018,7 +44029,26 @@ function handleWordCompleted(item, opts = {}) {
             if (scChanged && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
               window.__moyunBridge.setSocialCreditsSilent(cloudSc);
             }
-            if (roleChanged || lockChanged || scChanged) {
+            let coinsChanged = false;
+            try {
+              const cloudShop = res.progress_json && (res.progress_json.shopData || res.progress_json.shop);
+              if (cloudShop && cloudShop.coins != null) {
+                const rawLoc = localStorage.getItem('moyun_shop_v1');
+                const locSh = rawLoc ? JSON.parse(rawLoc) : { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, updatedAt: 0 };
+                const cloudTs = Number(cloudShop.updatedAt) || 0;
+                const locTs = Number(locSh.updatedAt) || 0;
+                const nextCoins = Math.max(0, Math.floor(Number(cloudShop.coins) || 0));
+                if (cloudTs > locTs && nextCoins !== Math.floor(Number(locSh.coins) || 0)) {
+                  locSh.coins = nextCoins;
+                  locSh.updatedAt = cloudTs;
+                  localStorage.setItem('moyun_shop_v1', JSON.stringify(locSh));
+                  coinsChanged = true;
+                  if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
+                  if (typeof window.__moyunShopSync === 'function') window.__moyunShopSync();
+                }
+              }
+            } catch (_) {}
+            if (roleChanged || lockChanged || scChanged || coinsChanged) {
               renderAccountUi();
               if (roleChanged && nextRole === 'free') {
                 // If downgraded while inside a PRO-only mode, return safely to Song mode
