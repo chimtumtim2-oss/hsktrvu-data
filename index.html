@@ -20628,6 +20628,65 @@
         font-size: 16px;
       }
     }
+  
+    /* ============================================================
+       V172: MOBILE HEADER NO-OVERLAP + SETTINGS POPOVER Z-INDEX FIX
+    ============================================================ */
+    .setup-hero-top {
+      position: relative;
+      z-index: 60;
+    }
+    .hero-settings-wrap {
+      position: relative;
+      z-index: 260;
+    }
+    @media (max-width: 768px) {
+      .setup-hero-top {
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px 8px !important;
+      }
+      .hero-top-right {
+        display: contents !important;
+      }
+      .brand-lockup {
+        order: 1;
+        margin-right: auto;
+      }
+      #btn-open-guide {
+        order: 2;
+      }
+      .hero-settings-wrap {
+        order: 3;
+        z-index: 320 !important;
+      }
+      .hero-profile-stack {
+        order: 4;
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        align-items: stretch !important;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-profile-stack .profile-card-box {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .hero-profile-stack .profile-card-name {
+        max-width: 44vw !important;
+      }
+      .hero-profile-subrow {
+        justify-content: flex-start !important;
+      }
+      .bg-fx-popover {
+        z-index: 990 !important;
+        top: calc(max(12px, env(safe-area-inset-top)) + 56px) !important;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+      }
+    }
   </style>
 </head>
 <body data-mode="song">
@@ -44915,6 +44974,13 @@ function handleWordCompleted(item, opts = {}) {
         btnBgSettings.addEventListener('click', (e) => {
           e.stopPropagation();
           const willOpen = bgPopover.classList.contains('hidden');
+          if (willOpen && window.innerWidth <= 768) {
+            const rect = btnBgSettings.getBoundingClientRect();
+            const topPx = Math.max(54, Math.min(Math.round(rect.bottom + 8), window.innerHeight - 240));
+            bgPopover.style.setProperty('top', topPx + 'px', 'important');
+          } else if (!willOpen || window.innerWidth > 768) {
+            bgPopover.style.removeProperty('top');
+          }
           bgPopover.classList.toggle('hidden', !willOpen);
           btnBgSettings.setAttribute('aria-expanded', String(willOpen));
         });
@@ -57410,35 +57476,61 @@ function handleWordCompleted(item, opts = {}) {
         return best;
       }
 
-      const IS_IOS_TTS = /iP(hone|ad|od)/i.test(navigator.userAgent || '')
+      const UA_TTS = navigator.userAgent || '';
+      const IS_IOS_TTS = /iP(hone|ad|od)/i.test(UA_TTS)
         || (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1);
+      const IS_WEBVIEW_TTS = /Zalo|FBAN|FBAV|Messenger|Instagram|Line|MicroMessenger|wv\)/i.test(UA_TTS);
+      const IS_MOBILE_TTS = IS_IOS_TTS || /Android|Mobile/i.test(UA_TTS) || IS_WEBVIEW_TTS;
       let activeUtterance = null; // Prevent iOS/WebKit GC from cutting off longer sentences mid-speech
+      const providerFailCount = { baidu: 0, youdao: 0, speech: 0 };
+
+      // Permanently unlock shared #tts-audio on first user tap (iOS Safari, Android Chrome, Zalo & Messenger WebView)
+      (function bindFirstGestureAudioUnlock() {
+        const SILENT_WAV_TTS = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        let unlocked = false;
+        const doUnlock = () => {
+          if (unlocked) return;
+          unlocked = true;
+          const a = document.getElementById('tts-audio');
+          if (a) {
+            try {
+              a.muted = true;
+              a.src = SILENT_WAV_TTS;
+              const p = a.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => { if (a.src === SILENT_WAV_TTS) a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
+              } else {
+                a.pause();
+                a.muted = false;
+              }
+            } catch (_) {
+              try { a.muted = false; } catch (__) {}
+            }
+          }
+          ['pointerdown', 'touchstart', 'click'].forEach((ev) => document.removeEventListener(ev, doUnlock, true));
+        };
+        ['pointerdown', 'touchstart', 'click'].forEach((ev) => document.addEventListener(ev, doUnlock, { capture: true, passive: true }));
+      })();
 
       function speakStrictBrowserTts(cleanText, btnEl, mySeq, silentFail, preferMale = false, minScore = 0) {
         if (mySeq !== runSeq) return Promise.resolve(false);
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          if (minScore === 0) {
-            clearBtnUI();
-            if (!silentFail) showToast('Trình duyệt không hỗ trợ phát âm — hãy dùng Chrome/Edge/Safari.');
-          }
           return Promise.resolve(false);
         }
         const zhVoice = findStrictChineseVoice(preferMale, minScore);
-        // iOS always ships built-in zh-CN voices even before getVoices() populates
-        if (!zhVoice && !IS_IOS_TTS) {
-          if (minScore === 0) {
-            clearBtnUI();
-            if (!silentFail) showToast('Máy chưa cài giọng tiếng Trung (zh-CN) — không đọc bằng giọng tiếng Anh.');
-          }
+        // On mobile/WebView, getVoices() is often empty on first call even when OS has zh-CN TTS
+        if (!zhVoice && !IS_MOBILE_TTS) {
           return Promise.resolve(false);
         }
         return new Promise((resolve) => {
           let settled = false;
+          let started = false;
           const finish = (ok) => {
             if (settled) return;
             settled = true;
             activeUtterance = null;
             clearInterval(cancelPoll);
+            clearTimeout(startWatchdog);
             clearTimeout(safetyTimer);
             if (mySeq === runSeq) clearBtnUI();
             resolve(ok);
@@ -57446,26 +57538,40 @@ function handleWordCompleted(item, opts = {}) {
           const cancelPoll = setInterval(() => {
             if (mySeq !== runSeq) finish(false);
           }, 120);
-          const safetyTimer = setTimeout(() => finish(true), Math.max(6000, cleanText.length * 750));
+          // Fail fast (1.1s) if Zalo/Messenger WebView silently ignores speechSynthesis.speak()
+          const startWatchdog = setTimeout(() => {
+            if (!started && !settled) {
+              try { window.speechSynthesis.cancel(); } catch (_) {}
+              providerFailCount.speech += 1;
+              finish(false);
+            }
+          }, 1150);
+          const safetyTimer = setTimeout(() => finish(started), Math.max(6500, cleanText.length * 750));
           try {
             const synth = window.speechSynthesis;
             if (synth.speaking || synth.pending) synth.cancel();
             const spokenText = (isSingleHanzi(cleanText) && NEUTRAL_ANCHORS[cleanText])
               ? NEUTRAL_ANCHORS[cleanText]
-              : cleanText.replace(/[—–]+/g, '，');
+              : cleanText.replace(/[—–…]+/g, '，');
             const u = new SpeechSynthesisUtterance(spokenText);
             if (zhVoice) u.voice = zhVoice;
             u.lang = (zhVoice && zhVoice.lang) ? zhVoice.lang : 'zh-CN';
             u.rate = isSingleHanzi(cleanText) ? 0.82 : 0.9;
-            u.onstart = () => { if (mySeq === runSeq && btnEl) btnEl.classList.add('speaking'); };
+            u.onstart = () => {
+              started = true;
+              providerFailCount.speech = 0;
+              clearTimeout(startWatchdog);
+              if (mySeq === runSeq && btnEl) btnEl.classList.add('speaking');
+            };
             u.onend = () => finish(true);
             u.onerror = () => {
-              if (mySeq === runSeq && !silentFail) showToast('Không phát được giọng tiếng Trung trên máy.');
+              providerFailCount.speech += 1;
               finish(false);
             };
             activeUtterance = u;
             synth.speak(u);
           } catch (_) {
+            providerFailCount.speech += 1;
             finish(false);
           }
         });
@@ -57477,22 +57583,24 @@ function handleWordCompleted(item, opts = {}) {
           const audio = document.getElementById('tts-audio') || new Audio();
           activeAudio = audio;
           let settled = false;
-          const timer = setTimeout(() => {
-            if (settled) return;
-            settled = true;
-            audio.onended = null;
-            audio.onerror = null;
-            audio.onloadedmetadata = null;
-            reject(new Error('timeout'));
-          }, timeoutMs || 2600);
+          let playCeilingTimer = null;
 
           const cleanup = () => {
-            clearTimeout(timer);
+            clearTimeout(loadTimer);
+            if (playCeilingTimer) clearTimeout(playCeilingTimer);
             audio.onended = null;
             audio.onerror = null;
             audio.onloadedmetadata = null;
             audio.onplaying = null;
           };
+
+          const loadTimer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            try { audio.pause(); } catch (_) {}
+            reject(new Error('timeout'));
+          }, timeoutMs || 3000);
 
           audio.onerror = () => {
             if (settled) return;
@@ -57501,14 +57609,20 @@ function handleWordCompleted(item, opts = {}) {
             reject(new Error('audio_error'));
           };
 
-          audio.onloadedmetadata = () => {
-            if (audio.duration && audio.duration > 0) {
-              clearTimeout(timer);
-            }
-          };
-
+          // Only cancel loadTimer on actual playback start (onloadedmetadata often fires with duration=Infinity on chunked TTS)
           audio.onplaying = () => {
-            clearTimeout(timer);
+            clearTimeout(loadTimer);
+            if (!playCeilingTimer) {
+              const ceilMs = Number.isFinite(audio.duration) && audio.duration > 0
+                ? Math.max(4000, Math.ceil(audio.duration * 1000 / Math.max(0.5, rate)) + 2500)
+                : 14000;
+              playCeilingTimer = setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                resolve(url);
+              }, ceilMs);
+            }
           };
 
           audio.onended = () => {
@@ -57518,6 +57632,7 @@ function handleWordCompleted(item, opts = {}) {
             resolve(url);
           };
 
+          try { audio.pause(); } catch (_) {}
           audio.src = url;
           try {
             audio.muted = false;
@@ -57604,13 +57719,7 @@ function handleWordCompleted(item, opts = {}) {
 
         const isShortVocab = /^[一-鿿]{1,6}$/.test(clean) && !audioCmnMiss.has(clean);
 
-        // On iOS Safari, Youdao chunked MP3 streams frequently stall or fail on longer sentences & punctuation,
-        // and async fallback loses the user gesture. Use Apple's native zh-CN voice immediately for sentences!
-        if (IS_IOS_TTS && (!isShortVocab || ttsMode === 'local' || ttsMode === 'dict')) {
-          if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
-        }
-
-        // 1. Native human speaker (hugolpz/audio-cmn for 1-6 hanzi vocab) -> Youdao MP3 for sentences & fallback -> browser zh-CN
+        // 1. Native human speaker (hugolpz/audio-cmn on jsDelivr — reliable on iOS, Android, Zalo, Messenger & PC)
         if (ttsMode === 'native' && isShortVocab) {
           const ok = await playAudioCmn(clean, mySeq);
           if (mySeq !== runSeq) return;
@@ -57618,14 +57727,12 @@ function handleWordCompleted(item, opts = {}) {
             clearBtnUI();
             return;
           }
-          if (IS_IOS_TTS) {
-            if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
-          }
         }
 
-        // 2. Local browser voice mode (prefers Natural/Google/Apple zh-CN)
-        if (ttsMode === 'local') {
+        // 2. Local browser voice mode OR iOS Safari sentences (sync user gesture before any network await)
+        if (ttsMode === 'local' || (IS_IOS_TTS && !IS_WEBVIEW_TTS && ttsMode !== 'pinyin' && providerFailCount.speech < 2)) {
           if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
+          if (mySeq !== runSeq) return;
         }
 
         // 3. Pinyin+Tone stitched syllable mode (optional)
@@ -57641,36 +57748,72 @@ function handleWordCompleted(item, opts = {}) {
           }
         }
 
-        // 4. Fallback / 'dict' mode: Youdao dictvoice -> any strict zh-CN browser voice
-        const youdaoText = clean.replace(/[—–]+/g, '，');
-        const cacheKey = `dict:${youdaoText}`;
+        // 4. Online Sentence MP3 (Baidu TTS + Youdao TTS) -> works on Android, Zalo, Messenger WebView, iOS & PC
+        const sentenceText = clean.replace(/[—–…]+/g, '，').replace(/\s+/g, ' ').trim();
+        const cacheKey = `dict:${sentenceText}`;
         const cached = ttsResolvedCache.get(cacheKey);
-        if (cached === 'speech') {
-          await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
-          return;
+        if (cached === 'speech' && providerFailCount.speech < 2) {
+          if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
+          if (mySeq !== runSeq) return;
         }
 
-        const urls = cached ? [cached] : [
-          `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(youdaoText)}&le=zh&type=2`,
-          `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(youdaoText)}&le=zh`,
-        ];
+        const candidates = [];
+        if (cached && cached !== 'speech') {
+          candidates.push({ provider: cached.includes('baidu.com') ? 'baidu' : 'youdao', url: cached });
+        } else {
+          if (providerFailCount.baidu < 2) {
+            candidates.push({
+              provider: 'baidu',
+              url: `https://fanyi.baidu.com/gettts?lan=zh&text=${encodeURIComponent(sentenceText)}&spd=4&source=web`,
+            });
+          }
+          if (providerFailCount.youdao < 2) {
+            candidates.push({
+              provider: 'youdao',
+              url: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(sentenceText)}&le=zh&type=2`,
+            });
+            candidates.push({
+              provider: 'youdao',
+              url: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(sentenceText)}&le=zh`,
+            });
+          }
+        }
 
-        for (let i = 0; i < urls.length; i++) {
+        const loadTimeoutMs = sentenceText.length > 6 ? 3400 : 2500;
+        for (let i = 0; i < candidates.length; i++) {
           if (mySeq !== runSeq) return;
+          const c = candidates[i];
           try {
-            await playUrlWithTimeout(urls[i], mySeq, youdaoText.length > 6 ? 5600 : 2800, 1.0, 1.0);
+            await playUrlWithTimeout(c.url, mySeq, loadTimeoutMs, 1.0, 1.0);
             if (mySeq === runSeq) {
-              ttsResolvedCache.set(cacheKey, urls[i]);
+              providerFailCount[c.provider] = 0;
+              ttsResolvedCache.set(cacheKey, c.url);
               clearBtnUI();
             }
             return;
           } catch (_) {
+            providerFailCount[c.provider] = (providerFailCount[c.provider] || 0) + 1;
             if (cached && i === 0) ttsResolvedCache.delete(cacheKey);
           }
         }
 
+        // 5. Fallback to device zh-CN voice (with 1.15s no-start watchdog)
+        if (mySeq === runSeq && providerFailCount.speech < 2) {
+          if (await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0)) return;
+        }
+
+        // 6. Ultimate guaranteed fallback: jsDelivr Pinyin+Tone syllable MP3s (works even inside strict Zalo/Messenger WebViews)
         if (mySeq === runSeq) {
-          await speakStrictBrowserTts(clean, btnEl, mySeq, silentFail, false, 0);
+          const syllables = extractPinyinSyllables(clean);
+          if (syllables.length) {
+            const ok = await playPinyinSequence(syllables, mySeq);
+            if (ok && mySeq === runSeq) {
+              clearBtnUI();
+              return;
+            }
+          }
+          clearBtnUI();
+          if (!silentFail) showToast('Không phát được âm thanh trên trình duyệt này — hãy mở bằng Safari hoặc Chrome.');
         }
       }
 
