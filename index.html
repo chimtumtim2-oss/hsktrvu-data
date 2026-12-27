@@ -19841,9 +19841,11 @@
       color: #6d28d9;
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(250, 204, 21, 0.18));
       border: 1px solid rgba(139, 92, 246, 0.34);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.70rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .shop-item-head { display: flex; align-items: center; gap: 8px; }
     .shop-swatch {
@@ -19852,9 +19854,48 @@
     }
     .shop-item-name { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--ink-deep); line-height: 1.25; }
     .shop-item-desc { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.74rem; color: var(--ink-muted); line-height: 1.38; }
-    .shop-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
-    .shop-price { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.78rem; font-weight: 800; color: #9c6d12; }
-    .shop-act-btn { padding: 4px 10px !important; min-height: 30px !important; font-size: 0.76rem !important; border-radius: 999px !important; }
+    .shop-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .shop-price {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #9c6d12;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .shop-act-btn {
+      padding: 4px 9px !important;
+      min-height: 28px !important;
+      font-size: 0.73rem !important;
+      border-radius: 999px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .shop-act-btn.is-equipped-btn {
+      border-color: rgba(35, 110, 86, 0.42);
+      background: rgba(35, 110, 86, 0.10);
+      color: #1c5f49;
+      font-weight: 600;
+    }
+    .shop-item-card.is-mythic-9999 .shop-act-btn.is-equipped-btn {
+      border-color: rgba(124, 58, 237, 0.45);
+      background: rgba(124, 58, 237, 0.10);
+      color: #5b21b6;
+    }
 
   
     /* ============================================================
@@ -33102,50 +33143,85 @@
           return stageObj.words.every((w) => getWordPracticeCount(w.word) >= 1);
         }
 
+        const HSK_LEVEL_REWARDS = { 1: 9999, 2: 6666, 3: 13579 };
+
+        function getLessonReward(stageCount) {
+          if (stageCount === 4) return 120;
+          if (stageCount === 2) return 60;
+          return 90;
+        }
+
+        function canAwardMilestonesNow() {
+          // Test accounts force getWordPracticeCount >= 1; active duels block awardCredits
+          if (state.userProfile && state.userProfile.isTestAccount) return false;
+          if (typeof DuelEngine !== 'undefined' && ((DuelEngine.isPlaying && DuelEngine.isPlaying()) || (DuelEngine.isActive && DuelEngine.isActive()))) return false;
+          return true;
+        }
+
         function getMilestones() {
           const raw = safeGetJson(STORAGE_KEYS.roadmapMilestones, null);
           return {
             stages: raw && raw.stages && typeof raw.stages === 'object' ? raw.stages : {},
             lessons: raw && raw.lessons && typeof raw.lessons === 'object' ? raw.lessons : {},
+            levels: raw && raw.levels && typeof raw.levels === 'object' ? raw.levels : {},
           };
         }
 
+        function checkFullLevelMilestone(lv, ms) {
+          const lvReward = HSK_LEVEL_REWARDS[lv];
+          if (!lvReward) return false;
+          const levelWords = getLevelWords(lv);
+          const levelKey = String(lv);
+          if (!levelWords.length || ms.levels[levelKey]) return false;
+          if (!levelWords.every((w) => getWordPracticeCount(w.word) >= 1)) return false;
+          ms.levels[levelKey] = Date.now();
+          if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+            UserProfile.awardCredits(lvReward, { skipGolden: true });
+          }
+          showToast(`Hoàn thành toàn bộ HSK ${lv} · Thưởng +${lvReward.toLocaleString('vi-VN')} SC!`);
+          return true;
+        }
+
         function checkAndAwardMilestones(word, levelHint) {
+          if (!canAwardMilestonesNow()) return;
           const lv = Number(levelHint || state.roadmapLevel || 1);
           if (lv < 1 || lv > 3) return;
           const { hasTopics, groups, stages, wordToStageIdx } = getTopicStructureForLevel(lv);
           const sIdx = wordToStageIdx.get(word);
-          if (sIdx === undefined) return;
-          const st = stages[sIdx];
-          if (!st || !st.words.length) return;
+          const st = sIdx !== undefined ? stages[sIdx] : null;
 
           const ms = getMilestones();
           let changed = false;
 
-          const stageKey = `${lv}:${st.topicIndex}:${st.localNum}`;
-          if (!ms.stages[stageKey] && st.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
-            ms.stages[stageKey] = Date.now();
-            changed = true;
-            if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
-              UserProfile.awardCredits(20);
-            }
-            showToast(`Thông quan Ải ${st.localNum}/${st.localTotal} · Thưởng +20 SC!`);
-          }
-
-          if (hasTopics) {
-            const grp = groups[st.topicIndex - 1];
-            const lessonKey = `${lv}:${st.topicIndex}`;
-            if (grp && grp.words.length && !ms.lessons[lessonKey] && grp.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
-              ms.lessons[lessonKey] = Date.now();
+          if (st && st.words.length) {
+            const stageKey = `${lv}:${st.topicIndex}:${st.localNum}`;
+            if (!ms.stages[stageKey] && st.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
+              ms.stages[stageKey] = Date.now();
               changed = true;
               if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
-                UserProfile.awardCredits(50);
+                UserProfile.awardCredits(20);
               }
-              const lm = String(grp.topicName || '').match(/^Bài\s*(\d+)/i);
-              const lTag = lm ? `Bài ${String(lm[1]).padStart(2, '0')}` : `Chủ đề ${st.topicIndex}`;
-              showToast(`Hoàn thành ${lTag} (HSK ${lv}) · Thưởng +50 SC!`);
+              showToast(`Thông quan Ải ${st.localNum}/${st.localTotal} · Thưởng +20 SC!`);
+            }
+
+            if (hasTopics) {
+              const grp = groups[st.topicIndex - 1];
+              const lessonKey = `${lv}:${st.topicIndex}`;
+              if (grp && grp.words.length && !ms.lessons[lessonKey] && grp.words.every((w) => getWordPracticeCount(w.word) >= 1)) {
+                ms.lessons[lessonKey] = Date.now();
+                changed = true;
+                const lessonReward = getLessonReward(grp.stages.length);
+                if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
+                  UserProfile.awardCredits(lessonReward, { skipGolden: true });
+                }
+                const lm = String(grp.topicName || '').match(/^Bài\s*(\d+)/i);
+                const lTag = lm ? `Bài ${String(lm[1]).padStart(2, '0')}` : `Chủ đề ${st.topicIndex}`;
+                showToast(`Hoàn thành ${lTag} (HSK ${lv}) · Thưởng +${lessonReward} SC!`);
+              }
             }
           }
+
+          if (checkFullLevelMilestone(lv, ms)) changed = true;
 
           if (changed) {
             safeSetJson(STORAGE_KEYS.roadmapMilestones, ms);
@@ -33503,7 +33579,8 @@
               const stats = document.createElement('span');
               stats.className = 'roadmap-topic-stats';
               const lessonCleared = group.stages.length > 0 && groupClearedStages === group.stages.length;
-              stats.textContent = `${groupPracticed}/${group.words.length} từ · ${groupClearedStages}/${group.stages.length} ải${lessonCleared ? ' · ✓ Hoàn thành' : ''}`;
+              const lessonRew = getLessonReward(group.stages.length);
+              stats.textContent = `${groupPracticed}/${group.words.length} từ · ${groupClearedStages}/${group.stages.length} ải${lessonCleared ? ' · ✓ Hoàn thành' : ` · +${lessonRew} SC`}`;
 
               const rightWrap = document.createElement('div');
               rightWrap.className = 'roadmap-topic-right';
@@ -33533,7 +33610,16 @@
             }
           });
 
-          dom.roadmapProgText.innerHTML = `<strong>HSK ${state.roadmapLevel}</strong> · Đã luyện <strong>${practicedTotal} / ${words.length}</strong> từ (${pct}%)`;
+          const msNow = getMilestones();
+          if (canAwardMilestonesNow() && checkFullLevelMilestone(state.roadmapLevel, msNow)) {
+            safeSetJson(STORAGE_KEYS.roadmapMilestones, msNow);
+            if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) window.MoyunAccount.scheduleCloudSync();
+          }
+          const lvRew = HSK_LEVEL_REWARDS[state.roadmapLevel];
+          const lvRewHtml = lvRew
+            ? ` · ${msNow.levels[String(state.roadmapLevel)] ? '✓ Đã nhận' : 'Full:'} <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
+            : '';
+          dom.roadmapProgText.innerHTML = `<strong>HSK ${state.roadmapLevel}</strong> · Đã luyện <strong>${practicedTotal} / ${words.length}</strong> từ (${pct}%)${lvRewHtml}`;
           dom.roadmapClearedPill.textContent = `${clearedStagesTotal} / ${stages.length} ải thông quan`;
           dom.roadmapProgFill.style.width = `${pct}%`;
           if (dom.roadmapProgBar) dom.roadmapProgBar.setAttribute('aria-valuenow', String(pct));
@@ -35286,7 +35372,7 @@
           toast.className = 'sc-toast';
           toast.innerHTML =
             `<span class="sc-toast-seal" aria-hidden="true">信</span>` +
-            `<span>+${delta} Social Credits${isGolden ? ' · Giờ vàng ×1.5' : ''}</span>` +
+            `<span>+${Number(delta).toLocaleString('vi-VN')} Social Credits${isGolden ? ' · Giờ vàng ×1.5' : ''}</span>` +
             cnFlagSvg(18, 12);
           dom.scToastLayer.appendChild(toast);
 
@@ -42498,7 +42584,7 @@ function handleWordCompleted(item, opts = {}) {
           },
           practiceMap: state.practiceMap || {},
           lessonTheoryDone: safeGetJson(STORAGE_KEYS.lessonTheoryDone, {}),
-          roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {} }),
+          roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {}, levels: {} }),
           starredTheory: safeGetJson(STORAGE_KEYS.starredTheory, {}),
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
           starredWords: safeGetJson(STORAGE_KEYS.starredWords, []),
@@ -42776,6 +42862,7 @@ function handleWordCompleted(item, opts = {}) {
             safeSetJson(STORAGE_KEYS.roadmapMilestones, {
               stages: mergeMap(curMs.stages, snap.roadmapMilestones.stages),
               lessons: mergeMap(curMs.lessons, snap.roadmapMilestones.lessons),
+              levels: mergeMap(curMs.levels, snap.roadmapMilestones.levels),
             });
           }
           if (snap.starredTheory && typeof snap.starredTheory === 'object') {
@@ -59405,15 +59492,15 @@ function handleWordCompleted(item, opts = {}) {
                     ? Number(window.__moyunBridge.getRemainingLockMs()) || 0
                     : 0;
                   btnHtml = remLockMs > 0
-                    ? `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mua & Mở khóa tên</button>`
-                    : `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Đang mở đổi tên</button>`;
+                    ? `<button type="button" class="btn btn-primary shop-act-btn" data-shop-buy="${it.id}">Mở khóa tên</button>`
+                    : `<button type="button" class="btn btn-secondary shop-act-btn" disabled title="Bạn hiện có thể đổi tên miễn phí trong Hồ sơ">✓ Đang mở tên</button>`;
                 } else if (it.cat === 'frame' && owned) {
-                  btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Đã mở · Chọn ở Hồ sơ</button>`;
+                  btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn is-equipped-btn" disabled title="Đã mở khóa · Vào Hồ sơ để chọn đeo khung này">✓ Ở Hồ sơ</button>`;
                 } else if (equipped) {
                   if (it.cat === 'burst') {
-                    btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" data-shop-unequip="${it.cat}">Đang dùng · Tắt</button>`;
+                    btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn is-equipped-btn" data-shop-unequip="${it.cat}" title="Bấm để tắt hiệu ứng">Đang dùng ✕</button>`;
                   } else if (!SHOP_DEFAULTS.includes(it.id)) {
-                    btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" data-shop-unequip="${it.cat}">Đang dùng · Mặc định</button>`;
+                    btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn is-equipped-btn" data-shop-unequip="${it.cat}" title="Bấm để tháo về mặc định">Đang dùng ✕</button>`;
                   } else {
                     btnHtml = `<button type="button" class="btn btn-secondary shop-act-btn" disabled>✓ Mặc định</button>`;
                   }
