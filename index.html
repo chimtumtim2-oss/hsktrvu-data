@@ -42303,13 +42303,16 @@ function handleWordCompleted(item, opts = {}) {
           if (snap.shopData && typeof snap.shopData === 'object') {
             const defEq = { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', paper: 'paper_default', stamp: 'stamp_default', sound: 'sound_default', namecolor: 'name_default', frame: null };
             const defOwned = ['ink_default', 'brush_normal', 'burst_default', 'paper_default', 'stamp_default', 'sound_default', 'name_default'];
-            const locSh = safeGetJson('moyun_shop_v1', { coins: 0, freePeeks: 0, owned: defOwned, equipped: defEq, updatedAt: 0 });
+            const locSh = safeGetJson('moyun_shop_v1', { coins: 0, freePeeks: 0, owned: defOwned, equipped: defEq, updatedAt: 0, adminCoinsAt: 0 });
             const ownedSet = new Set([...defOwned, ...(locSh.owned || []), ...(snap.shopData.owned || [])]);
             const locShTs = Number(locSh.updatedAt) || 0;
             const cloudShTs = Number(snap.shopData.updatedAt) || 0;
+            const locAdminAt = Number(locSh.adminCoinsAt) || 0;
+            const cloudAdminAt = Number(snap.shopData.adminCoinsAt) || 0;
+            const adminOverride = cloudAdminAt > locAdminAt;
             // Last-write-wins for mutable coins/equipped/freePeeks so spending coins never resurrects on another device
-            // shortcut: relies on device clocks; upgrade to server-side updated_at if cross-device clock skew matters
-            const useCloudShop = cloudShTs > 0 ? cloudShTs >= locShTs : (locShTs === 0 && snap.shopData.coins != null);
+            // shortcut: relies on device clocks; adminCoinsAt overrides clock skew when DEV edits coins
+            const useCloudShop = adminOverride || (cloudShTs > 0 ? cloudShTs >= locShTs : (locShTs === 0 && snap.shopData.coins != null));
             const cloudPeeks = snap.shopData.freePeeks != null ? Number(snap.shopData.freePeeks) : null;
             const locPeeks = locSh.freePeeks != null ? Number(locSh.freePeeks) : 0;
             const mergedPeeks = useCloudShop
@@ -42323,6 +42326,7 @@ function handleWordCompleted(item, opts = {}) {
                 ? Object.assign({}, defEq, locSh.equipped || {}, snap.shopData.equipped || {})
                 : Object.assign({}, defEq, snap.shopData.equipped || {}, locSh.equipped || {}),
               updatedAt: Math.max(locShTs, cloudShTs),
+              adminCoinsAt: Math.max(locAdminAt, cloudAdminAt),
             });
           }
           if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
@@ -44037,17 +44041,28 @@ function handleWordCompleted(item, opts = {}) {
               const cloudShop = res.progress_json && (res.progress_json.shopData || res.progress_json.shop);
               if (cloudShop && cloudShop.coins != null) {
                 const rawLoc = localStorage.getItem('moyun_shop_v1');
-                const locSh = rawLoc ? JSON.parse(rawLoc) : { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, updatedAt: 0 };
+                const locSh = rawLoc ? JSON.parse(rawLoc) : { coins: 0, owned: ['ink_default', 'brush_normal', 'burst_default'], equipped: { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', frame: null }, updatedAt: 0, adminCoinsAt: 0 };
                 const cloudTs = Number(cloudShop.updatedAt) || 0;
                 const locTs = Number(locSh.updatedAt) || 0;
+                const cloudAdminAt = Number(cloudShop.adminCoinsAt) || 0;
+                const locAdminAt = Number(locSh.adminCoinsAt) || 0;
                 const nextCoins = Math.max(0, Math.floor(Number(cloudShop.coins) || 0));
-                if (cloudTs > locTs && nextCoins !== Math.floor(Number(locSh.coins) || 0)) {
+                const curCoins = Math.max(0, Math.floor(Number(locSh.coins) || 0));
+                const recentlyEditedLocally = locTs > 0 && Math.abs(Date.now() - locTs) < 5000;
+                const shouldSyncCoins =
+                  nextCoins !== curCoins &&
+                  (cloudAdminAt > locAdminAt || cloudTs > locTs || !recentlyEditedLocally);
+                if (shouldSyncCoins) {
                   locSh.coins = nextCoins;
-                  locSh.updatedAt = cloudTs;
+                  locSh.updatedAt = Math.max(Date.now(), cloudTs);
+                  if (cloudAdminAt > locAdminAt) locSh.adminCoinsAt = cloudAdminAt;
                   localStorage.setItem('moyun_shop_v1', JSON.stringify(locSh));
                   coinsChanged = true;
                   if (window.MoyunBatch2 && window.MoyunBatch2.syncAllUi) window.MoyunBatch2.syncAllUi();
                   if (typeof window.__moyunShopSync === 'function') window.__moyunShopSync();
+                } else if (cloudAdminAt > locAdminAt) {
+                  locSh.adminCoinsAt = cloudAdminAt;
+                  localStorage.setItem('moyun_shop_v1', JSON.stringify(locSh));
                 }
               }
             } catch (_) {}
@@ -56479,6 +56494,7 @@ function handleWordCompleted(item, opts = {}) {
               doubleCoinsUntil: Math.max(0, Number(obj.doubleCoinsUntil) || 0),
               freePeeks: Math.max(0, Math.floor(Number(obj.freePeeks) || 0)),
               updatedAt: Number(obj.updatedAt) || 0,
+              adminCoinsAt: Number(obj.adminCoinsAt) || 0,
             };
           }
         } catch (_) {}
