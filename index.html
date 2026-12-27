@@ -13298,9 +13298,9 @@
     .guide-tabs-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin-bottom: 13px;
+      margin-bottom: 11px;
       flex-shrink: 0;
     }
 
@@ -13309,15 +13309,15 @@
       background: rgba(255, 253, 248, 0.9);
       color: var(--ink-muted);
       border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 34px;
+      padding: 5px 10px;
+      min-height: 31px;
       font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       transition: background-color 220ms cubic-bezier(0.25, 1, 0.5, 1), color 220ms ease, border-color 220ms ease, transform 160ms ease;
     }
@@ -13327,7 +13327,7 @@
     }
 
     .guide-tab-btn .zh-main {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
     }
 
     .guide-tab-btn.active {
@@ -13347,6 +13347,16 @@
     .guide-tab-btn[data-gmode="radicals"].active { background: #A63434; border-color: #A63434; color: #fff8f7; }
     .guide-tab-btn[data-gmode="starred"].active { background: #5B5FC7; border-color: #5B5FC7; color: #ffffff; }
     .guide-tab-btn[data-gmode="duel"].active { background: #b5382a; border-color: #b5382a; color: #fff7f5; }
+    .guide-tab-btn[data-gmode="leaderboard"].active { background: #8f6214; border-color: #8f6214; color: #fffaf0; }
+    .guide-tab-btn[data-gmode="spoken"].active { background: #2b6e5f; border-color: #2b6e5f; color: #f3fbf8; }
+    .guide-tab-btn[data-gmode="grammar"].active { background: #3f4e7a; border-color: #3f4e7a; color: #f4f7ff; }
+    .guide-tab-btn[data-gmode="hsklab"].active { background: #6b4298; border-color: #6b4298; color: #fbf6ff; }
+    .guide-tab-btn[data-gmode="quests"].active { background: #a85b18; border-color: #a85b18; color: #fff9f2; }
+    .guide-tab-btn[data-gmode="buddy"].active { background: #9c4a5f; border-color: #9c4a5f; color: #fff6f8; }
+    .guide-tab-btn[data-gmode="shop"].active { background: #7d5612; border-color: #b8861e; color: #fdf1cf; }
+    .guide-tab-btn[data-gmode="streak"].active { background: #b54524; border-color: #b54524; color: #fff7f4; }
+    .guide-tab-btn[data-gmode="account"].active { background: #2d4d5e; border-color: #2d4d5e; color: #f2f9fc; }
+    .guide-tab-btn[data-gmode="flex"].active { background: linear-gradient(135deg, #2d1f47 0%, #5b3b8c 100%); border-color: #8f6ad1; color: #f8f2ff; }
 
     .guide-body-scroll {
       flex: 1;
@@ -14022,6 +14032,307 @@
         padding: 7px 12px;
         font-size: 0.84rem;
       }
+
+      .gs-split-2 {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .gs-shop-row {
+        gap: 5px;
+      }
+
+      .gs-shop-item {
+        padding: 6px 5px;
+        font-size: 0.7rem;
+      }
+    }
+
+    /* Extended Guide Scenes (10 new feature mini-animations) */
+    .gs-stack {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gs-split-2 {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gs-mini-card {
+      background: rgba(255, 254, 249, 0.94);
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(40, 31, 20, 0.05);
+    }
+
+    .gs-mini-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .gs-lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255, 254, 250, 0.94);
+      border: 1px solid rgba(45, 38, 30, 0.14);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .gs-lb-row.top1 {
+      border-color: rgba(184, 134, 30, 0.55);
+      background: linear-gradient(90deg, rgba(255, 248, 224, 0.95), rgba(255, 254, 250, 0.96));
+      animation: gsLbPulse 3.2s ease-in-out infinite;
+    }
+
+    .gs-lb-sc {
+      color: #8f6214;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gs-spoken-real {
+      border-color: rgba(43, 110, 95, 0.42);
+      background: rgba(242, 251, 247, 0.96);
+      animation: gsFloatSoft 3s ease-in-out infinite;
+    }
+
+    .gs-gram-formula {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(63, 78, 122, 0.1);
+      border: 1px solid rgba(63, 78, 122, 0.3);
+      color: #2f3c63;
+      font-size: 0.82rem;
+      font-weight: 700;
+      align-self: center;
+      animation: gsLbPulse 3.4s ease-in-out infinite;
+    }
+
+    .gs-lab-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .gs-lab-box {
+      width: 82px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      background: rgba(255, 254, 250, 0.96);
+      border: 1.4px solid rgba(107, 66, 152, 0.34);
+      text-align: center;
+      animation: gsFloatSoft 3.2s ease-in-out infinite;
+    }
+
+    .gs-lab-box.b2 {
+      animation-delay: 1.6s;
+    }
+
+    .gs-lab-hz {
+      font-family: var(--font-hanzi);
+      font-size: 1.7rem;
+      line-height: 1.1;
+      color: var(--ink-deep);
+    }
+
+    .gs-lab-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .gs-quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255, 254, 250, 0.95);
+      border: 1px solid rgba(168, 91, 24, 0.22);
+      font-size: 0.76rem;
+    }
+
+    .gs-quest-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #236e56;
+      font-weight: 700;
+      animation: gsPopTick 3s ease-in-out infinite;
+    }
+
+    .gs-buddy-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .gs-buddy-svg {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      animation: gsBuddyBob 2.6s ease-in-out infinite;
+    }
+
+    .gs-buddy-bubble {
+      background: rgba(255, 254, 250, 0.96);
+      border: 1.3px solid rgba(156, 74, 95, 0.34);
+      border-radius: 12px 12px 12px 4px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--ink-body);
+      max-width: 240px;
+      box-shadow: 0 3px 10px rgba(45, 38, 30, 0.06);
+      animation: gsLbPulse 3.2s ease-in-out infinite;
+    }
+
+    .gs-shop-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .gs-shop-item {
+      background: rgba(255, 254, 250, 0.95);
+      border: 1px solid rgba(184, 134, 30, 0.34);
+      border-radius: 10px;
+      padding: 8px 7px;
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      animation: gsFloatSoft 3.4s ease-in-out infinite;
+    }
+
+    .gs-shop-item:nth-child(2) { animation-delay: 0.6s; }
+    .gs-shop-item:nth-child(3) { animation-delay: 1.2s; }
+
+    .gs-streak-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 26px);
+      gap: 5px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .gs-streak-cell {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(181, 69, 36, 0.16);
+      border: 1px solid rgba(181, 69, 36, 0.28);
+      animation: gsHeatGlow 3.2s ease-in-out infinite;
+    }
+
+    .gs-streak-cell.l2 { background: rgba(181, 69, 36, 0.42); animation-delay: 0.25s; }
+    .gs-streak-cell.l3 { background: rgba(181, 69, 36, 0.72); animation-delay: 0.5s; }
+    .gs-streak-cell.l4 { background: #b54524; animation-delay: 0.75s; }
+
+    .gs-acc-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gs-acc-node {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(255, 254, 250, 0.95);
+      border: 1px solid rgba(45, 77, 94, 0.3);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #243e4d;
+    }
+
+    .gs-acc-sync {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(35, 110, 86, 0.12);
+      border: 1px solid rgba(35, 110, 86, 0.36);
+      color: #1f604b;
+      font-size: 0.73rem;
+      font-weight: 700;
+      animation: gsLbPulse 2.8s ease-in-out infinite;
+    }
+
+    .gs-flex-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #211834 0%, #37255c 100%);
+      border: 1.5px solid #a986eb;
+      color: #faf6ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(55, 37, 92, 0.24);
+      animation: gsLbPulse 3s ease-in-out infinite;
+    }
+
+    .gs-flex-badge {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(169, 134, 235, 0.28);
+      border: 1px solid rgba(215, 194, 255, 0.55);
+      color: #f3e8ff;
+    }
+
+    @keyframes gsLbPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    @keyframes gsFloatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes gsBuddyBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-2deg); }
+    }
+
+    @keyframes gsPopTick {
+      0%, 100% { opacity: 0.82; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes gsHeatGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -14038,7 +14349,18 @@
       .gs-star-ico,
       .gs-star-banner,
       .gs-duel-fill-me,
-      .gs-duel-fill-opp {
+      .gs-duel-fill-opp,
+      .gs-lb-row.top1,
+      .gs-spoken-real,
+      .gs-gram-formula,
+      .gs-lab-box,
+      .gs-quest-done,
+      .gs-buddy-svg,
+      .gs-buddy-bubble,
+      .gs-shop-item,
+      .gs-streak-cell,
+      .gs-acc-sync,
+      .gs-flex-card {
         animation: none !important;
       }
       .gs-rad-stroke { stroke-dashoffset: 0 !important; }
@@ -23778,6 +24100,16 @@
         <button type="button" class="guide-tab-btn" data-gmode="radicals" role="tab" aria-selected="false"><span class="zh-main">部</span><span>Bộ thủ</span></button>
         <button type="button" class="guide-tab-btn" data-gmode="starred" role="tab" aria-selected="false"><span class="zh-main">温故</span><span>Ôn tập</span></button>
         <button type="button" class="guide-tab-btn" data-gmode="duel" role="tab" aria-selected="false"><span class="zh-main">对决</span><span>Phòng đấu</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="leaderboard" role="tab" aria-selected="false"><span class="zh-main">排行榜</span><span>BXH</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="spoken" role="tab" aria-selected="false"><span class="zh-main">口语</span><span>Khẩu ngữ</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="grammar" role="tab" aria-selected="false"><span class="zh-main">语法</span><span>Ngữ pháp</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="hsklab" role="tab" aria-selected="false"><span class="zh-main">精练</span><span>Luyện sâu</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="quests" role="tab" aria-selected="false"><span class="zh-main">任务</span><span>Nhiệm vụ</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="buddy" role="tab" aria-selected="false"><span class="zh-main">灵宠</span><span>Linh vật</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="shop" role="tab" aria-selected="false"><span class="zh-main">墨币商城</span><span>Shop</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="streak" role="tab" aria-selected="false"><span class="zh-main">打卡</span><span>Streak</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="account" role="tab" aria-selected="false"><span class="zh-main">账号</span><span>Tài khoản</span></button>
+        <button type="button" class="guide-tab-btn" data-gmode="flex" role="tab" aria-selected="false"><span class="zh-main">佩戴</span><span>Cách gắn flex</span></button>
       </div>
 
       <div class="guide-body-scroll">
@@ -43938,7 +44270,11 @@ function handleWordCompleted(item, opts = {}) {
       const btnTry = document.getElementById('btn-guide-try');
       if (!btnOpen || !modal || !stageFrame || !stepsList) return;
 
-      const ORDER = ['song', 'article', 'roadmap', 'radicals', 'starred', 'duel'];
+      const ORDER = [
+        'song', 'article', 'roadmap', 'radicals', 'starred', 'duel',
+        'leaderboard', 'spoken', 'grammar', 'hsklab', 'quests',
+        'buddy', 'shop', 'streak', 'account', 'flex'
+      ];
       let currentKey = 'song';
 
       const GUIDES = {
@@ -44091,6 +44427,206 @@ function handleWordCompleted(item, opts = {}) {
             'Chọn bộ từ HSK + chế độ thi (<strong>Viết tay</strong> / <strong>Gõ phím</strong>) rồi cả hai bấm <strong>Sẵn sàng</strong>.',
             'Đếm ngược 3-2-1 và đua tốc độ song song — bảng tiến độ trực tiếp cập nhật từng từ hoàn thành.'
           ]
+        },
+        leaderboard: {
+          tryLabel: 'Mở BXH →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 排行榜 BXH</span>
+            <div class="guide-scene">
+              <div class="gs-stack">
+                <div class="gs-lb-row top1"><span>🥇 #1 · 墨韵学者 <small style="color:#8f6214;">(PRO)</small></span><span class="gs-lb-sc">24.850 SC · +12</span></div>
+                <div class="gs-lb-row"><span>🥈 #2 · 陈武</span><span class="gs-lb-sc">18.420 SC</span></div>
+                <div class="gs-lb-row"><span>🥉 #3 · 小明</span><span class="gs-lb-sc">12.100 SC</span></div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>排行榜 · BXH trực tuyến:</strong> xếp hạng học viên theo tổng điểm <strong>Social Credits (SC)</strong> và bậc rank tự động nâng cấp.',
+            '<strong>计分 · Cách tính điểm:</strong> hoàn thành viết tay, gõ phím, qua ải Lộ trình, Bộ thủ hay thắng 1v1 đều cộng SC trực tiếp.',
+            '<strong>同步 · Đồng bộ tài khoản:</strong> đăng nhập để lưu tên, khung, danh hiệu và tự đẩy thứ hạng lên Supabase Live.'
+          ]
+        },
+        spoken: {
+          tryLabel: 'Mở Khẩu ngữ →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 口语 Khẩu ngữ</span>
+            <div class="guide-scene">
+              <div class="gs-split-2">
+                <div class="gs-mini-card">
+                  <span class="gs-mini-tag">书本 · Trong sách</span>
+                  <div style="font-family:var(--font-hanzi);font-size:0.96rem;">你吃饭了吗？</div>
+                  <div style="font-size:0.72rem;color:var(--ink-muted);">Bạn ăn cơm chưa?</div>
+                </div>
+                <div class="gs-mini-card gs-spoken-real">
+                  <span class="gs-mini-tag" style="color:#2b6e5f;">口语 · Thực tế</span>
+                  <div style="font-family:var(--font-hanzi);font-size:0.96rem;color:#1b4d42;">吃了吗您？/ 吃了没？</div>
+                  <div style="font-size:0.72rem;color:#2b6e5f;">Tự nhiên như người bản xứ</div>
+                </div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>对比 · Văn viết vs Thực tế:</strong> đặt cạnh nhau cách nói trong sách giáo khoa và câu người Trung hay dùng ngoài đời.',
+            '<strong>筛选 · Lọc chủ đề & tìm kiếm:</strong> chọn nhanh theo tình huống giao tiếp hoặc gõ từ khóa Hán/Pinyin/Việt.',
+            '<strong>听读 · Nghe phát âm & ghi chú:</strong> bấm loa để nghe đọc chuẩn và xem lưu ý ngữ cảnh dùng câu.'
+          ]
+        },
+        grammar: {
+          tryLabel: 'Mở Ngữ pháp →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 语法 Ngữ pháp</span>
+            <div class="guide-scene">
+              <div class="gs-stack" style="align-items:center;">
+                <div class="gs-gram-formula">HSK 2 · A + 比 + B + 形容词</div>
+                <div class="gs-mini-card" style="width:100%;">
+                  <div style="font-family:var(--font-hanzi);font-size:0.95rem;">今天<strong>比</strong>昨天更暖和。</div>
+                  <div style="font-size:0.74rem;color:var(--ink-muted);">Hôm nay ấm hơn hôm qua. · <em>Lưu ý: không dùng kèm 很</em></div>
+                </div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>分级 · Theo cấp HSK 1–3:</strong> tra cứu nhanh các cấu trúc ngữ pháp cốt lõi phân theo cấp độ và công thức rõ ràng.',
+            '<strong>例句 · Ví dụ song ngữ:</strong> mỗi điểm ngữ pháp kèm câu mẫu chữ Hán, Pinyin và nghĩa tiếng Việt dễ áp dụng.',
+            '<strong>注意 · Ghi chú tránh sai:</strong> xem các lỗi hay gặp khi đặt câu để dùng đúng trật tự từ.'
+          ]
+        },
+        hsklab: {
+          tryLabel: 'Mở Luyện sâu →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 精练 Luyện sâu</span>
+            <div class="guide-scene">
+              <div class="gs-lab-pair">
+                <div class="gs-lab-box">
+                  <div class="gs-lab-hz">买</div>
+                  <div class="gs-lab-sub">mǎi · mua</div>
+                </div>
+                <span style="font-weight:800;color:#6b4298;font-size:0.85rem;">VS</span>
+                <div class="gs-lab-box b2">
+                  <div class="gs-lab-hz">卖</div>
+                  <div class="gs-lab-sub">mài · bán</div>
+                </div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>辨析 · Phân biệt chữ dễ nhầm:</strong> luyện các cặp chữ gần nét/gần âm (như 买/卖, 已/己) tránh viết sai khi thi.',
+            '<strong>拼字 · Ghép bộ thủ:</strong> chọn đúng bộ thủ cấu thành chữ Hán để nhớ sâu mặt chữ thay vì học vẹt.',
+            '<strong>提示 · Lưu ý luyện tập:</strong> nên học sau khi quen HSK 1 để tăng tốc nhận diện mặt chữ và cộng thêm SC.'
+          ]
+        },
+        quests: {
+          tryLabel: 'Mở Nhiệm vụ →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 任务 Nhiệm vụ</span>
+            <div class="guide-scene">
+              <div class="gs-stack">
+                <div class="gs-quest-row"><span>① Viết hoàn chỉnh 5 từ HSK</span><span class="gs-quest-done">✓ 5/5</span></div>
+                <div class="gs-quest-row"><span>② Luyện gõ phím 1 lượt</span><span class="gs-quest-done">✓ 1/1</span></div>
+                <div class="gs-quest-row"><span>③ Nhận thưởng hoàn thành 3/3</span><span style="color:#a85b18;font-weight:700;">+50 墨币</span></div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>每日任务 · 3 nhiệm vụ mỗi ngày:</strong> hệ thống tự giao 3 mục tiêu ngắn gọn và tự làm mới mỗi ngày.',
+            '<strong>进度 · Theo dõi tiến độ tự động:</strong> mọi lượt viết tay, gõ phím hay ôn tập đều tự cộng vào thanh nhiệm vụ.',
+            '<strong>奖励 · Nhận thưởng Mực Xu & SC:</strong> xong từng mục bấm nhận thưởng để tích <strong>墨币 (Mực Xu)</strong> mua đồ Shop.'
+          ]
+        },
+        buddy: {
+          tryLabel: 'Bật / Mở Linh vật →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 灵宠 Linh vật</span>
+            <div class="guide-scene">
+              <div class="gs-buddy-wrap">
+                <svg class="gs-buddy-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M16 26L11 12L25 19" fill="#f7efe3" stroke="#9c4a5f" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M48 26L53 12L39 19" fill="#f7efe3" stroke="#9c4a5f" stroke-width="2.4" stroke-linejoin="round"/>
+                  <rect x="13" y="18" width="38" height="34" rx="16" fill="#fffaf3" stroke="#9c4a5f" stroke-width="2.4"/>
+                  <circle cx="25" cy="34" r="2.6" fill="#2d2420"/>
+                  <circle cx="39" cy="34" r="2.6" fill="#2d2420"/>
+                  <path d="M28 41C30 43.2 34 43.2 36 41" stroke="#9c4a5f" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="gs-buddy-bubble"><strong>加油！(Jiāyóu!)</strong><br/>Chạm vào mình để nghe câu cổ vũ & đổi linh vật nhé!</div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>开关 · Bật/tắt linh vật:</strong> bấm nút <strong>灵宠 Linh vật</strong> trên thanh công cụ để gọi hoặc ẩn bạn đồng hành góc màn hình.',
+            '<strong>切换 · Đổi linh vật:</strong> mở bảng linh vật (PRO/ADMIN/DEV) để đổi ngoại hình và kéo thả vị trí thoải mái.',
+            '<strong>互动 · Tương tác & âm đọc:</strong> chạm vào linh vật để nhận lời khích lệ tiếng Trung kèm âm đọc TTS vui tai.'
+          ]
+        },
+        shop: {
+          tryLabel: 'Mở Cửa hàng →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 墨币商城 Shop</span>
+            <div class="guide-scene">
+              <div class="gs-shop-row">
+                <div class="gs-shop-item">🖼️ Khung 3D<br/><span style="color:#8f6214;font-size:0.68rem;">PRO · 墨币</span></div>
+                <div class="gs-shop-item">✒️ Bút & Mực<br/><span style="color:#236e56;font-size:0.68rem;">FREE / PRO</span></div>
+                <div class="gs-shop-item">✨ Hiệu ứng nổ<br/><span style="color:#6b4298;font-size:0.68rem;">PRO / DEV</span></div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>墨币 · Kiếm Mực Xu:</strong> hoàn thành bài viết, nhiệm vụ hằng ngày và giữ chuỗi Streak để tích lũy <strong>墨币</strong>.',
+            '<strong>商品 · Danh mục vật phẩm:</strong> chọn mua khung hồ sơ, màu tên, kiểu bút, màu mực, giấy tuyên, dấu triện và hiệu ứng nổ.',
+            '<strong>权限 · Quy tắc mở khóa:</strong> một số vật phẩm cơ bản dùng cho <strong>FREE</strong>, đồ cao cấp mở cho <strong>PRO</strong> và vật phẩm đặc quyền dành riêng <strong>DEV</strong>.'
+          ]
+        },
+        streak: {
+          tryLabel: 'Mở Chuỗi Streak →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 打卡 Streak</span>
+            <div class="guide-scene">
+              <div class="gs-stack" style="align-items:center;">
+                <div style="font-size:0.84rem;font-weight:700;color:#b54524;">🔥 打卡 Chuỗi hiện tại: 7 ngày liên tiếp</div>
+                <div class="gs-streak-grid" aria-hidden="true">
+                  <span class="gs-streak-cell l2"></span>
+                  <span class="gs-streak-cell l3"></span>
+                  <span class="gs-streak-cell l2"></span>
+                  <span class="gs-streak-cell l4"></span>
+                  <span class="gs-streak-cell l3"></span>
+                  <span class="gs-streak-cell l4"></span>
+                  <span class="gs-streak-cell l4"></span>
+                </div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>连续打卡 · Chuỗi ngày học:</strong> mỗi ngày hoàn thành tối thiểu 1 lượt học/viết để nối dài số ngày Streak.',
+            '<strong>热力图 · Biểu đồ nhiệt:</strong> theo dõi cường độ học theo từng ngày — ô càng đậm chứng tỏ hôm đó luyện càng nhiều từ.',
+            '<strong>保持 · Giữ chuỗi đều đặn:</strong> học 5 phút mỗi ngày và đồng bộ Cloud để không bị đứt chuỗi khi đổi thiết bị.'
+          ]
+        },
+        account: {
+          tryLabel: 'Mở Tài khoản →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 账号 Tài khoản</span>
+            <div class="guide-scene">
+              <div class="gs-acc-row">
+                <div class="gs-acc-node">💻 Máy tính</div>
+                <div class="gs-acc-sync">☁️ Cloud Sync · 1 phiên</div>
+                <div class="gs-acc-node">📱 iPhone</div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>登录注册 · Đăng nhập & Cloud Sync:</strong> tạo tài khoản trong mục Hồ sơ để tự đồng bộ tiến độ HSK, Mực Xu và vật phẩm lên Cloud.',
+            '<strong>单设备保护 · Đá phiên (<code>invalid_session</code>):</strong> mỗi tài khoản chỉ giữ 1 phiên đăng nhập hoạt động; đăng nhập máy mới sẽ tự đăng xuất máy cũ để bảo vệ dữ liệu.',
+            '<strong>改名 · Đổi tên hiển thị:</strong> có thể đổi tên hiển thị trong Hồ sơ (áp dụng thời gian chờ giữa các lần đổi để giữ BXH ổn định).'
+          ]
+        },
+        flex: {
+          tryLabel: 'Mở Hồ sơ & Gắn flex →',
+          scene: `
+            <span class="guide-loop-badge">Mô phỏng · 佩戴 Cách gắn flex</span>
+            <div class="guide-scene">
+              <div class="gs-stack" style="align-items:center;">
+                <div class="gs-flex-card">
+                  <span class="gs-flex-badge">DEV / PRO</span>
+                  <span>墨韵 · Danh hiệu + Khung 3D</span>
+                </div>
+                <div style="font-size:0.73rem;color:var(--ink-muted);">Hồ sơ & Shop → Tự hiển thị trên <strong>BXH</strong> & <strong>Phòng đấu 1v1</strong></div>
+              </div>
+            </div>`,
+          steps: [
+            '<strong>佩戴称号与边框 · Gắn danh hiệu & khung:</strong> vào <strong>Hồ sơ</strong> (hoặc <strong>墨币商城 Shop</strong>) chọn khung, màu tên, danh hiệu đã mở khóa rồi bấm <strong>Trang bị</strong>.',
+            '<strong>笔迹特效 · Gắn nét mực & hiệu ứng nổ:</strong> trong Shop chọn kiểu bút, màu mực, dấu đóng và hiệu ứng nổ — có thể bấm vẽ thử ngay trước khi dùng.',
+            '<strong>展示 · Hiển thị toàn hệ thống:</strong> sau khi trang bị và sync Cloud, khung + danh hiệu của bạn sẽ nổi bật trên <strong>Header, BXH và Phòng đấu 1v1</strong>.'
+          ]
         }
       };
 
@@ -44172,10 +44708,29 @@ function handleWordCompleted(item, opts = {}) {
             roadmap: 'btn-mode-roadmap',
             radicals: 'btn-mode-radicals',
             starred: 'btn-mode-starred',
-            duel: 'btn-open-duel'
+            duel: 'btn-open-duel',
+            leaderboard: 'btn-open-leaderboard',
+            spoken: 'btn-open-spoken',
+            grammar: 'btn-open-grammar',
+            hsklab: 'btn-open-hsk-lab',
+            quests: 'btn-open-daily-quests',
+            buddy: 'btn-toggle-buddy',
+            shop: 'btn-open-shop',
+            streak: 'btn-open-streak',
+            account: 'btn-open-profile',
+            flex: 'btn-open-profile'
           };
           const targetEl = document.getElementById(btnMap[currentKey]);
-          if (targetEl) targetEl.click();
+          if (targetEl) {
+            targetEl.click();
+            if (currentKey === 'account') {
+              const accTab = document.getElementById('btn-profile-tab-account');
+              if (accTab) setTimeout(() => accTab.click(), 40);
+            } else if (currentKey === 'flex') {
+              const infoTab = document.getElementById('btn-profile-tab-info');
+              if (infoTab) setTimeout(() => infoTab.click(), 40);
+            }
+          }
         });
       }
 
