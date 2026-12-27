@@ -17,7 +17,8 @@
   <link id="pwa-manifest-link" rel="manifest" href="./manifest.json?v=3" />
 
   <!-- ZeoSeven Font #53: 晓声通秋茄体 (ToneOZ-Tsuipita-TC) -->
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/53/main/result.css" />
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/53/main/result.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/53/main/result.css" /></noscript>
 
   <!-- Google Fonts: Be Vietnam Pro (Vietnamese & UI), Gentium Plus (Pinyin), Ma Shan Zheng (Title), Noto Serif SC (Hanzi fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,10 +29,10 @@
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/hanzi-writer@3.5/dist/hanzi-writer.min.js';document.head.appendChild(s);"></script>
   <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/opencc-js@1.0.5/dist/umd/t2cn.js';document.head.appendChild(s);"></script>
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/pinyin-pro@3.18.2/dist/index.js';document.head.appendChild(s);"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/gsap@3.12.5/dist/gsap.min.js';document.head.appendChild(s);"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/gsap@3.12.5/dist/Flip.min.js';document.head.appendChild(s);"></script>
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(s);"></script>
 
   <style>
     :root {
@@ -23888,6 +23889,7 @@
           `https://cdn.jsdelivr.net/gh/drkameleon/complete-hsk-vocabulary@main/wordlists/exclusive/new/${lv}.min.json`,
         cdnFallback: (lv) =>
           `https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/new/${lv}.min.json`,
+        staticDataLocal: (lv) => `./hsk${lv}.json`,
         staticDataPrimary: (lv) =>
           `https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/hsk${lv}.json`,
         staticDataFallback: (lv) =>
@@ -23939,6 +23941,7 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
+      window.escHtml = escapeHtml;
 
       const LEGACY_STATIC_CACHE_KEYS = [
         'moyun_hsk30_static_vi_v1',
@@ -29071,10 +29074,21 @@
               })
             ).then((arrays) => arrays.flat());
 
+        const isHttpOrigin = window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
         const staticPromise = hasStaticCache
           ? Promise.resolve(cachedStatic.levels)
           : Promise.all(
               HSK_CONFIG.activeDatasetLevels.map(async (lv) => {
+                if (isHttpOrigin) {
+                  try {
+                    const localUrl = HSK_CONFIG.staticDataLocal(lv);
+                    const rLocal = await fetch(forceRefresh ? `${localUrl}?t=${Date.now()}` : localUrl, { cache: 'no-store' });
+                    if (rLocal.ok) {
+                      const localData = await rLocal.json();
+                      if (localData && typeof localData === 'object') return [String(lv), localData];
+                    }
+                  } catch (_) {}
+                }
                 const data = await fetchJsonWithFallback(
                   HSK_CONFIG.staticDataPrimary(lv),
                   HSK_CONFIG.staticDataFallback(lv),
@@ -31112,7 +31126,7 @@
           curTitle = topicTitle || `Bài ${num}`;
 
           if (titleEl) {
-            titleEl.innerHTML = `<span class="zh-main">HSK ${lv}</span><span class="vi-sub">${curTitle}</span>`;
+            titleEl.innerHTML = `<span class="zh-main">HSK ${lv}</span><span class="vi-sub">${escapeHtml(curTitle)}</span>`;
           }
 
           bodyEl.innerHTML = '';
@@ -34130,11 +34144,16 @@
 
         function getClient() {
           if (client) return client;
+          if (window.__moyunSbClient) {
+            client = window.__moyunSbClient;
+            return client;
+          }
           if (!window.supabase || typeof window.supabase.createClient !== 'function') {
             return null;
           }
           try {
-            client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            window.__moyunSbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            client = window.__moyunSbClient;
             return client;
           } catch (_) {
             client = null;
@@ -36697,13 +36716,27 @@
             try {
               const peerId = `moyun-duel-${duel.roomCode.toLowerCase()}`;
               peer = new window.Peer(peerId);
+              let hostReconnectTries = 0;
               peer.on('open', () => {
+                hostReconnectTries = 0;
                 if (duel.phase === 'lobby' && !duel.opp) {
                   setRoomStatus('Phòng đã mở (WebRTC + Tab cục bộ). Gửi mã phòng cho đối thủ để bắt đầu!', 'ok');
                 }
               });
               peer.on('connection', (incomingConn) => {
                 attachPeerConn(incomingConn);
+              });
+              peer.on('disconnected', () => {
+                if (!peer || peer.destroyed || hostReconnectTries >= 3) return;
+                hostReconnectTries += 1;
+                if (duel.phase === 'lobby') {
+                  setRoomStatus(`Mất tín hiệu máy chủ PeerJS, đang kết nối lại (${hostReconnectTries}/3)…`);
+                }
+                setTimeout(() => {
+                  try {
+                    if (peer && !peer.destroyed && peer.disconnected) peer.reconnect();
+                  } catch (_) {}
+                }, 1500);
               });
               peer.on('error', () => {
                 if (duel.phase === 'lobby' && !duel.opp) {
@@ -36757,11 +36790,25 @@
           if (typeof window.Peer === 'function') {
             try {
               peer = new window.Peer();
+              let guestReconnectTries = 0;
               peer.on('open', () => {
+                guestReconnectTries = 0;
                 if (transport === 'bc') return; // Already connected instantly via BroadcastChannel
                 const targetId = `moyun-duel-${code.toLowerCase()}`;
                 const c = peer.connect(targetId, { reliable: true });
                 attachPeerConn(c);
+              });
+              peer.on('disconnected', () => {
+                if (!peer || peer.destroyed || guestReconnectTries >= 3) return;
+                guestReconnectTries += 1;
+                if (duel.phase === 'lobby' && !duel.opp) {
+                  setSetupFeedback(`Mất kết nối PeerJS, đang thử kết nối lại (${guestReconnectTries}/3)…`);
+                }
+                setTimeout(() => {
+                  try {
+                    if (peer && !peer.destroyed && peer.disconnected) peer.reconnect();
+                  } catch (_) {}
+                }, 1500);
               });
               peer.on('error', () => {
                 if (!transport) {
@@ -41825,42 +41872,44 @@ function handleWordCompleted(item, opts = {}) {
         return null;
       }
 
+      let sessionHeartbeatTimer = null;
+
+      function stopSessionHeartbeat() {
+        if (sessionHeartbeatTimer) {
+          clearInterval(sessionHeartbeatTimer);
+          sessionHeartbeatTimer = null;
+        }
+      }
+
+      function startSessionHeartbeat() {
+        if (sessionHeartbeatTimer || !session) return;
+        sessionHeartbeatTimer = setInterval(() => {
+          if (!session) {
+            stopSessionHeartbeat();
+            return;
+          }
+          if (document.visibilityState === 'visible') {
+            syncSessionStatusLive(false);
+          }
+        }, 15000);
+      }
+
       function saveSession(s) {
         session = s;
         try {
           if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
           else localStorage.removeItem(SESSION_KEY);
         } catch (_) {}
+        if (s) startSessionHeartbeat();
+        else stopSessionHeartbeat();
       }
 
-      const DEV_SECRET_HASH = '879da12ee0a7cafc0abe08985a42d4877a2699a7fac26c8425d1725731674aa5';
-      const DEV_OWNER_KEY = 'moyun_dev_owner_v1';
       const ADMIN_QUOTA_KEY = 'moyun_admin_code_quota_v1';
       const ADMIN_MAX_CODES_24H = 3;
 
-      function getLocalDevOwner() {
-        try { return String(localStorage.getItem(DEV_OWNER_KEY) || '').trim().toLowerCase(); } catch (_) { return ''; }
-      }
-
-      function setLocalDevOwner(uname) {
-        try {
-          if (uname) localStorage.setItem(DEV_OWNER_KEY, String(uname).trim().toLowerCase());
-          else localStorage.removeItem(DEV_OWNER_KEY);
-        } catch (_) {}
-      }
-
-      function isLocalDevOwner(uname) {
-        const o = getLocalDevOwner();
-        return Boolean(o && uname && o === String(uname).trim().toLowerCase());
-      }
-
       function normalizeRole(rawRole, uname, cloudProgress) {
         const r = String(rawRole || 'free').toLowerCase();
-        const cloudIsDev = Boolean(cloudProgress && cloudProgress.isDevOwner === true && (r === 'admin' || r === 'dev'));
-        if (r === 'dev' || cloudIsDev || isLocalDevOwner(uname)) {
-          if (uname && (r === 'dev' || cloudIsDev)) setLocalDevOwner(uname);
-          return 'dev';
-        }
+        if (r === 'dev') return 'dev';
         if (r === 'admin') return 'admin';
         if (r === 'pro' || Boolean(cloudProgress && cloudProgress.userProfile && cloudProgress.userProfile.isTestAccount === true)) return 'pro';
         return 'free';
@@ -42464,61 +42513,10 @@ function handleWordCompleted(item, opts = {}) {
           return;
         }
         const inp = document.getElementById('acc-dev-code-input');
-        const btn = document.getElementById('btn-acc-dev-redeem');
-        const raw = String(inp ? inp.value : '').trim().toUpperCase();
-        if (!raw) {
-          setFeedback('Hãy nhập mã bí mật Developer.', true);
-          return;
-        }
-        if (btn) btn.disabled = true;
-        setFeedback('Đang xác thực mã bí mật…');
-        try {
-          const digest = await sha256Hex(raw);
-          if (digest !== DEV_SECRET_HASH) {
-            setFeedback('Mã bí mật Developer không chính xác.', true);
-            return;
-          }
-          const localOwner = getLocalDevOwner();
-          if (localOwner && localOwner !== session.username) {
-            setFeedback('Mã bí mật này đã được sử dụng (chỉ dùng 1 lần duy nhất).', true);
-            return;
-          }
-          const sb = window.__moyunBridge ? window.__moyunBridge.getSupabaseClient() : null;
-          if (sb) {
-            try {
-              const { data: existingDevs } = await sb.from('leaderboard').select('id,display_name').eq('role', 'dev').limit(1);
-              if (Array.isArray(existingDevs) && existingDevs.length > 0) {
-                const selfId = window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile
-                  ? window.__moyunBridge.state.userProfile.id : '';
-                if (existingDevs[0].id !== selfId) {
-                  setFeedback('Mã bí mật Developer đã được tài khoản khác kích hoạt (chỉ dùng 1 lần).', true);
-                  return;
-                }
-              }
-            } catch (_) {}
-          }
-          setLocalDevOwner(session.username);
-          saveSession({ ...session, role: 'dev' });
-          if (inp) inp.value = '';
-          const devForm = document.getElementById('acc-dev-redeem-form');
-          if (devForm) devForm.classList.add('hidden');
-          try {
-            await callRpc('moyun_admin_set_role', {
-              p_admin_username: session.username,
-              p_admin_token: session.token,
-              p_target_username: session.username,
-              p_new_role: 'dev',
-            });
-          } catch (_) {}
-          try { await saveCloudNow(true); } catch (_) {}
-          renderAccountUi();
-          if (window.__moyunBridge && window.__moyunBridge.refreshProfileAndLeaderboard) {
-            window.__moyunBridge.refreshProfileAndLeaderboard();
-          }
-          setFeedback('Đã mở khóa quyền DEV thành công! Huy hiệu DEV tím đã kích hoạt.');
-        } finally {
-          if (btn) btn.disabled = false;
-        }
+        if (inp) inp.value = '';
+        const devForm = document.getElementById('acc-dev-redeem-form');
+        if (devForm) devForm.classList.add('hidden');
+        setFeedback('Quyền DEV chỉ được cấp trực tiếp từ máy chủ Supabase (không xác thực mã bí mật phía trình duyệt).', true);
       }
 
       function toggleChangePwForm(show) {
@@ -42856,11 +42854,7 @@ function handleWordCompleted(item, opts = {}) {
       window.addEventListener('focus', () => {
         syncSessionStatusLive(false);
       });
-      setInterval(() => {
-        if (document.visibilityState === 'visible' && session) {
-          syncSessionStatusLive(false);
-        }
-      }, 15000);
+      if (session) startSessionHeartbeat();
 
       bindUi();
       restoreSessionFromCloud();
@@ -48160,7 +48154,7 @@ function handleWordCompleted(item, opts = {}) {
           || (accSess && accSess.username && String(row.id || '').toLowerCase() === ('acc_' + accSess.username).toLowerCase())
           || (brSelf && brSelf.name && nameStr === brSelf.name);
         const popNameCls = (isOwnPop && window.__moyunNameColorCls) ? ` class="${window.__moyunNameColorCls}"` : '';
-        if (nameEl) nameEl.innerHTML = `${roleBadge}<span${popNameCls}>${nameStr.replace(/</g, '&lt;')}</span>`;
+        if (nameEl) nameEl.innerHTML = `${roleBadge}<span${popNameCls}>${window.escHtml(nameStr)}</span>`;
         if (window.MoyunTitles && window.MoyunTitles.renderPopout) window.MoyunTitles.renderPopout(meta, sc, rowRole);
         if (window.__moyunRenderRankForPopout) window.__moyunRenderRankForPopout(sc, iconWrap, badgeEl);
         if (scEl) scEl.textContent = `${sc.toLocaleString('vi-VN')} SC`;
@@ -56909,15 +56903,16 @@ function handleWordCompleted(item, opts = {}) {
             return;
           }
           if (shopTestMode === 'namecolor') {
+            const safeRawName = window.escHtml(rawName);
             box.innerHTML = `
               <div class="shop-test-pad-head">
-                <span>🌈 Xem trước Màu Tên: ${shopTestNameColor.name}</span>
+                <span>🌈 Xem trước Màu Tên: ${window.escHtml(shopTestNameColor.name)}</span>
                 <button type="button" id="btn-shop-test-close" class="btn btn-secondary shop-act-btn">Đóng</button>
               </div>
               <div class="shop-live-showcase">
                 <div class="shop-live-name-dual">
-                  <div class="shop-live-name-chip is-light" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${rawName}</span></div>
-                  <div class="shop-live-name-chip is-dark" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${rawName}</span></div>
+                  <div class="shop-live-name-chip is-light" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${safeRawName}</span></div>
+                  <div class="shop-live-name-chip is-dark" data-name-fx="${shopTestNameColor.id}"><span class="${shopTestNameColor.cls}">${safeRawName}</span></div>
                 </div>
                 <div style="font-size:0.78rem;color:var(--ink-muted);">Hiển thị trên cả nền giấy sáng (BXH / Header) & khung nền tối (Hồ sơ 3D)</div>
               </div>
@@ -57530,9 +57525,7 @@ function handleWordCompleted(item, opts = {}) {
         const cached = syllableUrlCache.get(cacheKey);
         if (cached) return [cached];
         const urls = [];
-        // 1. Local ./audio/pinyin/{py}.mp3 (offline pack if present)
-        entry.keys.forEach((k) => urls.push(`./audio/pinyin/${k}.mp3`));
-        // 2. Open-data Pinyin+Tone MP3 (hugolpz/audio-cmn 64k syllabs via jsDelivr)
+        // Open-data Pinyin+Tone MP3 (hugolpz/audio-cmn 64k syllabs via jsDelivr)
         entry.keys.forEach((k) => {
           if (/[1-4]$/.test(k)) {
             urls.push(`https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/syllabs/cmn-${k}.mp3`);

@@ -1,0 +1,17 @@
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Temporary & backup files
+*.bak
+*.tmp
+*.log
+
+# IDE & Node
+.vscode/
+.idea/
+node_modules/
