@@ -21520,12 +21520,16 @@
       #btn-open-guide {
         order: 2;
       }
-      .hero-settings-wrap {
+      .hero-rest-wrap {
         order: 3;
+        z-index: 325 !important;
+      }
+      .hero-settings-wrap {
+        order: 4;
         z-index: 320 !important;
       }
       .hero-profile-stack {
-        order: 4;
+        order: 5;
         flex: 1 0 100% !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -21549,10 +21553,21 @@
         max-height: calc(100dvh - 80px);
         overflow-y: auto;
       }
+      .rest-timer-popover {
+        position: fixed !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        top: calc(max(12px, env(safe-area-inset-top)) + 56px) !important;
+        width: min(312px, calc(100vw - 24px)) !important;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        z-index: 995 !important;
+      }
     }
   
     /* ============================================================
-       V174: PC HEADER ALIGNMENT ([?][⚙] SNUG BESIDE PROFILE) & FULL-WIDTH 5-MODE BAR
+       V174: PC HEADER ALIGNMENT ([?][🕒][⚙] SNUG BESIDE PROFILE) & FULL-WIDTH 5-MODE BAR
     ============================================================ */
     @media (min-width: 769px) {
       .mode-switch {
@@ -21560,7 +21575,7 @@
       }
       .hero-top-right {
         display: grid !important;
-        grid-template-columns: auto auto auto;
+        grid-template-columns: auto auto auto auto;
         align-items: center !important;
         justify-content: end;
         gap: 6px 8px !important;
@@ -21572,13 +21587,17 @@
         grid-row: 1;
         grid-column: 1;
       }
-      .hero-top-right > .hero-settings-wrap {
+      .hero-top-right > .hero-rest-wrap {
         grid-row: 1;
         grid-column: 2;
       }
-      .hero-profile-stack > .profile-card-box {
+      .hero-top-right > .hero-settings-wrap {
         grid-row: 1;
         grid-column: 3;
+      }
+      .hero-profile-stack > .profile-card-box {
+        grid-row: 1;
+        grid-column: 4;
       }
       .hero-profile-stack > .hero-profile-subrow {
         grid-row: 2;
@@ -21593,6 +21612,264 @@
         padding: 6px 11px;
         font-size: 0.82rem;
       }
+    }
+
+    /* ============================================================
+       REST REMINDER (休息提醒 · HẸN GIỜ NGHỈ — 100% FREE)
+    ============================================================ */
+    .hero-rest-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rest-timer-btn {
+      position: relative;
+    }
+
+    .rest-timer-btn.is-active {
+      border-color: rgba(181, 56, 42, 0.52);
+      color: #9e2d22;
+      background: rgba(255, 250, 244, 0.98);
+    }
+
+    .rest-timer-badge {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #b5382a;
+      color: #fffaf4;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(181, 56, 42, 0.28);
+    }
+
+    .rest-timer-badge.hidden {
+      display: none !important;
+    }
+
+    .rest-timer-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 90;
+      width: 268px;
+      padding: 12px 13px 13px;
+      border-radius: 13px;
+      background: rgba(255, 254, 248, 0.99);
+      border: 1.3px solid rgba(45, 38, 30, 0.24);
+      box-shadow: 0 14px 32px rgba(24, 19, 13, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      animation: fadeRise 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .rest-timer-popover.hidden {
+      display: none !important;
+    }
+
+    .rest-pop-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(45, 38, 30, 0.12);
+    }
+
+    .rest-pop-head .zh-main {
+      font-size: 0.95rem;
+      color: #1a1714;
+    }
+
+    .rest-pop-head .vi-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .rest-pop-label {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .rest-pop-seg {
+      display: grid;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: rgba(45, 38, 30, 0.06);
+      border: 1px solid rgba(45, 38, 30, 0.1);
+    }
+
+    .rest-pop-seg.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .rest-pop-seg.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rest-seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 7px;
+      padding: 6px 4px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .rest-seg-btn.active {
+      background: #1a1714;
+      color: #faf5e8;
+      border-color: #1a1714;
+      box-shadow: 0 2px 6px rgba(26, 23, 20, 0.14);
+    }
+
+    .rest-seg-btn .zh-only-txt {
+      display: none;
+    }
+
+    body.lang-zh-only .rest-seg-btn .zh-only-txt {
+      display: inline;
+    }
+
+    body.lang-zh-only .rest-seg-btn .bi-only-txt {
+      display: none;
+    }
+
+    .rest-pop-status {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      background: rgba(45, 38, 30, 0.045);
+      border-radius: 8px;
+      padding: 6px 9px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rest-pop-status.is-running {
+      color: #9e2d22;
+      background: rgba(181, 56, 42, 0.09);
+      font-weight: 600;
+    }
+
+    .rest-apply-btn {
+      width: 100%;
+      justify-content: center;
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Fullscreen Rest Alert Overlay */
+    .rest-alert-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 15, 11, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .rest-alert-overlay.hidden {
+      display: none !important;
+    }
+
+    body.ultra-ldm-mode .rest-alert-overlay {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(18, 15, 11, 0.76) !important;
+    }
+
+    .rest-alert-card {
+      width: min(440px, calc(100vw - 28px));
+      padding: 24px 22px 22px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fcf9f0 0%, #f5eedb 100%);
+      border: 1.6px solid rgba(181, 56, 42, 0.34);
+      box-shadow: 0 22px 54px rgba(15, 11, 7, 0.36), inset 0 0 0 4px rgba(255, 253, 246, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      color: var(--ink-deep);
+    }
+
+    .rest-alert-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(181, 56, 42, 0.11);
+      border: 1.4px solid rgba(181, 56, 42, 0.3);
+      color: #b5382a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rest-alert-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #9e2d22;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .rest-alert-zh {
+      margin: 0;
+      font-family: var(--font-hanzi);
+      font-size: 1.28rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #1a1714;
+    }
+
+    .rest-alert-vi {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    .rest-alert-close-btn {
+      margin-top: 6px;
+      min-width: 210px;
+      min-height: 42px;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rest-alert-close-btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
     }
   </style>
 </head>
@@ -22071,6 +22348,50 @@
                   <circle cx="12" cy="17.5" r="0.85" fill="currentColor" stroke="none"></circle>
                 </svg>
               </button>
+
+              <div class="hero-rest-wrap">
+                <button type="button" id="btn-open-rest-timer" class="hero-icon-btn rest-timer-btn magnetic-btn" title="休息提醒 · Hẹn giờ nghỉ" aria-label="Hẹn giờ nghỉ" aria-expanded="false" aria-controls="rest-timer-popover">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.5"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                  <span id="rest-timer-badge" class="rest-timer-badge hidden" aria-hidden="true"></span>
+                </button>
+                <div id="rest-timer-popover" class="rest-timer-popover hidden" role="dialog" aria-label="休息提醒 · Hẹn giờ nghỉ">
+                  <div class="rest-pop-head">
+                    <span class="zh-main">休息提醒</span>
+                    <span class="vi-sub">Hẹn giờ nghỉ</span>
+                  </div>
+
+                  <div class="rest-pop-label">
+                    <span class="zh-main">提醒间隔</span>
+                    <span class="vi-sub">Thời gian nhắc nghỉ</span>
+                  </div>
+                  <div id="rest-interval-seg" class="rest-pop-seg cols-4" role="group" aria-label="Chọn thời gian nhắc nghỉ">
+                    <button type="button" class="rest-seg-btn active" data-rest-min="0" aria-pressed="true"><span class="bi-only-txt">Tắt</span><span class="zh-only-txt">关</span></button>
+                    <button type="button" class="rest-seg-btn" data-rest-min="15" aria-pressed="false"><span class="bi-only-txt">15p</span><span class="zh-only-txt">15分</span></button>
+                    <button type="button" class="rest-seg-btn" data-rest-min="25" aria-pressed="false"><span class="bi-only-txt">25p</span><span class="zh-only-txt">25分</span></button>
+                    <button type="button" class="rest-seg-btn" data-rest-min="35" aria-pressed="false"><span class="bi-only-txt">35p</span><span class="zh-only-txt">35分</span></button>
+                  </div>
+
+                  <div class="rest-pop-label">
+                    <span class="zh-main">强制休息</span>
+                    <span class="vi-sub">Thời gian bắt buộc nghỉ</span>
+                  </div>
+                  <div id="rest-lock-seg" class="rest-pop-seg cols-3" role="group" aria-label="Chọn thời gian bắt buộc nghỉ">
+                    <button type="button" class="rest-seg-btn active" data-rest-lock="10" aria-pressed="true">10s</button>
+                    <button type="button" class="rest-seg-btn" data-rest-lock="30" aria-pressed="false">30s</button>
+                    <button type="button" class="rest-seg-btn" data-rest-lock="60" aria-pressed="false">60s</button>
+                  </div>
+
+                  <div id="rest-timer-status" class="rest-pop-status" aria-live="polite">Đang tắt</div>
+
+                  <button type="button" id="btn-rest-apply" class="btn btn-primary rest-apply-btn">
+                    <span class="zh-main">应用</span>
+                    <span class="vi-sub">Áp dụng</span>
+                  </button>
+                </div>
+              </div>
 
               <div class="hero-settings-wrap">
                 <button type="button" id="btn-open-bg-settings" class="hero-icon-btn magnetic-btn" title="设置 · Cài đặt chất lượng nền" aria-label="Cài đặt chất lượng nền" aria-expanded="false" aria-controls="bg-fx-popover">
@@ -59208,6 +59529,414 @@ function handleWordCompleted(item, opts = {}) {
         document.addEventListener('DOMContentLoaded', injectDevCoinsEditor);
       } else {
         injectDevCoinsEditor();
+      }
+    })();
+  </script>
+  <!-- REST REMINDER FULLSCREEN ALERT (休息提醒 · IM LẶNG HOÀN TOÀN) -->
+  <div id="rest-alert-overlay" class="rest-alert-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="rest-alert-title" aria-hidden="true">
+    <div id="rest-alert-card" class="rest-alert-card">
+      <div class="rest-alert-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+      </div>
+      <h2 id="rest-alert-title" class="rest-alert-title">
+        <span class="zh-main">休息提醒</span>
+        <span class="vi-sub">Đến giờ nghỉ ngơi</span>
+      </h2>
+      <p id="rest-alert-zh" class="rest-alert-zh">你已经坐了 25 分钟了😡 赶紧站起来走动走动！！！</p>
+      <p id="rest-alert-vi" class="rest-alert-vi vi-sub">Bạn đã ngồi 25 phút rồi đấy😡 đứng dậy đi lại mau!!!</p>
+      <button type="button" id="btn-rest-alert-close" class="btn btn-primary rest-alert-close-btn" disabled>Đã nghỉ xong (10s)</button>
+    </div>
+  </div>
+
+  <script id="moyun-rest-timer-module">
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'moyun_rest_timer_v1';
+      const VALID_INTERVALS = [0, 15, 25, 35];
+      const VALID_LOCKS = [10, 30, 60];
+
+      const btnOpen = document.getElementById('btn-open-rest-timer');
+      const badgeEl = document.getElementById('rest-timer-badge');
+      const popover = document.getElementById('rest-timer-popover');
+      const intervalSeg = document.getElementById('rest-interval-seg');
+      const lockSeg = document.getElementById('rest-lock-seg');
+      const statusEl = document.getElementById('rest-timer-status');
+      const btnApply = document.getElementById('btn-rest-apply');
+      const alertOverlay = document.getElementById('rest-alert-overlay');
+      const alertZh = document.getElementById('rest-alert-zh');
+      const alertVi = document.getElementById('rest-alert-vi');
+      const btnAlertClose = document.getElementById('btn-rest-alert-close');
+      if (!btnOpen || !popover || !alertOverlay || !btnAlertClose) return;
+
+      let activeIntervalMin = 0;
+      let activeLockSec = 10;
+      let draftIntervalMin = 0;
+      let draftLockSec = 10;
+
+      let targetEndMs = 0;
+      let tickTimer = null;
+      let lockTimer = null;
+      let lockRemaining = 0;
+      let pendingAlert = false;
+      let alertOpen = false;
+
+      function isZhOnly() {
+        return document.body.classList.contains('lang-zh-only');
+      }
+
+      function formatMmSs(totalSec) {
+        const s = Math.max(0, Math.ceil(totalSec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function isBusyInMatchOrGame() {
+        const duelBar = document.getElementById('duel-live-bar');
+        if (duelBar && !duelBar.classList.contains('hidden')) return true;
+        if (document.body.classList.contains('in-fg-playing')) return true;
+        const fgScreen = document.getElementById('screen-falling-game');
+        if (fgScreen && !fgScreen.classList.contains('hidden')) return true;
+        return false;
+      }
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && VALID_INTERVALS.includes(Number(parsed.intervalMin))) {
+            activeIntervalMin = Number(parsed.intervalMin);
+          }
+          if (parsed && VALID_LOCKS.includes(Number(parsed.lockSec))) {
+            activeLockSec = Number(parsed.lockSec);
+          }
+        } catch (_) {}
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            intervalMin: activeIntervalMin,
+            lockSec: activeLockSec,
+          }));
+        } catch (_) {}
+      }
+
+      function clearTickTimer() {
+        if (tickTimer) {
+          clearInterval(tickTimer);
+          tickTimer = null;
+        }
+      }
+
+      function clearLockTimer() {
+        if (lockTimer) {
+          clearInterval(lockTimer);
+          lockTimer = null;
+        }
+      }
+
+      function renderDraftButtons() {
+        if (intervalSeg) {
+          intervalSeg.querySelectorAll('[data-rest-min]').forEach((b) => {
+            const on = Number(b.dataset.restMin) === draftIntervalMin;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        }
+        if (lockSeg) {
+          lockSeg.querySelectorAll('[data-rest-lock]').forEach((b) => {
+            const on = Number(b.dataset.restLock) === draftLockSec;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        }
+      }
+
+      function renderStatusAndBadge() {
+        const zh = isZhOnly();
+        if (activeIntervalMin <= 0) {
+          btnOpen.classList.remove('is-active');
+          if (badgeEl) {
+            badgeEl.textContent = '';
+            badgeEl.classList.add('hidden');
+          }
+          if (statusEl) {
+            statusEl.classList.remove('is-running');
+            statusEl.textContent = zh ? '已关闭' : 'Đang tắt';
+          }
+          return;
+        }
+
+        btnOpen.classList.add('is-active');
+        if (pendingAlert) {
+          if (badgeEl) {
+            badgeEl.textContent = '⏳';
+            badgeEl.classList.remove('hidden');
+          }
+          if (statusEl) {
+            statusEl.classList.add('is-running');
+            statusEl.textContent = zh ? '等待本局结束后提醒休息…' : 'Đang chờ hết trận để nhắc nghỉ…';
+          }
+          return;
+        }
+
+        if (alertOpen) {
+          if (badgeEl) {
+            badgeEl.textContent = '00:00';
+            badgeEl.classList.remove('hidden');
+          }
+          if (statusEl) {
+            statusEl.classList.add('is-running');
+            statusEl.textContent = zh ? '正在休息中…' : 'Đang trong thời gian nghỉ…';
+          }
+          return;
+        }
+
+        const remSec = Math.max(0, Math.ceil((targetEndMs - Date.now()) / 1000));
+        const mmss = formatMmSs(remSec);
+        if (badgeEl) {
+          badgeEl.textContent = mmss;
+          badgeEl.classList.remove('hidden');
+        }
+        if (statusEl) {
+          statusEl.classList.add('is-running');
+          statusEl.textContent = zh
+            ? `倒计时：${mmss}（${activeIntervalMin}分钟）`
+            : `Đang đếm: ${mmss} (chu kỳ ${activeIntervalMin}p)`;
+        }
+      }
+
+      function renderAlertCloseBtn() {
+        const zh = isZhOnly();
+        if (lockRemaining > 0) {
+          btnAlertClose.disabled = true;
+          btnAlertClose.textContent = zh
+            ? `休息好了 (${lockRemaining}s)`
+            : `Đã nghỉ xong (${lockRemaining}s)`;
+        } else {
+          btnAlertClose.disabled = false;
+          btnAlertClose.textContent = zh ? '休息好了' : 'Đã nghỉ xong';
+        }
+      }
+
+      function closePopover() {
+        popover.classList.add('hidden');
+        btnOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      function openPopover() {
+        // Close settings popover if open
+        const bgPop = document.getElementById('bg-fx-popover');
+        const bgBtn = document.getElementById('btn-open-bg-settings');
+        if (bgPop && !bgPop.classList.contains('hidden')) {
+          bgPop.classList.add('hidden');
+          if (bgBtn) bgBtn.setAttribute('aria-expanded', 'false');
+        }
+        draftIntervalMin = activeIntervalMin;
+        draftLockSec = activeLockSec;
+        renderDraftButtons();
+        renderStatusAndBadge();
+        popover.classList.remove('hidden');
+        btnOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function openRestAlert() {
+        if (alertOpen) return;
+        pendingAlert = false;
+        alertOpen = true;
+        closePopover();
+
+        const mins = activeIntervalMin || 15;
+        if (alertZh) {
+          alertZh.textContent = `你已经坐了 ${mins} 分钟了😡 赶紧站起来走动走动！！！`;
+        }
+        if (alertVi) {
+          alertVi.textContent = `Bạn đã ngồi ${mins} phút rồi đấy😡 đứng dậy đi lại mau!!!`;
+        }
+
+        lockRemaining = activeLockSec;
+        renderAlertCloseBtn();
+        alertOverlay.classList.remove('hidden');
+        alertOverlay.setAttribute('aria-hidden', 'false');
+        renderStatusAndBadge();
+
+        clearLockTimer();
+        lockTimer = setInterval(() => {
+          lockRemaining = Math.max(0, lockRemaining - 1);
+          renderAlertCloseBtn();
+          if (lockRemaining <= 0) {
+            clearLockTimer();
+          }
+        }, 1000);
+      }
+
+      function closeRestAlertAndRestart() {
+        if (lockRemaining > 0) return;
+        clearLockTimer();
+        alertOpen = false;
+        alertOverlay.classList.add('hidden');
+        alertOverlay.setAttribute('aria-hidden', 'true');
+        if (activeIntervalMin > 0) {
+          startCycle();
+        } else {
+          renderStatusAndBadge();
+        }
+      }
+
+      function startCycle() {
+        clearTickTimer();
+        pendingAlert = false;
+        if (activeIntervalMin <= 0) {
+          targetEndMs = 0;
+          renderStatusAndBadge();
+          return;
+        }
+        targetEndMs = Date.now() + activeIntervalMin * 60 * 1000;
+        renderStatusAndBadge();
+        tickTimer = setInterval(() => {
+          if (activeIntervalMin <= 0) {
+            clearTickTimer();
+            renderStatusAndBadge();
+            return;
+          }
+          if (alertOpen) return;
+          if (pendingAlert) {
+            if (!isBusyInMatchOrGame()) {
+              clearTickTimer();
+              openRestAlert();
+            } else {
+              renderStatusAndBadge();
+            }
+            return;
+          }
+          if (Date.now() >= targetEndMs) {
+            if (isBusyInMatchOrGame()) {
+              pendingAlert = true;
+              renderStatusAndBadge();
+            } else {
+              clearTickTimer();
+              openRestAlert();
+            }
+            return;
+          }
+          renderStatusAndBadge();
+        }, 1000);
+      }
+
+      btnOpen.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (popover.classList.contains('hidden')) openPopover();
+        else closePopover();
+      });
+
+      if (intervalSeg) {
+        intervalSeg.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-rest-min]');
+          if (!b) return;
+          const val = Number(b.dataset.restMin);
+          if (VALID_INTERVALS.includes(val)) {
+            draftIntervalMin = val;
+            renderDraftButtons();
+          }
+        });
+      }
+
+      if (lockSeg) {
+        lockSeg.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-rest-lock]');
+          if (!b) return;
+          const val = Number(b.dataset.restLock);
+          if (VALID_LOCKS.includes(val)) {
+            draftLockSec = val;
+            renderDraftButtons();
+          }
+        });
+      }
+
+      if (btnApply) {
+        btnApply.addEventListener('click', () => {
+          activeIntervalMin = draftIntervalMin;
+          activeLockSec = draftLockSec;
+          saveConfig();
+          closePopover();
+          if (!alertOpen) {
+            startCycle();
+          } else {
+            renderStatusAndBadge();
+          }
+        });
+      }
+
+      btnAlertClose.addEventListener('click', closeRestAlertAndRestart);
+
+      // Block clicking outside overlay while mandatory rest lock is active
+      alertOverlay.addEventListener('click', (e) => {
+        if (e.target === alertOverlay) {
+          e.stopPropagation();
+        }
+      });
+
+      // Click outside closes popover
+      document.addEventListener('click', (e) => {
+        if (popover.classList.contains('hidden')) return;
+        if (!popover.contains(e.target) && !btnOpen.contains(e.target)) {
+          closePopover();
+        }
+      });
+
+      // Capture-phase Escape guard: block Esc while mandatory rest alert is locked
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (alertOpen) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (lockRemaining <= 0) {
+            closeRestAlertAndRestart();
+          }
+          return;
+        }
+        if (!popover.classList.contains('hidden')) {
+          closePopover();
+        }
+      }, true);
+
+      const btnBgSettings = document.getElementById('btn-open-bg-settings');
+      if (btnBgSettings) {
+        btnBgSettings.addEventListener('click', () => {
+          if (!popover.classList.contains('hidden')) closePopover();
+        });
+      }
+
+      // Sync bilingual labels when UI language toggles
+      const uiLangBar = document.getElementById('ui-lang-bar');
+      if (uiLangBar) {
+        uiLangBar.addEventListener('click', () => {
+          setTimeout(() => {
+            renderStatusAndBadge();
+            if (alertOpen) renderAlertCloseBtn();
+          }, 0);
+        });
+      }
+
+      window.addEventListener('beforeunload', () => {
+        clearTickTimer();
+        clearLockTimer();
+      });
+
+      loadConfig();
+      draftIntervalMin = activeIntervalMin;
+      draftLockSec = activeLockSec;
+      renderDraftButtons();
+      if (activeIntervalMin > 0) {
+        startCycle();
+      } else {
+        renderStatusAndBadge();
       }
     })();
   </script>
