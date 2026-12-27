@@ -43438,6 +43438,24 @@ function handleWordCompleted(item, opts = {}) {
         }, 2200);
       }
 
+      function resolveCloudSc(res) {
+        if (!res) return null;
+        const rawSnap =
+          res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
+            ? Number(res.progress_json.userProfile.socialCredits)
+            : NaN;
+        const rawCol = res.social_credits != null ? Number(res.social_credits) : NaN;
+        const hasSnap = !Number.isNaN(rawSnap);
+        const hasCol = !Number.isNaN(rawCol);
+        if (hasSnap) {
+          const snapVal = Math.max(0, Math.floor(rawSnap));
+          if (snapVal === 0 && hasCol && rawCol > 0) return Math.max(0, Math.floor(rawCol));
+          return snapVal;
+        }
+        if (hasCol) return Math.max(0, Math.floor(rawCol));
+        return null;
+      }
+
       async function restoreSessionFromCloud() {
         session = loadSession();
         renderAccountUi();
@@ -43464,12 +43482,7 @@ function handleWordCompleted(item, opts = {}) {
           if (res.progress_json && window.__moyunBridge) {
             window.__moyunBridge.applyCloudSnapshot(res.progress_json);
           }
-          const cloudSc =
-            res.social_credits != null && !Number.isNaN(Number(res.social_credits))
-              ? Math.max(0, Math.floor(Number(res.social_credits)))
-              : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
-              ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
-              : null;
+          const cloudSc = resolveCloudSc(res);
           if (cloudSc !== null && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
             window.__moyunBridge.setSocialCreditsSilent(cloudSc);
           }
@@ -43531,12 +43544,7 @@ function handleWordCompleted(item, opts = {}) {
           window.__moyunBridge.replaceWithCloudSnapshot(cloudSnap, res.display_name || res.username);
         }
         if (authMode === 'login') {
-          const loginCloudSc =
-            res.social_credits != null && !Number.isNaN(Number(res.social_credits))
-              ? Math.max(0, Math.floor(Number(res.social_credits)))
-              : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
-              ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
-              : null;
+          const loginCloudSc = resolveCloudSc(res);
           if (loginCloudSc !== null && window.__moyunBridge && window.__moyunBridge.setSocialCreditsSilent) {
             window.__moyunBridge.setSocialCreditsSilent(loginCloudSc);
           }
@@ -44015,12 +44023,7 @@ function handleWordCompleted(item, opts = {}) {
             if (lockChanged && window.__moyunBridge && window.__moyunBridge.setLocalLastNameChange) {
               window.__moyunBridge.setLocalLastNameChange(nextLock);
             }
-            const cloudSc =
-              res.social_credits != null && !Number.isNaN(Number(res.social_credits))
-                ? Math.max(0, Math.floor(Number(res.social_credits)))
-                : res.progress_json && res.progress_json.userProfile && res.progress_json.userProfile.socialCredits != null
-                ? Math.max(0, Math.floor(Number(res.progress_json.userProfile.socialCredits)))
-                : null;
+            const cloudSc = resolveCloudSc(res);
             const localSc =
               window.__moyunBridge && window.__moyunBridge.state && window.__moyunBridge.state.userProfile
                 ? Math.max(0, Math.floor(Number(window.__moyunBridge.state.userProfile.socialCredits) || 0))
