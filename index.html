@@ -22026,7 +22026,7 @@
       top: calc(100% + 8px);
       right: 0;
       z-index: 90;
-      width: 268px;
+      width: 288px;
       padding: 12px 13px 13px;
       border-radius: 13px;
       background: rgba(255, 254, 248, 0.99);
@@ -22080,6 +22080,10 @@
       border: 1px solid rgba(45, 38, 30, 0.1);
     }
 
+    .rest-pop-seg.cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
     .rest-pop-seg.cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -22093,12 +22097,12 @@
       background: transparent;
       color: var(--ink-muted);
       border-radius: 7px;
-      padding: 6px 4px;
+      padding: 6px 3px;
       font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
     }
 
     .rest-seg-btn.active {
@@ -22106,6 +22110,15 @@
       color: #faf5e8;
       border-color: #1a1714;
       box-shadow: 0 2px 6px rgba(26, 23, 20, 0.14);
+    }
+
+    .rest-seg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .rest-seg-btn.active:disabled {
+      opacity: 0.82;
     }
 
     .rest-seg-btn .zh-only-txt {
@@ -22234,6 +22247,25 @@
     .rest-alert-close-btn:disabled {
       opacity: 0.58;
       cursor: not-allowed;
+    }
+
+    .rest-alert-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .rest-alert-change-btn {
+      min-width: 210px;
+      min-height: 36px;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .rest-alert-change-btn.hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -22731,21 +22763,23 @@
                     <span class="zh-main">提醒间隔</span>
                     <span class="vi-sub">Thời gian nhắc nghỉ</span>
                   </div>
-                  <div id="rest-interval-seg" class="rest-pop-seg cols-4" role="group" aria-label="Chọn thời gian nhắc nghỉ">
+                  <div id="rest-interval-seg" class="rest-pop-seg cols-5" role="group" aria-label="Chọn thời gian nhắc nghỉ">
                     <button type="button" class="rest-seg-btn active" data-rest-min="0" aria-pressed="true"><span class="bi-only-txt">Tắt</span><span class="zh-only-txt">关</span></button>
                     <button type="button" class="rest-seg-btn" data-rest-min="15" aria-pressed="false"><span class="bi-only-txt">15p</span><span class="zh-only-txt">15分</span></button>
                     <button type="button" class="rest-seg-btn" data-rest-min="25" aria-pressed="false"><span class="bi-only-txt">25p</span><span class="zh-only-txt">25分</span></button>
                     <button type="button" class="rest-seg-btn" data-rest-min="35" aria-pressed="false"><span class="bi-only-txt">35p</span><span class="zh-only-txt">35分</span></button>
+                    <button type="button" class="rest-seg-btn" data-rest-min="45" aria-pressed="false"><span class="bi-only-txt">45p</span><span class="zh-only-txt">45分</span></button>
                   </div>
 
                   <div class="rest-pop-label">
                     <span class="zh-main">强制休息</span>
                     <span class="vi-sub">Thời gian bắt buộc nghỉ</span>
                   </div>
-                  <div id="rest-lock-seg" class="rest-pop-seg cols-3" role="group" aria-label="Chọn thời gian bắt buộc nghỉ">
-                    <button type="button" class="rest-seg-btn active" data-rest-lock="10" aria-pressed="true">10s</button>
-                    <button type="button" class="rest-seg-btn" data-rest-lock="30" aria-pressed="false">30s</button>
+                  <div id="rest-lock-seg" class="rest-pop-seg cols-4" role="group" aria-label="Chọn thời gian bắt buộc nghỉ">
+                    <button type="button" class="rest-seg-btn active" data-rest-lock="30" aria-pressed="true">30s</button>
                     <button type="button" class="rest-seg-btn" data-rest-lock="60" aria-pressed="false">60s</button>
+                    <button type="button" class="rest-seg-btn" data-rest-lock="120" aria-pressed="false">120s</button>
+                    <button type="button" class="rest-seg-btn" data-rest-lock="360" aria-pressed="false">360s</button>
                   </div>
 
                   <div id="rest-timer-status" class="rest-pop-status" aria-live="polite">Đang tắt</div>
@@ -61280,7 +61314,10 @@ function handleWordCompleted(item, opts = {}) {
       </h2>
       <p id="rest-alert-zh" class="rest-alert-zh">你已经坐了 25 分钟了😡 赶紧站起来走动走动！！！</p>
       <p id="rest-alert-vi" class="rest-alert-vi vi-sub">Bạn đã ngồi 25 phút rồi đấy😡 đứng dậy đi lại mau!!!</p>
-      <button type="button" id="btn-rest-alert-close" class="btn btn-primary rest-alert-close-btn" disabled>Đã nghỉ xong (10s)</button>
+      <div class="rest-alert-actions">
+        <button type="button" id="btn-rest-alert-close" class="btn btn-primary rest-alert-close-btn" disabled>Đã nghỉ xong (30s)</button>
+        <button type="button" id="btn-rest-alert-change" class="btn btn-secondary rest-alert-change-btn hidden">Đổi mốc nghỉ / Tắt</button>
+      </div>
     </div>
   </div>
 
@@ -61289,8 +61326,8 @@ function handleWordCompleted(item, opts = {}) {
       'use strict';
 
       const STORAGE_KEY = 'moyun_rest_timer_v1';
-      const VALID_INTERVALS = [0, 15, 25, 35];
-      const VALID_LOCKS = [10, 30, 60];
+      const VALID_INTERVALS = [0, 15, 25, 35, 45];
+      const VALID_LOCKS = [30, 60, 120, 360];
 
       const btnOpen = document.getElementById('btn-open-rest-timer');
       const badgeEl = document.getElementById('rest-timer-badge');
@@ -61303,12 +61340,14 @@ function handleWordCompleted(item, opts = {}) {
       const alertZh = document.getElementById('rest-alert-zh');
       const alertVi = document.getElementById('rest-alert-vi');
       const btnAlertClose = document.getElementById('btn-rest-alert-close');
+      const btnAlertChange = document.getElementById('btn-rest-alert-change');
       if (!btnOpen || !popover || !alertOverlay || !btnAlertClose) return;
 
       let activeIntervalMin = 0;
-      let activeLockSec = 10;
+      let activeLockSec = 30;
       let draftIntervalMin = 0;
-      let draftLockSec = 10;
+      let draftLockSec = 30;
+      let savedCycleEndMs = 0;
 
       let targetEndMs = 0;
       let tickTimer = null;
@@ -61316,6 +61355,8 @@ function handleWordCompleted(item, opts = {}) {
       let lockRemaining = 0;
       let pendingAlert = false;
       let alertOpen = false;
+      let cycleLocked = false;
+      let awaitingChange = false;
 
       function isZhOnly() {
         return document.body.classList.contains('lang-zh-only');
@@ -61326,6 +61367,10 @@ function handleWordCompleted(item, opts = {}) {
         const m = Math.floor(s / 60);
         const rem = s % 60;
         return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function formatLockCountdown(sec) {
+        return sec >= 60 ? formatMmSs(sec) : `${sec}s`;
       }
 
       function isBusyInMatchOrGame() {
@@ -61348,6 +61393,9 @@ function handleWordCompleted(item, opts = {}) {
           if (parsed && VALID_LOCKS.includes(Number(parsed.lockSec))) {
             activeLockSec = Number(parsed.lockSec);
           }
+          if (parsed && Number(parsed.cycleEndMs) > 0) {
+            savedCycleEndMs = Number(parsed.cycleEndMs);
+          }
         } catch (_) {}
       }
 
@@ -61356,6 +61404,7 @@ function handleWordCompleted(item, opts = {}) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             intervalMin: activeIntervalMin,
             lockSec: activeLockSec,
+            cycleEndMs: cycleLocked && targetEndMs > 0 ? targetEndMs : 0,
           }));
         } catch (_) {}
       }
@@ -61375,11 +61424,13 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function renderDraftButtons() {
+        const zh = isZhOnly();
         if (intervalSeg) {
           intervalSeg.querySelectorAll('[data-rest-min]').forEach((b) => {
             const on = Number(b.dataset.restMin) === draftIntervalMin;
             b.classList.toggle('active', on);
             b.setAttribute('aria-pressed', String(on));
+            b.disabled = cycleLocked;
           });
         }
         if (lockSeg) {
@@ -61387,7 +61438,16 @@ function handleWordCompleted(item, opts = {}) {
             const on = Number(b.dataset.restLock) === draftLockSec;
             b.classList.toggle('active', on);
             b.setAttribute('aria-pressed', String(on));
+            b.disabled = cycleLocked;
           });
+        }
+        if (btnApply) {
+          btnApply.disabled = cycleLocked;
+          if (cycleLocked) {
+            btnApply.textContent = zh ? '🔒 等待本周期结束' : '🔒 Đợi hết chu kỳ để đổi';
+          } else {
+            btnApply.innerHTML = '<span class="zh-main">应用</span><span class="vi-sub">Áp dụng</span>';
+          }
         }
       }
 
@@ -61407,6 +61467,20 @@ function handleWordCompleted(item, opts = {}) {
         }
 
         btnOpen.classList.add('is-active');
+        if (awaitingChange) {
+          if (badgeEl) {
+            badgeEl.textContent = '✓';
+            badgeEl.classList.remove('hidden');
+          }
+          if (statusEl) {
+            statusEl.classList.remove('is-running');
+            statusEl.textContent = zh
+              ? '本周期已结束 · 可修改或关闭继续'
+              : 'Hết chu kỳ · Đổi mốc mới hoặc đóng để tiếp tục';
+          }
+          return;
+        }
+
         if (pendingAlert) {
           if (badgeEl) {
             badgeEl.textContent = '⏳';
@@ -61440,31 +61514,46 @@ function handleWordCompleted(item, opts = {}) {
         if (statusEl) {
           statusEl.classList.add('is-running');
           statusEl.textContent = zh
-            ? `倒计时：${mmss}（${activeIntervalMin}分钟）`
-            : `Đang đếm: ${mmss} (chu kỳ ${activeIntervalMin}p)`;
+            ? `倒计时：${mmss}（${activeIntervalMin}分 · 休${activeLockSec}s）`
+            : `Đang đếm: ${mmss} (${activeIntervalMin}p · nghỉ ${activeLockSec}s)`;
         }
       }
 
       function renderAlertCloseBtn() {
         const zh = isZhOnly();
         if (lockRemaining > 0) {
+          const cd = formatLockCountdown(lockRemaining);
           btnAlertClose.disabled = true;
           btnAlertClose.textContent = zh
-            ? `休息好了 (${lockRemaining}s)`
-            : `Đã nghỉ xong (${lockRemaining}s)`;
+            ? `休息好了 (${cd})`
+            : `Đã nghỉ xong (${cd})`;
+          if (btnAlertChange) btnAlertChange.classList.add('hidden');
         } else {
           btnAlertClose.disabled = false;
-          btnAlertClose.textContent = zh ? '休息好了' : 'Đã nghỉ xong';
+          btnAlertClose.textContent = zh ? '休息好了 · 继续下一周期' : 'Đã nghỉ xong · Tiếp tục';
+          if (btnAlertChange) {
+            btnAlertChange.textContent = zh ? '修改周期 / 关闭' : 'Đổi mốc nghỉ / Tắt';
+            btnAlertChange.classList.remove('hidden');
+          }
         }
       }
 
       function closePopover() {
         popover.classList.add('hidden');
         btnOpen.setAttribute('aria-expanded', 'false');
+        // If user finished a cycle and dismissed the popover without applying changes, continue the cycle
+        if (awaitingChange) {
+          awaitingChange = false;
+          if (activeIntervalMin > 0) {
+            cycleLocked = true;
+            startCycle();
+          } else {
+            renderStatusAndBadge();
+          }
+        }
       }
 
       function openPopover() {
-        // Close settings popover if open
         const bgPop = document.getElementById('bg-fx-popover');
         const bgBtn = document.getElementById('btn-open-bg-settings');
         if (bgPop && !bgPop.classList.contains('hidden')) {
@@ -61483,6 +61572,7 @@ function handleWordCompleted(item, opts = {}) {
         if (alertOpen) return;
         pendingAlert = false;
         alertOpen = true;
+        cycleLocked = true;
         closePopover();
 
         const mins = activeIntervalMin || 15;
@@ -61513,24 +61603,50 @@ function handleWordCompleted(item, opts = {}) {
         if (lockRemaining > 0) return;
         clearLockTimer();
         alertOpen = false;
+        awaitingChange = false;
         alertOverlay.classList.add('hidden');
         alertOverlay.setAttribute('aria-hidden', 'true');
         if (activeIntervalMin > 0) {
+          cycleLocked = true;
           startCycle();
         } else {
+          cycleLocked = false;
+          saveConfig();
           renderStatusAndBadge();
         }
       }
 
-      function startCycle() {
+      function openChangeFromAlert(e) {
+        if (e) e.stopPropagation();
+        if (lockRemaining > 0) return;
+        clearLockTimer();
+        clearTickTimer();
+        alertOpen = false;
+        cycleLocked = false;
+        awaitingChange = true;
+        targetEndMs = 0;
+        alertOverlay.classList.add('hidden');
+        alertOverlay.setAttribute('aria-hidden', 'true');
+        saveConfig();
+        openPopover();
+      }
+
+      function startCycle(resumeEndMs = 0) {
         clearTickTimer();
         pendingAlert = false;
         if (activeIntervalMin <= 0) {
           targetEndMs = 0;
+          cycleLocked = false;
+          saveConfig();
+          renderDraftButtons();
           renderStatusAndBadge();
           return;
         }
-        targetEndMs = Date.now() + activeIntervalMin * 60 * 1000;
+        targetEndMs = resumeEndMs > Date.now()
+          ? resumeEndMs
+          : Date.now() + activeIntervalMin * 60 * 1000;
+        saveConfig();
+        renderDraftButtons();
         renderStatusAndBadge();
         tickTimer = setInterval(() => {
           if (activeIntervalMin <= 0) {
@@ -61570,6 +61686,7 @@ function handleWordCompleted(item, opts = {}) {
 
       if (intervalSeg) {
         intervalSeg.addEventListener('click', (e) => {
+          if (cycleLocked) return;
           const b = e.target.closest('[data-rest-min]');
           if (!b) return;
           const val = Number(b.dataset.restMin);
@@ -61582,6 +61699,7 @@ function handleWordCompleted(item, opts = {}) {
 
       if (lockSeg) {
         lockSeg.addEventListener('click', (e) => {
+          if (cycleLocked) return;
           const b = e.target.closest('[data-rest-lock]');
           if (!b) return;
           const val = Number(b.dataset.restLock);
@@ -61594,19 +61712,25 @@ function handleWordCompleted(item, opts = {}) {
 
       if (btnApply) {
         btnApply.addEventListener('click', () => {
+          if (cycleLocked) return;
+          awaitingChange = false;
           activeIntervalMin = draftIntervalMin;
           activeLockSec = draftLockSec;
-          saveConfig();
+          cycleLocked = activeIntervalMin > 0;
           closePopover();
           if (!alertOpen) {
             startCycle();
           } else {
+            saveConfig();
             renderStatusAndBadge();
           }
         });
       }
 
       btnAlertClose.addEventListener('click', closeRestAlertAndRestart);
+      if (btnAlertChange) {
+        btnAlertChange.addEventListener('click', openChangeFromAlert);
+      }
 
       // Block clicking outside overlay while mandatory rest lock is active
       alertOverlay.addEventListener('click', (e) => {
@@ -61651,6 +61775,7 @@ function handleWordCompleted(item, opts = {}) {
       if (uiLangBar) {
         uiLangBar.addEventListener('click', () => {
           setTimeout(() => {
+            renderDraftButtons();
             renderStatusAndBadge();
             if (alertOpen) renderAlertCloseBtn();
           }, 0);
@@ -61665,10 +61790,18 @@ function handleWordCompleted(item, opts = {}) {
       loadConfig();
       draftIntervalMin = activeIntervalMin;
       draftLockSec = activeLockSec;
-      renderDraftButtons();
       if (activeIntervalMin > 0) {
-        startCycle();
+        // shortcut: relies on device clock for cross-reload cycleEndMs persistence
+        if (savedCycleEndMs > Date.now()) {
+          cycleLocked = true;
+          startCycle(savedCycleEndMs);
+        } else {
+          // Previous cycle already ended while tab was closed -> continue ticking unlocked until user applies a change
+          cycleLocked = false;
+          startCycle();
+        }
       } else {
+        renderDraftButtons();
         renderStatusAndBadge();
       }
     })();
