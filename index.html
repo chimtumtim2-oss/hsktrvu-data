@@ -6549,6 +6549,19 @@
       box-shadow: 0 2px 8px rgba(53, 88, 118, 0.24);
     }
 
+    .practice-mode-btn.is-locked,
+    .input-mode-btn.is-locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .practice-mode-btn.is-locked::after,
+    .input-mode-btn.is-locked::after {
+      content: '🔒';
+      font-size: 0.72rem;
+      margin-left: 2px;
+    }
+
     /* Item 8: Shared SoundCloud / YouTube Music Library & Persistent Media Dock */
     .music-lib-toggle-row {
       display: flex;
@@ -23394,24 +23407,6 @@
                   <button type="button" id="btn-rm-tab-3" class="roadmap-hsk-tab" data-rm-level="3" role="tab" aria-selected="false">HSK 3</button>
                 </div>
 
-                <!-- Write vs Type Practice Mode Switch -->
-                <div class="practice-mode-switch" role="group" aria-label="Chọn hình thức luyện tập">
-                  <button type="button" class="practice-mode-btn active" data-pm-btn="write" aria-pressed="true">
-                    <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 20h9"></path>
-                      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
-                    </svg>
-                    <span>手写 Viết tay</span>
-                  </button>
-                  <button type="button" class="practice-mode-btn" data-pm-btn="typing" aria-pressed="false">
-                    <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
-                      <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"></path>
-                    </svg>
-                    <span>打字 Gõ phím</span>
-                  </button>
-                </div>
-
                 <div class="roadmap-hub-actions">
                   <button type="button" id="btn-roadmap-continue" class="btn btn-primary magnetic-btn">
                     <span class="bi-nowrap">
@@ -33239,16 +33234,38 @@
           }, 3400);
         }
 
+        function findWordStageIdx(word, lv = state.roadmapLevel) {
+          const { wordToStageIdx } = getTopicStructureForLevel(lv);
+          return wordToStageIdx.has(word) ? wordToStageIdx.get(word) : null;
+        }
+
+        function isCurrentDetailStageCleared() {
+          return state.roadmapStageIdx !== null && isStageCleared(state.roadmapLevel, state.roadmapStageIdx);
+        }
+
         function syncPracticeModeUI() {
-          const mode = state.rmPracticeMode === 'typing' ? 'typing' : 'write';
+          const unlocked = isCurrentDetailStageCleared();
+          const mode = unlocked && state.rmPracticeMode === 'typing' ? 'typing' : 'write';
           dom.practiceModeBtns.forEach((btn) => {
+            const isTypeBtn = btn.dataset.pmBtn === 'typing';
+            const locked = isTypeBtn && !unlocked;
             const active = btn.dataset.pmBtn === mode;
             btn.classList.toggle('active', active);
+            btn.classList.toggle('is-locked', locked);
             btn.setAttribute('aria-pressed', String(active));
+            btn.setAttribute('aria-disabled', String(locked));
+            btn.title = locked ? 'Hoàn thành viết hết ải này để mở khóa Gõ phím' : '';
           });
         }
 
         function setPracticeMode(nextMode, persist = true) {
+          if (nextMode === 'typing' && !isCurrentDetailStageCleared()) {
+            if (typeof showStarToast === 'function') {
+              showStarToast('Hoàn thành viết hết ải này để mở khóa Gõ phím!');
+            }
+            syncPracticeModeUI();
+            return;
+          }
           state.rmPracticeMode = nextMode === 'typing' ? 'typing' : 'write';
           if (persist) {
             try {
@@ -33273,7 +33290,7 @@
         }
 
         function createWordCardEl(item, options = {}) {
-          const { showSelect = true, stageBadgeText = '', onPracticeSingle = null } = options;
+          const { showSelect = true, stageBadgeText = '', onPracticeSingle = null, canType = false } = options;
           const count = getWordPracticeCount(item.word);
           const selected = showSelect && state.roadmapSelectedWords.has(item.word);
 
@@ -33382,7 +33399,7 @@
               pBtn.className = 'btn btn-secondary';
               pBtn.style.padding = '4px 10px';
               pBtn.style.fontSize = '0.78rem';
-              const isTyping = state.rmPracticeMode === 'typing';
+              const isTyping = canType && state.rmPracticeMode === 'typing';
               pBtn.appendChild(makeBilingualFragment(isTyping ? '打字' : '练写', isTyping ? 'Gõ phím' : 'Viết'));
               pBtn.addEventListener('click', (ev) => {
                 ev.stopPropagation();
@@ -33451,12 +33468,16 @@
             const stLabel = stageObj
               ? `Ải ${stageObj.localNum}/${stageObj.localTotal} · ${stageObj.topicName}`
               : `第 ${String(stageIdx + 1).padStart(2, '0')} 关`;
+            const stageCleared = stageIdx !== null && isStageCleared(state.roadmapLevel, stageIdx);
             frag.appendChild(
               createWordCardEl(item, {
                 showSelect: false,
                 stageBadgeText: stLabel,
+                canType: stageCleared,
                 onPracticeSingle: (wItem) => {
-                  launchPracticeFromRoadmap([wItem], `HSK ${state.roadmapLevel} · ${wItem.word}`, null);
+                  launchPracticeFromRoadmap([wItem], `HSK ${state.roadmapLevel} · ${wItem.word}`, null, {
+                    typingStageIdx: stageIdx,
+                  });
                 },
               })
             );
@@ -33711,8 +33732,8 @@
             b.setAttribute('aria-pressed', String(active));
           });
 
-          // Primary CTA: unlearned words or full review if 10/10 cleared (adapts to Write vs Typing mode)
-          const isTyping = state.rmPracticeMode === 'typing';
+          // Primary CTA: unlearned words or full review if cleared (Typing unlocks only after stage is cleared)
+          const isTyping = cleared && state.rmPracticeMode === 'typing';
           dom.btnRmPracticeUnlearnedLabel.innerHTML = '';
           if (unlearnedList.length > 0) {
             dom.btnRmPracticeUnlearnedLabel.appendChild(
@@ -33838,13 +33859,16 @@
             .slice(0, 10)
             .map((x) => x.item);
 
-          launchPracticeFromRoadmap(ranked, `HSK ${state.roadmapLevel} · 温故 Ôn tập (${ranked.length} từ)`, null);
+          launchPracticeFromRoadmap(ranked, `HSK ${state.roadmapLevel} · 温故 Ôn tập (${ranked.length} từ)`, null, {
+            isRoadmapReview: true,
+          });
         }
 
-        function launchPracticeFromRoadmap(wordItems, titleLabel, stageIdx) {
+        function launchPracticeFromRoadmap(wordItems, titleLabel, stageIdx, extraOpts = {}) {
           if (!wordItems || wordItems.length === 0) return;
-          if (state.roadmapLevel >= 2 && window.MoyunAccount && !window.MoyunAccount.isProOrAdmin()) {
-            window.MoyunAccount.openUpgradeModal(`Luyện tập từ vựng HSK ${state.roadmapLevel}`);
+          const lv = extraOpts.roadmapLevel || state.roadmapLevel;
+          if (lv >= 2 && window.MoyunAccount && !window.MoyunAccount.isProOrAdmin()) {
+            window.MoyunAccount.openUpgradeModal(`Luyện tập từ vựng HSK ${lv}`);
             return;
           }
           const queue = wordItems.map((item) => ({
@@ -33858,18 +33882,27 @@
             context: item.ex || '',
           }));
 
-          const wasCleared = stageIdx !== null ? isStageCleared(state.roadmapLevel, stageIdx) : false;
+          const isReview = Boolean(extraOpts.isRoadmapReview);
+          const checkStageIdx = extraOpts.typingStageIdx !== undefined ? extraOpts.typingStageIdx : stageIdx;
+          const stageCleared = !isReview && checkStageIdx !== null && checkStageIdx !== undefined
+            ? isStageCleared(lv, checkStageIdx)
+            : false;
+          const canLaunchTyping = isReview ? queue.length > 20 : stageCleared;
+          const useTyping = canLaunchTyping && state.rmPracticeMode === 'typing' && typeof TypingEngine !== 'undefined';
+
           const opts = {
             fromEl: dom.screenSetup,
             title: titleLabel,
-            sealChar: state.rmPracticeMode === 'typing' ? '键' : '修',
+            sealChar: useTyping ? '键' : '修',
             sourceMode: 'roadmap',
-            roadmapLevel: state.roadmapLevel,
+            roadmapLevel: lv,
             roadmapStageIdx: stageIdx,
-            wasStageClearedBefore: wasCleared,
+            typingStageIdx: checkStageIdx,
+            isRoadmapReview: isReview,
+            wasStageClearedBefore: stageIdx !== null && stageIdx !== undefined ? isStageCleared(lv, stageIdx) : false,
           };
 
-          if (state.rmPracticeMode === 'typing' && typeof TypingEngine !== 'undefined') {
+          if (useTyping) {
             TypingEngine.start(queue, opts);
           } else {
             startWritingWithQueue(queue, opts);
@@ -34068,6 +34101,7 @@
           renderStageDetail,
           openStageDetail,
           isStageCleared,
+          findWordStageIdx,
           setPracticeMode,
           launchPracticeFromRoadmap,
           getStagesForLevel,
@@ -40142,13 +40176,35 @@
           } catch (_) {}
         }
 
+        function getTypingLockReason() {
+          const src = state.practiceSource;
+          if (!src) return '';
+          const srcMode = src.sourceMode || '';
+          if (srcMode === 'starred' || src.isRoadmapReview) {
+            const len = Array.isArray(state.practiceQueue) ? state.practiceQueue.length : 0;
+            if (len <= 20) {
+              return `Chế độ Ôn tập cần trên 20 từ để mở khóa Gõ phím (hiện có ${len} từ).`;
+            }
+            return '';
+          }
+          if (srcMode === 'roadmap') {
+            const lv = src.roadmapLevel || state.roadmapLevel || 1;
+            const sIdx = src.typingStageIdx !== undefined && src.typingStageIdx !== null ? src.typingStageIdx : src.roadmapStageIdx;
+            if (sIdx === null || sIdx === undefined || !RoadmapEngine.isStageCleared(lv, sIdx)) {
+              return 'Hoàn thành viết hết ải này để mở khóa Gõ phím!';
+            }
+          }
+          return '';
+        }
+
         function isTypingActive() {
-          return mode === 'type' && !DuelEngine.isPlaying();
+          return mode === 'type' && !DuelEngine.isPlaying() && !getTypingLockReason();
         }
 
         function applyUI(animate = false) {
           const isDuel = DuelEngine.isPlaying();
-          const typing = !isDuel && mode === 'type';
+          const lockReason = isDuel ? '' : getTypingLockReason();
+          const typing = !isDuel && !lockReason && mode === 'type';
           const srcMode = state.practiceSource ? state.practiceSource.sourceMode : '';
           const isSinglePass = isDuel || srcMode === 'starred';
 
@@ -40161,7 +40217,10 @@
           }
           if (dom.btnInputType) {
             dom.btnInputType.classList.toggle('active', typing);
+            dom.btnInputType.classList.toggle('is-locked', Boolean(lockReason));
             dom.btnInputType.setAttribute('aria-pressed', String(typing));
+            dom.btnInputType.setAttribute('aria-disabled', String(Boolean(lockReason)));
+            dom.btnInputType.title = lockReason || '';
           }
           if (dom.practiceStageShell) {
             dom.practiceStageShell.classList.toggle('input-mode-type', typing);
@@ -40189,6 +40248,14 @@
 
         function setMode(nextMode, animate = true) {
           const clean = nextMode === 'type' ? 'type' : 'write';
+          if (clean === 'type') {
+            const lockReason = getTypingLockReason();
+            if (lockReason) {
+              if (typeof showStarToast === 'function') showStarToast(lockReason);
+              applyUI(false);
+              return;
+            }
+          }
           if (clean === mode && !animate) {
             applyUI(false);
             return;
@@ -41093,6 +41160,8 @@ function handleWordCompleted(item, opts = {}) {
           sourceMode: opts.sourceMode || (state.mode === 'article' ? 'article' : 'lyrics'),
           roadmapLevel: opts.roadmapLevel || state.roadmapLevel || 1,
           roadmapStageIdx: opts.roadmapStageIdx !== undefined ? opts.roadmapStageIdx : null,
+          typingStageIdx: opts.typingStageIdx !== undefined ? opts.typingStageIdx : (opts.roadmapStageIdx !== undefined ? opts.roadmapStageIdx : null),
+          isRoadmapReview: Boolean(opts.isRoadmapReview),
           wasStageClearedBefore: Boolean(opts.wasStageClearedBefore),
         };
         state.stage3CompletedWords = [];
@@ -42307,10 +42376,13 @@ function handleWordCompleted(item, opts = {}) {
             const entry = getWordEntryForPopover(w);
             closeWordPopover();
             if (entry) {
+              const lv = entry.level || state.roadmapLevel;
+              const sIdx = RoadmapEngine.findWordStageIdx ? RoadmapEngine.findWordStageIdx(entry.word, lv) : null;
               RoadmapEngine.launchPracticeFromRoadmap(
                 [entry],
-                `HSK ${entry.level || state.roadmapLevel} · ${entry.word}`,
-                null
+                `HSK ${lv} · ${entry.word}`,
+                null,
+                { roadmapLevel: lv, typingStageIdx: sIdx }
               );
             }
             return;
