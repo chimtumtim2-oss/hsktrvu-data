@@ -13385,6 +13385,9 @@
       flex-shrink: 0;
       user-select: none;
       touch-action: pan-y;
+      contain: layout style paint;
+      isolation: isolate;
+      transform: translateZ(0);
     }
 
     .guide-stage-frame[data-theme="article"] {
@@ -14094,17 +14097,18 @@
       text-transform: uppercase;
     }
 
-    /* 1. BXH: Click BXH btn -> List appears -> Click #1 name -> 3D Frame Popout opens */
+    /* 1. BXH: Click BXH btn -> List appears -> Click #1 name -> 3D Frame Popout opens (100% GPU compositor) */
     .gs-lb-trigger {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       border-color: #b8861e;
       background: linear-gradient(135deg, #fff8e3, #f6e7bd);
       color: #6b470c;
-      will-change: transform, opacity, filter;
-      animation: gsLbTrigger 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation: gsLbTrigger 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-list {
@@ -14114,8 +14118,9 @@
       flex-direction: column;
       gap: 5px;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      animation: gsLbList 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation: gsLbList 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-row {
@@ -14135,7 +14140,8 @@
     .gs-lb-row.top1 {
       border-color: rgba(184, 134, 30, 0.6);
       background: linear-gradient(90deg, rgba(255, 248, 224, 0.96), rgba(255, 254, 250, 0.98));
-      animation: gsLbRowTap 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
+      animation: gsLbRowTap 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lb-sc {
@@ -14159,38 +14165,39 @@
       flex-direction: column;
       gap: 4px;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      transform: translate(-50%, -44%) scale(0.86);
-      animation: gsLbPopout 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      transform: translate3d(-50%, -44%, 0) scale3d(0.88, 0.88, 1);
+      animation: gsLbPopout 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsLbTrigger {
-      0%, 10% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
-      14% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(0.91); }
-      20%, 95% { opacity: 0; filter: blur(3px); transform: translate(-50%, -50%) scale(0.84); }
-      100% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+      0%, 10% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
+      14% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(0.92, 0.92, 1); }
+      21%, 91% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(0.84, 0.84, 1); }
+      100% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
     }
 
     @keyframes gsLbList {
-      0%, 16% { opacity: 0; filter: blur(3px); transform: translateY(12px); }
-      24%, 50% { opacity: 1; filter: blur(0); transform: translateY(0); }
-      58%, 93% { opacity: 0.25; filter: blur(1.5px); transform: scale(0.96); }
-      100% { opacity: 0; filter: blur(3px); transform: translateY(12px); }
+      0%, 16% { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.96, 1.03, 1); }
+      25%, 50% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      58%, 88% { opacity: 0.22; transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 1); }
+      96%, 100% { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.96, 1.03, 1); }
     }
 
     @keyframes gsLbRowTap {
-      0%, 38% { transform: scale(1); box-shadow: none; }
-      44% { transform: scale(0.96); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.34); }
-      50%, 100% { transform: scale(1); box-shadow: none; }
+      0%, 38% { transform: scale3d(1, 1, 1); }
+      44% { transform: scale3d(0.95, 0.95, 1); }
+      50%, 100% { transform: scale3d(1, 1, 1); }
     }
 
     @keyframes gsLbPopout {
-      0%, 48% { opacity: 0; filter: blur(4px); transform: translate(-50%, -40%) scale(0.84); }
-      56%, 88% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
-      95%, 100% { opacity: 0; filter: blur(3px); transform: translate(-50%, -56%) scale(0.9); }
+      0%, 48% { opacity: 0; transform: translate3d(-50%, -36%, 0) scale3d(0.84, 0.92, 1); }
+      57%, 85% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
+      94%, 100% { opacity: 0; transform: translate3d(-50%, -58%, 0) scale3d(0.92, 0.92, 1); }
     }
 
-    /* 2. Khẩu ngữ: Topic pill tap -> Textbook vs Real Spoken reveal + audio pulse */
+    /* 2. Khẩu ngữ: Topic pill tap -> Textbook vs Real Spoken reveal */
     .gs-sp-bar {
       display: flex;
       gap: 6px;
@@ -14209,7 +14216,11 @@
     }
 
     .gs-sp-chip.hit {
-      animation: gsChipHit 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      background: #2b6e5f;
+      color: #f3fbf8;
+      border-color: #2b6e5f;
+      will-change: transform, opacity;
+      animation: gsPillPulse 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-split-2 {
@@ -14222,34 +14233,36 @@
     }
 
     .gs-sp-book {
-      will-change: transform, opacity, filter;
-      animation: gsRevealA 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation: gsRevealA 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-sp-real {
       border-color: rgba(43, 110, 95, 0.45);
       background: rgba(240, 251, 247, 0.97);
-      will-change: transform, opacity, filter;
-      animation: gsRevealB 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation: gsRevealB 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    @keyframes gsChipHit {
-      0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
-      16% { transform: scale(0.92); }
-      22%, 88% { background: #2b6e5f; color: #f3fbf8; border-color: #2b6e5f; transform: scale(1); }
-      100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
+    @keyframes gsPillPulse {
+      0%, 8% { opacity: 0.65; transform: scale3d(1, 1, 1); }
+      14% { opacity: 1; transform: scale3d(0.91, 0.91, 1); }
+      22%, 86% { opacity: 1; transform: scale3d(1, 1, 1); }
+      100% { opacity: 0.65; transform: scale3d(1, 1, 1); }
     }
 
     @keyframes gsRevealA {
-      0%, 16% { opacity: 0.15; filter: blur(3px); transform: translateY(8px); }
-      26%, 88% { opacity: 1; filter: blur(0); transform: translateY(0); }
-      100% { opacity: 0.15; filter: blur(3px); transform: translateY(8px); }
+      0%, 14% { opacity: 0.12; transform: translate3d(0, 10px, 0) scale3d(0.97, 1.02, 1); }
+      26%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      96%, 100% { opacity: 0.12; transform: translate3d(0, 10px, 0) scale3d(0.97, 1.02, 1); }
     }
 
     @keyframes gsRevealB {
-      0%, 34% { opacity: 0; filter: blur(3.5px); transform: translateX(16px); }
-      46%, 88% { opacity: 1; filter: blur(0); transform: translateX(0); }
-      100% { opacity: 0; filter: blur(3.5px); transform: translateX(16px); }
+      0%, 30% { opacity: 0; transform: translate3d(18px, 0, 0) scale3d(1.04, 0.97, 1); }
+      44%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      96%, 100% { opacity: 0; transform: translate3d(18px, 0, 0) scale3d(1.04, 0.97, 1); }
     }
 
     /* 3. Ngữ pháp: Tap HSK 2 filter -> Formula pops -> Example & note slide up */
@@ -14271,7 +14284,11 @@
     }
 
     .gs-gr-pill.hit {
-      animation: gsGrHit 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      background: #3f4e7a;
+      color: #f4f7ff;
+      border-color: #3f4e7a;
+      will-change: transform, opacity;
+      animation: gsPillPulse 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-gram-formula {
@@ -14286,26 +14303,19 @@
       font-size: 0.8rem;
       font-weight: 700;
       margin: 0 auto 6px;
-      will-change: transform, opacity, filter;
-      animation: gsRevealA 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsRevealA 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-gr-ex {
       width: 100%;
       max-width: 410px;
       margin: 0 auto;
-      will-change: transform, opacity, filter;
-      animation: gsRevealB 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsRevealB 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    @keyframes gsGrHit {
-      0%, 10% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); transform: scale(1); }
-      16% { transform: scale(0.92); }
-      22%, 88% { background: #3f4e7a; color: #f4f7ff; border-color: #3f4e7a; transform: scale(1); }
-      100% { background: rgba(255, 254, 249, 0.9); color: var(--ink-muted); }
-    }
-
-    /* 4. Luyện sâu: 10s timer drains -> Option clicked -> Correct green badge */
+    /* 4. Luyện sâu: 10s timer drains (scaleX GPU) -> Option clicked -> Correct green badge */
     .gs-lab-top {
       width: 100%;
       max-width: 360px;
@@ -14328,10 +14338,12 @@
     }
 
     .gs-lab-bar-fill {
+      width: 100%;
       height: 100%;
       background: linear-gradient(90deg, #6b4298, #b5382a);
-      will-change: width;
-      animation: gsLabTimer 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-origin: left center;
+      will-change: transform;
+      animation: gsLabTimer 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lab-pair {
@@ -14351,8 +14363,10 @@
     }
 
     .gs-lab-box.correct {
-      will-change: transform, filter;
-      animation: gsLabPick 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      border-color: #236e56;
+      background: rgba(235, 250, 243, 0.98);
+      will-change: transform;
+      animation: gsLabPick 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-lab-hz {
@@ -14375,29 +14389,30 @@
       color: #236e56;
       text-align: center;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsPopAfter 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsLabTimer {
-      0% { width: 100%; }
-      44%, 100% { width: 58%; }
+      0% { transform: scaleX(1); }
+      44%, 84% { transform: scaleX(0.56); }
+      96%, 100% { transform: scaleX(1); }
     }
 
     @keyframes gsLabPick {
-      0%, 32% { transform: scale(1); filter: blur(0); border-color: rgba(107, 66, 152, 0.28); background: rgba(255, 254, 250, 0.96); }
-      38% { transform: scale(0.92); filter: blur(1px); }
-      46%, 88% { transform: scale(1.04); filter: blur(0); border-color: #236e56; background: rgba(235, 250, 243, 0.98); box-shadow: 0 4px 12px rgba(35, 110, 86, 0.2); }
-      100% { transform: scale(1); filter: blur(0); border-color: rgba(107, 66, 152, 0.28); }
+      0%, 30% { transform: scale3d(1, 1, 1); }
+      37% { transform: scale3d(0.91, 0.91, 1); }
+      46%, 84% { transform: scale3d(1.06, 1.06, 1); }
+      96%, 100% { transform: scale3d(1, 1, 1); }
     }
 
     @keyframes gsPopAfter {
-      0%, 40% { opacity: 0; filter: blur(3px); transform: translateY(7px); }
-      52%, 88% { opacity: 1; filter: blur(0); transform: translateY(0); }
-      100% { opacity: 0; filter: blur(3px); transform: translateY(7px); }
+      0%, 38% { opacity: 0; transform: translate3d(0, 8px, 0) scale3d(0.96, 1.03, 1); }
+      50%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      95%, 100% { opacity: 0; transform: translate3d(0, 8px, 0) scale3d(0.96, 1.03, 1); }
     }
 
-    /* 5. Nhiệm vụ: Quest progress bar fills -> Checkmark pops -> Golden hour x1.5 SC glows */
+    /* 5. Nhiệm vụ: Quest progress bar fills (scaleX GPU) -> Golden hour x1.5 SC pops */
     .gs-stack {
       width: 100%;
       max-width: 420px;
@@ -14434,9 +14449,12 @@
     }
 
     .gs-quest-fill {
+      width: 100%;
       height: 100%;
       background: linear-gradient(90deg, #c98629, #236e56);
-      animation: gsQuestFill 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-origin: left center;
+      will-change: transform;
+      animation: gsQuestFill 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-quest-gold {
@@ -14449,17 +14467,17 @@
       font-weight: 700;
       text-align: center;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsPopAfter 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsQuestFill {
-      0%, 10% { width: 38%; }
-      42%, 88% { width: 100%; }
-      100% { width: 38%; }
+      0%, 10% { transform: scaleX(0.36); }
+      44%, 84% { transform: scaleX(1); }
+      96%, 100% { transform: scaleX(0.36); }
     }
 
-    /* 6. Linh vật: Start centered -> Tap [换] & swap -> Slide left with motion blur -> Chat bubble pops on right */
+    /* 6. Linh vật: Center -> Tap [换] & swap -> Glide left (kinetic stretch) -> Bubble emerges rightward */
     .gs-buddy-wrap {
       position: relative;
       width: 100%;
@@ -14476,9 +14494,10 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
-      will-change: transform, filter;
-      transform: translate(-50%, -50%);
-      animation: gsBuddySlideLeft 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(-50%, -50%, 0);
+      animation: gsBuddySlideLeft 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-avatar {
@@ -14496,15 +14515,15 @@
 
     .gs-buddy-cat {
       position: absolute;
-      will-change: transform, opacity, filter;
-      animation: gsBuddyCat 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsBuddyCat 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-mouse {
       position: absolute;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      animation: gsBuddyMouse 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsBuddyMouse 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-switch {
@@ -14513,10 +14532,11 @@
       font-size: 0.69rem;
       font-weight: 700;
       border: 1px solid rgba(156, 74, 95, 0.4);
-      background: #fff6f8;
-      color: #9c4a5f;
+      background: #9c4a5f;
+      color: #fff;
       white-space: nowrap;
-      animation: gsChipHitBuddy 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
+      animation: gsChipHitBuddy 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-buddy-bubble {
@@ -14533,32 +14553,33 @@
       color: var(--ink-body);
       box-shadow: 0 3px 10px rgba(45, 38, 30, 0.06);
       opacity: 0;
-      will-change: transform, opacity, filter;
-      transform: translate(-24px, -50%) scale(0.9);
-      animation: gsBuddyBubbleIn 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      transform: translate3d(-56px, -50%, 0) scale3d(0.9, 0.94, 1);
+      animation: gsBuddyBubbleIn 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsBuddySlideLeft {
-      0%, 30% { transform: translate(-50%, -50%); filter: blur(0); }
-      37% { transform: translate(calc(-50% - 62px), -50%); filter: blur(2.2px); }
-      44%, 86% { transform: translate(calc(-50% - 108px), -50%); filter: blur(0); }
-      93% { transform: translate(calc(-50% - 45px), -50%); filter: blur(1.8px); }
-      100% { transform: translate(-50%, -50%); filter: blur(0); }
+      0%, 28% { transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
+      36% { transform: translate3d(calc(-50% - 68px), -50%, 0) scale3d(1.07, 0.95, 1); }
+      44%, 84% { transform: translate3d(calc(-50% - 108px), -50%, 0) scale3d(1, 1, 1); }
+      92% { transform: translate3d(calc(-50% - 42px), -50%, 0) scale3d(1.05, 0.97, 1); }
+      100% { transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
     }
 
     @keyframes gsBuddyBubbleIn {
-      0%, 40% { opacity: 0; filter: blur(3.5px); transform: translate(-18px, -50%) scale(0.88); }
-      50%, 84% { opacity: 1; filter: blur(0); transform: translate(-44px, -50%) scale(1); }
-      92%, 100% { opacity: 0; filter: blur(3px); transform: translate(-18px, -50%) scale(0.88); }
+      0%, 38% { opacity: 0; transform: translate3d(-60px, -50%, 0) scale3d(0.88, 0.94, 1); }
+      50%, 82% { opacity: 1; transform: translate3d(-44px, -50%, 0) scale3d(1, 1, 1); }
+      91%, 100% { opacity: 0; transform: translate3d(-60px, -50%, 0) scale3d(0.88, 0.94, 1); }
     }
 
     @media (max-width: 480px) {
       @keyframes gsBuddySlideLeft {
-        0%, 30% { transform: translate(-50%, -50%); filter: blur(0); }
-        37% { transform: translate(calc(-50% - 50px), -50%); filter: blur(2px); }
-        44%, 86% { transform: translate(calc(-50% - 88px), -50%); filter: blur(0); }
-        93% { transform: translate(calc(-50% - 38px), -50%); filter: blur(1.5px); }
-        100% { transform: translate(-50%, -50%); filter: blur(0); }
+        0%, 28% { transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
+        36% { transform: translate3d(calc(-50% - 54px), -50%, 0) scale3d(1.06, 0.96, 1); }
+        44%, 84% { transform: translate3d(calc(-50% - 88px), -50%, 0) scale3d(1, 1, 1); }
+        92% { transform: translate3d(calc(-50% - 36px), -50%, 0) scale3d(1.04, 0.97, 1); }
+        100% { transform: translate3d(-50%, -50%, 0) scale3d(1, 1, 1); }
       }
       .gs-buddy-bubble {
         width: 178px;
@@ -14566,31 +14587,31 @@
         padding: 6px 8px;
       }
       @keyframes gsBuddyBubbleIn {
-        0%, 40% { opacity: 0; filter: blur(3px); transform: translate(-14px, -50%) scale(0.88); }
-        50%, 84% { opacity: 1; filter: blur(0); transform: translate(-32px, -50%) scale(1); }
-        92%, 100% { opacity: 0; filter: blur(2.5px); transform: translate(-14px, -50%) scale(0.88); }
+        0%, 38% { opacity: 0; transform: translate3d(-46px, -50%, 0) scale3d(0.88, 0.94, 1); }
+        50%, 82% { opacity: 1; transform: translate3d(-32px, -50%, 0) scale3d(1, 1, 1); }
+        91%, 100% { opacity: 0; transform: translate3d(-46px, -50%, 0) scale3d(0.88, 0.94, 1); }
       }
     }
 
     @keyframes gsBuddyCat {
-      0%, 22% { opacity: 1; filter: blur(0); transform: scale(1); }
-      28%, 94% { opacity: 0; filter: blur(2.5px); transform: scale(0.72) rotate(-10deg); }
-      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+      0%, 20% { opacity: 1; transform: scale3d(1, 1, 1) rotate(0deg); }
+      27%, 93% { opacity: 0; transform: scale3d(0.7, 0.7, 1) rotate(-12deg); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1) rotate(0deg); }
     }
 
     @keyframes gsBuddyMouse {
-      0%, 24% { opacity: 0; filter: blur(2.5px); transform: scale(0.72) rotate(10deg); }
-      32%, 94% { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
-      100% { opacity: 0; filter: blur(2.5px); transform: scale(0.72); }
+      0%, 22% { opacity: 0; transform: scale3d(0.7, 0.7, 1) rotate(12deg); }
+      30%, 93% { opacity: 1; transform: scale3d(1, 1, 1) rotate(0deg); }
+      100% { opacity: 0; transform: scale3d(0.7, 0.7, 1) rotate(12deg); }
     }
 
     @keyframes gsChipHitBuddy {
-      0%, 14% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
-      20% { transform: scale(0.88); background: #9c4a5f; color: #fff; }
-      28%, 100% { transform: scale(1); background: #fff6f8; color: #9c4a5f; }
+      0%, 13% { transform: scale3d(1, 1, 1); opacity: 0.85; }
+      19% { transform: scale3d(0.88, 0.88, 1); opacity: 1; }
+      26%, 100% { transform: scale3d(1, 1, 1); opacity: 0.85; }
     }
 
-    /* 7. Shop (PRO): Click item -> Live ink stroke draws on test pad -> Equipped badge */
+    /* 7. Shop (PRO): Click item -> Live ink stroke draws -> Equipped badge */
     .gs-shop-split {
       width: 100%;
       max-width: 430px;
@@ -14610,7 +14631,8 @@
       flex-direction: column;
       gap: 4px;
       font-size: 0.74rem;
-      animation: gsShopTap 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
+      animation: gsShopTap 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-shop-pad {
@@ -14633,7 +14655,7 @@
       stroke-linecap: round;
       stroke-dasharray: 120;
       stroke-dashoffset: 120;
-      animation: gsShopDraw 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: gsShopDraw 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-shop-eq {
@@ -14647,23 +14669,23 @@
       background: #236e56;
       color: #fff;
       opacity: 0;
-      will-change: transform, opacity, filter;
-      animation: gsPopAfter 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
+      animation: gsPopAfter 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsShopTap {
-      0%, 10% { transform: scale(1); }
-      16% { transform: scale(0.93); box-shadow: 0 0 0 3px rgba(184, 134, 30, 0.3); }
-      24%, 100% { transform: scale(1); box-shadow: none; }
+      0%, 10% { transform: scale3d(1, 1, 1); }
+      16% { transform: scale3d(0.93, 0.93, 1); }
+      24%, 100% { transform: scale3d(1, 1, 1); }
     }
 
     @keyframes gsShopDraw {
-      0%, 20% { stroke-dashoffset: 120; filter: blur(1px); }
-      48%, 88% { stroke-dashoffset: 0; filter: blur(0); }
-      100% { stroke-dashoffset: 120; }
+      0%, 18% { stroke-dashoffset: 120; opacity: 0.3; }
+      48%, 84% { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 120; opacity: 0.3; }
     }
 
-    /* 8. Streak (PRO): Heatmap lights up day 1->7 -> Today flashes -> Flame + Shield */
+    /* 8. Streak (PRO): Heatmap lights up day 1->7 smoothly via opacity + scale3d */
     .gs-streak-grid {
       display: grid;
       grid-template-columns: repeat(7, 28px);
@@ -14676,33 +14698,33 @@
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      background: rgba(181, 69, 36, 0.14);
-      border: 1px solid rgba(181, 69, 36, 0.25);
-      will-change: transform, filter;
+      background: #b54524;
+      opacity: 0.16;
+      will-change: transform, opacity;
     }
 
-    .gs-streak-cell.d1 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.00s infinite; }
-    .gs-streak-cell.d2 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s infinite; }
-    .gs-streak-cell.d3 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s infinite; }
-    .gs-streak-cell.d4 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s infinite; }
-    .gs-streak-cell.d5 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.56s infinite; }
-    .gs-streak-cell.d6 { animation: gsCellLit 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.70s infinite; }
-    .gs-streak-cell.d7 { animation: gsCellToday 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .gs-streak-cell.d1 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.00s infinite; }
+    .gs-streak-cell.d2 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.12s infinite; }
+    .gs-streak-cell.d3 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.24s infinite; }
+    .gs-streak-cell.d4 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.36s infinite; }
+    .gs-streak-cell.d5 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.48s infinite; }
+    .gs-streak-cell.d6 { animation: gsCellLit 4.0s cubic-bezier(0.22, 1, 0.36, 1) 0.60s infinite; }
+    .gs-streak-cell.d7 { animation: gsCellToday 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
     @keyframes gsCellLit {
-      0%, 8% { background: rgba(181, 69, 36, 0.14); transform: scale(0.92); filter: blur(1px); }
-      22%, 88% { background: rgba(181, 69, 36, 0.74); transform: scale(1); filter: blur(0); }
-      100% { background: rgba(181, 69, 36, 0.14); transform: scale(0.92); }
+      0%, 8% { opacity: 0.16; transform: scale3d(0.9, 0.9, 1); }
+      22%, 82% { opacity: 0.72; transform: scale3d(1, 1, 1); }
+      94%, 100% { opacity: 0.16; transform: scale3d(0.9, 0.9, 1); }
     }
 
     @keyframes gsCellToday {
-      0%, 38% { background: rgba(181, 69, 36, 0.14); transform: scale(1); filter: blur(0); }
-      48% { background: #b54524; transform: scale(1.18); filter: blur(0.8px); box-shadow: 0 0 12px rgba(181, 69, 36, 0.48); }
-      58%, 88% { background: #b54524; transform: scale(1); filter: blur(0); box-shadow: none; }
-      100% { background: rgba(181, 69, 36, 0.14); }
+      0%, 36% { opacity: 0.16; transform: scale3d(0.92, 0.92, 1); }
+      46% { opacity: 1; transform: scale3d(1.18, 1.18, 1); }
+      56%, 84% { opacity: 1; transform: scale3d(1, 1, 1); }
+      95%, 100% { opacity: 0.16; transform: scale3d(0.92, 0.92, 1); }
     }
 
-    /* 9. Tài khoản: New device logs in -> Cloud sync beam -> Old device kicked (invalid_session) */
+    /* 9. Tài khoản: New device activates smoothly -> Old device fades out */
     .gs-acc-row {
       display: flex;
       align-items: center;
@@ -14721,15 +14743,19 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: #243e4d;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
 
     .gs-acc-dev.old {
-      animation: gsDevKick 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      border-color: rgba(181, 56, 42, 0.55);
+      background: rgba(255, 244, 242, 0.96);
+      animation: gsDevKick 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-acc-dev.new {
-      animation: gsDevActive 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      border-color: #236e56;
+      background: rgba(238, 251, 245, 0.98);
+      animation: gsDevActive 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .gs-acc-cloud {
@@ -14743,20 +14769,18 @@
     }
 
     @keyframes gsDevKick {
-      0%, 30% { opacity: 1; filter: blur(0); transform: scale(1); border-color: rgba(35, 110, 86, 0.5); }
-      40% { filter: blur(2px); transform: translateX(-6px) scale(0.95); }
-      46%, 88% { opacity: 0.48; filter: blur(0.6px); transform: translateX(0) scale(0.95); border-color: rgba(181, 56, 42, 0.65); background: rgba(255, 240, 238, 0.95); }
-      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+      0%, 28% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      42%, 84% { opacity: 0.42; transform: translate3d(-4px, 0, 0) scale3d(0.94, 0.94, 1); }
+      96%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
 
     @keyframes gsDevActive {
-      0%, 30% { opacity: 0.5; filter: blur(1.5px); transform: scale(0.94); }
-      40% { filter: blur(2px); transform: scale(1.06); }
-      46%, 88% { opacity: 1; filter: blur(0); transform: scale(1.03); border-color: #236e56; background: rgba(238, 251, 245, 0.98); }
-      100% { opacity: 0.5; filter: blur(1.5px); transform: scale(0.94); }
+      0%, 28% { opacity: 0.48; transform: translate3d(4px, 0, 0) scale3d(0.94, 0.94, 1); }
+      42%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1.04, 1.04, 1); }
+      96%, 100% { opacity: 0.48; transform: translate3d(4px, 0, 0) scale3d(0.94, 0.94, 1); }
     }
 
-    /* 10. Cách gắn flex: Click Khung / Danh hiệu / Bài hát -> Profile card lights up */
+    /* 10. Cách gắn flex: Click Khung / Danh hiệu / Bài hát -> Profile card springs in */
     .gs-flex-pills {
       display: flex;
       gap: 6px;
@@ -14770,14 +14794,16 @@
       border-radius: 999px;
       font-size: 0.69rem;
       font-weight: 700;
-      border: 1px solid rgba(91, 59, 140, 0.34);
-      background: rgba(255, 254, 249, 0.95);
-      color: #462d6e;
+      border: 1px solid rgba(91, 59, 140, 0.42);
+      background: #5b3b8c;
+      color: #fff;
+      opacity: 0.45;
+      will-change: transform, opacity;
     }
 
     .gs-flex-pill.p1 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.00s infinite; }
-    .gs-flex-pill.p2 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite; }
-    .gs-flex-pill.p3 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 1.10s infinite; }
+    .gs-flex-pill.p2 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s infinite; }
+    .gs-flex-pill.p3 { animation: gsFlexTap 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.90s infinite; }
 
     .gs-flex-card {
       width: 100%;
@@ -14786,13 +14812,13 @@
       padding: 9px 13px;
       border-radius: 13px;
       background: linear-gradient(135deg, #211834 0%, #37255c 100%);
-      border: 1.8px solid #a986eb;
+      border: 1.8px solid #c9a7ff;
       color: #faf6ff;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 6px 18px rgba(55, 37, 92, 0.26);
-      will-change: transform, filter;
+      box-shadow: 0 8px 22px rgba(91, 59, 140, 0.32);
+      will-change: transform, opacity;
       animation: gsFlexCardGlow 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
@@ -14809,21 +14835,21 @@
       font-size: 0.7rem;
       color: #e4d5ff;
       opacity: 0;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
       animation: gsPopAfter 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes gsFlexTap {
-      0%, 8% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
-      15% { transform: scale(0.91); background: #5b3b8c; color: #fff; }
-      24%, 86% { transform: scale(1); background: #5b3b8c; color: #fff; }
-      100% { transform: scale(1); background: rgba(255, 254, 249, 0.95); color: #462d6e; }
+      0%, 8% { opacity: 0.45; transform: scale3d(0.95, 0.95, 1); }
+      15% { opacity: 1; transform: scale3d(0.9, 0.9, 1); }
+      24%, 84% { opacity: 1; transform: scale3d(1, 1, 1); }
+      95%, 100% { opacity: 0.45; transform: scale3d(0.95, 0.95, 1); }
     }
 
     @keyframes gsFlexCardGlow {
-      0%, 24% { border-color: rgba(169, 134, 235, 0.35); filter: blur(0.6px); transform: scale(0.97); box-shadow: none; }
-      38%, 86% { border-color: #d8b8ff; filter: blur(0); transform: scale(1); box-shadow: 0 8px 22px rgba(91, 59, 140, 0.36); }
-      100% { border-color: rgba(169, 134, 235, 0.35); transform: scale(0.97); }
+      0%, 20% { opacity: 0.72; transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1); }
+      36%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      95%, 100% { opacity: 0.72; transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -14871,13 +14897,12 @@
       .gs-flex-card,
       .gs-flex-song {
         animation: none !important;
-        filter: none !important;
       }
       .gs-lb-trigger { display: none !important; }
-      .gs-lb-list, .gs-lb-popout, .gs-sp-real, .gs-gr-ex, .gs-lab-ok, .gs-quest-gold, .gs-buddy-bubble, .gs-shop-eq, .gs-flex-song { opacity: 1 !important; transform: none !important; }
+      .gs-lb-list, .gs-lb-popout, .gs-sp-real, .gs-gr-ex, .gs-lab-ok, .gs-quest-gold, .gs-buddy-bubble, .gs-shop-eq, .gs-flex-song, .gs-streak-cell, .gs-flex-pill, .gs-flex-card { opacity: 1 !important; transform: none !important; }
       .gs-lb-popout { position: static !important; margin-top: 4px; }
       .gs-shop-stroke { stroke-dashoffset: 0 !important; }
-      .gs-quest-fill { width: 100% !important; }
+      .gs-quest-fill, .gs-lab-bar-fill { transform: scaleX(1) !important; }
       .gs-rad-stroke { stroke-dashoffset: 0 !important; }
       .gs-rm-fill { width: 100% !important; }
       .gs-rm-stamp { opacity: 1 !important; transform: rotate(-7deg) scale(1) !important; }
