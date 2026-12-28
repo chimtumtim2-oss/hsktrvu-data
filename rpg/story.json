@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "items": {
     "lock": {
       "id": "lock",
@@ -23,7 +23,7 @@
       "zh": "热茶",
       "py": "rèchá",
       "name": "Trà nóng",
-      "desc": "Bấm dùng để giữ tỉnh táo và gia cố +25% HP cửa"
+      "desc": "Uống ngay hồi +12% Đói & +20% HP cửa"
     },
     "talisman": {
       "id": "talisman",
@@ -468,6 +468,11 @@
               "text": "Các em chú ý: {{中国|Zhōngguó|Trung Quốc}} lưu học sinh và sinh viên đều có thẻ tên. Nếu nghe ai nói câu lấp lửng về {{名字|míngzi|tên}} thì tuyệt đối chặn cửa!"
             },
             {
+              "atSec": 195,
+              "sender": "Phòng 403 (Tiếp tế)",
+              "text": "Lát nữa mình qua gõ cửa gửi {{方便面|fāngbiànmiàn|mì ly}} và {{充电宝|chōngdiànbǎo|pin dự phòng}} nhé! Nhớ soi mắt thần kiểm tra đúng Quy Tắc rồi mở cửa nhận đồ!"
+            },
+            {
               "atSec": 360,
               "sender": "Lớp trưởng A Hoa",
               "text": "Hành lang vừa cúp điện rồi! Cả tầng {{都|dōu|đều}} tối đen, mọi người giữ đèn pin cẩn thận, đừng để trả lời sai tốn Pin nhé!"
@@ -555,6 +560,11 @@
               "atSec": 60,
               "sender": "Cô Vương (Chủ nhiệm)",
               "text": "Các {{学生|xuéshēng|học sinh}} chú ý: {{他们|tāmen|họ}} (nhóm trực đêm) gồm 2 thầy {{男|nán|nam}} sẽ đi phát pin. Ai nói lẫn lộn {{他|tā|anh ấy}} và {{她|tā|cô ấy}} là giả mạo!"
+            },
+            {
+              "atSec": 195,
+              "sender": "Phòng 403 (Tiếp tế)",
+              "text": "Lát nữa mình qua gõ cửa gửi {{方便面|fāngbiànmiàn|mì ly}} và {{充电宝|chōngdiànbǎo|pin dự phòng}} nhé! Nhớ soi mắt thần kiểm tra đúng Quy Tắc rồi mở cửa nhận đồ!"
             },
             {
               "atSec": 210,
@@ -653,6 +663,11 @@
               "text": "Nhớ kiểm tra kỹ cả lời chào {{你好|nǐ hǎo|xin chào}}, {{名字|míngzi|tên}} và xem nó có {{认识|rènshi|quen biết}} bạn thật không nhé!"
             },
             {
+              "atSec": 195,
+              "sender": "Phòng 403 (Tiếp tế)",
+              "text": "Lát nữa mình qua gõ cửa gửi {{方便面|fāngbiànmiàn|mì ly}} và {{充电宝|chōngdiànbǎo|pin dự phòng}} nhé! Nhớ soi mắt thần kiểm tra đúng Quy Tắc rồi mở cửa nhận đồ!"
+            },
+            {
               "atSec": 220,
               "sender": "Bảo vệ Tầng 4",
               "text": "Cảnh báo! Trạm điện tầng 4 sắp quá tải, sẽ có nhiều đợt cúp điện đột ngột. Luôn để ý cột Pin!"
@@ -749,6 +764,11 @@
               "text": "Mình thấy một bóng khổng lồ đi qua hành lang... Nó cứ lặp đi lặp lại {{你好|nǐ hǎo|xin chào}} rồi {{再见|zàijiàn|tạm biệt}} bằng giọng méo mó!"
             },
             {
+              "atSec": 195,
+              "sender": "Phòng 403 (Tiếp tế)",
+              "text": "Lát nữa mình qua gõ cửa gửi {{方便面|fāngbiànmiàn|mì ly}} và {{充电宝|chōngdiànbǎo|pin dự phòng}} nhé! Nhớ soi mắt thần kiểm tra đúng Quy Tắc rồi mở cửa nhận đồ!"
+            },
+            {
               "atSec": 240,
               "sender": "Cô Vương (Chủ nhiệm)",
               "text": "Đội cứu hộ của {{大学|dàxué|trường đại học}} đang tiến lên tầng 4! Chỉ cần {{你们|nǐmen|các em}} trụ vững đến lúc phong ấn được cánh cửa là thoát!"
@@ -833,7 +853,82 @@
           "vi": "Chào em, thầy là thầy Vương. Nghe thật rõ tên và lời chào lịch sự của đối phương rồi hãy mở cửa!",
           "hint": "Mẹo: Cửa bị nứt có thể click vào chốt khóa để gia cố lại bằng 1 câu hỏi nhanh!"
         }
+      ],
+      "roommates": [
+        {
+          "id": "xiaoming",
+          "name": "Tiểu Minh",
+          "zhName": "小明",
+          "role": "Canh cửa sổ & Cảnh báo Trăng Máu",
+          "zh": "你好！外面月亮好红，我帮你看着窗户吧！",
+          "py": "Nǐ hǎo! Wàimiàn yuèliang hǎo hóng, wǒ bāng nǐ kànzhe chuānghu ba!",
+          "vi": "Chào bạn! Trăng ngoài kia đỏ quá, để mình canh cửa sổ giúp bạn nhé!",
+          "hint": "Khi Con Mắt Trăng Máu chuẩn bị quét phòng, nhớ TẮT đèn trần + TẮT đèn pin [F] + kéo rèm ngay!",
+          "orderLabel": "🪟 Ra lệnh canh & kéo rèm cửa sổ"
+        },
+        {
+          "id": "ajie",
+          "name": "A Kiệt",
+          "zhName": "阿杰",
+          "role": "Tháo vát · Phụ giữ cửa & Nhắc đồ ăn",
+          "zh": "没关系！饿了就去冰箱拿吃的，有怪物撞门我来帮你挡！",
+          "py": "Méi guānxi! È le jiù qù bīngxiāng ná chī de, yǒu guàiwu zhuàngmén wǒ lái bāng nǐ dǎng!",
+          "vi": "Không sao đâu! Đói thì ra tủ lạnh lấy đồ ăn, có quái đập cửa mình sẽ ra giữ giúp bạn!",
+          "hint": "Đừng khóa kín cửa quá 150s kẻo ngột ngạt! Canh lúc hành lang im ắng nhớ hé cửa thông gió 6 giây.",
+          "orderLabel": "🛡 Ra lệnh ra giữ cửa (-35% sát thương)"
+        }
       ]
     }
-  ]
+  ],
+  "foods": {
+    "noodle": {
+      "id": "noodle",
+      "icon": "🍜",
+      "zh": "方便面",
+      "py": "fāngbiànmiàn",
+      "name": "Mì ly",
+      "hungerCooked": 28,
+      "hungerRaw": 10,
+      "air": 0,
+      "doorHp": 0,
+      "needsBoil": true,
+      "desc": "Đem ra ấm siêu tốc ở bàn giữa nấu 8s hồi +28% Đói (ăn sống chỉ +10%)"
+    },
+    "baozi": {
+      "id": "baozi",
+      "icon": "🥟",
+      "zh": "包子",
+      "py": "bāozi",
+      "name": "Bánh bao",
+      "hunger": 18,
+      "air": 0,
+      "doorHp": 0,
+      "needsBoil": false,
+      "desc": "Ăn ngay hồi +18% Đói"
+    },
+    "water": {
+      "id": "water",
+      "icon": "💧",
+      "zh": "水",
+      "py": "shuǐ",
+      "name": "Nước suối",
+      "hunger": 10,
+      "air": 15,
+      "doorHp": 0,
+      "needsBoil": false,
+      "desc": "Uống ngay hồi +10% Đói & +15% Tỉnh táo / Không khí"
+    },
+    "tea": {
+      "id": "tea",
+      "icon": "🍵",
+      "zh": "热茶",
+      "py": "rèchá",
+      "name": "Trà nóng",
+      "hunger": 12,
+      "air": 8,
+      "doorHp": 20,
+      "needsBoil": false,
+      "desc": "Uống ngay hồi +12% Đói & gia cố +20% HP cửa"
+    }
+  }
 }
