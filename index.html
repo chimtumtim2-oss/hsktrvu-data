@@ -22289,6 +22289,36 @@
     .rest-alert-change-btn.hidden {
       display: none !important;
     }
+
+    /* RPG Blood Moon Test Entry (PC-only) */
+    .hero-utility-group .rpg-pill-btn {
+      display: none;
+      background: rgba(127, 29, 29, 0.1);
+      border-color: rgba(153, 27, 27, 0.42);
+      color: #881c1c;
+    }
+    .hero-utility-group .rpg-pill-btn .zh-main,
+    .hero-utility-group .rpg-pill-btn .vi-sub {
+      color: #881c1c;
+    }
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      .hero-utility-group .rpg-pill-btn {
+        display: inline-flex;
+      }
+      .hero-utility-group .rpg-pill-btn:hover {
+        background: rgba(127, 29, 29, 0.18);
+        border-color: rgba(153, 27, 27, 0.68);
+      }
+    }
+    .rpg-gate-dialog {
+      max-width: 390px;
+    }
+    .rpg-gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body data-mode="song">
@@ -22930,6 +22960,15 @@
                   <span class="bi-nowrap">
                     <span class="zh-main">榜</span>
                     <span class="vi-sub">Bảng xếp hạng</span>
+                  </span>
+                </button>
+                <button type="button" id="btn-open-rpg" class="btn btn-pill-util rpg-pill-btn magnetic-btn" title="Ký Túc Xá Trăng Máu (Test PC)">
+                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                  </svg>
+                  <span class="bi-nowrap">
+                    <span class="zh-main">血月</span>
+                    <span class="vi-sub">Trăng Máu</span>
                   </span>
                 </button>
               </div>
@@ -61955,6 +61994,139 @@ function handleWordCompleted(item, opts = {}) {
         renderDraftButtons();
         renderStatusAndBadge();
       }
+    })();
+  </script>
+  <!-- RPG BLOOD MOON PASSWORD GATE (PC TEST ONLY) -->
+  <div id="rpg-gate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rpg-gate-title" aria-hidden="true">
+    <div class="modal-dialog rpg-gate-dialog">
+      <div class="modal-header">
+        <h2 id="rpg-gate-title" class="modal-title bi-inline">
+          <span class="zh-main">血月宿舍</span>
+          <span class="vi-sub">Ký Túc Xá Trăng Máu (Test PC)</span>
+        </h2>
+        <button type="button" id="btn-rpg-gate-close" class="modal-close-x" aria-label="Đóng">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);line-height:1.5;">
+        Chế độ đang thử nghiệm nội bộ trên PC. Nhập mật khẩu mỗi lần vào:
+      </p>
+      <form id="rpg-gate-form" class="rpg-gate-form" autocomplete="off">
+        <input type="password" id="rpg-gate-input" class="text-input" placeholder="Nhập mật khẩu test…" autocomplete="new-password" required />
+        <button type="submit" id="btn-rpg-gate-submit" class="btn btn-primary" style="width:100%;">Mở khóa &amp; Vào game</button>
+        <p id="rpg-gate-error" class="modal-feedback error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script id="moyun-rpg-gate-module">
+    (() => {
+      'use strict';
+
+      // shortcut: client-side password is only for casual private testing; move to Supabase RPC if secrecy is needed
+      const RPG_TEST_PASS = '404';
+      const RPG_ASSET_VER = '1';
+
+      const btnOpen = document.getElementById('btn-open-rpg');
+      const modal = document.getElementById('rpg-gate-modal');
+      const btnClose = document.getElementById('btn-rpg-gate-close');
+      const form = document.getElementById('rpg-gate-form');
+      const input = document.getElementById('rpg-gate-input');
+      const btnSubmit = document.getElementById('btn-rpg-gate-submit');
+      const errEl = document.getElementById('rpg-gate-error');
+      if (!btnOpen || !modal || !form || !input) return;
+
+      let rpgLoaded = false;
+      let rpgLoading = false;
+
+      function isPcDesktop() {
+        return window.innerWidth >= 1024 && window.matchMedia('(pointer: fine)').matches;
+      }
+
+      function setError(msg) {
+        if (errEl) errEl.textContent = msg || '';
+      }
+
+      function openGate() {
+        if (!isPcDesktop()) return;
+        input.value = '';
+        setError('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => input.focus(), 60);
+      }
+
+      function closeGate() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        input.value = '';
+        setError('');
+      }
+
+      function loadRpgAssets() {
+        if (rpgLoaded && window.MoyunRPG && typeof window.MoyunRPG.open === 'function') {
+          return Promise.resolve();
+        }
+        return new Promise((resolve, reject) => {
+          if (!document.getElementById('moyun-rpg-css')) {
+            const link = document.createElement('link');
+            link.id = 'moyun-rpg-css';
+            link.rel = 'stylesheet';
+            link.href = `./rpg/rpg.css?v=${RPG_ASSET_VER}`;
+            document.head.appendChild(link);
+          }
+          const existing = document.getElementById('moyun-rpg-js');
+          if (existing) existing.remove();
+          const s = document.createElement('script');
+          s.id = 'moyun-rpg-js';
+          s.src = `./rpg/rpg.js?v=${RPG_ASSET_VER}`;
+          s.onload = () => {
+            if (window.MoyunRPG && typeof window.MoyunRPG.open === 'function') {
+              rpgLoaded = true;
+              resolve();
+            } else {
+              reject(new Error('File rpg/rpg.js không xuất window.MoyunRPG.open()'));
+            }
+          };
+          s.onerror = () => reject(new Error('Chưa tải được ./rpg/rpg.js (hãy up thư mục rpg/ ở Bước 2–3).'));
+          document.head.appendChild(s);
+        });
+      }
+
+      btnOpen.addEventListener('click', openGate);
+      if (btnClose) btnClose.addEventListener('click', closeGate);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeGate();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeGate();
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (rpgLoading) return;
+        const entered = String(input.value || '').trim();
+        if (entered !== RPG_TEST_PASS) {
+          setError('Sai mật khẩu rồi, thử lại nhé!');
+          input.select();
+          return;
+        }
+        rpgLoading = true;
+        if (btnSubmit) btnSubmit.disabled = true;
+        setError('Đang tải Ký Túc Xá Trăng Máu…');
+        try {
+          await loadRpgAssets();
+          closeGate();
+          window.MoyunRPG.open();
+        } catch (err) {
+          setError((err && err.message) || 'Không thể mở chế độ game.');
+        } finally {
+          rpgLoading = false;
+          if (btnSubmit) btnSubmit.disabled = false;
+        }
+      });
     })();
   </script>
   <script id="pwa-sw-register">
