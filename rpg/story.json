@@ -864,7 +864,13 @@
             "char": "门",
             "pinyin": "mén",
             "vi": "Cửa — Phong ấn cánh cửa Phòng 404",
-            "prompt": "BOSS TRĂNG MÁU ĐANG PHÁ CỬA! Hãy vẽ đúng từng nét chữ 门 (mén · Cửa) bằng mực chu sa để phong ấn!"
+            "prompt": "Vẽ liên tiếp 3 ấn phong ấn bằng trí nhớ (không hiện khuôn chữ) trước khi Boss Trăng Máu phá vỡ cánh cửa!",
+            "finalChar": "门",
+            "bossChars": [
+              "门"
+            ],
+            "sealCount": 3,
+            "secPerChar": 30
           },
           "unlockTag": "🖋 Nghiên Chu Sa · 🩸 Boss 门",
           "nextUnlocks": [],
@@ -1007,5 +1013,250 @@
       "needsBoil": false,
       "desc": "Uống ngay hồi +12% Đói & gia cố +20% HP cửa"
     }
+  },
+  "roadmap": {
+    "tiers": [
+      {
+        "id": "hsk1",
+        "label": "HSK 1",
+        "subtitle": "Ký Túc Xá 404",
+        "chapters": [
+          {
+            "id": "hsk1_ep1",
+            "title": "Tập 1 · Đêm Khai Nhãn (Bài 1–3)",
+            "status": "playable",
+            "nodes": [
+              {
+                "id": "n1",
+                "night": 1,
+                "label": "Đêm 1",
+                "title": "Nhập Phòng",
+                "lesson": "Bài 1",
+                "isBoss": false,
+                "unlockTags": [
+                  "Cơ bản",
+                  "2 NPC"
+                ]
+              },
+              {
+                "id": "n2",
+                "night": 2,
+                "label": "Đêm 2",
+                "title": "Tín Hiệu Tầng 4",
+                "lesson": "Bài 2",
+                "isBoss": false,
+                "unlockTags": [
+                  "📻 Radio",
+                  "🧑 Lâm Hạo"
+                ]
+              },
+              {
+                "id": "n3",
+                "night": 3,
+                "label": "Đêm 3",
+                "title": "Kẻ Lệch Nhịp",
+                "lesson": "Bài 3",
+                "isBoss": false,
+                "unlockTags": [
+                  "🪙 Bùa Đồng",
+                  "🌀 Mê Mẩn"
+                ]
+              },
+              {
+                "id": "n4",
+                "night": 4,
+                "label": "Đêm 4",
+                "title": "Cúp Điện & Xích",
+                "lesson": "Tổng ôn 1–3",
+                "isBoss": false,
+                "unlockTags": [
+                  "⚡ Máy Sạc",
+                  "⛓ Xích Cửa"
+                ]
+              },
+              {
+                "id": "n5",
+                "night": 5,
+                "label": "Đêm 5",
+                "title": "Huyết Nguyệt Hàng Lâm",
+                "lesson": "Boss 1–3",
+                "isBoss": true,
+                "unlockTags": [
+                  "🖋 Nghiên Mực",
+                  "👹 Boss Viết Tay"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hsk1_ep2",
+            "title": "Tập 2 · Hành Lang Tầng 5 (Bài 4–6)",
+            "status": "coming_soon",
+            "nodes": [
+              {
+                "id": "ep2_n1",
+                "night": 6,
+                "label": "Đêm 6",
+                "title": "Cầu Thang Đếm Bước",
+                "lesson": "Bài 4",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "ep2_n2",
+                "night": 7,
+                "label": "Đêm 7",
+                "title": "Phòng Giặt Lúc 01:00",
+                "lesson": "Bài 5",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "ep2_n3",
+                "night": 8,
+                "label": "Đêm 8",
+                "title": "Tiếng Gọi Từ Sân Thượng",
+                "lesson": "Bài 6",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "ep2_n4",
+                "night": 9,
+                "label": "Đêm 9",
+                "title": "Lồng Sắt Tầng 5",
+                "lesson": "Boss 4–6",
+                "isBoss": true,
+                "unlockTags": [
+                  "👹 Boss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hsk2",
+        "label": "HSK 2",
+        "subtitle": "Giảng Đường Cũ",
+        "chapters": [
+          {
+            "id": "hsk2_ep1",
+            "title": "Tập 1 · Phòng Học 202 (Bài 1–3)",
+            "status": "coming_soon",
+            "nodes": [
+              {
+                "id": "h2_n1",
+                "night": 1,
+                "label": "Tiết 1",
+                "title": "Bảng Đen Tự Viết",
+                "lesson": "HSK 2 · Bài 1",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h2_n2",
+                "night": 2,
+                "label": "Tiết 2",
+                "title": "Tiếng Chuông Tan Trường",
+                "lesson": "HSK 2 · Bài 2",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h2_n3",
+                "night": 3,
+                "label": "Tiết 3",
+                "title": "Điểm Danh Nửa Đêm",
+                "lesson": "HSK 2 · Bài 3",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h2_n4",
+                "night": 4,
+                "label": "Tiết 4",
+                "title": "Giám Thị Bóng Đêm",
+                "lesson": "Boss HSK 2",
+                "isBoss": true,
+                "unlockTags": [
+                  "👹 Boss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hsk3",
+        "label": "HSK 3",
+        "subtitle": "Thư Viện Nửa Đêm",
+        "chapters": [
+          {
+            "id": "hsk3_ep1",
+            "title": "Tập 1 · Kệ Sách Cấm (Bài 1–3)",
+            "status": "coming_soon",
+            "nodes": [
+              {
+                "id": "h3_n1",
+                "night": 1,
+                "label": "Tầng 1",
+                "title": "Sổ Mượn Không Tên",
+                "lesson": "HSK 3 · Bài 1",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h3_n2",
+                "night": 2,
+                "label": "Tầng 2",
+                "title": "Ngọn Đèn Đọc Sách",
+                "lesson": "HSK 3 · Bài 2",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h3_n3",
+                "night": 3,
+                "label": "Tầng 3",
+                "title": "Trang Sách Thấm Mực Đỏ",
+                "lesson": "HSK 3 · Bài 3",
+                "isBoss": false,
+                "unlockTags": [
+                  "🔒 Sắp ra mắt"
+                ]
+              },
+              {
+                "id": "h3_n4",
+                "night": 4,
+                "label": "Tầng 4",
+                "title": "Thủ Thư Vô Diện",
+                "lesson": "Boss HSK 3",
+                "isBoss": true,
+                "unlockTags": [
+                  "👹 Boss"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

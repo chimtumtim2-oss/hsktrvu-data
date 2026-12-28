@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORY_URL = './rpg/story.json?v=6';
+  const STORY_URL = './rpg/story.json?v=7';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
   const DEV_SKIP_INTRO_KEY = 'moyun_rpg_dev_skip_intro_v1';
   const CW = 640;
@@ -9,6 +9,26 @@
   const NIGHT_DURATION_SEC = 600; // 10 real minutes: 23:00 -> 05:00 (100s / in-game hour)
   const MIDNIGHT_SEC = 100;
   const BOSS_TIME_SEC = 540;
+
+  // Curated stroke counts for HSK 1 single characters (3-10 strokes ideal for blind mouse handwriting)
+  const BOSS_STROKE_COUNTS = {
+    '你': 7, '好': 6, '我': 7, '们': 5, '呢': 8, '不': 4, '吧': 7, '请': 10,
+    '是': 9, '吗': 6, '叫': 5, '国': 8, '很': 9, '也': 3, '都': 10, '哪': 9,
+    '他': 5, '她': 6, '那': 6, '和': 8, '谁': 10, '的': 8, '这': 7, '男': 7,
+    '女': 3, '见': 4, '谢': 12, '门': 3,
+  };
+  const BOSS_SAFE_FALLBACK = [
+    { char: '好', pinyin: 'hǎo', vi: 'tốt, khỏe, được' },
+    { char: '我', pinyin: 'wǒ', vi: 'tôi, mình' },
+    { char: '不', pinyin: 'bù', vi: 'không' },
+    { char: '叫', pinyin: 'jiào', vi: 'tên là, gọi là' },
+    { char: '你', pinyin: 'nǐ', vi: 'bạn, anh, chị' },
+    { char: '谢', pinyin: 'xiè', vi: 'cảm ơn' },
+    { char: '见', pinyin: 'jiàn', vi: 'gặp, thấy' },
+    { char: '他', pinyin: 'tā', vi: 'anh ấy, ông ấy' },
+    { char: '她', pinyin: 'tā', vi: 'cô ấy, chị ấy' },
+    { char: '门', pinyin: 'mén', vi: 'Cửa — Phong ấn cánh cửa Phòng 404' },
+  ];
 
   function isDevUrlFlag() {
     try { return new URLSearchParams(window.location.search).get('dev') === '1'; } catch (_) { return false; }
@@ -54,6 +74,9 @@
   let baked = null;
   let assets = {};
   let activeWriter = null;
+  let bossHintTimer = 0;
+  let bossNextTimer = 0;
+  let quizPickTimer = 0;
   let rafId = 0;
   let lastFrameTs = 0;
   let fpsSmooth = 60;
@@ -729,6 +752,9 @@
     eventQueue: [],
     activeEvent: null,
     bossTriggered: false,
+    bossCtx: null,
+    roadmapTierId: 'hsk1',
+    jumpscareGameOverReason: '',
     scavengeCtx: null,
     defenseCtx: null,
     repairCtx: null,
@@ -841,14 +867,13 @@
     spawnDoorDust(22);
     // All 3 roommates cheer and split final support duties!
     npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
-    npcSay('ajie', '我顶住铁门！快画“门”字！(Mình giữ cửa sắt, vẽ chữ 门 đi!)', 6000);
+    npcSay('ajie', '我顶住铁门！快写封印！(Mình giữ cửa sắt, mau viết ấn phong ấn!)', 6000);
     npcSay('linhao', '我锁死插销！大家一定能活下去！(Mình khóa chốt, cả 3 cùng trụ!)', 6000);
     if (fromInkstone) {
-      showToast('🖋 Đại trận Chu Sa đã mở! Cả 3 bạn cùng giữ cửa — hãy vẽ chữ 门 phong ấn!', 'ok', 5500);
-      openOverlay('boss');
-      mountBossWriter(night.bossSeal.char);
+      showToast('🖋 Đại trận Chu Sa đã mở! Viết tự do 3 ấn phong ấn bằng trí nhớ!', 'ok', 5200);
+      startBossSealBattle();
     } else {
-      showToast('🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) vẽ bùa 门 ngay!', 'err', 6000);
+      showToast('🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) viết 3 ấn phong ấn!', 'err', 6000);
     }
   }
 
@@ -1048,6 +1073,9 @@
   }
 
   function showTitleScreen() {
+    teardownBossWriter();
+    state.bossCtx = null;
+    state.jumpscareGameOverReason = '';
     state.phase = 'title';
     state.paused = false;
     state.overlay = null;
@@ -1156,6 +1184,9 @@
     state.wechatUnread = 0;
     state.activeEvent = null;
     state.bossTriggered = false;
+    state.bossCtx = null;
+    state.jumpscareGameOverReason = '';
+    teardownBossWriter();
     state.scavengeCtx = null;
     state.defenseCtx = null;
     state.repairCtx = null;
@@ -1196,6 +1227,9 @@
       updateHudDom();
       return;
     }
+    teardownBossWriter();
+    state.bossCtx = null;
+    state.jumpscareGameOverReason = '';
     state.overlay = null;
     state.activeEvent = null;
     state.gameOverReason = reason;
@@ -1212,7 +1246,8 @@
   }
 
   function finishNight() {
-    activeWriter = null;
+    teardownBossWriter();
+    state.bossCtx = null;
     state.overlay = null;
     state.activeEvent = null;
     const isLast = state.nightIdx >= state.story.nights.length - 1;
@@ -1433,7 +1468,9 @@
       updateHudDom();
     }
 
-    setTimeout(() => {
+    if (quizPickTimer) clearTimeout(quizPickTimer);
+    quizPickTimer = setTimeout(() => {
+      quizPickTimer = 0;
       if (!state.open || state.phase !== 'play') return;
       if (state.doorHp <= 0) { triggerGameOver('Cửa sắt Phòng 404 đã vỡ toang!'); return; }
       if (!ok) {
@@ -1652,40 +1689,269 @@
     }
   }
 
-  function mountBossWriter(charStr) {
+  function teardownBossWriter() {
+    if (bossHintTimer) { clearTimeout(bossHintTimer); bossHintTimer = 0; }
+    if (bossNextTimer) { clearTimeout(bossNextTimer); bossNextTimer = 0; }
+    if (activeWriter && typeof activeWriter.cancelQuiz === 'function') {
+      try { activeWriter.cancelQuiz(); } catch (_) {}
+    }
+    activeWriter = null;
     const box = document.getElementById('rpg-boss-writer');
-    if (!box) return;
-    box.innerHTML = '';
-    const hasTalisman = state.inventory.includes('talisman');
+    if (box) box.innerHTML = '';
+  }
+
+  function loadBossCharData(charStr, onComplete) {
+    const enc = encodeURIComponent(charStr);
+    const u1 = `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${enc}.json`;
+    const u2 = `https://unpkg.com/hanzi-writer-data@2.0/${enc}.json`;
+    return fetch(u1)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('cdn1'))))
+      .catch(() => fetch(u2).then((r) => (r.ok ? r.json() : Promise.reject(new Error('cdn2')))))
+      .then((data) => {
+        if (typeof onComplete === 'function') onComplete(data);
+        return data;
+      });
+  }
+
+  function buildBossSealQueue() {
+    const night = curNight();
+    const sealCfg = (night && night.bossSeal) || {};
+    const finalChar = sealCfg.finalChar || sealCfg.char || '门';
+    const finalEntry = {
+      char: finalChar,
+      pinyin: sealCfg.pinyin || 'mén',
+      vi: sealCfg.vi || 'Cửa — Phong ấn cánh cửa Phòng 404',
+    };
+    const needTotal = Math.max(1, Number(sealCfg.sealCount) || 3);
+    const needPrefix = Math.max(0, needTotal - 1);
+
+    // Gather single-char HSK words from episode vocabulary (3-10 strokes)
+    const rawPool = [];
+    const seen = new Set([finalChar]);
+    const pushIfValid = (w, py, vi) => {
+      if (!w || w.length !== 1 || seen.has(w)) return;
+      const sc = BOSS_STROKE_COUNTS[w];
+      if (typeof sc === 'number' && (sc < 3 || sc > 10)) return;
+      seen.add(w);
+      rawPool.push({ char: w, pinyin: py || '', vi: vi || '' });
+    };
+
+    const lessons = (state.story && state.story.lessons) || [1, 2, 3];
+    const epWords = getLessonWords((state.story && state.story.hskLevel) || 1, lessons);
+    epWords.forEach((item) => pushIfValid(item.word, item.pinyin, item.vi));
+
+    // Prioritize missedWords first, then shuffled remaining valid single-char HSK words
+    const missedSingles = shuffle(rawPool.filter((x) => state.missedWords.has(x.char)));
+    const otherSingles = shuffle(rawPool.filter((x) => !state.missedWords.has(x.char)));
+    const ordered = [...missedSingles, ...otherSingles];
+
+    // Fill from safe fallback if episode pool ever has fewer than needPrefix chars
+    BOSS_SAFE_FALLBACK.forEach((fb) => {
+      if (!seen.has(fb.char)) {
+        seen.add(fb.char);
+        ordered.push({ ...fb });
+      }
+    });
+
+    const queue = [...ordered.slice(0, needPrefix), finalEntry];
+    const usedInQueue = new Set(queue.map((q) => q.char));
+    const backupQueue = BOSS_SAFE_FALLBACK.filter((fb) => !usedInQueue.has(fb.char)).map((fb) => ({ ...fb }));
+    return { queue, backupQueue, secPerChar: Number(sealCfg.secPerChar) || 30 };
+  }
+
+  function startBossSealBattle() {
+    const built = buildBossSealQueue();
+    state.bossCtx = {
+      queue: built.queue,
+      backupQueue: built.backupQueue,
+      idx: 0,
+      timeLeft: built.secPerChar,
+      maxTime: built.secPerChar,
+      hintCd: 0,
+      hintFlashActive: false,
+      mistakeMsg: '',
+      mistakeOk: false,
+      advancing: false,
+    };
+    tickSfxAcc = 0;
+    openOverlay('boss');
+    mountBossWriter(true);
+  }
+
+  function triggerBossDefeatJumpscare(reason) {
+    teardownBossWriter();
+    state.bossCtx = null;
+    state.doorOpenAmt = 1;
+    state.screenFlash = 0.88;
+    state.flashColor = '220,38,38';
+    state.screenShake = 20;
+    Sfx.slam(true);
+    Sfx.screech();
+    spawnDoorDust(24);
+    state.jumpscareGameOverReason = reason;
+    state.jumpscareTimer = 0.9;
+    openOverlay('jumpscare');
+  }
+
+  function completeCurrentBossSeal() {
+    const bctx = state.bossCtx;
+    if (!bctx || bctx.advancing) return;
+    bctx.advancing = true;
+    const item = bctx.queue[bctx.idx];
+    if (item) speak(item.char);
+    Sfx.ok();
+
+    const box = document.getElementById('rpg-boss-writer');
+    if (box) box.classList.add('is-sealed');
+    const noteEl = document.getElementById('rpg-boss-note');
+    if (noteEl) {
+      noteEl.className = 'rpg-boss-note ok';
+      noteEl.textContent = `✓ Ấn phong ấn ${bctx.idx + 1}/${bctx.queue.length} đã khắc xong!`;
+    }
+
+    if (bossNextTimer) clearTimeout(bossNextTimer);
+    bossNextTimer = setTimeout(() => {
+      bossNextTimer = 0;
+      if (!state.open || state.phase !== 'play' || !state.bossCtx) return;
+      bctx.idx += 1;
+      bctx.advancing = false;
+      if (bctx.idx < bctx.queue.length) {
+        bctx.timeLeft = bctx.maxTime;
+        bctx.mistakeMsg = '';
+        bctx.mistakeOk = false;
+        bctx.hintFlashActive = false;
+        renderOverlayDom();
+        mountBossWriter(true);
+      } else {
+        // 3/3 COMPLETE -> Crimson-Gold Shockwave + Dawn Victory (+50 SC)!
+        teardownBossWriter();
+        state.bossCtx = null;
+        state.doorHp = 100;
+        state.shockwaveR = 16;
+        state.shockwaveAlpha = 0.92;
+        state.screenFlash = 0.72;
+        state.flashColor = '239,68,68';
+        showToast('🧧 ĐẠI TRẬN CHU SA 3/3 HOÀN TẤT! Vết nứt đã khép — Bình minh 05:00 đang lên!', 'ok', 4800);
+        finishNight();
+      }
+    }, 620);
+  }
+
+  function triggerBossHintFlash() {
+    const bctx = state.bossCtx;
+    if (!bctx || bctx.advancing || bctx.hintCd > 0 || bctx.hintFlashActive || !activeWriter) return;
+    const talIdx = state.inventory.indexOf('talisman');
+    if (talIdx !== -1) {
+      state.inventory.splice(talIdx, 1);
+      showToast('🧧 Đã đốt 1 Bùa chu sa — Lóe nét phong ấn trong 1 giây!', 'ok', 2200);
+    } else if (state.battery >= 15) {
+      if (!state.devGodMode) state.battery = Math.max(0, state.battery - 12);
+      showToast('✨ Đổi -12% Pin — Lóe nét phong ấn trong 1 giây!', '', 2200);
+    } else {
+      if (!state.devGodMode) state.doorHp = Math.max(1, state.doorHp - 12);
+      showToast('✨ Pin thấp — Đổi -12% HP cửa để Lóe nét 1 giây!', 'err', 2200);
+    }
+    bctx.hintCd = 5.0;
+    bctx.hintFlashActive = true;
+    Sfx.pickup();
+    updateHudDom();
+
+    const box = document.getElementById('rpg-boss-writer');
+    if (box) box.classList.add('is-flash-hint');
+    try {
+      if (typeof activeWriter.showOutline === 'function') activeWriter.showOutline({ duration: 100 });
+    } catch (_) {}
+
+    if (bossHintTimer) clearTimeout(bossHintTimer);
+    bossHintTimer = setTimeout(() => {
+      bossHintTimer = 0;
+      if (activeWriter && typeof activeWriter.hideOutline === 'function') {
+        try { activeWriter.hideOutline({ duration: 140 }); } catch (_) {}
+      }
+      const bEl = document.getElementById('rpg-boss-writer');
+      if (bEl) bEl.classList.remove('is-flash-hint');
+      if (state.bossCtx) state.bossCtx.hintFlashActive = false;
+    }, 1000);
+  }
+
+  function mountBossWriter(autoSpeak = false) {
+    teardownBossWriter();
+    const bctx = state.bossCtx;
+    const box = document.getElementById('rpg-boss-writer');
+    if (!box || !bctx) return;
+    const item = bctx.queue[bctx.idx];
+    if (!item) return;
+
+    box.classList.remove('is-mistake', 'is-flash-hint', 'is-sealed');
+    if (autoSpeak) speak(item.char);
+
     if (typeof window.HanziWriter === 'undefined') {
-      box.innerHTML = `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="boss-fallback">🧧 Dán bùa ${esc(charStr)}</button>`;
+      box.innerHTML = `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="boss-fallback">🧧 Khắc ấn (Offline)</button>`;
       return;
     }
+
     try {
-      activeWriter = window.HanziWriter.create(box, charStr, {
-        width: 192, height: 192, padding: 12,
-        strokeColor: '#dc2626',
-        outlineColor: hasTalisman ? '#fca5a5' : '#85654e',
-        drawingColor: '#ef4444',
-        showOutline: true, showCharacter: false,
+      const myChar = item.char;
+      activeWriter = window.HanziWriter.create(box, myChar, {
+        width: 216,
+        height: 216,
+        padding: 14,
+        showOutline: false,
+        showCharacter: false,
+        showHintAfterMisses: false,
+        highlightOnComplete: true,
+        drawingColor: '#b91c1c',
+        strokeColor: '#991b1b',
+        outlineColor: 'rgba(185, 28, 28, 0.32)',
+        drawingWidth: 16,
+        leniency: 1.2,
+        charDataLoader: loadBossCharData,
+        onLoadCharDataError: () => {
+          if (!state.bossCtx || state.overlay !== 'boss') return;
+          const nextSafe = state.bossCtx.backupQueue.shift();
+          if (nextSafe) {
+            state.bossCtx.queue[state.bossCtx.idx] = nextSafe;
+            renderOverlayDom();
+            mountBossWriter(true);
+          } else {
+            const bEl = document.getElementById('rpg-boss-writer');
+            if (bEl) bEl.innerHTML = `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="boss-fallback">🧧 Khắc ấn dự phòng</button>`;
+          }
+        },
       });
+
       activeWriter.quiz({
+        leniency: 1.2,
+        showHintAfterMisses: false,
+        highlightOnComplete: true,
         onMistake: () => {
+          if (!state.bossCtx || state.bossCtx.advancing) return;
+          Sfx.screech();
           Sfx.wrong();
-          state.doorHp = Math.max(5, state.doorHp - (hasTalisman ? 3 : 6));
-          state.battery = Math.max(1, state.battery - 6);
-          state.screenShake = 6;
+          if (!state.devGodMode) state.doorHp = Math.max(0, state.doorHp - 6);
+          state.screenShake = 8;
+          state.screenFlash = 0.42;
+          state.flashColor = '220,38,38';
+          spawnDoorDust(10);
+          state.bossCtx.mistakeMsg = '⚠ Sai nét / thứ tự nét! (-6% HP cửa)';
+          state.bossCtx.mistakeOk = false;
+
+          const bEl = document.getElementById('rpg-boss-writer');
+          if (bEl) { bEl.classList.remove('is-mistake'); void bEl.offsetWidth; bEl.classList.add('is-mistake'); }
+          const noteEl = document.getElementById('rpg-boss-note');
+          if (noteEl) { noteEl.className = 'rpg-boss-note'; noteEl.textContent = state.bossCtx.mistakeMsg; }
           updateHudDom();
+
+          if (state.doorHp <= 0) {
+            triggerBossDefeatJumpscare('Vẽ sai nét quá nhiều — Boss Trăng Máu đã phá vỡ cánh cửa Phòng 404!');
+          }
         },
         onComplete: () => {
-          speak(charStr);
-          Sfx.ok();
-          showToast(`🧧 Phong ấn chữ ${charStr} thành công! Bình minh đang lên!`, 'ok', 4200);
-          finishNight();
+          completeCurrentBossSeal();
         },
       });
     } catch (_) {
-      box.innerHTML = `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="boss-fallback">🧧 Dán bùa ${esc(charStr)}</button>`;
+      box.innerHTML = `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="boss-fallback">🧧 Khắc ấn (Dự phòng)</button>`;
     }
   }
 
@@ -1820,9 +2086,7 @@
       }
       if (state.activeEvent.type === 'slam') { startSystemLockDefense(state.nightIdx >= 3 ? 3 : 2); return; }
       if (state.activeEvent.type === 'boss') {
-        openOverlay('boss');
-        const night = curNight();
-        if (night && night.bossSeal) mountBossWriter(night.bossSeal.char);
+        startBossSealBattle();
       }
     }
   }
@@ -1956,11 +2220,17 @@
     if (state.doorShake > 0) state.doorShake = Math.max(0, state.doorShake - dt * 16);
     if (state.screenFlash > 0) state.screenFlash = Math.max(0, state.screenFlash - dt * 1.8);
 
-    // Jumpscare 0.9s reveal transition -> directly into System Lock (Safety Chain reduces count 2->1!)
+    // Jumpscare 0.9s reveal transition -> Game Over (if fatal Boss death) OR System Lock!
     if (state.overlay === 'jumpscare') {
       state.jumpscareTimer -= dt;
       state.screenShake = 12;
       if (state.jumpscareTimer <= 0) {
+        if (state.jumpscareGameOverReason) {
+          const goReason = state.jumpscareGameOverReason;
+          state.jumpscareGameOverReason = '';
+          triggerGameOver(goReason);
+          return;
+        }
         const reason = state.activeEvent && state.activeEvent.reason ? state.activeEvent.reason : '';
         if (state.chainCaughtJumpscare) {
           state.chainCaughtJumpscare = false;
@@ -2028,6 +2298,62 @@
           state.defenseCtx.timeLeft = state.defenseCtx.maxTime;
           state.defenseCtx.feedback = { type: 'err', text: '💥 HẾT GIỜ! Zombie đập gấp đôi (-25% HP cửa)! Giải ngay câu mới!' };
           renderOverlayDom();
+        }
+      }
+      return;
+    }
+
+    // ---- SMART PAUSE #3: Boss Blind Freehand Seal — 30s/char flame countdown + 5s hint cooldown ----
+    if (state.overlay === 'boss' && state.bossCtx) {
+      const bctx = state.bossCtx;
+      state.player.moving = false;
+      state.nearTarget = null;
+      const isUrgent = bctx.timeLeft <= 8.0;
+      state.doorShake = Math.max(state.doorShake, isUrgent ? 7.5 : 3.2);
+      if (bctx.hintCd > 0) bctx.hintCd = Math.max(0, bctx.hintCd - dt);
+
+      const hintBtn = document.getElementById('rpg-boss-hint-btn');
+      if (hintBtn) {
+        const hasTal = state.inventory.includes('talisman');
+        const costLbl = hasTal ? '1 Bùa' : (state.battery >= 15 ? '-12% Pin' : '-12% HP');
+        hintBtn.disabled = bctx.hintCd > 0 || bctx.hintFlashActive || bctx.advancing;
+        hintBtn.textContent = bctx.hintCd > 0 ? `✨ Lóe Bùa (${Math.ceil(bctx.hintCd)}s)` : `✨ Lóe Bùa 1s (${costLbl})`;
+      }
+
+      if (!bctx.advancing) {
+        bctx.timeLeft -= dt;
+        tickSfxAcc += dt;
+        const tickInt = isUrgent ? 0.38 : 1.05;
+        if (tickSfxAcc >= tickInt) { tickSfxAcc = 0; Sfx.tick(isUrgent); }
+        const bBar = document.getElementById('rpg-boss-bar');
+        const bSec = document.getElementById('rpg-boss-sec');
+        if (bBar) {
+          bBar.style.width = `${Math.max(0, (bctx.timeLeft / bctx.maxTime) * 100)}%`;
+          bBar.classList.toggle('urgent', isUrgent);
+        }
+        if (bSec) {
+          bSec.textContent = `${Math.max(0, bctx.timeLeft).toFixed(1)}s`;
+          bSec.classList.toggle('urgent', isUrgent);
+        }
+        if (bctx.timeLeft <= 0) {
+          if (!state.devGodMode) state.doorHp = Math.max(0, state.doorHp - 22);
+          state.screenFlash = 0.82;
+          state.flashColor = '220,38,38';
+          state.screenShake = 16;
+          state.doorShake = 16;
+          Sfx.slam(true);
+          spawnDoorDust(22);
+          updateHudDom();
+          if (state.doorHp <= 0) {
+            triggerBossDefeatJumpscare('Hết 30 giây vẽ ấn phong ấn — Boss Trăng Máu đã tông nát cánh cửa Phòng 404!');
+            return;
+          }
+          bctx.timeLeft = bctx.maxTime;
+          bctx.mistakeMsg = '💥 HẾT 30 GIÂY! Boss đập vỡ cửa (-22% HP) — Đếm lại 30s!';
+          bctx.mistakeOk = false;
+          const noteEl = document.getElementById('rpg-boss-note');
+          if (noteEl) { noteEl.className = 'rpg-boss-note'; noteEl.textContent = bctx.mistakeMsg; }
+          showToast('💥 Hết 30s chưa hoàn thành ấn! Boss đập cửa -22% HP!', 'err', 3400);
         }
       }
       return;
@@ -3466,6 +3792,132 @@
     }
   }
 
+  function renderRoadmapHtml(saved) {
+    const maxUnlocked = saved ? saved.maxUnlockedNight : 0;
+    const currentIdx = saved ? Math.min(saved.currentNight || 0, maxUnlocked) : 0;
+    const roadmap = (storyCache && storyCache.roadmap && Array.isArray(storyCache.roadmap.tiers))
+      ? storyCache.roadmap
+      : null;
+
+    if (!roadmap) {
+      return `<div class="rpg-modal-desc">Đang tải bản đồ lộ trình…</div>`;
+    }
+
+    const activeTier = roadmap.tiers.find((t) => t.id === state.roadmapTierId) || roadmap.tiers[0];
+    state.roadmapTierId = activeTier.id;
+
+    const tabsHtml = roadmap.tiers.map((t) => `
+      <button type="button" class="rpg-tier-tab ${t.id === activeTier.id ? 'active' : ''}" data-rpg-tier="${esc(t.id)}">
+        <span class="rpg-tier-tab-lbl">${esc(t.label)}</span>
+        <span class="rpg-tier-tab-sub">${esc(t.subtitle || '')}</span>
+      </button>
+    `).join('');
+
+    const chaptersHtml = (activeTier.chapters || []).map((ch, chIdx) => {
+      const isPlayableCh = ch.status === 'playable';
+      const nodes = Array.isArray(ch.nodes) ? ch.nodes : [];
+      const padTop = 50;
+      const stepY = 92;
+      const padBottom = 52;
+      const trackH = padTop + Math.max(0, nodes.length - 1) * stepY + padBottom;
+
+      const pts = nodes.map((node, i) => {
+        const isLastBoss = node.isBoss && i === nodes.length - 1;
+        const xPct = isLastBoss ? 44 : (i % 2 === 0 ? 34 : 66);
+        const yPx = padTop + i * stepY;
+        const xSvg = (xPct / 100) * 600;
+        const nightIdx = Math.max(0, (Number(node.night) || (i + 1)) - 1);
+        const unlocked = isPlayableCh && nightIdx <= maxUnlocked;
+        const isDone = isPlayableCh && nightIdx < maxUnlocked;
+        const isCurrent = isPlayableCh && nightIdx === currentIdx;
+        return { node, i, xPct, yPx, xSvg, nightIdx, unlocked, isDone, isCurrent };
+      });
+
+      const baseSegs = [];
+      const glowSegs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const midY = ((a.yPx + b.yPx) / 2).toFixed(1);
+        const d = `M ${a.xSvg.toFixed(1)} ${a.yPx.toFixed(1)} C ${a.xSvg.toFixed(1)} ${midY}, ${b.xSvg.toFixed(1)} ${midY}, ${b.xSvg.toFixed(1)} ${b.yPx.toFixed(1)}`;
+        baseSegs.push(d);
+        if (isPlayableCh && b.unlocked) glowSegs.push(d);
+      }
+
+      const gradId = `rpg-road-grad-${chIdx}`;
+      const svgHtml = `
+        <svg class="rpg-smap-svg" viewBox="0 0 600 ${trackH}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="55%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#b91c1c" />
+            </linearGradient>
+          </defs>
+          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(15,23,42,0.88)" stroke-width="15" stroke-linecap="round" />`).join('')}
+          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(220,38,38,0.34)" stroke-width="12" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="url(#${gradId})" stroke-width="4.5" stroke-linecap="round" />`).join('')}
+        </svg>`;
+
+      const nodesHtml = pts.map((p) => {
+        const sideCls = p.xPct <= 50 ? 'side-right' : 'side-left';
+        const medCls = [
+          'rpg-smap-medallion',
+          p.node.isBoss ? 'is-boss' : '',
+          !p.unlocked ? 'is-locked' : (p.isCurrent ? 'is-current' : (p.isDone ? 'is-done' : '')),
+        ].filter(Boolean).join(' ');
+        const cardCls = [
+          'rpg-smap-card',
+          sideCls,
+          p.node.isBoss ? 'is-boss-card' : '',
+          !p.unlocked ? 'is-locked' : '',
+        ].filter(Boolean).join(' ');
+        const iconTxt = !p.unlocked
+          ? '🔒'
+          : (p.node.isBoss ? '👹' : (p.isDone ? `✓${p.node.night}` : `${p.node.night}`));
+        const tagsHtml = (p.node.unlockTags || []).map((tg) => `<span class="rpg-smap-tag">${esc(tg)}</span>`).join('');
+        const nightAttr = p.unlocked ? `data-rpg-night="${p.nightIdx}"` : '';
+
+        return `
+          <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;">
+            <button type="button" class="${medCls}" ${nightAttr} ${p.unlocked ? '' : 'disabled'} title="${esc(p.node.label + ' · ' + p.node.title)}">
+              ${p.isCurrent ? '<span class="rpg-smap-here">▶ Đang ở đây</span>' : ''}
+              <span>${iconTxt}</span>
+            </button>
+            <div class="${cardCls}" ${nightAttr} role="${p.unlocked ? 'button' : 'presentation'}">
+              <div class="rpg-smap-card-top">
+                <span>${esc(p.node.label)}</span>
+                <span class="rpg-smap-lesson">${esc(p.node.lesson || '')}</span>
+              </div>
+              <div class="rpg-smap-card-title">${esc(p.node.title)}</div>
+              ${tagsHtml ? `<div class="rpg-smap-tags">${tagsHtml}</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      const pillText = isPlayableCh
+        ? `🌙 ĐÃ MỞ ${Math.min(maxUnlocked + 1, nodes.length)}/${nodes.length}`
+        : '🔒 SẮP RA MẮT';
+
+      return `
+        <div class="rpg-chapter-block ${isPlayableCh ? '' : 'is-soon'}">
+          <div class="rpg-chapter-head">
+            <span class="rpg-chapter-title">${esc(ch.title)}</span>
+            <span class="rpg-chapter-pill ${isPlayableCh ? '' : 'soon'}">${pillText}</span>
+          </div>
+          <div class="rpg-smap-track" style="height:${trackH}px;">
+            ${svgHtml}
+            ${nodesHtml}
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="rpg-tier-tabs">${tabsHtml}</div>
+      <div class="rpg-roadmap-scroll">${chaptersHtml}</div>`;
+  }
+
   function renderOverlayDom() {
     const layer = document.getElementById('rpg-overlay-layer');
     if (!layer) return;
@@ -3475,30 +3927,22 @@
 
     if (state.phase === 'title') {
       const saved = loadProgress();
-      const maxUnlocked = saved ? saved.maxUnlockedNight : 0;
-      const nightsHtml = state.story.nights.map((n, i) => {
-        const unlocked = i <= maxUnlocked;
-        return `
-          <button type="button" class="rpg-night-card ${unlocked ? '' : 'locked'}" data-rpg-night="${i}" ${unlocked ? '' : 'disabled'}>
-            <div class="rpg-night-num">${unlocked ? `Đêm ${n.night}` : `🔒 Đêm ${n.night}`}</div>
-            <div class="rpg-night-sub">${esc(n.subtitle || n.title)}</div>
-            ${n.unlockTag ? `<div class="rpg-night-tag">${esc(n.unlockTag)}</div>` : ''}
-          </button>`;
-      }).join('');
-
       layer.className = 'rpg-overlay-layer active rpg-title-backdrop';
       layer.innerHTML = `
         <div class="rpg-title-panel">
-          <div class="rpg-title-kicker">SINH TỒN KÝ TÚC XÁ 2D PIXEL ART · HSK 1 BÀI 1–3</div>
-          <h1 class="rpg-title-calli">${esc(state.story.titleZh)}</h1>
-          <div class="rpg-title-vi">${esc(state.story.titleVi)}</div>
-          <div class="rpg-btn-row" style="justify-content:center;margin:14px 0;">
-            ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
-            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↻ Chơi mới</button>
+          <div class="rpg-title-head">
+            <div>
+              <div class="rpg-title-kicker">SINH TỒN KÝ TÚC XÁ 2D PIXEL ART · LỘ TRÌNH HSK</div>
+              <h1 class="rpg-title-calli">${esc(state.story.titleZh)}</h1>
+              <div class="rpg-title-vi">${esc(state.story.titleVi)}</div>
+            </div>
+            <div class="rpg-btn-row" style="margin:0;">
+              ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
+              <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↻ Chơi mới</button>
+            </div>
           </div>
-          <div class="rpg-night-select-label">🌙 Chọn Đêm (Mở khóa tuần tự · Tiến hóa Phòng 404 theo 5 đêm)</div>
-          <div class="rpg-night-grid">${nightsHtml}</div>
-          <div class="rpg-title-controls">WASD đi · Chuột soi Đèn pin [F] · Click/Space tương tác · Q WeChat · E Kho đồ · R Quy Tắc · Esc Tạm dừng</div>
+          ${renderRoadmapHtml(saved)}
+          <div class="rpg-title-controls">WASD đi · Chuột soi Đèn pin [F] · Click/Space tương tác · Q WeChat · E Kho · R Quy Tắc · Esc Tạm dừng</div>
         </div>`;
       return;
     }
@@ -3939,17 +4383,44 @@
       return;
     }
 
-    if (state.overlay === 'boss' && night && night.bossSeal) {
-      const b = night.bossSeal;
+    if (state.overlay === 'boss' && state.bossCtx) {
+      const bctx = state.bossCtx;
+      const item = bctx.queue[bctx.idx] || bctx.queue[0];
+      const pct = Math.max(0, (bctx.timeLeft / bctx.maxTime) * 100);
+      const isUrgent = bctx.timeLeft <= 8.0;
+      const orbsHtml = bctx.queue.map((_, idx) => {
+        const cls = idx < bctx.idx ? 'done' : (idx === bctx.idx ? 'active' : '');
+        return `<span class="rpg-boss-orb ${cls}">${idx < bctx.idx ? '✓' : idx + 1}</span>`;
+      }).join('');
+      const hasTal = state.inventory.includes('talisman');
+      const costLbl = hasTal ? '1 Bùa' : (state.battery >= 15 ? '-12% Pin' : '-12% HP');
+      const hintDisabled = bctx.hintCd > 0 || bctx.hintFlashActive || bctx.advancing;
+      const hintTxt = bctx.hintCd > 0 ? `✨ Lóe Bùa (${Math.ceil(bctx.hintCd)}s)` : `✨ Lóe Bùa 1s (${costLbl})`;
+
       layer.innerHTML = `
-        <div class="rpg-modal-card rpg-modal-danger">
-          <div class="rpg-modal-kicker">🧧 PHONG ẤN ĐÊM CUỐI · BOSS TRĂNG MÁU</div>
+        <div class="rpg-modal-card rpg-boss-card">
+          <div class="rpg-boss-head">
+            <div class="rpg-modal-kicker" style="margin:0;">🧧 ẤN PHONG ẤN ${bctx.idx + 1} / ${bctx.queue.length} · VIẾT MÙ KHÔNG KHUÔN</div>
+            <div class="rpg-boss-orbs">${orbsHtml}</div>
+          </div>
+          <div class="rpg-boss-timer-row">
+            <div class="rpg-boss-track"><div id="rpg-boss-bar" class="rpg-boss-bar ${isUrgent ? 'urgent' : ''}" style="width:${pct}%"></div></div>
+            <span id="rpg-boss-sec" class="rpg-boss-sec ${isUrgent ? 'urgent' : ''}">${Math.max(0, bctx.timeLeft).toFixed(1)}s</span>
+          </div>
           <div class="rpg-seal-wrap">
             <div id="rpg-boss-writer" class="rpg-seal-box"></div>
             <div class="rpg-seal-info">
-              <div class="rpg-quiz-prompt">Vẽ chữ <span class="rpg-seal-char tok-hz">${esc(b.char)}</span> <span class="tok-py">(${esc(b.pinyin)})</span></div>
-              <p class="rpg-modal-desc">${esc(b.prompt)}</p>
-              <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-speak="${esc(b.char)}">🔊 Nghe chữ ${esc(b.char)}</button>
+              <div class="rpg-boss-meaning-box">
+                <div class="rpg-boss-meaning-lbl">Viết chữ Hán tương ứng lên tờ bùa chu sa</div>
+                <div class="rpg-boss-meaning-vi">${esc(item.vi)}</div>
+                <div class="rpg-boss-meaning-py tok-py">${esc(item.pinyin)}</div>
+              </div>
+              <div id="rpg-boss-note" class="rpg-boss-note ${bctx.mistakeOk ? 'ok' : ''}">${esc(bctx.mistakeMsg || 'Sai nét: -6% HP cửa · Hết 30s: -22% HP cửa')}</div>
+              <div class="rpg-btn-row">
+                <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-speak="${esc(item.char)}">🔊 Nghe phát âm</button>
+                <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="boss-reset">↺ Xóa nét viết lại</button>
+                <button type="button" id="rpg-boss-hint-btn" class="rpg-btn rpg-btn-amber" data-rpg-action="boss-hint" ${hintDisabled ? 'disabled' : ''}>${hintTxt}</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -4337,8 +4808,15 @@
     }
     const fEat = e.target.closest('[data-rpg-fridge-eat]');
     if (fEat) { consumeFood(fEat.dataset.rpgFridgeEat, true, false); return; }
+    const tierBtn = e.target.closest('[data-rpg-tier]');
+    if (tierBtn) {
+      state.roadmapTierId = tierBtn.dataset.rpgTier;
+      Sfx.switchClick();
+      renderOverlayDom();
+      return;
+    }
     const nightBtn = e.target.closest('[data-rpg-night]');
-    if (nightBtn && !nightBtn.disabled) { continueSavedGame(Number(nightBtn.dataset.rpgNight)); return; }
+    if (nightBtn && !nightBtn.disabled && !nightBtn.classList.contains('is-locked')) { continueSavedGame(Number(nightBtn.dataset.rpgNight)); return; }
 
     const actBtn = e.target.closest('[data-rpg-action]');
     if (!actBtn) return;
@@ -4420,7 +4898,16 @@
     else if (act === 'door-repel') handleDoorDecision('repel');
     else if (act === 'next-night') beginNight(state.nightIdx + 1);
     else if (act === 'retry-night') beginNight(state.nightIdx);
-    else if (act === 'boss-fallback') { const ch = curNight().bossSeal.char; speak(ch); finishNight(); }
+    else if (act === 'boss-reset') {
+      if (state.overlay === 'boss' && state.bossCtx && !state.bossCtx.advancing) {
+        Sfx.switchClick();
+        mountBossWriter(false);
+      }
+    } else if (act === 'boss-hint') {
+      if (state.overlay === 'boss' && state.bossCtx) triggerBossHintFlash();
+    } else if (act === 'boss-fallback') {
+      if (state.overlay === 'boss' && state.bossCtx) completeCurrentBossSeal();
+    }
   }
 
   function onKeydown(e) {
@@ -4526,7 +5013,10 @@
     state.open = false;
     state.paused = false;
     state.devOpen = false;
-    activeWriter = null;
+    state.bossCtx = null;
+    state.jumpscareGameOverReason = '';
+    teardownBossWriter();
+    if (quizPickTimer) { clearTimeout(quizPickTimer); quizPickTimer = 0; }
     keys.w = keys.a = keys.s = keys.d = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     Sfx.shutdown();
