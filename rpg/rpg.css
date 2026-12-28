@@ -969,3 +969,115 @@ body.moyun-rpg-open::-webkit-scrollbar {
   .rpg-npc-dialog-head { flex-direction: column; align-items: center; }
   .rpg-npc-portrait { width: 80px; height: 80px; }
 }
+
+/* ---------- HIDDEN DEV TEST MENU (F9 / ?dev=1 ONLY — ZERO OUTER SCROLLBAR) ---------- */
+.rpg-dev-fab {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 62;
+  appearance: none;
+  padding: 4px 9px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  border-radius: 6px;
+  color: #7dd3fc;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+}
+.rpg-dev-fab:hover { background: rgba(14, 116, 144, 0.65); color: #e0f2fe; }
+
+.rpg-dev-panel {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  width: min(292px, calc(100% - 24px));
+  max-height: calc(100% - 68px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  z-index: 64;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  background: rgba(9, 11, 18, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.82);
+}
+.rpg-dev-panel::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.rpg-dev-panel.open { display: flex; }
+
+.rpg-dev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: 800;
+  color: #7dd3fc;
+  letter-spacing: 0.04em;
+}
+
+.rpg-dev-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.rpg-dev-sec:last-child { border-bottom: none; padding-bottom: 0; }
+
+.rpg-dev-sec-title {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+}
+
+.rpg-dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.rpg-dev-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  padding: 4px 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  color: #f1f5f9;
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.rpg-dev-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); }
+.rpg-dev-btn.active { background: rgba(22, 163, 74, 0.38); border-color: #4ade80; color: #bbf7d0; }
+.rpg-dev-btn.danger { background: rgba(185, 28, 28, 0.28); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+.rpg-dev-btn.danger:hover { background: rgba(220, 38, 38, 0.48); }
+
+.rpg-dev-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  margin-top: 2px;
+}
+.rpg-dev-check input { accent-color: #38bdf8; cursor: pointer; }

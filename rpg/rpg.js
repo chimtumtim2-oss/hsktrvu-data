@@ -3,11 +3,22 @@
 
   const STORY_URL = './rpg/story.json?v=6';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
+  const DEV_SKIP_INTRO_KEY = 'moyun_rpg_dev_skip_intro_v1';
   const CW = 640;
   const CH = 360;
   const NIGHT_DURATION_SEC = 600; // 10 real minutes: 23:00 -> 05:00 (100s / in-game hour)
   const MIDNIGHT_SEC = 100;
   const BOSS_TIME_SEC = 540;
+
+  function isDevUrlFlag() {
+    try { return new URLSearchParams(window.location.search).get('dev') === '1'; } catch (_) { return false; }
+  }
+  function getDevSkipIntro() {
+    try { return localStorage.getItem(DEV_SKIP_INTRO_KEY) === '1'; } catch (_) { return false; }
+  }
+  function setDevSkipIntro(val) {
+    try { localStorage.setItem(DEV_SKIP_INTRO_KEY, val ? '1' : '0'); } catch (_) {}
+  }
 
   const ASSET_URLS = {
     hallway: './rpg/assets/intro-hallway.webp',
@@ -639,6 +650,10 @@
     timeScale: 1,
     showPinyin: true,
     showFps: false,
+    // Hidden Dev Test Menu state (F9 / ?dev=1)
+    devOpen: false,
+    devGodMode: false,
+    devSkipIntro: false,
     // Event Mutex Breather (12-15s calm window after ANY major event ends!)
     eventBreatherSec: 0,
     // Jumpscare reveal timer (0.9s when accidentally opening door for Zombie)
@@ -1175,6 +1190,12 @@
 
   function triggerGameOver(reason) {
     if (state.phase === 'gameover' || state.phase === 'victory') return;
+    if (state.devGodMode) {
+      state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.batteryDeadTimer = 0;
+      showToast('🛡 [DEV] God Mode đã chặn Game Over!', 'ok', 2600);
+      updateHudDom();
+      return;
+    }
     state.overlay = null;
     state.activeEvent = null;
     state.gameOverReason = reason;
@@ -2499,6 +2520,16 @@
       }
     }
 
+    // Dev God Mode stat lock
+    if (state.devGodMode) {
+      state.doorHp = 100;
+      state.battery = 100;
+      state.hunger = 100;
+      state.air = 100;
+      state.lockedDoorSec = 0;
+      state.batteryDeadTimer = 0;
+    }
+
     // 14. Heartbeat
     if (state.doorHp < 40 || state.hunger < 25 || state.battery <= 0) {
       heartbeatAcc += dt;
@@ -3312,6 +3343,9 @@
             <button type="button" class="rpg-dock-btn" data-rpg-action="toggle-flash">🔦 [F]</button>
           </footer>
         ` : ''}
+
+        ${isDevUrlFlag() ? '<button type="button" class="rpg-dev-fab" data-rpg-dev="toggle">[DEV]</button>' : ''}
+        <aside id="rpg-dev-panel" class="rpg-dev-panel"></aside>
       </div>`;
 
     canvas = document.getElementById('rpg-game-canvas');
@@ -3326,6 +3360,7 @@
     lastHudStamp = '';
     updateHudDom();
     renderOverlayDom();
+    renderDevPanel();
   }
 
   function bindCanvasEvents() {
@@ -3922,7 +3957,341 @@
   }
 
   // ============================================================
-  // 14. INPUT & CLICK HANDLERS
+  // 14. HIDDEN DEV TEST MENU (F9 / ?dev=1 ONLY)
+  // ============================================================
+  function renderDevPanel() {
+    const panel = document.getElementById('rpg-dev-panel');
+    if (!panel) return;
+    panel.classList.toggle('open', Boolean(state.devOpen));
+    if (!state.devOpen) { panel.innerHTML = ''; return; }
+
+    const nightBtns = [0, 1, 2, 3, 4].map((i) => `
+      <button type="button" class="rpg-dev-btn ${state.phase === 'play' && state.nightIdx === i ? 'active' : ''}" data-rpg-dev-night="${i}">Đ${i + 1}</button>
+    `).join('');
+
+    panel.innerHTML = `
+      <div class="rpg-dev-head">
+        <span>🛠 DEV TEST MENU [F9]</span>
+        <button type="button" class="rpg-hud-btn" data-rpg-dev="toggle" style="padding:2px 6px;">✕</button>
+      </div>
+
+      <div class="rpg-dev-sec">
+        <div class="rpg-dev-sec-title">⏱ Thời gian & Tốc độ</div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="time-2357">23:57</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="time-0200">02:00</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="time-0456">04:56</button>
+          <button type="button" class="rpg-dev-btn ${state.timeScale === 10 ? 'active' : ''}" data-rpg-dev="speed-10">⏩ x10</button>
+        </div>
+      </div>
+
+      <div class="rpg-dev-sec">
+        <div class="rpg-dev-sec-title">🌙 Tiến trình & Chọn Đêm</div>
+        <div class="rpg-dev-row">${nightBtns}</div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="unlock-all">🔓 Mở khóa 5 Đêm</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="finish-night">🌅 Qua đêm ngay</button>
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="reset-save">🗑 Reset Save</button>
+        </div>
+        <label class="rpg-dev-check">
+          <input type="checkbox" data-rpg-dev-check="skip-intro" ${state.devSkipIntro ? 'checked' : ''}>
+          <span>Bỏ qua Intro 10s (vào thẳng Title)</span>
+        </label>
+      </div>
+
+      <div class="rpg-dev-sec">
+        <div class="rpg-dev-sec-title">⚡ Gọi nóng Sự kiện (bỏ qua breather)</div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="ev-knock-real">🚪 Gõ (Thật)</button>
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="ev-knock-zombie">🧟 Gõ (Zombie)</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="ev-knock-hao">🧑 Lâm Hạo</button>
+        </div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="ev-eye-sweep">👁 Trăng quét</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="ev-shadow">🔦 Bóng Đen</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="ev-blackout">⚡ Cúp điện</button>
+        </div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="ev-trance">🌀 NPC Mê Mẩn</button>
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="ev-boss">🩸 Boss Đêm 5 (门)</button>
+        </div>
+      </div>
+
+      <div class="rpg-dev-sec">
+        <div class="rpg-dev-sec-title">🧪 Chỉ số & Kho đồ</div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn ${state.devGodMode ? 'active' : ''}" data-rpg-dev="toggle-god">🛡 Bất tử: ${state.devGodMode ? 'BẬT' : 'TẮT'}</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="stat-full">💯 Full 100%</button>
+        </div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn danger" data-rpg-dev="stat-bat2">🔋 Pin 2%</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="stat-hun15">🍜 Đói 15%</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="stat-hp20">🚪 Cửa 20%</button>
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="stat-air15">🌬 Khí 15%</button>
+        </div>
+        <div class="rpg-dev-row">
+          <button type="button" class="rpg-dev-btn" data-rpg-dev="full-inv">🎒 Full Kho, Tủ lạnh & Bùa (3/3)</button>
+        </div>
+      </div>`;
+  }
+
+  function ensureDevPlay(nightOverride = null) {
+    if (nightOverride !== null) {
+      beginNight(nightOverride);
+      return;
+    }
+    if (state.phase !== 'play') beginNight(state.nightIdx);
+  }
+
+  function handleDevAction(cmd) {
+    if (cmd === 'toggle') {
+      state.devOpen = !state.devOpen;
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'unlock-all') {
+      saveProgress(4, state.nightIdx);
+      if (state.phase === 'title') renderOverlayDom();
+      showToast('🔓 [DEV] Đã mở khóa cả 5 Đêm trong save!', 'ok', 2800);
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'reset-save') {
+      try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+      state.inventory = ['battery'];
+      state.missedWords = new Set();
+      if (state.phase === 'title') renderOverlayDom();
+      showToast('🗑 [DEV] Đã xóa sạch Save (moyun_rpg_progress_v1)!', '', 2800);
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'finish-night') {
+      ensureDevPlay();
+      finishNight();
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'speed-10') {
+      state.timeScale = state.timeScale === 10 ? 1 : 10;
+      updateHudDom();
+      renderDevPanel();
+      showToast(state.timeScale === 10 ? '⏩ [DEV] Bật tua nhanh x10!' : '⏩ [DEV] Về tốc độ x1.', '', 2200);
+      return;
+    }
+
+    if (cmd === 'time-2357' || cmd === 'time-0200' || cmd === 'time-0456') {
+      ensureDevPlay();
+      state.paused = false;
+      state.overlay = null;
+      if (cmd === 'time-2357') {
+        state.timeSec = 94.6;
+        state.preEclipseHush = false;
+        state.bloodTriggered = false;
+        state.eclipseTimer = 0;
+        state.eclipseEyeFired = false;
+        Sfx.setAmbient('dusk');
+        showToast('⏱ [DEV] Nhảy tới 23:57 — chuẩn bị xem chuyển cảnh Trăng Máu!', '', 3000);
+      } else if (cmd === 'time-0200') {
+        state.timeSec = 300;
+        state.preEclipseHush = true;
+        state.bloodTriggered = true;
+        state.eclipseTimer = 4.5;
+        state.eclipseEyeFired = true;
+        Sfx.setAmbient('blood');
+        showToast('⏱ [DEV] Nhảy tới 02:00 (Trăng Máu)!', '', 2600);
+      } else {
+        state.timeSec = 593.5;
+        state.preEclipseHush = true;
+        state.bloodTriggered = true;
+        state.eclipseTimer = 4.5;
+        state.eclipseEyeFired = true;
+        Sfx.setAmbient('blood');
+        showToast('⏱ [DEV] Nhảy tới 04:56 — sắp lên Bình Minh 05:00!', '', 2800);
+      }
+      renderOverlayDom();
+      updateHudDom();
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'toggle-god') {
+      state.devGodMode = !state.devGodMode;
+      if (state.devGodMode) {
+        state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100;
+        state.lockedDoorSec = 0; state.batteryDeadTimer = 0;
+      }
+      updateHudDom();
+      renderDevPanel();
+      showToast(state.devGodMode ? '🛡 [DEV] Bật Bất tử (God Mode)!' : '🛡 [DEV] Tắt Bất tử.', 'ok', 2200);
+      return;
+    }
+
+    if (cmd === 'stat-full') {
+      ensureDevPlay();
+      state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100;
+      state.lockedDoorSec = 0; state.batteryDeadTimer = 0;
+      state.npcs.forEach((n) => { n.hunger = 100; n.exhausted = false; });
+      updateHudDom();
+      showToast('💯 [DEV] Full 100% toàn bộ chỉ số & NPC!', 'ok', 2400);
+      return;
+    }
+
+    if (cmd === 'stat-bat2' || cmd === 'stat-hun15' || cmd === 'stat-hp20' || cmd === 'stat-air15') {
+      ensureDevPlay();
+      state.devGodMode = false;
+      if (cmd === 'stat-bat2') { state.battery = 2; state.batteryDeadTimer = 0; showToast('🔋 [DEV] Ép Pin = 2% (test sập nguồn)!', 'err', 2600); }
+      else if (cmd === 'stat-hun15') { state.hunger = 15; showToast('🍜 [DEV] Ép Đói = 15%!', 'err', 2400); }
+      else if (cmd === 'stat-hp20') { state.doorHp = 20; showToast('🚪 [DEV] Ép HP Cửa = 20%!', 'err', 2400); }
+      else { state.air = 15; state.lockedDoorSec = 160; showToast('🌬 [DEV] Ép Tỉnh táo / Không khí = 15%!', 'err', 2400); }
+      updateHudDom();
+      renderDevPanel();
+      return;
+    }
+
+    if (cmd === 'full-inv') {
+      ensureDevPlay();
+      state.inventory = ['lock', 'lock', 'battery', 'battery', 'tea', 'talisman'];
+      state.fridgeStock = { noodle: 5, baozi: 5, water: 5, tea: 5 };
+      state.chainIntact = true;
+      state.talismanCount = 3;
+      state.radioCooldown = 0;
+      state.coinCharmCooldown = 0;
+      state.generatorCooldown = 0;
+      state.repairCooldown = 0;
+      updateHudDom();
+      if (state.overlay) renderOverlayDom();
+      showToast('🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Xích cửa & 3/3 Bùa Chu Sa!', 'ok', 3000);
+      return;
+    }
+
+    // ---- HOT-SPAWN EVENTS (bypass breather & clear blocking major event!) ----
+    const prepEvent = (forcedNight = null) => {
+      ensureDevPlay(forcedNight);
+      state.paused = false;
+      state.overlay = null;
+      state.eventBreatherSec = 0;
+      state.activeEvent = null;
+      state.tranceEvent = null;
+      state.eyeSweep.phase = 'idle';
+      state.windowShadow.active = false;
+    };
+
+    if (cmd === 'ev-knock-real' || cmd === 'ev-knock-zombie') {
+      prepEvent();
+      const wantZ = cmd === 'ev-knock-zombie';
+      const night = curNight();
+      const list = (night && night.knocks) || [];
+      const found = list.find((k) => Boolean(k.isZombie) === wantZ) || {
+        speaker: wantZ ? 'Kẻ giả dạng (Test)' : 'Bạn phòng 403 (Test)',
+        zh: wantZ ? '喂！我没有名字，再见！快开门！' : '你好！请问你们在吗？我带了充电宝。',
+        py: wantZ ? 'Wèi! Wǒ méiyǒu míngzi, zàijiàn! Kuài kāimén!' : 'Nǐ hǎo! Qǐngwèn nǐmen zài ma? Wǒ dài le chōngdiànbǎo.',
+        vi: wantZ ? 'Này! Ta không có tên, tạm biệt!' : 'Xin chào! Xin hỏi các bạn có ở đó không?',
+        isZombie: wantZ,
+        reason: wantZ ? 'Test Zombie vi phạm Quy Tắc' : 'Test Người thật đúng Quy Tắc',
+      };
+      state.activeEvent = { type: 'knock', knock: found, timer: 0 };
+      state.doorShake = 4;
+      Sfx.knock();
+      renderOverlayDom();
+      updateHudDom();
+      showToast(wantZ ? '🧟 [DEV] Đã gọi Gõ cửa (Zombie)!' : '🚪 [DEV] Đã gọi Gõ cửa (Người thật)!', '', 3000);
+      return;
+    }
+
+    if (cmd === 'ev-knock-hao') {
+      prepEvent();
+      state.activeEvent = {
+        type: 'knock',
+        knock: {
+          speaker: 'Lâm Hạo (Phòng 403)',
+          zh: '你好！我叫林浩，是403室的中国大学生，请问可以开门吗？',
+          py: 'Nǐ hǎo! Wǒ jiào Lín Hào, shì 403 shì de Zhōngguó dàxuéshēng, qǐngwèn kěyǐ kāimén ma?',
+          vi: 'Xin chào! Mình tên Lâm Hạo, là sinh viên phòng 403, mở cửa giúp mình nhé?',
+          isZombie: false,
+          isHaoArrival: true,
+          reason: 'Xưng rõ tên 叫林浩 và danh tính 中国大学生 — chính là Lâm Hạo phòng 403!',
+        },
+        timer: 0,
+      };
+      state.doorShake = 4;
+      Sfx.knock();
+      renderOverlayDom();
+      updateHudDom();
+      showToast('🧑 [DEV] Lâm Hạo (P.403) đang gõ cửa xin vào!', 'ok', 3200);
+      return;
+    }
+
+    if (cmd === 'ev-eye-sweep') {
+      prepEvent();
+      state.bloodTriggered = true;
+      state.preEclipseHush = true;
+      state.eclipseTimer = 4.5;
+      state.eclipseEyeFired = true;
+      state.eyeSweep = { phase: 'warn', timer: 3.5, nextIn: 70, angle: 0, spotted: false };
+      Sfx.eyeWarn();
+      Sfx.setAmbient('blood');
+      renderOverlayDom();
+      updateHudDom();
+      showToast('👁 [DEV] Kích hoạt Trăng Máu quét phòng (3.5s cảnh báo)!', 'err', 3400);
+      return;
+    }
+
+    if (cmd === 'ev-shadow') {
+      prepEvent();
+      state.roomLightOn = false;
+      state.shadowLurker = { x: 146, y: 298, burn: 0, alpha: 0.45 };
+      Sfx.breath();
+      renderOverlayDom();
+      updateHudDom();
+      showToast('🔦 [DEV] Đã gọi Bóng Đen ở góc trái dưới — rọi đèn pin [F]!', 'err', 3400);
+      return;
+    }
+
+    if (cmd === 'ev-blackout') {
+      prepEvent();
+      state.blackoutActive = true;
+      state.roomLightOn = false;
+      state.screenShake = 5;
+      Sfx.zap();
+      renderOverlayDom();
+      updateHudDom();
+      showToast('⚡ [DEV] Đã kích hoạt Cúp điện — gạt Cầu dao tường phải!', 'err', 3400);
+      return;
+    }
+
+    if (cmd === 'ev-trance') {
+      prepEvent();
+      state.tranceWardSec = 0;
+      const victim = state.npcs[0];
+      if (victim) {
+        const lines = (state.story && state.story.tranceLines) || [
+          { zh: '外面的朋友在叫我…他是女老师…我要去开门！', py: 'Wàimiàn de péngyou zài jiào wǒ… tā shì nǚ lǎoshī… wǒ yào qù kāimén!', vi: 'Người bạn ngoài kia đang gọi mình…' },
+        ];
+        const line = lines[Math.floor(Math.random() * lines.length)];
+        state.tranceEvent = { npcId: victim.id, timer: 20, maxTime: 20, line };
+        Sfx.eyeWarn();
+        npcSay(victim.id, `🌀 ${line.zh}`, 19000);
+        showToast(`🌀 [DEV] ${victim.name} bị Mê Mẩn (20s) — đánh thức hoặc bấm Bùa Đồng Tiền!`, 'err', 3600);
+      }
+      renderOverlayDom();
+      updateHudDom();
+      return;
+    }
+
+    if (cmd === 'ev-boss') {
+      prepEvent(state.nightIdx === 4 ? null : 4);
+      state.talismanCount = 3;
+      triggerBossRitual(true);
+      renderDevPanel();
+    }
+  }
+
+  // ============================================================
+  // 15. INPUT & CLICK HANDLERS
   // ============================================================
   function handleInput(e) {
     if (e.target && e.target.id === 'rpg-vol-slider') {
@@ -3936,6 +4305,22 @@
   }
 
   function handleClick(e) {
+    const devCheck = e.target.closest('[data-rpg-dev-check]');
+    if (devCheck && devCheck.dataset.rpgDevCheck === 'skip-intro') {
+      state.devSkipIntro = Boolean(devCheck.checked);
+      setDevSkipIntro(state.devSkipIntro);
+      showToast(state.devSkipIntro ? '✓ [DEV] Lần sau mở game sẽ bỏ qua Intro 10s.' : '✓ [DEV] Đã bật lại Intro 10s.', '', 2400);
+      return;
+    }
+    const devNightBtn = e.target.closest('[data-rpg-dev-night]');
+    if (devNightBtn) {
+      beginNight(Number(devNightBtn.dataset.rpgDevNight));
+      renderDevPanel();
+      return;
+    }
+    const devBtn = e.target.closest('[data-rpg-dev]');
+    if (devBtn) { handleDevAction(devBtn.dataset.rpgDev); return; }
+
     const speakBtn = e.target.closest('[data-rpg-speak]');
     if (speakBtn) { speak(speakBtn.dataset.rpgSpeak); return; }
     const optBtn = e.target.closest('[data-rpg-opt]');
@@ -4021,6 +4406,7 @@
     } else if (act === 'toggle-speed') {
       state.timeScale = state.timeScale === 1 ? 2 : (state.timeScale === 2 ? 4 : 1);
       updateHudDom();
+      if (state.devOpen) renderDevPanel();
     } else if (act === 'toggle-flash') {
       if (state.battery > 0 && !state.paused) { Sfx.switchClick(); state.flashlightOn = !state.flashlightOn; updateHudDom(); }
     } else if (act === 'toggle-py') {
@@ -4039,6 +4425,12 @@
 
   function onKeydown(e) {
     if (!state.open) return;
+    if (e.key === 'F9') {
+      e.preventDefault();
+      state.devOpen = !state.devOpen;
+      renderDevPanel();
+      return;
+    }
     const k = e.key.toLowerCase();
 
     if (state.phase === 'cutscene' && (k === ' ' || k === 'escape' || k === 'enter')) {
@@ -4115,8 +4507,11 @@
     }
     state.story = storyCache.stories[0];
     state.open = true;
+    state.devOpen = false;
+    state.devSkipIntro = getDevSkipIntro();
     keys.w = keys.a = keys.s = keys.d = false;
-    startCutscene();
+    if (isDevUrlFlag() || state.devSkipIntro) showTitleScreen();
+    else startCutscene();
     requestAnimationFrame(() => rootEl.classList.add('open'));
     document.removeEventListener('keydown', onKeydown);
     document.removeEventListener('keyup', onKeyup);
@@ -4130,6 +4525,7 @@
   function close() {
     state.open = false;
     state.paused = false;
+    state.devOpen = false;
     activeWriter = null;
     keys.w = keys.a = keys.s = keys.d = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
