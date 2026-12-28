@@ -970,12 +970,13 @@
       "zh": "方便面",
       "py": "fāngbiànmiàn",
       "name": "Mì ly",
-      "hungerCooked": 28,
-      "hungerRaw": 10,
+      "hungerCooked": 38,
+      "hungerRaw": 14,
+      "airCooked": 15,
       "air": 0,
       "doorHp": 0,
       "needsBoil": true,
-      "desc": "Đem ra ấm siêu tốc ở bàn giữa nấu 8s hồi +28% Đói (ăn sống chỉ +10%)"
+      "desc": "Đem ra ấm siêu tốc bàn giữa nấu 8s hồi +38% Đói & +15% Tỉnh táo (ăn sống chỉ +14%)"
     },
     "baozi": {
       "id": "baozi",
@@ -987,7 +988,7 @@
       "air": 0,
       "doorHp": 0,
       "needsBoil": false,
-      "desc": "Ăn ngay hồi +18% Đói"
+      "desc": "Ăn nguội hồi +18% Đói"
     },
     "water": {
       "id": "water",
@@ -999,7 +1000,7 @@
       "air": 15,
       "doorHp": 0,
       "needsBoil": false,
-      "desc": "Uống ngay hồi +10% Đói & +15% Tỉnh táo / Không khí"
+      "desc": "Uống ngay hồi +10% Đói & +15% Tỉnh táo"
     },
     "tea": {
       "id": "tea",
@@ -1007,11 +1008,11 @@
       "zh": "热茶",
       "py": "rèchá",
       "name": "Trà nóng",
-      "hunger": 12,
-      "air": 8,
-      "doorHp": 20,
+      "hunger": 14,
+      "air": 16,
+      "doorHp": 16,
       "needsBoil": false,
-      "desc": "Uống ngay hồi +12% Đói & gia cố +20% HP cửa"
+      "desc": "Uống nóng hồi +14% Đói, +16% Tỉnh táo & +16% HP cửa"
     }
   },
   "roadmap": {

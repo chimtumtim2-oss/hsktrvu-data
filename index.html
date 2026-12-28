@@ -22290,34 +22290,306 @@
       display: none !important;
     }
 
-    /* RPG Blood Moon Test Entry (PC-only) */
-    .hero-utility-group .rpg-pill-btn {
-      display: none;
-      background: rgba(127, 29, 29, 0.1);
-      border-color: rgba(153, 27, 27, 0.42);
-      color: #881c1c;
+    /* ============================================================
+       BLOOD MOON FLOATING PORTAL (DESKTOP-ONLY, PRO+) & ECLIPSE FX
+       ============================================================ */
+    #moyun-bloodmoon-portal {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 84;
+      width: 214px;
+      height: 68px;
+      padding: 8px 13px 8px 11px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(220, 68, 82, 0.58);
+      background: linear-gradient(135deg, #1a090d 0%, #2b0c14 55%, #12060a 100%);
+      box-shadow:
+        0 10px 26px rgba(18, 4, 8, 0.36),
+        0 2px 6px rgba(153, 27, 27, 0.25),
+        inset 0 0 0 1px rgba(234, 179, 8, 0.22);
+      color: #f8ede3;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      outline: none;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease;
     }
-    .hero-utility-group .rpg-pill-btn .zh-main,
-    .hero-utility-group .rpg-pill-btn .vi-sub {
-      color: #881c1c;
+    #moyun-bloodmoon-portal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(251, 191, 36, 0.22) 46%, rgba(239, 68, 68, 0.28) 54%, transparent 76%);
+      transform: translateX(-135%);
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
-    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-      .hero-utility-group .rpg-pill-btn {
-        display: inline-flex;
+    #moyun-bloodmoon-portal:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: rgba(248, 113, 113, 0.88);
+      box-shadow:
+        0 14px 32px rgba(28, 5, 10, 0.48),
+        0 0 22px rgba(220, 38, 38, 0.38),
+        inset 0 0 0 1px rgba(250, 204, 21, 0.42);
+    }
+    #moyun-bloodmoon-portal:hover::before {
+      transform: translateX(135%);
+    }
+    #moyun-bloodmoon-portal:active {
+      transform: translateY(0) scale(0.985);
+    }
+    html.moyun-rpg-open #moyun-bloodmoon-portal {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+      #moyun-bloodmoon-portal {
+        display: none !important;
       }
-      .hero-utility-group .rpg-pill-btn:hover {
-        background: rgba(127, 29, 29, 0.18);
-        border-color: rgba(153, 27, 27, 0.68);
-      }
     }
-    .rpg-gate-dialog {
-      max-width: 390px;
+
+    .bm-portal-moon-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .rpg-gate-form {
+    .bm-portal-moon-halo {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.52) 0%, rgba(153, 27, 27, 0.14) 58%, transparent 74%);
+      animation: bmMoonBreathe 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .bm-portal-moon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 34%, #fca5a5 0%, #dc2626 42%, #7f1d1d 84%, #450a0a 100%);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.65), inset -4px -3px 8px rgba(15, 3, 6, 0.65);
+      overflow: hidden;
+      transition: transform 260ms ease, filter 260ms ease, box-shadow 260ms ease;
+    }
+    .bm-portal-moon::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(16, 4, 8, 0.72);
+      filter: blur(1px);
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-moon,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-moon {
+      transform: scale(1.09);
+      filter: brightness(1.22);
+      box-shadow: 0 0 22px rgba(248, 113, 113, 0.92), inset -3px -2px 6px rgba(15, 3, 6, 0.5);
+    }
+    .bm-portal-ember {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fca5a5;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
+      opacity: 0;
+      pointer-events: none;
+      animation: bmEmberRise 3.4s ease-out infinite;
+    }
+    .bm-portal-ember.e1 { left: 7px; bottom: 6px; animation-delay: 0s; }
+    .bm-portal-ember.e2 { right: 5px; bottom: 10px; width: 2.5px; height: 2.5px; animation-delay: 1.15s; }
+    .bm-portal-ember.e3 { left: 22px; bottom: 4px; width: 2px; height: 2px; background: #fde68a; animation-delay: 2.2s; }
+
+    .bm-portal-text {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .bm-portal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .bm-portal-zh {
+      font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+      font-size: 1.24rem;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: #fde4cf;
+      text-shadow: 0 0 12px rgba(220, 38, 38, 0.58);
+      white-space: nowrap;
+    }
+    .bm-portal-vi {
+      font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f4d3b8;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bm-portal-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(254, 202, 202, 0.78);
+    }
+    .bm-portal-pro-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(180, 83, 9, 0.92));
+      border: 1px solid rgba(253, 224, 71, 0.58);
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.28);
+    }
+    #moyun-bloodmoon-portal.is-unlocked .bm-portal-pro-badge {
+      display: none;
+    }
+    #moyun-bloodmoon-portal:not(.is-unlocked) .bm-portal-tag-open {
+      display: none;
+    }
+
+    @keyframes bmMoonBreathe {
+      0%, 100% { transform: scale(0.95); opacity: 0.78; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes bmEmberRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-28px) translateX(5px) scale(0.4); opacity: 0; }
+    }
+
+    /* Full-Screen Blood Moon Eclipse Portal Transition Layer */
+    #moyun-rpg-portal-fx {
+      --px: 92vw;
+      --py: 52px;
+      position: fixed;
+      inset: 0;
+      z-index: 99995;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+    }
+    #moyun-rpg-portal-fx.is-active {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #moyun-rpg-portal-fx .bm-fx-eclipse {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--px) var(--py), #2a070f 0%, #120307 42%, #050206 100%);
+      clip-path: circle(0px at var(--px) var(--py));
+      will-change: clip-path, opacity;
+    }
+    #moyun-rpg-portal-fx .bm-fx-ring {
+      position: absolute;
+      left: var(--px);
+      top: var(--py);
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      border-radius: 50%;
+      border: 2px solid rgba(248, 113, 113, 0.92);
+      box-shadow: 0 0 26px rgba(220, 38, 38, 0.85), inset 0 0 16px rgba(251, 191, 36, 0.35);
+      transform: scale(0.2);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #moyun-rpg-portal-fx .bm-fx-calli {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 280ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    #moyun-rpg-portal-fx .bm-fx-calli-zh {
+      font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+      font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+      letter-spacing: 0.22em;
+      color: #fee2e2;
+      text-shadow: 0 0 32px rgba(220, 38, 38, 0.85), 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+    #moyun-rpg-portal-fx .bm-fx-calli-vi {
+      font-family: 'Noto Serif', var(--font-ui, 'Be Vietnam Pro', sans-serif);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(254, 215, 170, 0.86);
+    }
+
+    #moyun-rpg-portal-fx.mode-enter {
+      opacity: 1;
+      transition: opacity 240ms ease;
+    }
+    #moyun-rpg-portal-fx.mode-enter .bm-fx-eclipse {
+      clip-path: circle(155vmax at var(--px) var(--py));
+      transition: clip-path 520ms cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    #moyun-rpg-portal-fx.mode-enter .bm-fx-ring {
+      animation: bmPortalRingExpand 520ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    #moyun-rpg-portal-fx.mode-enter .bm-fx-calli {
+      opacity: 0.92;
+      transform: scale(1);
+    }
+    #moyun-rpg-portal-fx.mode-enter.fade-out {
+      opacity: 0;
+    }
+
+    #moyun-rpg-portal-fx.mode-exit-cover {
+      opacity: 1;
+      transition: opacity 160ms ease;
+    }
+    #moyun-rpg-portal-fx.mode-exit-cover .bm-fx-eclipse {
+      clip-path: circle(155vmax at var(--px) var(--py));
+      transition: none;
+    }
+    #moyun-rpg-portal-fx.mode-exit-shrink {
+      opacity: 1;
+    }
+    #moyun-rpg-portal-fx.mode-exit-shrink .bm-fx-eclipse {
+      clip-path: circle(0px at var(--px) var(--py));
+      transition: clip-path 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes bmPortalRingExpand {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      70% { opacity: 0.72; }
+      100% { transform: scale(64); opacity: 0; }
     }
   </style>
 </head>
@@ -22960,15 +23232,6 @@
                   <span class="bi-nowrap">
                     <span class="zh-main">榜</span>
                     <span class="vi-sub">Bảng xếp hạng</span>
-                  </span>
-                </button>
-                <button type="button" id="btn-open-rpg" class="btn btn-pill-util rpg-pill-btn magnetic-btn" title="Ký Túc Xá Trăng Máu (Test PC)">
-                  <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                  </svg>
-                  <span class="bi-nowrap">
-                    <span class="zh-main">血月</span>
-                    <span class="vi-sub">Trăng Máu</span>
                   </span>
                 </button>
               </div>
@@ -61996,73 +62259,136 @@ function handleWordCompleted(item, opts = {}) {
       }
     })();
   </script>
-  <!-- RPG BLOOD MOON PASSWORD GATE (PC TEST ONLY) -->
-  <div id="rpg-gate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rpg-gate-title" aria-hidden="true">
-    <div class="modal-dialog rpg-gate-dialog">
-      <div class="modal-header">
-        <h2 id="rpg-gate-title" class="modal-title bi-inline">
-          <span class="zh-main">血月宿舍</span>
-          <span class="vi-sub">Ký Túc Xá Trăng Máu (Test PC)</span>
-        </h2>
-        <button type="button" id="btn-rpg-gate-close" class="modal-close-x" aria-label="Đóng">
-          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-      <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);line-height:1.5;">
-        Chế độ đang thử nghiệm nội bộ trên PC. Nhập mật khẩu mỗi lần vào:
-      </p>
-      <form id="rpg-gate-form" class="rpg-gate-form" autocomplete="off">
-        <input type="password" id="rpg-gate-input" class="text-input" placeholder="Nhập mật khẩu test…" autocomplete="new-password" required />
-        <button type="submit" id="btn-rpg-gate-submit" class="btn btn-primary" style="width:100%;">Mở khóa &amp; Vào game</button>
-        <p id="rpg-gate-error" class="modal-feedback error" aria-live="polite"></p>
-      </form>
+  <!-- BLOOD MOON FLOATING PORTAL (DESKTOP-ONLY, PRO+) -->
+  <button type="button" id="moyun-bloodmoon-portal" aria-label="Vào Ký Túc Xá Trăng Máu (血月宿舍 · 404)" title="血月宿舍 · Ký Túc Xá Trăng Máu (PC · Pro+)">
+    <span class="bm-portal-moon-wrap" aria-hidden="true">
+      <span class="bm-portal-moon-halo"></span>
+      <span class="bm-portal-moon"></span>
+      <span class="bm-portal-ember e1"></span>
+      <span class="bm-portal-ember e2"></span>
+      <span class="bm-portal-ember e3"></span>
+    </span>
+    <span class="bm-portal-text">
+      <span class="bm-portal-head">
+        <span class="bm-portal-zh">血月宿舍</span>
+        <span class="bm-portal-pro-badge">PRO</span>
+      </span>
+      <span class="bm-portal-vi">Trăng Máu · 404</span>
+      <span class="bm-portal-meta">
+        <span class="bm-portal-tag-open">PC · 2D Horror</span>
+        <span class="bm-portal-pro-hint">Mở từ gói Pro</span>
+      </span>
+    </span>
+  </button>
+
+  <!-- BLOOD MOON ECLIPSE PORTAL TRANSITION OVERLAY -->
+  <div id="moyun-rpg-portal-fx" aria-hidden="true">
+    <div class="bm-fx-eclipse"></div>
+    <div class="bm-fx-ring"></div>
+    <div class="bm-fx-calli">
+      <div class="bm-fx-calli-zh">血月降临</div>
+      <div class="bm-fx-calli-vi">Ký Túc Xá Trăng Máu · 404</div>
     </div>
   </div>
 
-  <script id="moyun-rpg-gate-module">
+  <script id="moyun-rpg-portal-module">
     (() => {
       'use strict';
 
-      // shortcut: client-side password is only for casual private testing; move to Supabase RPC if secrecy is needed
-      const RPG_TEST_PASS = '404';
-      const RPG_ASSET_VER = '1';
-
-      const btnOpen = document.getElementById('btn-open-rpg');
-      const modal = document.getElementById('rpg-gate-modal');
-      const btnClose = document.getElementById('btn-rpg-gate-close');
-      const form = document.getElementById('rpg-gate-form');
-      const input = document.getElementById('rpg-gate-input');
-      const btnSubmit = document.getElementById('btn-rpg-gate-submit');
-      const errEl = document.getElementById('rpg-gate-error');
-      if (!btnOpen || !modal || !form || !input) return;
+      const RPG_ASSET_VER = '2';
+      const portalBtn = document.getElementById('moyun-bloodmoon-portal');
+      const fxEl = document.getElementById('moyun-rpg-portal-fx');
+      if (!portalBtn || !fxEl) return;
 
       let rpgLoaded = false;
-      let rpgLoading = false;
+      let isTransitioning = false;
+      let fxAudioCtx = null;
 
       function isPcDesktop() {
-        return window.innerWidth >= 1024 && window.matchMedia('(pointer: fine)').matches;
+        return window.innerWidth >= 1024 && !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
       }
 
-      function setError(msg) {
-        if (errEl) errEl.textContent = msg || '';
+      function hasProAccess() {
+        return !!(window.MoyunAccount && typeof window.MoyunAccount.isProOrAdmin === 'function' && window.MoyunAccount.isProOrAdmin());
       }
 
-      function openGate() {
-        if (!isPcDesktop()) return;
-        input.value = '';
-        setError('');
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        setTimeout(() => input.focus(), 60);
+      function syncPortalAccessUi() {
+        const unlocked = hasProAccess();
+        portalBtn.classList.toggle('is-unlocked', unlocked);
+        const hintEl = portalBtn.querySelector('.bm-portal-pro-hint');
+        if (hintEl) hintEl.style.display = unlocked ? 'none' : '';
       }
 
-      function closeGate() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        input.value = '';
-        setError('');
+      function getPortalOrigin() {
+        const moon = portalBtn.querySelector('.bm-portal-moon') || portalBtn;
+        const rect = moon.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          return { x: Math.round(rect.left + rect.width * 0.5), y: Math.round(rect.top + rect.height * 0.5) };
+        }
+        return { x: Math.max(40, window.innerWidth - 115), y: 52 };
+      }
+
+      function setFxOrigin(pt) {
+        fxEl.style.setProperty('--px', `${pt.x}px`);
+        fxEl.style.setProperty('--py', `${pt.y}px`);
+      }
+
+      function playPortalSound(isExit) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!fxAudioCtx) fxAudioCtx = new AC();
+          if (fxAudioCtx.state === 'suspended') fxAudioCtx.resume().catch(() => {});
+          const now = fxAudioCtx.currentTime;
+          const master = fxAudioCtx.createGain();
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(isExit ? 0.16 : 0.24, now + 0.04);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + (isExit ? 0.42 : 0.95));
+          master.connect(fxAudioCtx.destination);
+
+          // Sub-bass swell
+          const sub = fxAudioCtx.createOscillator();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(isExit ? 92 : 64, now);
+          sub.frequency.exponentialRampToValueAtTime(isExit ? 44 : 34, now + (isExit ? 0.38 : 0.88));
+          sub.connect(master);
+          sub.start(now);
+          sub.stop(now + (isExit ? 0.44 : 0.96));
+
+          // Muffled bronze bell / gong overtone
+          const gong = fxAudioCtx.createOscillator();
+          const gongGain = fxAudioCtx.createGain();
+          const lp = fxAudioCtx.createBiquadFilter();
+          gong.type = 'triangle';
+          gong.frequency.setValueAtTime(isExit ? 196 : 146.8, now);
+          gong.frequency.exponentialRampToValueAtTime(isExit ? 130 : 110, now + (isExit ? 0.35 : 0.85));
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(isExit ? 520 : 680, now);
+          lp.frequency.exponentialRampToValueAtTime(160, now + (isExit ? 0.36 : 0.88));
+          gongGain.gain.setValueAtTime(0.45, now);
+          gongGain.gain.exponentialRampToValueAtTime(0.001, now + (isExit ? 0.38 : 0.9));
+          gong.connect(lp);
+          lp.connect(gongGain);
+          gongGain.connect(master);
+          gong.start(now);
+          gong.stop(now + (isExit ? 0.42 : 0.94));
+        } catch (_) {}
+      }
+
+      function waitMs(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function nextFrames(count = 2) {
+        return new Promise((resolve) => {
+          let left = count;
+          function step() {
+            left -= 1;
+            if (left <= 0) resolve();
+            else requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
       }
 
       function loadRpgAssets() {
@@ -62090,43 +62416,107 @@ function handleWordCompleted(item, opts = {}) {
               reject(new Error('File rpg/rpg.js không xuất window.MoyunRPG.open()'));
             }
           };
-          s.onerror = () => reject(new Error('Chưa tải được ./rpg/rpg.js (hãy up thư mục rpg/ ở Bước 2–3).'));
+          s.onerror = () => reject(new Error('Không thể tải ./rpg/rpg.js. Vui lòng thử lại.'));
           document.head.appendChild(s);
         });
       }
 
-      btnOpen.addEventListener('click', openGate);
-      if (btnClose) btnClose.addEventListener('click', closeGate);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeGate();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeGate();
-      });
+      function showProLockedNotice() {
+        const msg = '血月宿舍 · Ký Túc Xá Trăng Máu chỉ mở từ gói Pro trở lên.';
+        if (window.MoyunAccount && typeof window.MoyunAccount.openUpgradeModal === 'function') {
+          window.MoyunAccount.openUpgradeModal(msg);
+          const reasonEl = document.getElementById('pro-locked-reason');
+          if (reasonEl) reasonEl.textContent = msg;
+        } else {
+          window.alert(msg);
+        }
+      }
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (rpgLoading) return;
-        const entered = String(input.value || '').trim();
-        if (entered !== RPG_TEST_PASS) {
-          setError('Sai mật khẩu rồi, thử lại nhé!');
-          input.select();
+      async function enterBloodMoon() {
+        if (!isPcDesktop() || isTransitioning) return;
+        syncPortalAccessUi();
+        if (!hasProAccess()) {
+          showProLockedNotice();
           return;
         }
-        rpgLoading = true;
-        if (btnSubmit) btnSubmit.disabled = true;
-        setError('Đang tải Ký Túc Xá Trăng Máu…');
+
+        isTransitioning = true;
+        portalBtn.classList.add('is-launching');
+        const origin = getPortalOrigin();
+        setFxOrigin(origin);
+        playPortalSound(false);
+
+        fxEl.classList.remove('mode-enter', 'fade-out', 'mode-exit-cover', 'mode-exit-shrink');
+        fxEl.classList.add('is-active');
+        void fxEl.offsetWidth;
+        fxEl.classList.add('mode-enter');
+
         try {
-          await loadRpgAssets();
-          closeGate();
-          window.MoyunRPG.open();
+          const assetPromise = loadRpgAssets();
+          await Promise.all([assetPromise, waitMs(520)]);
+          await Promise.resolve(window.MoyunRPG.open());
+          await nextFrames(2);
+          fxEl.classList.add('fade-out');
+          await waitMs(260);
         } catch (err) {
-          setError((err && err.message) || 'Không thể mở chế độ game.');
+          fxEl.classList.add('fade-out');
+          await waitMs(220);
+          window.alert((err && err.message) || 'Không thể mở Ký Túc Xá Trăng Máu.');
         } finally {
-          rpgLoading = false;
-          if (btnSubmit) btnSubmit.disabled = false;
+          fxEl.classList.remove('is-active', 'mode-enter', 'fade-out', 'mode-exit-cover', 'mode-exit-shrink');
+          portalBtn.classList.remove('is-launching');
+          isTransitioning = false;
         }
-      });
+      }
+
+      async function exitToHome(closeFn) {
+        if (isTransitioning) {
+          if (typeof closeFn === 'function') closeFn();
+          return;
+        }
+        isTransitioning = true;
+        const origin = getPortalOrigin();
+        setFxOrigin(origin);
+        playPortalSound(true);
+
+        fxEl.classList.remove('mode-enter', 'fade-out', 'mode-exit-cover', 'mode-exit-shrink');
+        fxEl.classList.add('is-active');
+        void fxEl.offsetWidth;
+        fxEl.classList.add('mode-exit-cover');
+
+        await waitMs(170);
+        try {
+          if (typeof closeFn === 'function') closeFn();
+        } catch (_) {}
+        syncPortalAccessUi();
+        await nextFrames(2);
+
+        fxEl.classList.remove('mode-exit-cover');
+        fxEl.classList.add('mode-exit-shrink');
+        await waitMs(320);
+
+        fxEl.classList.remove('is-active', 'mode-exit-shrink');
+        isTransitioning = false;
+      }
+
+      portalBtn.addEventListener('click', enterBloodMoon);
+
+      // Keep Pro badge synced whenever account role pill updates
+      syncPortalAccessUi();
+      const tierPill = document.getElementById('acc-tier-pill');
+      if (tierPill && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(syncPortalAccessUi);
+        obs.observe(tierPill, { attributes: true, childList: true, characterData: true, subtree: true });
+      }
+      window.addEventListener('load', syncPortalAccessUi);
+      setTimeout(syncPortalAccessUi, 700);
+      setTimeout(syncPortalAccessUi, 2000);
+
+      window.MoyunRPGPortal = {
+        enter: enterBloodMoon,
+        exitToHome,
+        syncAccess: syncPortalAccessUi
+      };
     })();
   </script>
   <script id="pwa-sw-register">
