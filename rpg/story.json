@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "items": {
     "lock": {
       "id": "lock",
@@ -7,15 +7,15 @@
       "zh": "锁",
       "py": "suǒ",
       "name": "Khóa sắt",
-      "desc": "Giảm 1 câu hỏi khi chặn zombie ở cửa"
+      "desc": "Tự động giảm 1 câu hỏi khi đẩy lùi Zombie đập cửa"
     },
-    "flashlight": {
-      "id": "flashlight",
-      "icon": "🔦",
-      "zh": "手电筒",
-      "py": "shǒudiàntǒng",
-      "name": "Đèn pin",
-      "desc": "Soi rõ Pinyin khi trời tối + hồi 20 Pin"
+    "battery": {
+      "id": "battery",
+      "icon": "🔋",
+      "zh": "充电宝",
+      "py": "chōngdiànbǎo",
+      "name": "Pin dự phòng",
+      "desc": "Bấm dùng để hồi ngay +30% Pin phòng & đèn pin"
     },
     "tea": {
       "id": "tea",
@@ -23,7 +23,7 @@
       "zh": "热茶",
       "py": "rèchá",
       "name": "Trà nóng",
-      "desc": "Giữ tỉnh táo, hồi +20 HP cửa"
+      "desc": "Bấm dùng để giữ tỉnh táo và gia cố +25% HP cửa"
     },
     "talisman": {
       "id": "talisman",
@@ -31,20 +31,60 @@
       "zh": "朱砂符",
       "py": "zhūshāfú",
       "name": "Bùa chu sa",
-      "desc": "Tăng sức mạnh khi vẽ bùa phong ấn Đêm 5"
+      "desc": "Hỗ trợ nét dẫn và giảm sát thương khi vẽ phong ấn 门 ở Đêm 5"
     }
   },
   "fallbackVocab": {
     "1": [
+      {
+        "word": "你",
+        "pinyin": "nǐ",
+        "vi": "bạn, anh, chị"
+      },
+      {
+        "word": "好",
+        "pinyin": "hǎo",
+        "vi": "tốt, khỏe, được"
+      },
+      {
+        "word": "您",
+        "pinyin": "nín",
+        "vi": "ngài, ông, bà (kính ngữ của 你)"
+      },
+      {
+        "word": "我",
+        "pinyin": "wǒ",
+        "vi": "tôi, mình"
+      },
+      {
+        "word": "们",
+        "pinyin": "men",
+        "vi": "các, chúng (hậu tố số nhiều cho người)"
+      },
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "vi": "xin lỗi"
+      },
+      {
+        "word": "呢",
+        "pinyin": "ne",
+        "vi": "thế, còn... thì sao? (trợ từ hỏi lại)"
+      },
       {
         "word": "你好",
         "pinyin": "nǐ hǎo",
         "vi": "xin chào"
       },
       {
-        "word": "您好",
-        "pinyin": "nín hǎo",
-        "vi": "xin chào (kính ngữ)"
+        "word": "我们",
+        "pinyin": "wǒmen",
+        "vi": "chúng tôi, chúng ta"
+      },
+      {
+        "word": "不",
+        "pinyin": "bù",
+        "vi": "không"
       },
       {
         "word": "谢谢",
@@ -52,9 +92,34 @@
         "vi": "cảm ơn"
       },
       {
-        "word": "对不起",
-        "pinyin": "duìbuqǐ",
-        "vi": "xin lỗi"
+        "word": "没事",
+        "pinyin": "méishì",
+        "vi": "không có chuyện gì, không sao"
+      },
+      {
+        "word": "请问",
+        "pinyin": "qǐngwèn",
+        "vi": "xin hỏi"
+      },
+      {
+        "word": "吧",
+        "pinyin": "ba",
+        "vi": "nhé, đi, nhé nhỉ (trợ từ đề nghị/phỏng đoán)"
+      },
+      {
+        "word": "你们",
+        "pinyin": "nǐmen",
+        "vi": "các bạn"
+      },
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "vi": "đừng khách sáo, không có gì"
+      },
+      {
+        "word": "没关系",
+        "pinyin": "méi guānxi",
+        "vi": "không sao đâu"
       },
       {
         "word": "再见",
@@ -64,14 +129,186 @@
       {
         "word": "请",
         "pinyin": "qǐng",
-        "vi": "xin, mời"
+        "vi": "mời, xin vui lòng"
+      },
+      {
+        "word": "喂",
+        "pinyin": "wèi",
+        "vi": "alo, này (khi nghe điện thoại)"
       }
     ],
     "2": [
       {
-        "word": "我",
-        "pinyin": "wǒ",
-        "vi": "tôi, mình"
+        "word": "是",
+        "pinyin": "shì",
+        "vi": "là"
+      },
+      {
+        "word": "吗",
+        "pinyin": "ma",
+        "vi": "không? (trợ từ cuối câu hỏi có/không)"
+      },
+      {
+        "word": "叫",
+        "pinyin": "jiào",
+        "vi": "tên là, gọi là"
+      },
+      {
+        "word": "什么",
+        "pinyin": "shénme",
+        "vi": "cái gì, gì"
+      },
+      {
+        "word": "名字",
+        "pinyin": "míngzi",
+        "vi": "tên, họ tên"
+      },
+      {
+        "word": "人",
+        "pinyin": "rén",
+        "vi": "người"
+      },
+      {
+        "word": "大学生",
+        "pinyin": "dàxuéshēng",
+        "vi": "sinh viên đại học"
+      },
+      {
+        "word": "国",
+        "pinyin": "guó",
+        "vi": "nước, quốc gia"
+      },
+      {
+        "word": "汉语",
+        "pinyin": "Hànyǔ",
+        "vi": "tiếng Hán, tiếng Trung"
+      },
+      {
+        "word": "中文",
+        "pinyin": "Zhōngwén",
+        "vi": "tiếng Trung, chữ Trung"
+      },
+      {
+        "word": "很",
+        "pinyin": "hěn",
+        "vi": "rất"
+      },
+      {
+        "word": "非常",
+        "pinyin": "fēicháng",
+        "vi": "vô cùng, rất"
+      },
+      {
+        "word": "也",
+        "pinyin": "yě",
+        "vi": "cũng"
+      },
+      {
+        "word": "大学",
+        "pinyin": "dàxué",
+        "vi": "trường đại học"
+      },
+      {
+        "word": "中国",
+        "pinyin": "Zhōngguó",
+        "vi": "Trung Quốc"
+      },
+      {
+        "word": "都",
+        "pinyin": "dōu",
+        "vi": "đều"
+      },
+      {
+        "word": "大家",
+        "pinyin": "dàjiā",
+        "vi": "mọi người"
+      },
+      {
+        "word": "先生",
+        "pinyin": "xiānsheng",
+        "vi": "ông, anh, tiên sinh"
+      },
+      {
+        "word": "女士",
+        "pinyin": "nǚshì",
+        "vi": "bà, cô, quý bà"
+      },
+      {
+        "word": "哪",
+        "pinyin": "nǎ",
+        "vi": "nào (từ để hỏi)"
+      }
+    ],
+    "3": [
+      {
+        "word": "认识",
+        "pinyin": "rènshi",
+        "vi": "quen biết, nhận ra"
+      },
+      {
+        "word": "高兴",
+        "pinyin": "gāoxìng",
+        "vi": "vui vẻ, vui mừng"
+      },
+      {
+        "word": "他",
+        "pinyin": "tā",
+        "vi": "anh ấy, ông ấy"
+      },
+      {
+        "word": "她",
+        "pinyin": "tā",
+        "vi": "cô ấy, chị ấy, bà ấy"
+      },
+      {
+        "word": "那",
+        "pinyin": "nà",
+        "vi": "kia, đó"
+      },
+      {
+        "word": "和",
+        "pinyin": "hé",
+        "vi": "và, với"
+      },
+      {
+        "word": "他们",
+        "pinyin": "tāmen",
+        "vi": "họ, các anh ấy"
+      },
+      {
+        "word": "谁",
+        "pinyin": "shéi/shuí",
+        "vi": "ai"
+      },
+      {
+        "word": "的",
+        "pinyin": "de",
+        "vi": "của (trợ từ sở hữu/định ngữ)"
+      },
+      {
+        "word": "老师",
+        "pinyin": "lǎoshī",
+        "vi": "giáo viên, thầy/cô giáo"
+      },
+      {
+        "word": "学生",
+        "pinyin": "xuéshēng",
+        "vi": "học sinh, sinh viên"
+      },
+      {
+        "word": "这",
+        "pinyin": "zhè",
+        "vi": "này, đây"
+      },
+      {
+        "word": "她们",
+        "pinyin": "tāmen",
+        "vi": "các cô ấy, họ (nữ)"
+      },
+      {
+        "word": "同学",
+        "pinyin": "tóngxué",
+        "vi": "bạn cùng lớp, bạn học"
       },
       {
         "word": "朋友",
@@ -79,56 +316,14 @@
         "vi": "bạn bè"
       },
       {
-        "word": "名字",
-        "pinyin": "míngzi",
-        "vi": "tên"
+        "word": "男",
+        "pinyin": "nán",
+        "vi": "nam, con trai"
       },
       {
-        "word": "老师",
-        "pinyin": "lǎoshī",
-        "vi": "giáo viên, thầy/cô"
-      },
-      {
-        "word": "学生",
-        "pinyin": "xuésheng",
-        "vi": "học sinh, sinh viên"
-      },
-      {
-        "word": "中国",
-        "pinyin": "Zhōngguó",
-        "vi": "Trung Quốc"
-      }
-    ],
-    "3": [
-      {
-        "word": "今天",
-        "pinyin": "jīntiān",
-        "vi": "hôm nay"
-      },
-      {
-        "word": "明天",
-        "pinyin": "míngtiān",
-        "vi": "ngày mai"
-      },
-      {
-        "word": "现在",
-        "pinyin": "xiànzài",
-        "vi": "bây giờ"
-      },
-      {
-        "word": "几点",
-        "pinyin": "jǐ diǎn",
-        "vi": "mấy giờ"
-      },
-      {
-        "word": "晚上",
-        "pinyin": "wǎnshang",
-        "vi": "buổi tối"
-      },
-      {
-        "word": "家",
-        "pinyin": "jiā",
-        "vi": "nhà, gia đình"
+        "word": "女",
+        "pinyin": "nǚ",
+        "vi": "nữ, con gái"
       }
     ]
   },
@@ -143,51 +338,99 @@
         2,
         3
       ],
-      "rewardSc": 50,
+      "rewardSc": 60,
       "nights": [
         {
           "night": 1,
           "lessonNums": [
             1
           ],
-          "title": "Đêm 1 · Quy Tắc Đầu Tiên",
-          "duskIntro": "18:30 — Trăng ngoài cửa sổ Phòng 404 bắt đầu chuyển đỏ. Dưới khe cửa có tờ giấy ghi chú của bảo vệ, còn tin nhắn từ bạn cùng phòng gửi tới: \"Nhớ lịch sự nói {{你好|nǐ hǎo|xin chào}} với người thật, và đừng quên {{谢谢|xièxie|cảm ơn}} nếu họ mang đồ tiếp tế. Sai một chữ là mất cửa đấy!\"",
+          "title": "Đêm 1 · Lời Chào Nửa Đêm",
+          "subtitle": "Bài 1: Chào hỏi & Lịch sự",
           "rules": [
-            "Quy tắc 1: Chỉ mở cửa cho người gõ cửa lịch sự (có nói 你好 / 您好 / 请) và không đòi vào gấp.",
-            "Quy tắc 2: Ai nói câu tạm biệt (再见) lúc nửa đêm hoặc không chào hỏi đều là kẻ giả dạng — phải CHẶN CỬA ngay."
+            "Quy tắc 1: Người thật gõ cửa luôn chào lịch sự ({{你好|nǐ hǎo|xin chào}}, {{您好|nín hǎo|chào ngài}}, {{请问|qǐngwèn|xin hỏi}}, {{请|qǐng|mời/xin}}) và nói chuyện bình tĩnh.",
+            "Quy tắc 2: Kẻ nào nói {{再见|zàijiàn|tạm biệt}} lúc nửa đêm, kêu {{喂|wèi|alo/này}} cộc lốc, hoặc không chịu chào hỏi đều là ZOMBIE — phải CHẶN CỬA ngay.",
+            "Quy tắc 3: Tiết kiệm Pin! Tắt đèn trần khi không cần thiết và lục Tủ sắt / Giường tầng tìm Pin dự phòng trước 00:00."
+          ],
+          "wechat": [
+            {
+              "atSec": 6,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Tối nay ký túc xá lạ lắm... Mọi người nhớ đọc tờ Quy Tắc dán bên tường phải nhé! Gặp người thật nhớ chào {{你好|nǐ hǎo|xin chào}} và nói {{谢谢|xièxie|cảm ơn}} nếu họ mang đồ tiếp tế."
+            },
+            {
+              "atSec": 45,
+              "sender": "Bảo vệ Tầng 4",
+              "text": "Thông báo: Trước 00:00 hãy tắt bớt đèn kẻo hết Pin. Nếu nghe ai hỏi lịch sự {{请问|qǐngwèn|xin hỏi}} hoặc xin lỗi {{对不起|duìbuqǐ|xin lỗi}} thì hãy soi mắt thần thật kỹ!"
+            },
+            {
+              "atSec": 135,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "00:00 rồi! Trăng ngoài cửa sổ đỏ rực... Vừa có bóng đen đứng ngoài cửa phòng mình cứ gào {{喂|wèi|alo, này}} rồi nói {{再见|zàijiàn|tạm biệt}}! Đừng mở cho nó!"
+            },
+            {
+              "atSec": 310,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "{{我们|wǒmen|chúng ta}} cố trụ tới 05:00 nhé! Nếu lỡ chặn nhầm thì {{没关系|méi guānxi|không sao đâu}}, cứ giữ chắc cửa và đừng để Pin về 0%!"
+            },
+            {
+              "atSec": 470,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Sắp sáng rồi! {{没事|méishì|không sao đâu}}, cố cầm cự thêm chút nữa, thấy ai lễ phép nói {{不客气|bú kèqi|đừng khách sáo}} thì mới là người thật!"
+            }
           ],
           "spots": [
             {
-              "id": "desk",
-              "label": "Bàn học cũ",
-              "icon": "🪑",
-              "desc": "Lục ngăn kéo tìm đồ phòng thủ (học nhanh từ Bài 1).",
-              "rewardItem": "lock"
+              "id": "bed",
+              "label": "Giường tầng",
+              "rewardItem": "battery"
             },
             {
               "id": "locker",
-              "label": "Tủ sắt đầu giường",
-              "icon": "🗄️",
-              "desc": "Mở khóa tủ để lấy thêm tiếp tế trước 00:00.",
-              "rewardItem": "tea"
+              "label": "Tủ sắt",
+              "rewardItem": "lock"
             }
           ],
           "knocks": [
             {
-              "speaker": "Bạn cùng phòng (Phòng 403)",
-              "zh": "你好！请问你在里面吗？我给你带了水。",
-              "py": "Nǐ hǎo! Qǐngwèn nǐ zài lǐmiàn ma? Wǒ gěi nǐ dài le shuǐ.",
-              "vi": "Xin chào! Xin hỏi bạn có ở trong không? Mình mang nước cho bạn.",
+              "speaker": "Bạn phòng 403",
+              "zh": "你好！请问你们在吗？我带了充电宝。",
+              "py": "Nǐ hǎo! Qǐngwèn nǐmen zài ma? Wǒ dài le chōngdiànbǎo.",
+              "vi": "Xin chào! Xin hỏi các bạn có ở trong không? Mình mang pin dự phòng tới.",
               "isZombie": false,
-              "reason": "Chào lịch sự bằng 你好 + 请问, đúng Quy tắc 1 — là người thật!"
+              "reason": "Chào lịch sự bằng 你好 + 请问 — đúng Quy tắc 1, là người thật!"
             },
             {
-              "speaker": "Bóng đen ngoài hành lang",
-              "zh": "快开门！再见！快让我进去！",
-              "py": "Kuài kāimén! Zàijiàn! Kuài ràng wǒ jìnqù!",
-              "vi": "Mau mở cửa! Tạm biệt! Mau cho ta vào!",
+              "speaker": "Bóng đen cộc lốc",
+              "zh": "喂！快开门吧！再见！",
+              "py": "Wèi! Kuài kāimén ba! Zàijiàn!",
+              "vi": "Này! Mau mở cửa đi! Tạm biệt!",
               "isZombie": true,
-              "reason": "Không chào hỏi, đòi vào gấp và nói 再见 lúc nửa đêm — vi phạm Quy tắc 1 & 2!"
+              "reason": "Gọi 喂 cộc lốc và nói 再见 lúc nửa đêm — vi phạm Quy tắc 2!"
+            },
+            {
+              "speaker": "Cô trực tầng",
+              "zh": "您好，对不起打扰了，请问里面没事吧？",
+              "py": "Nín hǎo, duìbuqǐ dǎrǎo le, qǐngwèn lǐmiàn méishì ba?",
+              "vi": "Chào em, xin lỗi làm phiền, xin hỏi trong phòng không sao chứ?",
+              "isZombie": false,
+              "reason": "Dùng kính ngữ 您好, xin lỗi 对不起 và hỏi thăm 没事 — là người thật!"
+            },
+            {
+              "speaker": "Giọng khàn ngoài hành lang",
+              "zh": "不！再见！不客气！开门！",
+              "py": "Bù! Zàijiàn! Bú kèqi! Kāimén!",
+              "vi": "Không! Tạm biệt! Đừng khách sáo! Mở cửa!",
+              "isZombie": true,
+              "reason": "Nói năng loạn xạ, không chào hỏi và nhắc 再见 — là Zombie!"
+            },
+            {
+              "speaker": "Bạn cùng tầng",
+              "zh": "你好，请开一下门，谢谢你！",
+              "py": "Nǐ hǎo, qǐng kāi yíxià mén, xièxie nǐ!",
+              "vi": "Xin chào, xin vui lòng mở cửa giúp chút, cảm ơn bạn!",
+              "isZombie": false,
+              "reason": "Có đủ 你好, 请 và 谢谢 — hoàn toàn khớp Quy tắc 1!"
             }
           ]
         },
@@ -196,44 +439,87 @@
           "lessonNums": [
             2
           ],
-          "title": "Đêm 2 · Hành Lang Mất Điện",
-          "duskIntro": "19:00 — Điện hành lang chập chờn. Có tiếng bước chân kéo lê ngoài cửa. Trên bảng thông báo dán thêm mẩu giấy mới: \"Đêm nay kẻ giả dạng sẽ tự nhận là {{朋友|péngyou|bạn bè}} hoặc {{老师|lǎoshī|giáo viên}} của bạn. Hãy nghe kỹ chúng giới thiệu {{名字|míngzi|tên}} trước khi mở!\"",
+          "title": "Đêm 2 · Kẻ Không Tên",
+          "subtitle": "Bài 2: Giới thiệu bản thân",
           "rules": [
-            "Quy tắc 1: Người thật sẽ xưng tên hoặc chức danh rõ ràng (学生 / 老师) và nói năng bình tĩnh.",
-            "Quy tắc 2: Kẻ nào nói \"Tôi không có tên\" (没有名字) hoặc phủ nhận mình là người/bạn thì 100% là ZOMBIE."
+            "Quy tắc 1: Người thật luôn xưng tên rõ ràng ({{叫|jiào|tên là}} + tên) hoặc danh tính ({{大学生|dàxuéshēng|sinh viên đại học}}, {{先生|xiānsheng|ông/anh}}, {{女士|nǚshì|bà/cô}}).",
+            "Quy tắc 2: Kẻ nào nói không có {{名字|míngzi|tên}}, không phải người ({{不是人|bú shì rén|không phải người}}), hoặc lảng tránh câu hỏi {{什么|shénme|cái gì}} đều là ZOMBIE.",
+            "Quy tắc 3: Đêm nay điện hành lang hay sập nguồn — hãy nhớ vị trí Công tắc đèn ở tường phải!"
+          ],
+          "wechat": [
+            {
+              "atSec": 8,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Đêm 2 rồi! Tụi quái vật bắt đầu giả giọng {{大家|dàjiā|mọi người}} trong ký túc. Trước khi mở cửa phải nghe xem chúng {{叫|jiào|tên là}} {{什么|shénme|gì}} nhé!"
+            },
+            {
+              "atSec": 55,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Mình vừa gặp một bóng trắng hỏi {{汉语|Hànyǔ|tiếng Hán}} rất kỳ lạ... Nó còn không biết mình có phải {{大学生|dàxuéshēng|sinh viên đại học}} hay không nữa!"
+            },
+            {
+              "atSec": 180,
+              "sender": "Thầy trực ký túc",
+              "text": "Các em chú ý: {{中国|Zhōngguó|Trung Quốc}} lưu học sinh và sinh viên đều có thẻ tên. Nếu nghe ai nói câu lấp lửng về {{名字|míngzi|tên}} thì tuyệt đối chặn cửa!"
+            },
+            {
+              "atSec": 360,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Hành lang vừa cúp điện rồi! Cả tầng {{都|dōu|đều}} tối đen, mọi người giữ đèn pin cẩn thận, đừng để trả lời sai tốn Pin nhé!"
+            }
           ],
           "spots": [
             {
-              "id": "shelf",
-              "label": "Kệ sách",
-              "icon": "📚",
-              "desc": "Tìm đèn pin giấu sau chồng sách HSK (từ vựng Bài 2).",
-              "rewardItem": "flashlight"
+              "id": "bed",
+              "label": "Giường tầng",
+              "rewardItem": "tea"
             },
             {
-              "id": "window",
-              "label": "Bệ cửa sổ",
-              "icon": "🪟",
-              "desc": "Nhặt lá bùa ai đó làm rơi ngoài song sắt.",
-              "rewardItem": "talisman"
+              "id": "locker",
+              "label": "Tủ sắt",
+              "rewardItem": "battery"
             }
           ],
           "knocks": [
             {
               "speaker": "Giọng lạ sau khe cửa",
-              "zh": "我是你的朋友，我没有名字，快开门。",
-              "py": "Wǒ shì nǐ de péngyou, wǒ méiyǒu míngzi, kuài kāimén.",
-              "vi": "Tôi là bạn của bạn, tôi không có tên, mau mở cửa.",
+              "zh": "我什么名字也没有，我也不是人，开门吗？",
+              "py": "Wǒ shénme míngzi yě méiyǒu, wǒ yě bú shì rén, kāimén ma?",
+              "vi": "Ta chẳng có tên gì cả, ta cũng không phải người, mở cửa không?",
               "isZombie": true,
-              "reason": "Nói 没有名字 (không có tên) — vi phạm Quy tắc 2!"
+              "reason": "Không có 名字 và tự nhận 不是人 — chắc chắn là Zombie!"
             },
             {
-              "speaker": "Thầy trực ký túc",
-              "zh": "您好，我是王老师，来检查房间安全。",
-              "py": "Nín hǎo, wǒ shì Wáng lǎoshī, lái jiǎnchá fángjiān ānquán.",
-              "vi": "Chào em, tôi là thầy Vương, đến kiểm tra an toàn phòng.",
+              "speaker": "Sinh viên khoa Hán",
+              "zh": "你好，我叫林明，我是中国大学生，会说汉语。",
+              "py": "Nǐ hǎo, wǒ jiào Lín Míng, wǒ shì Zhōngguó dàxuéshēng, huì shuō Hànyǔ.",
+              "vi": "Xin chào, mình tên Lâm Minh, mình là sinh viên đại học Trung Quốc, biết nói tiếng Hán.",
               "isZombie": false,
-              "reason": "Chào lịch sự và xưng rõ 王老师 — là người thật!"
+              "reason": "Xưng rõ tên 叫林明 và danh tính 中国大学生 — là người thật!"
+            },
+            {
+              "speaker": "Cô quản lý ký túc",
+              "zh": "你好，我是李女士，在大学工作，大家都很安全吗？",
+              "py": "Nǐ hǎo, wǒ shì Lǐ nǚshì, zài dàxué gōngzuò, dàjiā dōu hěn ānquán ma?",
+              "vi": "Chào em, cô là cô Lý, làm việc ở trường đại học, mọi người đều an toàn chứ?",
+              "isZombie": false,
+              "reason": "Xưng rõ 李女士, làm ở 大学 và hỏi thăm 大家 — là người thật!"
+            },
+            {
+              "speaker": "Tiếng cào cửa sắt",
+              "zh": "你叫什么名字？哪国人？我不叫什么！",
+              "py": "Nǐ jiào shénme míngzi? Nǎ guó rén? Wǒ bú jiào shénme!",
+              "vi": "Mày tên là gì? Người nước nào? Ta không tên gì hết!",
+              "isZombie": true,
+              "reason": "Nói 我不叫什么 (không có tên) và gặng hỏi dồn dập — là Zombie!"
+            },
+            {
+              "speaker": "Anh bảo vệ",
+              "zh": "请问，我是王先生，也非常担心大家，给你们送茶。",
+              "py": "Qǐngwèn, wǒ shì Wáng xiānsheng, yě fēicháng dānxīn dàjiā, gěi nǐmen sòng chá.",
+              "vi": "Xin hỏi, tôi là ông Vương, cũng vô cùng lo cho mọi người, mang trà cho các em.",
+              "isZombie": false,
+              "reason": "Xưng rõ 王先生, dùng 请问 và quan tâm 大家 — là người thật!"
             }
           ]
         },
@@ -242,52 +528,87 @@
           "lessonNums": [
             3
           ],
-          "title": "Đêm 3 · Đồng Hồ Dừng Chạy",
-          "duskIntro": "20:00 — Kim đồng hồ treo tường dừng hẳn ở {{晚上|wǎnshang|buổi tối}}. Loa hành lang rè lên: \"Đừng trả lời kẻ hỏi {{几点|jǐ diǎn|mấy giờ}} lúc trăng máu. Kẻ giả dạng không biết {{今天|jīntiān|hôm nay}} là ngày nào đâu!\"",
+          "title": "Đêm 3 · Gương Mặt Quen Thuộc",
+          "subtitle": "Bài 3: Người quanh ta",
           "rules": [
-            "Quy tắc 1: Tuyệt đối KHÔNG mở cửa cho ai hỏi mấy giờ (几点) hoặc nói bây giờ là ban ngày/ngày mai (明天).",
-            "Quy tắc 2: Người thật sẽ nhắc đúng thời điểm hiện tại là buổi tối (晚上) hoặc hỏi đường về nhà/phòng (家)."
+            "Quy tắc 1: Người thật sẽ nói rõ họ là {{老师|lǎoshī|giáo viên}}, {{学生|xuéshēng|học sinh}}, {{同学|tóngxué|bạn cùng lớp}} hay {{朋友|péngyou|bạn bè}} của bạn và có {{认识|rènshi|quen biết}}.",
+            "Quy tắc 2: Kẻ giả dạng không biết bạn là {{谁|shéi|ai}}, nói nhầm giới tính ({{他|tā|anh ấy}} là {{女|nǚ|nữ}} / {{她|tā|cô ấy}} là {{男|nán|nam}}), hoặc bảo không quen ai hết.",
+            "Quy tắc 3: Cho người thật vào phòng sẽ giúp bạn giảm sát thương khi Zombie tông cửa!"
+          ],
+          "wechat": [
+            {
+              "atSec": 7,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Đêm 3 căng quá! Có thứ gì đó giả làm {{同学|tóngxué|bạn cùng lớp}} của mình. Bạn phải nghe kỹ xem nó có thật sự {{认识|rènshi|quen biết}} {{老师|lǎoshī|thầy cô}} và {{朋友|péngyou|bạn bè}} không!"
+            },
+            {
+              "atSec": 60,
+              "sender": "Cô Vương (Chủ nhiệm)",
+              "text": "Các {{学生|xuéshēng|học sinh}} chú ý: {{他们|tāmen|họ}} (nhóm trực đêm) gồm 2 thầy {{男|nán|nam}} sẽ đi phát pin. Ai nói lẫn lộn {{他|tā|anh ấy}} và {{她|tā|cô ấy}} là giả mạo!"
+            },
+            {
+              "atSec": 210,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Vừa có giọng nữ ngoài cửa hỏi {{谁|shéi|ai}} đang ở trong, rồi lại bảo \"{{他|tā|anh ấy}} là bạn {{女|nǚ|nữ}} của tôi\"... Nghe nổi hết cả da gà!"
+            },
+            {
+              "atSec": 390,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Rất {{高兴|gāoxìng|vui mừng}} vì Phòng 404 vẫn còn sáng đèn! Cố giữ Pin và cửa tới 05:00 nhé!"
+            }
           ],
           "spots": [
             {
               "id": "bed",
-              "label": "Gầm giường",
-              "icon": "🛏️",
-              "desc": "Kiểm tra hộp dụng cụ dưới gầm giường (từ vựng Bài 3).",
+              "label": "Giường tầng",
               "rewardItem": "lock"
             },
             {
-              "id": "thermos",
-              "label": "Bình giữ nhiệt",
-              "icon": "🫖",
-              "desc": "Pha ấm trà nóng chống cơn buồn ngủ.",
-              "rewardItem": "tea"
+              "id": "locker",
+              "label": "Tủ sắt",
+              "rewardItem": "battery"
             }
           ],
           "knocks": [
             {
-              "speaker": "Tiếng gõ dồn dập",
-              "zh": "请问，现在几点了？明天见！",
-              "py": "Qǐngwèn, xiànzài jǐ diǎn le? Míngtiān jiàn!",
-              "vi": "Xin hỏi, bây giờ mấy giờ rồi? Hẹn ngày mai nhé!",
-              "isZombie": true,
-              "reason": "Hỏi 现在几点了 (mấy giờ rồi) — dính bẫy Quy tắc 1!"
-            },
-            {
-              "speaker": "Sinh viên phòng 405",
-              "zh": "你好，今天晚上外面太黑了，我回不了家，可以借一下灯吗？",
-              "py": "Nǐ hǎo, jīntiān wǎnshang wàimiàn tài hēi le, wǒ huí bu liǎo jiā, kěyǐ jiè yíxià dēng ma?",
-              "vi": "Chào bạn, tối nay ngoài trời tối quá mình không về nhà được, cho mượn đèn chút nhé?",
+              "speaker": "Bạn cùng lớp",
+              "zh": "你好，我是你的同学，很高兴认识你，我和朋友带了电池。",
+              "py": "Nǐ hǎo, wǒ shì nǐ de tóngxué, hěn gāoxìng rènshi nǐ, wǒ hé péngyou dài le diànchí.",
+              "vi": "Chào bạn, mình là bạn cùng lớp của bạn, rất vui được quen bạn, mình và bạn bè mang pin tới.",
               "isZombie": false,
-              "reason": "Nhắc đúng 今天晚上 (tối nay) và lễ phép — là người thật!"
+              "reason": "Xưng rõ 同学, lịch sự 很高兴认识你 — là người thật!"
             },
             {
-              "speaker": "Tiếng cào cửa",
-              "zh": "现在是明天了，开门吧！",
-              "py": "Xiànzài shì míngtiān le, kāimén ba!",
-              "vi": "Bây giờ là ngày mai rồi, mở cửa đi!",
+              "speaker": "Giọng méo mó",
+              "zh": "你是谁？我不认识你，他是女学生，快开门！",
+              "py": "Nǐ shì shéi? Wǒ bú rènshi nǐ, tā shì nǚ xuéshēng, kuài kāimén!",
+              "vi": "Mày là ai? Ta không quen mày, anh ấy là nữ sinh, mau mở cửa!",
               "isZombie": true,
-              "reason": "Nói sai thời gian (现在是明天了) — vi phạm Quy tắc 1!"
+              "reason": "Không quen biết (不认识) lại nhầm giới tính 他 là 女学生 — Zombie 100%!"
+            },
+            {
+              "speaker": "Thầy giáo chủ nhiệm",
+              "zh": "您好，我是你们的老师，这是男同学小张，我们来看看你。",
+              "py": "Nín hǎo, wǒ shì nǐmen de lǎoshī, zhè shì nán tóngxué Xiǎo Zhāng, wǒmen lái kànkan nǐ.",
+              "vi": "Chào em, thầy là giáo viên của các em, đây là bạn nam Tiểu Trương, chúng tôi đến thăm em.",
+              "isZombie": false,
+              "reason": "Xưng rõ 老师 và 男同学, câu cú khớp hoàn toàn — là người thật!"
+            },
+            {
+              "speaker": "Bóng mờ ngoài cửa",
+              "zh": "那个人是谁？她们都是男老师！开门！",
+              "py": "Nàge rén shì shéi? Tāmen dōu shì nán lǎoshī! Kāimén!",
+              "vi": "Người kia là ai? Các cô ấy đều là thầy giáo nam! Mở cửa!",
+              "isZombie": true,
+              "reason": "Dùng 她们 (các cô ấy - nữ) lại bảo là 男老师 (thầy nam) — sai logic Quy tắc 2!"
+            },
+            {
+              "speaker": "Bạn nữ phòng bên",
+              "zh": "你好，我是你的朋友，她也是我们的同学，请问能进去吗？",
+              "py": "Nǐ hǎo, wǒ shì nǐ de péngyou, tā yě shì wǒmen de tóngxué, qǐngwèn néng jìnqù ma?",
+              "vi": "Chào bạn, mình là bạn của bạn, cô ấy cũng là bạn cùng lớp của chúng ta, xin hỏi vào được không?",
+              "isZombie": false,
+              "reason": "Lịch sự 你好 + 请问, xưng rõ 朋友 và 同学 — là người thật!"
             }
           ]
         },
@@ -298,52 +619,87 @@
             2,
             3
           ],
-          "title": "Đêm 4 · Hỗn Loạn Hành Lang",
-          "duskIntro": "21:30 — Cả tầng 4 tắt ngóm điện. Trăng máu rọi thẳng vào hành lang. Đêm nay quái vật trộn lẫn mọi mánh khóe từ 3 đêm trước — bạn phải ôn lại cả {{今天|jīntiān|hôm nay}}, lời chào {{你好|nǐ hǎo|xin chào}} lẫn danh tính {{学生|xuésheng|học sinh}} để không mở nhầm cửa!",
+          "title": "Đêm 4 · Hành Lang Hỗn Loạn",
+          "subtitle": "Tổng ôn Bài 1–3 (ưu tiên từ hay sai)",
           "rules": [
-            "Quy tắc 1: Kẻ gõ cửa phải vừa lịch sự (你好 / 请 / 谢谢) vừa xưng danh tính thật (学生 / 老师 / 朋友).",
-            "Quy tắc 2: Bất kỳ ai hỏi giờ (几点), nói không có tên (没有名字) hoặc nói tạm biệt (再见) đều là ZOMBIE."
+            "Quy tắc Tổng Hợp 1: Người thật phải ĐỒNG THỜI chào lịch sự (Bài 1), có tên/danh tính rõ (Bài 2) và đúng quan hệ/giới tính (Bài 3).",
+            "Quy tắc Tổng Hợp 2: Bất kỳ ai nói {{再见|zàijiàn|tạm biệt}}, không có {{名字|míngzi|tên}}, tự nhận không phải người, hay nhầm {{男|nán|nam}}/{{女|nǚ|nữ}} đều là ZOMBIE!",
+            "Quy tắc 3: Từ nào bạn từng trả lời sai sẽ xuất hiện dày hơn đêm nay — sai 1 câu mất ngay 13% Pin!"
+          ],
+          "wechat": [
+            {
+              "atSec": 6,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Đêm 4 rồi! Đêm nay quái vật trộn hết mánh khóe 3 đêm trước: vừa giả {{老师|lǎoshī|giáo viên}}, vừa giả {{大学生|dàxuéshēng|sinh viên}} để lừa {{我们|wǒmen|chúng ta}}!"
+            },
+            {
+              "atSec": 50,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Nhớ kiểm tra kỹ cả lời chào {{你好|nǐ hǎo|xin chào}}, {{名字|míngzi|tên}} và xem nó có {{认识|rènshi|quen biết}} bạn thật không nhé!"
+            },
+            {
+              "atSec": 220,
+              "sender": "Bảo vệ Tầng 4",
+              "text": "Cảnh báo! Trạm điện tầng 4 sắp quá tải, sẽ có nhiều đợt cúp điện đột ngột. Luôn để ý cột Pin!"
+            },
+            {
+              "atSec": 420,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Chỉ còn 1 đêm nữa thôi! {{大家|dàjiā|mọi người}} giữ Bùa chu sa cẩn thận cho đêm cuối nhé!"
+            }
           ],
           "spots": [
             {
-              "id": "bag",
-              "label": "Ba lô góc phòng",
-              "icon": "🎒",
-              "desc": "Ôn lại các từ dễ quên (trộn Bài 1–3) để lấy Đèn pin.",
-              "rewardItem": "flashlight"
+              "id": "bed",
+              "label": "Giường tầng",
+              "rewardItem": "battery"
             },
             {
-              "id": "altar",
-              "label": "Hộp gỗ trên tủ",
-              "icon": "📦",
-              "desc": "Giải khóa hộp gỗ để lấy Bùa chu sa chuẩn bị cho Đêm cuối.",
+              "id": "locker",
+              "label": "Tủ sắt",
               "rewardItem": "talisman"
             }
           ],
           "knocks": [
             {
-              "speaker": "Giọng thì thầm",
-              "zh": "对不起，我是学生，请问现在几点？",
-              "py": "Duìbuqǐ, wǒ shì xuésheng, qǐngwèn xiànzài jǐ diǎn?",
-              "vi": "Xin lỗi, tôi là học sinh, xin hỏi bây giờ mấy giờ?",
+              "speaker": "Giọng giả làm thầy",
+              "zh": "你好，我是老师，我没有名字，再见！",
+              "py": "Nǐ hǎo, wǒ shì lǎoshī, wǒ méiyǒu míngzi, zàijiàn!",
+              "vi": "Chào em, tôi là giáo viên, tôi không có tên, tạm biệt!",
               "isZombie": true,
-              "reason": "Dù xưng là 学生 nhưng lại hỏi 现在几点 — vi phạm Quy tắc 2!"
+              "reason": "Vừa nói 没有名字 vừa nói 再见 — vi phạm kép Quy tắc Tổng Hợp 2!"
             },
             {
-              "speaker": "Lớp trưởng",
-              "zh": "你好，我是中国朋友小陈，今天晚上我带了热茶给你，谢谢你帮忙。",
-              "py": "Nǐ hǎo, wǒ shì Zhōngguó péngyou Xiǎo Chén, jīntiān wǎnshang wǒ dài le rèchá gěi nǐ, xièxie nǐ bāngmáng.",
-              "vi": "Chào bạn, mình là bạn Trung Quốc Tiểu Trần, tối nay mình mang trà nóng cho bạn, cảm ơn bạn đã giúp.",
+              "speaker": "Lớp trưởng Tiểu Trần",
+              "zh": "你好，我叫小陈，是你们的同学，我带了热茶，谢谢你！",
+              "py": "Nǐ hǎo, wǒ jiào Xiǎo Chén, shì nǐmen de tóngxué, wǒ dài le rèchá, xièxie nǐ!",
+              "vi": "Chào bạn, mình tên Tiểu Trần, là bạn cùng lớp của các bạn, mình mang trà nóng tới, cảm ơn bạn!",
               "isZombie": false,
-              "reason": "Đủ chào hỏi, có tên rõ ràng, đúng buổi tối — người thật!"
+              "reason": "Đủ lời chào 你好, tên 小陈, quan hệ 同学 — 100% người thật!"
             },
             {
-              "speaker": "Tiếng đập cửa mạnh",
-              "zh": "我是老师，我没有名字，再见！",
-              "py": "Wǒ shì lǎoshī, wǒ méiyǒu míngzi, zàijiàn!",
-              "vi": "Ta là giáo viên, ta không có tên, tạm biệt!",
+              "speaker": "Giọng rít sau cửa",
+              "zh": "喂！我是中国女先生，我不认识大家，快开门！",
+              "py": "Wèi! Wǒ shì Zhōngguó nǚ xiānsheng, wǒ bú rènshi dàjiā, kuài kāimén!",
+              "vi": "Này! Ta là quý ông nữ Trung Quốc, ta không quen mọi người, mau mở cửa!",
               "isZombie": true,
-              "reason": "Vừa 没有名字 vừa 再见 — chắc chắn là zombie!"
+              "reason": "Gọi 喂, nhầm giới tính 女先生 (quý ông nữ) và 不认识 — là Zombie!"
+            },
+            {
+              "speaker": "Bạn lưu học sinh",
+              "zh": "请问，我是你的中国朋友，叫安娜，很高兴认识你。",
+              "py": "Qǐngwèn, wǒ shì nǐ de Zhōngguó péngyou, jiào Ānnà, hěn gāoxìng rènshi nǐ.",
+              "vi": "Xin hỏi, mình là bạn Trung Quốc của bạn, tên Anna, rất vui được quen bạn.",
+              "isZombie": false,
+              "reason": "Lịch sự 请问, rõ tên 叫安娜 và quan hệ 朋友 — là người thật!"
+            },
+            {
+              "speaker": "Tiếng đập dồn dập",
+              "zh": "对不起，我不是人，你是谁？开门吧！",
+              "py": "Duìbuqǐ, wǒ bú shì rén, nǐ shì shéi? Kāimén ba!",
+              "vi": "Xin lỗi, ta không phải người, mày là ai? Mở cửa đi!",
+              "isZombie": true,
+              "reason": "Tự nhận 不是人 — chặn cửa ngay lập tức!"
             }
           ]
         },
@@ -354,51 +710,73 @@
             2,
             3
           ],
-          "title": "Đêm 5 · Đỉnh Điểm Trăng Máu (Boss)",
-          "duskIntro": "23:00 — Đêm cuối cùng! Trăng máu đỏ rực ngay ngoài khung cửa. Chốt cửa sắt đã nứt, chỉ còn cách giữ vững phòng qua đợt gõ cửa cuối rồi dùng Bùa Chu Sa viết tay chữ phong ấn lên cánh cửa để sống sót tới bình minh!",
+          "title": "Đêm 5 · Đỉnh Điểm Trăng Máu (BOSS)",
+          "subtitle": "Tổng ôn Bài 1–3 + Phong Ấn 门",
           "rules": [
-            "Quy tắc Đêm Cuối: Mọi tiếng gõ sau 23:59 mà thúc giục mở cửa hoặc sai logic thời gian/tên đều là Boss giả dạng.",
-            "Quy tắc Phong Ấn: Khi Boss phá cửa, phải viết đúng nét chữ 门 (Cửa) bằng bút chu sa để đóng phong ấn!"
+            "Quy tắc Đêm Cuối 1: Boss Trăng Máu sẽ giả giọng mọi người để lừa bạn mở cửa — soi thật kỹ lời chào, tên và giới tính!",
+            "Quy tắc Đêm Cuối 2: Khi Boss tông cửa vào lúc gần sáng (04:30), phải chạy ra Cửa sắt bấm [E] và dùng mực chu sa VẼ CHỮ 门 (mén · Cửa) để phong ấn!",
+            "Quy tắc 3: Tuyệt đối giữ Pin > 0% cho đến khi hoàn thành phong ấn."
+          ],
+          "wechat": [
+            {
+              "atSec": 5,
+              "sender": "Lớp trưởng A Hoa",
+              "text": "Đêm cuối rồi!! Trăng máu ngoài cửa sổ to gấp đôi mọi hôm! {{大家|dàjiā|mọi người}} nhớ giữ {{朱砂符|zhūshāfú|Bùa chu sa}} để viết chữ phong ấn 门 (Cửa) khi Boss xuất hiện nhé!"
+            },
+            {
+              "atSec": 55,
+              "sender": "Tiểu Minh (P.403)",
+              "text": "Mình thấy một bóng khổng lồ đi qua hành lang... Nó cứ lặp đi lặp lại {{你好|nǐ hǎo|xin chào}} rồi {{再见|zàijiàn|tạm biệt}} bằng giọng méo mó!"
+            },
+            {
+              "atSec": 240,
+              "sender": "Cô Vương (Chủ nhiệm)",
+              "text": "Đội cứu hộ của {{大学|dàxué|trường đại học}} đang tiến lên tầng 4! Chỉ cần {{你们|nǐmen|các em}} trụ vững đến lúc phong ấn được cánh cửa là thoát!"
+            }
           ],
           "spots": [
             {
-              "id": "prep1",
-              "label": "Gia cố chốt cửa",
-              "icon": "🔧",
-              "desc": "Tổng ôn nhanh 3 bài để gia cố khóa cửa.",
-              "rewardItem": "lock"
+              "id": "bed",
+              "label": "Giường tầng",
+              "rewardItem": "battery"
             },
             {
-              "id": "prep2",
-              "label": "Mài mực chu sa",
-              "icon": "🖌️",
-              "desc": "Chuẩn bị bùa chu sa cho pha phong ấn Boss.",
+              "id": "locker",
+              "label": "Tủ sắt",
               "rewardItem": "talisman"
             }
           ],
           "knocks": [
             {
-              "speaker": "Boss Trăng Máu (giả giọng bạn)",
-              "zh": "朋友，现在几点了？我没有名字，快开门！",
-              "py": "Péngyou, xiànzài jǐ diǎn le? Wǒ méiyǒu míngzi, kuài kāimén!",
-              "vi": "Bạn ơi, bây giờ mấy giờ rồi? Tôi không có tên, mau mở cửa!",
+              "speaker": "Boss Trăng Máu (giả giọng)",
+              "zh": "喂！我是你的朋友，我没有名字，再见！快开门！",
+              "py": "Wèi! Wǒ shì nǐ de péngyou, wǒ méiyǒu míngzi, zàijiàn! Kuài kāimén!",
+              "vi": "Này! Ta là bạn mày, ta không có tên, tạm biệt! Mau mở cửa!",
               "isZombie": true,
-              "reason": "Boss giả dạng phạm liền lúc cả 2 quy tắc — chặn cửa ngay!"
+              "reason": "Boss giả dạng phạm liền lúc 3 lỗi (喂, 没有名字, 再见)!"
             },
             {
               "speaker": "Đội cứu hộ trường",
-              "zh": "你好，我们是学校的老师，今天晚上来接学生回家。",
-              "py": "Nǐ hǎo, wǒmen shì xuéxiào de lǎoshī, jīntiān wǎnshang lái jiē xuésheng huíjiā.",
-              "vi": "Chào em, chúng tôi là giáo viên của trường, tối nay đến đón sinh viên về nhà.",
+              "zh": "您好，我们是大学的老师和学生，很高兴大家没事！",
+              "py": "Nín hǎo, wǒmen shì dàxué de lǎoshī hé xuéshēng, hěn gāoxìng dàjiā méishì!",
+              "vi": "Chào em, chúng tôi là thầy cô và sinh viên của trường đại học, rất vui vì mọi người không sao!",
               "isZombie": false,
-              "reason": "Đúng quy tắc, lịch sự, rõ danh tính — tiếp tế thành công trước pha Boss!"
+              "reason": "Chào lịch sự 您好, rõ danh tính 大学的老师和学生 — người thật mang tiếp tế!"
+            },
+            {
+              "speaker": "Bóng Boss ngoài cửa",
+              "zh": "她是男老师，我不是人，开一下门吧！",
+              "py": "Tā shì nán lǎoshī, wǒ bú shì rén, kāi yíxià mén ba!",
+              "vi": "Cô ấy là thầy giáo nam, ta không phải người, mở cửa chút đi!",
+              "isZombie": true,
+              "reason": "Lẫn giới tính 她/男老师 và tự nhận 不是人 — Boss giả dạng!"
             }
           ],
           "bossSeal": {
             "char": "门",
             "pinyin": "mén",
-            "vi": "Cửa (Phong ấn cửa Phòng 404)",
-            "prompt": "Boss Trăng Máu đang tông cửa! Hãy viết đúng chữ 门 (mén · Cửa) để dán bùa chu sa phong ấn!"
+            "vi": "Cửa — Phong ấn cánh cửa Phòng 404",
+            "prompt": "BOSS TRĂNG MÁU ĐANG PHÁ CỬA! Hãy vẽ đúng từng nét chữ 门 (mén · Cửa) bằng mực chu sa để phong ấn!"
           }
         }
       ]

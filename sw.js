@@ -8,7 +8,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.mode === 'navigate') {
+  const url = new URL(event.request.url);
+  if (event.request.mode === 'navigate' || url.pathname.includes('/rpg/')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' }).catch(() => fetch(event.request))
     );
