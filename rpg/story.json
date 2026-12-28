@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "items": {
     "lock": {
       "id": "lock",
@@ -389,6 +389,11 @@
               "id": "locker",
               "label": "Tủ sắt",
               "rewardItem": "lock"
+            },
+            {
+              "id": "toolbox",
+              "label": "Hộp dụng cụ",
+              "rewardItem": "tea"
             }
           ],
           "knocks": [
@@ -478,6 +483,11 @@
               "id": "locker",
               "label": "Tủ sắt",
               "rewardItem": "battery"
+            },
+            {
+              "id": "toolbox",
+              "label": "Hộp dụng cụ",
+              "rewardItem": "lock"
             }
           ],
           "knocks": [
@@ -567,6 +577,11 @@
               "id": "locker",
               "label": "Tủ sắt",
               "rewardItem": "battery"
+            },
+            {
+              "id": "toolbox",
+              "label": "Hộp dụng cụ",
+              "rewardItem": "tea"
             }
           ],
           "knocks": [
@@ -658,6 +673,11 @@
               "id": "locker",
               "label": "Tủ sắt",
               "rewardItem": "talisman"
+            },
+            {
+              "id": "toolbox",
+              "label": "Hộp dụng cụ",
+              "rewardItem": "lock"
             }
           ],
           "knocks": [
@@ -744,6 +764,11 @@
               "id": "locker",
               "label": "Tủ sắt",
               "rewardItem": "talisman"
+            },
+            {
+              "id": "toolbox",
+              "label": "Hộp dụng cụ",
+              "rewardItem": "tea"
             }
           ],
           "knocks": [
@@ -778,6 +803,35 @@
             "vi": "Cửa — Phong ấn cánh cửa Phòng 404",
             "prompt": "BOSS TRĂNG MÁU ĐANG PHÁ CỬA! Hãy vẽ đúng từng nét chữ 门 (mén · Cửa) bằng mực chu sa để phong ấn!"
           }
+        }
+      ],
+      "introLines": [
+        "22:55 — Bạn vừa kéo vali nhận chìa khóa Phòng 404, khu ký túc xá cũ cuối hành lang tầng 4.",
+        "Trên bàn học còn sót lại mẩu giấy thấm vết mực đỏ của người ở trước: \"Đừng tin bất kỳ tiếng gõ cửa nào sau 00:00.\"",
+        "Ngoài cửa sổ song sắt, vầng trăng tròn bắt đầu sẫm lại thành màu máu…",
+        "Hãy đọc kỹ Quy Tắc trên tường, giữ chặt đèn pin và sống sót đến 05:00 sáng!"
+      ],
+      "npcLines": [
+        {
+          "name": "Tiểu Minh",
+          "zh": "你好！谢谢你开门，我们一起守住门吧！",
+          "py": "Nǐ hǎo! Xièxie nǐ kāimén, wǒmen yìqǐ shǒuzhù mén ba!",
+          "vi": "Chào bạn! Cảm ơn bạn đã mở cửa, chúng ta cùng giữ cửa nhé!",
+          "hint": "Mẹo: Nếu thấy bóng đen ngoài cửa sổ song sắt, nhớ chạy ra kéo rèm ngay kẻo tụt Pin!"
+        },
+        {
+          "name": "A Hoa",
+          "zh": "没关系，我叫阿华，是你的同学。大家都会没事的！",
+          "py": "Méi guānxi, wǒ jiào Ā Huá, shì nǐ de tóngxué. Dàjiā dōu huì méishì de!",
+          "vi": "Không sao đâu, mình tên A Hoa, là bạn cùng lớp của bạn. Mọi người đều sẽ ổn thôi!",
+          "hint": "Mẹo: Tắt đèn trần khi không cần thiết để tiết kiệm Pin, chỉ bật đèn pin [F] lúc soi tối."
+        },
+        {
+          "name": "Thầy Vương",
+          "zh": "您好，我是王老师。听清楚对方的名字和礼貌用语再开门！",
+          "py": "Nín hǎo, wǒ shì Wáng lǎoshī. Tīng qīngchu duìfāng de míngzi hé lǐmào yòngyǔ zài kāimén!",
+          "vi": "Chào em, thầy là thầy Vương. Nghe thật rõ tên và lời chào lịch sự của đối phương rồi hãy mở cửa!",
+          "hint": "Mẹo: Cửa bị nứt có thể click vào chốt khóa để gia cố lại bằng 1 câu hỏi nhanh!"
         }
       ]
     }
