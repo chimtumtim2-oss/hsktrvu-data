@@ -437,6 +437,15 @@
               "isZombie": false,
               "reason": "Có đủ 你好, 请 và 谢谢 — hoàn toàn khớp Quy tắc 1!"
             }
+          ],
+          "unlockTag": "2 NPC · Sinh tồn cơ bản",
+          "nextUnlocks": [
+            "📻 Đài Radio Dò Sóng (bàn giữa — dự báo lượt gõ cửa tiếp theo / hé lộ Quy Tắc)",
+            "🧑 NPC thứ 3: Lâm Hạo (林浩) phòng 403 chạy nạn sang hỗ trợ sửa cửa (+20% HP)",
+            "🪟 Biến đổi Phòng 404: Kính cửa sổ rạn nứt & giấy ghi chú dán vội trên tường"
+          ],
+          "radioHints": [
+            "Mẹo sóng FM: Trước 00:00 hãy tắt bớt đèn và lục Tủ sắt / Thùng mì tìm Khóa sắt & Pin dự phòng."
           ]
         },
         {
@@ -456,6 +465,11 @@
               "atSec": 8,
               "sender": "Lớp trưởng A Hoa",
               "text": "Đêm 2 rồi! Tụi quái vật bắt đầu giả giọng {{大家|dàjiā|mọi người}} trong ký túc. Trước khi mở cửa phải nghe xem chúng {{叫|jiào|tên là}} {{什么|shénme|gì}} nhé!"
+            },
+            {
+              "atSec": 18,
+              "sender": "Lâm Hạo (P.403)",
+              "text": "Phòng 403 hỏng khóa rồi!! Mình {{叫|jiào|tên là}} 林浩 (Lâm Hạo), là {{大学生|dàxuéshēng|sinh viên đại học}} ở sát vách! Lát nữa mình chạy sang gõ cửa 404 xin trú nhờ, nhớ mở cửa cho mình nhé!"
             },
             {
               "atSec": 55,
@@ -536,6 +550,16 @@
               "isZombie": false,
               "reason": "Xưng rõ 王先生, dùng 请问 và quan tâm 大家 — là người thật!"
             }
+          ],
+          "unlockTag": "📻 Radio · 🧑 Lâm Hạo",
+          "nextUnlocks": [
+            "🪙 Bùa Đồng Tiền (cạnh cửa 404 — quét & đánh thức NPC bị thôi miên)",
+            "🌀 Sự kiện mới: NPC Mê Mẩn (bị Trăng Máu thôi miên đòi mở cửa — cứu trong 20s!)",
+            "💧 Biến đổi Phòng 404: Vệt nước đen & dấu tay mờ rỉ chân cửa, đèn trần nháy rõ hơn"
+          ],
+          "radioHints": [
+            "Tín hiệu ẩn Đêm 2: Người thật luôn xưng rõ tên (叫…) hoặc danh tính (大学生 / 先生 / 女士).",
+            "Tín hiệu ẩn Đêm 2: Cho Lâm Hạo (林浩) vào phòng sẽ sửa cửa nhanh hơn (+20% HP), nhưng nhớ trữ thêm đồ ăn!"
           ]
         },
         {
@@ -635,6 +659,16 @@
               "isZombie": false,
               "reason": "Lịch sự 你好 + 请问, xưng rõ 朋友 và 同学 — là người thật!"
             }
+          ],
+          "unlockTag": "🪙 Bùa Đồng Tiền · 🌀 Mê Mẩn",
+          "nextUnlocks": [
+            "⚡ Máy Phát Điện Quay Tay (góc trái dưới — giải từ hay sai nạp +22% Pin)",
+            "⛓ Dây Xích An Toàn cửa 404 (đỡ đòn đầu & giảm 1 câu nếu lỡ mở nhầm Zombie)",
+            "🌫 Biến đổi Phòng 404: Sương đỏ rỉ qua khe cửa sổ & mưa máu rơi dày hơn"
+          ],
+          "radioHints": [
+            "Tín hiệu ẩn Đêm 3: Nếu thấy bạn cùng phòng đứng quay mặt vào tường tỏa khói đỏ, đánh thức ngay trong 20s!",
+            "Tín hiệu ẩn Đêm 3: Kẻ giả dạng hay lẫn lộn giới tính 他 (nam) và 她 (nữ) — soi mắt thần thật kỹ!"
           ]
         },
         {
@@ -736,6 +770,15 @@
               "isZombie": true,
               "reason": "Tự nhận 不是人 — chặn cửa ngay lập tức!"
             }
+          ],
+          "unlockTag": "⚡ Máy Sạc · ⛓ Xích Cửa",
+          "nextUnlocks": [
+            "🖋 Nghiên Mực Chu Sa & Bút Lông (bàn giữa — tích đủ 3/3 lá bùa trấn trạch)",
+            "🩸 Đại trận Boss Trăng Máu vẽ chữ 门 với cả 3 bạn cùng phòng hợp lực hỗ trợ!"
+          ],
+          "radioHints": [
+            "Tín hiệu ẩn Đêm 4: Dây Xích An Toàn trên cửa 404 đỡ được 1 lần mở nhầm Zombie — đứt nhớ sửa lại!",
+            "Tín hiệu ẩn Đêm 4: Quay Máy Phát Điện sau 00:00 rất ồn, dễ gọi khách ngoài hành lang tới sớm hơn."
           ]
         },
         {
@@ -822,7 +865,13 @@
             "pinyin": "mén",
             "vi": "Cửa — Phong ấn cánh cửa Phòng 404",
             "prompt": "BOSS TRĂNG MÁU ĐANG PHÁ CỬA! Hãy vẽ đúng từng nét chữ 门 (mén · Cửa) bằng mực chu sa để phong ấn!"
-          }
+          },
+          "unlockTag": "🖋 Nghiên Chu Sa · 🩸 Boss 门",
+          "nextUnlocks": [],
+          "radioHints": [
+            "Tín hiệu Đêm Cuối: Đẩy lùi quái, dò Radio, cứu NPC Mê Mẩn hoặc học cùng bạn để nạp đủ 3/3 lá bùa trấn trạch!",
+            "Tín hiệu Đêm Cuối: Khi Nghiên Mực Chu Sa đủ 3/3 bùa, chạy ra bàn giữa hoặc cửa 404 vẽ chữ 门 phong ấn!"
+          ]
         }
       ],
       "introLines": [
@@ -876,6 +925,34 @@
           "vi": "Không sao đâu! Đói thì ra tủ lạnh lấy đồ ăn, có quái đập cửa mình sẽ ra giữ giúp bạn!",
           "hint": "Đừng khóa kín cửa quá 150s kẻo ngột ngạt! Canh lúc hành lang im ắng nhớ hé cửa thông gió 6 giây.",
           "orderLabel": "🛡 Ra lệnh ra giữ cửa (-35% sát thương)"
+        },
+        {
+          "id": "linhao",
+          "name": "Lâm Hạo",
+          "zhName": "林浩",
+          "role": "Phòng 403 chạy nạn · Sửa cửa & cầu dao (+20% HP)",
+          "zh": "你好！我叫林浩，谢谢你们收留我！门和电闸交给我修吧！",
+          "py": "Nǐ hǎo! Wǒ jiào Lín Hào, xièxie nǐmen shōuliú wǒ! Mén hé diànzhá jiāo gěi wǒ xiū ba!",
+          "vi": "Chào bạn! Mình tên Lâm Hạo, cảm ơn các bạn đã cho trú nhờ! Cửa và cầu dao để mình sửa cho!",
+          "hint": "Đài Radio trên bàn giữa có thể dự báo lượt gõ cửa tiếp theo là người thật hay quái vật!",
+          "orderLabel": "🔧 Ra lệnh canh sửa cửa & cầu dao (+20% HP)"
+        }
+      ],
+      "tranceLines": [
+        {
+          "zh": "外面的朋友在叫我…他是女老师…我要去开门！",
+          "py": "Wàimiàn de péngyou zài jiào wǒ… tā shì nǚ lǎoshī… wǒ yào qù kāimén!",
+          "vi": "Người bạn ngoài kia đang gọi mình… anh ấy là cô giáo nữ… mình phải ra mở cửa!"
+        },
+        {
+          "zh": "我不认识你们…她们都是男同学…把门打开吧！",
+          "py": "Wǒ bú rènshi nǐmen… tāmen dōu shì nán tóngxué… bǎ mén dǎkāi ba!",
+          "vi": "Mình không quen các bạn… các cô ấy đều là bạn nam… mở cửa ra đi!"
+        },
+        {
+          "zh": "月亮好漂亮…那个人是谁？快点开门请他进来！",
+          "py": "Yuèliang hǎo piàoliang… nàge rén shì shéi? Kuàidiǎn kāimén qǐng tā jìnlái!",
+          "vi": "Mặt trăng đẹp quá… người kia là ai vậy? Mau mở cửa mời hắn vào!"
         }
       ]
     }

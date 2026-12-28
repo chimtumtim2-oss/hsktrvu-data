@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORY_URL = './rpg/story.json?v=5';
+  const STORY_URL = './rpg/story.json?v=6';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
   const CW = 640;
   const CH = 360;
@@ -19,14 +19,16 @@
     peepMimic: './rpg/assets/peephole-mimic.webp',
     portraitMinh: './rpg/assets/portrait-minh.webp',
     portraitKiet: './rpg/assets/portrait-kiet.webp',
+    portraitHao: './rpg/assets/portrait-hao.webp',
   };
 
   // Exact Window Glass Opening measured from room-dorm404.webp (640x360 space)
   const WIN = { x: 256, y: 36, w: 126, h: 62, cx: 319, cy: 67 };
 
-  // Overlays that trigger Smart Full World Freeze (clock, stats, events, lurkers paused!)
+  // Overlays that trigger Smart Full World Freeze (clock, stats, events, lurkers, trance paused!)
   const FULL_FREEZE_OVERLAYS = new Set([
     'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause', 'jumpscare',
+    'radio', 'coinCharm', 'generator', 'tranceWake', 'chainRepair', 'inkstone',
   ]);
   const READING_OVERLAYS = new Set(['wechat', 'rules']);
 
@@ -56,6 +58,7 @@
   let lastHudStamp = '';
   let savedHtmlOverflow = '';
   let savedBodyOverflow = '';
+  let savedScrollY = 0;
 
   // ============================================================
   // 1. WEB AUDIO API HORROR SYNTHESIZER (0 MP3, AMBIENT + VOLUME)
@@ -565,6 +568,11 @@
         shirt: '#d6dbe0', hairOut: '#19181c', hairMid: '#2b292e', hairHi: '#47444c',
         pantOut: '#1d2226', pantMid: '#2f373d', pantHi: '#444f57', glasses: false,
       }),
+      linhao: bakeChar({
+        coatOut: '#242b1c', coatMid: '#414f31', coatHi: '#5a6e44', coatDark: '#303b24',
+        shirt: '#9ca3af', hairOut: '#1c1512', hairMid: '#3b2a22', hairHi: '#573f33',
+        pantOut: '#1c2026', pantMid: '#2e3540', pantHi: '#434d5c', glasses: true,
+      }),
       zombie: zc,
     };
     return baked;
@@ -596,20 +604,24 @@
   ];
 
   const INTERACTABLES = [
-    { id: 'window', x: 254, y: 128, w: 130, h: 24, anchorX: 319, anchorY: 112 },
-    { id: 'locker', x: 52, y: 164, w: 56, h: 64, anchorX: 84, anchorY: 172 },
-    { id: 'fridge', x: 42, y: 224, w: 50, h: 58, anchorX: 70, anchorY: 230 },
-    { id: 'kettle', x: 246, y: 168, w: 68, h: 68, anchorX: 272, anchorY: 166 },
-    { id: 'phone', x: 326, y: 168, w: 70, h: 68, anchorX: 372, anchorY: 184 },
-    { id: 'switch', x: 542, y: 168, w: 44, h: 34, anchorX: 576, anchorY: 182 },
-    { id: 'rules', x: 562, y: 188, w: 54, h: 36, anchorX: 590, anchorY: 192 },
-    { id: 'supplyBox', x: 544, y: 224, w: 52, h: 38, anchorX: 568, anchorY: 226 },
-    { id: 'breaker', x: 560, y: 256, w: 58, h: 42, anchorX: 598, anchorY: 246 },
-    { id: 'door', x: 278, y: 276, w: 84, h: 60, anchorX: 320, anchorY: 280 },
+    { id: 'window', x: 254, y: 128, w: 130, h: 24, anchorX: 319, anchorY: 112, minNight: 1 },
+    { id: 'locker', x: 52, y: 164, w: 56, h: 64, anchorX: 84, anchorY: 172, minNight: 1 },
+    { id: 'fridge', x: 42, y: 224, w: 50, h: 58, anchorX: 70, anchorY: 230, minNight: 1 },
+    { id: 'kettle', x: 246, y: 164, w: 58, h: 66, anchorX: 272, anchorY: 164, minNight: 1 },
+    { id: 'radio', x: 338, y: 156, w: 50, h: 38, anchorX: 364, anchorY: 158, minNight: 2 },
+    { id: 'inkstone', x: 304, y: 188, w: 44, h: 44, anchorX: 324, anchorY: 184, minNight: 5 },
+    { id: 'phone', x: 356, y: 196, w: 40, h: 40, anchorX: 374, anchorY: 194, minNight: 1 },
+    { id: 'switch', x: 542, y: 168, w: 44, h: 34, anchorX: 576, anchorY: 182, minNight: 1 },
+    { id: 'rules', x: 562, y: 188, w: 54, h: 36, anchorX: 590, anchorY: 192, minNight: 1 },
+    { id: 'supplyBox', x: 544, y: 224, w: 52, h: 38, anchorX: 568, anchorY: 226, minNight: 1 },
+    { id: 'breaker', x: 560, y: 256, w: 58, h: 42, anchorX: 598, anchorY: 246, minNight: 1 },
+    { id: 'generator', x: 112, y: 294, w: 46, h: 42, anchorX: 134, anchorY: 296, minNight: 4 },
+    { id: 'coinCharm', x: 356, y: 282, w: 34, h: 44, anchorX: 368, anchorY: 284, minNight: 3 },
+    { id: 'door', x: 278, y: 276, w: 78, h: 60, anchorX: 320, anchorY: 280, minNight: 1 },
   ];
 
   // ============================================================
-  // 5. GAME STATE (WITH EVENT MUTEX + BREATHER + JUMPSCARE TIMER)
+  // 5. GAME STATE (WITH EVENT MUTEX + BREATHER + 5-NIGHT UNLOCKS)
   // ============================================================
   const keys = { w: false, a: false, s: false, d: false };
   const mouse = { x: CW / 2, y: CH / 2, active: false };
@@ -631,6 +643,7 @@
     eventBreatherSec: 0,
     // Jumpscare reveal timer (0.9s when accidentally opening door for Zombie)
     jumpscareTimer: 0,
+    chainCaughtJumpscare: false,
     // 4-Beat Cinematic 00:00 Blood Moon Eclipse
     preEclipseHush: false,
     bloodTriggered: false,
@@ -657,6 +670,19 @@
     curtainClosed: false,
     curtainProgress: 0,
     repairCooldown: 0,
+    // 5-Night Evolution Mechanics
+    radioCooldown: 0,
+    radioCtx: null,
+    nextKnockForecast: null,
+    coinCharmCooldown: 0,
+    tranceWardSec: 0,
+    tranceEvent: null,
+    tranceWakeCtx: null,
+    generatorCooldown: 0,
+    generatorCtx: null,
+    chainIntact: false,
+    chainRepairCtx: null,
+    talismanCount: 0,
     kettle: { active: false, timeLeft: 0, ready: false },
     fridgeStock: { noodle: 2, baozi: 2, water: 2, tea: 1 },
     fridgeLightAmt: 0,
@@ -768,7 +794,8 @@
       state.activeEvent ||
       state.eyeSweep.phase !== 'idle' ||
       state.blackoutActive ||
-      state.windowShadow.active
+      state.windowShadow.active ||
+      state.tranceEvent
     );
   }
 
@@ -776,20 +803,79 @@
     state.eventBreatherSec = 12 + Math.random() * 3; // Mandatory 12-15s calm breather!
   }
 
+  function addBossTalisman(sourceLabel) {
+    if (state.nightIdx < 4 || state.talismanCount >= 3) return;
+    state.talismanCount = Math.min(3, state.talismanCount + 1);
+    if (state.talismanCount >= 3) {
+      Sfx.ok();
+      showToast(`🖋 Đủ 3/3 lá bùa trấn trạch (${sourceLabel})! Ra Nghiên Mực Chu Sa bàn giữa kích hoạt đại trận 门!`, 'ok', 5200);
+    } else {
+      showToast(`🖋 Nghiên Mực Chu Sa tích tụ: ${state.talismanCount}/3 lá bùa (${sourceLabel})!`, 'ok', 3600);
+    }
+  }
+
+  function triggerBossRitual(fromInkstone = false) {
+    const night = curNight();
+    if (!night || !night.bossSeal) return;
+    state.bossTriggered = true;
+    state.activeEvent = { type: 'boss', timer: 0 };
+    state.doorShake = 14;
+    state.screenShake = 10;
+    Sfx.slam(true);
+    Sfx.screech();
+    spawnDoorDust(22);
+    // All 3 roommates cheer and split final support duties!
+    npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
+    npcSay('ajie', '我顶住铁门！快画“门”字！(Mình giữ cửa sắt, vẽ chữ 门 đi!)', 6000);
+    npcSay('linhao', '我锁死插销！大家一定能活下去！(Mình khóa chốt, cả 3 cùng trụ!)', 6000);
+    if (fromInkstone) {
+      showToast('🖋 Đại trận Chu Sa đã mở! Cả 3 bạn cùng giữ cửa — hãy vẽ chữ 门 phong ấn!', 'ok', 5500);
+      openOverlay('boss');
+      mountBossWriter(night.bossSeal.char);
+    } else {
+      showToast('🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) vẽ bùa 门 ngay!', 'err', 6000);
+    }
+  }
+
   function computeObjectiveHint() {
     if (state.phase !== 'play') return '';
+    const nightNum = state.nightIdx + 1;
+    if (state.tranceEvent) {
+      const tn = state.npcs.find((n) => n.id === state.tranceEvent.npcId);
+      return `🌀 KHẨN CẤP (${Math.ceil(state.tranceEvent.timer)}s): ${tn ? tn.name : 'Bạn'} bị MÊ MẨN đòi mở cửa! Đánh thức hoặc dùng Bùa Đồng Tiền!`;
+    }
     if (state.eyeSweep.phase !== 'idle') return '⚠ CẢNH BÁO: Tắt đèn trần, tắt đèn pin [F] & kéo rèm cửa sổ!';
     if (state.activeEvent && state.activeEvent.type === 'boss') return '🩸 BOSS TÔNG CỬA · Chạy ra Cửa 404 vẽ bùa phong ấn 门!';
     if (state.activeEvent && state.activeEvent.type === 'slam') return '⚔ Zombie đang đập cửa · Chạy ra Cửa 404 giải Hệ Thống!';
     if (state.blackoutActive) return '⚡ Mất điện · Bật đèn pin [F] gạt Cầu dao tường phải!';
     if (state.windowShadow.active && !state.curtainClosed) return '👁 Bóng đen ngoài cửa sổ · Chạy lại kéo rèm trong 10s!';
-    if (state.activeEvent && state.activeEvent.type === 'knock') return '🚪 Có tiếng gõ cửa · Ra Cửa 404 soi mắt thần!';
+    if (state.activeEvent && state.activeEvent.type === 'knock') {
+      if (state.activeEvent.knock && state.activeEvent.knock.isHaoArrival) {
+        return '🚪 Lâm Hạo (P.403) đang gõ cửa xin trú nhờ · Ra soi mắt thần!';
+      }
+      return '🚪 Có tiếng gõ cửa · Ra Cửa 404 soi mắt thần!';
+    }
     if (state.shadowLurker) return '🔦 Bóng Đen trong góc tối · Rọi đèn pin [F] 2.5s để đốt tan!';
+    if (nightNum >= 5 && state.talismanCount >= 3 && !state.bossTriggered) {
+      return '🖋 Đủ 3/3 bùa trấn trạch! Chạy ra Nghiên Mực Chu Sa bàn giữa kích hoạt phong ấn 门!';
+    }
     if (state.kettle.ready) return '🍜 Mì ly chín rồi · Ra bàn giữa ăn ngay (+28% Đói)';
     if (state.hunger < 30) return '🍜 Bụng đói · Mở Tủ lạnh bên trái ăn hoặc đun mì ly';
     if (state.air < 40) return '🌬 Phòng ngột ngạt · Canh hành lang êm hé cửa thông gió';
-    if (state.battery < 25) return '🔋 Pin yếu · Tắt bớt đèn hoặc dùng Pin dự phòng [E]';
-    if (!state.bloodTriggered) return '🌙 Chuẩn bị trước 00:00 · Đọc Quy Tắc [R] & WeChat [Q]';
+    if (state.battery < 25) {
+      return nightNum >= 4 && state.generatorCooldown <= 0
+        ? '🔋 Pin yếu · Quay Máy Phát Điện góc trái dưới (+22% Pin) hoặc dùng [E]!'
+        : '🔋 Pin yếu · Tắt bớt đèn hoặc dùng Pin dự phòng [E]';
+    }
+    if (!state.bloodTriggered) {
+      if (nightNum === 2) return '📻 Mở khóa mới: Đài Radio bàn giữa · Chờ tin Lâm Hạo (P.403) trên WeChat [Q]';
+      if (nightNum === 3) return '🪙 Mở khóa mới: Bùa Đồng Tiền cạnh cửa 404 · Cảnh giác NPC bị Mê Mẩn!';
+      if (nightNum === 4) return '⚡⛓ Mở khóa mới: Máy Phát Điện (góc trái dưới) & Dây Xích An Toàn trên cửa 404';
+      if (nightNum === 5) return `🖋 Nghiên Mực Chu Sa bàn giữa (${state.talismanCount}/3 bùa) · Chuẩn bị trận cuối!`;
+      return '🌙 Chuẩn bị trước 00:00 · Đọc Quy Tắc [R] & WeChat [Q]';
+    }
+    if (nightNum === 5) return `🖋 Tích bùa Nghiên Chu Sa (${state.talismanCount}/3): đẩy quái / Radio / cứu NPC / học nhanh`;
+    if (nightNum === 4 && !state.chainIntact) return '⛓ Dây Xích An Toàn đã đứt · Ra Cửa 404 sửa lại khi hành lang yên tĩnh!';
     return '🩸 Sống sót đến 05:00 · Lắng nghe tiếng gõ cửa & giữ Pin';
   }
 
@@ -829,13 +915,32 @@
   function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
 
   // ============================================================
-  // 7. EVENT SCHEDULER, 2 ROOMMATES & NIGHT LIFECYCLE
+  // 7. EVENT SCHEDULER, ROOMMATES (2->3 NPC) & NIGHT LIFECYCLE
   // ============================================================
   function buildNightEvents(night) {
     const events = [];
     const knocks = shuffle(night.knocks || []);
     let kCursor = 0;
     const nextKnock = () => (knocks.length ? knocks[kCursor++ % knocks.length] : null);
+
+    // Night 2 Special Early Event (~23:19 = 32s): Lâm Hạo from room 403 arrives asking for shelter!
+    if (night.night === 2) {
+      events.push({
+        atSec: 32,
+        type: 'knock',
+        knock: {
+          speaker: 'Lâm Hạo (Phòng 403)',
+          zh: '你好！我叫林浩，是403室的中国大学生，请问可以开门吗？',
+          py: 'Nǐ hǎo! Wǒ jiào Lín Hào, shì 403 shì de Zhōngguó dàxuéshēng, qǐngwèn kěyǐ kāimén ma?',
+          vi: 'Xin chào! Mình tên Lâm Hạo, là sinh viên đại học Trung Quốc phòng 403, xin hỏi mở cửa được không?',
+          isZombie: false,
+          isHaoArrival: true,
+          reason: 'Xưng rõ tên 叫林浩 và danh tính 中国大学生 — chính là Lâm Hạo phòng 403!',
+        },
+        fired: false,
+      });
+    }
+
     const targetCount = Math.min(9, 6 + night.night);
     const endWindow = night.bossSeal ? BOSS_TIME_SEC - 20 : NIGHT_DURATION_SEC - 24;
     const startWindow = MIDNIGHT_SEC + 16;
@@ -848,12 +953,14 @@
       const roll = Math.random();
       let type = 'knock';
       if (i === 1) type = 'knock';
-      else if (i === 2 && night.night >= 2) type = 'blackout';
+      else if (i === 2 && night.night >= 3) type = 'trance';
+      else if (i === 2 && night.night === 2) type = 'blackout';
       else if (i === 3) type = 'windowShadow';
+      else if (i === 5 && night.night >= 3 && Math.random() < 0.72) type = 'trance';
       else if (i === 4 || i === targetCount - 1) type = 'slam';
-      else if (roll < 0.2) type = 'blackout';
-      else if (roll < 0.34) type = 'windowShadow';
-      else if (roll < 0.56) type = 'slam';
+      else if (roll < 0.18) type = 'blackout';
+      else if (roll < 0.32) type = 'windowShadow';
+      else if (roll < 0.54) type = 'slam';
       else type = 'knock';
 
       events.push({
@@ -865,11 +972,37 @@
     return events;
   }
 
-  function createBuiltInRoommates() {
+  function makeLinHaoNpc(startAtDoor = false) {
+    const defs = (state.story && state.story.roommates) || [];
+    const lhDef = defs.find((d) => d.id === 'linhao') || {
+      id: 'linhao', name: 'Lâm Hạo', zhName: '林浩',
+      zh: '你好！我叫林浩，谢谢你们收留我！门和电闸交给我修吧！',
+      py: 'Nǐ hǎo! Wǒ jiào Lín Hào, xièxie nǐmen shōuliú wǒ! Mén hé diànzhá jiāo gěi wǒ xiū ba!',
+      vi: 'Chào bạn! Mình tên Lâm Hạo, cảm ơn các bạn cho trú nhờ! Cửa và cầu dao để mình sửa!',
+      hint: 'Đài Radio trên bàn giữa có thể dự báo lượt gõ cửa tiếp theo là người thật hay quái vật!',
+      orderLabel: '🔧 Ra lệnh canh sửa cửa & cầu dao (+20% HP)',
+    };
+    return {
+      id: 'linhao', name: lhDef.name, zhName: lhDef.zhName || '林浩', def: lhDef, spriteKey: 'linhao',
+      portraitUrl: ASSET_URLS.portraitHao,
+      x: startAtDoor ? 320 : 210, y: startAtDoor ? 316 : 162,
+      homeX: 210, homeY: 162, patrolX: 468, patrolY: 256,
+      targetX: 210, targetY: 162,
+      wanderTimer: 5.0, dir: 'down', walkFrame: 0, hunger: 95, exhausted: false, order: 'none', helpCd: 0, bubble: '', bubbleUntil: 0,
+    };
+  }
+
+  function addLinHaoNpc() {
+    if (state.npcs.some((n) => n.id === 'linhao')) return;
+    state.npcs.push(makeLinHaoNpc(true));
+    npcSay('linhao', '谢谢你们开门！我叫林浩，403室撑不住了！(Cảm ơn đã cho vào!)', 5200);
+  }
+
+  function createBuiltInRoommates(nightIdx = 0) {
     const defs = (state.story && state.story.roommates) || [];
     const xmDef = defs[0] || { id: 'xiaoming', name: 'Tiểu Minh', zhName: '小明', zh: '你好！', py: 'Nǐ hǎo!', vi: 'Chào bạn!', hint: 'Tắt đèn khi Con Mắt quét!', orderLabel: '🪟 Canh & kéo rèm cửa sổ' };
     const ajDef = defs[1] || { id: 'ajie', name: 'A Kiệt', zhName: '阿杰', zh: '没关系！', py: 'Méi guānxi!', vi: 'Không sao đâu!', hint: 'Nhớ ăn đồ trong tủ lạnh!', orderLabel: '🛡 Ra giữ cửa (-35% sát thương)' };
-    return [
+    const list = [
       {
         id: 'xiaoming', name: xmDef.name, zhName: xmDef.zhName || '小明', def: xmDef, spriteKey: 'xiaoming',
         portraitUrl: ASSET_URLS.portraitMinh,
@@ -883,6 +1016,9 @@
         wanderTimer: 5.5, dir: 'right', walkFrame: 0, hunger: 100, exhausted: false, order: 'none', helpCd: 0, bubble: '', bubbleUntil: 0,
       },
     ];
+    // Night 3, 4, 5 (including direct jump from Title Screen): Lâm Hạo is already in Dorm 404!
+    if (nightIdx >= 2) list.push(makeLinHaoNpc(false));
+    return list;
   }
 
   function startCutscene() {
@@ -905,7 +1041,9 @@
     state.eclipseTimer = 4.0;
     state.curtainClosed = false;
     state.curtainProgress = 0;
-    state.npcs = createBuiltInRoommates();
+    const saved = loadProgress();
+    const previewIdx = saved ? saved.maxUnlockedNight : 0;
+    state.npcs = createBuiltInRoommates(previewIdx);
     Sfx.setAmbient('blood');
     renderShell();
     renderOverlayDom();
@@ -934,12 +1072,14 @@
   function beginNight(idx) {
     activeWriter = null;
     state.nightIdx = Math.max(0, Math.min(state.story.nights.length - 1, idx));
+    const nightNum = state.nightIdx + 1;
     state.phase = 'play';
     state.paused = false;
     state.overlay = null;
     state.timeSec = 0;
     state.eventBreatherSec = 0;
     state.jumpscareTimer = 0;
+    state.chainCaughtJumpscare = false;
     state.preEclipseHush = false;
     state.bloodTriggered = false;
     state.eclipseTimer = 0;
@@ -963,19 +1103,33 @@
     state.curtainClosed = false;
     state.curtainProgress = 0;
     state.repairCooldown = 0;
+    // Reset 5-Night Progression states (auto-unlocked properly even when jumping straight from Title!)
+    state.radioCooldown = 0;
+    state.radioCtx = null;
+    state.nextKnockForecast = null;
+    state.coinCharmCooldown = 0;
+    state.tranceWardSec = 0;
+    state.tranceEvent = null;
+    state.tranceWakeCtx = null;
+    state.generatorCooldown = 0;
+    state.generatorCtx = null;
+    state.chainIntact = nightNum >= 4;
+    state.chainRepairCtx = null;
+    state.talismanCount = 0;
     state.kettle = { active: false, timeLeft: 0, ready: false };
-    state.fridgeStock = { noodle: 2, baozi: 2, water: 2, tea: 1 };
+    state.fridgeStock = { noodle: nightNum >= 3 ? 3 : 2, baozi: 2, water: 2, tea: 1 };
     state.fridgeLightAmt = 0;
     state.eyeSweep = { phase: 'idle', timer: 0, nextIn: 68 + Math.random() * 22, angle: 0, spotted: false };
     state.shadowLurker = null;
     state.windowShadow = { active: false, timer: 0 };
     state.bloodDrops = [];
-    state.rain = Array.from({ length: 24 }, () => ({ x: Math.random(), y: Math.random(), spd: 0.45 + Math.random() * 0.6 }));
+    const rainCount = nightNum >= 4 ? 44 : 24;
+    state.rain = Array.from({ length: rainCount }, () => ({ x: Math.random(), y: Math.random(), spd: 0.45 + Math.random() * 0.65 }));
     state.dust = [];
     state.sparks = [];
     state.smoke = [];
     state.spotsDone = new Set();
-    state.npcs = createBuiltInRoommates();
+    state.npcs = createBuiltInRoommates(state.nightIdx);
     state.zombieAnim = null;
     state.doorOpenAmt = 0;
     state.doorShake = 0;
@@ -1004,9 +1158,19 @@
     Sfx.setAmbient('dusk');
     saveProgress(state.nightIdx, state.nightIdx);
     renderShell();
-    npcSay('xiaoming', 'Trăng ngoài cửa sổ lạ lắm... nhớ đọc Quy Tắc [R]!', 4800);
-    npcSay('ajie', 'Tủ lạnh bên trái có đồ ăn, đói thì nấu mì ly 方便面!', 4800);
-    showToast(`🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`, '', 4800);
+    npcSay('xiaoming', nightNum >= 3 ? '窗玻璃裂得更厉害了…小心红眼催眠！(Cẩn thận Trăng Máu thôi miên!)' : 'Trăng ngoài cửa sổ lạ lắm... nhớ đọc Quy Tắc [R]!', 4800);
+    npcSay('ajie', nightNum === 2 ? '中间桌上的收音机能用了！(Đài Radio trên bàn giữa dùng được rồi!)' : 'Tủ lạnh bên trái có đồ ăn, đói thì nấu mì ly 方便面!', 4800);
+    if (nightNum >= 3) npcSay('linhao', nightNum >= 4 ? '门上装了铁链，左边角落有手摇发电机！(Có xích cửa & máy sạc quay tay!)' : '门边挂了铜钱符，有人发呆就快用！(Bùa đồng tiền cạnh cửa cứu Mê Mẩn!)', 5200);
+    const introMsg = nightNum === 2
+      ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
+      : nightNum === 3
+        ? `🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!`
+        : nightNum === 4
+          ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
+          : nightNum === 5
+            ? `🖋 Đêm Cuối mở khóa: Nghiên Mực Chu Sa (bàn giữa) — tích đủ 3/3 bùa trấn trạch để phong ấn 门!`
+            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`;
+    showToast(introMsg, '', 5200);
   }
 
   function triggerGameOver(reason) {
@@ -1095,6 +1259,17 @@
     openOverlay('scavenge');
   }
 
+  function pickSpecificLessonWord(lessonNums, preferMissed = false) {
+    const pool = getLessonWords(state.story.hskLevel || 1, lessonNums);
+    const base = pool.length ? pool : state.tonightWords;
+    if (!base.length) return null;
+    if (preferMissed) {
+      const missed = base.filter((w) => state.missedWords.has(w.word));
+      if (missed.length) return shuffle(missed)[0];
+    }
+    return shuffle(base)[0];
+  }
+
   function startDoorRepair() {
     if (state.doorHp >= 99) { showToast('🚪 Cửa sắt 404 hiện nguyên vẹn 100%.', '', 2200); return; }
     if (state.repairCooldown > 0) { showToast(`🔧 Chờ ${Math.ceil(state.repairCooldown)}s nữa mới gia cố chốt cửa tiếp.`, '', 2400); return; }
@@ -1102,6 +1277,60 @@
     if (!picked.length) return;
     state.repairCtx = { queue: picked.map((t) => buildVocabQuestion(t)), qIdx: 0, locked: false, feedback: null };
     openOverlay('repair');
+  }
+
+  function startRadioScan() {
+    if (state.blackoutActive) { showToast('⚡ Đang mất điện! Đóng lại Cầu dao trước khi bật Radio!', 'err', 2600); return; }
+    if (state.radioCooldown > 0) { showToast(`📻 Đài Radio đang nạp tụ — chờ ${Math.ceil(state.radioCooldown)}s nữa!`, '', 2400); return; }
+    const target = pickSpecificLessonWord([2], false);
+    if (!target) return;
+    state.radioCtx = { q: buildVocabQuestion(target), locked: false, feedback: null, result: null };
+    Sfx.switchClick();
+    openOverlay('radio');
+  }
+
+  function useCoinCharm() {
+    if (state.coinCharmCooldown > 0) { showToast(`🪙 Bùa Đồng Tiền đang hồi năng lượng — chờ ${Math.ceil(state.coinCharmCooldown)}s!`, '', 2400); return; }
+    state.coinCharmCooldown = 30;
+    Sfx.ok();
+    if (state.tranceEvent) {
+      const tn = state.npcs.find((n) => n.id === state.tranceEvent.npcId);
+      state.tranceEvent = null;
+      state.tranceWardSec = 25;
+      startEventBreather();
+      if (tn) npcSay(tn.id, '啊…谢谢你！刚才红眼在催眠我！(Cảm ơn đã đánh thức mình!)', 4500);
+      showToast(`🪙 Bùa Đồng Tiền phát sáng! Đã đánh thức ${tn ? tn.name : 'bạn cùng phòng'} khỏi thôi miên!`, 'ok', 4200);
+      addBossTalisman('dùng Bùa Đồng Tiền cứu bạn');
+    } else {
+      state.tranceWardSec = 25;
+      showToast('🪙 Quét Bùa Đồng Tiền: Cả phòng đều tỉnh táo! (Chống thôi miên 25s)', 'ok', 3400);
+    }
+    updateHudDom();
+  }
+
+  function startTranceWake(npc) {
+    const target = pickSpecificLessonWord([3], false);
+    if (!target) return;
+    state.tranceWakeCtx = { npc, q: buildVocabQuestion(target), locked: false, feedback: null };
+    openOverlay('tranceWake');
+    if (state.tranceEvent && state.tranceEvent.line) speak(state.tranceEvent.line.zh);
+  }
+
+  function startGeneratorCrank() {
+    if (state.generatorCooldown > 0) { showToast(`⚡ Máy Phát Điện đang nóng cuộn dây — chờ ${Math.ceil(state.generatorCooldown)}s!`, '', 2400); return; }
+    const target = pickSpecificLessonWord([1, 2, 3], true);
+    if (!target) return;
+    state.generatorCtx = { q: buildVocabQuestion(target), locked: false, feedback: null };
+    Sfx.switchClick();
+    openOverlay('generator');
+  }
+
+  function startChainRepair() {
+    if (state.chainIntact) { showToast('⛓ Dây Xích An Toàn trên cửa 404 vẫn đang nguyên vẹn!', '', 2200); return; }
+    const target = pickSpecificLessonWord([1, 2, 3], true);
+    if (!target) return;
+    state.chainRepairCtx = { q: buildVocabQuestion(target), locked: false, feedback: null };
+    openOverlay('chainRepair');
   }
 
   function startSystemLockDefense(count) {
@@ -1158,6 +1387,10 @@
     else if (mode === 'defense') { ctxObj = state.defenseCtx; q = ctxObj && ctxObj.queue[ctxObj.qIdx]; }
     else if (mode === 'repair') { ctxObj = state.repairCtx; q = ctxObj && ctxObj.queue[ctxObj.qIdx]; }
     else if (mode === 'npc') { ctxObj = state.npcCtx; q = ctxObj && ctxObj.q; }
+    else if (mode === 'radio') { ctxObj = state.radioCtx; q = ctxObj && ctxObj.q; }
+    else if (mode === 'tranceWake') { ctxObj = state.tranceWakeCtx; q = ctxObj && ctxObj.q; }
+    else if (mode === 'generator') { ctxObj = state.generatorCtx; q = ctxObj && ctxObj.q; }
+    else if (mode === 'chainRepair') { ctxObj = state.chainRepairCtx; q = ctxObj && ctxObj.q; }
 
     if (!ctxObj || !q || ctxObj.locked) return;
     ctxObj.locked = true;
@@ -1189,16 +1422,91 @@
         return;
       }
 
+      if (mode === 'radio') {
+        state.radioCooldown = 40;
+        const upcoming = state.eventQueue.find((ev) => !ev.fired && ev.type === 'knock' && ev.knock);
+        if (upcoming && upcoming.knock) {
+          const isZ = Boolean(upcoming.knock.isZombie);
+          const fc = {
+            isZombie: isZ,
+            label: isZ
+              ? '⚠ TÍN HIỆU NHIỄU ĐỎ: Lượt gõ cửa tiếp theo là QUÁI VẬT GIẢ DẠNG!'
+              : (upcoming.knock.isHaoArrival ? '✓ TÍN HIỆU TRONG: Lâm Hạo (P.403) sắp tới gõ cửa xin trú nhờ!' : '✓ TÍN HIỆU TRONG: Lượt gõ cửa tiếp theo là NGƯỜI THẬT mang tiếp tế!'),
+          };
+          state.nextKnockForecast = fc;
+          showToast(`📻 ${fc.label}`, isZ ? 'err' : 'ok', 5000);
+        } else {
+          const night = curNight();
+          const hints = (night && night.radioHints) || ['Nghe kỹ câu tiếng Trung qua mắt thần trước khi mở cửa!'];
+          const tip = hints[Math.floor(Math.random() * hints.length)];
+          showToast(`📻 Bắt được tần số ẩn: ${tip}`, 'ok', 5200);
+        }
+        addBossTalisman('dò sóng Đài Radio');
+        state.radioCtx = null;
+        state.overlay = null;
+        renderOverlayDom();
+        updateHudDom();
+        return;
+      }
+
+      if (mode === 'tranceWake') {
+        const npc = ctxObj.npc;
+        state.tranceEvent = null;
+        state.tranceWardSec = 20;
+        startEventBreather();
+        if (npc) npcSay(npc.id, '谢谢你叫醒我！差点把门打开了！(Cảm ơn đã gọi mình tỉnh lại!)', 4500);
+        showToast(`✓ Đã đánh thức ${npc ? npc.name : 'bạn cùng phòng'} khỏi Trăng Máu thôi miên!`, 'ok', 4000);
+        addBossTalisman('đánh thức bạn khỏi Mê Mẩn');
+        state.tranceWakeCtx = null;
+        state.overlay = null;
+        renderOverlayDom();
+        updateHudDom();
+        return;
+      }
+
+      if (mode === 'generator') {
+        state.generatorCooldown = 45;
+        state.battery = Math.min(100, state.battery + 22);
+        state.batteryDeadTimer = 0;
+        Sfx.pickup();
+        let noiseMsg = '';
+        if (state.bloodTriggered) {
+          const nextK = state.eventQueue.find((ev) => !ev.fired && (ev.type === 'knock' || ev.type === 'slam'));
+          if (nextK) nextK.atSec = Math.max(state.timeSec + 10, nextK.atSec - 14);
+          noiseMsg = ' (⚠ Tiếng máy rè rè làm lượt gõ cửa tiếp theo đến sớm hơn!)';
+        }
+        showToast(`⚡ Quay Máy Phát Điện thành công: +22% Pin!${noiseMsg}`, 'ok', 4400);
+        state.generatorCtx = null;
+        state.overlay = null;
+        renderOverlayDom();
+        updateHudDom();
+        return;
+      }
+
+      if (mode === 'chainRepair') {
+        state.chainIntact = true;
+        Sfx.lockClick();
+        showToast('⛓ Đã móc lại Dây Xích An Toàn cửa 404 (đỡ đòn mở nhầm kế tiếp)!', 'ok', 3600);
+        state.chainRepairCtx = null;
+        state.overlay = null;
+        renderOverlayDom();
+        updateHudDom();
+        return;
+      }
+
       if (mode === 'npc') {
         const npc = ctxObj.npc;
         npc.helpCd = 50;
-        if (state.battery <= state.doorHp) {
+        const isHao = npc.id === 'linhao';
+        const hpGain = isHao ? 20 : 15;
+        if (!isHao && state.battery <= state.doorHp) {
           state.battery = Math.min(100, state.battery + 18);
           showToast(`🤝 ${npc.name} chia sẻ +18% Pin & gợi ý Quy Tắc!`, 'ok', 3600);
         } else {
-          state.doorHp = Math.min(100, state.doorHp + 15);
-          showToast(`🤝 ${npc.name} gia cố cửa giúp bạn (+15% HP cửa)!`, 'ok', 3600);
+          state.doorHp = Math.min(100, state.doorHp + hpGain);
+          showToast(`🤝 ${npc.name} gia cố cửa giúp bạn (+${hpGain}% HP cửa)!`, 'ok', 3600);
         }
+        addBossTalisman(`học nhanh cùng ${npc.name}`);
         Sfx.pickup();
         state.npcCtx = null;
         state.overlay = null;
@@ -1240,6 +1548,7 @@
         state.activeEvent = null;
         state.doorShake = 0;
         startEventBreather();
+        addBossTalisman('đẩy lùi Zombie');
         showToast('🛡 Đẩy lùi Zombie thành công! Cửa đã yên tĩnh trở lại.', 'ok', 3600);
         renderOverlayDom();
         updateHudDom();
@@ -1248,12 +1557,13 @@
   }
 
   // ============================================================
-  // 9. DOOR DECISIONS (NEUTRAL PEEPHOLE -> 0.9s JUMPSCARE REVEAL)
+  // 9. DOOR DECISIONS (NEUTRAL PEEPHOLE -> 0.9s JUMPSCARE REVEAL + SAFETY CHAIN)
   // ============================================================
   function handleDoorDecision(action) {
     if (!state.activeEvent || state.activeEvent.type !== 'knock') return;
     const k = state.activeEvent.knock;
     if (!k) return;
+    state.nextKnockForecast = null;
 
     if (action === 'open') {
       if (!k.isZombie) {
@@ -1262,28 +1572,39 @@
         state.doorOpenAmt = 1;
         state.lockedDoorSec = 0;
         state.air = Math.min(100, state.air + 35);
-        state.battery = Math.min(100, state.battery + 25);
         state.doorHp = Math.min(100, state.doorHp + 8);
-        state.fridgeStock.noodle += 1;
-        state.fridgeStock.baozi += 1;
-        state.fridgeStock.water += 1;
         startEventBreather();
         Sfx.pickup();
-        npcSay('ajie', '太好了！有补给了！(Có đồ tiếp tế mới vào tủ lạnh rồi!)', 4500);
-        showToast(`📦 Người thật (${k.reason})! +25% Pin & tiếp tế vào Tủ lạnh!`, 'ok', 4800);
+        if (k.isHaoArrival) {
+          addLinHaoNpc();
+          state.battery = Math.min(100, state.battery + 15);
+          state.fridgeStock.baozi += 1;
+          showToast('🧑 Lâm Hạo (林浩, P.403) đã vào phòng! Hỗ trợ sửa cửa +20% HP (lưu ý ăn nhanh hơn chút)!', 'ok', 5200);
+        } else {
+          state.battery = Math.min(100, state.battery + 25);
+          state.fridgeStock.noodle += 1;
+          state.fridgeStock.baozi += 1;
+          state.fridgeStock.water += 1;
+          npcSay('ajie', '太好了！有补给了！(Có đồ tiếp tế mới vào tủ lạnh rồi!)', 4500);
+          showToast(`📦 Người thật (${k.reason})! +25% Pin & tiếp tế vào Tủ lạnh!`, 'ok', 4800);
+        }
         renderOverlayDom();
         updateHudDom();
       } else {
-        // MISTAKENLY OPENED FOR ZOMBIE -> 0.9s JUMPSCARE REVEAL (peephole-mimic.webp) -> System Lock!
-        state.doorHp = Math.max(0, state.doorHp - 28);
-        state.doorOpenAmt = 1;
+        // MISTAKENLY OPENED FOR ZOMBIE -> Safety Chain check + 0.9s JUMPSCARE REVEAL -> System Lock!
+        const chainSaved = Boolean(state.chainIntact);
+        if (chainSaved) state.chainIntact = false;
+        const dmg = chainSaved ? 14 : 28;
+        state.chainCaughtJumpscare = chainSaved;
+        state.doorHp = Math.max(0, state.doorHp - dmg);
+        state.doorOpenAmt = chainSaved ? 0.45 : 1;
         state.screenFlash = 0.85;
         state.flashColor = '220,38,38';
-        state.screenShake = 18;
+        state.screenShake = chainSaved ? 12 : 18;
         Sfx.slam(true);
         Sfx.screech();
         spawnDoorDust(22);
-        npcSay('ajie', '快挡住门！那是僵尸！(Mau chặn cửa!)', 4200);
+        npcSay('ajie', chainSaved ? '铁链挡住了第一下！(Dây xích đỡ đòn đầu rồi!)' : '快挡住门！那是僵尸！(Mau chặn cửa!)', 4200);
         if (state.doorHp <= 0) { triggerGameOver(`Mở nhầm cửa cho Zombie! ${k.reason}`); return; }
         state.activeEvent = { type: 'slam', timer: 0, reason: k.reason };
         state.jumpscareTimer = 0.9;
@@ -1416,6 +1737,18 @@
       return;
     }
     if (tgt.id === 'phone') { Sfx.switchClick(); state.wechatUnread = 0; openOverlay('wechat'); return; }
+    if (tgt.id === 'radio') { startRadioScan(); return; }
+    if (tgt.id === 'coinCharm') { useCoinCharm(); return; }
+    if (tgt.id === 'generator') { startGeneratorCrank(); return; }
+    if (tgt.id === 'inkstone') {
+      if (state.talismanCount >= 3) {
+        triggerBossRitual(true);
+      } else {
+        Sfx.switchClick();
+        openOverlay('inkstone');
+      }
+      return;
+    }
     if (tgt.id === 'switch') {
       if (state.battery <= 0) { showToast('⚡ Pin 0%!', 'err', 2400); return; }
       if (state.blackoutActive) { showToast('⚡ Đang cúp điện tổng! Gạt Cầu dao ngay phía dưới!', 'err', 3000); return; }
@@ -1442,6 +1775,10 @@
     if (tgt.id === 'npc' && typeof tgt.npcIdx === 'number') {
       const npc = state.npcs[tgt.npcIdx];
       if (!npc) return;
+      if (state.tranceEvent && state.tranceEvent.npcId === npc.id) {
+        startTranceWake(npc);
+        return;
+      }
       state.npcCtx = { npcIdx: tgt.npcIdx, npc, mode: 'menu', q: null, locked: false, feedback: null };
       openOverlay('npc');
       if (!npc.exhausted && npc.def && npc.def.zh) speak(npc.def.zh);
@@ -1497,6 +1834,7 @@
 
   function findNearestTarget() {
     const p = state.player;
+    const nightNum = state.nightIdx + 1;
     let best = null;
     let bestD = 44;
 
@@ -1504,11 +1842,16 @@
       const d = Math.hypot(p.x - npc.x, p.y - npc.y);
       if (d < bestD) {
         bestD = d;
-        best = { id: 'npc', npcIdx: idx, label: `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`, anchorX: npc.x, anchorY: npc.y - 46 };
+        const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
+        const tag = isTranced
+          ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
+          : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
+        best = { id: 'npc', npcIdx: idx, label: tag, anchorX: npc.x, anchorY: npc.y - 46 };
       }
     });
 
     for (const obj of INTERACTABLES) {
+      if ((obj.minNight || 1) > nightNum) continue;
       const cx = Math.max(obj.x, Math.min(p.x, obj.x + obj.w));
       const cy = Math.max(obj.y, Math.min(p.y, obj.y + obj.h));
       const d = Math.hypot(p.x - cx, p.y - cy);
@@ -1518,6 +1861,10 @@
         if (obj.id === 'window') lbl = state.curtainClosed ? 'Mở rèm cửa sổ' : (state.windowShadow.active || state.eyeSweep.phase !== 'idle' ? '⚠ KÉO RÈM NGAY!' : 'Kéo rèm cửa sổ');
         else if (obj.id === 'fridge') lbl = 'Mở Tủ lạnh mini';
         else if (obj.id === 'kettle') lbl = state.kettle.ready ? '🍜 Ăn Mì ly nóng (+28% Đói!)' : (state.kettle.active ? `🫖 Đang nấu mì (${Math.ceil(state.kettle.timeLeft)}s)` : '🫖 Ấm siêu tốc (Nấu 方便面)');
+        else if (obj.id === 'radio') lbl = state.radioCooldown > 0 ? `📻 Đài Radio (chờ ${Math.ceil(state.radioCooldown)}s)` : '📻 Đài Radio Dò Sóng (Dự báo khách)';
+        else if (obj.id === 'coinCharm') lbl = state.coinCharmCooldown > 0 ? `🪙 Bùa Đồng Tiền (chờ ${Math.ceil(state.coinCharmCooldown)}s)` : (state.tranceEvent ? '🪙 DÙNG BÙA ĐÁNH THỨC NGAY!' : '🪙 Quét Bùa Đồng Tiền');
+        else if (obj.id === 'generator') lbl = state.generatorCooldown > 0 ? `⚡ Máy Phát Điện (chờ ${Math.ceil(state.generatorCooldown)}s)` : '⚡ Quay Máy Phát Điện (+22% Pin)';
+        else if (obj.id === 'inkstone') lbl = state.talismanCount >= 3 ? '🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN 门!' : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
         else if (obj.id === 'phone') lbl = state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
         else if (obj.id === 'locker') lbl = state.spotsDone.has('locker') ? 'Tủ sắt (Đã mở)' : 'Lục Tủ sắt';
         else if (obj.id === 'supplyBox') lbl = state.spotsDone.has('supplyBox') ? 'Thùng mì (Đã lục)' : 'Lục Thùng mì dự trữ';
@@ -1530,7 +1877,7 @@
             if (state.activeEvent.type === 'knock') lbl = '👁 Soi mắt thần (Có người gõ!)';
             else if (state.activeEvent.type === 'slam') lbl = '⚔ Kích hoạt Hệ Thống chặn Zombie!';
             else lbl = '🧧 Vẽ bùa 门 phong ấn Boss!';
-          } else lbl = '🚪 Cửa 404 (Thông gió / Gia cố)';
+          } else lbl = nightNum >= 4 && !state.chainIntact ? '🚪 Cửa 404 (Thông gió / Gia cố / Sửa Xích)' : '🚪 Cửa 404 (Thông gió / Gia cố)';
         }
         best = { id: obj.id, label: lbl, anchorX: obj.anchorX, anchorY: obj.anchorY };
       }
@@ -1588,14 +1935,20 @@
     if (state.doorShake > 0) state.doorShake = Math.max(0, state.doorShake - dt * 16);
     if (state.screenFlash > 0) state.screenFlash = Math.max(0, state.screenFlash - dt * 1.8);
 
-    // Jumpscare 0.9s reveal transition -> directly into System Lock!
+    // Jumpscare 0.9s reveal transition -> directly into System Lock (Safety Chain reduces count 2->1!)
     if (state.overlay === 'jumpscare') {
       state.jumpscareTimer -= dt;
       state.screenShake = 12;
       if (state.jumpscareTimer <= 0) {
         const reason = state.activeEvent && state.activeEvent.reason ? state.activeEvent.reason : '';
-        showToast(`⚠ MỞ NHẦM ZOMBIE! ${reason} (-28% HP cửa) — Giải Hệ Thống ngay!`, 'err', 4500);
-        startSystemLockDefense(2);
+        if (state.chainCaughtJumpscare) {
+          state.chainCaughtJumpscare = false;
+          showToast(`⛓ DÂY XÍCH ĐỠ ĐÒN ĐẦU! ${reason} (-14% HP cửa, giảm 1 câu) — Giải Hệ Thống ngay!`, 'err', 4600);
+          startSystemLockDefense(1);
+        } else {
+          showToast(`⚠ MỞ NHẦM ZOMBIE! ${reason} (-28% HP cửa) — Giải Hệ Thống ngay!`, 'err', 4500);
+          startSystemLockDefense(2);
+        }
       }
       return;
     }
@@ -1696,6 +2049,10 @@
     }
 
     if (state.repairCooldown > 0) state.repairCooldown = Math.max(0, state.repairCooldown - dt);
+    if (state.radioCooldown > 0) state.radioCooldown = Math.max(0, state.radioCooldown - dt);
+    if (state.coinCharmCooldown > 0) state.coinCharmCooldown = Math.max(0, state.coinCharmCooldown - dt);
+    if (state.tranceWardSec > 0) state.tranceWardSec = Math.max(0, state.tranceWardSec - dt);
+    if (state.generatorCooldown > 0) state.generatorCooldown = Math.max(0, state.generatorCooldown - dt);
     if (state.eventBreatherSec > 0 && !isMajorEventActive()) {
       state.eventBreatherSec = Math.max(0, state.eventBreatherSec - dt);
     }
@@ -1761,22 +2118,42 @@
       }
     }
 
-    // 3. 2 Roommates AI
+    // 3. Roommates AI (2 -> 3 NPCs + Night 3+ Trance Event)
     const isSlam = Boolean(state.activeEvent && (state.activeEvent.type === 'slam' || state.activeEvent.type === 'boss'));
+    const npcHungerRate = state.npcs.length >= 3 ? 0.075 : 0.065;
     state.npcs.forEach((npc) => {
       if (npc.helpCd > 0) npc.helpCd = Math.max(0, npc.helpCd - dt);
-      if (!isReading) npc.hunger = Math.max(0, npc.hunger - 0.065 * simDt);
+      if (!isReading) npc.hunger = Math.max(0, npc.hunger - npcHungerRate * simDt);
       if (npc.hunger < 20 && !npc.exhausted) {
         npc.exhausted = true;
         npc.order = 'none';
         npcSay(npc.id, '我好饿…动不了了… (Đói kiệt sức rồi…)', 5000);
         showToast(`⚠ ${npc.name} đã đói kiệt sức (<20%) — chia đồ ăn ngay!`, 'err', 4200);
       }
+
+      const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
       let tx = npc.targetX, ty = npc.targetY;
-      if (npc.exhausted) { tx = npc.id === 'xiaoming' ? 454 : 152; ty = 176; }
-      else if (npc.id === 'ajie' && (npc.order === 'braceDoor' || isSlam)) { tx = 280; ty = 304; }
-      else if (npc.id === 'xiaoming' && (npc.order === 'guardWindow' || state.eyeSweep.phase !== 'idle')) { tx = 372; ty = 146; }
-      else {
+      if (isTranced) {
+        tx = npc.id === 'xiaoming' ? 494 : (npc.id === 'linhao' ? 212 : 124);
+        ty = npc.id === 'ajie' ? 200 : 144;
+        if (Math.random() < dt * 7 && state.smoke.length < 40) {
+          state.smoke.push({
+            x: npc.x + (Math.random() - 0.5) * 14, y: npc.y - 26 + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * 8, vy: -14 - Math.random() * 8,
+            life: 0.75, col: 'rgba(220,38,38,0.58)',
+          });
+        }
+      } else if (npc.exhausted) {
+        tx = npc.id === 'xiaoming' ? 454 : (npc.id === 'linhao' ? 204 : 152);
+        ty = 176;
+      } else if (npc.id === 'ajie' && (npc.order === 'braceDoor' || isSlam)) {
+        tx = 280; ty = 304;
+      } else if (npc.id === 'linhao' && (npc.order === 'fixDoor' || isSlam || state.blackoutActive)) {
+        tx = state.blackoutActive ? 548 : 352;
+        ty = state.blackoutActive ? 256 : 302;
+      } else if (npc.id === 'xiaoming' && (npc.order === 'guardWindow' || state.eyeSweep.phase !== 'idle')) {
+        tx = 372; ty = 146;
+      } else {
         npc.wanderTimer -= dt;
         if (npc.wanderTimer <= 0) {
           npc.wanderTimer = 4 + Math.random() * 5;
@@ -1789,16 +2166,34 @@
       const dx = tx - npc.x, dy = ty - npc.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 3) {
-        const spd = (isSlam || state.eyeSweep.phase !== 'idle') ? 92 : 52;
+        const spd = (isSlam || state.eyeSweep.phase !== 'idle') ? 92 : (isTranced ? 36 : 52);
         npc.x += (dx / dist) * spd * dt;
         npc.y += (dy / dist) * spd * dt;
         npc.walkFrame += dt * 7.5;
         npc.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
       } else {
         npc.walkFrame = 0;
-        npc.dir = npc.id === 'ajie' && isSlam ? 'down' : (npc.id === 'xiaoming' ? 'up' : 'right');
+        if (isTranced) npc.dir = 'up';
+        else npc.dir = (npc.id === 'ajie' || npc.id === 'linhao') && isSlam ? 'down' : (npc.id === 'xiaoming' ? 'up' : 'right');
       }
     });
+
+    // Night 3+ Trance Countdown (20s -> if ignored, tranced NPC unlatches door -25% HP & summons monster!)
+    if (state.tranceEvent && !isReading) {
+      state.tranceEvent.timer -= dt;
+      if (state.tranceEvent.timer <= 0) {
+        const tn = state.npcs.find((n) => n.id === state.tranceEvent.npcId);
+        state.tranceEvent = null;
+        state.doorHp = Math.max(0, state.doorHp - 25);
+        state.doorOpenAmt = 0.85;
+        state.screenFlash = 0.78; state.flashColor = '220,38,38'; state.screenShake = 14;
+        Sfx.slam(true); Sfx.screech(); spawnDoorDust(20);
+        if (tn) npcSay(tn.id, '对不起！我刚才失去意识打开了门！(Xin lỗi! Mình lỡ mở chốt cửa!)', 5000);
+        if (state.doorHp <= 0) { triggerGameOver('Bạn cùng phòng bị Trăng Máu thôi miên tự mở cửa cho quái vật!'); return; }
+        state.activeEvent = { type: 'slam', timer: 0 };
+        showToast(`🌀 KHÔNG ĐÁNH THỨC KỊP! ${tn ? tn.name : 'Bạn'} đã mở chốt cửa (-25% HP) — Quái đang tông cửa!`, 'err', 5000);
+      }
+    }
 
     // 4. Ventilation vs Stuffy Air
     if (state.ventTimer > 0) {
@@ -1824,8 +2219,9 @@
       }
     }
 
-    // 5. Hunger Drain
-    if (!isReading) state.hunger = Math.max(0, state.hunger - 0.10 * simDt);
+    // 5. Hunger Drain (slightly faster with 3rd roommate Lâm Hạo as trade-off)
+    const hungerRate = state.npcs.length >= 3 ? 0.115 : 0.10;
+    if (!isReading) state.hunger = Math.max(0, state.hunger - hungerRate * simDt);
 
     // 6. Shadow Lurkers in Darkness (paused while reading WeChat/Rules)
     const isDarkNow = state.battery > 0 && (!state.roomLightOn || state.blackoutActive);
@@ -1994,6 +2390,24 @@
             Sfx.zap(); state.screenShake = 5;
             npcSay('ajie', '停电了！快开电闸！(Cúp điện! Gạt cầu dao bên phải!)', 4500);
             showToast('⚡ CÚP ĐIỆN ĐỘT NGỘT! Bật đèn pin [F] tìm Cầu dao ở tường phải!', 'err', 5000);
+          } else if (ev.type === 'trance') {
+            if (state.tranceWardSec > 0) {
+              startEventBreather();
+              showToast('🪙 Bùa Đồng Tiền đã chặn 1 đợt thôi miên Trăng Máu!', 'ok', 3400);
+            } else {
+              const candidates = state.npcs.filter((n) => !n.exhausted);
+              const victim = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null;
+              if (victim) {
+                const lines = (state.story && state.story.tranceLines) || [
+                  { zh: '外面的朋友在叫我…他是女老师…我要去开门！', py: 'Wàimiàn de péngyou zài jiào wǒ… tā shì nǚ lǎoshī… wǒ yào qù kāimén!', vi: 'Người bạn ngoài kia đang gọi mình… anh ấy là cô giáo nữ… mình phải mở cửa!' },
+                ];
+                const line = lines[Math.floor(Math.random() * lines.length)];
+                state.tranceEvent = { npcId: victim.id, timer: 20, maxTime: 20, line };
+                Sfx.eyeWarn();
+                npcSay(victim.id, `🌀 ${line.zh}`, 19000);
+                showToast(`🌀 ${victim.name} BỊ TRĂNG MÁU MÊ MẨN (20s)! Chạy lại đánh thức hoặc bấm Bùa Đồng Tiền cạnh cửa!`, 'err', 5200);
+              }
+            }
           } else if (ev.type === 'windowShadow') {
             const xm = state.npcs.find((n) => n.id === 'xiaoming');
             if (xm && !xm.exhausted && xm.order === 'guardWindow') {
@@ -2015,7 +2429,13 @@
             } else {
               state.activeEvent = { type: 'knock', knock: ev.knock, timer: 0 };
               state.doorShake = 4; Sfx.knock();
-              showToast('🚪 Cộc… cộc… cộc! Có người gõ cửa! Chạy ra soi mắt thần!', '', 4600);
+              showToast(
+                ev.knock.isHaoArrival
+                  ? '🚪 Cộc… cộc! Hình như Lâm Hạo (P.403) đã chạy tới — ra cửa soi mắt thần kiểm tra!'
+                  : '🚪 Cộc… cộc… cộc! Có người gõ cửa! Chạy ra soi mắt thần!',
+                '',
+                4600
+              );
             }
           } else if (ev.type === 'slam') {
             state.ventTimer = 0; state.activeEvent = { type: 'slam', timer: 0 };
@@ -2030,11 +2450,7 @@
 
     // Night 5 Boss
     if (!isReading && night && night.bossSeal && !state.bossTriggered && state.timeSec >= BOSS_TIME_SEC && !isMajorEventActive()) {
-      state.bossTriggered = true;
-      state.activeEvent = { type: 'boss', timer: 0 };
-      state.doorShake = 14; state.screenShake = 10; Sfx.slam(true); Sfx.screech(); spawnDoorDust(22);
-      npcSay('ajie', '快画“门”字封印！(Mau vẽ chữ 门 phong ấn!)', 5000);
-      showToast('🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra cửa vẽ bùa 门 ngay!', 'err', 6000);
+      triggerBossRitual(false);
     }
 
     // 12. Active Door Event Drain
@@ -2047,8 +2463,10 @@
         }
       } else if (state.activeEvent.type === 'slam' || state.activeEvent.type === 'boss') {
         const aj = state.npcs.find((n) => n.id === 'ajie');
+        const lh = state.npcs.find((n) => n.id === 'linhao');
         const ajHelping = Boolean(aj && !aj.exhausted && (aj.order === 'braceDoor' || Math.hypot(aj.x - 280, aj.y - 304) < 55));
-        const allyMult = ajHelping ? 0.65 : 1.0;
+        const lhHelping = Boolean(lh && !lh.exhausted && (lh.order === 'fixDoor' || Math.hypot(lh.x - 352, lh.y - 302) < 55));
+        const allyMult = (ajHelping && lhHelping) ? 0.50 : ((ajHelping || lhHelping) ? 0.65 : 1.0);
         const baseDps = state.activeEvent.type === 'boss' ? 2.4 : 2.0;
         state.doorHp = Math.max(0, state.doorHp - baseDps * allyMult * dt);
         state.doorShake = Math.max(state.doorShake, 4.5);
@@ -2238,9 +2656,35 @@
       ctx.fillStyle = '#ef4444'; ctx.fillRect(WIN.cx - 12, WIN.y + 32, 5, 3); ctx.fillRect(WIN.cx + 7, WIN.y + 32, 5, 3);
     }
 
+    const nightNum = state.nightIdx + 1;
+
     if (state.bloodTriggered && state.eclipseTimer > 2.8) {
-      ctx.fillStyle = 'rgba(239,68,68,0.62)';
-      state.rain.forEach((r) => ctx.fillRect(WIN.x + r.x * WIN.w, WIN.y + r.y * WIN.h, 1, 5));
+      ctx.fillStyle = nightNum >= 4 ? 'rgba(239,68,68,0.74)' : 'rgba(239,68,68,0.62)';
+      state.rain.forEach((r) => ctx.fillRect(WIN.x + r.x * WIN.w, WIN.y + r.y * WIN.h, 1, nightNum >= 4 ? 7 : 5));
+    }
+
+    // Night 2+ Evolution: Fine hairline glass crack on window pane
+    if (nightNum >= 2) {
+      ctx.strokeStyle = 'rgba(214,224,238,0.34)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(WIN.x + 18, WIN.y + 8);
+      ctx.lineTo(WIN.x + 31, WIN.y + 22);
+      ctx.lineTo(WIN.x + 25, WIN.y + 39);
+      ctx.lineTo(WIN.x + 38, WIN.y + 54);
+      ctx.moveTo(WIN.x + 31, WIN.y + 22);
+      ctx.lineTo(WIN.x + 44, WIN.y + 27);
+      ctx.stroke();
+    }
+
+    // Night 4+ Evolution: Crimson mist seeping through window cracks
+    if (nightNum >= 4 && state.curtainProgress < 0.85) {
+      const mPulse = 0.24 + Math.sin(t * 2.6) * 0.08;
+      const mgMist = ctx.createLinearGradient(WIN.cx, WIN.y + WIN.h - 22, WIN.cx, WIN.y + WIN.h + 4);
+      mgMist.addColorStop(0, 'rgba(185,28,28,0)');
+      mgMist.addColorStop(1, `rgba(220,38,38,${mPulse.toFixed(2)})`);
+      ctx.fillStyle = mgMist;
+      ctx.fillRect(WIN.x, WIN.y + WIN.h - 22, WIN.w, 24);
     }
 
     ctx.fillStyle = '#1b1419';
@@ -2269,12 +2713,17 @@
   function renderRoomCanvas(nowMs) {
     if (!ctx || !lightCtx || !baked) return;
     const t = nowMs * 0.001;
+    const nightNum = state.nightIdx + 1;
     const lightsDead = state.battery <= 0 && state.phase === 'play';
     const roomLit = !lightsDead && !state.blackoutActive && state.roomLightOn;
 
     const bloodGrade = state.bloodTriggered ? Math.min(1, state.eclipseTimer / 2.4) : 0;
     const preDim = (!state.bloodTriggered && state.timeSec >= 95) ? lerp(1.0, 0.85, (state.timeSec - 95) / 5) : 1.0;
-    const subtleTubeOsc = (roomLit && state.bloodTriggered) ? (0.88 + Math.sin(t * 17) * 0.06 + Math.sin(t * 37) * 0.04) : 1.0;
+    // Night 3+ Evolution: slightly more noticeable subtle ceiling flicker
+    const flickerAmp = nightNum >= 3 ? 0.11 : 0.06;
+    const subtleTubeOsc = (roomLit && state.bloodTriggered)
+      ? (0.87 + Math.sin(t * 17) * flickerAmp + Math.sin(t * 39) * (flickerAmp * 0.6))
+      : 1.0;
     const tubeStrength = roomLit ? preDim * subtleTubeOsc : 0;
 
     ctx.save();
@@ -2293,6 +2742,33 @@
     const lookX = state.phase === 'title' ? mouse.x : state.player.x;
     const lookY = state.phase === 'title' ? mouse.y : state.player.y;
     renderWindowDynamic(t, bloodGrade, lookX, lookY);
+
+    // 1A-Evo. Night 2+ Evolution: Hastily taped yellow sticky note on upper wall left of window
+    if (nightNum >= 2) {
+      ctx.save();
+      ctx.translate(226, 72);
+      ctx.rotate(-0.08);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-5, -4, 13, 14);
+      ctx.fillStyle = '#e5cf8e'; ctx.fillRect(-6, -5, 13, 14);
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(-4, -1, 9, 1); ctx.fillRect(-4, 2, 7, 1); ctx.fillRect(-4, 5, 8, 1);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(-1, -6, 3, 2);
+      ctx.restore();
+    }
+
+    // 1A-Evo. Night 3+ Evolution: Dark water seepage & faint handprints near bottom of Door 404
+    if (nightNum >= 3) {
+      ctx.save();
+      const puddleG = ctx.createRadialGradient(320, 338, 6, 320, 338, 42);
+      puddleG.addColorStop(0, 'rgba(6,5,12,0.68)');
+      puddleG.addColorStop(1, 'rgba(6,5,12,0)');
+      ctx.fillStyle = puddleG;
+      ctx.beginPath(); ctx.ellipse(320, 336, 44, 13, 0, 0, Math.PI * 2); ctx.fill();
+      // Faint eerie handprint smudge on lower steel door
+      ctx.fillStyle = 'rgba(20,8,14,0.42)';
+      ctx.fillRect(298, 316, 6, 6);
+      ctx.fillRect(298, 311, 1, 5); ctx.fillRect(300, 310, 1, 6); ctx.fillRect(302, 311, 1, 5); ctx.fillRect(304, 313, 1, 4);
+      ctx.restore();
+    }
 
     // 1B. Live Analog Wall Clock at (422, 46)
     const minAng = ((state.timeSec % 100) / 100) * Math.PI * 2 - Math.PI / 2;
@@ -2318,7 +2794,7 @@
       ctx.restore();
     }
 
-    // 1D. Kettle boiling bar + WeChat blinking ring + Door 404 cracks/shadow
+    // 1D. Kettle boiling bar + WeChat blinking ring + Night 2-5 Unlocked Room Props
     if (state.kettle.active) {
       const pct = Math.max(0, 1 - state.kettle.timeLeft / 8.0);
       ctx.fillStyle = 'rgba(10,12,18,0.85)'; ctx.fillRect(260, 152, 24, 4);
@@ -2336,6 +2812,35 @@
       ctx.beginPath(); ctx.arc(372, 194, rad, 0, Math.PI * 2); ctx.stroke();
     }
 
+    // Night 3+ Prop: Bùa Đồng Tiền (Coin Talisman) hanging beside Door 404 at (364, 294)
+    if (nightNum >= 3) {
+      const charmSway = Math.sin(t * 2.8) * 1.1;
+      const charmReady = state.coinCharmCooldown <= 0;
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillRect(365, 286, 2, 6);
+      for (let c = 0; c < 3; c++) {
+        const cy = 293 + c * 6;
+        const cx = Math.round(366 + charmSway * (c * 0.45));
+        ctx.fillStyle = charmReady ? '#d97706' : '#785a3a';
+        ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1c120d';
+        ctx.fillRect(cx - 1, cy - 1, 2, 2);
+      }
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(Math.round(365 + charmSway), 310, 2, 5);
+    }
+
+    // Night 4+ Prop: Hand-Crank Generator at lower-left corner (122, 304)
+    if (nightNum >= 4) {
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(119, 323, 28, 6);
+      ctx.fillStyle = '#27313d'; ctx.fillRect(120, 306, 24, 18);
+      ctx.fillStyle = '#3b4a5c'; ctx.fillRect(121, 307, 22, 7);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(124, 315, 9, 6); // copper coil
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(144, 311, 4, 2); ctx.fillRect(147, 307, 2, 6); // crank handle
+      ctx.fillStyle = state.generatorCooldown <= 0 ? (Math.sin(t * 6) > 0 ? '#4ade80' : '#16a34a') : '#f59e0b';
+      ctx.fillRect(136, 316, 3, 3);
+    }
+
     const dShakeX = state.doorShake > 0.2 ? Math.round((Math.random() - 0.5) * state.doorShake) : 0;
     if (state.doorOpenAmt > 0.25) {
       ctx.fillStyle = 'rgba(24,4,8,0.85)'; ctx.fillRect(292, 282, 56, 74);
@@ -2343,6 +2848,20 @@
       if (state.doorHp < 75) { ctx.fillStyle = 'rgba(12,6,10,0.85)'; ctx.fillRect(302 + dShakeX, 294, 2, 18); }
       if (state.doorHp < 45) { ctx.fillStyle = 'rgba(135,24,24,0.85)'; ctx.fillRect(330 + dShakeX, 290, 2, 24); ctx.fillRect(334 + dShakeX, 294, 2, 20); }
       if (state.doorHp < 20) { ctx.fillStyle = 'rgba(220,38,38,0.9)'; ctx.fillRect(314 + dShakeX, 298, 3, 28); }
+      // Night 4+ Prop: Dây Xích An Toàn (Safety Chain across Door 404)
+      if (nightNum >= 4) {
+        if (state.chainIntact) {
+          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(292 + dShakeX, 316); ctx.quadraticCurveTo(320 + dShakeX, 323, 348 + dShakeX, 316); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0';
+          for (let lx = 296; lx <= 344; lx += 8) ctx.fillRect(lx + dShakeX, 317 + (lx > 308 && lx < 332 ? 2 : 0), 3, 2);
+        } else {
+          // Broken dangling chain ends
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(292 + dShakeX, 316); ctx.lineTo(300 + dShakeX, 327); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(348 + dShakeX, 316); ctx.lineTo(341 + dShakeX, 326); ctx.stroke();
+        }
+      }
     }
     ctx.fillStyle = state.bloodTriggered ? 'rgba(220,38,38,0.5)' : 'rgba(250,224,148,0.38)';
     ctx.fillRect(292, 336, 56, 4);
@@ -2363,7 +2882,37 @@
 
     const renderables = [];
     if (tableOverlayCanvas) {
-      renderables.push({ bottomY: 204, draw: () => ctx.drawImage(tableOverlayCanvas, 250, 156) });
+      renderables.push({
+        bottomY: 204,
+        draw: () => {
+          ctx.drawImage(tableOverlayCanvas, 250, 156);
+          // Night 2+ Radio LED on top of center table radio at (362, 174)
+          if (nightNum >= 2 && !state.blackoutActive && state.battery > 0) {
+            const radReady = state.radioCooldown <= 0;
+            ctx.fillStyle = radReady ? (Math.sin(t * 7) > 0 ? '#4ade80' : '#fbbf24') : '#78716c';
+            ctx.fillRect(361, 173, 3, 3);
+            if (radReady && Math.sin(t * 3.5) > 0.2) {
+              ctx.strokeStyle = 'rgba(74,222,128,0.5)'; ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.arc(363, 168, 5, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke();
+            }
+          }
+          // Night 5 Prop: Nghiên Mực Chu Sa & Bút Lông on center table at (314, 188)
+          if (nightNum >= 5) {
+            ctx.fillStyle = '#18141c'; ctx.fillRect(314, 188, 16, 10);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(316, 190, 9, 6);
+            ctx.fillStyle = '#fca5a5'; ctx.fillRect(318, 191, 3, 2);
+            // Bamboo brush resting diagonally
+            ctx.strokeStyle = '#c89b62'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(327, 196); ctx.lineTo(336, 186); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.fillRect(325, 195, 3, 2);
+            // 3 glowing cinnabar pips showing 0/3 -> 3/3 talisman progress
+            for (let pi = 0; pi < 3; pi++) {
+              ctx.fillStyle = pi < state.talismanCount ? '#f87171' : 'rgba(255,255,255,0.22)';
+              ctx.fillRect(314 + pi * 6, 183, 4, 3);
+            }
+          }
+        },
+      });
     }
 
     const p = state.player;
@@ -2383,10 +2932,17 @@
     });
 
     state.npcs.forEach((npc, idx) => {
+      const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
       renderables.push({
         bottomY: npc.y + 2,
         draw: () => {
           drawCharShadow(npc.x, npc.y);
+          if (isTranced) {
+            const trPulse = 0.4 + Math.sin(t * 7) * 0.25;
+            ctx.strokeStyle = `rgba(239,68,68,${trPulse.toFixed(2)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.ellipse(npc.x, npc.y + 1, 13, 6, 0, 0, Math.PI * 2); ctx.stroke();
+          }
           const sp = baked[npc.spriteKey] || baked.ajie;
           const fIdx = npc.walkFrame > 0 ? (Math.floor(npc.walkFrame) % 4) : 0;
           const breathe = npc.walkFrame === 0 && Math.sin(t * 2.6 + idx) > 0.35 ? -1 : 0;
@@ -2438,16 +2994,19 @@
     state.sparks.forEach((sp) => { ctx.fillStyle = '#7dd3fc'; ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 2, 2); });
     state.smoke.forEach((sm) => { ctx.fillStyle = sm.col; ctx.fillRect(Math.round(sm.x), Math.round(sm.y), 2.5, 2.5); });
 
-    // ---- PASS 3: REBALANCED MULTIPLY LIGHTMAP (35%-40% READABLE MOONLIGHT WHEN LIGHTS OFF!) ----
+    // ---- PASS 3: CINEMATIC DEEP DARKNESS LIGHTMAP (55-65% DARK LIGHTS OFF; 70-75% CURTAINS CLOSED!) ----
     lightCtx.globalCompositeOperation = 'source-over';
     if (lightsDead) {
-      // ONLY pitch-black when Battery = 0%
+      // ONLY pitch-black (100% dark) when Battery = 0%
       lightCtx.fillStyle = 'rgb(4,3,7)';
     } else if (!roomLit) {
-      // Readable ~36%-40% ambient night moonlight so player NEVER gets blind!
-      const dr = Math.round(lerp(88, 108, bloodGrade));
-      const dg = Math.round(lerp(98, 58, bloodGrade));
-      const db = Math.round(lerp(128, 72, bloodGrade));
+      // Realistic ~55-65% darkness when ceiling light OFF; drops to ~70-75% when curtains closed + flashlight OFF!
+      const hideStealth = (!state.flashlightOn && state.curtainProgress > 0.25)
+        ? lerp(1.0, 0.64, state.curtainProgress)
+        : lerp(1.0, 0.80, state.curtainProgress);
+      const dr = Math.round(lerp(52, 66, bloodGrade) * hideStealth);
+      const dg = Math.round(lerp(60, 30, bloodGrade) * hideStealth);
+      const db = Math.round(lerp(82, 40, bloodGrade) * hideStealth);
       lightCtx.fillStyle = `rgb(${dr},${dg},${db})`;
     } else {
       const lr = Math.round(lerp(144, 158, bloodGrade) * tubeStrength);
@@ -2469,28 +3028,48 @@
         const ts = tubeStrength;
         addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.92)`, 'rgba(0,0,0,0)');
       } else {
-        // Soft personal night-vision aura around player (~82px radius) even with flashlight OFF!
-        addGlow(p.x, p.y - 18, 8, 82, 'rgba(92,98,118,0.52)', 'rgba(0,0,0,0)');
+        // Compact subtle dark-adapted vision aura around player (~54px radius, never glows like a bulb!)
+        const auraA = (!state.flashlightOn && state.curtainProgress > 0.5) ? 0.18 : 0.25;
+        addGlow(p.x, p.y - 18, 6, 54, `rgba(74,80,98,${auraA})`, 'rgba(0,0,0,0)');
       }
 
-      // Environmental light sources always visible in darkness
-      const frA = 0.34 + state.fridgeLightAmt * 0.55;
-      addGlow(72, 252, 4, 72 + state.fridgeLightAmt * 38, `rgba(95,200,255,${frA.toFixed(2)})`, 'rgba(0,0,0,0)');
+      // High-contrast environmental light pools in darkness
+      const frA = 0.36 + state.fridgeLightAmt * 0.58;
+      addGlow(72, 252, 4, 70 + state.fridgeLightAmt * 38, `rgba(90,200,255,${frA.toFixed(2)})`, 'rgba(0,0,0,0)');
 
-      if (state.kettle.active) addGlow(272, 174, 3, 48, 'rgba(255,152,62,0.72)', 'rgba(0,0,0,0)');
+      if (state.kettle.active) addGlow(272, 174, 3, 46, 'rgba(255,152,62,0.75)', 'rgba(0,0,0,0)');
 
-      const phCol = state.wechatUnread > 0 ? (Math.sin(t * 9) > 0 ? 'rgba(52,211,153,0.78)' : 'rgba(248,113,113,0.68)') : 'rgba(56,189,248,0.42)';
-      addGlow(372, 194, 2, 38, phCol, 'rgba(0,0,0,0)');
+      const phCol = state.wechatUnread > 0 ? (Math.sin(t * 9) > 0 ? 'rgba(52,211,153,0.82)' : 'rgba(248,113,113,0.72)') : 'rgba(56,189,248,0.44)';
+      addGlow(372, 194, 2, 36, phCol, 'rgba(0,0,0,0)');
 
-      addGlow(579, 188, 1, 26, state.roomLightOn && !state.blackoutActive ? 'rgba(74,222,128,0.48)' : 'rgba(239,68,68,0.75)', 'rgba(0,0,0,0)');
-      addGlow(604, 244, 1, 32, state.blackoutActive ? 'rgba(239,68,68,0.85)' : 'rgba(74,222,128,0.42)', 'rgba(0,0,0,0)');
+      // Night 2+ Radio LED glow
+      if (nightNum >= 2 && !state.blackoutActive) {
+        const radA = state.radioCooldown <= 0 ? (0.48 + Math.sin(t * 6) * 0.18) : 0.22;
+        addGlow(362, 174, 2, 26, `rgba(74,222,128,${radA.toFixed(2)})`, 'rgba(0,0,0,0)');
+      }
+      // Night 3+ Coin Charm golden glint
+      if (nightNum >= 3) {
+        addGlow(366, 298, 2, 24, state.tranceEvent ? 'rgba(250,204,21,0.78)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+      }
+      // Night 4+ Generator LED glow
+      if (nightNum >= 4) {
+        addGlow(136, 316, 2, 28, state.generatorCooldown <= 0 ? 'rgba(74,222,128,0.52)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+      }
+      // Night 5 Cinnabar Inkstone crimson glow
+      if (nightNum >= 5) {
+        const inkA = 0.38 + (state.talismanCount * 0.14) + Math.sin(t * 4) * 0.08;
+        addGlow(322, 192, 3, 38, `rgba(239,68,68,${inkA.toFixed(2)})`, 'rgba(0,0,0,0)');
+      }
+
+      addGlow(579, 188, 1, 28, state.roomLightOn && !state.blackoutActive ? 'rgba(74,222,128,0.50)' : 'rgba(239,68,68,0.82)', 'rgba(0,0,0,0)');
+      addGlow(604, 244, 1, 34, state.blackoutActive ? 'rgba(239,68,68,0.90)' : 'rgba(74,222,128,0.44)', 'rgba(0,0,0,0)');
 
       if (state.curtainProgress < 0.92) {
         const wVis = 1 - state.curtainProgress;
-        const wr = Math.round(lerp(205, 225, bloodGrade));
-        const wg = Math.round(lerp(182, 46, bloodGrade));
-        const wb = Math.round(lerp(122, 52, bloodGrade));
-        addGlow(WIN.cx, 128, 16, 165, `rgba(${wr},${wg},${wb},${(0.68 * wVis).toFixed(2)})`, 'rgba(0,0,0,0)');
+        const wr = Math.round(lerp(215, 232, bloodGrade));
+        const wg = Math.round(lerp(190, 44, bloodGrade));
+        const wb = Math.round(lerp(128, 52, bloodGrade));
+        addGlow(WIN.cx, 128, 16, 172, `rgba(${wr},${wg},${wb},${(0.76 * wVis).toFixed(2)})`, 'rgba(0,0,0,0)');
       }
 
       if (!roomLit && state.flashlightOn) {
@@ -2503,17 +3082,17 @@
 
         const drawBeam = (len, spread, innerA, midA) => {
           const cg = lightCtx.createRadialGradient(px, py, 8, px, py, len);
-          cg.addColorStop(0, `rgba(255,244,214,${innerA})`);
-          cg.addColorStop(0.55, `rgba(240,216,170,${midA})`);
+          cg.addColorStop(0, `rgba(255,246,218,${innerA})`);
+          cg.addColorStop(0.55, `rgba(244,220,174,${midA})`);
           cg.addColorStop(1, 'rgba(0,0,0,0)');
           lightCtx.fillStyle = cg;
           lightCtx.beginPath(); lightCtx.moveTo(px, py);
           lightCtx.arc(px, py, len, ang - spread, ang + spread);
           lightCtx.closePath(); lightCtx.fill();
         };
-        drawBeam(240, 0.50, 0.34, 0.15);
-        drawBeam(215, 0.36, 0.68, 0.35);
-        drawBeam(175, 0.22, 0.50, 0.22);
+        drawBeam(248, 0.48, 0.42, 0.18);
+        drawBeam(220, 0.34, 0.82, 0.44);
+        drawBeam(180, 0.20, 0.62, 0.28);
       }
     }
 
@@ -2767,7 +3346,9 @@
           return;
         }
       }
+      const nightNum = state.nightIdx + 1;
       for (const obj of INTERACTABLES) {
+        if ((obj.minNight || 1) > nightNum) continue;
         if (pt.x >= obj.x - 10 && pt.x <= obj.x + obj.w + 10 && pt.y >= obj.y - 16 && pt.y <= obj.y + obj.h + 12) {
           const nearX = Math.max(obj.x, Math.min(state.player.x, obj.x + obj.w));
           const nearY = Math.max(obj.y, Math.min(state.player.y, obj.y + obj.h));
@@ -2820,7 +3401,7 @@
     const elObj = document.getElementById('rpg-obj-hint');
     if (elObj) {
       elObj.textContent = objTxt;
-      elObj.classList.toggle('urgent', objTxt.startsWith('⚠') || objTxt.startsWith('⚔') || objTxt.startsWith('🩸'));
+      elObj.classList.toggle('urgent', objTxt.startsWith('⚠') || objTxt.startsWith('⚔') || objTxt.startsWith('🩸') || objTxt.startsWith('🌀'));
     }
 
     const fpsBadge = document.getElementById('rpg-fps-badge');
@@ -2866,6 +3447,7 @@
           <button type="button" class="rpg-night-card ${unlocked ? '' : 'locked'}" data-rpg-night="${i}" ${unlocked ? '' : 'disabled'}>
             <div class="rpg-night-num">${unlocked ? `Đêm ${n.night}` : `🔒 Đêm ${n.night}`}</div>
             <div class="rpg-night-sub">${esc(n.subtitle || n.title)}</div>
+            ${n.unlockTag ? `<div class="rpg-night-tag">${esc(n.unlockTag)}</div>` : ''}
           </button>`;
       }).join('');
 
@@ -2879,7 +3461,7 @@
             ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↻ Chơi mới</button>
           </div>
-          <div class="rpg-night-select-label">🌙 Chọn Đêm (Mở khóa tuần tự theo tiến trình)</div>
+          <div class="rpg-night-select-label">🌙 Chọn Đêm (Mở khóa tuần tự · Tiến hóa Phòng 404 theo 5 đêm)</div>
           <div class="rpg-night-grid">${nightsHtml}</div>
           <div class="rpg-title-controls">WASD đi · Chuột soi Đèn pin [F] · Click/Space tương tác · Q WeChat · E Kho đồ · R Quy Tắc · Esc Tạm dừng</div>
         </div>`;
@@ -2887,12 +3469,19 @@
     }
 
     if (state.phase === 'nightDone') {
+      const unlocks = (night && Array.isArray(night.nextUnlocks) && night.nextUnlocks.length)
+        ? `<div class="rpg-unlock-box">
+             <div class="rpg-unlock-head">✨ Đêm ${night.night + 1} Mở Khóa Mới</div>
+             <ul class="rpg-unlock-list">${night.nextUnlocks.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>
+           </div>`
+        : '';
       layer.className = 'rpg-overlay-layer active';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-dawn">
           <div class="rpg-modal-kicker">🌅 05:00 · BÌNH MINH ĐÃ LÊN</div>
           <h3 class="rpg-modal-title">Sống sót qua Đêm ${night.night}/5!</h3>
           <p class="rpg-modal-desc">Tiến trình đã lưu tự động. Cửa ${Math.round(state.doorHp)}% · Pin ${Math.round(state.battery)}% · Đói ${Math.round(state.hunger)}% · Không khí ${Math.round(state.air)}%.</p>
+          ${unlocks}
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="next-night">Sang Đêm ${night.night + 1} →</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">☰ Màn hình chính</button>
@@ -2907,7 +3496,7 @@
         <div class="rpg-modal-card rpg-modal-dawn">
           <div class="rpg-modal-kicker">🎉 THÔNG QUAN PHÒNG 404</div>
           <h3 class="rpg-modal-title">Phong Ấn Trăng Máu Thành Công!</h3>
-          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh và A Kiệt đã sống sót trọn vẹn 5 đêm (57 từ HSK 1 Bài 1–3) và phong ấn chữ <strong class="tok-hz">门</strong>!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 50} Social Credits</strong>.</p>
+          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn 5 đêm (57 từ HSK 1 Bài 1–3) và phong ấn chữ <strong class="tok-hz">门</strong>!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 50} Social Credits</strong>.</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">☰ Về màn hình chính</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">← Quay về học</button>
@@ -2995,15 +3584,123 @@
     }
 
     if (state.overlay === 'doorAction') {
+      const hasChain = state.nightIdx >= 3;
+      const chainDesc = hasChain
+        ? ` Dây Xích An Toàn: <strong style="color:${state.chainIntact ? '#4ade80' : '#f87171'};">${state.chainIntact ? 'Nguyên vẹn (đỡ 1 đòn)' : 'Đã đứt!'}</strong>`
+        : '';
       layer.innerHTML = `
         <div class="rpg-modal-card">
           <div class="rpg-modal-kicker">🚪 CỬA SẮT PHÒNG 404 (HÀNH LANG ĐANG IM ẮNG)</div>
-          <p class="rpg-modal-desc">Không khí hiện tại: <strong>${Math.round(state.air)}%</strong> (Khóa kín >150s sẽ ngột ngạt). Độ bền cửa: <strong>${Math.round(state.doorHp)}%</strong>.</p>
+          <p class="rpg-modal-desc">Không khí hiện tại: <strong>${Math.round(state.air)}%</strong> (Khóa kín >150s sẽ ngột ngạt). Độ bền cửa: <strong>${Math.round(state.doorHp)}%</strong>.${chainDesc}</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="start-vent">🌬 Hé cửa thông gió 6 giây</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="start-repair">🔧 Gia cố chốt cửa (+18% HP)</button>
+            ${hasChain && !state.chainIntact ? '<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="start-chain-repair">⛓ Sửa Dây Xích An Toàn (1 câu)</button>' : ''}
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button>
           </div>
+        </div>`;
+      return;
+    }
+
+    if (state.overlay === 'radio' && state.radioCtx) {
+      const { q, feedback } = state.radioCtx;
+      const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
+      const opts = q.options.map((o) => `
+        <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
+          <span class="tok-hz">${esc(o.word)}</span>
+          <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
+        </button>`).join('');
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker" style="color:#4ade80;">📻 ĐÀI RADIO DÒ SÓNG TẦNG 4 · HSK BÀI 2</div>
+          ${fbHtml}
+          <div class="rpg-quiz-prompt">Giải 1 câu từ vựng để bắt tần số dự báo lượt gõ cửa tiếp theo (hoặc hé lộ Quy Tắc ẩn):</div>
+          <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin)</span></div>
+          <div class="rpg-quiz-options">${opts}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Tắt đài [Esc]</button></div>
+        </div>`;
+      return;
+    }
+
+    if (state.overlay === 'tranceWake' && state.tranceWakeCtx) {
+      const { npc, q, feedback } = state.tranceWakeCtx;
+      const tLine = state.tranceEvent && state.tranceEvent.line;
+      const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
+      const opts = q.options.map((o) => `
+        <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
+          <span class="tok-hz">${esc(o.word)}</span>
+          <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
+        </button>`).join('');
+      layer.innerHTML = `
+        <div class="rpg-modal-card rpg-trance-card">
+          <div class="rpg-modal-kicker">🌀 ĐÁNH THỨC NPC BỊ MÊ MẨN · HSK BÀI 3</div>
+          <div class="rpg-npc-dialog-head">
+            <img src="${npc.portraitUrl}" alt="${esc(npc.name)}" class="rpg-npc-portrait" draggable="false" style="border-color:#ef4444;filter:contrast(1.15) saturate(0.75);">
+            <div class="rpg-knock-box" style="flex:1;min-width:0;border-color:rgba(239,68,68,0.45);">
+              <div class="rpg-knock-speaker">
+                <span><strong>${esc(npc.name)}</strong> (${esc(npc.zhName)}) đang bị Trăng Máu thôi miên!</span>
+                ${tLine ? `<button type="button" class="rpg-hud-btn" data-rpg-speak="${esc(tLine.zh)}">🔊 Nghe</button>` : ''}
+              </div>
+              ${tLine ? `<div class="rpg-knock-zh">${esc(tLine.zh)}</div><div class="rpg-knock-py tok-py">${esc(tLine.py)}</div>` : ''}
+            </div>
+          </div>
+          ${fbHtml}
+          <div class="rpg-quiz-target">Giải 1 câu Bài 3 để gọi ${esc(npc.name)} tỉnh lại ngay: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin)</span></div>
+          <div class="rpg-quiz-options">${opts}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Lùi lại (dùng Bùa Đồng Tiền) [Esc]</button></div>
+        </div>`;
+      return;
+    }
+
+    if (state.overlay === 'generator' && state.generatorCtx) {
+      const { q, feedback } = state.generatorCtx;
+      const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
+      const opts = q.options.map((o) => `
+        <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
+          <span class="tok-hz">${esc(o.word)}</span>
+          <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
+        </button>`).join('');
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker" style="color:#fbbf24;">⚡ MÁY PHÁT ĐIỆN QUAY TAY · NẠP +22% PIN</div>
+          ${fbHtml}
+          <div class="rpg-quiz-prompt">Trả lời 1 câu (ưu tiên từ hay sai) để quay nạp +22% Pin${state.bloodTriggered ? ' (⚠ Sau 00:00 tiếng máy sẽ gọi khách tới sớm hơn!)' : ''}:</div>
+          <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin)</span></div>
+          <div class="rpg-quiz-options">${opts}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
+        </div>`;
+      return;
+    }
+
+    if (state.overlay === 'chainRepair' && state.chainRepairCtx) {
+      const { q, feedback } = state.chainRepairCtx;
+      const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
+      const opts = q.options.map((o) => `
+        <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
+          <span class="tok-hz">${esc(o.word)}</span>
+          <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
+        </button>`).join('');
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker" style="color:#93c5fd;">⛓ SỬA DÂY XÍCH AN TOÀN CỬA 404</div>
+          ${fbHtml}
+          <div class="rpg-quiz-prompt">Giải 1 câu để móc lại Dây Xích An Toàn (đỡ đòn đầu & giảm 1 câu nếu lỡ mở nhầm Zombie):</div>
+          <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin)</span></div>
+          <div class="rpg-quiz-options">${opts}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
+        </div>`;
+      return;
+    }
+
+    if (state.overlay === 'inkstone') {
+      const pips = [0, 1, 2].map((i) => `<span class="rpg-talisman-pip ${i < state.talismanCount ? 'lit' : ''}">🧧 Bùa ${i + 1}</span>`).join('');
+      layer.innerHTML = `
+        <div class="rpg-modal-card rpg-modal-danger">
+          <div class="rpg-modal-kicker">🖋 NGHIÊN MỰC CHU SA & BÚT LÔNG · ĐÊM CUỐI</div>
+          <h3 class="rpg-modal-title">Tiến độ đại trận trấn trạch: ${state.talismanCount}/3 lá bùa</h3>
+          <div class="rpg-talisman-pips">${pips}</div>
+          <p class="rpg-modal-desc">Hoàn thành các hành động sau để tích tụ đủ <strong>3/3 lá bùa chu sa</strong>: đẩy lùi Zombie, dò sóng Đài Radio, đánh thức NPC Mê Mẩn, hoặc học nhanh cùng 3 bạn cùng phòng.<br>Khi đủ <strong>3/3</strong> (hoặc tới pha chốt cuối đêm), quay lại đây kích hoạt đại trận vẽ chữ <strong class="tok-hz">门</strong> phong ấn Trăng Máu!</p>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đã hiểu [Esc]</button></div>
         </div>`;
       return;
     }
@@ -3075,8 +3772,12 @@
     // ---- 100% NEUTRAL PEEPHOLE (peephole-shadow.webp + NO VIETNAMESE TRANSLATION!) ----
     if (state.overlay === 'peephole' && state.activeEvent && state.activeEvent.knock) {
       const k = state.activeEvent.knock;
+      const forecastHtml = state.nextKnockForecast
+        ? `<div class="rpg-radio-forecast ${state.nextKnockForecast.isZombie ? 'is-danger' : ''}">📻 Dự báo Radio: ${esc(state.nextKnockForecast.label)}</div>`
+        : '';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-peephole-card">
+          ${forecastHtml}
           <div class="rpg-peephole-wrap">
             <div class="rpg-peephole-ring">
               <img src="${ASSET_URLS.peepShadow}" alt="Lỗ mắt thần" class="rpg-peephole-img" draggable="false">
@@ -3155,10 +3856,11 @@
       const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
       const hasAnyFood = (state.fridgeStock.baozi > 0 || state.fridgeStock.water > 0 || state.fridgeStock.noodle > 0 || state.fridgeStock.tea > 0);
       const orderActive = npc.order !== 'none';
+      const helpRewardLbl = npc.id === 'linhao' ? '+20% HP cửa' : '+18% Pin / +15% HP';
       let bodyHtml = '';
       if (mode === 'quiz' && q) {
         bodyHtml = `
-          <div class="rpg-quiz-target">Trả lời 1 câu để ${esc(npc.name)} hỗ trợ (+18% Pin hoặc +15% HP cửa): <strong>"${esc(q.target.vi)}"</strong></div>
+          <div class="rpg-quiz-target">Trả lời 1 câu để ${esc(npc.name)} hỗ trợ (${helpRewardLbl}): <strong>"${esc(q.target.vi)}"</strong></div>
           <div class="rpg-quiz-options">${q.options.map((o) => `
             <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
               <span class="tok-hz">${esc(o.word)}</span>
@@ -3175,7 +3877,7 @@
               🥟 Chia đồ ăn (+35% Đói)
             </button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="npc-help" ${(npc.exhausted || npc.helpCd > 0) ? 'disabled' : ''}>
-              ${npc.helpCd > 0 ? `📖 Học nhanh (chờ ${Math.ceil(npc.helpCd)}s)` : '📖 Học nhanh (+18% Pin / +15% HP)'}
+              ${npc.helpCd > 0 ? `📖 Học nhanh (chờ ${Math.ceil(npc.helpCd)}s)` : `📖 Học nhanh (${helpRewardLbl})`}
             </button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="npc-hint">💡 Gợi ý Quy Tắc</button>
           </div>`;
@@ -3274,6 +3976,7 @@
       closeOverlay(); state.ventTimer = 6.0; Sfx.lockClick();
       showToast('🌬 Đang hé cửa thông gió (6s)… Có động tĩnh hãy đóng sập ngay!', '', 3400);
     } else if (act === 'start-repair') { closeOverlay(); startDoorRepair(); }
+    else if (act === 'start-chain-repair') { closeOverlay(); startChainRepair(); }
     else if (act === 'open-wechat') {
       if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
         state.wechatUnread = 0;
@@ -3290,7 +3993,7 @@
     } else if (act === 'npc-order' && state.npcCtx) {
       const npc = state.npcCtx.npc;
       if (!npc.exhausted) {
-        const wantOrder = npc.id === 'xiaoming' ? 'guardWindow' : 'braceDoor';
+        const wantOrder = npc.id === 'xiaoming' ? 'guardWindow' : (npc.id === 'linhao' ? 'fixDoor' : 'braceDoor');
         npc.order = npc.order === wantOrder ? 'none' : wantOrder;
         Sfx.ok();
         showToast(npc.order === 'none' ? `${npc.name} quay lại sinh hoạt tự do.` : `✓ Đã ra lệnh cho ${npc.name}: ${npc.def.orderLabel}`, 'ok', 3200);
@@ -3384,13 +4087,17 @@
 
   async function open() {
     ensureRoot();
-    // Lock host page scroll cleanly while RPG is open (only snapshot original overflow once)
+    // Kill root scrollbar & scrollbar-gutter cleanly (even in F11 fullscreen!)
     if (!state.open) {
       savedHtmlOverflow = document.documentElement.style.overflow;
       savedBodyOverflow = document.body.style.overflow;
+      savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     }
+    document.documentElement.classList.add('moyun-rpg-open');
+    document.body.classList.add('moyun-rpg-open');
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
 
     bakeSprites();
     bakeGrainTile();
@@ -3430,9 +4137,12 @@
     if (rootEl) rootEl.classList.remove('open');
     document.removeEventListener('keydown', onKeydown);
     document.removeEventListener('keyup', onKeyup);
-    // Restore host page scroll cleanly!
+    // Restore host page scroll & classes cleanly!
+    document.documentElement.classList.remove('moyun-rpg-open');
+    document.body.classList.remove('moyun-rpg-open');
     document.documentElement.style.overflow = savedHtmlOverflow;
     document.body.style.overflow = savedBodyOverflow;
+    if (savedScrollY > 0) window.scrollTo(0, savedScrollY);
   }
 
   window.MoyunRPG = { open, close };
