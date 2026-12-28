@@ -47,7 +47,6 @@
     room: './rpg/assets/room-dorm404.webp',
     bloodEye: './rpg/assets/blood-eye-window.webp',
     peepShadow: './rpg/assets/peephole-shadow.webp',
-    peepMimic: './rpg/assets/peephole-mimic.webp',
     portraitMinh: './rpg/assets/portrait-minh.webp',
     portraitKiet: './rpg/assets/portrait-kiet.webp',
     portraitHao: './rpg/assets/portrait-hao.webp',
@@ -58,7 +57,7 @@
 
   // Overlays that trigger Smart Full World Freeze (clock, stats, events, lurkers, trance paused!)
   const FULL_FREEZE_OVERLAYS = new Set([
-    'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause', 'jumpscare',
+    'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause',
     'radio', 'coinCharm', 'generator', 'tranceWake', 'chainRepair', 'inkstone',
   ]);
   const READING_OVERLAYS = new Set(['wechat', 'rules']);
@@ -69,6 +68,8 @@
   let ctx = null;
   let lightCanvas = null;
   let lightCtx = null;
+  let npcOutlineCanvas = null;
+  let npcOutlineCtx = null;
   let grainCanvas = null;
   let tableOverlayCanvas = null;
   let baked = null;
@@ -77,6 +78,9 @@
   let bossHintTimer = 0;
   let bossNextTimer = 0;
   let quizPickTimer = 0;
+  let overlayCloseTimer = 0;
+  let dawnModalTimer = 0;
+  let dawnStarTimers = [];
   let rafId = 0;
   let lastFrameTs = 0;
   let fpsSmooth = 60;
@@ -337,6 +341,20 @@
         tone(587, 0.16, 'triangle', 0.08, 0.28);
         tone(784, 0.36, 'triangle', 0.09, 0.44);
       },
+      phoneOpen() {
+        tone(110, 0.055, 'sine', 0.09, 0, 82);
+        tone(680, 0.05, 'sine', 0.05, 0.04, 960);
+      },
+      paperRustle() {
+        noise(0.18, 1750, 0.085, 0, 1.3);
+        noise(0.12, 2600, 0.05, 0.08, 1.8);
+      },
+      starChime(idx = 1) {
+        const freqs = [587, 740, 880];
+        const f = freqs[Math.max(0, Math.min(2, idx - 1))];
+        tone(f, 0.14, 'triangle', 0.1, 0);
+        tone(f * 1.5, 0.2, 'sine', 0.06, 0.06);
+      },
     };
   })();
 
@@ -349,9 +367,16 @@
       if (!raw) return null;
       const d = JSON.parse(raw);
       if (!d || typeof d !== 'object') return null;
+      const rawStars = (d.starsByNight && typeof d.starsByNight === 'object') ? d.starsByNight : {};
+      const starsByNight = {};
+      Object.keys(rawStars).forEach((k) => {
+        const v = Number(rawStars[k]);
+        if (v >= 1 && v <= 3) starsByNight[k] = Math.round(v);
+      });
       return {
         maxUnlockedNight: Math.max(0, Math.min(4, Number(d.maxUnlockedNight) || 0)),
         currentNight: Math.max(0, Math.min(4, Number(d.currentNight) || 0)),
+        starsByNight,
         inventory: Array.isArray(d.inventory) ? d.inventory.slice(0, 10) : ['battery'],
         missedWords: Array.isArray(d.missedWords) ? d.missedWords : [],
         volume: typeof d.volume === 'number' ? Math.max(0, Math.min(1, d.volume)) : 0.75,
@@ -363,13 +388,19 @@
     }
   }
 
-  function saveProgress(maxUnlocked, curNightIdx) {
+  function saveProgress(maxUnlocked, curNightIdx, earnedNightNum = null, earnedStars = 0) {
     try {
       const prev = loadProgress();
       const nextMax = Math.max(prev ? prev.maxUnlockedNight : 0, maxUnlocked);
+      const starsByNight = Object.assign({}, prev && prev.starsByNight ? prev.starsByNight : {});
+      if (earnedNightNum !== null && earnedStars >= 1) {
+        const key = String(earnedNightNum);
+        starsByNight[key] = Math.max(starsByNight[key] || 0, Math.min(3, Math.round(earnedStars)));
+      }
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         maxUnlockedNight: Math.max(0, Math.min(4, nextMax)),
         currentNight: Math.max(0, Math.min(4, curNightIdx)),
+        starsByNight,
         inventory: state.inventory.slice(0, 10),
         missedWords: Array.from(state.missedWords),
         volume: Sfx.getVolume(),
@@ -638,20 +669,86 @@
   ];
 
   const INTERACTABLES = [
-    { id: 'window', x: 254, y: 128, w: 130, h: 24, anchorX: 319, anchorY: 112, minNight: 1 },
-    { id: 'locker', x: 52, y: 164, w: 56, h: 64, anchorX: 84, anchorY: 172, minNight: 1 },
-    { id: 'fridge', x: 42, y: 224, w: 50, h: 58, anchorX: 70, anchorY: 230, minNight: 1 },
-    { id: 'kettle', x: 246, y: 164, w: 58, h: 66, anchorX: 272, anchorY: 164, minNight: 1 },
-    { id: 'radio', x: 338, y: 156, w: 50, h: 38, anchorX: 364, anchorY: 158, minNight: 2 },
-    { id: 'inkstone', x: 304, y: 188, w: 44, h: 44, anchorX: 324, anchorY: 184, minNight: 5 },
-    { id: 'phone', x: 356, y: 196, w: 40, h: 40, anchorX: 374, anchorY: 194, minNight: 1 },
-    { id: 'switch', x: 542, y: 168, w: 44, h: 34, anchorX: 576, anchorY: 182, minNight: 1 },
-    { id: 'rules', x: 562, y: 188, w: 54, h: 36, anchorX: 590, anchorY: 192, minNight: 1 },
-    { id: 'supplyBox', x: 544, y: 224, w: 52, h: 38, anchorX: 568, anchorY: 226, minNight: 1 },
-    { id: 'breaker', x: 560, y: 256, w: 58, h: 42, anchorX: 598, anchorY: 246, minNight: 1 },
-    { id: 'generator', x: 112, y: 294, w: 46, h: 42, anchorX: 134, anchorY: 296, minNight: 4 },
-    { id: 'coinCharm', x: 356, y: 282, w: 34, h: 44, anchorX: 368, anchorY: 284, minNight: 3 },
-    { id: 'door', x: 278, y: 276, w: 78, h: 60, anchorX: 320, anchorY: 280, minNight: 1 },
+    {
+      id: 'window', x: 242, y: 28, w: 156, h: 86, anchorX: 319, anchorY: 112, minNight: 1,
+      standPoint: { x: 319, y: 148 },
+      hoverPoly: [[241, 28], [398, 28], [398, 113], [379, 113], [377, 101], [262, 101], [259, 113], [241, 113]],
+    },
+    {
+      id: 'locker', x: 47, y: 130, w: 52, h: 124, anchorX: 74, anchorY: 162, minNight: 1,
+      standPoint: { x: 112, y: 204 },
+      hoverPoly: [[47, 168], [66, 130], [94, 130], [98, 208], [79, 254], [49, 244]],
+    },
+    {
+      id: 'fridge', x: 40, y: 218, w: 38, h: 66, anchorX: 62, anchorY: 222, minNight: 1,
+      standPoint: { x: 96, y: 256 },
+      hoverPoly: [[40, 240], [53, 218], [74, 218], [76, 270], [64, 283], [40, 276]],
+    },
+    {
+      id: 'dispenser', x: 29, y: 240, w: 30, h: 84, anchorX: 46, anchorY: 242, minNight: 1,
+      standPoint: { x: 76, y: 294 },
+      hoverPoly: [[30, 264], [38, 240], [52, 240], [57, 264], [57, 316], [44, 324], [31, 318]],
+    },
+    {
+      id: 'bins', x: 65, y: 294, w: 50, h: 46, anchorX: 90, anchorY: 296, minNight: 1,
+      standPoint: { x: 128, y: 316 },
+      hoverPoly: [[65, 308], [74, 294], [110, 294], [114, 326], [104, 340], [67, 338]],
+    },
+    {
+      id: 'kettle', x: 259, y: 160, w: 24, h: 26, anchorX: 270, anchorY: 160, minNight: 1,
+      standPoint: { x: 268, y: 162 },
+      hoverPoly: [[262, 162], [276, 160], [281, 170], [279, 185], [262, 185], [259, 173]],
+    },
+    {
+      id: 'radio', x: 350, y: 154, w: 32, h: 32, anchorX: 365, anchorY: 154, minNight: 2,
+      standPoint: { x: 364, y: 162 },
+      hoverPoly: [[351, 164], [356, 154], [379, 158], [380, 185], [352, 180]],
+    },
+    {
+      id: 'inkstone', x: 308, y: 176, w: 32, h: 28, anchorX: 324, anchorY: 176, minNight: 5,
+      standPoint: { x: 324, y: 244 },
+      hoverPoly: [[308, 184], [318, 176], [336, 178], [340, 196], [326, 204], [310, 200]],
+    },
+    {
+      id: 'phone', x: 362, y: 187, w: 22, h: 18, anchorX: 372, anchorY: 187, minNight: 1,
+      standPoint: { x: 374, y: 244 },
+      hoverPoly: [[363, 196], [373, 188], [381, 192], [371, 204]],
+    },
+    {
+      id: 'switch', x: 572, y: 179, w: 14, h: 18, anchorX: 578, anchorY: 178, minNight: 1,
+      standPoint: { x: 544, y: 192 },
+      hoverPoly: [[573, 180], [583, 183], [584, 196], [574, 193]],
+    },
+    {
+      id: 'rules', x: 586, y: 171, w: 18, h: 38, anchorX: 594, anchorY: 172, minNight: 1,
+      standPoint: { x: 552, y: 204 },
+      hoverPoly: [[588, 171], [602, 181], [599, 208], [586, 197]],
+    },
+    {
+      id: 'supplyBox', x: 549, y: 211, w: 37, h: 52, anchorX: 568, anchorY: 214, minNight: 1,
+      standPoint: { x: 530, y: 246 },
+      hoverPoly: [[550, 224], [566, 211], [585, 222], [585, 258], [565, 263], [549, 250]],
+    },
+    {
+      id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 1,
+      standPoint: { x: 572, y: 274 },
+      hoverPoly: [[593, 214], [617, 228], [618, 268], [594, 252]],
+    },
+    {
+      id: 'generator', x: 118, y: 298, w: 38, h: 36, anchorX: 136, anchorY: 296, minNight: 4,
+      standPoint: { x: 168, y: 310 },
+      hoverPoly: [[118, 308], [126, 298], [150, 298], [156, 310], [154, 332], [120, 332]],
+    },
+    {
+      id: 'coinCharm', x: 355, y: 286, w: 22, h: 40, anchorX: 366, anchorY: 284, minNight: 3,
+      standPoint: { x: 374, y: 312 },
+      hoverPoly: [[355, 286], [375, 286], [376, 326], [355, 326]],
+    },
+    {
+      id: 'door', x: 288, y: 275, w: 64, h: 84, anchorX: 320, anchorY: 274, minNight: 1,
+      standPoint: { x: 320, y: 316 },
+      hoverPoly: [[288, 275], [352, 275], [352, 359], [288, 359]],
+    },
   ];
 
   // ============================================================
@@ -666,9 +763,19 @@
     phase: 'cutscene',
     paused: false,
     overlay: null,
+    overlayClosing: false,
     cutsceneSec: 0,
     cutsceneFired: new Set(),
     nightIdx: 0,
+    nightIntroTimer: 0,
+    unlockSpotlight: null,
+    dawnActive: false,
+    dawnBlend: 0,
+    nightQuizTotal: 0,
+    nightQuizCorrect: 0,
+    anyNpcExhausted: false,
+    lastNightStars: 0,
+    lastNightAcc: 100,
     timeSec: 0,
     timeScale: 1,
     showPinyin: true,
@@ -679,9 +786,10 @@
     devSkipIntro: false,
     // Event Mutex Breather (12-15s calm window after ANY major event ends!)
     eventBreatherSec: 0,
-    // Jumpscare reveal timer (0.9s when accidentally opening door for Zombie)
-    jumpscareTimer: 0,
-    chainCaughtJumpscare: false,
+    // Clean punchy impact feedback (0.35s shake + 4-corner crimson vignette)
+    impactTimer: 0,
+    impactVignette: 0,
+    pendingImpactFn: null,
     // 4-Beat Cinematic 00:00 Blood Moon Eclipse
     preEclipseHush: false,
     bloodTriggered: false,
@@ -708,6 +816,7 @@
     curtainClosed: false,
     curtainProgress: 0,
     repairCooldown: 0,
+    dispenserCooldown: 0,
     // 5-Night Evolution Mechanics
     radioCooldown: 0,
     radioCtx: null,
@@ -738,6 +847,8 @@
     tonightWords: [],
     player: { x: 320, y: 266, dir: 'up', walkFrame: 0, moving: false },
     nearTarget: null,
+    hoverTarget: null,
+    autoWalk: null,
     npcs: [],
     zombieAnim: null,
     doorOpenAmt: 0,
@@ -754,7 +865,7 @@
     bossTriggered: false,
     bossCtx: null,
     roadmapTierId: 'hsk1',
-    jumpscareGameOverReason: '',
+    selectedMapNode: null,
     scavengeCtx: null,
     defenseCtx: null,
     repairCtx: null,
@@ -1072,13 +1183,39 @@
     renderOverlayDom();
   }
 
+  function clearDawnTimers() {
+    if (dawnModalTimer) { clearTimeout(dawnModalTimer); dawnModalTimer = 0; }
+    dawnStarTimers.forEach((id) => clearTimeout(id));
+    dawnStarTimers = [];
+  }
+
+  function spawnFloatText(text, color = '#bbf7d0') {
+    if (!rootEl) return;
+    const el = document.createElement('div');
+    el.className = 'rpg-float-gain';
+    el.textContent = text;
+    if (color) el.style.color = color;
+    rootEl.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+  }
+
   function showTitleScreen() {
     teardownBossWriter();
+    clearDawnTimers();
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     state.bossCtx = null;
-    state.jumpscareGameOverReason = '';
+    state.impactTimer = 0;
+    state.impactVignette = 0;
+    state.pendingImpactFn = null;
+    state.dawnActive = false;
+    state.dawnBlend = 0;
+    state.autoWalk = null;
+    state.hoverTarget = null;
+    state.selectedMapNode = null;
     state.phase = 'title';
     state.paused = false;
     state.overlay = null;
+    state.overlayClosing = false;
     state.timeSec = 120;
     state.bloodTriggered = true;
     state.eclipseTimer = 4.0;
@@ -1090,6 +1227,12 @@
     Sfx.setAmbient('blood');
     renderShell();
     renderOverlayDom();
+    requestAnimationFrame(() => {
+      const curNode = rootEl && rootEl.querySelector('.rpg-smap-medallion.is-current');
+      if (curNode && typeof curNode.scrollIntoView === 'function') {
+        curNode.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
   }
 
   function startNewGame() {
@@ -1112,17 +1255,56 @@
     }
   }
 
-  function beginNight(idx) {
+  function enterPlayFromIntro() {
+    if (state.phase !== 'nightIntro') return;
+    const nightNum = state.nightIdx + 1;
+    const night = curNight();
+    state.phase = 'play';
+    state.nightIntroTimer = 0;
+    const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'], 5: ['inkstone'] };
+    state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
+    renderShell();
+    npcSay('xiaoming', nightNum >= 3 ? '窗玻璃裂得更厉害了…小心红眼催眠！(Cẩn thận Trăng Máu thôi miên!)' : 'Trăng ngoài cửa sổ lạ lắm... nhớ đọc Quy Tắc [R]!', 4800);
+    npcSay('ajie', nightNum === 2 ? '中间桌上的收音机能用了！(Đài Radio trên bàn giữa dùng được rồi!)' : 'Tủ lạnh bên trái có đồ ăn, đói thì nấu mì ly 方便面!', 4800);
+    if (nightNum >= 3) npcSay('linhao', nightNum >= 4 ? '门上装了铁链，左边角落有手摇发电机！(Có xích cửa & máy sạc quay tay!)' : '门边挂了铜钱符，有人发呆就快用！(Bùa đồng tiền cạnh cửa cứu Mê Mẩn!)', 5200);
+    const introMsg = nightNum === 2
+      ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
+      : nightNum === 3
+        ? `🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!`
+        : nightNum === 4
+          ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
+          : nightNum === 5
+            ? `🖋 Đêm Cuối mở khóa: Nghiên Mực Chu Sa (bàn giữa) — tích đủ 3/3 bùa trấn trạch để phong ấn 门!`
+            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`;
+    showToast(introMsg, '', 5200);
+  }
+
+  function beginNight(idx, skipCurtain = false) {
+    teardownBossWriter();
+    clearDawnTimers();
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     activeWriter = null;
     state.nightIdx = Math.max(0, Math.min(state.story.nights.length - 1, idx));
     const nightNum = state.nightIdx + 1;
-    state.phase = 'play';
+    state.phase = skipCurtain ? 'play' : 'nightIntro';
+    state.nightIntroTimer = skipCurtain ? 0 : 1.5;
+    state.unlockSpotlight = null;
+    state.dawnActive = false;
+    state.dawnBlend = 0;
+    state.nightQuizTotal = 0;
+    state.nightQuizCorrect = 0;
+    state.anyNpcExhausted = false;
+    state.lastNightStars = 0;
+    state.lastNightAcc = 100;
     state.paused = false;
     state.overlay = null;
+    state.overlayClosing = false;
+    state.selectedMapNode = null;
     state.timeSec = 0;
     state.eventBreatherSec = 0;
-    state.jumpscareTimer = 0;
-    state.chainCaughtJumpscare = false;
+    state.impactTimer = 0;
+    state.impactVignette = 0;
+    state.pendingImpactFn = null;
     state.preEclipseHush = false;
     state.bloodTriggered = false;
     state.eclipseTimer = 0;
@@ -1146,6 +1328,7 @@
     state.curtainClosed = false;
     state.curtainProgress = 0;
     state.repairCooldown = 0;
+    state.dispenserCooldown = 0;
     // Reset 5-Night Progression states (auto-unlocked properly even when jumping straight from Title!)
     state.radioCooldown = 0;
     state.radioCtx = null;
@@ -1185,13 +1368,13 @@
     state.activeEvent = null;
     state.bossTriggered = false;
     state.bossCtx = null;
-    state.jumpscareGameOverReason = '';
-    teardownBossWriter();
     state.scavengeCtx = null;
     state.defenseCtx = null;
     state.repairCtx = null;
     state.npcCtx = null;
     state.gameOverReason = '';
+    state.autoWalk = null;
+    state.hoverTarget = null;
     state.player = { x: 320, y: 266, dir: 'up', walkFrame: 0, moving: false };
 
     const night = curNight();
@@ -1204,19 +1387,11 @@
     Sfx.setAmbient('dusk');
     saveProgress(state.nightIdx, state.nightIdx);
     renderShell();
-    npcSay('xiaoming', nightNum >= 3 ? '窗玻璃裂得更厉害了…小心红眼催眠！(Cẩn thận Trăng Máu thôi miên!)' : 'Trăng ngoài cửa sổ lạ lắm... nhớ đọc Quy Tắc [R]!', 4800);
-    npcSay('ajie', nightNum === 2 ? '中间桌上的收音机能用了！(Đài Radio trên bàn giữa dùng được rồi!)' : 'Tủ lạnh bên trái có đồ ăn, đói thì nấu mì ly 方便面!', 4800);
-    if (nightNum >= 3) npcSay('linhao', nightNum >= 4 ? '门上装了铁链，左边角落有手摇发电机！(Có xích cửa & máy sạc quay tay!)' : '门边挂了铜钱符，有人发呆就快用！(Bùa đồng tiền cạnh cửa cứu Mê Mẩn!)', 5200);
-    const introMsg = nightNum === 2
-      ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
-      : nightNum === 3
-        ? `🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!`
-        : nightNum === 4
-          ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
-          : nightNum === 5
-            ? `🖋 Đêm Cuối mở khóa: Nghiên Mực Chu Sa (bàn giữa) — tích đủ 3/3 bùa trấn trạch để phong ấn 门!`
-            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`;
-    showToast(introMsg, '', 5200);
+    if (skipCurtain) {
+      const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'], 5: ['inkstone'] };
+      state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
+      showToast(`🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`, '', 4000);
+    }
   }
 
   function triggerGameOver(reason) {
@@ -1228,44 +1403,86 @@
       return;
     }
     teardownBossWriter();
+    clearDawnTimers();
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     state.bossCtx = null;
-    state.jumpscareGameOverReason = '';
+    state.impactTimer = 0;
+    state.pendingImpactFn = null;
+    state.autoWalk = null;
     state.overlay = null;
+    state.overlayClosing = false;
     state.activeEvent = null;
     state.gameOverReason = reason;
     state.phase = 'gameover';
     state.doorOpenAmt = 1;
-    state.screenFlash = 0.85;
-    state.flashColor = '220,38,38';
-    state.screenShake = 18;
+    state.impactVignette = 0.95;
+    state.screenShake = 16;
     state.zombieAnim = { x: 320, y: 332, targetY: state.player.y + 12, timer: 1.5, fatal: true };
     Sfx.slam(true);
-    Sfx.screech();
     renderOverlayDom();
     updateHudDom();
   }
 
+  function triggerCleanImpact(shakeAmt, onDone) {
+    state.impactTimer = 0.35;
+    state.impactVignette = 0.92;
+    state.screenShake = Math.max(state.screenShake, shakeAmt);
+    state.pendingImpactFn = onDone || null;
+    Sfx.slam(true);
+  }
+
   function finishNight() {
+    if (state.phase === 'nightDone' || state.phase === 'victory' || state.dawnActive) return;
     teardownBossWriter();
+    clearDawnTimers();
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     state.bossCtx = null;
     state.overlay = null;
+    state.overlayClosing = false;
     state.activeEvent = null;
+    state.autoWalk = null;
     const isLast = state.nightIdx >= state.story.nights.length - 1;
+    const nightNum = state.nightIdx + 1;
+    const acc = state.nightQuizTotal > 0 ? (state.nightQuizCorrect / state.nightQuizTotal) : 1;
+    let stars = 1;
+    if (state.doorHp >= 85 && acc >= 0.90 && !state.anyNpcExhausted) stars = 3;
+    else if (state.doorHp >= 65 && acc >= 0.75) stars = 2;
+    state.lastNightStars = stars;
+    state.lastNightAcc = Math.round(acc * 100);
+
     Sfx.setAmbient('off');
     Sfx.dawn();
+    state.dawnActive = true;
+    state.dawnBlend = 0;
+
     if (isLast) {
-      saveProgress(state.story.nights.length - 1, state.story.nights.length - 1);
-      state.phase = 'victory';
+      saveProgress(state.story.nights.length - 1, state.story.nights.length - 1, nightNum, stars);
       if (!state.rewardClaimed && window.__moyunBridge && window.__moyunBridge.awardCredits) {
         state.rewardClaimed = true;
         window.__moyunBridge.awardCredits(state.story.rewardSc || 50);
       }
     } else {
-      saveProgress(state.nightIdx + 1, state.nightIdx + 1);
-      state.phase = 'nightDone';
+      saveProgress(state.nightIdx + 1, state.nightIdx + 1, nightNum, stars);
     }
     renderOverlayDom();
     updateHudDom();
+
+    // 0.85s warm dawn wash across Canvas before opening summary modal with sequential star cascade!
+    dawnModalTimer = setTimeout(() => {
+      dawnModalTimer = 0;
+      if (!state.open) return;
+      state.phase = isLast ? 'victory' : 'nightDone';
+      renderOverlayDom();
+      updateHudDom();
+      for (let sIdx = 1; sIdx <= stars; sIdx++) {
+        const tid = setTimeout(() => {
+          const el = document.getElementById(`rpg-dawn-star-${sIdx}`);
+          if (el) el.classList.add('lit');
+          Sfx.starChime(sIdx);
+        }, 280 + (sIdx - 1) * 340);
+        dawnStarTimers.push(tid);
+      }
+    }, 850);
   }
 
   // ============================================================
@@ -1286,23 +1503,49 @@
   }
 
   function openOverlay(name) {
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     keys.w = keys.a = keys.s = keys.d = false;
+    state.autoWalk = null;
+    state.overlayClosing = false;
     state.overlay = name;
+    if (name === 'wechat') Sfx.phoneOpen();
+    else if (name === 'rules') Sfx.paperRustle();
     renderOverlayDom();
     updateHudDom();
   }
 
-  function closeOverlay() {
-    if (state.overlay === 'defense' || state.overlay === 'boss' || state.overlay === 'jumpscare') return;
+  function closeOverlay(immediate = false) {
+    if (state.overlay === 'defense' || state.overlay === 'boss') return;
     if (state.overlay === 'pause') state.paused = false;
-    state.overlay = null;
-    renderOverlayDom();
-    updateHudDom();
+    if (immediate || !state.overlay) {
+      if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
+      state.overlay = null;
+      state.overlayClosing = false;
+      renderOverlayDom();
+      updateHudDom();
+      return;
+    }
+    if (state.overlayClosing) return;
+    if (state.overlay === 'rules') Sfx.paperRustle();
+    state.overlayClosing = true;
+    const layer = document.getElementById('rpg-overlay-layer');
+    if (layer) {
+      layer.classList.remove('is-open');
+      layer.classList.add('is-closing');
+    }
+    if (overlayCloseTimer) clearTimeout(overlayCloseTimer);
+    overlayCloseTimer = setTimeout(() => {
+      overlayCloseTimer = 0;
+      state.overlay = null;
+      state.overlayClosing = false;
+      renderOverlayDom();
+      updateHudDom();
+    }, 240);
   }
 
   function startScavenge(spotId) {
-    const rewardMap = { locker: 'lock', supplyBox: 'battery' };
-    const lblMap = { locker: 'Tủ sắt', supplyBox: 'Thùng mì dự trữ' };
+    const rewardMap = { locker: 'lock', supplyBox: 'battery', bins: 'tea' };
+    const lblMap = { locker: 'Tủ sắt', supplyBox: 'Thùng mì dự trữ', bins: 'Hộp đồ góc trái' };
     if (state.spotsDone.has(spotId)) { showToast(`Bạn đã lục ${lblMap[spotId] || spotId} rồi.`, '', 2200); return; }
     const picked = pickQuizWords(2);
     if (!picked.length) return;
@@ -1430,6 +1673,7 @@
     if (f.doorHp) state.doorHp = Math.min(100, state.doorHp + f.doorHp);
     Sfx.pickup();
     const extra = [f.air ? `+${f.air}% Không khí` : '', f.doorHp ? `+${f.doorHp}% HP cửa` : ''].filter(Boolean).join(', ');
+    spawnFloatText(`${f.icon} +${hGain}% Đói${extra ? ' · ' + extra : ''}`, '#fde68a');
     showToast(`${f.icon} Đã dùng ${f.name} (${f.zh}): +${hGain}% Đói${extra ? ', ' + extra : ''}!`, 'ok', 3400);
     renderOverlayDom();
     updateHudDom();
@@ -1451,6 +1695,8 @@
     if (!ctxObj || !q || ctxObj.locked) return;
     ctxObj.locked = true;
     const ok = wordPicked === q.target.word;
+    state.nightQuizTotal += 1;
+    if (ok) state.nightQuizCorrect += 1;
     speak(q.target.word);
 
     if (ok) { btn.classList.add('is-ok'); Sfx.ok(); }
@@ -1615,7 +1861,7 @@
   }
 
   // ============================================================
-  // 9. DOOR DECISIONS (NEUTRAL PEEPHOLE -> 0.9s JUMPSCARE REVEAL + SAFETY CHAIN)
+  // 9. DOOR DECISIONS (NEUTRAL PEEPHOLE -> 0.35s CLEAN IMPACT + SAFETY CHAIN)
   // ============================================================
   function handleDoorDecision(action) {
     if (!state.activeEvent || state.activeEvent.type !== 'knock') return;
@@ -1649,24 +1895,33 @@
         renderOverlayDom();
         updateHudDom();
       } else {
-        // MISTAKENLY OPENED FOR ZOMBIE -> Safety Chain check + 0.9s JUMPSCARE REVEAL -> System Lock!
+        // MISTAKENLY OPENED FOR ZOMBIE -> Clean 0.35s impact shake + crimson corner vignette + heavy slam -> System Lock!
         const chainSaved = Boolean(state.chainIntact);
         if (chainSaved) state.chainIntact = false;
         const dmg = chainSaved ? 14 : 28;
-        state.chainCaughtJumpscare = chainSaved;
         state.doorHp = Math.max(0, state.doorHp - dmg);
         state.doorOpenAmt = chainSaved ? 0.45 : 1;
-        state.screenFlash = 0.85;
-        state.flashColor = '220,38,38';
-        state.screenShake = chainSaved ? 12 : 18;
-        Sfx.slam(true);
-        Sfx.screech();
+        state.overlay = null;
+        state.overlayClosing = false;
         spawnDoorDust(22);
         npcSay('ajie', chainSaved ? '铁链挡住了第一下！(Dây xích đỡ đòn đầu rồi!)' : '快挡住门！那是僵尸！(Mau chặn cửa!)', 4200);
-        if (state.doorHp <= 0) { triggerGameOver(`Mở nhầm cửa cho Zombie! ${k.reason}`); return; }
+        renderOverlayDom();
+        updateHudDom();
+        if (state.doorHp <= 0) {
+          triggerCleanImpact(18, () => triggerGameOver(`Mở nhầm cửa cho Zombie! ${k.reason}`));
+          return;
+        }
         state.activeEvent = { type: 'slam', timer: 0, reason: k.reason };
-        state.jumpscareTimer = 0.9;
-        openOverlay('jumpscare');
+        triggerCleanImpact(chainSaved ? 12 : 16, () => {
+          if (!state.open || state.phase !== 'play') return;
+          if (chainSaved) {
+            showToast(`⛓ DÂY XÍCH ĐỠ ĐÒN ĐẦU! ${k.reason} (-14% HP cửa, giảm 1 câu) — Giải Hệ Thống ngay!`, 'err', 4600);
+            startSystemLockDefense(1);
+          } else {
+            showToast(`⚠ MỞ NHẦM ZOMBIE! ${k.reason} (-28% HP cửa) — Giải Hệ Thống ngay!`, 'err', 4500);
+            startSystemLockDefense(2);
+          }
+        });
       }
     } else {
       state.overlay = null;
@@ -1778,19 +2033,15 @@
     mountBossWriter(true);
   }
 
-  function triggerBossDefeatJumpscare(reason) {
+  function triggerBossDefeat(reason) {
     teardownBossWriter();
     state.bossCtx = null;
+    state.overlay = null;
+    state.overlayClosing = false;
     state.doorOpenAmt = 1;
-    state.screenFlash = 0.88;
-    state.flashColor = '220,38,38';
-    state.screenShake = 20;
-    Sfx.slam(true);
-    Sfx.screech();
     spawnDoorDust(24);
-    state.jumpscareGameOverReason = reason;
-    state.jumpscareTimer = 0.9;
-    openOverlay('jumpscare');
+    renderOverlayDom();
+    triggerCleanImpact(18, () => triggerGameOver(reason));
   }
 
   function completeCurrentBossSeal() {
@@ -1926,12 +2177,10 @@
         highlightOnComplete: true,
         onMistake: () => {
           if (!state.bossCtx || state.bossCtx.advancing) return;
-          Sfx.screech();
           Sfx.wrong();
           if (!state.devGodMode) state.doorHp = Math.max(0, state.doorHp - 6);
           state.screenShake = 8;
-          state.screenFlash = 0.42;
-          state.flashColor = '220,38,38';
+          state.impactVignette = Math.max(state.impactVignette, 0.55);
           spawnDoorDust(10);
           state.bossCtx.mistakeMsg = '⚠ Sai nét / thứ tự nét! (-6% HP cửa)';
           state.bossCtx.mistakeOk = false;
@@ -1941,9 +2190,8 @@
           const noteEl = document.getElementById('rpg-boss-note');
           if (noteEl) { noteEl.className = 'rpg-boss-note'; noteEl.textContent = state.bossCtx.mistakeMsg; }
           updateHudDom();
-
           if (state.doorHp <= 0) {
-            triggerBossDefeatJumpscare('Vẽ sai nét quá nhiều — Boss Trăng Máu đã phá vỡ cánh cửa Phòng 404!');
+            triggerBossDefeat('Viết sai quá nhiều nét — Boss Trăng Máu đã tông vỡ cánh cửa Phòng 404!');
           }
         },
         onComplete: () => {
@@ -1964,12 +2212,14 @@
       state.battery = Math.min(100, state.battery + 30);
       state.batteryDeadTimer = 0;
       Sfx.pickup();
+      spawnFloatText('🔋 +30% Pin', '#86efac');
       showToast('🔋 Đã dùng Pin dự phòng (+30% Pin)!', 'ok', 3000);
     } else if (itemId === 'tea') {
       state.inventory.splice(idx, 1);
       state.hunger = Math.min(100, state.hunger + 12);
       state.doorHp = Math.min(100, state.doorHp + 20);
       Sfx.pickup();
+      spawnFloatText('🍵 +12% Đói · +20% HP Cửa', '#fde68a');
       showToast('🍵 Đã uống Trà nóng (+12% Đói, +20% HP cửa)!', 'ok', 3000);
     } else if (itemId === 'noodle') {
       state.inventory.splice(idx, 1);
@@ -1985,7 +2235,7 @@
   }
 
   // ============================================================
-  // 10. INTERACT WITH ROOM OBJECTS & 2 ROOMMATES
+  // 10. INTERACT WITH ROOM OBJECTS & ROOMMATES
   // ============================================================
   function interactWithTarget(tgt) {
     if (state.phase !== 'play' || state.paused || state.overlay || !tgt) return;
@@ -2009,6 +2259,20 @@
       openOverlay('fridge');
       return;
     }
+    if (tgt.id === 'dispenser') {
+      if (state.dispenserCooldown > 0) {
+        showToast(`💧 Bình lọc nước đang đun/lọc lại (chờ ${Math.ceil(state.dispenserCooldown)}s)…`, '', 2000);
+        return;
+      }
+      state.dispenserCooldown = 25;
+      state.air = Math.min(100, state.air + 10);
+      state.hunger = Math.min(100, state.hunger + 6);
+      Sfx.pickup();
+      spawnFloatText('💧 +10% Không khí · +6% Đói', '#7dd3fc');
+      showToast('💧 Uống 1 cốc nước lọc từ bình (+10% Không khí, +6% Đói)!', 'ok', 3000);
+      updateHudDom();
+      return;
+    }
     if (tgt.id === 'kettle') {
       if (state.blackoutActive) { showToast('⚡ Đang cúp điện! Đóng lại Cầu dao ở tường phải trước!', 'err', 2800); return; }
       if (state.kettle.ready) { state.kettle.ready = false; consumeFood('noodle', false, true); return; }
@@ -2023,7 +2287,7 @@
       updateHudDom();
       return;
     }
-    if (tgt.id === 'phone') { Sfx.switchClick(); state.wechatUnread = 0; openOverlay('wechat'); return; }
+    if (tgt.id === 'phone') { state.wechatUnread = 0; openOverlay('wechat'); return; }
     if (tgt.id === 'radio') { startRadioScan(); return; }
     if (tgt.id === 'coinCharm') { useCoinCharm(); return; }
     if (tgt.id === 'generator') { startGeneratorCrank(); return; }
@@ -2057,8 +2321,8 @@
       updateHudDom();
       return;
     }
-    if (tgt.id === 'rules') { Sfx.switchClick(); openOverlay('rules'); return; }
-    if (tgt.id === 'locker' || tgt.id === 'supplyBox') { startScavenge(tgt.id); return; }
+    if (tgt.id === 'rules') { openOverlay('rules'); return; }
+    if (tgt.id === 'locker' || tgt.id === 'supplyBox' || tgt.id === 'bins') { startScavenge(tgt.id); return; }
     if (tgt.id === 'npc' && typeof tgt.npcIdx === 'number') {
       const npc = state.npcs[tgt.npcIdx];
       if (!npc) return;
@@ -2098,6 +2362,163 @@
     return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
   }
 
+  function pointInPolygon(px, py, poly) {
+    if (!poly || poly.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-6) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function distPointToSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    if (lenSq < 1e-6) return Math.hypot(px - ax, py - ay);
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function hitPolygon(px, py, poly, pad = 4) {
+    if (!poly || poly.length < 3) return false;
+    if (pointInPolygon(px, py, poly)) return true;
+    if (pad <= 0) return false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      if (distPointToSegment(px, py, poly[j][0], poly[j][1], poly[i][0], poly[i][1]) <= pad) return true;
+    }
+    return false;
+  }
+
+  function isPointWalkable(x, y) {
+    const hw = 9, hh = 6;
+    if (y < 138 + hh || y > 332 - hh) return false;
+    const minX = leftWallX(y) + hw + 2;
+    const maxX = rightWallX(y) - hw - 2;
+    if (x < minX || x > maxX) return false;
+    for (const c of COLLIDERS) {
+      if (rectOverlap(x - hw, y - hh, hw * 2, hh * 2, c.x, c.y, c.w, c.h)) return false;
+    }
+    return true;
+  }
+
+  // Lightweight 32 x 18 grid A* pathfinder (navigates smoothly around Center Table & beds/lockers)
+  const GRID_COLS = 32;
+  const GRID_ROWS = 18;
+  const CELL_W = CW / GRID_COLS; // 20px
+  const CELL_H = CH / GRID_ROWS; // 20px
+
+  function cellCenter(gx, gy) {
+    return { x: gx * CELL_W + CELL_W * 0.5, y: gy * CELL_H + CELL_H * 0.5 };
+  }
+
+  function nearestWalkableCell(x, y) {
+    const baseX = Math.max(0, Math.min(GRID_COLS - 1, Math.floor(x / CELL_W)));
+    const baseY = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(y / CELL_H)));
+    const cc = cellCenter(baseX, baseY);
+    if (isPointWalkable(cc.x, cc.y)) return { gx: baseX, gy: baseY };
+    let best = null;
+    let bestD = Infinity;
+    for (let r = 1; r <= 6; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const gx = baseX + dx, gy = baseY + dy;
+          if (gx < 0 || gx >= GRID_COLS || gy < 0 || gy >= GRID_ROWS) continue;
+          const pt = cellCenter(gx, gy);
+          if (!isPointWalkable(pt.x, pt.y)) continue;
+          const d = Math.hypot(pt.x - x, pt.y - y);
+          if (d < bestD) { bestD = d; best = { gx, gy }; }
+        }
+      }
+      if (best) return best;
+    }
+    return { gx: baseX, gy: baseY };
+  }
+
+  function findPathAStar(sx, sy, gxRaw, gyRaw) {
+    const start = nearestWalkableCell(sx, sy);
+    const goal = nearestWalkableCell(gxRaw, gyRaw);
+    const key = (x, y) => y * GRID_COLS + x;
+    const total = GRID_COLS * GRID_ROWS;
+    const gScore = new Float32Array(total).fill(Infinity);
+    const fScore = new Float32Array(total).fill(Infinity);
+    const cameFrom = new Int16Array(total).fill(-1);
+    const closed = new Uint8Array(total);
+    const startK = key(start.gx, start.gy);
+    const goalK = key(goal.gx, goal.gy);
+
+    gScore[startK] = 0;
+    fScore[startK] = Math.hypot(goal.gx - start.gx, goal.gy - start.gy);
+    const open = [startK];
+    const dirs = [
+      [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
+      [1, 1, 1.414], [-1, 1, 1.414], [1, -1, 1.414], [-1, -1, 1.414],
+    ];
+
+    let found = false;
+    while (open.length) {
+      let bestI = 0;
+      for (let i = 1; i < open.length; i++) {
+        if (fScore[open[i]] < fScore[open[bestI]]) bestI = i;
+      }
+      const cur = open.splice(bestI, 1)[0];
+      if (cur === goalK) { found = true; break; }
+      if (closed[cur]) continue;
+      closed[cur] = 1;
+      const cx = cur % GRID_COLS;
+      const cy = Math.floor(cur / GRID_COLS);
+
+      for (const [dx, dy, cost] of dirs) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
+        const nk = key(nx, ny);
+        if (closed[nk]) continue;
+        const pt = cellCenter(nx, ny);
+        if (!isPointWalkable(pt.x, pt.y)) continue;
+        // Prevent corner clipping diagonally around center table/furniture
+        if (dx !== 0 && dy !== 0) {
+          const pA = cellCenter(cx + dx, cy);
+          const pB = cellCenter(cx, cy + dy);
+          if (!isPointWalkable(pA.x, pA.y) || !isPointWalkable(pB.x, pB.y)) continue;
+        }
+        const tentG = gScore[cur] + cost;
+        if (tentG < gScore[nk]) {
+          cameFrom[nk] = cur;
+          gScore[nk] = tentG;
+          fScore[nk] = tentG + Math.hypot(goal.gx - nx, goal.gy - ny);
+          if (!open.includes(nk)) open.push(nk);
+        }
+      }
+    }
+
+    const waypoints = [];
+    if (found) {
+      let cur = goalK;
+      while (cur !== -1 && cur !== startK) {
+        waypoints.push(cellCenter(cur % GRID_COLS, Math.floor(cur / GRID_COLS)));
+        cur = cameFrom[cur];
+      }
+      waypoints.reverse();
+    }
+    const finalPt = isPointWalkable(gxRaw, gyRaw) ? { x: gxRaw, y: gyRaw } : cellCenter(goal.gx, goal.gy);
+    if (waypoints.length) waypoints[waypoints.length - 1] = finalPt;
+    else waypoints.push(finalPt);
+    return waypoints;
+  }
+
+  function startAutoWalkTo(gx, gy, target = null) {
+    const path = findPathAStar(state.player.x, state.player.y, gx, gy);
+    if (!path.length) return;
+    const endPt = path[path.length - 1];
+    state.autoWalk = {
+      path,
+      target,
+      ripple: { x: endPt.x, y: endPt.y, t: 0 },
+    };
+  }
+
   function tryMovePlayer(dx, dy) {
     const p = state.player;
     const hw = 9, hh = 6;
@@ -2117,11 +2538,65 @@
     p.y = ny;
   }
 
+  function getInteractableLabel(obj) {
+    const nightNum = state.nightIdx + 1;
+    if (obj.id === 'window') return state.curtainClosed ? 'Mở rèm cửa sổ' : (state.windowShadow.active || state.eyeSweep.phase !== 'idle' ? '⚠ KÉO RÈM NGAY!' : 'Kéo rèm cửa sổ');
+    if (obj.id === 'fridge') return 'Mở Tủ lạnh mini';
+    if (obj.id === 'dispenser') return state.dispenserCooldown > 0 ? `💧 Bình lọc nước (chờ ${Math.ceil(state.dispenserCooldown)}s)` : '💧 Uống nước lọc (+10% Không khí)';
+    if (obj.id === 'bins') return state.spotsDone.has('bins') ? 'Hộp đồ góc trái (Đã lục)' : 'Lục Hộp đồ góc trái';
+    if (obj.id === 'kettle') return state.kettle.ready ? '🍜 Ăn Mì ly nóng (+28% Đói!)' : (state.kettle.active ? `🫖 Đang nấu mì (${Math.ceil(state.kettle.timeLeft)}s)` : '🫖 Ấm siêu tốc (Nấu 方便面)');
+    if (obj.id === 'radio') return state.radioCooldown > 0 ? `📻 Đài Radio (chờ ${Math.ceil(state.radioCooldown)}s)` : '📻 Đài Radio Dò Sóng (Dự báo khách)';
+    if (obj.id === 'coinCharm') return state.coinCharmCooldown > 0 ? `🪙 Bùa Đồng Tiền (chờ ${Math.ceil(state.coinCharmCooldown)}s)` : (state.tranceEvent ? '🪙 DÙNG BÙA ĐÁNH THỨC NGAY!' : '🪙 Quét Bùa Đồng Tiền');
+    if (obj.id === 'generator') return state.generatorCooldown > 0 ? `⚡ Máy Phát Điện (chờ ${Math.ceil(state.generatorCooldown)}s)` : '⚡ Quay Máy Phát Điện (+22% Pin)';
+    if (obj.id === 'inkstone') return state.talismanCount >= 3 ? '🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN 门!' : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
+    if (obj.id === 'phone') return state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
+    if (obj.id === 'locker') return state.spotsDone.has('locker') ? 'Tủ sắt (Đã mở)' : 'Lục Tủ sắt';
+    if (obj.id === 'supplyBox') return state.spotsDone.has('supplyBox') ? 'Thùng mì (Đã lục)' : 'Lục Thùng mì dự trữ';
+    if (obj.id === 'switch') return state.roomLightOn ? 'Tắt đèn trần' : 'Bật đèn trần';
+    if (obj.id === 'breaker') return state.blackoutActive ? '⚡ ĐÓNG LẠI CẦU DAO!' : 'Hộp cầu dao điện';
+    if (obj.id === 'rules') return 'Đọc Quy Tắc Sinh Tồn [R]';
+    if (obj.id === 'door') {
+      if (state.ventTimer > 0) return `🌬 Đang hé cửa (${Math.ceil(state.ventTimer)}s) — Đóng ngay`;
+      if (state.activeEvent) {
+        if (state.activeEvent.type === 'knock') return '👁 Soi mắt thần (Có người gõ!)';
+        if (state.activeEvent.type === 'slam') return '⚔ Kích hoạt Hệ Thống chặn Zombie!';
+        return '🧧 Vẽ bùa phong ấn Boss!';
+      }
+      return nightNum >= 4 && !state.chainIntact ? '🚪 Cửa 404 (Thông gió / Gia cố / Sửa Xích)' : '🚪 Cửa 404 (Thông gió / Gia cố)';
+    }
+    return obj.id;
+  }
+
+  function pickHoverTarget(mx, my) {
+    if (state.phase !== 'play' || state.overlay || state.paused || state.battery <= 0) return null;
+    for (let i = state.npcs.length - 1; i >= 0; i--) {
+      const npc = state.npcs[i];
+      if (mx >= npc.x - 16 && mx <= npc.x + 16 && my >= npc.y - 44 && my <= npc.y + 4) {
+        const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
+        const tag = isTranced
+          ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
+          : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
+        return { id: 'npc', npcIdx: i, label: tag, anchorX: npc.x, anchorY: npc.y - 48 };
+      }
+    }
+    const nightNum = state.nightIdx + 1;
+    // Check smaller items (phone, kettle, radio, inkstone, switch, rules, coinCharm) before larger backdrops
+    for (let i = INTERACTABLES.length - 1; i >= 0; i--) {
+      const obj = INTERACTABLES[i];
+      if ((obj.minNight || 1) > nightNum) continue;
+      const pad = (obj.w <= 34 || obj.h <= 34) ? 5 : 2;
+      if (hitPolygon(mx, my, obj.hoverPoly, pad)) {
+        return { id: obj.id, label: getInteractableLabel(obj), anchorX: obj.anchorX, anchorY: obj.anchorY };
+      }
+    }
+    return null;
+  }
+
   function findNearestTarget() {
     const p = state.player;
     const nightNum = state.nightIdx + 1;
     let best = null;
-    let bestD = 44;
+    let bestD = 48;
 
     state.npcs.forEach((npc, idx) => {
       const d = Math.hypot(p.x - npc.x, p.y - npc.y);
@@ -2137,34 +2612,13 @@
 
     for (const obj of INTERACTABLES) {
       if ((obj.minNight || 1) > nightNum) continue;
+      const sp = obj.standPoint || { x: obj.x + obj.w * 0.5, y: obj.y + obj.h * 0.5 };
       const cx = Math.max(obj.x, Math.min(p.x, obj.x + obj.w));
       const cy = Math.max(obj.y, Math.min(p.y, obj.y + obj.h));
-      const d = Math.hypot(p.x - cx, p.y - cy);
+      const d = Math.min(Math.hypot(p.x - cx, p.y - cy), Math.hypot(p.x - sp.x, p.y - sp.y));
       if (d < bestD) {
         bestD = d;
-        let lbl = '';
-        if (obj.id === 'window') lbl = state.curtainClosed ? 'Mở rèm cửa sổ' : (state.windowShadow.active || state.eyeSweep.phase !== 'idle' ? '⚠ KÉO RÈM NGAY!' : 'Kéo rèm cửa sổ');
-        else if (obj.id === 'fridge') lbl = 'Mở Tủ lạnh mini';
-        else if (obj.id === 'kettle') lbl = state.kettle.ready ? '🍜 Ăn Mì ly nóng (+28% Đói!)' : (state.kettle.active ? `🫖 Đang nấu mì (${Math.ceil(state.kettle.timeLeft)}s)` : '🫖 Ấm siêu tốc (Nấu 方便面)');
-        else if (obj.id === 'radio') lbl = state.radioCooldown > 0 ? `📻 Đài Radio (chờ ${Math.ceil(state.radioCooldown)}s)` : '📻 Đài Radio Dò Sóng (Dự báo khách)';
-        else if (obj.id === 'coinCharm') lbl = state.coinCharmCooldown > 0 ? `🪙 Bùa Đồng Tiền (chờ ${Math.ceil(state.coinCharmCooldown)}s)` : (state.tranceEvent ? '🪙 DÙNG BÙA ĐÁNH THỨC NGAY!' : '🪙 Quét Bùa Đồng Tiền');
-        else if (obj.id === 'generator') lbl = state.generatorCooldown > 0 ? `⚡ Máy Phát Điện (chờ ${Math.ceil(state.generatorCooldown)}s)` : '⚡ Quay Máy Phát Điện (+22% Pin)';
-        else if (obj.id === 'inkstone') lbl = state.talismanCount >= 3 ? '🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN 门!' : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
-        else if (obj.id === 'phone') lbl = state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
-        else if (obj.id === 'locker') lbl = state.spotsDone.has('locker') ? 'Tủ sắt (Đã mở)' : 'Lục Tủ sắt';
-        else if (obj.id === 'supplyBox') lbl = state.spotsDone.has('supplyBox') ? 'Thùng mì (Đã lục)' : 'Lục Thùng mì dự trữ';
-        else if (obj.id === 'switch') lbl = state.roomLightOn ? 'Tắt đèn trần' : 'Bật đèn trần';
-        else if (obj.id === 'breaker') lbl = state.blackoutActive ? '⚡ ĐÓNG LẠI CẦU DAO!' : 'Hộp cầu dao điện';
-        else if (obj.id === 'rules') lbl = 'Đọc Quy Tắc Sinh Tồn [R]';
-        else if (obj.id === 'door') {
-          if (state.ventTimer > 0) lbl = `🌬 Đang hé cửa (${Math.ceil(state.ventTimer)}s) — Đóng ngay`;
-          else if (state.activeEvent) {
-            if (state.activeEvent.type === 'knock') lbl = '👁 Soi mắt thần (Có người gõ!)';
-            else if (state.activeEvent.type === 'slam') lbl = '⚔ Kích hoạt Hệ Thống chặn Zombie!';
-            else lbl = '🧧 Vẽ bùa 门 phong ấn Boss!';
-          } else lbl = nightNum >= 4 && !state.chainIntact ? '🚪 Cửa 404 (Thông gió / Gia cố / Sửa Xích)' : '🚪 Cửa 404 (Thông gió / Gia cố)';
-        }
-        best = { id: obj.id, label: lbl, anchorX: obj.anchorX, anchorY: obj.anchorY };
+        best = { id: obj.id, label: getInteractableLabel(obj), anchorX: obj.anchorX, anchorY: obj.anchorY };
       }
     }
     return best;
@@ -2194,6 +2648,12 @@
       return;
     }
 
+    if (state.phase === 'nightIntro') {
+      state.nightIntroTimer -= dt;
+      if (state.nightIntroTimer <= 0) enterPlayFromIntro();
+      return;
+    }
+
     // Visual-only ambient micro-animations (always alive even on Title or overlays)
     state.fanAngle = (state.fanAngle + dt * (state.blackoutActive || state.battery <= 0 ? 0 : 7.5)) % (Math.PI * 2);
     state.rain.forEach((r) => { r.y = (r.y + r.spd * dt) % 1; });
@@ -2219,27 +2679,20 @@
     if (state.screenShake > 0) state.screenShake = Math.max(0, state.screenShake - dt * 28);
     if (state.doorShake > 0) state.doorShake = Math.max(0, state.doorShake - dt * 16);
     if (state.screenFlash > 0) state.screenFlash = Math.max(0, state.screenFlash - dt * 1.8);
+    if (state.impactVignette > 0) state.impactVignette = Math.max(0, state.impactVignette - dt * 2.1);
 
-    // Jumpscare 0.9s reveal transition -> Game Over (if fatal Boss death) OR System Lock!
-    if (state.overlay === 'jumpscare') {
-      state.jumpscareTimer -= dt;
-      state.screenShake = 12;
-      if (state.jumpscareTimer <= 0) {
-        if (state.jumpscareGameOverReason) {
-          const goReason = state.jumpscareGameOverReason;
-          state.jumpscareGameOverReason = '';
-          triggerGameOver(goReason);
-          return;
-        }
-        const reason = state.activeEvent && state.activeEvent.reason ? state.activeEvent.reason : '';
-        if (state.chainCaughtJumpscare) {
-          state.chainCaughtJumpscare = false;
-          showToast(`⛓ DÂY XÍCH ĐỠ ĐÒN ĐẦU! ${reason} (-14% HP cửa, giảm 1 câu) — Giải Hệ Thống ngay!`, 'err', 4600);
-          startSystemLockDefense(1);
-        } else {
-          showToast(`⚠ MỞ NHẦM ZOMBIE! ${reason} (-28% HP cửa) — Giải Hệ Thống ngay!`, 'err', 4500);
-          startSystemLockDefense(2);
-        }
+    // Warm Dawn Light Wash (1.2s crimson -> warm golden-amber morning glow!)
+    if (state.dawnActive && state.dawnBlend < 1) {
+      state.dawnBlend = Math.min(1, state.dawnBlend + dt / 1.2);
+    }
+
+    // Clean 0.35s heavy impact hit-stop
+    if (state.impactTimer > 0) {
+      state.impactTimer -= dt;
+      if (state.impactTimer <= 0) {
+        const fn = state.pendingImpactFn;
+        state.pendingImpactFn = null;
+        if (typeof fn === 'function') fn();
       }
       return;
     }
@@ -2261,7 +2714,7 @@
       if (state.zombieAnim.timer <= 0 && !state.zombieAnim.fatal) { state.zombieAnim = null; state.doorOpenAmt = 0; }
     }
 
-    if (state.phase !== 'play') return;
+    if (state.phase !== 'play' || state.dawnActive) return;
 
     // ---- SMART PAUSE #1: Full World Freeze while in Quiz / Peephole / Fridge / Inventory / NPC / Pause ----
     if (state.overlay && FULL_FREEZE_OVERLAYS.has(state.overlay)) {
@@ -2290,7 +2743,7 @@
 
         if (state.defenseCtx.timeLeft <= 0) {
           state.doorHp = Math.max(0, state.doorHp - 25);
-          state.screenFlash = 0.8; state.flashColor = '220,38,38'; state.screenShake = 15; state.doorShake = 14;
+          state.impactVignette = 0.85; state.screenShake = 15; state.doorShake = 14;
           Sfx.slam(true); spawnDoorDust(18); updateHudDom();
           if (state.doorHp <= 0) { triggerGameOver('Hết giờ giải khóa Hệ Thống — Zombie đã tông vỡ cửa Phòng 404!'); return; }
           const rep = pickQuizWords(1)[0];
@@ -2337,15 +2790,14 @@
         }
         if (bctx.timeLeft <= 0) {
           if (!state.devGodMode) state.doorHp = Math.max(0, state.doorHp - 22);
-          state.screenFlash = 0.82;
-          state.flashColor = '220,38,38';
+          state.impactVignette = 0.88;
           state.screenShake = 16;
           state.doorShake = 16;
           Sfx.slam(true);
           spawnDoorDust(22);
           updateHudDom();
           if (state.doorHp <= 0) {
-            triggerBossDefeatJumpscare('Hết 30 giây vẽ ấn phong ấn — Boss Trăng Máu đã tông nát cánh cửa Phòng 404!');
+            triggerBossDefeat('Hết 30 giây vẽ ấn phong ấn — Boss Trăng Máu đã tông nát cánh cửa Phòng 404!');
             return;
           }
           bctx.timeLeft = bctx.maxTime;
@@ -2360,6 +2812,12 @@
     }
 
     const isReading = Boolean(state.overlay && READING_OVERLAYS.has(state.overlay));
+
+    // Unlock spotlight decay (2.5s golden indicator for newly unlocked item of the night)
+    if (state.unlockSpotlight) {
+      state.unlockSpotlight.timer -= dt;
+      if (state.unlockSpotlight.timer <= 0) state.unlockSpotlight = null;
+    }
 
     // ---- 4-Beat Cinematic Eclipse Progression ----
     if (state.bloodTriggered) {
@@ -2396,6 +2854,7 @@
     }
 
     if (state.repairCooldown > 0) state.repairCooldown = Math.max(0, state.repairCooldown - dt);
+    if (state.dispenserCooldown > 0) state.dispenserCooldown = Math.max(0, state.dispenserCooldown - dt);
     if (state.radioCooldown > 0) state.radioCooldown = Math.max(0, state.radioCooldown - dt);
     if (state.coinCharmCooldown > 0) state.coinCharmCooldown = Math.max(0, state.coinCharmCooldown - dt);
     if (state.tranceWardSec > 0) state.tranceWardSec = Math.max(0, state.tranceWardSec - dt);
@@ -2420,7 +2879,7 @@
 
     const simDt = dt * state.timeScale;
 
-    // 1. Player movement (disabled while reading WeChat/Rules)
+    // 1. Player movement: Manual WASD/Arrows cancel Auto-Walk immediately; else follow A* path!
     const p = state.player;
     if (!state.overlay) {
       let mx = 0, my = 0;
@@ -2428,24 +2887,60 @@
       if (keys.s) my += 1;
       if (keys.a) mx -= 1;
       if (keys.d) mx += 1;
+      const speed = state.hunger < 25 ? 86 : 114;
+
       if (mx !== 0 || my !== 0) {
+        state.autoWalk = null;
         const len = Math.hypot(mx, my);
         mx /= len; my /= len;
         p.dir = Math.abs(mx) > Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
-        const speed = state.hunger < 25 ? 86 : 114;
         tryMovePlayer(mx * speed * dt, my * speed * dt);
         p.moving = true;
         p.walkFrame += dt * (state.hunger < 25 ? 7.2 : 9.5);
         stepAcc += dt;
         if (stepAcc >= 0.28) { stepAcc = 0; Sfx.step(); }
+      } else if (state.autoWalk && state.autoWalk.path.length) {
+        if (state.autoWalk.ripple) state.autoWalk.ripple.t += dt;
+        const wp = state.autoWalk.path[0];
+        const dx = wp.x - p.x;
+        const dy = wp.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= 6) {
+          state.autoWalk.path.shift();
+          if (!state.autoWalk.path.length) {
+            const arriveTgt = state.autoWalk.target;
+            state.autoWalk = null;
+            p.moving = false;
+            p.walkFrame = 0;
+            if (arriveTgt) interactWithTarget(arriveTgt);
+          }
+        } else {
+          const nx = dx / dist, ny = dy / dist;
+          p.dir = Math.abs(nx) > Math.abs(ny) ? (nx > 0 ? 'right' : 'left') : (ny > 0 ? 'down' : 'up');
+          const ox = p.x, oy = p.y;
+          tryMovePlayer(nx * speed * dt, ny * speed * dt);
+          if (Math.hypot(p.x - ox, p.y - oy) < 0.05) {
+            // Unstuck safety if an NPC/collider edge blocked sub-pixel step
+            state.autoWalk.path.shift();
+          }
+          p.moving = true;
+          p.walkFrame += dt * (state.hunger < 25 ? 7.2 : 9.5);
+          stepAcc += dt;
+          if (stepAcc >= 0.28) { stepAcc = 0; Sfx.step(); }
+        }
       } else {
         p.moving = false;
         p.walkFrame = 0;
       }
       state.nearTarget = findNearestTarget();
+      if (mouse.active) state.hoverTarget = pickHoverTarget(mouse.x, mouse.y);
+      if (canvas) canvas.style.cursor = state.hoverTarget ? 'pointer' : 'default';
     } else {
+      state.autoWalk = null;
+      state.hoverTarget = null;
       p.moving = false;
       state.nearTarget = null;
+      if (canvas) canvas.style.cursor = 'default';
     }
 
     // 2. Electric Kettle Boiling (8s)
@@ -2473,6 +2968,7 @@
       if (!isReading) npc.hunger = Math.max(0, npc.hunger - npcHungerRate * simDt);
       if (npc.hunger < 20 && !npc.exhausted) {
         npc.exhausted = true;
+        state.anyNpcExhausted = true;
         npc.order = 'none';
         npcSay(npc.id, '我好饿…动不了了… (Đói kiệt sức rồi…)', 5000);
         showToast(`⚠ ${npc.name} đã đói kiệt sức (<20%) — chia đồ ăn ngay!`, 'err', 4200);
@@ -2900,18 +3396,32 @@
     ctx.fillStyle = '#040206';
     ctx.fillRect(0, 0, CW, CH);
 
+    const sceneFade = (localT, dur) => {
+      const fadeIn = Math.min(1, localT / 0.24);
+      const fadeOut = Math.min(1, (dur - localT) / 0.22);
+      return Math.max(0, Math.min(fadeIn, fadeOut));
+    };
+
     if (s < 2.5) {
       const p = s / 2.5;
+      ctx.globalAlpha = sceneFade(s, 2.5);
       drawCoverImg(assets.hallway, 1.0 + p * 0.14, 0, -p * 6);
+      ctx.globalAlpha = 1;
       if (Math.sin(t * 42) > 0.55 && s > 0.5 && s < 2.2) { ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(0, 0, CW, CH); }
     } else if (s < 5.0) {
-      const p = (s - 2.5) / 2.5;
+      const loc = s - 2.5;
+      const p = loc / 2.5;
+      ctx.globalAlpha = sceneFade(loc, 2.5);
       drawCoverImg(assets.note, 1.04 + p * 0.1, 0, -10 + p * 12);
+      ctx.globalAlpha = 1;
       ctx.fillStyle = `rgba(220,38,38,${(0.11 + Math.sin(t * 5) * 0.05).toFixed(2)})`;
       ctx.fillRect(0, 0, CW, CH);
     } else if (s < 7.8) {
-      const p = (s - 5.0) / 2.8;
+      const loc = s - 5.0;
+      const p = loc / 2.8;
+      ctx.globalAlpha = sceneFade(loc, 2.8);
       drawCoverImg(assets.eye, 1.0 + p * 0.18, (Math.random() - 0.5) * (p > 0.6 ? 3.5 : 1.2), 0);
+      ctx.globalAlpha = 1;
       ctx.fillStyle = 'rgba(0,0,0,0.2)';
       for (let y = 0; y < CH; y += 4) ctx.fillRect(0, y, CW, 1);
     } else {
@@ -3288,8 +3798,79 @@
       },
     });
 
+    // Draw Auto-Walk destination golden ripple on floor
+    if (state.autoWalk && state.autoWalk.ripple && state.phase === 'play' && !state.overlay) {
+      const rp = state.autoWalk.ripple;
+      const cycle = (rp.t * 1.9) % 1;
+      const rRad = 4 + cycle * 12;
+      const rAlp = (1 - cycle) * 0.72;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 224, 122, ${rAlp.toFixed(2)})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(rp.x, rp.y + 1, rRad, rRad * 0.48, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 228, 132, 0.75)';
+      ctx.beginPath();
+      ctx.ellipse(rp.x, rp.y + 1, 2.5, 1.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const focusTarget = (state.phase === 'play' && !state.overlay && state.battery > 0)
+      ? (state.hoverTarget || state.nearTarget)
+      : null;
+
+    const drawNpcSilhouette = (frameCanvas, dx, dy, pulse) => {
+      if (!npcOutlineCanvas) {
+        npcOutlineCanvas = document.createElement('canvas');
+        npcOutlineCanvas.width = 32;
+        npcOutlineCanvas.height = 48;
+        npcOutlineCtx = npcOutlineCanvas.getContext('2d');
+      }
+      npcOutlineCtx.globalCompositeOperation = 'source-over';
+      npcOutlineCtx.clearRect(0, 0, 32, 48);
+      npcOutlineCtx.drawImage(frameCanvas, 0, 0);
+      npcOutlineCtx.globalCompositeOperation = 'source-in';
+      npcOutlineCtx.fillStyle = `rgba(255, 226, 128, ${(0.78 * pulse).toFixed(2)})`;
+      npcOutlineCtx.fillRect(0, 0, 32, 48);
+      npcOutlineCtx.globalCompositeOperation = 'source-over';
+
+      ctx.save();
+      ctx.drawImage(npcOutlineCanvas, dx - 1.5, dy);
+      ctx.drawImage(npcOutlineCanvas, dx + 1.5, dy);
+      ctx.drawImage(npcOutlineCanvas, dx, dy - 1.5);
+      ctx.drawImage(npcOutlineCanvas, dx, dy + 1.5);
+      ctx.restore();
+    };
+
+    const drawHoverPoly = (poly, pulse = 1, isSpotlight = false) => {
+      if (!poly || poly.length < 3) return;
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(poly[0][0], poly[0][1]);
+      for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
+      ctx.closePath();
+
+      // Layer 1: Soft golden fill
+      ctx.fillStyle = `rgba(255, 214, 102, ${(isSpotlight ? 0.16 : 0.11) * pulse})`;
+      ctx.fill();
+      // Layer 2: Warm outer glow stroke
+      ctx.strokeStyle = `rgba(255, 198, 64, ${(isSpotlight ? 0.52 : 0.35) * pulse})`;
+      ctx.lineWidth = isSpotlight ? 6.5 : 5;
+      ctx.stroke();
+      // Layer 3: Crisp thin golden silhouette outline
+      ctx.strokeStyle = `rgba(255, 228, 132, ${(isSpotlight ? 0.98 : 0.92) * pulse})`;
+      ctx.lineWidth = isSpotlight ? 2.2 : 1.8;
+      ctx.stroke();
+      ctx.restore();
+    };
+
     state.npcs.forEach((npc, idx) => {
       const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
+      const isNpcFocused = Boolean(focusTarget && focusTarget.id === 'npc' && focusTarget.npcIdx === idx);
       renderables.push({
         bottomY: npc.y + 2,
         draw: () => {
@@ -3303,7 +3884,13 @@
           const sp = baked[npc.spriteKey] || baked.ajie;
           const fIdx = npc.walkFrame > 0 ? (Math.floor(npc.walkFrame) % 4) : 0;
           const breathe = npc.walkFrame === 0 && Math.sin(t * 2.6 + idx) > 0.35 ? -1 : 0;
-          ctx.drawImage(sp[npc.dir][fIdx], Math.round(npc.x - 16), Math.round(npc.y - 44 + breathe));
+          const dx = Math.round(npc.x - 16);
+          const dy = Math.round(npc.y - 44 + breathe);
+          if (isNpcFocused) {
+            const pulse = 0.8 + Math.sin(t * 5.2) * 0.2;
+            drawNpcSilhouette(sp[npc.dir][fIdx], dx, dy, pulse);
+          }
+          ctx.drawImage(sp[npc.dir][fIdx], dx, dy);
           if (npc.exhausted) { ctx.fillStyle = '#ef4444'; ctx.fillRect(Math.round(npc.x - 4), Math.round(npc.y - 47), 8, 2); }
         },
       });
@@ -3342,9 +3929,31 @@
     renderables.sort((a, b) => a.bottomY - b.bottomY);
     renderables.forEach((r) => r.draw());
 
-    if (state.nearTarget && !state.overlay && state.phase === 'play' && state.battery > 0) {
-      const obj = INTERACTABLES.find((o) => o.id === state.nearTarget.id);
-      if (obj) { ctx.strokeStyle = 'rgba(253,224,71,0.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(obj.x + 2, obj.y + 2, obj.w - 4, obj.h - 4); }
+    // Silhouette Golden Polygon Highlight (hover or nearest interactable)
+    if (focusTarget && focusTarget.id !== 'npc') {
+      const obj = INTERACTABLES.find((o) => o.id === focusTarget.id);
+      if (obj && obj.hoverPoly) {
+        const pulse = 0.8 + Math.sin(t * 5.2) * 0.2;
+        drawHoverPoly(obj.hoverPoly, pulse, false);
+      }
+    }
+
+    // 2.5s Unlock Spotlight pulsing golden halo on newly unlocked item(s) of the night
+    if (state.unlockSpotlight && state.phase === 'play' && !state.overlay) {
+      const spPulse = 0.6 + Math.abs(Math.sin(t * 6.5)) * 0.4;
+      state.unlockSpotlight.ids.forEach((uid) => {
+        const obj = INTERACTABLES.find((o) => o.id === uid);
+        if (!obj) return;
+        if (obj.hoverPoly) drawHoverPoly(obj.hoverPoly, spPulse, true);
+        const rad = 16 + ((t * 28) % 20);
+        ctx.save();
+        ctx.strokeStyle = `rgba(251, 191, 36, ${(0.82 * (1 - ((rad - 16) / 20))).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(obj.anchorX, obj.anchorY + 12, rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
     }
 
     state.dust.forEach((pt) => { ctx.fillStyle = 'rgba(220,206,186,0.72)'; ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size); });
@@ -3372,6 +3981,12 @@
       lightCtx.fillStyle = `rgb(${lr},${lg},${lb})`;
     }
     lightCtx.fillRect(0, 0, CW, CH);
+
+    // Warm golden-amber Dawn Wash (05:00 sunrise melts crimson darkness away over 1.2s)
+    if (state.dawnBlend > 0.01) {
+      lightCtx.fillStyle = `rgba(255, 214, 148, ${(state.dawnBlend * 0.85).toFixed(2)})`;
+      lightCtx.fillRect(0, 0, CW, CH);
+    }
 
     lightCtx.globalCompositeOperation = 'lighter';
     if (!lightsDead) {
@@ -3458,16 +4073,16 @@
     ctx.drawImage(lightCanvas, 0, 0);
     ctx.restore();
 
-    // PASS 4: VOLUMETRIC SHAFTS, EYE SWEEP, SHOCKWAVE, VIGNETTE & FILM GRAIN
+    // PASS 4: VOLUMETRIC SHAFTS, EYE SWEEP, SHOCKWAVE, DAWN WARMTH, IMPACT VIGNETTE & FILM GRAIN
     if (!lightsDead && state.curtainProgress < 0.88) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const wVis = 1 - state.curtainProgress;
       const preT = !state.bloodTriggered && state.timeSec >= 95 ? (state.timeSec - 95) / 5 : 0;
-      const sr = Math.round(lerp(245, 220, Math.max(bloodGrade, preT * 0.5)));
-      const sg = Math.round(lerp(214, 34, bloodGrade));
-      const sb = Math.round(lerp(136, 40, bloodGrade));
-      const sAlpha = (0.14 + (state.bloodTriggered ? Math.sin(t * 3.2) * 0.035 : 0)) * wVis;
+      const sr = Math.round(lerp(lerp(245, 220, Math.max(bloodGrade, preT * 0.5)), 255, state.dawnBlend));
+      const sg = Math.round(lerp(lerp(214, 34, bloodGrade), 192, state.dawnBlend));
+      const sb = Math.round(lerp(lerp(136, 40, bloodGrade), 112, state.dawnBlend));
+      const sAlpha = (0.14 + state.dawnBlend * 0.18 + (state.bloodTriggered && !state.dawnActive ? Math.sin(t * 3.2) * 0.035 : 0)) * wVis;
       const shaftG = ctx.createLinearGradient(WIN.cx, WIN.y + 10, WIN.cx, 224);
       shaftG.addColorStop(0, `rgba(${sr},${sg},${sb},${sAlpha.toFixed(3)})`);
       shaftG.addColorStop(1, 'rgba(0,0,0,0)');
@@ -3515,8 +4130,18 @@
 
     const stressVig = state.phase === 'play' && (state.hunger < 25 || state.air < 35) ? 0.58 : 0.38;
     const vg = ctx.createRadialGradient(CW / 2, CH / 2, CW * 0.28, CW / 2, CH / 2, CW * 0.68);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(6,3,10,${stressVig})`);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(6,3,10,${(stressVig * (1 - state.dawnBlend * 0.65)).toFixed(2)})`);
     ctx.fillStyle = vg; ctx.fillRect(0, 0, CW, CH);
+
+    // Soft 4-corner Crimson Impact Vignette
+    if (state.impactVignette > 0.01) {
+      const iv = ctx.createRadialGradient(CW / 2, CH / 2, CW * 0.22, CW / 2, CH / 2, CW * 0.62);
+      iv.addColorStop(0, 'rgba(185, 28, 28, 0)');
+      iv.addColorStop(0.65, `rgba(185, 28, 28, ${(state.impactVignette * 0.28).toFixed(2)})`);
+      iv.addColorStop(1, `rgba(153, 18, 24, ${(state.impactVignette * 0.78).toFixed(2)})`);
+      ctx.fillStyle = iv;
+      ctx.fillRect(0, 0, CW, CH);
+    }
 
     const gr = bakeGrainTile();
     ctx.save(); ctx.globalAlpha = 0.04;
@@ -3557,7 +4182,7 @@
   }
 
   // ============================================================
-  // 13. HUD, OBJECTIVE HINT, NEUTRAL PEEPHOLE, JUMPSCARE & PORTRAITS
+  // 13. HUD, OBJECTIVE HINT, NEUTRAL PEEPHOLE & PORTRAITS
   // ============================================================
   function ensureRoot() {
     if (rootEl) return rootEl;
@@ -3595,11 +4220,17 @@
     const vh = window.innerHeight || 720;
     let html = '';
 
-    if (state.nearTarget && state.battery > 0) {
-      const pt = canvasToViewportPx(state.player.x, state.player.y - 50);
-      const px = Math.max(120, Math.min(vw - 120, pt.x));
-      const py = Math.max(82, Math.min(vh - 64, pt.y));
-      html += `<div class="rpg-world-prompt" style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px">[Space / Click] ${esc(state.nearTarget.label)}</div>`;
+    if (state.battery > 0) {
+      const labelTgt = state.hoverTarget || state.nearTarget;
+      if (labelTgt) {
+        const ax = state.hoverTarget ? labelTgt.anchorX : state.player.x;
+        const ay = state.hoverTarget ? (labelTgt.anchorY - 8) : (state.player.y - 50);
+        const pt = canvasToViewportPx(ax, ay);
+        const px = Math.max(120, Math.min(vw - 120, pt.x));
+        const py = Math.max(76, Math.min(vh - 64, pt.y));
+        const prefix = state.hoverTarget ? '[Click]' : '[Space / Click]';
+        html += `<div class="rpg-world-prompt" style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px">${prefix} ${esc(labelTgt.label)}</div>`;
+      }
     }
 
     state.npcs.forEach((npc) => {
@@ -3694,34 +4325,51 @@
     canvas.addEventListener('mousemove', (e) => {
       const pt = clientToCanvas(e.clientX, e.clientY);
       mouse.x = pt.x; mouse.y = pt.y; mouse.active = true;
+      state.hoverTarget = pickHoverTarget(pt.x, pt.y);
+      canvas.style.cursor = state.hoverTarget ? 'pointer' : 'default';
+    });
+    canvas.addEventListener('mouseleave', () => {
+      state.hoverTarget = null;
+      canvas.style.cursor = 'default';
     });
     canvas.addEventListener('click', (e) => {
       if (state.phase === 'cutscene') { showTitleScreen(); return; }
-      if (state.phase !== 'play' || state.paused || state.overlay) return;
+      if (state.phase === 'nightIntro') { enterPlayFromIntro(); return; }
+      if (state.phase !== 'play' || state.paused || state.overlay || state.dawnActive) return;
       const pt = clientToCanvas(e.clientX, e.clientY);
 
-      for (let i = 0; i < state.npcs.length; i++) {
-        const n = state.npcs[i];
-        if (Math.hypot(pt.x - n.x, pt.y - (n.y - 20)) < 28 && Math.hypot(state.player.x - n.x, state.player.y - n.y) < 84) {
-          interactWithTarget({ id: 'npc', npcIdx: i });
+      const hit = pickHoverTarget(pt.x, pt.y);
+      if (hit) {
+        if (hit.id === 'npc' && typeof hit.npcIdx === 'number') {
+          const n = state.npcs[hit.npcIdx];
+          if (!n) return;
+          if (Math.hypot(state.player.x - n.x, state.player.y - n.y) < 62) {
+            interactWithTarget({ id: 'npc', npcIdx: hit.npcIdx });
+          } else {
+            const dx = state.player.x - n.x;
+            const dy = state.player.y - n.y;
+            const d = Math.hypot(dx, dy) || 1;
+            startAutoWalkTo(n.x + (dx / d) * 28, n.y + (dy / d) * 20, { id: 'npc', npcIdx: hit.npcIdx });
+          }
           return;
         }
-      }
-      const nightNum = state.nightIdx + 1;
-      for (const obj of INTERACTABLES) {
-        if ((obj.minNight || 1) > nightNum) continue;
-        if (pt.x >= obj.x - 10 && pt.x <= obj.x + obj.w + 10 && pt.y >= obj.y - 16 && pt.y <= obj.y + obj.h + 12) {
+        const obj = INTERACTABLES.find((o) => o.id === hit.id);
+        if (obj) {
+          const sp = obj.standPoint || { x: obj.x + obj.w * 0.5, y: obj.y + obj.h * 0.5 };
           const nearX = Math.max(obj.x, Math.min(state.player.x, obj.x + obj.w));
           const nearY = Math.max(obj.y, Math.min(state.player.y, obj.y + obj.h));
-          if (Math.hypot(state.player.x - nearX, state.player.y - nearY) < 80) {
+          const dist = Math.min(Math.hypot(state.player.x - nearX, state.player.y - nearY), Math.hypot(state.player.x - sp.x, state.player.y - sp.y));
+          if (dist < 62) {
             interactWithTarget({ id: obj.id });
-            return;
+          } else {
+            startAutoWalkTo(sp.x, sp.y, { id: obj.id });
           }
-          showToast('Hãy bước lại gần vật thể hơn để tương tác!', '', 1800);
           return;
         }
       }
-      if (state.nearTarget) interactWithTarget(state.nearTarget);
+
+      // Click anywhere on open floor -> smooth A* Auto-Walk avoiding center table & furniture!
+      startAutoWalkTo(pt.x, pt.y, null);
     });
   }
 
@@ -3795,6 +4443,7 @@
   function renderRoadmapHtml(saved) {
     const maxUnlocked = saved ? saved.maxUnlockedNight : 0;
     const currentIdx = saved ? Math.min(saved.currentNight || 0, maxUnlocked) : 0;
+    const starsMap = (saved && saved.starsByNight) || {};
     const roadmap = (storyCache && storyCache.roadmap && Array.isArray(storyCache.roadmap.tiers))
       ? storyCache.roadmap
       : null;
@@ -3813,24 +4462,32 @@
       </button>
     `).join('');
 
-    const chaptersHtml = (activeTier.chapters || []).map((ch, chIdx) => {
+    // Render chapters in bottom-to-top order (Coming-soon higher chapters in mist on top, Episode 1 climbing upward from bottom!)
+    const chaptersAsc = (activeTier.chapters || []).slice().reverse();
+    let previewNode = null;
+
+    const chaptersHtml = chaptersAsc.map((ch, chIdx) => {
       const isPlayableCh = ch.status === 'playable';
       const nodes = Array.isArray(ch.nodes) ? ch.nodes : [];
-      const padTop = 50;
-      const stepY = 92;
-      const padBottom = 52;
+      const padTop = 64;
+      const stepY = 108;
+      const padBottom = 60;
       const trackH = padTop + Math.max(0, nodes.length - 1) * stepY + padBottom;
 
+      // Bottom-to-top climb: index 0 (Night 1) at bottom, index N-1 (Boss) at top!
       const pts = nodes.map((node, i) => {
-        const isLastBoss = node.isBoss && i === nodes.length - 1;
-        const xPct = isLastBoss ? 44 : (i % 2 === 0 ? 34 : 66);
-        const yPx = padTop + i * stepY;
+        const xPct = Math.round((50 + Math.sin(i * 1.15) * 26) * 10) / 10;
+        const yPx = padTop + (nodes.length - 1 - i) * stepY;
         const xSvg = (xPct / 100) * 600;
-        const nightIdx = Math.max(0, (Number(node.night) || (i + 1)) - 1);
+        const nightNum = Number(node.night) || (i + 1);
+        const nightIdx = Math.max(0, nightNum - 1);
         const unlocked = isPlayableCh && nightIdx <= maxUnlocked;
-        const isDone = isPlayableCh && nightIdx < maxUnlocked;
+        const stars = isPlayableCh ? (starsMap[String(nightNum)] || 0) : 0;
+        const isDone = isPlayableCh && (stars > 0 || nightIdx < maxUnlocked);
         const isCurrent = isPlayableCh && nightIdx === currentIdx;
-        return { node, i, xPct, yPx, xSvg, nightIdx, unlocked, isDone, isCurrent };
+        const isSelected = Boolean(state.selectedMapNode && state.selectedMapNode.id === node.id);
+        if (isSelected && unlocked) previewNode = { node, nightIdx, nightNum, stars };
+        return { node, i, xPct, yPx, xSvg, nightIdx, nightNum, unlocked, stars, isDone, isCurrent, isSelected };
       });
 
       const baseSegs = [];
@@ -3848,15 +4505,15 @@
       const svgHtml = `
         <svg class="rpg-smap-svg" viewBox="0 0 600 ${trackH}" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <linearGradient id="${gradId}" x1="0%" y1="100%" x2="0%" y2="0%">
               <stop offset="0%" stop-color="#f59e0b" />
               <stop offset="55%" stop-color="#ef4444" />
               <stop offset="100%" stop-color="#b91c1c" />
             </linearGradient>
           </defs>
-          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(15,23,42,0.88)" stroke-width="15" stroke-linecap="round" />`).join('')}
+          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(15,23,42,0.9)" stroke-width="16" stroke-linecap="round" />`).join('')}
           ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />`).join('')}
-          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(220,38,38,0.34)" stroke-width="12" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(220,38,38,0.36)" stroke-width="12" stroke-linecap="round" />`).join('')}
           ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="url(#${gradId})" stroke-width="4.5" stroke-linecap="round" />`).join('')}
         </svg>`;
 
@@ -3866,26 +4523,34 @@
           'rpg-smap-medallion',
           p.node.isBoss ? 'is-boss' : '',
           !p.unlocked ? 'is-locked' : (p.isCurrent ? 'is-current' : (p.isDone ? 'is-done' : '')),
+          p.isSelected ? 'is-selected' : '',
         ].filter(Boolean).join(' ');
         const cardCls = [
           'rpg-smap-card',
           sideCls,
           p.node.isBoss ? 'is-boss-card' : '',
           !p.unlocked ? 'is-locked' : '',
+          p.isSelected ? 'is-selected' : '',
         ].filter(Boolean).join(' ');
         const iconTxt = !p.unlocked
           ? '🔒'
-          : (p.node.isBoss ? '👹' : (p.isDone ? `✓${p.node.night}` : `${p.node.night}`));
+          : (p.node.isBoss ? '👹' : (p.isDone ? `✓${p.nightNum}` : `${p.nightNum}`));
         const tagsHtml = (p.node.unlockTags || []).map((tg) => `<span class="rpg-smap-tag">${esc(tg)}</span>`).join('');
-        const nightAttr = p.unlocked ? `data-rpg-night="${p.nightIdx}"` : '';
+        const starsHtml = p.isDone
+          ? `<span class="rpg-smap-stars">${[1, 2, 3].map((st) => `<span class="${st <= (p.stars || 1) ? 'rpg-smap-star-on' : 'rpg-smap-star-off'}">★</span>`).join('')}</span>`
+          : '';
+        const clickAttr = p.unlocked
+          ? `data-rpg-map-select="${esc(p.node.id)}" data-rpg-night-idx="${p.nightIdx}"`
+          : (!isPlayableCh ? 'data-rpg-coming-soon="1"' : 'data-rpg-locked-night="1"');
 
         return `
           <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;">
-            <button type="button" class="${medCls}" ${nightAttr} ${p.unlocked ? '' : 'disabled'} title="${esc(p.node.label + ' · ' + p.node.title)}">
-              ${p.isCurrent ? '<span class="rpg-smap-here">▶ Đang ở đây</span>' : ''}
+            <button type="button" class="${medCls}" ${clickAttr} title="${esc(p.node.label + ' · ' + p.node.title)}">
+              ${p.isCurrent ? '<span class="rpg-smap-avatar-pin">🧑 Đang ở đây</span>' : (p.node.isBoss ? '<span class="rpg-smap-boss-crest">🧧 BOSS</span>' : '')}
               <span>${iconTxt}</span>
+              ${starsHtml}
             </button>
-            <div class="${cardCls}" ${nightAttr} role="${p.unlocked ? 'button' : 'presentation'}">
+            <div class="${cardCls}" ${clickAttr} role="button">
               <div class="rpg-smap-card-top">
                 <span>${esc(p.node.label)}</span>
                 <span class="rpg-smap-lesson">${esc(p.node.lesson || '')}</span>
@@ -3896,15 +4561,20 @@
           </div>`;
       }).join('');
 
+      const earnedTotal = isPlayableCh ? pts.reduce((acc, p) => acc + (p.stars || 0), 0) : 0;
+      const maxStars = nodes.length * 3;
       const pillText = isPlayableCh
-        ? `🌙 ĐÃ MỞ ${Math.min(maxUnlocked + 1, nodes.length)}/${nodes.length}`
+        ? `🌙 MỞ ${Math.min(maxUnlocked + 1, nodes.length)}/${nodes.length}`
         : '🔒 SẮP RA MẮT';
 
       return `
         <div class="rpg-chapter-block ${isPlayableCh ? '' : 'is-soon'}">
           <div class="rpg-chapter-head">
             <span class="rpg-chapter-title">${esc(ch.title)}</span>
-            <span class="rpg-chapter-pill ${isPlayableCh ? '' : 'soon'}">${pillText}</span>
+            <span class="rpg-chapter-meta">
+              ${isPlayableCh ? `<span class="rpg-chapter-stars">★ ${earnedTotal}/${maxStars}</span>` : ''}
+              <span class="rpg-chapter-pill ${isPlayableCh ? '' : 'soon'}">${pillText}</span>
+            </span>
           </div>
           <div class="rpg-smap-track" style="height:${trackH}px;">
             ${svgHtml}
@@ -3913,9 +4583,39 @@
         </div>`;
     }).join('');
 
+    let previewHtml = '';
+    if (previewNode) {
+      const pn = previewNode.node;
+      const starStr = [1, 2, 3].map((st) => (st <= previewNode.stars ? '★' : '☆')).join(' ');
+      const tags = (pn.unlockTags || []).map((tg) => `<span class="rpg-smap-tag">${esc(tg)}</span>`).join('');
+      previewHtml = `
+        <div class="rpg-map-preview">
+          <div class="rpg-map-preview-info">
+            <div class="rpg-map-preview-kicker">${esc(pn.label)} · ${esc(pn.lesson || '')} ${pn.isBoss ? '· 🧧 BOSS' : ''}</div>
+            <div class="rpg-map-preview-title">${esc(pn.title)}</div>
+            <div class="rpg-map-preview-stars">Thành tích cao nhất: ${starStr}</div>
+            ${tags ? `<div class="rpg-smap-tags">${tags}</div>` : ''}
+          </div>
+          <div class="rpg-btn-row" style="margin:0;">
+            <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-start-night="${previewNode.nightIdx}">▶ Bắt đầu ${esc(pn.label)}</button>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-map-preview">✕</button>
+          </div>
+        </div>`;
+    }
+
     return `
       <div class="rpg-tier-tabs">${tabsHtml}</div>
-      <div class="rpg-roadmap-scroll">${chaptersHtml}</div>`;
+      <div class="rpg-roadmap-scroll">${chaptersHtml}</div>
+      ${previewHtml}`;
+  }
+
+  function triggerOverlayEnter(layer) {
+    if (!layer) return;
+    layer.classList.remove('is-closing', 'is-open');
+    void layer.offsetWidth;
+    requestAnimationFrame(() => {
+      if (layer && !state.overlayClosing) layer.classList.add('is-open');
+    });
   }
 
   function renderOverlayDom() {
@@ -3925,9 +4625,22 @@
 
     if (state.phase === 'cutscene') { layer.className = 'rpg-overlay-layer'; layer.innerHTML = ''; return; }
 
+    if (state.phase === 'nightIntro' && night) {
+      layer.className = 'rpg-overlay-layer active is-open rpg-night-curtain';
+      layer.innerHTML = `
+        <div class="rpg-curtain-inner">
+          <div class="rpg-curtain-kicker">血月宿舍 · PHÒNG 404 · ${esc(night.subtitle || '')}</div>
+          <h2 class="rpg-curtain-title">ĐÊM ${night.night} · ${esc(night.title)}</h2>
+          <div class="rpg-curtain-sub">${night.unlockTag ? esc(night.unlockTag) : 'Chuẩn bị bước vào màn đêm…'}</div>
+          <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="skip-night-intro" style="margin-top:8px;">Bỏ qua [Space / Click] →</button>
+        </div>`;
+      return;
+    }
+
     if (state.phase === 'title') {
       const saved = loadProgress();
-      layer.className = 'rpg-overlay-layer active rpg-title-backdrop';
+      const wasOpen = layer.classList.contains('rpg-title-backdrop') && layer.classList.contains('is-open');
+      layer.className = `rpg-overlay-layer active rpg-title-backdrop${wasOpen ? ' is-open' : ''}`;
       layer.innerHTML = `
         <div class="rpg-title-panel">
           <div class="rpg-title-head">
@@ -3942,8 +4655,9 @@
             </div>
           </div>
           ${renderRoadmapHtml(saved)}
-          <div class="rpg-title-controls">WASD đi · Chuột soi Đèn pin [F] · Click/Space tương tác · Q WeChat · E Kho · R Quy Tắc · Esc Tạm dừng</div>
+          <div class="rpg-title-controls">WASD / Click đi vòng né bàn · Chuột soi Đèn pin [F] · Q WeChat · E Kho · R Quy Tắc · Esc Tạm dừng</div>
         </div>`;
+      if (!wasOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -3951,7 +4665,7 @@
       const unlocks = (night && Array.isArray(night.nextUnlocks) && night.nextUnlocks.length)
         ? `<div class="rpg-unlock-box">
              <div class="rpg-unlock-head">✨ Đêm ${night.night + 1} Mở Khóa Mới</div>
-             <ul class="rpg-unlock-list">${night.nextUnlocks.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>
+             <ul class="rpg-unlock-list">${night.nextUnlocks.map((u, idx) => `<li style="--stagger:${idx};">${esc(u)}</li>`).join('')}</ul>
            </div>`
         : '';
       layer.className = 'rpg-overlay-layer active';
@@ -3959,13 +4673,19 @@
         <div class="rpg-modal-card rpg-modal-dawn">
           <div class="rpg-modal-kicker">🌅 05:00 · BÌNH MINH ĐÃ LÊN</div>
           <h3 class="rpg-modal-title">Sống sót qua Đêm ${night.night}/5!</h3>
-          <p class="rpg-modal-desc">Tiến trình đã lưu tự động. Cửa ${Math.round(state.doorHp)}% · Pin ${Math.round(state.battery)}% · Đói ${Math.round(state.hunger)}% · Không khí ${Math.round(state.air)}%.</p>
+          <div class="rpg-dawn-stars">
+            <span id="rpg-dawn-star-1" class="rpg-dawn-star">★</span>
+            <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
+            <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
+          </div>
+          <p class="rpg-modal-desc">Cửa ${Math.round(state.doorHp)}% · Chính xác ${state.lastNightAcc}% · Pin ${Math.round(state.battery)}% · Đói ${Math.round(state.hunger)}%.</p>
           ${unlocks}
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="next-night">Sang Đêm ${night.night + 1} →</button>
-            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">☰ Màn hình chính</button>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
           </div>
         </div>`;
+      triggerOverlayEnter(layer);
       return;
     }
 
@@ -3975,12 +4695,18 @@
         <div class="rpg-modal-card rpg-modal-dawn">
           <div class="rpg-modal-kicker">🎉 THÔNG QUAN PHÒNG 404</div>
           <h3 class="rpg-modal-title">Phong Ấn Trăng Máu Thành Công!</h3>
-          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn 5 đêm (57 từ HSK 1 Bài 1–3) và phong ấn chữ <strong class="tok-hz">门</strong>!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 50} Social Credits</strong>.</p>
+          <div class="rpg-dawn-stars">
+            <span id="rpg-dawn-star-1" class="rpg-dawn-star">★</span>
+            <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
+            <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
+          </div>
+          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn 5 đêm (57 từ HSK 1 Bài 1–3) và hoàn thành Đại Trận Phong Ấn!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 50} Social Credits</strong>.</p>
           <div class="rpg-btn-row">
-            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">☰ Về màn hình chính</button>
+            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">← Quay về học</button>
           </div>
         </div>`;
+      triggerOverlayEnter(layer);
       return;
     }
 
@@ -3993,22 +4719,18 @@
           <p class="rpg-modal-desc">${esc(state.gameOverReason || 'Cánh cửa đã vỡ toang trong đêm Trăng Máu.')}</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="retry-night">↻ Chơi lại Đêm ${night.night}</button>
-            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">☰ Màn hình chính</button>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">Thoát</button>
           </div>
         </div>`;
+      triggerOverlayEnter(layer);
       return;
     }
 
     if (!state.overlay) { layer.className = 'rpg-overlay-layer'; layer.innerHTML = ''; return; }
-    layer.className = 'rpg-overlay-layer active';
-
-    // ---- 0.9s JUMPSCARE REVEAL (peephole-mimic.webp) WHEN OPENING DOOR FOR ZOMBIE ----
-    if (state.overlay === 'jumpscare') {
-      layer.className = 'rpg-overlay-layer active rpg-jumpscare-layer';
-      layer.innerHTML = `<img src="${ASSET_URLS.peepMimic}" alt="" class="rpg-jumpscare-img" draggable="false">`;
-      return;
-    }
+    const sameOverlayOpen = layer.dataset.ovName === state.overlay && layer.classList.contains('is-open');
+    layer.dataset.ovName = state.overlay;
+    layer.className = `rpg-overlay-layer active${sameOverlayOpen ? ' is-open' : ''}`;
 
     if (state.overlay === 'pause') {
       const volPct = Math.round(Sfx.getVolume() * 100);
@@ -4025,19 +4747,20 @@
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="toggle-py">Pinyin: ${state.showPinyin ? 'Đang Bật' : 'Đang Tắt'}</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="toggle-fps">Bộ đếm FPS: ${state.showFps ? 'Đang Bật' : 'Đang Tắt'}</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="retry-night">↻ Chơi lại Đêm ${night.night}</button>
-            <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="to-title">☰ Về Màn hình chính</button>
+            <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
           </div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
     if (state.overlay === 'fridge') {
-      const rows = ['noodle', 'baozi', 'water', 'tea'].map((fid) => {
+      const rows = ['noodle', 'baozi', 'water', 'tea'].map((fid, rIdx) => {
         const f = foodInfo(fid);
         const qty = state.fridgeStock[fid] || 0;
         if (!f) return '';
         return `
-          <div class="rpg-inv-row">
+          <div class="rpg-inv-row" style="--stagger:${rIdx};">
             <div class="rpg-inv-info">
               <div class="rpg-inv-name">${f.icon} <strong>${esc(f.name)}</strong> <button type="button" class="rpg-zh-tok" data-rpg-speak="${esc(f.zh)}"><span class="tok-hz">${esc(f.zh)}</span><span class="tok-py">${esc(f.py)}</span></button> <span class="rpg-inv-qty">×${qty}</span></div>
               <div class="rpg-inv-desc">${esc(f.desc)}</div>
@@ -4059,6 +4782,7 @@
           <div class="rpg-inv-grid">${rows}</div>
           <div class="rpg-wc-tip">Hết đồ trong tủ hãy canh mở cửa cho người thật để nhận gói tiếp tế!</div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4078,6 +4802,7 @@
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button>
           </div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4098,6 +4823,7 @@
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Tắt đài [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4111,7 +4837,7 @@
           <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
         </button>`).join('');
       layer.innerHTML = `
-        <div class="rpg-modal-card rpg-trance-card">
+        <div class="rpg-modal-card rpg-trance-card rpg-npc-card">
           <div class="rpg-modal-kicker">🌀 ĐÁNH THỨC NPC BỊ MÊ MẨN · HSK BÀI 3</div>
           <div class="rpg-npc-dialog-head">
             <img src="${npc.portraitUrl}" alt="${esc(npc.name)}" class="rpg-npc-portrait" draggable="false" style="border-color:#ef4444;filter:contrast(1.15) saturate(0.75);">
@@ -4128,6 +4854,7 @@
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Lùi lại (dùng Bùa Đồng Tiền) [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4148,6 +4875,7 @@
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4168,6 +4896,7 @@
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4178,9 +4907,10 @@
           <div class="rpg-modal-kicker">🖋 NGHIÊN MỰC CHU SA & BÚT LÔNG · ĐÊM CUỐI</div>
           <h3 class="rpg-modal-title">Tiến độ đại trận trấn trạch: ${state.talismanCount}/3 lá bùa</h3>
           <div class="rpg-talisman-pips">${pips}</div>
-          <p class="rpg-modal-desc">Hoàn thành các hành động sau để tích tụ đủ <strong>3/3 lá bùa chu sa</strong>: đẩy lùi Zombie, dò sóng Đài Radio, đánh thức NPC Mê Mẩn, hoặc học nhanh cùng 3 bạn cùng phòng.<br>Khi đủ <strong>3/3</strong> (hoặc tới pha chốt cuối đêm), quay lại đây kích hoạt đại trận vẽ chữ <strong class="tok-hz">门</strong> phong ấn Trăng Máu!</p>
+          <p class="rpg-modal-desc">Hoàn thành các hành động sau để tích tụ đủ <strong>3/3 lá bùa chu sa</strong>: đẩy lùi Zombie, dò sóng Đài Radio, đánh thức NPC Mê Mẩn, hoặc học nhanh cùng 3 bạn cùng phòng.<br>Khi đủ <strong>3/3</strong> (hoặc tới pha chốt cuối đêm), quay lại đây kích hoạt đại trận viết phong ấn Trăng Máu!</p>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đã hiểu [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4192,13 +4922,14 @@
           <ul class="rpg-rules-list">${(night.rules || []).map((r) => `<li>${renderRichText(r)}</li>`).join('')}</ul>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Hạ tờ giấy [R / Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
     if (state.overlay === 'wechat') {
       const msgsHtml = state.wechatFeed.length
-        ? state.wechatFeed.map((m) => `
-            <div class="rpg-wc-msg">
+        ? state.wechatFeed.map((m, idx) => `
+            <div class="rpg-wc-msg" style="--stagger:${Math.min(idx, 8)};">
               <div class="rpg-wc-meta"><strong>${esc(m.sender)}</strong><span>${esc(m.time)}</span></div>
               <div class="rpg-wc-bubble">${renderRichText(m.text)}</div>
             </div>`).join('')
@@ -4213,6 +4944,7 @@
           <div class="rpg-wc-feed">${msgsHtml}</div>
           <div class="rpg-wc-tip">Bấm vào từ tiếng Trung in đậm trong tin nhắn để nghe phát âm TTS.</div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4221,11 +4953,11 @@
       state.inventory.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
       const entries = Object.keys(counts);
       const listHtml = entries.length
-        ? entries.map((id) => {
+        ? entries.map((id, rIdx) => {
             const it = itemInfo(id);
             const usable = id === 'battery' || id === 'tea' || id === 'noodle';
             return `
-              <div class="rpg-inv-row">
+              <div class="rpg-inv-row" style="--stagger:${rIdx};">
                 <div class="rpg-inv-info">
                   <div class="rpg-inv-name">${it.icon} <strong>${esc(it.name)}</strong> <span class="tok-hz">${esc(it.zh)}</span> <span class="rpg-inv-qty">×${counts[id]}</span></div>
                   <div class="rpg-inv-desc">${esc(it.desc)}</div>
@@ -4235,20 +4967,21 @@
                   : '<span class="rpg-inv-passive">Tự kích hoạt</span>'}
               </div>`;
           }).join('')
-        : '<div class="rpg-wc-empty">Kho đồ đang trống. Hãy lục Tủ sắt, Thùng mì hoặc Tủ lạnh!</div>';
+        : '<div class="rpg-wc-empty">Kho đồ đang trống. Hãy lục Tủ sắt, Thùng mì hoặc Hộp đồ góc trái!</div>';
 
       layer.innerHTML = `
-        <div class="rpg-modal-card">
+        <div class="rpg-modal-card rpg-inv-card">
           <div class="rpg-phone-head" style="color:#fde68a;border-color:#443752;">
             <span>🎒 Kho Đồ Phòng 404</span>
             <button type="button" class="rpg-hud-btn" data-rpg-action="close-overlay">✕ Đóng [E]</button>
           </div>
           <div class="rpg-inv-grid">${listHtml}</div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
-    // ---- 100% NEUTRAL PEEPHOLE (peephole-shadow.webp + NO VIETNAMESE TRANSLATION!) ----
+    // ---- 100% NEUTRAL PEEPHOLE (peephole-shadow.webp + NO VIETNAMESE TRANSLATION + APERTURE ANIMATION!) ----
     if (state.overlay === 'peephole' && state.activeEvent && state.activeEvent.knock) {
       const k = state.activeEvent.knock;
       const forecastHtml = state.nextKnockForecast
@@ -4278,6 +5011,7 @@
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="open-rules">📜 Xem Quy Tắc</button>
           </div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4302,6 +5036,7 @@
           <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin · Hết giờ: -25% HP cửa)</span></div>
           <div class="rpg-quiz-options">${opts}</div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4326,10 +5061,11 @@
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
-    // ---- NPC DIALOG WITH PIXEL-ART PORTRAIT ----
+    // ---- NPC DIALOG WITH PIXEL-ART PORTRAIT SLIDE-IN ----
     if (state.overlay === 'npc' && state.npcCtx) {
       const { npc, mode, q, feedback } = state.npcCtx;
       const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
@@ -4363,7 +5099,7 @@
       }
 
       layer.innerHTML = `
-        <div class="rpg-modal-card">
+        <div class="rpg-modal-card rpg-npc-card">
           <div class="rpg-npc-dialog-head">
             <img src="${npc.portraitUrl}" alt="${esc(npc.name)}" class="rpg-npc-portrait" draggable="false">
             <div class="rpg-knock-box" style="flex:1;min-width:0;">
@@ -4380,6 +5116,7 @@
           ${bodyHtml}
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button></div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
     }
 
@@ -4424,6 +5161,7 @@
             </div>
           </div>
         </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
     }
   }
 
@@ -4508,10 +5246,10 @@
 
   function ensureDevPlay(nightOverride = null) {
     if (nightOverride !== null) {
-      beginNight(nightOverride);
+      beginNight(nightOverride, true);
       return;
     }
-    if (state.phase !== 'play') beginNight(state.nightIdx);
+    if (state.phase !== 'play') beginNight(state.nightIdx, true);
   }
 
   function handleDevAction(cmd) {
@@ -4785,7 +5523,7 @@
     }
     const devNightBtn = e.target.closest('[data-rpg-dev-night]');
     if (devNightBtn) {
-      beginNight(Number(devNightBtn.dataset.rpgDevNight));
+      beginNight(Number(devNightBtn.dataset.rpgDevNight), true);
       renderDevPanel();
       return;
     }
@@ -4811,12 +5549,37 @@
     const tierBtn = e.target.closest('[data-rpg-tier]');
     if (tierBtn) {
       state.roadmapTierId = tierBtn.dataset.rpgTier;
+      state.selectedMapNode = null;
       Sfx.switchClick();
       renderOverlayDom();
       return;
     }
-    const nightBtn = e.target.closest('[data-rpg-night]');
-    if (nightBtn && !nightBtn.disabled && !nightBtn.classList.contains('is-locked')) { continueSavedGame(Number(nightBtn.dataset.rpgNight)); return; }
+    const comingBtn = e.target.closest('[data-rpg-coming-soon]');
+    if (comingBtn) {
+      Sfx.switchClick();
+      showToast('🔒 Sắp mở khóa trong bản cập nhật HSK tiếp theo!', '', 2600);
+      return;
+    }
+    const lockedBtn = e.target.closest('[data-rpg-locked-night]');
+    if (lockedBtn) {
+      Sfx.wrong();
+      showToast('🔒 Hãy vượt qua các đêm trước để mở khóa chặng này!', '', 2400);
+      return;
+    }
+    const mapNodeBtn = e.target.closest('[data-rpg-map-select]');
+    if (mapNodeBtn) {
+      const nodeId = mapNodeBtn.dataset.rpgMapSelect;
+      const nightIdx = Number(mapNodeBtn.dataset.rpgNightIdx);
+      Sfx.switchClick();
+      state.selectedMapNode = { id: nodeId, nightIdx };
+      renderOverlayDom();
+      return;
+    }
+    const startNightBtn = e.target.closest('[data-rpg-start-night]');
+    if (startNightBtn) {
+      continueSavedGame(Number(startNightBtn.dataset.rpgStartNight));
+      return;
+    }
 
     const actBtn = e.target.closest('[data-rpg-action]');
     if (!actBtn) return;
@@ -4824,6 +5587,8 @@
 
     if (act === 'close') close();
     else if (act === 'skip-cutscene' || act === 'to-title') showTitleScreen();
+    else if (act === 'skip-night-intro') enterPlayFromIntro();
+    else if (act === 'close-map-preview') { state.selectedMapNode = null; renderOverlayDom(); }
     else if (act === 'continue-game') continueSavedGame(null);
     else if (act === 'new-game') {
       const saved = loadProgress();
@@ -4831,26 +5596,26 @@
       startNewGame();
     } else if (act === 'close-overlay') closeOverlay();
     else if (act === 'open-pause') {
-      if (state.phase === 'play' && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+      if (state.phase === 'play' && state.overlay !== 'defense' && state.overlay !== 'boss') {
         state.paused = true; openOverlay('pause');
       }
     } else if (act === 'resume-pause') { state.paused = false; closeOverlay(); }
     else if (act === 'start-vent') {
-      closeOverlay(); state.ventTimer = 6.0; Sfx.lockClick();
+      closeOverlay(true); state.ventTimer = 6.0; Sfx.lockClick();
       showToast('🌬 Đang hé cửa thông gió (6s)… Có động tĩnh hãy đóng sập ngay!', '', 3400);
-    } else if (act === 'start-repair') { closeOverlay(); startDoorRepair(); }
-    else if (act === 'start-chain-repair') { closeOverlay(); startChainRepair(); }
+    } else if (act === 'start-repair') { closeOverlay(true); startDoorRepair(); }
+    else if (act === 'start-chain-repair') { closeOverlay(true); startChainRepair(); }
     else if (act === 'open-wechat') {
-      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss') {
         state.wechatUnread = 0;
         if (state.overlay === 'wechat') closeOverlay(); else openOverlay('wechat');
       }
     } else if (act === 'open-inv') {
-      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss') {
         if (state.overlay === 'inventory') closeOverlay(); else openOverlay('inventory');
       }
     } else if (act === 'open-rules') {
-      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+      if (state.phase === 'play' && !state.paused && state.overlay !== 'defense' && state.overlay !== 'boss') {
         if (state.overlay === 'rules') closeOverlay(); else openOverlay('rules');
       }
     } else if (act === 'npc-order' && state.npcCtx) {
@@ -4870,6 +5635,7 @@
         npc.hunger = Math.min(100, npc.hunger + 35);
         npc.exhausted = false;
         Sfx.pickup();
+        spawnFloatText(`🥟 ${npc.name} +35% Đói`, '#fde68a');
         npcSay(npc.id, '谢谢你！我有力气了！(Cảm ơn bạn! Có sức lại rồi!)', 4000);
         showToast(`🥟 Đã chia đồ ăn cho ${npc.name} (+35% Đói)!`, 'ok', 3200);
         renderOverlayDom();
@@ -4923,10 +5689,13 @@
     if (state.phase === 'cutscene' && (k === ' ' || k === 'escape' || k === 'enter')) {
       e.preventDefault(); showTitleScreen(); return;
     }
+    if (state.phase === 'nightIntro' && (k === ' ' || k === 'escape' || k === 'enter')) {
+      e.preventDefault(); enterPlayFromIntro(); return;
+    }
     if (k === 'escape') {
       e.preventDefault();
       if (state.phase !== 'play') { close(); return; }
-      if (state.overlay === 'defense' || state.overlay === 'boss' || state.overlay === 'jumpscare') return;
+      if (state.overlay === 'defense' || state.overlay === 'boss') return;
       if (state.overlay === 'pause') { state.paused = false; closeOverlay(); }
       else if (state.overlay) closeOverlay();
       else { state.paused = true; openOverlay('pause'); }
@@ -4934,21 +5703,21 @@
     }
     if (state.paused) return;
 
-    if (k === 'w' || e.key === 'ArrowUp') { keys.w = true; if (!state.overlay) e.preventDefault(); }
-    if (k === 's' || e.key === 'ArrowDown') { keys.s = true; if (!state.overlay) e.preventDefault(); }
-    if (k === 'a' || e.key === 'ArrowLeft') { keys.a = true; if (!state.overlay) e.preventDefault(); }
-    if (k === 'd' || e.key === 'ArrowRight') { keys.d = true; if (!state.overlay) e.preventDefault(); }
+    if (k === 'w' || e.key === 'ArrowUp') { keys.w = true; state.autoWalk = null; if (!state.overlay) e.preventDefault(); }
+    if (k === 's' || e.key === 'ArrowDown') { keys.s = true; state.autoWalk = null; if (!state.overlay) e.preventDefault(); }
+    if (k === 'a' || e.key === 'ArrowLeft') { keys.a = true; state.autoWalk = null; if (!state.overlay) e.preventDefault(); }
+    if (k === 'd' || e.key === 'ArrowRight') { keys.d = true; state.autoWalk = null; if (!state.overlay) e.preventDefault(); }
 
-    if (state.phase !== 'play') return;
+    if (state.phase !== 'play' || state.dawnActive) return;
 
     if (k === ' ' && !state.overlay) { e.preventDefault(); interactWithTarget(state.nearTarget); }
-    else if (k === 'q' && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+    else if (k === 'q' && state.overlay !== 'defense' && state.overlay !== 'boss') {
       e.preventDefault(); state.wechatUnread = 0;
       if (state.overlay === 'wechat') closeOverlay(); else openOverlay('wechat');
-    } else if (k === 'e' && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+    } else if (k === 'e' && state.overlay !== 'defense' && state.overlay !== 'boss') {
       e.preventDefault();
       if (state.overlay === 'inventory') closeOverlay(); else openOverlay('inventory');
-    } else if (k === 'r' && state.overlay !== 'defense' && state.overlay !== 'boss' && state.overlay !== 'jumpscare') {
+    } else if (k === 'r' && state.overlay !== 'defense' && state.overlay !== 'boss') {
       e.preventDefault();
       if (state.overlay === 'rules') closeOverlay(); else openOverlay('rules');
     } else if (k === 'f' && !state.overlay && state.battery > 0) {
@@ -4997,6 +5766,7 @@
     state.devOpen = false;
     state.devSkipIntro = getDevSkipIntro();
     keys.w = keys.a = keys.s = keys.d = false;
+    // Always play full 10s cinematic intro by default; skip ONLY when ?dev=1 or Dev Menu Skip Intro checkbox is enabled!
     if (isDevUrlFlag() || state.devSkipIntro) showTitleScreen();
     else startCutscene();
     requestAnimationFrame(() => rootEl.classList.add('open'));
@@ -5014,8 +5784,16 @@
     state.paused = false;
     state.devOpen = false;
     state.bossCtx = null;
-    state.jumpscareGameOverReason = '';
+    state.autoWalk = null;
+    state.hoverTarget = null;
+    state.selectedMapNode = null;
+    state.impactTimer = 0;
+    state.pendingImpactFn = null;
+    state.dawnActive = false;
+    state.overlayClosing = false;
     teardownBossWriter();
+    clearDawnTimers();
+    if (overlayCloseTimer) { clearTimeout(overlayCloseTimer); overlayCloseTimer = 0; }
     if (quizPickTimer) { clearTimeout(quizPickTimer); quizPickTimer = 0; }
     keys.w = keys.a = keys.s = keys.d = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
