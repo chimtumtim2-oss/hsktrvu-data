@@ -7,7 +7,10 @@
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   z-index: 99990;
   display: none;
   background: #030205;
@@ -16,6 +19,12 @@
   overflow: hidden;
   user-select: none;
   -webkit-font-smoothing: antialiased;
+}
+
+#moyun-rpg-root *,
+#moyun-rpg-root *::before,
+#moyun-rpg-root *::after {
+  box-sizing: border-box;
 }
 
 #moyun-rpg-root.open {
@@ -34,11 +43,13 @@
   font-family: var(--font-pinyin, 'Gentium Plus', Georgia, serif);
 }
 
-/* ---------- FULL-SCREEN VIEWPORT (100vw x 100vh, ZERO SIDEBARS) ---------- */
+/* ---------- FULL-SCREEN VIEWPORT (100vw x 100dvh, ZERO SCROLLBAR) ---------- */
 .rpg-viewport-full {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   background: #030205;
 }
@@ -88,6 +99,38 @@
 #moyun-rpg-root.phase-blood .rpg-tl-stats {
   border-color: rgba(220, 38, 38, 0.36);
   background: rgba(20, 6, 10, 0.58);
+}
+
+/* Slim Objective Hint tucked cleanly under Top-Left HUD */
+.rpg-obj-hint {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 4px 10px;
+  background: rgba(8, 6, 14, 0.54);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-left: 3px solid #f59e0b;
+  border-radius: 7px;
+  color: #f4eadc;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.rpg-obj-hint:empty {
+  display: none;
+}
+
+.rpg-obj-hint.urgent {
+  background: rgba(54, 8, 12, 0.78);
+  border-color: rgba(248, 113, 113, 0.65);
+  border-left-color: #ef4444;
+  color: #fecaca;
+  animation: rpgPulseRed 1.4s ease-in-out infinite;
 }
 
 .rpg-title-badge {
@@ -587,7 +630,7 @@
 .rpg-modal-title { margin: 0; font-size: 1.2rem; font-weight: 700; color: #fef3c7; }
 .rpg-modal-desc { margin: 0; font-size: 0.9rem; line-height: 1.6; color: #e2d5c5; }
 
-/* ---------- REAL PIXEL-ART PEEPHOLE LENS ---------- */
+/* ---------- NEUTRAL PIXEL-ART PEEPHOLE LENS (NO SPOILER CUES) ---------- */
 .rpg-peephole-wrap {
   position: relative;
   display: flex;
@@ -600,14 +643,9 @@
   height: 224px;
   border-radius: 50%;
   overflow: hidden;
-  border: 5px solid #4a3d33;
-  box-shadow: 0 0 34px rgba(0, 0, 0, 0.95), inset 0 0 26px rgba(0, 0, 0, 0.85);
+  border: 5px solid #433a33;
+  box-shadow: 0 0 34px rgba(0, 0, 0, 0.95), inset 0 0 28px rgba(0, 0, 0, 0.88);
   background: #050307;
-}
-
-.rpg-peephole-ring.is-mimic {
-  border-color: #6b2429;
-  box-shadow: 0 0 34px rgba(185, 28, 28, 0.45), inset 0 0 28px rgba(0, 0, 0, 0.9);
 }
 
 .rpg-peephole-img {
@@ -630,12 +668,61 @@
   left: 50%;
   transform: translateX(-50%);
   padding: 2px 12px;
-  background: rgba(6, 4, 10, 0.84);
-  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(8, 7, 12, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 99px;
   font-size: 0.72rem;
-  color: #fecaca;
+  color: #e2d5c5;
   white-space: nowrap;
+}
+
+/* ---------- 0.9s FULLSCREEN JUMPSCARE REVEAL (WRONG DOOR OPEN) ---------- */
+.rpg-jumpscare-layer {
+  padding: 0 !important;
+  background: #0b0204 !important;
+  backdrop-filter: none !important;
+  z-index: 48 !important;
+  overflow: hidden;
+}
+
+.rpg-jumpscare-img {
+  width: min(88vw, 88dvh);
+  height: min(88vw, 88dvh);
+  object-fit: cover;
+  border-radius: 18px;
+  image-rendering: pixelated;
+  filter: contrast(1.22) saturate(1.18) drop-shadow(0 0 42px rgba(220, 38, 38, 0.9));
+  animation: rpgJumpscareLunge 0.9s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes rpgJumpscareLunge {
+  0%   { transform: scale(0.72) translate(0, 0) rotate(0deg); filter: brightness(1.9) contrast(1.4); }
+  12%  { transform: scale(1.14) translate(-12px, 8px) rotate(-2.5deg); }
+  24%  { transform: scale(1.08) translate(14px, -9px) rotate(2.2deg); }
+  38%  { transform: scale(1.18) translate(-10px, -6px) rotate(-1.8deg); }
+  54%  { transform: scale(1.12) translate(11px, 7px) rotate(1.6deg); }
+  72%  { transform: scale(1.2) translate(-7px, 5px) rotate(-1.2deg); }
+  88%  { transform: scale(1.15) translate(6px, -4px) rotate(0.8deg); opacity: 1; }
+  100% { transform: scale(1.24) translate(0, 0) rotate(0deg); opacity: 0.92; }
+}
+
+/* ---------- NPC DIALOG PIXEL PORTRAIT HEADER ---------- */
+.rpg-npc-dialog-head {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.rpg-npc-portrait {
+  width: 92px;
+  height: 92px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+  background: #140f19;
+  border: 2px solid rgba(251, 191, 36, 0.38);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
 }
 
 /* ---------- SYSTEM LOCK OVERLAY ---------- */
@@ -761,4 +848,6 @@
   .rpg-night-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rpg-quiz-options { grid-template-columns: 1fr; }
   .rpg-corner-tl, .rpg-corner-tr { max-width: 48vw; }
+  .rpg-npc-dialog-head { flex-direction: column; align-items: center; }
+  .rpg-npc-portrait { width: 80px; height: 80px; }
 }
