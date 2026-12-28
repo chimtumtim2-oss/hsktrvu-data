@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "items": {
+    "lock": {
+      "id": "lock",
+      "icon": "🔒",
+      "zh": "锁",
+      "py": "suǒ",
+      "name": "Khóa sắt",
+      "desc": "Giảm 1 câu hỏi khi chặn zombie ở cửa"
+    },
+    "flashlight": {
+      "id": "flashlight",
+      "icon": "🔦",
+      "zh": "手电筒",
+      "py": "shǒudiàntǒng",
+      "name": "Đèn pin",
+      "desc": "Soi rõ Pinyin khi trời tối + hồi 20 Pin"
+    },
+    "tea": {
+      "id": "tea",
+      "icon": "🍵",
+      "zh": "热茶",
+      "py": "rèchá",
+      "name": "Trà nóng",
+      "desc": "Giữ tỉnh táo, hồi +20 HP cửa"
+    },
+    "talisman": {
+      "id": "talisman",
+      "icon": "🧧",
+      "zh": "朱砂符",
+      "py": "zhūshāfú",
+      "name": "Bùa chu sa",
+      "desc": "Tăng sức mạnh khi vẽ bùa phong ấn Đêm 5"
+    }
+  },
+  "fallbackVocab": {
+    "1": [
+      {
+        "word": "你好",
+        "pinyin": "nǐ hǎo",
+        "vi": "xin chào"
+      },
+      {
+        "word": "您好",
+        "pinyin": "nín hǎo",
+        "vi": "xin chào (kính ngữ)"
+      },
+      {
+        "word": "谢谢",
+        "pinyin": "xièxie",
+        "vi": "cảm ơn"
+      },
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "vi": "xin lỗi"
+      },
+      {
+        "word": "再见",
+        "pinyin": "zàijiàn",
+        "vi": "tạm biệt"
+      },
+      {
+        "word": "请",
+        "pinyin": "qǐng",
+        "vi": "xin, mời"
+      }
+    ],
+    "2": [
+      {
+        "word": "我",
+        "pinyin": "wǒ",
+        "vi": "tôi, mình"
+      },
+      {
+        "word": "朋友",
+        "pinyin": "péngyou",
+        "vi": "bạn bè"
+      },
+      {
+        "word": "名字",
+        "pinyin": "míngzi",
+        "vi": "tên"
+      },
+      {
+        "word": "老师",
+        "pinyin": "lǎoshī",
+        "vi": "giáo viên, thầy/cô"
+      },
+      {
+        "word": "学生",
+        "pinyin": "xuésheng",
+        "vi": "học sinh, sinh viên"
+      },
+      {
+        "word": "中国",
+        "pinyin": "Zhōngguó",
+        "vi": "Trung Quốc"
+      }
+    ],
+    "3": [
+      {
+        "word": "今天",
+        "pinyin": "jīntiān",
+        "vi": "hôm nay"
+      },
+      {
+        "word": "明天",
+        "pinyin": "míngtiān",
+        "vi": "ngày mai"
+      },
+      {
+        "word": "现在",
+        "pinyin": "xiànzài",
+        "vi": "bây giờ"
+      },
+      {
+        "word": "几点",
+        "pinyin": "jǐ diǎn",
+        "vi": "mấy giờ"
+      },
+      {
+        "word": "晚上",
+        "pinyin": "wǎnshang",
+        "vi": "buổi tối"
+      },
+      {
+        "word": "家",
+        "pinyin": "jiā",
+        "vi": "nhà, gia đình"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "dorm404",
+      "titleZh": "血月宿舍 · 404",
+      "titleVi": "Ký Túc Xá 404 — Trăng Máu",
+      "hskLevel": 1,
+      "lessons": [
+        1,
+        2,
+        3
+      ],
+      "rewardSc": 50,
+      "nights": [
+        {
+          "night": 1,
+          "lessonNums": [
+            1
+          ],
+          "title": "Đêm 1 · Quy Tắc Đầu Tiên",
+          "duskIntro": "18:30 — Trăng ngoài cửa sổ Phòng 404 bắt đầu chuyển đỏ. Dưới khe cửa có tờ giấy ghi chú của bảo vệ, còn tin nhắn từ bạn cùng phòng gửi tới: \"Nhớ lịch sự nói {{你好|nǐ hǎo|xin chào}} với người thật, và đừng quên {{谢谢|xièxie|cảm ơn}} nếu họ mang đồ tiếp tế. Sai một chữ là mất cửa đấy!\"",
+          "rules": [
+            "Quy tắc 1: Chỉ mở cửa cho người gõ cửa lịch sự (có nói 你好 / 您好 / 请) và không đòi vào gấp.",
+            "Quy tắc 2: Ai nói câu tạm biệt (再见) lúc nửa đêm hoặc không chào hỏi đều là kẻ giả dạng — phải CHẶN CỬA ngay."
+          ],
+          "spots": [
+            {
+              "id": "desk",
+              "label": "Bàn học cũ",
+              "icon": "🪑",
+              "desc": "Lục ngăn kéo tìm đồ phòng thủ (học nhanh từ Bài 1).",
+              "rewardItem": "lock"
+            },
+            {
+              "id": "locker",
+              "label": "Tủ sắt đầu giường",
+              "icon": "🗄️",
+              "desc": "Mở khóa tủ để lấy thêm tiếp tế trước 00:00.",
+              "rewardItem": "tea"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn cùng phòng (Phòng 403)",
+              "zh": "你好！请问你在里面吗？我给你带了水。",
+              "py": "Nǐ hǎo! Qǐngwèn nǐ zài lǐmiàn ma? Wǒ gěi nǐ dài le shuǐ.",
+              "vi": "Xin chào! Xin hỏi bạn có ở trong không? Mình mang nước cho bạn.",
+              "isZombie": false,
+              "reason": "Chào lịch sự bằng 你好 + 请问, đúng Quy tắc 1 — là người thật!"
+            },
+            {
+              "speaker": "Bóng đen ngoài hành lang",
+              "zh": "快开门！再见！快让我进去！",
+              "py": "Kuài kāimén! Zàijiàn! Kuài ràng wǒ jìnqù!",
+              "vi": "Mau mở cửa! Tạm biệt! Mau cho ta vào!",
+              "isZombie": true,
+              "reason": "Không chào hỏi, đòi vào gấp và nói 再见 lúc nửa đêm — vi phạm Quy tắc 1 & 2!"
+            }
+          ]
+        },
+        {
+          "night": 2,
+          "lessonNums": [
+            2
+          ],
+          "title": "Đêm 2 · Hành Lang Mất Điện",
+          "duskIntro": "19:00 — Điện hành lang chập chờn. Có tiếng bước chân kéo lê ngoài cửa. Trên bảng thông báo dán thêm mẩu giấy mới: \"Đêm nay kẻ giả dạng sẽ tự nhận là {{朋友|péngyou|bạn bè}} hoặc {{老师|lǎoshī|giáo viên}} của bạn. Hãy nghe kỹ chúng giới thiệu {{名字|míngzi|tên}} trước khi mở!\"",
+          "rules": [
+            "Quy tắc 1: Người thật sẽ xưng tên hoặc chức danh rõ ràng (学生 / 老师) và nói năng bình tĩnh.",
+            "Quy tắc 2: Kẻ nào nói \"Tôi không có tên\" (没有名字) hoặc phủ nhận mình là người/bạn thì 100% là ZOMBIE."
+          ],
+          "spots": [
+            {
+              "id": "shelf",
+              "label": "Kệ sách",
+              "icon": "📚",
+              "desc": "Tìm đèn pin giấu sau chồng sách HSK (từ vựng Bài 2).",
+              "rewardItem": "flashlight"
+            },
+            {
+              "id": "window",
+              "label": "Bệ cửa sổ",
+              "icon": "🪟",
+              "desc": "Nhặt lá bùa ai đó làm rơi ngoài song sắt.",
+              "rewardItem": "talisman"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Giọng lạ sau khe cửa",
+              "zh": "我是你的朋友，我没有名字，快开门。",
+              "py": "Wǒ shì nǐ de péngyou, wǒ méiyǒu míngzi, kuài kāimén.",
+              "vi": "Tôi là bạn của bạn, tôi không có tên, mau mở cửa.",
+              "isZombie": true,
+              "reason": "Nói 没有名字 (không có tên) — vi phạm Quy tắc 2!"
+            },
+            {
+              "speaker": "Thầy trực ký túc",
+              "zh": "您好，我是王老师，来检查房间安全。",
+              "py": "Nín hǎo, wǒ shì Wáng lǎoshī, lái jiǎnchá fángjiān ānquán.",
+              "vi": "Chào em, tôi là thầy Vương, đến kiểm tra an toàn phòng.",
+              "isZombie": false,
+              "reason": "Chào lịch sự và xưng rõ 王老师 — là người thật!"
+            }
+          ]
+        },
+        {
+          "night": 3,
+          "lessonNums": [
+            3
+          ],
+          "title": "Đêm 3 · Đồng Hồ Dừng Chạy",
+          "duskIntro": "20:00 — Kim đồng hồ treo tường dừng hẳn ở {{晚上|wǎnshang|buổi tối}}. Loa hành lang rè lên: \"Đừng trả lời kẻ hỏi {{几点|jǐ diǎn|mấy giờ}} lúc trăng máu. Kẻ giả dạng không biết {{今天|jīntiān|hôm nay}} là ngày nào đâu!\"",
+          "rules": [
+            "Quy tắc 1: Tuyệt đối KHÔNG mở cửa cho ai hỏi mấy giờ (几点) hoặc nói bây giờ là ban ngày/ngày mai (明天).",
+            "Quy tắc 2: Người thật sẽ nhắc đúng thời điểm hiện tại là buổi tối (晚上) hoặc hỏi đường về nhà/phòng (家)."
+          ],
+          "spots": [
+            {
+              "id": "bed",
+              "label": "Gầm giường",
+              "icon": "🛏️",
+              "desc": "Kiểm tra hộp dụng cụ dưới gầm giường (từ vựng Bài 3).",
+              "rewardItem": "lock"
+            },
+            {
+              "id": "thermos",
+              "label": "Bình giữ nhiệt",
+              "icon": "🫖",
+              "desc": "Pha ấm trà nóng chống cơn buồn ngủ.",
+              "rewardItem": "tea"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Tiếng gõ dồn dập",
+              "zh": "请问，现在几点了？明天见！",
+              "py": "Qǐngwèn, xiànzài jǐ diǎn le? Míngtiān jiàn!",
+              "vi": "Xin hỏi, bây giờ mấy giờ rồi? Hẹn ngày mai nhé!",
+              "isZombie": true,
+              "reason": "Hỏi 现在几点了 (mấy giờ rồi) — dính bẫy Quy tắc 1!"
+            },
+            {
+              "speaker": "Sinh viên phòng 405",
+              "zh": "你好，今天晚上外面太黑了，我回不了家，可以借一下灯吗？",
+              "py": "Nǐ hǎo, jīntiān wǎnshang wàimiàn tài hēi le, wǒ huí bu liǎo jiā, kěyǐ jiè yíxià dēng ma?",
+              "vi": "Chào bạn, tối nay ngoài trời tối quá mình không về nhà được, cho mượn đèn chút nhé?",
+              "isZombie": false,
+              "reason": "Nhắc đúng 今天晚上 (tối nay) và lễ phép — là người thật!"
+            },
+            {
+              "speaker": "Tiếng cào cửa",
+              "zh": "现在是明天了，开门吧！",
+              "py": "Xiànzài shì míngtiān le, kāimén ba!",
+              "vi": "Bây giờ là ngày mai rồi, mở cửa đi!",
+              "isZombie": true,
+              "reason": "Nói sai thời gian (现在是明天了) — vi phạm Quy tắc 1!"
+            }
+          ]
+        },
+        {
+          "night": 4,
+          "lessonNums": [
+            1,
+            2,
+            3
+          ],
+          "title": "Đêm 4 · Hỗn Loạn Hành Lang",
+          "duskIntro": "21:30 — Cả tầng 4 tắt ngóm điện. Trăng máu rọi thẳng vào hành lang. Đêm nay quái vật trộn lẫn mọi mánh khóe từ 3 đêm trước — bạn phải ôn lại cả {{今天|jīntiān|hôm nay}}, lời chào {{你好|nǐ hǎo|xin chào}} lẫn danh tính {{学生|xuésheng|học sinh}} để không mở nhầm cửa!",
+          "rules": [
+            "Quy tắc 1: Kẻ gõ cửa phải vừa lịch sự (你好 / 请 / 谢谢) vừa xưng danh tính thật (学生 / 老师 / 朋友).",
+            "Quy tắc 2: Bất kỳ ai hỏi giờ (几点), nói không có tên (没有名字) hoặc nói tạm biệt (再见) đều là ZOMBIE."
+          ],
+          "spots": [
+            {
+              "id": "bag",
+              "label": "Ba lô góc phòng",
+              "icon": "🎒",
+              "desc": "Ôn lại các từ dễ quên (trộn Bài 1–3) để lấy Đèn pin.",
+              "rewardItem": "flashlight"
+            },
+            {
+              "id": "altar",
+              "label": "Hộp gỗ trên tủ",
+              "icon": "📦",
+              "desc": "Giải khóa hộp gỗ để lấy Bùa chu sa chuẩn bị cho Đêm cuối.",
+              "rewardItem": "talisman"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Giọng thì thầm",
+              "zh": "对不起，我是学生，请问现在几点？",
+              "py": "Duìbuqǐ, wǒ shì xuésheng, qǐngwèn xiànzài jǐ diǎn?",
+              "vi": "Xin lỗi, tôi là học sinh, xin hỏi bây giờ mấy giờ?",
+              "isZombie": true,
+              "reason": "Dù xưng là 学生 nhưng lại hỏi 现在几点 — vi phạm Quy tắc 2!"
+            },
+            {
+              "speaker": "Lớp trưởng",
+              "zh": "你好，我是中国朋友小陈，今天晚上我带了热茶给你，谢谢你帮忙。",
+              "py": "Nǐ hǎo, wǒ shì Zhōngguó péngyou Xiǎo Chén, jīntiān wǎnshang wǒ dài le rèchá gěi nǐ, xièxie nǐ bāngmáng.",
+              "vi": "Chào bạn, mình là bạn Trung Quốc Tiểu Trần, tối nay mình mang trà nóng cho bạn, cảm ơn bạn đã giúp.",
+              "isZombie": false,
+              "reason": "Đủ chào hỏi, có tên rõ ràng, đúng buổi tối — người thật!"
+            },
+            {
+              "speaker": "Tiếng đập cửa mạnh",
+              "zh": "我是老师，我没有名字，再见！",
+              "py": "Wǒ shì lǎoshī, wǒ méiyǒu míngzi, zàijiàn!",
+              "vi": "Ta là giáo viên, ta không có tên, tạm biệt!",
+              "isZombie": true,
+              "reason": "Vừa 没有名字 vừa 再见 — chắc chắn là zombie!"
+            }
+          ]
+        },
+        {
+          "night": 5,
+          "lessonNums": [
+            1,
+            2,
+            3
+          ],
+          "title": "Đêm 5 · Đỉnh Điểm Trăng Máu (Boss)",
+          "duskIntro": "23:00 — Đêm cuối cùng! Trăng máu đỏ rực ngay ngoài khung cửa. Chốt cửa sắt đã nứt, chỉ còn cách giữ vững phòng qua đợt gõ cửa cuối rồi dùng Bùa Chu Sa viết tay chữ phong ấn lên cánh cửa để sống sót tới bình minh!",
+          "rules": [
+            "Quy tắc Đêm Cuối: Mọi tiếng gõ sau 23:59 mà thúc giục mở cửa hoặc sai logic thời gian/tên đều là Boss giả dạng.",
+            "Quy tắc Phong Ấn: Khi Boss phá cửa, phải viết đúng nét chữ 门 (Cửa) bằng bút chu sa để đóng phong ấn!"
+          ],
+          "spots": [
+            {
+              "id": "prep1",
+              "label": "Gia cố chốt cửa",
+              "icon": "🔧",
+              "desc": "Tổng ôn nhanh 3 bài để gia cố khóa cửa.",
+              "rewardItem": "lock"
+            },
+            {
+              "id": "prep2",
+              "label": "Mài mực chu sa",
+              "icon": "🖌️",
+              "desc": "Chuẩn bị bùa chu sa cho pha phong ấn Boss.",
+              "rewardItem": "talisman"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Boss Trăng Máu (giả giọng bạn)",
+              "zh": "朋友，现在几点了？我没有名字，快开门！",
+              "py": "Péngyou, xiànzài jǐ diǎn le? Wǒ méiyǒu míngzi, kuài kāimén!",
+              "vi": "Bạn ơi, bây giờ mấy giờ rồi? Tôi không có tên, mau mở cửa!",
+              "isZombie": true,
+              "reason": "Boss giả dạng phạm liền lúc cả 2 quy tắc — chặn cửa ngay!"
+            },
+            {
+              "speaker": "Đội cứu hộ trường",
+              "zh": "你好，我们是学校的老师，今天晚上来接学生回家。",
+              "py": "Nǐ hǎo, wǒmen shì xuéxiào de lǎoshī, jīntiān wǎnshang lái jiē xuésheng huíjiā.",
+              "vi": "Chào em, chúng tôi là giáo viên của trường, tối nay đến đón sinh viên về nhà.",
+              "isZombie": false,
+              "reason": "Đúng quy tắc, lịch sự, rõ danh tính — tiếp tế thành công trước pha Boss!"
+            }
+          ],
+          "bossSeal": {
+            "char": "门",
+            "pinyin": "mén",
+            "vi": "Cửa (Phong ấn cửa Phòng 404)",
+            "prompt": "Boss Trăng Máu đang tông cửa! Hãy viết đúng chữ 门 (mén · Cửa) để dán bùa chu sa phong ấn!"
+          }
+        }
+      ]
+    }
+  ]
+}
