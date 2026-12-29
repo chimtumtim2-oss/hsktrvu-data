@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORY_URL = './rpg/story.json?v=8';
+  const STORY_URL = './rpg/story.json?v=9';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
   const CW = 640;
   const CH = 360;
@@ -1303,6 +1303,26 @@
     }
   }
 
+  function getNpcDialogue(npc, forceBlood = null) {
+    if (!npc) return { zh: '', py: '', vi: '' };
+    if (forceBlood === null && state.tranceEvent && state.tranceEvent.npcId === npc.id && state.tranceEvent.line) {
+      return state.tranceEvent.line;
+    }
+    const isBloodMoon = forceBlood !== null ? Boolean(forceBlood) : Boolean(state.bloodTriggered || state.timeSec >= MIDNIGHT_SEC);
+    const nightKey = String((state.nightIdx || 0) + 1);
+    const phaseKey = isBloodMoon ? 'after' : 'before';
+    const map = state.story && state.story.npcDialogues;
+    const nightMap = map && (map[nightKey] || map['1']);
+    const phaseMap = nightMap && nightMap[phaseKey];
+    const picked = phaseMap && phaseMap[npc.id];
+    if (picked && picked.zh) return picked;
+    return {
+      zh: (npc.def && npc.def.zh) || '',
+      py: (npc.def && npc.def.py) || '',
+      vi: (npc.def && npc.def.vi) || '',
+    };
+  }
+
   function npcSay(npcId, msg, durMs = 4500) {
     const npc = state.npcs.find((n) => n.id === npcId);
     if (npc && !npc.exhausted) { npc.bubble = msg; npc.bubbleUntil = performance.now() + durMs; }
@@ -1623,9 +1643,10 @@
     state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
     renderShell();
     triggerRoomApertureReveal();
-    npcSay('xiaoming', nightNum >= 3 ? '窗玻璃裂得更厉害了…小心红眼催眠！(Cẩn thận Trăng Máu thôi miên!)' : 'Trăng ngoài cửa sổ lạ lắm... nhớ đọc Quy Tắc [R]!', 4800);
-    npcSay('ajie', nightNum === 2 ? '中间桌上的收音机能用了！(Đài Radio trên bàn giữa dùng được rồi!)' : 'Tủ lạnh bên trái có đồ ăn, đói thì nấu mì ly 方便面!', 4800);
-    if (nightNum >= 3) npcSay('linhao', nightNum >= 4 ? '门上装了铁链，左边角落有手摇发电机！(Có xích cửa & máy sạc quay tay!)' : '门边挂了铜钱符，有人发呆就快用！(Bùa đồng tiền cạnh cửa cứu Mê Mẩn!)', 5200);
+    state.npcs.forEach((npc) => {
+      const d = getNpcDialogue(npc, false);
+      if (d && d.zh) npcSay(npc.id, `${d.zh} (${d.vi})`, 5200);
+    });
     const introMsg = nightNum === 2
       ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
       : nightNum === 3
@@ -1634,7 +1655,7 @@
           ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
           : nightNum === 5
             ? `🖋 Đêm Cuối mở khóa: Nghiên Mực Chu Sa (bàn giữa) — tích đủ 3/3 bùa trấn trạch để phong ấn 门!`
-            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Không khí đến 05:00!`;
+            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Tỉnh táo đến 05:00!`;
     showToast(introMsg, '', 5200);
   }
 
@@ -3315,6 +3336,10 @@
       cam.targetX = 0;
       cam.targetY = 0;
       startEventBreather();
+      state.npcs.forEach((npc) => {
+        const d = getNpcDialogue(npc, true);
+        if (d && d.zh) npcSay(npc.id, `${d.zh} (${d.vi})`, 5600);
+      });
       showToast('🩸 00:00 — KHAI NHÃN TRĂNG MÁU! Cảnh giác Con Mắt quét phòng & tiếng gõ cửa!', 'err', 4800);
       updateHudDom();
     }
@@ -4057,7 +4082,8 @@
               const victim = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null;
               if (victim) {
                 const lines = (state.story && state.story.tranceLines) || [
-                  { zh: '外面的朋友在叫我…他是女老师…我要去开门！', py: 'Wàimiàn de péngyou zài jiào wǒ… tā shì nǚ lǎoshī… wǒ yào qù kāimén!', vi: 'Người bạn ngoài kia đang gọi mình… anh ấy là cô giáo nữ… mình phải mở cửa!' },
+                  { zh: '门外的人在叫我的名字……我要去把门打开……', py: 'Ménwài de rén zài jiào wǒ de míngzi… wǒ yào qù bǎ mén dǎkāi…', vi: 'Người ngoài cửa đang gọi tên tớ… tớ phải ra mở cửa…' },
+                  { zh: '月亮好红，好温柔……把窗帘拉开看看吧……', py: 'Yuèliang hǎo hóng, hǎo wēnróu… bǎ chuānglián lākāi kànkan ba…', vi: 'Trăng đỏ quá, dịu dàng quá… kéo rèm ra ngắm đi…' },
                 ];
                 const line = lines[Math.floor(Math.random() * lines.length)];
                 state.tranceEvent = { npcId: victim.id, timer: 20, maxTime: 20, line };
@@ -5215,14 +5241,14 @@
   // ============================================================
   function handleRootMouseMove(e) {
     if (state.phase !== 'title' || !rootEl) return;
-    const scroller = rootEl.querySelector('.rpg-roadmap-scroll');
-    if (!scroller) return;
-    const r = scroller.getBoundingClientRect();
+    const frame = rootEl.querySelector('.rpg-roadmap-frame');
+    if (!frame) return;
+    const r = frame.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return;
     const nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
     const ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
-    scroller.style.setProperty('--mist-x', `${(-nx * 10).toFixed(1)}px`);
-    scroller.style.setProperty('--mist-y', `${(-ny * 10).toFixed(1)}px`);
+    frame.style.setProperty('--mist-x', `${(-nx * 8).toFixed(1)}px`);
+    frame.style.setProperty('--mist-y', `${(-ny * 8).toFixed(1)}px`);
   }
 
   function ensureRoot() {
@@ -5666,9 +5692,11 @@
 
     return `
       <div class="rpg-tier-tabs">${tabsHtml}</div>
-      <div class="rpg-roadmap-scroll">
+      <div class="rpg-roadmap-frame">
         <div class="rpg-roadmap-mist" aria-hidden="true"></div>
-        ${chaptersHtml}
+        <div class="rpg-roadmap-scroll">
+          ${chaptersHtml}
+        </div>
       </div>
       ${previewHtml}`;
   }
@@ -5704,8 +5732,11 @@
     clearNpcTypewriter();
     state.npcCtx.typedDone = true;
     const node = document.getElementById('rpg-npc-vi-line');
-    if (node && state.npcCtx.npc && state.npcCtx.npc.def) {
-      node.textContent = state.npcCtx.npc.def.vi || '';
+    if (node) {
+      const fullVi = (state.npcCtx.line && state.npcCtx.line.vi)
+        || (state.npcCtx.npc && state.npcCtx.npc.def && state.npcCtx.npc.def.vi)
+        || '';
+      node.textContent = fullVi;
     }
     const h = document.getElementById('rpg-npc-type-hint');
     if (h) h.style.display = 'none';
@@ -5744,7 +5775,7 @@
         <div class="rpg-title-panel">
           <div class="rpg-title-head">
             <div>
-              <div class="rpg-title-kicker">SINH TỒN KÝ TÚC XÁ 2D PIXEL ART · LỘ TRÌNH HSK</div>
+              <div class="rpg-title-kicker">SINH TỒN KÝ TÚC XÁ · LỘ TRÌNH HSK</div>
               <h1 class="rpg-title-calli">${esc(state.story.titleZh)}</h1>
               <div class="rpg-title-vi">${esc(state.story.titleVi)}</div>
             </div>
@@ -6163,7 +6194,7 @@
         <div class="rpg-modal-card">
           ${fbHtml}
           <div class="rpg-quiz-prompt">${esc(title)}</div>
-          <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -13% Pin)</span></div>
+          <div class="rpg-quiz-target">Chọn chữ Hán có nghĩa: <strong>"${esc(q.target.vi)}"</strong> <span class="rpg-quiz-pen">(Sai: -${state.nightIdx >= 2 ? 18 : 15}% Pin)</span></div>
           <div class="rpg-quiz-options">${opts}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
         </div>`;
@@ -6174,7 +6205,9 @@
     // ---- NPC DIALOG WITH PORTRAIT TREMBLE & 32 CHARS/SEC TYPEWRITER (ZERO TTS!) ----
     if (state.overlay === 'npc' && state.npcCtx) {
       const { npc, mode, q, feedback, typedDone } = state.npcCtx;
-      const isDangerNow = npc.exhausted || Boolean(state.activeEvent && state.activeEvent.type === 'slam') || Boolean(state.tranceEvent);
+      const dlg = getNpcDialogue(npc);
+      state.npcCtx.line = dlg;
+      const isDangerNow = npc.exhausted || Boolean(state.activeEvent && state.activeEvent.type === 'slam') || Boolean(state.tranceEvent) || Boolean(state.bloodTriggered || state.timeSec >= MIDNIGHT_SEC);
       const fbHtml = feedback ? `<div class="rpg-feedback ${feedback.type || ''}">${esc(feedback.text)}</div>` : '';
       const hasAnyFood = (state.fridgeStock.baozi > 0 || state.fridgeStock.water > 0 || state.fridgeStock.noodle > 0 || state.fridgeStock.tea > 0);
       const orderActive = npc.order !== 'none';
@@ -6216,9 +6249,9 @@
               <div class="rpg-knock-speaker">
                 <span><strong>${esc(npc.name)}</strong> (${esc(npc.zhName)}) · Đói: <strong>${Math.round(npc.hunger)}%</strong>${npc.exhausted ? ' (⚠ Kiệt sức!)' : ''}</span>
               </div>
-              <div class="rpg-knock-zh">${esc(npc.def.zh)}</div>
-              <div class="rpg-knock-py tok-py">${esc(npc.def.py)}</div>
-              <div id="rpg-npc-vi-line" class="rpg-knock-vi">${typedDone ? esc(npc.def.vi) : ''}</div>
+              <div class="rpg-knock-zh">${esc(dlg.zh)}</div>
+              <div class="rpg-knock-py tok-py">${esc(dlg.py)}</div>
+              <div id="rpg-npc-vi-line" class="rpg-knock-vi">${typedDone ? esc(dlg.vi) : ''}</div>
               ${!typedDone ? '<div id="rpg-npc-type-hint" class="rpg-type-hint">Click / Space để hiện hết câu</div>' : ''}
             </div>
           </div>
@@ -6227,7 +6260,7 @@
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button></div>
         </div>`;
       if (!sameOverlayOpen) triggerOverlayEnter(layer);
-      startNpcTypewriter(npc.def.vi || '');
+      startNpcTypewriter(dlg.vi || '');
       return;
     }
 

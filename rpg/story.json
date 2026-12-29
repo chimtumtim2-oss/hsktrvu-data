@@ -914,10 +914,10 @@
           "id": "xiaoming",
           "name": "Tiểu Minh",
           "zhName": "小明",
-          "role": "Canh cửa sổ & Cảnh báo Trăng Máu",
-          "zh": "你好！外面月亮好红，我帮你看着窗户吧！",
-          "py": "Nǐ hǎo! Wàimiàn yuèliang hǎo hóng, wǒ bāng nǐ kànzhe chuānghu ba!",
-          "vi": "Chào bạn! Trăng ngoài kia đỏ quá, để mình canh cửa sổ giúp bạn nhé!",
+          "role": "Canh cửa sổ & Quan sát hành lang",
+          "zh": "你好……门上那张红字纸你看了吗？写得让人心里发毛。",
+          "py": "Nǐ hǎo… mén shàng nà zhāng hóngzì zhǐ nǐ kàn le ma? Xiě de ràng rén xīnlǐ fāmáo.",
+          "vi": "Chào cậu… Tờ giấy chữ đỏ trên cửa cậu đọc chưa? Đọc mà lạnh cả sống lưng.",
           "hint": "Khi Con Mắt Trăng Máu chuẩn bị quét phòng, nhớ TẮT đèn trần + TẮT đèn pin [F] + kéo rèm ngay!",
           "orderLabel": "🪟 Ra lệnh canh & kéo rèm cửa sổ"
         },
@@ -926,9 +926,9 @@
           "name": "A Kiệt",
           "zhName": "阿杰",
           "role": "Tháo vát · Phụ giữ cửa & Nhắc đồ ăn",
-          "zh": "没关系！饿了就去冰箱拿吃的，有怪物撞门我来帮你挡！",
-          "py": "Méi guānxi! È le jiù qù bīngxiāng ná chī de, yǒu guàiwu zhuàngmén wǒ lái bāng nǐ dǎng!",
-          "vi": "Không sao đâu! Đói thì ra tủ lạnh lấy đồ ăn, có quái đập cửa mình sẽ ra giữ giúp bạn!",
+          "zh": "别大意，趁现在赶紧检查冰箱和门锁，我有种不好的预感。",
+          "py": "Bié dàyì, chèn xiànzài gǎnjǐn jiǎnchá bīngxiāng hé ménsuǒ, wǒ yǒu zhǒng bù hǎo de yùgǎn.",
+          "vi": "Đừng chủ quan, tranh thủ kiểm tra tủ lạnh với chốt cửa đi, tôi có linh cảm chẳng lành.",
           "hint": "Đừng khóa kín cửa quá 150s kẻo ngột ngạt! Canh lúc hành lang im ắng nhớ hé cửa thông gió 6 giây.",
           "orderLabel": "🛡 Ra lệnh ra giữ cửa (-35% sát thương)"
         },
@@ -937,28 +937,195 @@
           "name": "Lâm Hạo",
           "zhName": "林浩",
           "role": "Phòng 403 chạy nạn · Sửa cửa & cầu dao (+20% HP)",
-          "zh": "你好！我叫林浩，谢谢你们收留我！门和电闸交给我修吧！",
-          "py": "Nǐ hǎo! Wǒ jiào Lín Hào, xièxie nǐmen shōuliú wǒ! Mén hé diànzhá jiāo gěi wǒ xiū ba!",
-          "vi": "Chào bạn! Mình tên Lâm Hạo, cảm ơn các bạn đã cho trú nhờ! Cửa và cầu dao để mình sửa cho!",
+          "zh": "谢谢你们开门。我叫林浩，403的……走廊里太不对劲了。",
+          "py": "Xièxie nǐmen kāimén. Wǒ jiào Lín Hào, 403 de… zǒuláng lǐ tài bú duìjìn le.",
+          "vi": "Cảm ơn mấy cậu đã mở cửa. Mình là Lâm Hạo, phòng 403… Hành lang ngoài kia kỳ quái lắm.",
           "hint": "Đài Radio trên bàn giữa có thể dự báo lượt gõ cửa tiếp theo là người thật hay quái vật!",
           "orderLabel": "🔧 Ra lệnh canh sửa cửa & cầu dao (+20% HP)"
         }
       ],
+      "npcDialogues": {
+        "1": {
+          "before": {
+            "xiaoming": {
+              "zh": "你好……门上那张红字纸你看了吗？写得让人心里发毛。",
+              "py": "Nǐ hǎo… mén shàng nà zhāng hóngzì zhǐ nǐ kàn le ma? Xiě de ràng rén xīnlǐ fāmáo.",
+              "vi": "Chào cậu… Tờ giấy chữ đỏ trên cửa cậu đọc chưa? Đọc mà lạnh cả sống lưng."
+            },
+            "ajie": {
+              "zh": "别大意，趁现在赶紧检查冰箱和门锁，我有种不好的预感。",
+              "py": "Bié dàyì, chèn xiànzài gǎnjǐn jiǎnchá bīngxiāng hé ménsuǒ, wǒ yǒu zhǒng bù hǎo de yùgǎn.",
+              "vi": "Đừng chủ quan, tranh thủ kiểm tra tủ lạnh với chốt cửa đi, tôi có linh cảm chẳng lành."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "对不起，我手在抖……外面的月亮变红了！快拉窗帘！",
+              "py": "Duìbuqǐ, wǒ shǒu zài dǒu… wàimiàn de yuèliang biàn hóng le! Kuài lā chuānglián!",
+              "vi": "Xin lỗi, tay tớ run quá… Trăng ngoài kia hóa đỏ rồi! Kéo rèm mau!"
+            },
+            "ajie": {
+              "zh": "别出声！先看猫眼，走廊外面肯定有东西！",
+              "py": "Bié chūshēng! Xiān kàn māoyǎn, zǒuláng wàimiàn kěndìng yǒu dōngxi!",
+              "vi": "Im lặng! Soi mắt thần trước đi, ngoài hành lang chắc chắn có thứ gì đó!"
+            }
+          }
+        },
+        "2": {
+          "before": {
+            "xiaoming": {
+              "zh": "桌上的收音机自己响了……微信里403的人也在求救。",
+              "py": "Zhuō shàng de shōuyīnjī zìjǐ xiǎng le… Wēixìn lǐ 403 de rén yě zài qiújiù.",
+              "vi": "Đài radio trên bàn tự dưng rè tiếng… Trên WeChat người phòng 403 cũng đang cầu cứu."
+            },
+            "ajie": {
+              "zh": "叫林浩的同学？先核对清楚再开，谁知道外面是不是人。",
+              "py": "Jiào Lín Hào de tóngxué? Xiān héduì qīngchu zài kāi, shéi zhīdào wàimiàn shì bú shì rén.",
+              "vi": "Cậu bạn tên Lâm Hạo á? Kiểm tra kỹ rồi hãy mở, ai biết ngoài đó có phải người thật không."
+            },
+            "linhao": {
+              "zh": "谢谢你们开门。我叫林浩，403的……走廊里太不对劲了。",
+              "py": "Xièxie nǐmen kāimén. Wǒ jiào Lín Hào, 403 de… zǒuláng lǐ tài bú duìjìn le.",
+              "vi": "Cảm ơn mấy cậu đã mở cửa. Mình là Lâm Hạo, phòng 403… Hành lang ngoài kia kỳ quái lắm."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "收音机有杂音信号！快查清楚下一个敲门的是谁！",
+              "py": "Shōuyīnjī yǒu záyīn xìnhào! Kuài chá qīngchu xià yí gè qiāomén de shì shéi!",
+              "vi": "Radio có sóng nhiễu! Kiểm tra mau xem kẻ sắp gõ cửa là ai!"
+            },
+            "ajie": {
+              "zh": "没时间发呆了，三个人消耗太快，快去烧水补体力！",
+              "py": "Méi shíjiān fādāi le, sān gè rén xiāohào tài kuài, kuài qù shāoshuǐ bǔ tǐlì!",
+              "vi": "Không có thời gian ngẩn ra đâu, ba người ăn hao nhanh lắm, đi đun nước giữ sức mau!"
+            },
+            "linhao": {
+              "zh": "门锁撑不了太久，一有裂痕马上叫我加固！",
+              "py": "Ménsuǒ chēng bù liǎo tài jiǔ, yì yǒu lièhén mǎshàng jiào wǒ jiāgù!",
+              "vi": "Chốt cửa không trụ được lâu đâu, vừa có vết nứt gọi mình gia cố ngay!"
+            }
+          }
+        },
+        "3": {
+          "before": {
+            "xiaoming": {
+              "zh": "房间冷得不正常……门边那串铜钱符一直在晃。",
+              "py": "Fángjiān lěng de bú zhèngcháng… mén biān nà chuàn tóngqiánfú yìzhí zài huàng.",
+              "vi": "Phòng lạnh bất thường quá… Chuỗi bùa đồng tiền cạnh cửa cứ đung đưa mãi."
+            },
+            "ajie": {
+              "zh": "门缝底下渗黑水了。今晚谁说话不对劲，立刻盯紧他。",
+              "py": "Ménfèng dǐxia shèn hēishuǐ le. Jīnwǎn shéi shuōhuà bú duìjìn, lìkè dīngjǐn tā.",
+              "vi": "Khe cửa rỉ nước đen rồi. Tối nay ai nói năng lệch nhịp thì để mắt ngay."
+            },
+            "linhao": {
+              "zh": "别背对着门口，我总觉得房间里多了一道视线。",
+              "py": "Bié bèiduì zhe ménkǒu, wǒ zǒng juéde fángjiān lǐ duō le yí dào shìxiàn.",
+              "vi": "Đừng quay lưng về phía cửa, mình cứ có cảm giác trong phòng có thêm một ánh mắt."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "刚才有人一直盯着墙低声笑……他真的是我们的朋友吗？",
+              "py": "Gāngcái yǒu rén yìzhí dīngzhe qiáng dīshēng xiào… tā zhēn de shì wǒmen de péngyou ma?",
+              "vi": "Vừa nãy có ai cứ nhìn chằm chằm vào tường cười khẽ… Cậu ấy còn là bạn mình không?"
+            },
+            "ajie": {
+              "zh": "别靠近发呆的人！拿铜钱符叫醒他，绝不能让他碰门锁！",
+              "py": "Bié kàojìn fādāi de rén! Ná tóngqiánfú jiàoxǐng tā, jué bù néng ràng tā pèng ménsuǒ!",
+              "vi": "Đừng chủ quan với người đang đờ đẫn! Dùng Bùa Đồng đánh thức ngay, tuyệt đối không để nó chạm chốt cửa!"
+            },
+            "linhao": {
+              "zh": "它们在学熟人的声音敲门……听错一个字我们就完了！",
+              "py": "Tāmen zài xué shúrén de shēngyīn qiāomén… tīngcuò yí gè zì wǒmen jiù wán le!",
+              "vi": "Tụi nó đang nhái giọng người quen gõ cửa… Nghe nhầm một chữ là cả phòng xong đời!"
+            }
+          }
+        },
+        "4": {
+          "before": {
+            "xiaoming": {
+              "zh": "顶灯一直滋滋响……要是突然停电怎么办？",
+              "py": "Dǐngdēng yìzhí zīzī xiǎng… yàoshi tūrán tíngdiàn zěnme bàn?",
+              "vi": "Đèn trần cứ kêu rè rè mãi… Nhỡ cúp điện đột ngột thì sao?"
+            },
+            "ajie": {
+              "zh": "安全链挂紧了，但顶多只能挡一次。别指望它能救命。",
+              "py": "Ānquánliàn guàjǐn le, dàn dǐngduō zhǐ néng dǎng yí cì. Bié zhǐwàng tā néng jiùmìng.",
+              "vi": "Xích an toàn móc chặt rồi, nhưng cùng lắm chỉ đỡ được một lần. Đừng ỷ lại vào nó."
+            },
+            "linhao": {
+              "zh": "手摇发电机就在角落，趁还能看见先记好位置。",
+              "py": "Shǒuyáo fādiànjī jiù zài jiǎoluò, chèn hái néng kànjiàn xiān jìhǎo wèizhi.",
+              "vi": "Máy phát quay tay để ở góc kia, tranh thủ còn sáng nhớ kỹ vị trí đi."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "别乱开手电筒……电量快撑不到天亮了！",
+              "py": "Bié luàn kāi shǒudiàntǒng… diànliàng kuài chēng bú dào tiānliàng le!",
+              "vi": "Đừng bật đèn pin bừa bãi… Pin không trụ nổi tới sáng đâu!"
+            },
+            "ajie": {
+              "zh": "黑暗里有东西在靠近！省着点电，关键时刻再照！",
+              "py": "Hēi'àn lǐ yǒu dōngxi zài kàojìn! Shěngzhe diǎn diàn, guānjiàn shíkè zài zhào!",
+              "vi": "Trong bóng tối có thứ đang tiến lại! Tiết kiệm pin, đúng lúc hãy rọi!"
+            },
+            "linhao": {
+              "zh": "摇发电机会引来门外的东西，等脚步声停了再充！",
+              "py": "Yáo fādiànjī huì yǐnlái ménwài de dōngxi, děng jiǎobùshēng tíng le zài chōng!",
+              "vi": "Quay máy phát sẽ dụ thứ ngoài cửa tới đấy, đợi tiếng bước chân ngừng hẳn hãy sạc!"
+            }
+          }
+        },
+        "5": {
+          "before": {
+            "xiaoming": {
+              "zh": "最后一夜了……桌上的朱砂砚台像血一样在亮。",
+              "py": "Zuìhòu yí yè le… zhuō shàng de zhūshā yàntái xiàng xuè yíyàng zài liàng.",
+              "vi": "Đêm cuối cùng rồi… Nghiên mực chu sa trên bàn đang rực đỏ như máu."
+            },
+            "ajie": {
+              "zh": "熬过今晚或者留在这里。把所有物资都备齐，别留退路。",
+              "py": "Áoguò jīnwǎn huòzhě liú zài zhèlǐ. Bǎ suǒyǒu wùzī dōu bèiqí, bié liú tuìlù.",
+              "vi": "Qua được đêm nay hoặc ở lại đây mãi mãi. Chuẩn bị hết đồ đi, không còn đường lui nữa."
+            },
+            "linhao": {
+              "zh": "集齐三道符印入砚台，今晚我们必须彻底封死404。",
+              "py": "Jíqí sān dào fúyìn rù yàntái, jīnwǎn wǒmen bìxū chèdǐ fēngsǐ 404.",
+              "vi": "Gom đủ ba mảnh bùa nạp vào nghiên mực, đêm nay ta phải phong kín 404 vĩnh viễn."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "窗外那只眼睛死死盯着这里……我帮你拉住窗帘，快写！",
+              "py": "Chuāngwài nà zhī yǎnjing sǐsǐ dīngzhe zhèlǐ… wǒ bāng nǐ lāzhù chuānglián, kuài xiě!",
+              "vi": "Con mắt ngoài cửa sổ đang dán chặt vào đây… Tớ giữ rèm cho, cậu viết mau lên!"
+            },
+            "ajie": {
+              "zh": "门快裂开了！别管声音，专心记住每一笔，写错就完了！",
+              "py": "Mén kuài lièkāi le! Bié guǎn shēngyīn, zhuānxīn jìzhù měi yì bǐ, xiěcuò jiù wán le!",
+              "vi": "Cửa sắp toác rồi! Kệ tiếng đập đi, nhớ kỹ từng nét, viết sai là chấm hết!"
+            },
+            "linhao": {
+              "zh": "最后一个封印——撑住，把它彻底关在门外！",
+              "py": "Zuìhòu yí gè fēngyìn — chēngzhù, bǎ tā chèdǐ guān zài ménwài!",
+              "vi": "Ấn phong ấn cuối cùng — trụ vững, nhốt nó vĩnh viễn ngoài cánh cửa!"
+            }
+          }
+        }
+      },
       "tranceLines": [
         {
-          "zh": "外面的朋友在叫我…他是女老师…我要去开门！",
-          "py": "Wàimiàn de péngyou zài jiào wǒ… tā shì nǚ lǎoshī… wǒ yào qù kāimén!",
-          "vi": "Người bạn ngoài kia đang gọi mình… anh ấy là cô giáo nữ… mình phải ra mở cửa!"
+          "zh": "门外的人在叫我的名字……我要去把门打开……",
+          "py": "Ménwài de rén zài jiào wǒ de míngzi… wǒ yào qù bǎ mén dǎkāi…",
+          "vi": "Người ngoài cửa đang gọi tên tớ… tớ phải ra mở cửa…"
         },
         {
-          "zh": "我不认识你们…她们都是男同学…把门打开吧！",
-          "py": "Wǒ bú rènshi nǐmen… tāmen dōu shì nán tóngxué… bǎ mén dǎkāi ba!",
-          "vi": "Mình không quen các bạn… các cô ấy đều là bạn nam… mở cửa ra đi!"
-        },
-        {
-          "zh": "月亮好漂亮…那个人是谁？快点开门请他进来！",
-          "py": "Yuèliang hǎo piàoliang… nàge rén shì shéi? Kuàidiǎn kāimén qǐng tā jìnlái!",
-          "vi": "Mặt trăng đẹp quá… người kia là ai vậy? Mau mở cửa mời hắn vào!"
+          "zh": "月亮好红，好温柔……把窗帘拉开看看吧……",
+          "py": "Yuèliang hǎo hóng, hǎo wēnróu… bǎ chuānglián lākāi kànkan ba…",
+          "vi": "Trăng đỏ quá, dịu dàng quá… kéo rèm ra ngắm đi…"
         }
       ]
     }

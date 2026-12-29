@@ -22503,24 +22503,9 @@
     #moyun-rpg-portal-fx .bm-fx-eclipse {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at var(--px) var(--py), #2a070f 0%, #120307 42%, #050206 100%);
+      background: radial-gradient(circle at var(--px) var(--py), #21070d 0%, #100307 46%, #050206 100%);
       clip-path: circle(0px at var(--px) var(--py));
       will-change: clip-path, opacity;
-    }
-    #moyun-rpg-portal-fx .bm-fx-ring {
-      position: absolute;
-      left: var(--px);
-      top: var(--py);
-      width: 48px;
-      height: 48px;
-      margin-left: -24px;
-      margin-top: -24px;
-      border-radius: 50%;
-      border: 2px solid rgba(248, 113, 113, 0.92);
-      box-shadow: 0 0 26px rgba(220, 38, 38, 0.85), inset 0 0 16px rgba(251, 191, 36, 0.35);
-      transform: scale(0.2);
-      opacity: 0;
-      will-change: transform, opacity;
     }
     #moyun-rpg-portal-fx .bm-fx-calli {
       position: absolute;
@@ -22531,7 +22516,7 @@
       justify-content: center;
       gap: 8px;
       opacity: 0;
-      transform: scale(0.92);
+      transform: scale(0.94);
       transition: opacity 280ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
     }
@@ -22559,11 +22544,8 @@
       clip-path: circle(155vmax at var(--px) var(--py));
       transition: clip-path 520ms cubic-bezier(0.76, 0, 0.24, 1);
     }
-    #moyun-rpg-portal-fx.mode-enter .bm-fx-ring {
-      animation: bmPortalRingExpand 520ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
-    }
     #moyun-rpg-portal-fx.mode-enter .bm-fx-calli {
-      opacity: 0.92;
+      opacity: 0.94;
       transform: scale(1);
     }
     #moyun-rpg-portal-fx.mode-enter.fade-out {
@@ -22584,12 +22566,6 @@
     #moyun-rpg-portal-fx.mode-exit-shrink .bm-fx-eclipse {
       clip-path: circle(0px at var(--px) var(--py));
       transition: clip-path 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes bmPortalRingExpand {
-      0% { transform: scale(0.4); opacity: 0.95; }
-      70% { opacity: 0.72; }
-      100% { transform: scale(64); opacity: 0; }
     }
   </style>
 </head>
@@ -62275,7 +62251,7 @@ function handleWordCompleted(item, opts = {}) {
       </span>
       <span class="bm-portal-vi">Trăng Máu · 404</span>
       <span class="bm-portal-meta">
-        <span class="bm-portal-tag-open">PC · 2D Horror</span>
+        <span class="bm-portal-tag-open">PC · Sinh tồn</span>
         <span class="bm-portal-pro-hint">Mở từ gói Pro</span>
       </span>
     </span>
@@ -62284,7 +62260,6 @@ function handleWordCompleted(item, opts = {}) {
   <!-- BLOOD MOON ECLIPSE PORTAL TRANSITION OVERLAY -->
   <div id="moyun-rpg-portal-fx" aria-hidden="true">
     <div class="bm-fx-eclipse"></div>
-    <div class="bm-fx-ring"></div>
     <div class="bm-fx-calli">
       <div class="bm-fx-calli-zh">血月降临</div>
       <div class="bm-fx-calli-vi">Ký Túc Xá Trăng Máu · 404</div>
@@ -62295,7 +62270,7 @@ function handleWordCompleted(item, opts = {}) {
     (() => {
       'use strict';
 
-      const RPG_ASSET_VER = '2';
+      const RPG_ASSET_VER = '3';
       const portalBtn = document.getElementById('moyun-bloodmoon-portal');
       const fxEl = document.getElementById('moyun-rpg-portal-fx');
       if (!portalBtn || !fxEl) return;

@@ -794,33 +794,61 @@ body.moyun-rpg-open::-webkit-scrollbar {
 .rpg-tier-tab-lbl { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; }
 .rpg-tier-tab-sub { font-size: 0.67rem; opacity: 0.84; }
 
-/* Scrollable S-Curve Roadmap Viewport + Parallax Mist */
-.rpg-roadmap-scroll {
+/* Seamless Dark Roadmap Frame + Soft Top/Bottom Edge Fades (Zero Scroll Seam) */
+.rpg-roadmap-frame {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-  padding: 10px 6px 22px;
+  display: flex;
+  flex-direction: column;
   border-radius: 10px;
-  background: rgba(6, 5, 11, 0.76);
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b0710 0%, #07050b 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  scroll-behavior: smooth;
 }
-.rpg-roadmap-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.rpg-roadmap-frame::before,
+.rpg-roadmap-frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 3;
+}
+.rpg-roadmap-frame::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(8, 5, 12, 0.94) 0%, rgba(8, 5, 12, 0) 100%);
+}
+.rpg-roadmap-frame::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(7, 5, 11, 0.94) 0%, rgba(7, 5, 11, 0) 100%);
+}
 .rpg-roadmap-mist {
   position: absolute;
-  inset: -14px;
+  inset: -16px;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse at 25% 18%, rgba(127, 29, 29, 0.28) 0%, transparent 55%),
-    radial-gradient(ellipse at 78% 68%, rgba(245, 158, 11, 0.14) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 92%, rgba(88, 28, 135, 0.16) 0%, transparent 54%);
+    radial-gradient(ellipse at 28% 24%, rgba(127, 29, 29, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse at 72% 76%, rgba(88, 28, 135, 0.12) 0%, transparent 64%);
   transform: translate3d(var(--mist-x, 0px), var(--mist-y, 0px), 0);
   transition: transform 240ms var(--ease-out-expo);
 }
+.rpg-roadmap-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 14px 6px 26px;
+  background: transparent;
+  scroll-behavior: smooth;
+}
+.rpg-roadmap-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .rpg-chapter-block {
   position: relative;
