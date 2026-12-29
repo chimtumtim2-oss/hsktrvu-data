@@ -545,8 +545,8 @@
       50% { transform: rotate(-1.5deg); }
     }
 
-    /* Gentle natural breeze sway STRICTLY on PC fine-pointer (>=1024px) — disabled on Mobile for locked 60fps */
-    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    /* Gentle natural breeze sway on Desktop/Laptop (>=768px, including touch laptops like Surface) */
+    @media (min-width: 768px) {
       .art-plum-branch {
         animation: plumSway 11.5s ease-in-out infinite;
       }
@@ -4365,7 +4365,7 @@
       100% { transform: translate3d(4%, 0, 0); }
     }
 
-    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    @media (min-width: 768px) {
       .bg-cloud-layer {
         display: block;
       }
@@ -4400,9 +4400,9 @@
     }
 
     /* ============================================================
-       DESKTOP SCALE-UP (>= 1024px) & 2-COL COORDINATED HOVER FOCUS
+       DESKTOP SCALE-UP (>= 768px) & 2-COL COORDINATED HOVER FOCUS
     ============================================================ */
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       #screen-setup {
         padding: 28px 28px 54px;
       }
@@ -4518,7 +4518,7 @@
       }
     }
 
-    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    @media (min-width: 768px) and (any-hover: hover) {
       .setup-two-col:has(> .mod-card:hover) > .mod-card:not(:hover) {
         opacity: 0.92;
       }
@@ -4528,8 +4528,8 @@
       }
     }
 
-    /* Collapse vertical signature to subtle horizontal footer below 1024px so it never overlaps content */
-    @media (max-width: 1023px) {
+    /* Collapse vertical signature to subtle horizontal footer on phones (<=767px) */
+    @media (max-width: 767px) {
       .bg-signature {
         position: static;
         transform: none;
@@ -5244,7 +5244,7 @@
       max-width: 780px;
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       body[data-mode="roadmap"] .setup-container {
         max-width: 920px;
       }
@@ -11472,46 +11472,6 @@
     }
 
     /* ============================================================
-       7. REDUCED MOTION ACCESSIBILITY GUARD
-    ============================================================ */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .reveal-box,
-      .reveal-box.is-revealed {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .modal-dialog,
-      .motion-blur-in,
-      .mode-fade-in,
-      .mode-hub-blur-in,
-      .mode-pre-enter,
-      .intro-stage {
-        filter: none !important;
-        clip-path: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
-      .click-ink-ripple {
-        display: none !important;
-      }
-      .parallax-slot,
-      .bg-scroll-parallax-wrap,
-      .bg-signature-inner { transform: none !important; }
-      .text-map-line.scroll-reveal-pending {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .box-corner path { stroke-dashoffset: 0 !important; }
-    }
-  
-    /* ============================================================
        V1.1 UX POLISH: MP3 SEEK BAR, VOLUME, RENAME, COLLAPSE,
        5-MODE GPU LIVING BACKGROUNDS & BOOSTED BOX MOTION BLUR
     ============================================================ */
@@ -11912,30 +11872,6 @@
       .mp-seek-bar::-webkit-slider-thumb {
         width: 16px;
         height: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .art-plum-branch,
-      .slot-geese-mid .art-svg,
-      .slot-moon-far .art-svg,
-      .art-bamboo-left,
-      .art-bamboo-top-right,
-      .slot-cranes-mid .art-svg,
-      .slot-article-moon-far .art-svg,
-      .moongate-frame-svg,
-      .clouds-edge-svg,
-      .temple-brush-svg,
-      .temple-mountains-svg,
-      .starred-clouds-svg,
-      .starred-book-svg,
-      .box-blur-open {
-        animation: none !important;
-      }
-
-      .word-popover,
-      .modal-dialog {
-        filter: none !important;
       }
     }
 
@@ -14873,62 +14809,6 @@
       0%, 20% { opacity: 0.72; transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1); }
       36%, 84% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
       95%, 100% { opacity: 0.72; transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .guide-scene,
-      .gs-song-typed,
-      .gs-lyric-row,
-      .gs-art-py,
-      .gs-art-trans,
-      .gs-rm-fill,
-      .gs-rm-stamp,
-      .gs-rad-stroke,
-      .gs-rad-sc,
-      .gs-star-card,
-      .gs-star-ico,
-      .gs-star-banner,
-      .gs-duel-fill-me,
-      .gs-duel-fill-opp,
-      .gs-lb-trigger,
-      .gs-lb-list,
-      .gs-lb-row.top1,
-      .gs-lb-popout,
-      .gs-sp-chip.hit,
-      .gs-sp-book,
-      .gs-sp-real,
-      .gs-gr-pill.hit,
-      .gs-gram-formula,
-      .gs-gr-ex,
-      .gs-lab-bar-fill,
-      .gs-lab-box.correct,
-      .gs-lab-ok,
-      .gs-quest-fill,
-      .gs-quest-gold,
-      .gs-buddy-col,
-      .gs-buddy-cat,
-      .gs-buddy-mouse,
-      .gs-buddy-switch,
-      .gs-buddy-bubble,
-      .gs-shop-card,
-      .gs-shop-stroke,
-      .gs-shop-eq,
-      .gs-streak-cell,
-      .gs-acc-dev.old,
-      .gs-acc-dev.new,
-      .gs-flex-pill,
-      .gs-flex-card,
-      .gs-flex-song {
-        animation: none !important;
-      }
-      .gs-lb-trigger { display: none !important; }
-      .gs-lb-list, .gs-lb-popout, .gs-sp-real, .gs-gr-ex, .gs-lab-ok, .gs-quest-gold, .gs-buddy-bubble, .gs-shop-eq, .gs-flex-song, .gs-streak-cell, .gs-flex-pill, .gs-flex-card { opacity: 1 !important; transform: none !important; }
-      .gs-lb-popout { position: static !important; margin-top: 4px; }
-      .gs-shop-stroke { stroke-dashoffset: 0 !important; }
-      .gs-quest-fill, .gs-lab-bar-fill { transform: scaleX(1) !important; }
-      .gs-rad-stroke { stroke-dashoffset: 0 !important; }
-      .gs-rm-fill { width: 100% !important; }
-      .gs-rm-stamp { opacity: 1 !important; transform: rotate(-7deg) scale(1) !important; }
     }
 
 
@@ -22347,7 +22227,7 @@
       opacity: 0;
       pointer-events: none;
     }
-    @media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+    @media (max-width: 767px) {
       #moyun-bloodmoon-portal {
         display: none !important;
       }
@@ -26783,10 +26663,7 @@
       //        SVG CORNER BRACKETS, ASYMMETRIC TIMELINES & SCROLL-DRIVEN MOTION
       // ============================================================
       const MotionSystem = (() => {
-        const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const anyFinePointerMq = window.matchMedia('(any-pointer: fine)');
-        const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const isMobileUa = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+        const isMobileUa = () => /Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent || '');
         let stampFadeTimer = null;
         let stampClearTimer = null;
         let gsapRegistered = false;
@@ -26818,19 +26695,19 @@
         }
 
         function isReducedMotion() {
-          return reducedMotionMq.matches || isUltraLdm();
+          return isUltraLdm();
         }
 
         function hasDesktopPointer() {
-          return finePointerMq.matches || anyFinePointerMq.matches || !isMobileUa();
+          return !isMobileUa();
         }
 
         function isDesktopRichMotion() {
-          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth > 768;
+          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth > 767;
         }
 
         function isPcLivingBg() {
-          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth >= 1024;
+          return hasDesktopPointer() && !isUltraLdm() && window.innerWidth > 767;
         }
 
         // Inject 4 classical SVG vector corner brackets (⌜ ⌝ ⌞ ⌟) into every .ink-box
@@ -43559,7 +43436,6 @@ function handleWordCompleted(item, opts = {}) {
       function triggerBoxBlur(el) {
         if (
           !el ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
           (document.body && document.body.classList.contains('ultra-ldm-mode'))
         ) return;
         el.classList.remove('box-blur-open');
@@ -45578,7 +45454,7 @@ function handleWordCompleted(item, opts = {}) {
           const dist = destTop - startTop;
           if (Math.abs(dist) < 2) return;
 
-          const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const reduceMotion = Boolean(document.body && document.body.classList.contains('ultra-ldm-mode'));
           if (reduceMotion) {
             stageEl.scrollTop = destTop;
             return;
@@ -62279,8 +62155,14 @@ function handleWordCompleted(item, opts = {}) {
       let isTransitioning = false;
       let fxAudioCtx = null;
 
+      function isPhoneDevice() {
+        const ua = navigator.userAgent || '';
+        if (/Android.*Mobile|iPhone|iPod/i.test(ua)) return true;
+        return window.innerWidth <= 767;
+      }
+
       function isPcDesktop() {
-        return window.innerWidth >= 1024 && !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        return !isPhoneDevice();
       }
 
       function hasProAccess() {
@@ -62288,6 +62170,8 @@ function handleWordCompleted(item, opts = {}) {
       }
 
       function syncPortalAccessUi() {
+        const onPhone = isPhoneDevice();
+        portalBtn.style.display = onPhone ? 'none' : '';
         const unlocked = hasProAccess();
         portalBtn.classList.toggle('is-unlocked', unlocked);
         const hintEl = portalBtn.querySelector('.bm-portal-pro-hint');
@@ -62484,6 +62368,7 @@ function handleWordCompleted(item, opts = {}) {
         obs.observe(tierPill, { attributes: true, childList: true, characterData: true, subtree: true });
       }
       window.addEventListener('load', syncPortalAccessUi);
+      window.addEventListener('resize', syncPortalAccessUi, { passive: true });
       setTimeout(syncPortalAccessUi, 700);
       setTimeout(syncPortalAccessUi, 2000);
 
