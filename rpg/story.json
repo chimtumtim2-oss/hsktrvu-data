@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 10,
   "items": {
     "lock": {
       "id": "lock",
@@ -325,6 +325,1245 @@
         "pinyin": "nǚ",
         "vi": "nữ, con gái"
       }
+    ],
+    "4": [
+      {
+        "word": "小朋友",
+        "pinyin": "xiǎopéngyǒu",
+        "vi": "bạn nhỏ, em bé"
+      },
+      {
+        "word": "零",
+        "pinyin": "líng",
+        "vi": "số 0, lẻ"
+      },
+      {
+        "word": "一",
+        "pinyin": "yī",
+        "vi": "số 1, một"
+      },
+      {
+        "word": "二",
+        "pinyin": "èr",
+        "vi": "số 2, hai"
+      },
+      {
+        "word": "两",
+        "pinyin": "liǎng",
+        "vi": "hai (dùng trước lượng từ)"
+      },
+      {
+        "word": "三",
+        "pinyin": "sān",
+        "vi": "số 3, ba"
+      },
+      {
+        "word": "四",
+        "pinyin": "sì",
+        "vi": "số 4, bốn"
+      },
+      {
+        "word": "中学生",
+        "pinyin": "zhōngxuéshēng",
+        "vi": "học sinh trung học"
+      },
+      {
+        "word": "五",
+        "pinyin": "wǔ",
+        "vi": "số 5, năm"
+      },
+      {
+        "word": "六",
+        "pinyin": "liù",
+        "vi": "số 6, sáu"
+      },
+      {
+        "word": "七",
+        "pinyin": "qī",
+        "vi": "số 7, bảy"
+      },
+      {
+        "word": "八",
+        "pinyin": "bā",
+        "vi": "số 8, tám"
+      },
+      {
+        "word": "九",
+        "pinyin": "jiǔ",
+        "vi": "số 9, chín"
+      },
+      {
+        "word": "十",
+        "pinyin": "shí",
+        "vi": "số 10, mười"
+      },
+      {
+        "word": "百",
+        "pinyin": "bǎi",
+        "vi": "trăm"
+      },
+      {
+        "word": "家人",
+        "pinyin": "jiārén",
+        "vi": "người nhà, gia đình"
+      },
+      {
+        "word": "千",
+        "pinyin": "qiān",
+        "vi": "nghìn, ngàn"
+      },
+      {
+        "word": "几",
+        "pinyin": "jǐ",
+        "vi": "mấy, vài"
+      },
+      {
+        "word": "岁",
+        "pinyin": "suì",
+        "vi": "tuổi"
+      },
+      {
+        "word": "口",
+        "pinyin": "kǒu",
+        "vi": "miệng; nhân khẩu (lượng từ cho người trong nhà)"
+      },
+      {
+        "word": "家",
+        "pinyin": "jiā",
+        "vi": "nhà, gia đình"
+      },
+      {
+        "word": "爸爸",
+        "pinyin": "bàba",
+        "vi": "bố, ba"
+      },
+      {
+        "word": "中学",
+        "pinyin": "zhōngxué",
+        "vi": "trường trung học"
+      }
+    ],
+    "5": [
+      {
+        "word": "它",
+        "pinyin": "tā",
+        "vi": "nó (chỉ đồ vật, con vật)"
+      },
+      {
+        "word": "男朋友",
+        "pinyin": "nánpéngyou",
+        "vi": "bạn trai"
+      },
+      {
+        "word": "妈妈",
+        "pinyin": "māma",
+        "vi": "mẹ, má"
+      },
+      {
+        "word": "哥哥",
+        "pinyin": "gēge",
+        "vi": "anh trai"
+      },
+      {
+        "word": "大",
+        "pinyin": "dà",
+        "vi": "to, lớn"
+      },
+      {
+        "word": "多",
+        "pinyin": "duō",
+        "vi": "nhiều; bao nhiêu (hỏi mức độ)"
+      },
+      {
+        "word": "少",
+        "pinyin": "shǎo",
+        "vi": "ít"
+      },
+      {
+        "word": "它们",
+        "pinyin": "tāmen",
+        "vi": "chúng nó (đồ vật, con vật)"
+      },
+      {
+        "word": "女朋友",
+        "pinyin": "nǚpéngyou",
+        "vi": "bạn gái"
+      },
+      {
+        "word": "姐姐",
+        "pinyin": "jiějie",
+        "vi": "chị gái"
+      },
+      {
+        "word": "弟弟",
+        "pinyin": "dìdi",
+        "vi": "em trai"
+      },
+      {
+        "word": "妹妹",
+        "pinyin": "mèimei",
+        "vi": "em gái"
+      },
+      {
+        "word": "儿子",
+        "pinyin": "érzi",
+        "vi": "con trai"
+      },
+      {
+        "word": "小学生",
+        "pinyin": "xiǎoxuéshēng",
+        "vi": "học sinh tiểu học"
+      },
+      {
+        "word": "女儿",
+        "pinyin": "nǚ’ér",
+        "vi": "con gái"
+      },
+      {
+        "word": "孩子",
+        "pinyin": "háizi",
+        "vi": "con cái, trẻ con"
+      },
+      {
+        "word": "有",
+        "pinyin": "yǒu",
+        "vi": "có"
+      },
+      {
+        "word": "爱",
+        "pinyin": "ài",
+        "vi": "yêu, thích"
+      },
+      {
+        "word": "喜欢",
+        "pinyin": "xǐhuan",
+        "vi": "thích"
+      },
+      {
+        "word": "小学",
+        "pinyin": "xiǎoxué",
+        "vi": "trường tiểu học"
+      },
+      {
+        "word": "没有",
+        "pinyin": "méiyǒu",
+        "vi": "không có, chưa"
+      },
+      {
+        "word": "猫",
+        "pinyin": "māo",
+        "vi": "con mèo"
+      },
+      {
+        "word": "狗",
+        "pinyin": "gǒu",
+        "vi": "con chó"
+      },
+      {
+        "word": "只",
+        "pinyin": "zhī",
+        "vi": "con (lượng từ cho động vật nhỏ)"
+      },
+      {
+        "word": "个",
+        "pinyin": "gè",
+        "vi": "cái, chiếc, người (lượng từ thông dụng nhất)"
+      },
+      {
+        "word": "小",
+        "pinyin": "xiǎo",
+        "vi": "nhỏ, bé"
+      }
+    ],
+    "6": [
+      {
+        "word": "学",
+        "pinyin": "xué",
+        "vi": "học"
+      },
+      {
+        "word": "上学",
+        "pinyin": "shàngxué",
+        "vi": "đi học"
+      },
+      {
+        "word": "课",
+        "pinyin": "kè",
+        "vi": "bài học, tiết học, môn học"
+      },
+      {
+        "word": "问",
+        "pinyin": "wèn",
+        "vi": "hỏi"
+      },
+      {
+        "word": "问题",
+        "pinyin": "wèntí",
+        "vi": "câu hỏi, vấn đề"
+      },
+      {
+        "word": "知道",
+        "pinyin": "zhīdào",
+        "vi": "biết (thông tin)"
+      },
+      {
+        "word": "学习",
+        "pinyin": "xuéxí",
+        "vi": "học tập"
+      },
+      {
+        "word": "上课",
+        "pinyin": "shàngkè",
+        "vi": "vào học, lên lớp"
+      },
+      {
+        "word": "书",
+        "pinyin": "shū",
+        "vi": "sách"
+      },
+      {
+        "word": "本",
+        "pinyin": "běn",
+        "vi": "quyển, cuốn (lượng từ cho sách)"
+      },
+      {
+        "word": "字",
+        "pinyin": "zì",
+        "vi": "chữ"
+      },
+      {
+        "word": "读",
+        "pinyin": "dú",
+        "vi": "đọc (thành tiếng)"
+      },
+      {
+        "word": "学校",
+        "pinyin": "xuéxiào",
+        "vi": "trường học"
+      },
+      {
+        "word": "下课",
+        "pinyin": "xiàkè",
+        "vi": "tan học, hết tiết"
+      },
+      {
+        "word": "汉字",
+        "pinyin": "Hànzì",
+        "vi": "chữ Hán"
+      },
+      {
+        "word": "读书",
+        "pinyin": "dúshū",
+        "vi": "đọc sách, đi học"
+      },
+      {
+        "word": "写",
+        "pinyin": "xiě",
+        "vi": "viết"
+      }
+    ],
+    "7": [
+      {
+        "word": "年",
+        "pinyin": "nián",
+        "vi": "năm"
+      },
+      {
+        "word": "明年",
+        "pinyin": "míngnián",
+        "vi": "năm sau, sang năm"
+      },
+      {
+        "word": "星期日",
+        "pinyin": "xīngqīrì",
+        "vi": "Chủ Nhật (trang trọng)"
+      },
+      {
+        "word": "今天",
+        "pinyin": "jīntiān",
+        "vi": "hôm nay"
+      },
+      {
+        "word": "白天",
+        "pinyin": "báitiān",
+        "vi": "ban ngày"
+      },
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "vi": "buổi chiều"
+      },
+      {
+        "word": "晚上",
+        "pinyin": "wǎnshang",
+        "vi": "buổi tối"
+      },
+      {
+        "word": "今年",
+        "pinyin": "jīnnián",
+        "vi": "năm nay"
+      },
+      {
+        "word": "月",
+        "pinyin": "yuè",
+        "vi": "tháng, mặt trăng"
+      },
+      {
+        "word": "日",
+        "pinyin": "rì",
+        "vi": "ngày (dùng trong văn viết)"
+      },
+      {
+        "word": "星期",
+        "pinyin": "xīngqī",
+        "vi": "tuần, thứ"
+      },
+      {
+        "word": "天",
+        "pinyin": "tiān",
+        "vi": "ngày, trời"
+      },
+      {
+        "word": "明天",
+        "pinyin": "míngtiān",
+        "vi": "ngày mai"
+      },
+      {
+        "word": "上午",
+        "pinyin": "shàngwǔ",
+        "vi": "buổi sáng (trước trưa)"
+      },
+      {
+        "word": "去年",
+        "pinyin": "qùnián",
+        "vi": "năm ngoái"
+      },
+      {
+        "word": "号",
+        "pinyin": "hào",
+        "vi": "ngày (văn nói), số"
+      },
+      {
+        "word": "星期天",
+        "pinyin": "xīngqītiān",
+        "vi": "Chủ Nhật (văn nói)"
+      },
+      {
+        "word": "昨天",
+        "pinyin": "zuótiān",
+        "vi": "hôm qua"
+      },
+      {
+        "word": "早上",
+        "pinyin": "zǎoshang",
+        "vi": "buổi sáng sớm"
+      },
+      {
+        "word": "中午",
+        "pinyin": "zhōngwǔ",
+        "vi": "buổi trưa"
+      }
+    ],
+    "8": [
+      {
+        "word": "时间",
+        "pinyin": "shíjiān",
+        "vi": "thời gian"
+      },
+      {
+        "word": "现在",
+        "pinyin": "xiànzài",
+        "vi": "bây giờ, hiện tại"
+      },
+      {
+        "word": "点",
+        "pinyin": "diǎn",
+        "vi": "giờ (đồng hồ)"
+      },
+      {
+        "word": "分",
+        "pinyin": "fēn",
+        "vi": "phút"
+      },
+      {
+        "word": "半",
+        "pinyin": "bàn",
+        "vi": "rưỡi, một nửa"
+      },
+      {
+        "word": "下班",
+        "pinyin": "xiàbān",
+        "vi": "tan làm, hết ca"
+      },
+      {
+        "word": "忙",
+        "pinyin": "máng",
+        "vi": "bận, bận rộn"
+      },
+      {
+        "word": "晚饭",
+        "pinyin": "wǎnfàn",
+        "vi": "bữa tối, cơm tối"
+      },
+      {
+        "word": "时候",
+        "pinyin": "shíhou",
+        "vi": "lúc, khi"
+      },
+      {
+        "word": "分钟",
+        "pinyin": "fēnzhōng",
+        "vi": "phút (khoảng thời gian)"
+      },
+      {
+        "word": "一半",
+        "pinyin": "yíbàn",
+        "vi": "một nửa"
+      },
+      {
+        "word": "早",
+        "pinyin": "zǎo",
+        "vi": "sớm"
+      },
+      {
+        "word": "晚",
+        "pinyin": "wǎn",
+        "vi": "muộn, tối"
+      },
+      {
+        "word": "起床",
+        "pinyin": "qǐchuáng",
+        "vi": "thức dậy, rời giường"
+      },
+      {
+        "word": "睡",
+        "pinyin": "shuì",
+        "vi": "ngủ"
+      },
+      {
+        "word": "午饭",
+        "pinyin": "wǔfàn",
+        "vi": "bữa trưa, cơm trưa"
+      },
+      {
+        "word": "小时",
+        "pinyin": "xiǎoshí",
+        "vi": "tiếng, giờ đồng hồ"
+      },
+      {
+        "word": "睡觉",
+        "pinyin": "shuìjiào",
+        "vi": "đi ngủ"
+      },
+      {
+        "word": "休息",
+        "pinyin": "xiūxi",
+        "vi": "nghỉ ngơi"
+      },
+      {
+        "word": "工作",
+        "pinyin": "gōngzuò",
+        "vi": "làm việc; công việc"
+      },
+      {
+        "word": "公司",
+        "pinyin": "gōngsī",
+        "vi": "công ty"
+      },
+      {
+        "word": "上班",
+        "pinyin": "shàngbān",
+        "vi": "đi làm, vào ca"
+      },
+      {
+        "word": "早饭",
+        "pinyin": "zǎofàn",
+        "vi": "bữa sáng, cơm sáng"
+      }
+    ],
+    "9": [
+      {
+        "word": "吃",
+        "pinyin": "chī",
+        "vi": "ăn"
+      },
+      {
+        "word": "喝",
+        "pinyin": "hē",
+        "vi": "uống"
+      },
+      {
+        "word": "饭",
+        "pinyin": "fàn",
+        "vi": "cơm, bữa ăn"
+      },
+      {
+        "word": "做",
+        "pinyin": "zuò",
+        "vi": "làm, chế biến"
+      },
+      {
+        "word": "菜",
+        "pinyin": "cài",
+        "vi": "món ăn, rau"
+      },
+      {
+        "word": "苹果",
+        "pinyin": "píngguǒ",
+        "vi": "quả táo"
+      },
+      {
+        "word": "做饭",
+        "pinyin": "zuò fàn",
+        "vi": "nấu cơm, nấu ăn"
+      },
+      {
+        "word": "面条儿",
+        "pinyin": "miàntiáor",
+        "vi": "mì sợi"
+      },
+      {
+        "word": "包子",
+        "pinyin": "bāozi",
+        "vi": "bánh bao"
+      },
+      {
+        "word": "鸡蛋",
+        "pinyin": "jīdàn",
+        "vi": "trứng gà"
+      },
+      {
+        "word": "水果",
+        "pinyin": "shuǐguǒ",
+        "vi": "hoa quả, trái cây"
+      },
+      {
+        "word": "好吃",
+        "pinyin": "hǎochī",
+        "vi": "ngon (đồ ăn)"
+      },
+      {
+        "word": "米饭",
+        "pinyin": "mǐfàn",
+        "vi": "cơm trắng"
+      },
+      {
+        "word": "饺子",
+        "pinyin": "jiǎozi",
+        "vi": "sủi cảo, bánh chẻo"
+      },
+      {
+        "word": "面包",
+        "pinyin": "miànbāo",
+        "vi": "bánh mì"
+      },
+      {
+        "word": "水",
+        "pinyin": "shuǐ",
+        "vi": "nước"
+      },
+      {
+        "word": "茶",
+        "pinyin": "chá",
+        "vi": "trà, chè"
+      },
+      {
+        "word": "牛奶",
+        "pinyin": "niúnǎi",
+        "vi": "sữa bò, sữa tươi"
+      }
+    ],
+    "10": [
+      {
+        "word": "想",
+        "pinyin": "xiǎng",
+        "vi": "muốn, nghĩ, nhớ"
+      },
+      {
+        "word": "要",
+        "pinyin": "yào",
+        "vi": "muốn, cần, phải"
+      },
+      {
+        "word": "买",
+        "pinyin": "mǎi",
+        "vi": "mua"
+      },
+      {
+        "word": "卖",
+        "pinyin": "mài",
+        "vi": "bán"
+      },
+      {
+        "word": "钱",
+        "pinyin": "qián",
+        "vi": "tiền"
+      },
+      {
+        "word": "块",
+        "pinyin": "kuài",
+        "vi": "đồng, tệ (văn nói); miếng"
+      },
+      {
+        "word": "哪个",
+        "pinyin": "nǎge",
+        "vi": "cái nào, người nào"
+      },
+      {
+        "word": "漂亮",
+        "pinyin": "piàoliang",
+        "vi": "xinh đẹp, đẹp mắt"
+      },
+      {
+        "word": "不要",
+        "pinyin": "búyào",
+        "vi": "đừng, không cần, không muốn"
+      },
+      {
+        "word": "多少",
+        "pinyin": "duōshao",
+        "vi": "bao nhiêu"
+      },
+      {
+        "word": "元",
+        "pinyin": "yuán",
+        "vi": "đồng, tệ (trang trọng/trên nhãn)"
+      },
+      {
+        "word": "贵",
+        "pinyin": "guì",
+        "vi": "đắt, quý"
+      },
+      {
+        "word": "便宜",
+        "pinyin": "piányi",
+        "vi": "rẻ"
+      },
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "vi": "đồ đạc, thứ, đồ vật"
+      },
+      {
+        "word": "这个",
+        "pinyin": "zhège",
+        "vi": "cái này, người này"
+      },
+      {
+        "word": "那些",
+        "pinyin": "nàxiē",
+        "vi": "những cái kia, những người kia"
+      },
+      {
+        "word": "那个",
+        "pinyin": "nàge",
+        "vi": "cái kia, người kia"
+      },
+      {
+        "word": "衣服",
+        "pinyin": "yīfu",
+        "vi": "quần áo, trang phục"
+      },
+      {
+        "word": "件",
+        "pinyin": "jiàn",
+        "vi": "chiếc, cái (lượng từ cho áo, sự việc)"
+      },
+      {
+        "word": "穿",
+        "pinyin": "chuān",
+        "vi": "mặc, đi (giày)"
+      },
+      {
+        "word": "新",
+        "pinyin": "xīn",
+        "vi": "mới"
+      },
+      {
+        "word": "这些",
+        "pinyin": "zhèxiē",
+        "vi": "những cái này, những người này"
+      },
+      {
+        "word": "哪些",
+        "pinyin": "nǎxiē",
+        "vi": "những cái nào, những ai"
+      }
+    ],
+    "11": [
+      {
+        "word": "杯子",
+        "pinyin": "bēizi",
+        "vi": "cốc, ly, tách"
+      },
+      {
+        "word": "手机",
+        "pinyin": "shǒujī",
+        "vi": "điện thoại di động"
+      },
+      {
+        "word": "电脑",
+        "pinyin": "diànnǎo",
+        "vi": "máy tính"
+      },
+      {
+        "word": "店",
+        "pinyin": "diàn",
+        "vi": "tiệm, cửa hàng"
+      },
+      {
+        "word": "后",
+        "pinyin": "hòu",
+        "vi": "sau, phía sau"
+      },
+      {
+        "word": "外",
+        "pinyin": "wài",
+        "vi": "ngoài, bên ngoài"
+      },
+      {
+        "word": "外边",
+        "pinyin": "wàibian",
+        "vi": "bên ngoài"
+      },
+      {
+        "word": "那里",
+        "pinyin": "nàlǐ",
+        "vi": "ở đó, nơi kia"
+      },
+      {
+        "word": "桌子",
+        "pinyin": "zhuōzi",
+        "vi": "cái bàn"
+      },
+      {
+        "word": "商店",
+        "pinyin": "shāngdiàn",
+        "vi": "cửa hàng, tiệm tạp hóa"
+      },
+      {
+        "word": "超市",
+        "pinyin": "chāoshì",
+        "vi": "siêu thị"
+      },
+      {
+        "word": "饭店",
+        "pinyin": "fàndiàn",
+        "vi": "nhà hàng, quán ăn, khách sạn"
+      },
+      {
+        "word": "房间",
+        "pinyin": "fángjiān",
+        "vi": "căn phòng"
+      },
+      {
+        "word": "住",
+        "pinyin": "zhù",
+        "vi": "ở, cư trú"
+      },
+      {
+        "word": "在",
+        "pinyin": "zài",
+        "vi": "ở, tại; đang"
+      },
+      {
+        "word": "这里",
+        "pinyin": "zhèlǐ",
+        "vi": "ở đây, nơi này"
+      },
+      {
+        "word": "椅子",
+        "pinyin": "yǐzi",
+        "vi": "cái ghế"
+      },
+      {
+        "word": "书店",
+        "pinyin": "shūdiàn",
+        "vi": "hiệu sách, nhà sách"
+      },
+      {
+        "word": "上",
+        "pinyin": "shàng",
+        "vi": "trên, lên"
+      },
+      {
+        "word": "下",
+        "pinyin": "xià",
+        "vi": "dưới, xuống"
+      },
+      {
+        "word": "前",
+        "pinyin": "qián",
+        "vi": "trước, phía trước"
+      },
+      {
+        "word": "里",
+        "pinyin": "lǐ",
+        "vi": "trong, bên trong"
+      },
+      {
+        "word": "哪里",
+        "pinyin": "nǎlǐ",
+        "vi": "ở đâu, nơi nào"
+      }
+    ],
+    "12": [
+      {
+        "word": "边",
+        "pinyin": "biān",
+        "vi": "bên, phía, cạnh"
+      },
+      {
+        "word": "那边",
+        "pinyin": "nàbiān",
+        "vi": "bên kia, phía kia"
+      },
+      {
+        "word": "找",
+        "pinyin": "zhǎo",
+        "vi": "tìm, kiếm; thối tiền"
+      },
+      {
+        "word": "给",
+        "pinyin": "gěi",
+        "vi": "cho, đưa cho"
+      },
+      {
+        "word": "坐",
+        "pinyin": "zuò",
+        "vi": "ngồi; đi (bằng phương tiện)"
+      },
+      {
+        "word": "见",
+        "pinyin": "jiàn",
+        "vi": "gặp, thấy"
+      },
+      {
+        "word": "看",
+        "pinyin": "kàn",
+        "vi": "nhìn, xem, đọc"
+      },
+      {
+        "word": "这边",
+        "pinyin": "zhèbiān",
+        "vi": "bên này, phía này"
+      },
+      {
+        "word": "看见",
+        "pinyin": "kànjiàn",
+        "vi": "nhìn thấy"
+      },
+      {
+        "word": "听",
+        "pinyin": "tīng",
+        "vi": "nghe"
+      },
+      {
+        "word": "听见",
+        "pinyin": "tīngjiàn",
+        "vi": "nghe thấy"
+      },
+      {
+        "word": "说",
+        "pinyin": "shuō",
+        "vi": "nói"
+      },
+      {
+        "word": "说话",
+        "pinyin": "shuōhuà",
+        "vi": "nói chuyện"
+      },
+      {
+        "word": "电话",
+        "pinyin": "diànhuà",
+        "vi": "điện thoại"
+      }
+    ],
+    "13": [
+      {
+        "word": "打电话",
+        "pinyin": "dǎ diànhuà",
+        "vi": "gọi điện thoại"
+      },
+      {
+        "word": "会",
+        "pinyin": "huì",
+        "vi": "biết (kỹ năng); sẽ"
+      },
+      {
+        "word": "能",
+        "pinyin": "néng",
+        "vi": "có thể (khả năng/điều kiện)"
+      },
+      {
+        "word": "可以",
+        "pinyin": "kěyǐ",
+        "vi": "có thể, được phép"
+      },
+      {
+        "word": "觉得",
+        "pinyin": "juéde",
+        "vi": "cảm thấy, thấy rằng"
+      },
+      {
+        "word": "对",
+        "pinyin": "duì",
+        "vi": "đúng; đối với"
+      },
+      {
+        "word": "一些",
+        "pinyin": "yìxiē",
+        "vi": "một số, một vài, một ít"
+      },
+      {
+        "word": "事",
+        "pinyin": "shì",
+        "vi": "việc, chuyện"
+      },
+      {
+        "word": "正在",
+        "pinyin": "zhèngzài",
+        "vi": "đang (nhấn mạnh hành động đang diễn ra)"
+      },
+      {
+        "word": "了",
+        "pinyin": "le",
+        "vi": "rồi (trợ từ hoàn thành / thay đổi trạng thái)"
+      },
+      {
+        "word": "些",
+        "pinyin": "xiē",
+        "vi": "vài, một số (lượng từ bất định)"
+      },
+      {
+        "word": "有的",
+        "pinyin": "yǒude",
+        "vi": "có cái, có người (một số)"
+      },
+      {
+        "word": "有些",
+        "pinyin": "yǒuxiē",
+        "vi": "có một số, hơi"
+      },
+      {
+        "word": "第",
+        "pinyin": "dì",
+        "vi": "thứ (tiền tố số thứ tự)"
+      }
+    ],
+    "14": [
+      {
+        "word": "太",
+        "pinyin": "tài",
+        "vi": "quá, lắm (thường đi với 了)"
+      },
+      {
+        "word": "真",
+        "pinyin": "zhēn",
+        "vi": "thật, thật sự"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "vi": "một chút, một ít (sau động/tính từ)"
+      },
+      {
+        "word": "好看",
+        "pinyin": "hǎokàn",
+        "vi": "đẹp, hay (để nhìn/xem)"
+      },
+      {
+        "word": "电影院",
+        "pinyin": "diànyǐngyuàn",
+        "vi": "rạp chiếu phim"
+      },
+      {
+        "word": "雨",
+        "pinyin": "yǔ",
+        "vi": "mưa"
+      },
+      {
+        "word": "下雨",
+        "pinyin": "xià yǔ",
+        "vi": "trời mưa, đổ mưa"
+      },
+      {
+        "word": "有点儿",
+        "pinyin": "yǒudiǎnr",
+        "vi": "hơi (đứng trước tính từ mang nghĩa không hài lòng)"
+      },
+      {
+        "word": "一下",
+        "pinyin": "yíxià",
+        "vi": "một chút, một lát (sau động từ)"
+      },
+      {
+        "word": "好听",
+        "pinyin": "hǎotīng",
+        "vi": "hay, êm tai (âm thanh/giọng/nhạc)"
+      },
+      {
+        "word": "玩",
+        "pinyin": "wán",
+        "vi": "chơi, đi chơi"
+      },
+      {
+        "word": "唱",
+        "pinyin": "chàng",
+        "vi": "hát"
+      },
+      {
+        "word": "电视",
+        "pinyin": "diànshì",
+        "vi": "tivi, truyền hình"
+      },
+      {
+        "word": "好玩儿",
+        "pinyin": "hǎowánr",
+        "vi": "vui, thú vị (để chơi)"
+      },
+      {
+        "word": "歌",
+        "pinyin": "gē",
+        "vi": "bài hát"
+      },
+      {
+        "word": "电影",
+        "pinyin": "diànyǐng",
+        "vi": "phim điện ảnh"
+      },
+      {
+        "word": "天气",
+        "pinyin": "tiānqì",
+        "vi": "thời tiết"
+      },
+      {
+        "word": "冷",
+        "pinyin": "lěng",
+        "vi": "lạnh"
+      },
+      {
+        "word": "热",
+        "pinyin": "rè",
+        "vi": "nóng"
+      }
+    ],
+    "15": [
+      {
+        "word": "这儿",
+        "pinyin": "zhèr",
+        "vi": "ở đây (khẩu ngữ miền Bắc)"
+      },
+      {
+        "word": "雪",
+        "pinyin": "xuě",
+        "vi": "tuyết"
+      },
+      {
+        "word": "病",
+        "pinyin": "bìng",
+        "vi": "bệnh, ốm"
+      },
+      {
+        "word": "医生",
+        "pinyin": "yīshēng",
+        "vi": "bác sĩ"
+      },
+      {
+        "word": "到",
+        "pinyin": "dào",
+        "vi": "đến, tới nơi"
+      },
+      {
+        "word": "开",
+        "pinyin": "kāi",
+        "vi": "lái (xe); mở"
+      },
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "vi": "xe taxi"
+      },
+      {
+        "word": "飞机",
+        "pinyin": "fēijī",
+        "vi": "máy bay"
+      },
+      {
+        "word": "那儿",
+        "pinyin": "nàr",
+        "vi": "ở kia, ở đó (khẩu ngữ)"
+      },
+      {
+        "word": "生病",
+        "pinyin": "shēngbìng",
+        "vi": "bị ốm, đổ bệnh"
+      },
+      {
+        "word": "医院",
+        "pinyin": "yīyuàn",
+        "vi": "bệnh viện"
+      },
+      {
+        "word": "怎么",
+        "pinyin": "zěnme",
+        "vi": "như thế nào, làm sao, sao lại"
+      },
+      {
+        "word": "还",
+        "pinyin": "hái",
+        "vi": "vẫn, còn, hơn nữa"
+      },
+      {
+        "word": "再",
+        "pinyin": "zài",
+        "vi": "lại, thêm lần nữa (tương lai)"
+      },
+      {
+        "word": "去",
+        "pinyin": "qù",
+        "vi": "đi"
+      },
+      {
+        "word": "车",
+        "pinyin": "chē",
+        "vi": "xe"
+      },
+      {
+        "word": "哪儿",
+        "pinyin": "nǎr",
+        "vi": "ở đâu (khẩu ngữ)"
+      },
+      {
+        "word": "看病",
+        "pinyin": "kànbìng",
+        "vi": "khám bệnh"
+      },
+      {
+        "word": "怎么样",
+        "pinyin": "zěnmeyàng",
+        "vi": "thế nào, ra sao"
+      },
+      {
+        "word": "来",
+        "pinyin": "lái",
+        "vi": "đến, tới"
+      },
+      {
+        "word": "回",
+        "pinyin": "huí",
+        "vi": "về, quay lại"
+      },
+      {
+        "word": "开车",
+        "pinyin": "kāichē",
+        "vi": "lái xe"
+      },
+      {
+        "word": "火车",
+        "pinyin": "huǒchē",
+        "vi": "tàu hỏa, xe lửa"
+      }
     ]
   },
   "stories": [
@@ -336,9 +1575,21 @@
       "lessons": [
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ],
-      "rewardSc": 50,
+      "rewardSc": 200,
       "nights": [
         {
           "night": 1,
@@ -446,6 +1697,14 @@
           ],
           "radioHints": [
             "Mẹo sóng FM: Trước 00:00 hãy tắt bớt đèn và lục Tủ sắt / Thùng mì tìm Khóa sắt & Pin dự phòng."
+          ],
+          "previewChars": [
+            "你",
+            "好",
+            "我",
+            "不",
+            "请",
+            "谢"
           ]
         },
         {
@@ -560,6 +1819,14 @@
           "radioHints": [
             "Tín hiệu ẩn Đêm 2: Người thật luôn xưng rõ tên (叫…) hoặc danh tính (大学生 / 先生 / 女士).",
             "Tín hiệu ẩn Đêm 2: Cho Lâm Hạo (林浩) vào phòng sẽ sửa cửa nhanh hơn (+20% HP), nhưng nhớ trữ thêm đồ ăn!"
+          ],
+          "previewChars": [
+            "是",
+            "叫",
+            "人",
+            "国",
+            "很",
+            "也"
           ]
         },
         {
@@ -669,6 +1936,14 @@
           "radioHints": [
             "Tín hiệu ẩn Đêm 3: Nếu thấy bạn cùng phòng đứng quay mặt vào tường tỏa khói đỏ, đánh thức ngay trong 20s!",
             "Tín hiệu ẩn Đêm 3: Kẻ giả dạng hay lẫn lộn giới tính 他 (nam) và 她 (nữ) — soi mắt thần thật kỹ!"
+          ],
+          "previewChars": [
+            "他",
+            "她",
+            "谁",
+            "的",
+            "男",
+            "女"
           ]
         },
         {
@@ -779,6 +2054,14 @@
           "radioHints": [
             "Tín hiệu ẩn Đêm 4: Dây Xích An Toàn trên cửa 404 đỡ được 1 lần mở nhầm Zombie — đứt nhớ sửa lại!",
             "Tín hiệu ẩn Đêm 4: Quay Máy Phát Điện sau 00:00 rất ồn, dễ gọi khách ngoài hành lang tới sớm hơn."
+          ],
+          "previewChars": [
+            "你",
+            "是",
+            "叫",
+            "他",
+            "不",
+            "请"
           ]
         },
         {
@@ -873,10 +2156,952 @@
             "secPerChar": 30
           },
           "unlockTag": "🖋 Nghiên Chu Sa · 🩸 Boss 门",
-          "nextUnlocks": [],
+          "nextUnlocks": [
+            "Mở Tập 2 · Hành Lang Tầng 5 — Bóng Vọng (Bài 4–9)",
+            "Đêm 6 mở khóa từ vựng Đếm Số & Gia Đình (Bài 4)",
+            "Cảnh giác bẫy gõ cửa hai lớp: lịch sự nhưng sai con số Quy Tắc!"
+          ],
           "radioHints": [
             "Tín hiệu Đêm Cuối: Đẩy lùi quái, dò Radio, cứu NPC Mê Mẩn hoặc học cùng bạn để nạp đủ 3/3 lá bùa trấn trạch!",
             "Tín hiệu Đêm Cuối: Khi Nghiên Mực Chu Sa đủ 3/3 bùa, chạy ra bàn giữa hoặc cửa 404 vẽ chữ 门 phong ấn!"
+          ],
+          "previewChars": [
+            "门",
+            "好",
+            "我",
+            "叫",
+            "你",
+            "不"
+          ]
+        },
+        {
+          "night": 6,
+          "episode": 2,
+          "episodeTitle": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng",
+          "title": "Đêm 6: Tiếng Đếm Hành Lang",
+          "subtitle": "HSK 1 · Bài 4 (Con Số & Gia Đình · 23 từ)",
+          "lessonNums": [
+            4
+          ],
+          "unlockTag": "Tập 2 mở màn · Bẫy đếm số hành lang",
+          "previewChars": [
+            "零",
+            "两",
+            "四",
+            "几",
+            "岁",
+            "家"
+          ],
+          "nextUnlocks": [
+            "Đêm 7 (Bài 5): Thành Viên Gia Đình & Thú Cưng — bẫy kẻ nhái người thân",
+            "Kẻ giả dạng bắt đầu dùng cả từ gia đình (爸爸/妈妈/猫/狗) để dụ mở cửa"
+          ],
+          "rules": [
+            "1. Người thật ở ký túc xá tầng 4–5 đều là sinh viên (18–24 {{岁|suì|tuổi}}). Ai tự nhận là {{小朋友|xiǎopéngyǒu|bạn nhỏ}} hay {{中学生|zhōngxuéshēng|học sinh trung học}} -> CHẶN NGAY.",
+            "2. Phòng này chỉ có {{四|sì|bốn}} người (hoặc {{三|sān|ba}} bạn cùng phòng). Ai hỏi \"nhà có {{几|jǐ|mấy}} {{口|kǒu|miệng/người}}\" rồi đếm thành {{零|líng|số 0}} hay {{百|bǎi|trăm}} người -> QUÁI VẬT.",
+            "3. Người thật mang đúng {{两|liǎng|hai}} món đồ tiếp tế; kẻ dùng sai lượng từ (nói \"二个人\" thay vì \"两个人\") hoặc nói chuyện với {{家人|jiārén|người nhà}} ngoài cửa lúc nửa đêm -> CHẶN CỬA."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Hội Trưởng Tầng 5",
+              "text": "Tầng 5 vừa có tiếng đếm {{一|yī|một}}、{{二|èr|hai}}、{{三|sān|ba}}、{{四|sì|bốn}} ngoài cầu thang… nhớ đừng mở cửa cho {{小朋友|xiǎopéngyǒu|bạn nhỏ}}!"
+            },
+            {
+              "atSec": 75,
+              "sender": "Tiểu Minh",
+              "text": "Nghe kỹ số {{岁|suì|tuổi}} và cách đếm {{两|liǎng|hai}} người ngoài cửa nhé, có bẫy hai lớp đấy!"
+            },
+            {
+              "atSec": 250,
+              "sender": "Lâm Hạo",
+              "text": "Đừng quên dùng Đài Radio dò sóng trước khi chạy ra cửa — bẫy Tập 2 rất lịch sự nhưng lệch số!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn phòng 502",
+              "zh": "你好！我二十岁，带了两瓶水和面包，请问可以开门吗？",
+              "py": "Nǐ hǎo! Wǒ èrshí suì, dài le liǎng píng shuǐ hé miànbāo, qǐngwèn kěyǐ kāimén ma?",
+              "vi": "Xin chào! Mình 20 tuổi, mang 2 chai nước và bánh mì, xin hỏi mở cửa được không?",
+              "isZombie": false,
+              "reason": "20 tuổi (sinh viên), dùng đúng 两瓶 và chào lịch sự."
+            },
+            {
+              "speaker": "Giọng trẻ con ngoài cửa",
+              "zh": "你好！我是一个七岁的小朋友，我找不到爸爸和家人了，快开门吧！",
+              "py": "Nǐ hǎo! Wǒ shì yí gè qī suì de xiǎopéngyǒu, wǒ zhǎo bú dào bàba hé jiārén le, kuài kāimén ba!",
+              "vi": "Xin chào! Cháu là bạn nhỏ 7 tuổi, lạc mất bố và người nhà rồi, mở cửa mau!",
+              "isZombie": true,
+              "reason": "Lịch sự nhưng vi phạm Quy Tắc 1: ký túc xá đại học không có 小朋友 7 tuổi!"
+            },
+            {
+              "speaker": "Bạn phòng 501",
+              "zh": "请问你们房间有几口人？我们两个人带了充电宝来找大家。",
+              "py": "Qǐngwèn nǐmen fángjiān yǒu jǐ kǒu rén? Wǒmen liǎng gè rén dài le chōngdiànbǎo lái zhǎo dàjiā.",
+              "vi": "Xin hỏi phòng các bạn có mấy người? Hai đứa mình mang sạc dự phòng tới.",
+              "isZombie": false,
+              "reason": "Dùng chuẩn 两个人, hỏi lịch sự và mang đồ tiếp tế."
+            },
+            {
+              "speaker": "Kẻ đếm số dị thường",
+              "zh": "请问你们家有零口人还是四百口人？我是中学的二个人，请开门。",
+              "py": "Qǐngwèn nǐmen jiā yǒu líng kǒu rén háishì sìbǎi kǒu rén? Wǒ shì zhōngxué de èr gè rén, qǐng kāimén.",
+              "vi": "Xin hỏi nhà bạn có 0 người hay 400 người? Tôi là 2 người của trường trung học, mở cửa đi.",
+              "isZombie": true,
+              "reason": "Bẫy hai lớp: dùng 请问 nhưng đếm 零/四百 và xưng 中学!"
+            },
+            {
+              "speaker": "Giọng đàn ông trầm",
+              "zh": "你好，我是你爸爸，我在五楼等你九千年了，开门回家吧。",
+              "py": "Nǐ hǎo, wǒ shì nǐ bàba, wǒ zài wǔ lóu děng nǐ jiǔqiān nián le, kāimén huíjiā ba.",
+              "vi": "Chào con, bố đây, bố đợi con ở tầng 5 chín nghìn năm rồi, mở cửa về nhà đi.",
+              "isZombie": true,
+              "reason": "Giả làm 爸爸 (người nhà) và nói 九千年 phi lý!"
+            }
+          ],
+          "radioHints": [
+            "Cẩn thận bẫy hai lớp: mở đầu bằng 你好/请问 nhưng cài 小朋友, 中学生 hoặc số đếm vô lý!",
+            "Dùng 两 trước lượng từ (两个人), ai nói 零口人 hay 爸爸 ngoài hành lang -> CHẶN NGAY!"
+          ]
+        },
+        {
+          "night": 7,
+          "episode": 2,
+          "episodeTitle": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng",
+          "title": "Đêm 7: Tiếng Mèo Khóc Tầng 5",
+          "subtitle": "HSK 1 · Bài 5 (Thành Viên & Thú Cưng · 26 từ)",
+          "lessonNums": [
+            5
+          ],
+          "unlockTag": "Bẫy giả người thân & tiếng mèo/chó ngoài hành lang",
+          "previewChars": [
+            "妈",
+            "哥",
+            "姐",
+            "有",
+            "猫",
+            "狗"
+          ],
+          "nextUnlocks": [
+            "Đêm 8 (Bài 6–7): Sổ Điểm Danh & Lịch Tháng Máu",
+            "Cảnh giác bẫy ngày/thứ và bài học Hán tự!"
+          ],
+          "rules": [
+            "1. Ký túc xá cấm nuôi thú cưng: ai nói mang theo {{猫|māo|con mèo}} hay {{狗|gǒu|con chó}} (hoặc gọi {{它|tā|nó}}/{{它们|tāmen|chúng nó}}) -> CHẶN NGAY.",
+            "2. Người nhà ({{妈妈|māma|mẹ}}, {{哥哥|gēge|anh trai}}, {{姐姐|jiějie|chị gái}}, {{弟弟|dìdi|em trai}}, {{妹妹|mèimei|em gái}}) KHÔNG được lên tầng 4–5 sau 23:00.",
+            "3. Người thật chỉ là bạn sinh viên ({{男朋友|nánpéngyou|bạn trai}}/{{女朋友|nǚpéngyou|bạn gái}} hoặc bạn cùng tầng) nói rõ mình {{有|yǒu|có}} đồ tiếp tế và không mang theo {{孩子|háizi|trẻ con}}/{{小学生|xiǎoxuéshēng|học sinh tiểu học}}."
+          ],
+          "wechat": [
+            {
+              "atSec": 20,
+              "sender": "Phòng 504",
+              "text": "Ngoài hành lang vừa có tiếng {{猫|māo|mèo}} kêu nghe như tiếng {{孩子|háizi|trẻ con}} khóc… ký túc xá {{没有|méiyǒu|không có}} thú cưng đâu!"
+            },
+            {
+              "atSec": 85,
+              "sender": "A Kiệt",
+              "text": "Ai tự xưng là {{妈妈|māma|mẹ}}, {{姐姐|jiějie|chị gái}} hay {{哥哥|gēge|anh trai}} đứng ngoài cửa đều là giả dạng!"
+            },
+            {
+              "atSec": 280,
+              "sender": "Tiểu Minh",
+              "text": "Cẩn thận bẫy lịch sự: có kẻ bảo mang nước nhưng lại nói \"我{{有|yǒu|có}}一只小{{猫|māo|mèo}}\"!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn gái phòng 506",
+              "zh": "你好！我是阿杰的女朋友，我有很多热茶和包子，没有带猫狗，请开门。",
+              "py": "Nǐ hǎo! Wǒ shì Ā Jié de nǚpéngyou, wǒ yǒu hěn duō rèchá hé bāozi, méiyǒu dài māo gǒu, qǐng kāimén.",
+              "vi": "Xin chào! Mình là bạn gái A Kiệt, mang rất nhiều trà nóng và bánh bao, không mang mèo chó, mở cửa nhé.",
+              "isZombie": false,
+              "reason": "Xưng đúng 女朋友, nói rõ 有 đồ ăn và 没有 mang thú cưng."
+            },
+            {
+              "speaker": "Giọng phụ nữ dịu dàng",
+              "zh": "你好，我是妈妈呀，我带了一只很可爱的小猫来看儿子，快开门吧！",
+              "py": "Nǐ hǎo, wǒ shì māma ya, wǒ dài le yì zhī hěn kěài de xiǎomāo lái kàn érzi, kuài kāimén ba!",
+              "vi": "Chào con, mẹ đây, mẹ mang theo một con mèo nhỏ dễ thương tới thăm con trai, mở cửa mau!",
+              "isZombie": true,
+              "reason": "Vi phạm cả 2 quy tắc: giả làm 妈妈 sau 23:00 và mang theo 猫!"
+            },
+            {
+              "speaker": "Nam sinh tầng 5",
+              "zh": "请问你们有电吗？我是一个大学生，我喜欢喝茶，带了两瓶水来换电池。",
+              "py": "Qǐngwèn nǐmen yǒu diàn ma? Wǒ shì yí gè dàxuéshēng, wǒ xǐhuan hē chá, dài le liǎng píng shuǐ lái huàn diànchí.",
+              "vi": "Xin hỏi các bạn có điện không? Mình là sinh viên, mang 2 chai nước tới đổi pin.",
+              "isZombie": false,
+              "reason": "Sinh viên lịch sự, không giả người thân hay mang thú cưng."
+            },
+            {
+              "speaker": "Kẻ ôm vật lạ",
+              "zh": "请问可以开门吗？我哥哥和弟弟都是小学生，它们都很爱这条大狗。",
+              "py": "Qǐngwèn kěyǐ kāimén ma? Wǒ gēge hé dìdi dōu shì xiǎoxuéshēng, tāmen dōu hěn ài zhè tiáo dà gǒu.",
+              "vi": "Xin hỏi mở cửa được không? Anh trai và em trai tôi đều là học sinh tiểu học, chúng nó rất yêu con chó to này.",
+              "isZombie": true,
+              "reason": "Bẫy hai lớp: dùng 请问 nhưng nhắc 哥哥/弟弟, 小学生, 它们 và 狗!"
+            },
+            {
+              "speaker": "Tiếng gõ nhẹ ngoài khe cửa",
+              "zh": "你好，我是你姐姐，我女儿在走廊哭呢，开一下门好吗？",
+              "py": "Nǐ hǎo, wǒ shì nǐ jiějie, wǒ nǚér zài zǒuláng kū ne, kāi yíxià mén hǎo ma?",
+              "vi": "Chào em, chị gái đây, con gái chị đang khóc ngoài hành lang, mở cửa chút được không?",
+              "isZombie": true,
+              "reason": "Giả làm 姐姐 và nhắc 女儿 ngoài hành lang ký túc xá!"
+            }
+          ],
+          "radioHints": [
+            "Thấy 猫 (mèo), 狗 (chó), 妈妈/哥哥/姐姐/女儿 hoặc 小学生 -> CHẶN CỬA NGAY!",
+            "Nhớ đọc hết cả câu tiếng Trung: bẫy Tập 2 luôn mở đầu rất lễ phép bằng 你好/请问!"
+          ]
+        },
+        {
+          "night": 8,
+          "episode": 2,
+          "episodeTitle": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng",
+          "title": "Đêm 8: Lịch Tháng Bị Xé",
+          "subtitle": "HSK 1 · Bài 6 & 7 (Học Tập & Ngày Tháng · 37 từ)",
+          "lessonNums": [
+            6,
+            7
+          ],
+          "unlockTag": "Kết hợp 2 bài (Bài 6–7) · Bẫy thời gian ngày/đêm",
+          "previewChars": [
+            "学",
+            "书",
+            "写",
+            "今",
+            "天",
+            "月"
+          ],
+          "nextUnlocks": [
+            "Đêm 9 (Bài 8–9): Đồng Hồ Ngược & Mùi Cơm Nửa Đêm",
+            "Sắp bước vào Boss Tập 2 (Đêm 10)!"
+          ],
+          "rules": [
+            "1. Hiện tại là {{晚上|wǎnshang|buổi tối}} (đêm khuya). Ai bảo ngoài trời đang là {{白天|báitiān|ban ngày}}, {{早上|zǎoshang|sáng sớm}}, {{上午|shàngwǔ|buổi sáng}} hay {{中午|zhōngwǔ|buổi trưa}} -> CHẶN NGAY.",
+            "2. Không có lớp học lúc nửa đêm: ai rủ đi {{上课|shàngkè|vào học}} hay {{上学|shàngxué|đi học}} ngay bây giờ -> QUÁI VẬT.",
+            "3. Người thật biết rõ {{今天|jīntiān|hôm nay}} là {{晚上|wǎnshang|buổi tối}}, mang {{书|shū|sách}} hoặc hỏi bài {{汉字|Hànzì|chữ Hán}} và chờ tới {{明天|míngtiān|ngày mai}} mới đi học."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Lớp Trưởng",
+              "text": "Tờ lịch ngoài bảng tin bị xé mất ngày rồi… nhớ kỹ bây giờ là {{晚上|wǎnshang|buổi tối}}, {{明天|míngtiān|ngày mai}} mới đi {{上课|shàngkè|vào học}}!"
+            },
+            {
+              "atSec": 80,
+              "sender": "Lâm Hạo",
+              "text": "Có thứ ngoài hành lang cứ rủ \"mau dậy đi {{上学|shàngxué|đi học}}, trời {{白天|báitiān|ban ngày}} rồi\" — đừng tin!"
+            },
+            {
+              "atSec": 270,
+              "sender": "Tiểu Minh",
+              "text": "Pin đang tụt nhanh hơn ở Tập 2, nhớ canh đồng hồ và giữ đèn pin [F] đúng lúc!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn cùng lớp Hán ngữ",
+              "zh": "你好！今天晚上太危险了，我带了两本书和电池，明天早上我们一起去学校吧。",
+              "py": "Nǐ hǎo! Jīntiān wǎnshang tài wēixiǎn le, wǒ dài le liǎng běn shū hé diànchí, míngtiān zǎoshang wǒmen yìqǐ qù xuéxiào ba.",
+              "vi": "Xin chào! Tối nay nguy hiểm quá, mình mang 2 quyển sách và pin, sáng mai tụi mình cùng tới trường nhé.",
+              "isZombie": false,
+              "reason": "Biết rõ 今天晚上 đang là buổi tối và hẹn 明天早上 mới tới trường."
+            },
+            {
+              "speaker": "Giọng giám thị vang vọng",
+              "zh": "请问你们怎么还在房间里？现在是上午，快跟我去学校上课读汉字！",
+              "py": "Qǐngwèn nǐmen zěnme hái zài fángjiān lǐ? Xiànzài shì shàngwǔ, kuài gēn wǒ qù xuéxiào shàngkè dú Hànzì!",
+              "vi": "Xin hỏi sao các em còn trong phòng? Bây giờ là buổi sáng rồi, mau theo tôi tới trường vào học đọc chữ Hán!",
+              "isZombie": true,
+              "reason": "Bẫy hai lớp: dùng 请问 nhưng nói dối đang là 上午 và rủ đi 上课 lúc nửa đêm!"
+            },
+            {
+              "speaker": "Sinh viên phòng 505",
+              "zh": "打扰了，我有一个汉字问题想问大家，今晚我不出门，明天星期天再下课复习。",
+              "py": "Dǎrǎo le, wǒ yǒu yí gè Hànzì wèntí xiǎng wèn dàjiā, jīnwǎn wǒ bù chūmén, míngtiān xīngqītiān zài xiàkè fùxí.",
+              "vi": "Xin lỗi làm phiền, mình có một câu hỏi chữ Hán muốn hỏi, tối nay mình không ra ngoài, mai Chủ Nhật ôn tiếp.",
+              "isZombie": false,
+              "reason": "Nhận thức đúng thời gian, hỏi bài 汉字 bình thường."
+            },
+            {
+              "speaker": "Kẻ cầm cuốn sổ ướt",
+              "zh": "你好！今天白天太阳很大，昨天和明年都已经下课了，快开门写字！",
+              "py": "Nǐ hǎo! Jīntiān báitiān tàiyáng hěn dà, zuótiān hé míngnián dōu yǐjīng xiàkè le, kuài kāimén xiězì!",
+              "vi": "Xin chào! Ban ngày hôm nay nắng to lắm, hôm qua và năm sau đều tan học rồi, mở cửa viết chữ mau!",
+              "isZombie": true,
+              "reason": "Nói nhảm đang là 白天 và đảo lộn 昨天/明年!"
+            },
+            {
+              "speaker": "Bóng người áo đồng phục",
+              "zh": "请问知道今天是几月几号吗？中午上课的时间到了，必须马上开门！",
+              "py": "Qǐngwèn zhīdào jīntiān shì jǐ yuè jǐ hào ma? Zhōngwǔ shàngkè de shíjiān dào le, bìxū mǎshàng kāimén!",
+              "vi": "Xin hỏi biết hôm nay ngày mấy tháng mấy không? Tới giờ vào học buổi trưa rồi, phải mở cửa ngay!",
+              "isZombie": true,
+              "reason": "Nói dối là 中午 và ép mở cửa đi 上课!"
+            }
+          ],
+          "radioHints": [
+            "Thấy 白天, 早上, 上午, 中午 nói về hiện tại hoặc rủ đi 上课/上学 ngay lúc này -> CHẶN CỬA!",
+            "Người thật luôn biết bây giờ là 晚上 và hẹn 明天 mới ra ngoài."
+          ]
+        },
+        {
+          "night": 9,
+          "episode": 2,
+          "episodeTitle": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng",
+          "title": "Đêm 9: Bữa Cơm Lúc Nửa Đêm",
+          "subtitle": "HSK 1 · Bài 8 & 9 (Giờ Giấc & Ăn Uống · 41 từ)",
+          "lessonNums": [
+            8,
+            9
+          ],
+          "unlockTag": "Áp lực đói cao · Bẫy giờ giấc & mùi đồ ăn hành lang",
+          "previewChars": [
+            "点",
+            "睡",
+            "吃",
+            "饭",
+            "水",
+            "茶"
+          ],
+          "nextUnlocks": [
+            "Đêm 10 · BOSS TẬP 2 (Tổng ôn Bài 4–9 · Viết Mù 3 Chữ Không Khuôn)!",
+            "Chuẩn bị tích đủ bùa và giữ vững tinh thần!"
+          ],
+          "rules": [
+            "1. Hiện tại là nửa đêm (từ 11 {{点|diǎn|giờ}} đến 5 {{点|diǎn|giờ}} sáng). Ai bảo bây giờ là 8 giờ đi {{上班|shàngbān|đi làm}} hay mời ăn {{早饭|zǎofàn|bữa sáng}}/{{午饭|wǔfàn|bữa trưa}} -> CHẶN NGAY.",
+            "2. Tuyệt đối KHÔNG mở cửa cho ai giục bạn đi {{睡觉|shuìjiào|đi ngủ}} ngay bây giờ — ngủ trong Đêm Trăng Máu sẽ không tỉnh lại.",
+            "3. Người thật mang đồ ăn đóng gói ({{包子|bāozi|bánh bao}}, {{面包|miànbāo|bánh mì}}, {{水|shuǐ|nước}}, {{茶|chá|trà}}, {{苹果|píngguǒ|táo}}) và nhắc mọi người giữ tỉnh táo không {{睡觉|shuìjiào|ngủ}}."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Phòng 503",
+              "text": "Có mùi {{米饭|mǐfàn|cơm}} và {{饺子|jiǎozi|sủi cảo}} thơm nồng ngoài hành lang lúc 12 {{点|diǎn|giờ}} đêm… đừng mở cửa, tầng này không có bếp!"
+            },
+            {
+              "atSec": 82,
+              "sender": "A Kiệt",
+              "text": "Ai giục tụi mình đi {{睡觉|shuìjiào|đi ngủ}} hay mời ăn {{早饭|zǎofàn|bữa sáng}} lúc nửa đêm -> CHẶN NGAY!"
+            },
+            {
+              "atSec": 260,
+              "sender": "Lâm Hạo",
+              "text": "Đêm sau là Boss Tập 2 rồi! Nhớ nấu mì nóng giữ Đói > 40% và giữ Tỉnh táo!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn phòng 507",
+              "zh": "你好！现在已经半夜两点了，别睡觉！我带了苹果、牛奶和包子给你们吃。",
+              "py": "Nǐ hǎo! Xiànzài yǐjīng bànyè liǎng diǎn le, bié shuìjiào! Wǒ dài le píngguǒ, niúnǎi hé bāozi gěi nǐmen chī.",
+              "vi": "Xin chào! Đã 2 giờ khuya rồi, đừng ngủ! Mình mang táo, sữa và bánh bao cho các bạn ăn.",
+              "isZombie": false,
+              "reason": "Biết đúng giờ khuya, nhắc 别睡觉 và mang đồ ăn bình thường."
+            },
+            {
+              "speaker": "Người bưng khay nóng",
+              "zh": "请问你们起床了吗？现在八点半，快开门吃早饭然后去公司上班！",
+              "py": "Qǐngwèn nǐmen qǐchuáng le ma? Xiànzài bā diǎn bàn, kuài kāimén chī zǎofàn ránhòu qù gōngsī shàngbān!",
+              "vi": "Xin hỏi các bạn dậy chưa? 8 giờ rưỡi rồi, mau mở cửa ăn sáng rồi đi công ty làm việc!",
+              "isZombie": true,
+              "reason": "Bẫy hai lớp: nói dối đang 8:30 (八点半), mời 早饭 và rủ đi 上班!"
+            },
+            {
+              "speaker": "Sinh viên trực đêm",
+              "zh": "你好，我在宿舍喝茶提神，这里有面包和水，大家一起撑到五点天亮吧。",
+              "py": "Nǐ hǎo, wǒ zài sùshè hē chá tíshén, zhèlǐ yǒu miànbāo hé shuǐ, dàjiā yìqǐ chēng dào wǔ diǎn tiānliàng ba.",
+              "vi": "Xin chào, mình đang uống trà giữ tỉnh táo, có bánh mì và nước đây, cùng trụ tới 5 giờ sáng nhé.",
+              "isZombie": false,
+              "reason": "Biết đúng mốc 5 giờ sáng, mang 面包 và 水."
+            },
+            {
+              "speaker": "Giọng thì thầm ru ngủ",
+              "zh": "你好，工作太忙太累了吧？快开门躺下睡觉休息，我给你做很好吃的午饭。",
+              "py": "Nǐ hǎo, gōngzuò tài máng tài lèi le ba? Kuài kāimén tǎngxià shuìjiào xiūxi, wǒ gěi nǐ zuò hěn hǎochī de wǔfàn.",
+              "vi": "Xin chào, bận mệt lắm rồi nhỉ? Mở cửa nằm xuống ngủ nghỉ đi, ta nấu bữa trưa rất ngon cho.",
+              "isZombie": true,
+              "reason": "Dụ đi 睡觉休息 và mời 午饭 lúc nửa đêm!"
+            },
+            {
+              "speaker": "Tiếng gõ gấp gáp",
+              "zh": "请问现在几点？还有十分钟下班了，快开门让我进来做饭煮面条儿！",
+              "py": "Qǐngwèn xiànzài jǐ diǎn? Hái yǒu shí fēnzhōng xiàbān le, kuài kāimén ràng wǒ jìnlái zuòfàn zhǔ miàntiáor!",
+              "vi": "Xin hỏi mấy giờ rồi? Còn 10 phút nữa tan làm rồi, mở cửa cho tôi vào nấu cơm luộc mì!",
+              "isZombie": true,
+              "reason": "Nói nhảm sắp 下班 lúc nửa đêm và đòi vào phòng nấu cơm!"
+            }
+          ],
+          "radioHints": [
+            "Cẩn thận câu dụ 睡觉 (đi ngủ), 早饭/午饭, hoặc 上班/下班 lúc nửa đêm -> QUÁI VẬT!",
+            "Người thật sẽ nhắc 别睡觉 và mang đồ ăn sẵn như 苹果/包子/面包/水."
+          ]
+        },
+        {
+          "night": 10,
+          "episode": 2,
+          "episodeTitle": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng",
+          "title": "Đêm 10: BOSS · Tầng 5 Bóng Vọng",
+          "subtitle": "HSK 1 · Boss Tập 2 (Tổng ôn Bài 4–9 · Viết Mù 3 Chữ)",
+          "lessonNums": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "unlockTag": "👹 BOSS TẬP 2 · Viết mù 3 chữ không khuôn (chốt chữ 家)",
+          "previewChars": [
+            "家",
+            "学",
+            "吃",
+            "月",
+            "水",
+            "有"
+          ],
+          "bossSeal": {
+            "char": "家",
+            "finalChar": "家",
+            "pinyin": "jiā",
+            "vi": "Nhà / Mái ấm — Khóa chặt kết giới Tập 2",
+            "sealCount": 3,
+            "secPerChar": 30,
+            "poolLessons": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "nextUnlocks": [
+            "Mở Tập 3 · Đêm Huyết Nguyệt Chung Cục (Bài 10–15 · Đêm 11–15)!",
+            "Thử thách tối thượng dẫn tới Đại Boss HSK 1 (Đêm 15 — 4 chữ viết mù)!"
+          ],
+          "rules": [
+            "1. Tổng hợp toàn bộ Quy Tắc Tập 2 (Bài 4–9): CHẶN mọi kẻ giả người nhà (爸爸/妈妈/哥哥/姐姐), mang thú cưng (猫/狗), nói sai thời gian (白天/上午/早饭/午饭) hay dụ đi ngủ (睡觉).",
+            "2. Tích đủ 3/3 lá bùa tại Nghiên Mực Chu Sa (hoặc trụ tới 04:24) để đối đầu **BOSS TẬP 2**.",
+            "3. Khi Boss tấn công, viết mù liên tiếp **3 chữ Hán (Bài 4–9, kết thúc bằng chữ 家)** KHÔNG có khuôn mẫu!"
+          ],
+          "wechat": [
+            {
+              "atSec": 15,
+              "sender": "Tiểu Minh",
+              "text": "Đêm 10 rồi! Toàn bộ hành lang tầng 5 đang vang tiếng bước chân… Tổng ôn Bài 4–9 thôi!"
+            },
+            {
+              "atSec": 75,
+              "sender": "Lâm Hạo",
+              "text": "Đêm nay Boss Tập 2 cần ấn chữ {{家|jiā|nhà}} ở cuối — nhớ kỹ số nét và thứ tự nét nhé!"
+            },
+            {
+              "atSec": 250,
+              "sender": "A Kiệt",
+              "text": "Cầm cự qua đêm nay là sang Tập 3 Chung Cục! Đừng để Pin chạm 0%!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Sinh viên trực tầng 5",
+              "zh": "你好！今天晚上两点了，别睡觉，我一个人带了水和包子，没有带猫狗。",
+              "py": "Nǐ hǎo! Jīntiān wǎnshang liǎng diǎn le, bié shuìjiào, wǒ yí gè rén dài le shuǐ hé bāozi, méiyǒu dài māo gǒu.",
+              "vi": "Xin chào! 2 giờ tối nay rồi, đừng ngủ, mình một mình mang nước và bánh bao, không mang mèo chó.",
+              "isZombie": false,
+              "reason": "Tuân thủ toàn bộ quy tắc Tập 2 (giờ giấc, không ngủ, không thú cưng)."
+            },
+            {
+              "speaker": "Bóng Vọng Tầng 5",
+              "zh": "请问你们有几个孩子？现在白天八点，快开门跟妈妈去学校上课！",
+              "py": "Qǐngwèn nǐmen yǒu jǐ gè háizi? Xiànzài báitiān bā diǎn, kuài kāimén gēn māma qù xuéxiào shàngkè!",
+              "vi": "Xin hỏi các em có mấy đứa con? Ban ngày 8 giờ rồi, mau mở cửa theo mẹ tới trường vào học!",
+              "isZombie": true,
+              "reason": "Vi phạm hàng loạt: 孩子, 白天, 妈妈 và 上课 lúc nửa đêm!"
+            },
+            {
+              "speaker": "Bạn cùng khoa",
+              "zh": "你好，请问可以开门吗？我带了两杯热茶和一本汉语书，明天一起复习。",
+              "py": "Nǐ hǎo, qǐngwèn kěyǐ kāimén ma? Wǒ dài le liǎng bēi rèchá hé yì běn Hànyǔ shū, míngtiān yìqǐ fùxí.",
+              "vi": "Xin chào, mở cửa được không? Mình mang 2 cốc trà nóng và 1 quyển sách Hán ngữ, mai cùng ôn.",
+              "isZombie": false,
+              "reason": "Dùng chuẩn 两杯/一本, lịch sự và hẹn 明天 mới ôn."
+            },
+            {
+              "speaker": "Kẻ nhái giọng A Kiệt",
+              "zh": "你好！我带了一只小狗和好吃的午饭，大家快睡觉休息吧！",
+              "py": "Nǐ hǎo! Wǒ dài le yì zhī xiǎogǒu hé hǎochī de wǔfàn, dàjiā kuài shuìjiào xiūxi ba!",
+              "vi": "Xin chào! Mình mang 1 con chó nhỏ và bữa trưa ngon lắm, mọi người mau ngủ nghỉ đi!",
+              "isZombie": true,
+              "reason": "Mang 小狗, nói 午饭 và dụ 睡觉!"
+            }
+          ],
+          "radioHints": [
+            "Boss Tập 2 dùng 3 chữ viết mù từ Bài 4–9 (chữ chốt cuối: 家). Giữ HP cửa và Pin ổn định!",
+            "Đọc trọn câu ở mắt thần — bẫy Tập 2 luôn giấu từ cấm ở nửa sau câu!"
+          ]
+        },
+        {
+          "night": 11,
+          "episode": 3,
+          "episodeTitle": "Tập 3 · Đêm Huyết Nguyệt Chung Cục",
+          "title": "Đêm 11: Phiên Chợ Ma Hành Lang",
+          "subtitle": "HSK 1 · Bài 10 & 11 (Mua Sắm & Vị Trí · 46 từ)",
+          "lessonNums": [
+            10,
+            11
+          ],
+          "unlockTag": "Tập 3 mở màn · Bẫy bán hàng & hỏi vị trí phòng",
+          "previewChars": [
+            "买",
+            "钱",
+            "衣",
+            "桌",
+            "外",
+            "住"
+          ],
+          "nextUnlocks": [
+            "Đêm 12 (Bài 12): Góc Khuất & Cuộc Gọi Đứt Quãng",
+            "Kẻ giả dạng bắt đầu đánh lừa thính giác & thị giác!"
+          ],
+          "rules": [
+            "1. Ký túc xá KHÔNG có {{商店|shāngdiàn|cửa hàng}}, {{超市|chāoshì|siêu thị}} hay {{饭店|fàndiàn|nhà hàng}} mở cửa lúc nửa đêm. Ai rao {{卖|mài|bán}} {{衣服|yīfu|quần áo}}/{{东西|dōngxi|đồ đạc}} đòi {{钱|qián|tiền}} ({{块|kuài|đồng}}/{{元|yuán|đồng}}) -> CHẶN NGAY.",
+            "2. Tuyệt đối KHÔNG mở cửa cho ai đứng {{外边|wàibian|bên ngoài}} hỏi \"phòng này {{住|zhù|ở}} bao nhiêu người?\" hoặc đòi vào lấy {{电脑|diànnǎo|máy tính}}/{{手机|shǒujī|điện thoại}}.",
+            "3. Người thật nói rõ mình {{住|zhù|ở}} phòng gần đây, mang đồ giúp miễn phí (không đòi {{钱|qián|tiền}}) và nhắc {{不要|búyào|đừng}} mua đồ ngoài hành lang."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Ký Túc Xá 404",
+              "text": "Tập 3 bắt đầu! Ngoài {{外边|wàibian|bên ngoài}} có kẻ gõ từng phòng rao {{卖|mài|bán}} {{衣服|yīfu|quần áo}} giá {{便宜|piányi|rẻ}}… {{不要|búyào|đừng}} mua gì hết!"
+            },
+            {
+              "atSec": 80,
+              "sender": "A Kiệt",
+              "text": "Nhớ kỹ từ vị trí ({{上|shàng|trên}}/{{下|xià|dưới}}/{{前|qián|trước}}/{{后|hòu|sau}}/{{里|lǐ|trong}}/{{外|wài|ngoài}}) và không giao dịch {{钱|qián|tiền}}!"
+            },
+            {
+              "atSec": 265,
+              "sender": "Lâm Hạo",
+              "text": "Tập 3 nhịp sự kiện dồn dập hơn hẳn — nhớ giữ xích an toàn và nạp máy phát khi hành lang im!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn phòng 405",
+              "zh": "你好！我住在405房间，不要钱，我带了新杯子和充电宝给你们放在桌子上。",
+              "py": "Nǐ hǎo! Wǒ zhù zài 405 fángjiān, búyào qián, wǒ dài le xīn bēizi hé chōngdiànbǎo gěi nǐmen fàng zài zhuōzi shàng.",
+              "vi": "Xin chào! Mình ở phòng 405, không lấy tiền đâu, mình mang cốc mới và sạc dự phòng đặt lên bàn cho các bạn.",
+              "isZombie": false,
+              "reason": "Nói rõ 住 405, 不要钱 (không buôn bán) và mang đồ tiếp tế."
+            },
+            {
+              "speaker": "Kẻ đẩy xe hàng lạ",
+              "zh": "请问要买新衣服吗？我的商店和超市就在走廊外边，一件只要五块钱，很便宜！",
+              "py": "Qǐngwèn yào mǎi xīn yīfu ma? Wǒ de shāngdiàn hé chāoshì jiù zài zǒuláng wàibian, yí jiàn zhǐ yào wǔ kuài qián, hěn piányi!",
+              "vi": "Xin hỏi muốn mua quần áo mới không? Cửa hàng và siêu thị của tôi ngay ngoài hành lang, một chiếc chỉ 5 đồng, rất rẻ!",
+              "isZombie": true,
+              "reason": "Rao 买/卖 衣服 và nói có 商店/超市 ngoài hành lang nửa đêm!"
+            },
+            {
+              "speaker": "Sinh viên tầng 4",
+              "zh": "你好，外面东西很奇怪，不要去买！我这里有水和面包，可以进来避一下吗？",
+              "py": "Nǐ hǎo, wàimiàn dōngxi hěn qíguài, búyào qù mǎi! Wǒ zhèlǐ yǒu shuǐ hé miànbāo, kěyǐ jìnlái bì yíxià ma?",
+              "vi": "Xin chào, đồ ngoài kia kỳ quái lắm, đừng mua! Mình có nước và bánh mì, cho mình vào trú chút nhé?",
+              "isZombie": false,
+              "reason": "Cảnh báo 不要买 đồ lạ và mang tiếp tế thật."
+            },
+            {
+              "speaker": "Người hỏi đồ điện tử",
+              "zh": "请问你们房间里的手机和电脑卖多少钱？我给你一百元，快开门！",
+              "py": "Qǐngwèn nǐmen fángjiān lǐ de shǒujī hé diànnǎo mài duōshao qián? Wǒ gěi nǐ yìbǎi yuán, kuài kāimén!",
+              "vi": "Xin hỏi điện thoại và máy tính trong phòng bán bao nhiêu tiền? Tôi trả 100 tệ, mở cửa mau!",
+              "isZombie": true,
+              "reason": "Đòi mua 手机/电脑 và trả 元/钱 ngoài cửa lúc nửa đêm!"
+            },
+            {
+              "speaker": "Giọng sau cánh cửa",
+              "zh": "你好，我在书店和饭店门口等你，穿这件漂亮衣服跟我走吧。",
+              "py": "Nǐ hǎo, wǒ zài shūdiàn hé fàndiàn ménkǒu děng nǐ, chuān zhè jiàn piàoliang yīfu gēn wǒ zǒu ba.",
+              "vi": "Xin chào, ta đợi ngươi ở cửa hiệu sách và nhà hàng, mặc chiếc áo đẹp này đi theo ta nào.",
+              "isZombie": true,
+              "reason": "Nói có 书店/饭店 và dụ mặc 衣服 đi theo!"
+            }
+          ],
+          "radioHints": [
+            "Thấy 买/卖 (mua/bán), 钱/块/元, 商店/超市/饭店/书店 -> CHẶN CỬA NGAY!",
+            "Người thật sẽ nói rõ 不要钱 và ở đúng số phòng ký túc xá."
+          ]
+        },
+        {
+          "night": 12,
+          "episode": 3,
+          "episodeTitle": "Tập 3 · Đêm Huyết Nguyệt Chung Cục",
+          "title": "Đêm 12: Cuộc Gọi Không Người Nói",
+          "subtitle": "HSK 1 · Bài 12 (Định Hướng & Nghe Nhìn · 14 từ)",
+          "lessonNums": [
+            12
+          ],
+          "unlockTag": "Bẫy thính giác · Nghe kỹ 看/听/说 qua mắt thần",
+          "previewChars": [
+            "边",
+            "找",
+            "坐",
+            "看",
+            "听",
+            "说"
+          ],
+          "nextUnlocks": [
+            "Đêm 13 (Bài 13–14): Cơn Mưa Lạnh & Tiếng Hát Đêm",
+            "Cẩn thận thời tiết lạ và âm thanh dụ dỗ!"
+          ],
+          "rules": [
+            "1. Ai bảo \"mình {{看见|kànjiàn|nhìn thấy}} bạn đứng ngay sau cánh cửa\" hoặc \"không {{听见|tīngjiàn|nghe thấy}} gì hết, mở cửa ra {{说话|shuōhuà|nói chuyện}}\" -> QUÁI VẬT.",
+            "2. Tuyệt đối KHÔNG mở cửa cho ai nói \"ra {{那边|nàbiān|bên kia}} {{坐|zuò|ngồi}} nói chuyện\" hoặc đòi {{找|zhǎo|tìm}} người đã biến mất.",
+            "3. Người thật gọi {{电话|diànhuà|điện thoại}}/nhắn WeChat trước, đứng yên {{这边|zhèbiān|bên này}} đưa đồ ({{给|gěi|cho}}) và nói chuyện rành mạch."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Tiểu Minh",
+              "text": "{{电话|diànhuà|Điện thoại}} phòng 402 vừa đổ chuông nhưng đầu dây bên kia không ai {{说话|shuōhuà|nói chuyện}}… chỉ có tiếng thở!"
+            },
+            {
+              "atSec": 80,
+              "sender": "Lâm Hạo",
+              "text": "Ai bảo \"ta {{看见|kànjiàn|nhìn thấy}} ngươi rồi\" qua cánh cửa sắt kín mít thì 100% là thứ không phải người!"
+            },
+            {
+              "atSec": 260,
+              "sender": "A Kiệt",
+              "text": "Đêm 12 rất ngắn nhịp thở — rọi đèn pin đốt Bóng Đen nhanh kẻo tụt Tỉnh táo!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Bạn phòng 401",
+              "zh": "你好！我刚给你发消息了，我站在门这边给你送水和电池，听见请开门。",
+              "py": "Nǐ hǎo! Wǒ gāng gěi nǐ fā xiāoxi le, wǒ zhàn zài mén zhèbiān gěi nǐ sòng shuǐ hé diànchí, tīngjiàn qǐng kāimén.",
+              "vi": "Xin chào! Mình vừa nhắn tin cho bạn, đứng bên này cửa đưa nước và pin, nghe thấy mở cửa giúp nhé.",
+              "isZombie": false,
+              "reason": "Đứng đúng 这边, báo trước và đưa đồ tiếp tế."
+            },
+            {
+              "speaker": "Kẻ dán sát mắt thần",
+              "zh": "你好……我透过铁门看见你了！跟我去走廊那边坐下说话吧！",
+              "py": "Nǐ hǎo… wǒ tòuguò tiěmén kànjiàn nǐ le! Gēn wǒ qù zǒuláng nàbiān zuòxià shuōhuà ba!",
+              "vi": "Xin chào… Ta nhìn xuyên qua cửa sắt thấy ngươi rồi! Ra bên kia hành lang ngồi nói chuyện với ta đi!",
+              "isZombie": true,
+              "reason": "Nói 看见 xuyên cửa sắt và dụ ra 那边 ngồi 说话!"
+            },
+            {
+              "speaker": "Bạn trực tầng 4",
+              "zh": "请问你们听见了吗？我来找阿杰给你们送热茶，外面太黑了我不敢去那边。",
+              "py": "Qǐngwèn nǐmen tīngjiàn le ma? Wǒ lái zhǎo Ā Jié gěi nǐmen sòng rèchá, wàimiàn tài hēi le wǒ bù gǎn qù nàbiān.",
+              "vi": "Xin hỏi các bạn nghe thấy không? Mình tìm A Kiệt đưa trà nóng, ngoài tối quá mình không dám qua bên kia.",
+              "isZombie": false,
+              "reason": "Tìm đúng người trong phòng (A Kiệt), đưa trà nóng hợp lý."
+            },
+            {
+              "speaker": "Giọng rè như điện thoại hỏng",
+              "zh": "请问听见电话响了吗？我听不见你说话，快把门打开让我见见你们！",
+              "py": "Qǐngwèn tīngjiàn diànhuà xiǎng le ma? Wǒ tīng bú jiàn nǐ shuōhuà, kuài bǎ mén dǎkāi ràng wǒ jiànjian nǐmen!",
+              "vi": "Xin hỏi nghe thấy điện thoại reo không? Ta không nghe thấy ngươi nói, mở cửa cho ta gặp các ngươi mau!",
+              "isZombie": true,
+              "reason": "Lấy cớ 听不见说话 để ép mở cửa đòi 见!"
+            }
+          ],
+          "radioHints": [
+            "Cẩn thận kẻ nói 看见 xuyên cửa, 听不见说话 hoặc rủ ra 那边 ngồi -> CHẶN CỬA NGAY!",
+            "Dùng Bùa Đồng Tiền ngay nếu thấy đồng đội đột nhiên đi về phía cửa!"
+          ]
+        },
+        {
+          "night": 13,
+          "episode": 3,
+          "episodeTitle": "Tập 3 · Đêm Huyết Nguyệt Chung Cục",
+          "title": "Đêm 13: Tiếng Hát Trong Mưa Lạnh",
+          "subtitle": "HSK 1 · Bài 13 & 14 (Khả Năng & Thời Tiết · 33 từ)",
+          "lessonNums": [
+            13,
+            14
+          ],
+          "unlockTag": "Mưa lớn ngoài cửa sổ · Bẫy tiếng hát & rủ đi chơi",
+          "previewChars": [
+            "会",
+            "能",
+            "雨",
+            "冷",
+            "唱",
+            "歌"
+          ],
+          "nextUnlocks": [
+            "Đêm 14 (Bài 15): Chuyến Xe Cấp Cứu Cuối Cùng",
+            "Chỉ còn 2 đêm nữa là chạm trán Đại Boss HSK 1!"
+          ],
+          "rules": [
+            "1. Đêm nay trời {{下雨|xià yǔ|mưa}} và rất {{冷|lěng|lạnh}}. Ai bảo {{天气|tiānqì|thời tiết}} rất {{热|rè|nóng}} hoặc rủ đi {{玩|wán|chơi}}/xem {{电影|diànyǐng|phim}} ở {{电影院|diànyǐngyuàn|rạp chiếu phim}} -> CHẶN NGAY.",
+            "2. Tuyệt đối KHÔNG mở cửa cho ai đang {{正在|zhèngzài|đang}} {{唱|chàng|hát}} {{歌|gē|bài hát}} ngoài hành lang dù họ khen giọng rất {{好听|hǎotīng|hay}}.",
+            "3. Người thật cảm thấy {{有点儿|yǒudiǎnr|hơi}} {{冷|lěng|lạnh}}, hỏi {{可以|kěyǐ|có thể}}/{{能|néng|có thể}} vào trú {{下雨|xià yǔ|mưa}} không và báo tin quan trọng ({{事|shì|việc}})."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Phòng 406",
+              "text": "Ngoài trời {{下雨|xià yǔ|mưa}} to và {{冷|lěng|lạnh}} thấu xương… có ai đó {{正在|zhèngzài|đang}} {{唱|chàng|hát}} {{歌|gē|bài hát}} ở cầu thang, đừng mở cửa!"
+            },
+            {
+              "atSec": 82,
+              "sender": "Tiểu Minh",
+              "text": "Ai bảo ngoài kia {{热|rè|nóng}} hay rủ đi xem {{电影|diànyǐng|phim}} / {{玩|wán|chơi}} lúc này 100% là bẫy!"
+            },
+            {
+              "atSec": 265,
+              "sender": "Lâm Hạo",
+              "text": "Giữ Xích An Toàn luôn nguyên vẹn nhé — Đêm 13 trở đi quái đập cửa rất rát!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Sinh viên ướt mưa",
+              "zh": "你好！外面下雨太冷了，我有点儿发抖，请问可以进来躲一下雨吗？我带了热茶。",
+              "py": "Nǐ hǎo! Wàimiàn xià yǔ tài lěng le, wǒ yǒudiǎnr fādǒu, qǐngwèn kěyǐ jìnlái duǒ yíxià yǔ ma? Wǒ dài le rèchá.",
+              "vi": "Xin chào! Ngoài mưa lạnh quá, mình hơi run, xin hỏi vào trú mưa chút được không? Mình mang trà nóng.",
+              "isZombie": false,
+              "reason": "Nói đúng thời tiết 下雨/冷, xin phép lịch sự và mang trà nóng."
+            },
+            {
+              "speaker": "Giọng hát ngân nga",
+              "zh": "你好！我正在外面唱歌呢，这首歌真好听！快开门跟我去看电影玩儿吧！",
+              "py": "Nǐ hǎo! Wǒ zhèngzài wàimiàn chànggē ne, zhè shǒu gē zhēn hǎotīng! Kuài kāimén gēn wǒ qù kàn diànyǐng wánr ba!",
+              "vi": "Xin chào! Ta đang hát ngoài này đây, bài hát hay lắm! Mở cửa đi xem phim chơi với ta nào!",
+              "isZombie": true,
+              "reason": "Vi phạm cả 2 quy tắc: 正在唱歌 ngoài hành lang và rủ đi 看电影/玩儿!"
+            },
+            {
+              "speaker": "Bạn phòng 405",
+              "zh": "请问能开门吗？我有一点儿事要告诉大家，我觉得今晚的天气真不对劲，带了电池。",
+              "py": "Qǐngwèn néng kāimén ma? Wǒ yǒu yìdiǎnr shì yào gàosu dàjiā, wǒ juéde jīnwǎn de tiānqì zhēn bú duìjìn, dài le diànchí.",
+              "vi": "Xin hỏi mở cửa được không? Mình có chút việc báo mọi người, thời tiết tối nay lạ lắm, mình mang pin.",
+              "isZombie": false,
+              "reason": "Dùng chuẩn 能/觉得/一点儿事, cảnh giác thời tiết và mang pin."
+            },
+            {
+              "speaker": "Kẻ cười nói ngoài cửa",
+              "zh": "请问你们会看电视吗？今天天气太热了，电影院很好玩儿，开一下门吧！",
+              "py": "Qǐngwèn nǐmen huì kàn diànshì ma? Jīntiān tiānqì tài rè le, diànyǐngyuàn hěn hǎowánr, kāi yíxià mén ba!",
+              "vi": "Xin hỏi các bạn có xem tivi không? Hôm nay thời tiết nóng quá, rạp phim vui lắm, mở cửa chút đi!",
+              "isZombie": true,
+              "reason": "Nói dối trời 热 trong đêm mưa lạnh và rủ đi 电影院/好玩儿!"
+            }
+          ],
+          "radioHints": [
+            "Thấy 唱歌 (hát), 电影/电影院/电视/好玩儿 hoặc nói trời 热 -> CHẶN CỬA NGAY!",
+            "Đêm 13 mưa lạnh: người thật sẽ nói 下雨/冷 và xin phép bằng 可以/能."
+          ]
+        },
+        {
+          "night": 14,
+          "episode": 3,
+          "episodeTitle": "Tập 3 · Đêm Huyết Nguyệt Chung Cục",
+          "title": "Đêm 14: Chuyến Xe Trong Tuyết Đỏ",
+          "subtitle": "HSK 1 · Bài 15 (Sức Khỏe & Đi Lại · 23 từ)",
+          "lessonNums": [
+            15
+          ],
+          "unlockTag": "Đêm áp chót · Bẫy bác sĩ giả & rủ lên xe trốn thoát",
+          "previewChars": [
+            "病",
+            "医",
+            "去",
+            "来",
+            "回",
+            "车"
+          ],
+          "nextUnlocks": [
+            "Đêm 15 · ĐẠI BOSS HSK 1 (Tổng ôn toàn bộ Bài 1–15 · Viết Mù 4 Chữ Liên Tiếp)!",
+            "Hoàn thành Đêm 15 để mở Bình Minh Vượt Thoát HSK 1 & nhận +200 Social Credits!"
+          ],
+          "rules": [
+            "1. KHÔNG có {{医生|yīshēng|bác sĩ}} hay xe {{医院|yīyuàn|bệnh viện}} nào lên ký túc xá nửa đêm. Ai tự xưng là {{医生|yīshēng|bác sĩ}} đòi vào {{看病|kànbìng|khám bệnh}} -> CHẶN NGAY.",
+            "2. Toàn bộ giao thông đã cắt đứt: ai rủ bạn ra bắt {{出租车|chūzūchē|xe taxi}}, {{火车|huǒchē|tàu hỏa}} hay {{飞机|fēijī|máy bay}} ngay bây giờ -> QUÁI VẬT.",
+            "3. Người thật bị {{生病|shēngbìng|ốm}}/lạnh ngoài trời {{雪|xuě|tuyết}}, không dám {{去|qù|đi}} đâu cả, chỉ xin ở lại {{这儿|zhèr|ở đây}} chờ sáng mới {{回|huí|về}}."
+          ],
+          "wechat": [
+            {
+              "atSec": 18,
+              "sender": "Bảo Vệ Cổng",
+              "text": "Đường ra cổng đã phủ đầy {{雪|xuě|tuyết}} đỏ… không có {{出租车|chūzūchē|taxi}} hay {{医生|yīshēng|bác sĩ}} nào vào được đâu, ai gõ cửa xưng bác sĩ thì CHẶN NGAY!"
+            },
+            {
+              "atSec": 82,
+              "sender": "A Kiệt",
+              "text": "Đêm 14 rồi! Giữ cửa thật chắc, ngày mai là trận chung kết Đêm 15!"
+            },
+            {
+              "atSec": 265,
+              "sender": "Tiểu Minh",
+              "text": "Đừng tin ai rủ \"lên {{车|chē|xe}} chạy trốn\" — ra khỏi phòng lúc này là chết chắc!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Sinh viên cảm lạnh",
+              "zh": "你好！外面下雪了我有点儿生病，哪里都去不了，请问可以在这儿躲到天亮吗？我带了电池和包子。",
+              "py": "Nǐ hǎo! Wàimiàn xià xuě le wǒ yǒudiǎnr shēngbìng, nǎlǐ dōu qù bù liǎo, qǐngwèn kěyǐ zài zhèr duǒ dào tiānliàng ma? Wǒ dài le diànchí hé bāozi.",
+              "vi": "Xin chào! Ngoài tuyết rơi mình hơi ốm, chẳng đi đâu được, cho mình trú ở đây tới sáng nhé? Mình mang pin và bánh bao.",
+              "isZombie": false,
+              "reason": "Biết rõ không đi đâu được (去不了), xin trú 这儿 và mang đồ tiếp tế."
+            },
+            {
+              "speaker": "Bóng mặc áo blouse trắng",
+              "zh": "请问里面有人生病吗？我是医院的医生，快开门让我进来给你们看病！",
+              "py": "Qǐngwèn lǐmiàn yǒu rén shēngbìng ma? Wǒ shì yīyuàn de yīshēng, kuài kāimén ràng wǒ jìnlái gěi nǐmen kànbìng!",
+              "vi": "Xin hỏi trong phòng có ai bị ốm không? Tôi là bác sĩ bệnh viện, mở cửa mau cho tôi vào khám bệnh!",
+              "isZombie": true,
+              "reason": "Giả làm 医生 từ 医院 đòi vào 看病 lúc nửa đêm!"
+            },
+            {
+              "speaker": "Bạn phòng 408",
+              "zh": "你好，外面没有车也没有医生，我带了热茶和水过来，天亮我们再一起回去。",
+              "py": "Nǐ hǎo, wàimiàn méiyǒu chē yě méiyǒu yīshēng, wǒ dài le rèchá hé shuǐ guòlái, tiānliàng wǒmen zài yìqǐ huíqù.",
+              "vi": "Xin chào, ngoài kia không có xe cũng chẳng có bác sĩ, mình mang trà nóng và nước qua, sáng hãy cùng về.",
+              "isZombie": false,
+              "reason": "Xác nhận đúng 没有车/医生 và hẹn sáng mới 回去."
+            },
+            {
+              "speaker": "Tài xế đứng trong sương",
+              "zh": "你好！我开车来接你们了，楼下有出租车送你们去坐火车和飞机，快出来吧！",
+              "py": "Nǐ hǎo! Wǒ kāichē lái jiē nǐmen le, lóuxià yǒu chūzūchē sòng nǐmen qù zuò huǒchē hé fēijī, kuài chūlái ba!",
+              "vi": "Xin chào! Tôi lái xe tới đón các bạn rồi, dưới lầu có taxi đưa đi tàu hỏa và máy bay, mau ra đây!",
+              "isZombie": true,
+              "reason": "Dụ ra khỏi phòng bằng 开车, 出租车, 火车 và 飞机!"
+            }
+          ],
+          "radioHints": [
+            "Thấy 医生/医院/看病 hoặc 出租车/火车/飞机/开车 dụ ra ngoài -> CHẶN CỬA NGAY!",
+            "Đêm áp chót tốc độ sự kiện rất nhanh — giữ Đói > 40% để chạy cho kịp!"
+          ]
+        },
+        {
+          "night": 15,
+          "episode": 3,
+          "episodeTitle": "Tập 3 · Đêm Huyết Nguyệt Chung Cục",
+          "title": "Đêm 15: ĐẠI BOSS · Chung Cục HSK 1",
+          "subtitle": "HSK 1 · Đại Boss Chung Cục (Tổng ôn Bài 1–15 · Viết Mù 4 Chữ)",
+          "lessonNums": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "unlockTag": "👹 ĐẠI BOSS HSK 1 · Viết mù 4 chữ liên tiếp (chốt chữ 门)",
+          "previewChars": [
+            "门",
+            "天",
+            "家",
+            "好",
+            "我",
+            "回"
+          ],
+          "bossSeal": {
+            "char": "门",
+            "finalChar": "门",
+            "pinyin": "mén",
+            "vi": "Cửa — Đại Phong Ấn vĩnh viễn Phòng 404",
+            "sealCount": 4,
+            "secPerChar": 30,
+            "poolLessons": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "rules": [
+            "1. Đêm Chung Cục tổng hợp toàn bộ 15 Bài HSK 1: CHẶN mọi kẻ vi phạm bất kỳ quy tắc nào (từ cấm 再见/没有名字, giả người nhà/bác sĩ/thú cưng, nói sai giờ giấc/thời tiết, rao bán hàng, hát đêm, dụ ngủ/lên xe).",
+            "2. Tích đủ 3/3 lá bùa vào Nghiên Mực Chu Sa (hoặc trụ tới 04:24) để mở **ĐẠI TRẬN PHONG ẤN 4 CHỮ**.",
+            "3. Viết mù liên tiếp **4 chữ Hán HSK 1 KHÔNG KHUÔN** (kết thúc bằng đại ấn **门**) để vượt thoát hoàn toàn khỏi Ký Túc Xá Trăng Máu!"
+          ],
+          "wechat": [
+            {
+              "atSec": 15,
+              "sender": "Tiểu Minh",
+              "text": "Đêm 15 — Trận cuối cùng của HSK 1 rồi! Tập trung toàn bộ 15 bài đã học để kết thúc cơn ác mộng này!"
+            },
+            {
+              "atSec": 72,
+              "sender": "Lâm Hạo",
+              "text": "Đêm nay Đại Boss cần viết mù **4 chữ liên tiếp** không khuôn! Nhớ giữ Bùa Chu Sa phòng lúc cần Lóe Bùa 1s!"
+            },
+            {
+              "atSec": 250,
+              "sender": "A Kiệt",
+              "text": "Sắp tới bình minh thật sự rồi! Đừng bỏ cuộc — cả bốn người chúng ta sẽ cùng bước ra khỏi 404!"
+            }
+          ],
+          "knocks": [
+            {
+              "speaker": "Sinh viên sống sót cuối cùng",
+              "zh": "你好！我叫张明，是405室的大学生，外面下雨太冷了，不要钱，带了水和充电宝，别睡觉！",
+              "py": "Nǐ hǎo! Wǒ jiào Zhāng Míng, shì 405 shì de dàxuéshēng, wàimiàn xià yǔ tài lěng le, búyào qián, dài le shuǐ hé chōngdiànbǎo, bié shuìjiào!",
+              "vi": "Xin chào! Mình tên Trương Minh, sinh viên phòng 405, ngoài mưa lạnh quá, không lấy tiền, mang nước và pin, đừng ngủ!",
+              "isZombie": false,
+              "reason": "Tuân thủ hoàn hảo mọi quy tắc suốt 15 bài HSK 1!"
+            },
+            {
+              "speaker": "Huyết Nguyệt Hóa Thân",
+              "zh": "请问我是医院的医生，带了一只小猫来卖便宜衣服，快开门上出租车睡觉吧，再见！",
+              "py": "Qǐngwèn wǒ shì yīyuàn de yīshēng, dài le yì zhī xiǎomāo lái mài piányi yīfu, kuài kāimén shàng chūzūchē shuìjiào ba, zàijiàn!",
+              "vi": "Xin hỏi ta là bác sĩ bệnh viện, mang mèo tới bán quần áo rẻ, mở cửa lên taxi ngủ đi, tạm biệt!",
+              "isZombie": true,
+              "reason": "Hợp thể mọi cấm kỵ HSK 1: 医生, 猫, 卖衣服, 出租车, 睡觉, 再见!"
+            },
+            {
+              "speaker": "Bạn trực tầng 4",
+              "zh": "你好！现在半夜三点了，外面没有车，我带了热茶、苹果和面包来支援404，明天一起回家！",
+              "py": "Nǐ hǎo! Xiànzài bànyè sān diǎn le, wàimiàn méiyǒu chē, wǒ dài le rèchá, píngguǒ hé miànbāo lái zhīyuán 404, míngtiān yìqǐ huíjiā!",
+              "vi": "Xin chào! 3 giờ khuya rồi, ngoài không có xe, mình mang trà nóng, táo và bánh mì tiếp viện 404, mai cùng về nhà!",
+              "isZombie": false,
+              "reason": "Chính xác giờ giấc, hoàn cảnh và tiếp tế quý giá."
+            },
+            {
+              "speaker": "Kẻ nhái giọng ngoài hành lang",
+              "zh": "你好！我正在唱歌呢，今天白天天气很热，快跟我去学校上课看电影吧！",
+              "py": "Nǐ hǎo! Wǒ zhèngzài chànggē ne, jīntiān báitiān tiānqì hěn rè, kuài gēn wǒ qù xuéxiào shàngkè kàn diànyǐng ba!",
+              "vi": "Xin chào! Ta đang hát đây, ban ngày hôm nay trời nóng lắm, mau theo ta tới trường học và xem phim nào!",
+              "isZombie": true,
+              "reason": "Vi phạm: 唱歌, 白天, 热, 上课, 看电影 giữa nửa đêm!"
+            }
+          ],
+          "radioHints": [
+            "ĐẠI BOSS ĐÊM 15 cần viết mù 4 chữ liên tiếp (chốt chữ 门)! Tích 3/3 bùa hoặc giữ cửa tới 04:24!",
+            "Đừng bỏ lỡ gói tiếp tế từ người thật — dùng Radio dò trước để lấy thêm Pin & Mì ly!"
           ]
         }
       ],
@@ -1114,6 +3339,366 @@
               "vi": "Ấn phong ấn cuối cùng — trụ vững, nhốt nó vĩnh viễn ngoài cánh cửa!"
             }
           }
+        },
+        "6": {
+          "before": {
+            "xiaoming": {
+              "zh": "你听见了吗……五楼走廊刚才有人从一数到四，又突然停在零。",
+              "py": "Nǐ tīngjiàn le ma… wǔlóu zǒuláng gāngcái yǒu rén cóng yī shǔ dào sì, yòu tūrán tíng zài líng.",
+              "vi": "Cậu nghe thấy không… Hành lang tầng 5 vừa có ai đếm từ một tới bốn, rồi bỗng dừng ở số không."
+            },
+            "ajie": {
+              "zh": "记住我们房里几口人，趁现在清点冰箱，今晚数字别听错。",
+              "py": "Jìzhù wǒmen fánglǐ jǐ kǒu rén, chèn xiànzài qīngdiǎn bīngxiāng, jīnwǎn shùzì bié tīngcuò.",
+              "vi": "Nhớ kỹ phòng mình có mấy người, tranh thủ kiểm tủ lạnh đi, tối nay đừng nghe nhầm con số."
+            },
+            "linhao": {
+              "zh": "收音机刚收到五楼的杂音……如果有人自称小朋友或家人，先核对清楚。",
+              "py": "Shōuyīnjī gāng shōudào wǔlóu de záyīn… rúguǒ yǒu rén zìchēng xiǎopéngyǒu huò jiārén, xiān héduì qīngchu.",
+              "vi": "Radio vừa bắt được sóng nhiễu từ tầng 5… Nếu ai tự xưng bạn nhỏ hay người nhà thì kiểm tra kỹ trước."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "月亮又红了！五楼的脚步声下来了，它在门外数着我们几岁！",
+              "py": "Yuèliang yòu hóng le! Wǔlóu de jiǎobùshēng xiàlái le, tā zài ménwài shǔzhe wǒmen jǐ suì!",
+              "vi": "Trăng lại hóa đỏ rồi! Tiếng bước chân tầng 5 xuống tới đây rồi, nó đang đếm tuổi tụi mình ngoài cửa!"
+            },
+            "ajie": {
+              "zh": "别被它的礼貌话骗了！数错一个字、叫错一声爸爸就是陷阱！",
+              "py": "Bié bèi tā de lǐmàohuà piàn le! Shǔcuò yí gè zì, jiàocuò yì shēng bàba jiùshì xiànjǐng!",
+              "vi": "Đừng bị lời lễ phép của nó lừa! Đếm sai một chữ, gọi nhầm một tiếng bố là sập bẫy ngay!"
+            },
+            "linhao": {
+              "zh": "走廊里不止两个影子！快开收音机先测信号，门锁我来盯着！",
+              "py": "Zǒuláng lǐ bùzhǐ liǎng gè yǐngzi! Kuài kāi shōuyīnjī xiān cè xìnhào, ménsuǒ wǒ lái dīngzhe!",
+              "vi": "Ngoài hành lang không chỉ có hai cái bóng! Bật Radio dò sóng mau, chốt cửa để mình canh!"
+            }
+          }
+        },
+        "7": {
+          "before": {
+            "xiaoming": {
+              "zh": "宿舍明明没有猫和狗……可刚才窗台下一直有抓挠的声音。",
+              "py": "Sùshè míngmíng méiyǒu māo hé gǒu… kě gāngcái chuāngtái xià yìzhí yǒu zhuānáo de shēngyīn.",
+              "vi": "Ký túc xá rõ ràng không có mèo hay chó… vậy mà dưới bệ cửa sổ nãy giờ cứ có tiếng cào."
+            },
+            "ajie": {
+              "zh": "这么晚妈妈、哥哥、姐姐怎么可能上楼？趁现在把门栓查一遍。",
+              "py": "Zhème wǎn māma, gēge, jiějie zěnme kěnéng shànglóu? Chèn xiànzài bǎ ménshuān chá yíbiàn.",
+              "vi": "Khuya thế này mẹ, anh trai hay chị gái sao lên lầu được? Tranh thủ kiểm tra chốt cửa một lượt đi."
+            },
+            "linhao": {
+              "zh": "门边的铜钱符又晃了……如果谁提孩子或小动物，千万别松懈。",
+              "py": "Mén biān de tóngqiánfú yòu huàng le… rúguǒ shéi tí háizi huò xiǎodòngwù, qiānwàn bié sōngxiè.",
+              "vi": "Bùa đồng tiền cạnh cửa lại đung đưa rồi… Nếu ai nhắc trẻ con hay thú cưng, tuyệt đối đừng lơi lỏng."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "血月升起来了！外面那声猫叫根本不是猫……快拉上窗帘！",
+              "py": "Xuèyuè shēng qǐlái le! Wàimiàn nà shēng māojiào gēnběn bú shì māo… kuài lāshàng chuānglián!",
+              "vi": "Trăng Máu lên rồi! Tiếng mèo kêu ngoài kia hoàn toàn không phải mèo… kéo rèm mau!"
+            },
+            "ajie": {
+              "zh": "不管外面装成妈妈还是姐姐，只要带猫带狗就立刻死死顶住门！",
+              "py": "Bùguǎn wàimiàn zhuāngchéng māma háishì jiějie, zhǐyào dài māo dài gǒu jiù lìkè sǐsǐ dǐngzhù mén!",
+              "vi": "Mặc kệ ngoài đó giả làm mẹ hay chị gái, hễ nhắc mèo chó là chặn cứng cửa ngay lập tức!"
+            },
+            "linhao": {
+              "zh": "它抓门抓得太狠了！省着点电，等它敲门再看清每一个字！",
+              "py": "Tā zhuāmén zhuā de tài hěn le! Shěngzhe diǎn diàn, děng tā qiāomén zài kànqīng měi yí gè zì!",
+              "vi": "Nó cào cửa ghê quá! Tiết kiệm pin, đợi nó gõ rồi nhìn thật kỹ từng chữ!"
+            }
+          }
+        },
+        "8": {
+          "before": {
+            "xiaoming": {
+              "zh": "墙上的日历被撕掉了今天……桌上的汉语书也莫名翻开了。",
+              "py": "Qiáng shàng de rìlì bèi sīdiào le jīntiān… zhuō shàng de Hànyǔ shū yě mòmíng fānkāi le.",
+              "vi": "Tờ lịch trên tường bị xé mất ngày hôm nay… quyển sách Hán ngữ trên bàn cũng tự dưng lật mở."
+            },
+            "ajie": {
+              "zh": "现在是晚上，明天才去学校上课。把规矩再默背一遍吧。",
+              "py": "Xiànzài shì wǎnshang, míngtiān cái qù xuéxiào shàngkè. Bǎ guīju zài mòbèi yíbiàn ba.",
+              "vi": "Bây giờ là buổi tối, ngày mai mới tới trường vào học. Nhẩm lại Quy Tắc một lượt đi."
+            },
+            "linhao": {
+              "zh": "外面静得太反常，好像整个学校的时间都卡在今晚这一页了。",
+              "py": "Wàimiàn jìng de tài fǎncháng, hǎoxiàng zhěnggè xuéxiào de shíjiān dōu kǎ zài jīnwǎn zhè yí yè le.",
+              "vi": "Ngoài kia im ắng bất thường quá, như thể thời gian cả trường bị kẹt cứng ở tối nay vậy."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "红眼睁开了！外面居然在喊白天上课……别听它的，快关灯！",
+              "py": "Hóngyǎn zhēngkāi le! Wàimiàn jūrán zài hǎn báitiān shàngkè… bié tīng tā de, kuài guāndēng!",
+              "vi": "Mắt Đỏ mở rồi! Ngoài kia còn gào ban ngày vào học nữa… đừng nghe nó, tắt đèn mau!"
+            },
+            "ajie": {
+              "zh": "谁说现在是上午或中午就直接挡门！今晚根本没有下课铃！",
+              "py": "Shéi shuō xiànzài shì shàngwǔ huò zhōngwǔ jiù zhíjiē dǎngmén! Jīnwǎn gēnběn méiyǒu xiàkèlíng!",
+              "vi": "Ai bảo bây giờ là buổi sáng hay buổi trưa thì chặn cửa thẳng tay! Tối nay làm gì có chuông tan học!"
+            },
+            "linhao": {
+              "zh": "每个汉字问题都不能答错，答错扣电太狠了——冷静读完再选！",
+              "py": "Měi gè Hànzì wèntí dōu bù néng dácuò, dácuò kòudiàn tài hěn le — lěngjìng dúwán zài xuǎn!",
+              "vi": "Mỗi câu hỏi chữ Hán đều không được sai, sai là tụt pin thê thảm — bình tĩnh đọc hết rồi chọn!"
+            }
+          }
+        },
+        "9": {
+          "before": {
+            "xiaoming": {
+              "zh": "快十二点了，门缝外却飘进来米饭和饺子的味道……我好冷。",
+              "py": "Kuài shíèr diǎn le, ménfèng wài què piāo jìnlái mǐfàn hé jiǎozi de wèidao… wǒ hǎo lěng.",
+              "vi": "Sắp mười hai giờ rồi mà khe cửa lại thoảng mùi cơm với sủi cảo… tớ lạnh quá."
+            },
+            "ajie": {
+              "zh": "别闻外面的东西！饿了就用桌上的壶煮方便面，千万别犯困去睡觉。",
+              "py": "Bié wén wàimiàn de dōngxi! È le jiù yòng zhuō shàng de hú zhǔ fāngbiànmiàn, qiānwàn bié fànkùn qù shuìjiào.",
+              "vi": "Đừng ngửi đồ ngoài kia! Đói thì dùng ấm trên bàn nấu mì ly, tuyệt đối đừng buồn ngủ mà đi ngủ."
+            },
+            "linhao": {
+              "zh": "手摇发电机和铁链都快撑到极限了，今晚三个人得互相盯着。",
+              "py": "Shǒuyáo fādiànjī hé tiěliàn dōu kuài chēng dào jíxiàn le, jīnwǎn sān gè rén děi hùxiāng dīngzhe.",
+              "vi": "Máy phát quay tay với dây xích đều sắp tới giới hạn rồi, tối nay ba đứa phải để mắt nhau."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "血月照在时钟上……有人在门外催我们躺下睡觉，快捂住耳朵！",
+              "py": "Xuèyuè zhào zài shízhōng shàng… yǒu rén zài ménwài cuī wǒmen tǎngxià shuìjiào, kuài wǔzhù ěrduo!",
+              "vi": "Trăng Máu chiếu thẳng lên đồng hồ… Có kẻ ngoài cửa giục tụi mình nằm ngủ, bịt tai lại mau!"
+            },
+            "ajie": {
+              "zh": "三个人饿得太快了！热茶和热面留着回神智，谁提早饭上班直接挡！",
+              "py": "Sān gè rén è de tài kuài le! Rèchá hé rèmiàn liúzhe huí shénzhì, shéi tí zǎofàn shàngbān zhíjiē dǎng!",
+              "vi": "Ba người đói nhanh quá! Giữ trà nóng với mì nóng để hồi Tỉnh táo, ai nhắc bữa sáng đi làm chặn ngay!"
+            },
+            "linhao": {
+              "zh": "别盯着黑暗看太久，神智一低黑影就扑过来了！撑住到五点！",
+              "py": "Bié dīngzhe hēiàn kàn tài jiǔ, shénzhì yì dī hēiyǐng jiù pū guòlái le! Chēngzhù dào wǔ diǎn!",
+              "vi": "Đừng nhìn vào bóng tối lâu quá, Tỉnh táo vừa tụt là Bóng Đen lao tới đấy! Trụ tới 5 giờ!"
+            }
+          }
+        },
+        "10": {
+          "before": {
+            "xiaoming": {
+              "zh": "第十夜了……桌上的朱砂砚台微微发烫，五楼上面好像彻底安静了。",
+              "py": "Dìshí yè le… zhuō shàng de zhūshā yàntái wēiwēi fātàng, wǔlóu shàngmiàn hǎoxiàng chèdǐ ānjìng le.",
+              "vi": "Đêm thứ mười rồi… Nghiên mực chu sa trên bàn hơi nóng lên, phía trên tầng 5 bỗng im phăng phắc."
+            },
+            "ajie": {
+              "zh": "今晚绝不简单。把吃的、水和安全链全准备好，等下别慌。",
+              "py": "Jīnwǎn jué bù jiǎndān. Bǎ chī de, shuǐ hé ānquánliàn quán zhǔnbèi hǎo, děngxià bié huāng.",
+              "vi": "Tối nay tuyệt đối không đơn giản. Chuẩn bị hết đồ ăn, nước với xích an toàn đi, lát nữa đừng hoảng."
+            },
+            "linhao": {
+              "zh": "记住第四到第九课的汉字——今晚要靠自己写符印把这层封住。",
+              "py": "Jìzhù dìsì dào dìjiǔ kè de Hànzì — jīnwǎn yào kào zìjǐ xiě fúyìn bǎ zhè céng fēngzhù.",
+              "vi": "Nhớ kỹ chữ Hán Bài 4 đến Bài 9 — tối nay phải tự tay viết ấn phong tỏa tầng này."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "五楼的鬼影全压下来了！集齐三道符印，快去砚台写下“家”字封印！",
+              "py": "Wǔlóu de guǐyǐng quán yā xiàlái le! Jíqí sān dào fúyìn, kuài qù yàntái xiěxià “jiā” zì fēngyìn!",
+              "vi": "Bóng ma tầng 5 đổ ập xuống hết rồi! Gom đủ ba bùa, ra nghiên mực viết ấn “家” ngay!"
+            },
+            "ajie": {
+              "zh": "我顶住门框！没模板也别怕，一笔一画稳稳写完三道封印！",
+              "py": "Wǒ dǐngzhù ménkuàng! Méi múbǎn yě bié pà, yì bǐ yí huà wěnwěn xiěwán sān dào fēngyìn!",
+              "vi": "Tôi giữ khung cửa cho! Không có khuôn cũng đừng sợ, chắc tay viết trọn ba ấn phong ấn!"
+            },
+            "linhao": {
+              "zh": "黑影、停电、催眠全会一起来——撑过这一关就能进终局！",
+              "py": "Hēiyǐng, tíngdiàn, cuīmián quán huì yìqǐ lái — chēngguò zhè yì guān jiù néng jìn zhōngjú!",
+              "vi": "Bóng Đen, cúp điện, thôi miên sẽ ập tới cùng lúc — qua ải này là vào Chung Cục!"
+            }
+          }
+        },
+        "11": {
+          "before": {
+            "xiaoming": {
+              "zh": "门外边刚才传来推车声……有人在走廊里低声问要不要买新衣服。",
+              "py": "Mén wàibian gāngcái chuánlái tuīchē shēng… yǒu rén zài zǒuláng lǐ dīshēng wèn yào bú yào mǎi xīn yīfu.",
+              "vi": "Bên ngoài cửa vừa có tiếng đẩy xe… Có ai thì thầm ngoài hành lang hỏi muốn mua quần áo mới không."
+            },
+            "ajie": {
+              "zh": "宿舍哪来的商店和超市？谁提钱、块、元都不要理，先守好房间里。",
+              "py": "Sùshè nǎ lái de shāngdiàn hé chāoshì? Shéi tí qián, kuài, yuán dōu búyào lǐ, xiān shǒuhǎo fángjiān lǐ.",
+              "vi": "Ký túc xá đào đâu ra cửa hàng với siêu thị? Ai nhắc tiền, đồng, tệ mặc kệ hết, giữ chắc trong phòng."
+            },
+            "linhao": {
+              "zh": "终局开始了……每一件物品放桌子哪儿都要记清，今晚消耗极快。",
+              "py": "Zhōngjú kāishǐ le… měi yí jiàn wùpǐn fàng zhuōzi nǎr dōu yào jìqīng, jīnwǎn xiāohào jí kuài.",
+              "vi": "Chung Cục bắt đầu rồi… Mọi đồ vật đặt đâu trên bàn phải nhớ rõ, tối nay hao tài nguyên cực nhanh."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "血月下那些卖东西的全围在门外边了！绝对不要买，别碰它们的衣服！",
+              "py": "Xuèyuè xià nàxiē mài dōngxi de quán wéi zài mén wàibian le! Juéduì búyào mǎi, bié pèng tāmen de yīfu!",
+              "vi": "Dưới Trăng Máu đám rao bán vây kín bên ngoài cửa rồi! Tuyệt đối đừng mua, đừng chạm quần áo của chúng!"
+            },
+            "ajie": {
+              "zh": "电量跌得太快了！收音机测准真同学再开门拿补给！",
+              "py": "Diànliàng diē de tài kuài le! Shōuyīnjī cèzhǔn zhēn tóngxué zài kāimén ná bǔjǐ!",
+              "vi": "Pin tụt nhanh quá! Dò Radio chắc chắn là bạn thật rồi hãy mở lấy tiếp tế!"
+            },
+            "linhao": {
+              "zh": "门前门后都有脚步声！一听见敲门立刻过来，慢十二秒门就要挨砸！",
+              "py": "Ménqián ménhòu dōu yǒu jiǎobùshēng! Yì tīngjiàn qiāomén lìkè guòlái, màn shíèr miǎo mén jiù yào áizá!",
+              "vi": "Trước sau cửa đều có tiếng bước chân! Vừa nghe gõ chạy ra ngay, chậm quá 12 giây là cửa bị đập!"
+            }
+          }
+        },
+        "12": {
+          "before": {
+            "xiaoming": {
+              "zh": "桌上的电话刚才响了一声……接起来却只听见自己的呼吸。",
+              "py": "Zhuō shàng de diànhuà gāngcái xiǎng le yì shēng… jiē qǐlái què zhǐ tīngjiàn zìjǐ de hūxī.",
+              "vi": "Điện thoại trên bàn vừa reo một tiếng… nhấc lên lại chỉ nghe thấy hơi thở của chính mình."
+            },
+            "ajie": {
+              "zh": "别往门缝那边凑太近。真同学会在微信里提前说清楚。",
+              "py": "Bié wǎng ménfèng nàbiān còu tài jìn. Zhēn tóngxué huì zài Wēixìn lǐ tíqián shuō qīngchu.",
+              "vi": "Đừng ghé quá sát khe cửa bên kia. Bạn thật sẽ nhắn rõ trên WeChat trước."
+            },
+            "linhao": {
+              "zh": "如果有人隔着门说“我看见你了”，千万别顺着它的话开门。",
+              "py": "Rúguǒ yǒu rén gézhe mén shuō “wǒ kànjiàn nǐ le”, qiānwàn bié shùnzhe tā de huà kāimén.",
+              "vi": "Nếu ai cách cánh cửa mà bảo “ta nhìn thấy ngươi rồi”, tuyệt đối đừng nghe lời nó mở cửa."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "它贴在猫眼外面说看见我们了！别看那边，快检查铜钱符！",
+              "py": "Tā tiē zài māoyǎn wàimiàn shuō kànjiàn wǒmen le! Bié kàn nàbiān, kuài jiǎnchá tóngqiánfú!",
+              "vi": "Nó áp sát mắt thần bảo nhìn thấy tụi mình rồi! Đừng nhìn sang bên kia, kiểm tra Bùa Đồng ngay!"
+            },
+            "ajie": {
+              "zh": "神智低了会听见假敲门声！抽空和我们说句话稳住心神！",
+              "py": "Shénzhì dī le huì tīngjiàn jiǎ qiāoménshēng! Chōukòng hé wǒmen shuō jù huà wěnzhù xīnshén!",
+              "vi": "Tỉnh táo thấp là sẽ nghe thấy tiếng gõ ma đấy! Tranh thủ trò chuyện với tụi tôi để giữ tinh thần!"
+            },
+            "linhao": {
+              "zh": "谁喊听不见说话、叫你出去坐的，全是把你骗出404的圈套！",
+              "py": "Shéi hǎn tīng bú jiàn shuōhuà, jiào nǐ chūqù zuò de, quán shì bǎ nǐ piànchū 404 de quāntào!",
+              "vi": "Kẻ nào gào không nghe thấy, gọi cậu ra ngoài ngồi đều là bẫy lừa ra khỏi 404!"
+            }
+          }
+        },
+        "13": {
+          "before": {
+            "xiaoming": {
+              "zh": "外面开始下雨了，天气冷得发抖……可楼梯间怎么有人在唱歌？",
+              "py": "Wàimiàn kāishǐ xià yǔ le, tiānqì lěng de fādǒu… kě lóutījiān zěnme yǒu rén zài chànggē?",
+              "vi": "Ngoài trời bắt đầu mưa rồi, lạnh run người… sao cầu thang lại có người đang hát?"
+            },
+            "ajie": {
+              "zh": "下雨夜谁还约人去电影院玩儿？把窗帘位置盯牢，冷就喝口热茶。",
+              "py": "Xià yǔ yè shéi hái yuē rén qù diànyǐngyuàn wánr? Bǎ chuānglián wèizhi dīngláo, lěng jiù hē kǒu rèchá.",
+              "vi": "Đêm mưa lạnh ai còn rủ đi rạp chiếu phim chơi? Để mắt rèm cửa sổ, lạnh thì uống ngụm trà nóng."
+            },
+            "linhao": {
+              "zh": "这雨声掩盖了脚步声……今晚进门前一定要反复核对每句话。",
+              "py": "Zhè yǔshēng yǎngài le jiǎobùshēng… jīnwǎn jìnmén qián yídìng yào fǎnfù héduì měi jù huà.",
+              "vi": "Tiếng mưa át hết tiếng bước chân rồi… Tối nay trước khi mở cửa phải rà thật kỹ từng câu."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "雨滴变成血色了！那歌声越来越近，红眼正在扫过窗户！",
+              "py": "Yǔdī biànchéng xuèsè le! Nà gēshēng yuèláiyuè jìn, hóngyǎn zhèngzài sǎoguò chuānghu!",
+              "vi": "Hạt mưa hóa đỏ máu rồi! Tiếng hát ngày càng gần, Mắt Đỏ sắp quét qua cửa sổ!"
+            },
+            "ajie": {
+              "zh": "手电筒别常开！暗处黑影冲过来时再一举照散它！",
+              "py": "Shǒudiàntǒng bié cháng kāi! Ànchù hēiyǐng chōng guòlái shí zài yìjǔ zhàosàn tā!",
+              "vi": "Đừng bật đèn pin liên tục! Đợi Bóng Đen lao ra từ góc tối rồi rọi đốt tan nó ngay!"
+            },
+            "linhao": {
+              "zh": "谁说今晚很热、叫我们出去唱歌看电影的，直接用系统锁逼退！",
+              "py": "Shéi shuō jīnwǎn hěn rè, jiào wǒmen chūqù chànggē kàn diànyǐng de, zhíjiē yòng xìtǒngsuǒ bītuì!",
+              "vi": "Ai bảo tối nay nóng, rủ ra ngoài hát xem phim thì dùng Khóa Hệ Thống đẩy lùi ngay!"
+            }
+          }
+        },
+        "14": {
+          "before": {
+            "xiaoming": {
+              "zh": "窗外飘雪了……听说楼下根本没有出租车，也没有医生能进来。",
+              "py": "Chuāngwài piāo xuě le… tīngshuō lóuxià gēnběn méiyǒu chūzūchē, yě méiyǒu yīshēng néng jìnlái.",
+              "vi": "Ngoài cửa sổ tuyết rơi rồi… Nghe nói dưới lầu không có taxi, cũng chẳng có bác sĩ nào vào được."
+            },
+            "ajie": {
+              "zh": "倒数第二夜了。不管谁喊生病看病、或者开车来接，先记死规矩。",
+              "py": "Dàoshǔ dìèr yè le. Bùguǎn shéi hǎn shēngbìng kànbìng, huòzhě kāichē lái jiē, xiān jìsǐ guīju.",
+              "vi": "Đêm áp chót rồi. Mặc kệ ai gào khám bệnh hay lái xe đón, cứ ghi lòng tạc dạ Quy Tắc trước đã."
+            },
+            "linhao": {
+              "zh": "铁链和发电机我都检修过了。熬过今晚，明天就是最后一战。",
+              "py": "Tiěliàn hé fādiànjī wǒ dōu jiǎnxiū guò le. Áoguò jīnwǎn, míngtiān jiùshì zuìhòu yí zhàn.",
+              "vi": "Dây xích với máy phát mình kiểm tra hết rồi. Qua được đêm nay, mai là trận cuối cùng."
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "雪都被血月染红了！门外有穿白大褂的自称医生，千万别信！",
+              "py": "Xuě dōu bèi xuèyuè rǎnhóng le! Ménwài yǒu chuān báidàguà de zìchēng yīshēng, qiānwàn bié xìn!",
+              "vi": "Tuyết nhuộm đỏ bởi Trăng Máu rồi! Ngoài cửa có kẻ mặc áo blouse tự xưng bác sĩ, đừng tin!"
+            },
+            "ajie": {
+              "zh": "谁叫你上出租车、火车、飞机离开这儿就是送死！死守404到天亮！",
+              "py": "Shéi jiào nǐ shàng chūzūchē, huǒchē, fēijī líkāi zhèr jiùshì sòngsǐ! Sǐshǒu 404 dào tiānliàng!",
+              "vi": "Ai gọi cậu lên taxi, tàu hỏa, máy bay rời khỏi đây là đi nộp mạng! Tử thủ 404 tới sáng!"
+            },
+            "linhao": {
+              "zh": "系统锁越来越短了——看清词义，千万别慌手按错！",
+              "py": "Xìtǒngsuǒ yuèláiyuè duǎn le — kànqīng cíyì, qiānwàn bié huāngshǒu àncuò!",
+              "vi": "Khóa Hệ Thống đếm ngược càng lúc càng gấp — nhìn kỹ nghĩa, đừng cuống tay bấm nhầm!"
+            }
+          }
+        },
+        "15": {
+          "before": {
+            "xiaoming": {
+              "zh": "第十五夜……最后一晚了。桌上的朱砂砚台正在剧烈震动。",
+              "py": "Dìshíwǔ yè… zuìhòu yì wǎn le. Zhuō shàng de zhūshā yàntái zhèngzài jùliè zhèndòng.",
+              "vi": "Đêm thứ mười lăm… Đêm cuối cùng rồi. Nghiên mực chu sa trên bàn đang rung lên dữ dội."
+            },
+            "ajie": {
+              "zh": "熬过今晚我们就彻底逃出404了！热面、电池、铁链全部备齐！",
+              "py": "Áoguò jīnwǎn wǒmen jiù chèdǐ táochū 404 le! Rèmiàn, diànchí, tiěliàn quánbù bèiqí!",
+              "vi": "Qua được đêm nay là chúng ta thoát khỏi 404 vĩnh viễn! Mì nóng, pin, dây xích chuẩn bị đủ hết đi!"
+            },
+            "linhao": {
+              "zh": "今晚要盲写四道汉字大印——回忆好第一到第十五课，我们一定能赢！",
+              "py": "Jīnwǎn yào mángxiě sì dào Hànzì dàyìn — huíyì hǎo dìyī dào dìshíwǔ kè, wǒmen yídìng néng yíng!",
+              "vi": "Tối nay phải viết mù bốn đại ấn chữ Hán — nhớ kỹ Bài 1 đến Bài 15, tụi mình nhất định thắng!"
+            }
+          },
+          "after": {
+            "xiaoming": {
+              "zh": "终极血月降临了！窗外巨眼死死盯着404……我拉紧窗帘，你快写四道封印！",
+              "py": "Zhōngjí xuèyuè jiànglín le! Chuāngwài jùyǎn sǐsǐ dīngzhe 404… wǒ lājǐn chuānglián, nǐ kuài xiě sì dào fēngyìn!",
+              "vi": "Trăng Máu Chung Cục giáng lâm rồi! Con mắt khổng lồ dán chặt vào 404… Tớ giữ rèm, cậu viết bốn ấn mau!"
+            },
+            "ajie": {
+              "zh": "铁门快扛不住了！记住每一笔顺序，四字成印——把它彻底关死在门外！",
+              "py": "Tiěmén kuài káng bú zhù le! Jìzhù měi yì bǐ shùnxù, sì zì chéng yìn — bǎ tā chèdǐ guānsǐ zài ménwài!",
+              "vi": "Cửa sắt sắp không trụ nổi nữa! Nhớ từng thứ tự nét, bốn chữ thành ấn — nhốt nó vĩnh viễn bên ngoài!"
+            },
+            "linhao": {
+              "zh": "最后一道大印“门”！撑住，天亮之后我们一起回家！",
+              "py": "Zuìhòu yí dào dàyìn “mén”! Chēngzhù, tiānliàng zhīhòu wǒmen yìqǐ huíjiā!",
+              "vi": "Đại ấn cuối cùng “门”! Trụ vững, trời sáng rồi cả bọn cùng về nhà!"
+            }
+          }
         }
       },
       "tranceLines": [
@@ -1187,11 +3772,11 @@
       {
         "id": "hsk1",
         "label": "HSK 1",
-        "subtitle": "Ký Túc Xá 404",
+        "subtitle": "3 Tập · 15 Đêm · Full HSK 1",
         "chapters": [
           {
             "id": "hsk1_ep1",
-            "title": "Tập 1 · Đêm Khai Nhãn (Bài 1–3)",
+            "title": "Tập 1 · Phòng 404 — Đêm Khai Nhãn (Bài 1–3)",
             "status": "playable",
             "nodes": [
               {
@@ -1251,58 +3836,141 @@
                 "isBoss": true,
                 "unlockTags": [
                   "🖋 Nghiên Mực",
-                  "👹 Boss Viết Tay"
+                  "👹 Boss 3 Chữ"
                 ]
               }
             ]
           },
           {
             "id": "hsk1_ep2",
-            "title": "Tập 2 · Hành Lang Tầng 5 (Bài 4–6)",
-            "status": "coming_soon",
+            "title": "Tập 2 · Hành Lang Tầng 5 — Bóng Vọng (Bài 4–9)",
+            "status": "playable",
             "nodes": [
               {
-                "id": "ep2_n1",
+                "id": "n6",
                 "night": 6,
                 "label": "Đêm 6",
-                "title": "Cầu Thang Đếm Bước",
+                "title": "Tiếng Đếm Hành Lang",
                 "lesson": "Bài 4",
                 "isBoss": false,
                 "unlockTags": [
-                  "🔒 Sắp ra mắt"
+                  "🔢 Đếm Số",
+                  "Bẫy 2 Lớp"
                 ]
               },
               {
-                "id": "ep2_n2",
+                "id": "n7",
                 "night": 7,
                 "label": "Đêm 7",
-                "title": "Phòng Giặt Lúc 01:00",
+                "title": "Tiếng Mèo Khóc Tầng 5",
                 "lesson": "Bài 5",
                 "isBoss": false,
                 "unlockTags": [
-                  "🔒 Sắp ra mắt"
+                  "🐾 Giả Thú Cưng",
+                  "Gia Đình"
                 ]
               },
               {
-                "id": "ep2_n3",
+                "id": "n8",
                 "night": 8,
                 "label": "Đêm 8",
-                "title": "Tiếng Gọi Từ Sân Thượng",
-                "lesson": "Bài 6",
+                "title": "Lịch Tháng Bị Xé",
+                "lesson": "Bài 6–7",
                 "isBoss": false,
                 "unlockTags": [
-                  "🔒 Sắp ra mắt"
+                  "📅 Bẫy Ngày Đêm",
+                  "Hán Tự"
                 ]
               },
               {
-                "id": "ep2_n4",
+                "id": "n9",
                 "night": 9,
                 "label": "Đêm 9",
-                "title": "Lồng Sắt Tầng 5",
-                "lesson": "Boss 4–6",
+                "title": "Bữa Cơm Lúc Nửa Đêm",
+                "lesson": "Bài 8–9",
+                "isBoss": false,
+                "unlockTags": [
+                  "🕛 Giờ Giấc",
+                  "🍜 Đói Cao"
+                ]
+              },
+              {
+                "id": "n10",
+                "night": 10,
+                "label": "Đêm 10",
+                "title": "BOSS · Tầng 5 Bóng Vọng",
+                "lesson": "Boss 4–9",
                 "isBoss": true,
                 "unlockTags": [
-                  "👹 Boss"
+                  "🖋 Ấn 家",
+                  "👹 Boss 3 Chữ"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hsk1_ep3",
+            "title": "Tập 3 · Đêm Huyết Nguyệt Chung Cục (Bài 10–15)",
+            "status": "playable",
+            "nodes": [
+              {
+                "id": "n11",
+                "night": 11,
+                "label": "Đêm 11",
+                "title": "Phiên Chợ Ma Hành Lang",
+                "lesson": "Bài 10–11",
+                "isBoss": false,
+                "unlockTags": [
+                  "💰 Bẫy Bán Hàng",
+                  "Vị Trí"
+                ]
+              },
+              {
+                "id": "n12",
+                "night": 12,
+                "label": "Đêm 12",
+                "title": "Cuộc Gọi Không Người Nói",
+                "lesson": "Bài 12",
+                "isBoss": false,
+                "unlockTags": [
+                  "👁 Bẫy Nghe Nhìn",
+                  "Ảo Giác"
+                ]
+              },
+              {
+                "id": "n13",
+                "night": 13,
+                "label": "Đêm 13",
+                "title": "Tiếng Hát Trong Mưa Lạnh",
+                "lesson": "Bài 13–14",
+                "isBoss": false,
+                "unlockTags": [
+                  "🌧 Mưa Lạnh",
+                  "🎵 Hát Đêm"
+                ]
+              },
+              {
+                "id": "n14",
+                "night": 14,
+                "label": "Đêm 14",
+                "title": "Chuyến Xe Trong Tuyết Đỏ",
+                "lesson": "Bài 15",
+                "isBoss": false,
+                "unlockTags": [
+                  "🩺 Bác Sĩ Giả",
+                  "🚕 Bẫy Xe"
+                ]
+              },
+              {
+                "id": "n15",
+                "night": 15,
+                "label": "Đêm 15",
+                "title": "ĐẠI BOSS · Chung Cục HSK 1",
+                "lesson": "Đại Boss 1–15",
+                "isBoss": true,
+                "unlockTags": [
+                  "👹 Boss 4 Chữ",
+                  "🌅 +200 SC"
                 ]
               }
             ]

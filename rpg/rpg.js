@@ -1,20 +1,33 @@
 (() => {
   'use strict';
 
-  const STORY_URL = './rpg/story.json?v=9';
+  const STORY_URL = './rpg/story.json?v=10';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
+  const GUIDE_SEEN_KEY = 'moyun_rpg_guide_seen';
   const CW = 640;
   const CH = 360;
   const NIGHT_DURATION_SEC = 600; // 10 real minutes: 23:00 -> 05:00 (100s / in-game hour)
   const MIDNIGHT_SEC = 100;
   const BOSS_TIME_SEC = 540;
 
-  // Curated stroke counts for HSK 1 single characters (3-10 strokes ideal for blind mouse handwriting)
+  // Curated stroke counts for HSK 1 single characters across Lessons 1-15 (3-10 strokes ideal for blind mouse handwriting)
   const BOSS_STROKE_COUNTS = {
     '你': 7, '好': 6, '我': 7, '们': 5, '呢': 8, '不': 4, '吧': 7, '请': 10,
     '是': 9, '吗': 6, '叫': 5, '国': 8, '很': 9, '也': 3, '都': 10, '哪': 9,
     '他': 5, '她': 6, '那': 6, '和': 8, '谁': 10, '的': 8, '这': 7, '男': 7,
     '女': 3, '见': 4, '谢': 12, '门': 3,
+    // Lessons 4-15 single characters
+    '有': 6, '家': 10, '口': 3, '几': 2, '岁': 6, '大': 3, '小': 3, '多': 6, '少': 4,
+    '今': 4, '天': 4, '明': 8, '年': 6, '月': 4, '日': 4, '号': 5, '点': 9, '分': 4, '半': 5,
+    '上': 3, '下': 3, '中': 4, '午': 4, '早': 6, '晚': 11, '时': 7, '候': 10,
+    '去': 5, '来': 7, '回': 6, '在': 6, '住': 7, '坐': 7, '走': 7, '开': 4, '关': 6,
+    '吃': 6, '喝': 12, '茶': 9, '水': 4, '饭': 7, '菜': 11, '果': 8, '杯': 8,
+    '买': 6, '卖': 8, '钱': 10, '块': 7, '元': 4, '百': 6, '千': 3, '万': 3,
+    '看': 9, '听': 7, '说': 9, '读': 10, '写': 5, '字': 6, '书': 4, '学': 8, '习': 3,
+    '会': 6, '能': 10, '要': 9, '想': 13, '爱': 10, '喜': 12, '欢': 6, '给': 9, '找': 7,
+    '冷': 7, '热': 10, '雨': 8, '风': 4, '电': 5, '车': 4, '飞': 3, '机': 6, '站': 10,
+    '前': 9, '后': 6, '左': 5, '右': 5, '里': 7, '外': 5, '旁': 10, '边': 5,
+    '太': 4, '真': 10, '快': 7, '慢': 14, '新': 13, '旧': 5, '长': 4, '高': 10,
   };
   const BOSS_SAFE_FALLBACK = [
     { char: '好', pinyin: 'hǎo', vi: 'tốt, khỏe, được' },
@@ -22,10 +35,10 @@
     { char: '不', pinyin: 'bù', vi: 'không' },
     { char: '叫', pinyin: 'jiào', vi: 'tên là, gọi là' },
     { char: '你', pinyin: 'nǐ', vi: 'bạn, anh, chị' },
-    { char: '谢', pinyin: 'xiè', vi: 'cảm ơn' },
     { char: '见', pinyin: 'jiàn', vi: 'gặp, thấy' },
-    { char: '他', pinyin: 'tā', vi: 'anh ấy, ông ấy' },
-    { char: '她', pinyin: 'tā', vi: 'cô ấy, chị ấy' },
+    { char: '家', pinyin: 'jiā', vi: 'nhà, gia đình' },
+    { char: '水', pinyin: 'shuǐ', vi: 'nước' },
+    { char: '天', pinyin: 'tiān', vi: 'trời, ngày' },
     { char: '门', pinyin: 'mén', vi: 'Cửa — Phong ấn cánh cửa Phòng 404' },
   ];
 
@@ -46,7 +59,7 @@
 
   // Overlays that trigger Smart Full World Freeze (clock, stats, events, lurkers, trance paused!)
   const FULL_FREEZE_OVERLAYS = new Set([
-    'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause',
+    'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause', 'guide',
     'radio', 'coinCharm', 'generator', 'tranceWake', 'chainRepair', 'inkstone',
   ]);
   const READING_OVERLAYS = new Set(['wechat', 'rules']);
@@ -54,6 +67,7 @@
   let storyCache = null;
   let rootEl = null;
   let canvas = null;
+  let cachedCanvasRect = null;
   let ctx = null;
   let lightCanvas = null;
   let lightCtx = null;
@@ -444,6 +458,9 @@
         tone(f, 0.14, 'triangle', 0.1, 0);
         tone(f * 1.5, 0.2, 'sine', 0.06, 0.06);
       },
+      hoverTick() {
+        tone(640, 0.028, 'sine', 0.026, 0, 780);
+      },
     };
   })();
 
@@ -462,15 +479,17 @@
         const v = Number(rawStars[k]);
         if (v >= 1 && v <= 3) starsByNight[k] = Math.round(v);
       });
+      const br = (d.brightness === 'bright' || d.brightness === 'brighter') ? d.brightness : 'normal';
       return {
-        maxUnlockedNight: Math.max(0, Math.min(4, Number(d.maxUnlockedNight) || 0)),
-        currentNight: Math.max(0, Math.min(4, Number(d.currentNight) || 0)),
+        maxUnlockedNight: Math.max(0, Math.min(14, Number(d.maxUnlockedNight) || 0)),
+        currentNight: Math.max(0, Math.min(14, Number(d.currentNight) || 0)),
         starsByNight,
         inventory: Array.isArray(d.inventory) ? d.inventory.slice(0, 10) : ['battery'],
         missedWords: Array.isArray(d.missedWords) ? d.missedWords : [],
         volume: typeof d.volume === 'number' ? Math.max(0, Math.min(1, d.volume)) : 0.75,
         showPinyin: d.showPinyin !== false,
         showFps: Boolean(d.showFps),
+        brightness: br,
       };
     } catch (_) {
       return null;
@@ -487,14 +506,15 @@
         starsByNight[key] = Math.max(starsByNight[key] || 0, Math.min(3, Math.round(earnedStars)));
       }
       localStorage.setItem(SAVE_KEY, JSON.stringify({
-        maxUnlockedNight: Math.max(0, Math.min(4, nextMax)),
-        currentNight: Math.max(0, Math.min(4, curNightIdx)),
+        maxUnlockedNight: Math.max(0, Math.min(14, nextMax)),
+        currentNight: Math.max(0, Math.min(14, curNightIdx)),
         starsByNight,
         inventory: state.inventory.slice(0, 10),
         missedWords: Array.from(state.missedWords),
         volume: Sfx.getVolume(),
         showPinyin: state.showPinyin,
         showFps: state.showFps,
+        brightness: state.brightness || 'normal',
         updatedAt: Date.now(),
       }));
     } catch (_) {}
@@ -794,7 +814,7 @@
       hoverPoly: [[351, 164], [356, 154], [379, 158], [380, 185], [352, 180]],
     },
     {
-      id: 'inkstone', x: 308, y: 176, w: 32, h: 28, anchorX: 324, anchorY: 176, minNight: 5,
+      id: 'inkstone', x: 308, y: 176, w: 32, h: 28, anchorX: 324, anchorY: 176, minNight: 5, bossOnly: true,
       standPoint: { x: 324, y: 244 },
       hoverPoly: [[308, 184], [318, 176], [336, 178], [340, 196], [326, 204], [310, 200]],
     },
@@ -986,6 +1006,9 @@
     timeScale: 1,
     showPinyin: true,
     showFps: false,
+    brightness: 'normal',
+    guideOpen: false,
+    guideTab: 'learn',
     // Event Mutex Breather (night-scaled calm window after ANY major event ends)
     eventBreatherSec: 0,
     // Clean punchy impact feedback (0.35s shake + 4-corner crimson vignette)
@@ -1133,6 +1156,7 @@
   }
 
   function curNight() { return state.story ? state.story.nights[state.nightIdx] : null; }
+  function isBossNight() { const n = curNight(); return Boolean(n && n.bossSeal); }
   function itemInfo(id) {
     return (storyCache && ((storyCache.items && storyCache.items[id]) || (storyCache.foods && storyCache.foods[id])))
       || { id, icon: '🎒', name: id, zh: '', desc: '' };
@@ -1146,9 +1170,52 @@
     return `${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`;
   }
 
+  const activeToasts = [];
+  function dismissToastRecord(rec) {
+    if (!rec || rec.leaving) return;
+    rec.leaving = true;
+    if (rec.timerId) { clearTimeout(rec.timerId); rec.timerId = 0; }
+    if (rec.el) {
+      rec.el.classList.add('is-leaving');
+      rec.rmId = setTimeout(() => {
+        rec.rmId = 0;
+        if (rec.el && rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
+        const i = activeToasts.indexOf(rec);
+        if (i !== -1) activeToasts.splice(i, 1);
+      }, 240);
+    } else {
+      const i = activeToasts.indexOf(rec);
+      if (i !== -1) activeToasts.splice(i, 1);
+    }
+  }
+
+  function clearAllToasts() {
+    while (activeToasts.length) {
+      const rec = activeToasts.pop();
+      if (rec.timerId) clearTimeout(rec.timerId);
+      if (rec.rmId) clearTimeout(rec.rmId);
+      if (rec.el && rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
+    }
+  }
+
   function showToast(text, type = '', durMs = 3800) {
-    state.toast = { id: performance.now() + Math.random(), text, type, durMs, until: performance.now() + durMs };
-    updateHudDom();
+    const finalMs = Math.max(4600, (Number(durMs) || 3800) + 1000);
+    const stack = document.getElementById('rpg-toast-stack');
+    if (!stack) return;
+    const live = activeToasts.filter((r) => !r.leaving);
+    while (live.length >= 3) {
+      const oldest = live.shift();
+      dismissToastRecord(oldest);
+    }
+    const el = document.createElement('div');
+    el.className = `rpg-toast-item ${type || ''}`;
+    el.style.setProperty('--toast-ms', `${finalMs}ms`);
+    el.innerHTML = `<span class="rpg-toast-text">${esc(text)}</span><span class="rpg-toast-bar"></span>`;
+    stack.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('is-in'));
+    const rec = { el, leaving: false, timerId: 0, rmId: 0 };
+    rec.timerId = setTimeout(() => dismissToastRecord(rec), finalMs);
+    activeToasts.push(rec);
   }
 
   function isMajorEventActive() {
@@ -1163,7 +1230,6 @@
   }
 
   function startEventBreather() {
-    // Night-scaled calm breather: N1 10-12s, N2 8-10s, N3 7-9s, N4-5 5.5-7.5s
     const n = state.nightIdx;
     const minS = n === 0 ? 10 : (n === 1 ? 8 : (n === 2 ? 7 : 5.5));
     state.eventBreatherSec = minS + Math.random() * 2.0;
@@ -1196,11 +1262,12 @@
   }
 
   function addBossTalisman(sourceLabel) {
-    if (state.nightIdx < 4 || state.talismanCount >= 3) return;
+    if (!isBossNight() || state.talismanCount >= 3) return;
     state.talismanCount = Math.min(3, state.talismanCount + 1);
+    const fc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
     if (state.talismanCount >= 3) {
       Sfx.ok();
-      showToast(`🖋 Đủ 3/3 lá bùa trấn trạch (${sourceLabel})! Ra Nghiên Mực Chu Sa bàn giữa kích hoạt đại trận 门!`, 'ok', 5200);
+      showToast(`🖋 Đủ 3/3 lá bùa trấn trạch (${sourceLabel})! Ra Nghiên Mực Chu Sa bàn giữa kích hoạt đại trận ${fc}!`, 'ok', 5200);
     } else {
       showToast(`🖋 Nghiên Mực Chu Sa tích tụ: ${state.talismanCount}/3 lá bùa (${sourceLabel})!`, 'ok', 3600);
     }
@@ -1209,6 +1276,7 @@
   function triggerBossRitual(fromInkstone = false) {
     const night = curNight();
     if (!night || !night.bossSeal) return;
+    const sc = Number(night.bossSeal.sealCount) || 3;
     state.bossTriggered = true;
     state.activeEvent = { type: 'boss', timer: 0 };
     state.doorShake = 14;
@@ -1217,15 +1285,14 @@
     Sfx.slam(true);
     Sfx.screech();
     spawnDoorDust(22);
-    // All 3 roommates cheer and split final support duties!
     npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
     npcSay('ajie', '我顶住铁门！快写封印！(Mình giữ cửa sắt, mau viết ấn phong ấn!)', 6000);
     npcSay('linhao', '我锁死插销！大家一定能活下去！(Mình khóa chốt, cả 3 cùng trụ!)', 6000);
     if (fromInkstone) {
-      showToast('🖋 Đại trận Chu Sa đã mở! Viết tự do 3 ấn phong ấn bằng trí nhớ!', 'ok', 5200);
+      showToast(`🖋 Đại trận Chu Sa đã mở! Viết tự do ${sc} ấn phong ấn bằng trí nhớ!`, 'ok', 5200);
       startBossSealBattle();
     } else {
-      showToast('🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) viết 3 ấn phong ấn!', 'err', 6000);
+      showToast(`🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) viết ${sc} ấn phong ấn!`, 'err', 6000);
     }
   }
 
@@ -1233,12 +1300,14 @@
     if (state.phase !== 'play') return '';
     if (state.bloodMoonSeq.active) return '🩸 00:00 — TRĂNG MÁU ĐANG THỨC GIẤC NGOÀI CỬA SỔ…';
     const nightNum = state.nightIdx + 1;
+    const bossNow = isBossNight();
+    const bossFc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
     if (state.tranceEvent) {
       const tn = state.npcs.find((n) => n.id === state.tranceEvent.npcId);
       return `🌀 KHẨN CẤP (${Math.ceil(state.tranceEvent.timer)}s): ${tn ? tn.name : 'Bạn'} bị MÊ MẨN đòi mở cửa! Đánh thức hoặc dùng Bùa Đồng Tiền!`;
     }
     if (state.eyeSweep.phase !== 'idle') return '⚠ CẢNH BÁO: Tắt đèn trần, tắt đèn pin [F] & kéo rèm cửa sổ!';
-    if (state.activeEvent && state.activeEvent.type === 'boss') return '🩸 BOSS TÔNG CỬA · Chạy ra Cửa 404 vẽ bùa phong ấn 门!';
+    if (state.activeEvent && state.activeEvent.type === 'boss') return `🩸 BOSS TÔNG CỬA · Chạy ra Cửa 404 vẽ bùa phong ấn ${bossFc}!`;
     if (state.activeEvent && state.activeEvent.type === 'slam') return '⚔ Zombie đang đập cửa · Chạy ra Cửa 404 giải Hệ Thống!';
     if (state.blackoutActive) return '⚡ Mất điện · Bật đèn pin [F] gạt Cầu dao tường phải!';
     if (state.windowShadow.active && !state.curtainClosed) return '👁 Bóng đen ngoài cửa sổ · Chạy lại kéo rèm trong 10s!';
@@ -1248,9 +1317,9 @@
       }
       return '🚪 Có tiếng gõ cửa · Ra Cửa 404 soi mắt thần ngay (tránh >12s)!';
     }
-    if (state.shadowLurker) return '🔦 Bóng Đen trong góc tối · Rọi đèn pin [F] để đốt tan ngay!';
-    if (nightNum >= 5 && state.talismanCount >= 3 && !state.bossTriggered) {
-      return '🖋 Đủ 3/3 bùa trấn trạch! Chạy ra Nghiên Mực Chu Sa bàn giữa kích hoạt phong ấn 门!';
+    if (state.shadowLurker) return '🔦 Bóng Đen trong góc tối · Nhìn dấu đỏ [!] & rọi đèn pin [F] đốt tan ngay!';
+    if (bossNow && state.talismanCount >= 3 && !state.bossTriggered) {
+      return `🖋 Đủ 3/3 bùa trấn trạch! Chạy ra Nghiên Mực Chu Sa bàn giữa kích hoạt phong ấn ${bossFc}!`;
     }
     if (state.kettle.ready) return '🍜 Mì ly chín rồi · Ra bàn giữa ăn ngay (+38% Đói · +15% Tỉnh táo)';
     if (state.hunger < 15) return '⚠ ĐÓI LẢ (<15%) · Đang tụt Tỉnh táo! Mở Tủ lạnh / Pha mì nóng ngay!';
@@ -1265,11 +1334,11 @@
       if (nightNum === 2) return '📻 Mở khóa mới: Đài Radio bàn giữa · Chờ tin Lâm Hạo (P.403) trên WeChat [Q]';
       if (nightNum === 3) return '🪙 Mở khóa mới: Bùa Đồng Tiền cạnh cửa 404 · Cảnh giác NPC bị Mê Mẩn!';
       if (nightNum === 4) return '⚡⛓ Mở khóa mới: Máy Phát Điện (góc trái dưới) & Dây Xích An Toàn trên cửa 404';
-      if (nightNum === 5) return `🖋 Nghiên Mực Chu Sa bàn giữa (${state.talismanCount}/3 bùa) · Chuẩn bị trận cuối!`;
+      if (bossNow) return `🖋 Nghiên Mực Chu Sa bàn giữa (${state.talismanCount}/3 bùa) · Chuẩn bị phong ấn Boss ${bossFc}!`;
       return '🌙 Chuẩn bị trước 00:00 · Đọc Quy Tắc [R] & WeChat [Q]';
     }
-    if (nightNum === 5) return `🖋 Tích bùa Nghiên Chu Sa (${state.talismanCount}/3): đẩy quái / Radio / cứu NPC / học nhanh`;
-    if (nightNum === 4 && !state.chainIntact) return '⛓ Dây Xích An Toàn đã đứt · Ra Cửa 404 sửa lại khi hành lang yên tĩnh!';
+    if (bossNow) return `🖋 Tích bùa Nghiên Chu Sa (${state.talismanCount}/3): đẩy quái / Radio / cứu NPC / học nhanh`;
+    if (nightNum >= 4 && !state.chainIntact) return '⛓ Dây Xích An Toàn đã đứt · Ra Cửa 404 sửa lại khi hành lang yên tĩnh!';
     return '🩸 Sống sót đến 05:00 · Lắng nghe tiếng gõ cửa & giữ Pin';
   }
 
@@ -1328,9 +1397,18 @@
     if (npc && !npc.exhausted) { npc.bubble = msg; npc.bubbleUntil = performance.now() + durMs; }
   }
 
+  function refreshCanvasRect() {
+    if (!canvas) { cachedCanvasRect = null; return; }
+    const r = canvas.getBoundingClientRect();
+    if (r && r.width > 0 && r.height > 0) {
+      cachedCanvasRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+    }
+  }
+
   function getCoverMetrics() {
     if (!canvas) return { scale: 1, offX: 0, offY: 0, w: CW, h: CH };
-    const r = canvas.getBoundingClientRect();
+    if (!cachedCanvasRect) refreshCanvasRect();
+    const r = cachedCanvasRect || { left: 0, top: 0, width: window.innerWidth || CW, height: window.innerHeight || CH };
     const scale = Math.max(r.width / CW, r.height / CH);
     return { rect: r, scale, offX: (r.width - CW * scale) / 2, offY: (r.height - CH * scale) / 2, w: r.width, h: r.height };
   }
@@ -1639,22 +1717,24 @@
     const night = curNight();
     state.phase = 'play';
     state.nightIntroTimer = 0;
-    const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'], 5: ['inkstone'] };
-    state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
+    const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'] };
+    if (isBossNight()) state.unlockSpotlight = { ids: ['inkstone'], timer: 2.5 };
+    else state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
     renderShell();
     triggerRoomApertureReveal();
     state.npcs.forEach((npc) => {
       const d = getNpcDialogue(npc, false);
       if (d && d.zh) npcSay(npc.id, `${d.zh} (${d.vi})`, 5200);
     });
+    const fc = (night && night.bossSeal && night.bossSeal.finalChar) || '门';
     const introMsg = nightNum === 2
       ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
       : nightNum === 3
         ? `🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!`
         : nightNum === 4
           ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
-          : nightNum === 5
-            ? `🖋 Đêm Cuối mở khóa: Nghiên Mực Chu Sa (bàn giữa) — tích đủ 3/3 bùa trấn trạch để phong ấn 门!`
+          : isBossNight()
+            ? `🖋 ${night.title} — Nghiên Mực Chu Sa bàn giữa đã kích hoạt! Tích 3/3 bùa hoặc trụ tới 04:24 để phong ấn ${fc}!`
             : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Tỉnh táo đến 05:00!`;
     showToast(introMsg, '', 5200);
   }
@@ -1681,6 +1761,7 @@
     state.lastNightStars = 0;
     state.lastNightAcc = 100;
     state.paused = false;
+    state.guideOpen = false;
     state.overlay = null;
     state.overlayClosing = false;
     state.selectedMapNode = null;
@@ -1721,7 +1802,6 @@
     state.curtainProgress = 0;
     state.repairCooldown = 0;
     state.dispenserCooldown = 0;
-    // Reset 5-Night Progression states (auto-unlocked properly even when jumping straight from Title!)
     state.radioCooldown = 0;
     state.radioCtx = null;
     state.nextKnockForecast = null;
@@ -1787,8 +1867,9 @@
     renderShell();
     if (skipCurtain) {
       triggerRoomApertureReveal();
-      const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'], 5: ['inkstone'] };
-      state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
+      const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'] };
+      if (isBossNight()) state.unlockSpotlight = { ids: ['inkstone'], timer: 2.5 };
+      else state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
       showToast(`🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Tỉnh táo đến 05:00!`, '', 4000);
     }
   }
@@ -2537,7 +2618,11 @@
       rawPool.push({ char: w, pinyin: py || '', vi: vi || '' });
     };
 
-    const lessons = (state.story && state.story.lessons) || [1, 2, 3];
+    const lessons = (Array.isArray(sealCfg.poolLessons) && sealCfg.poolLessons.length)
+      ? sealCfg.poolLessons
+      : ((night && Array.isArray(night.lessonNums) && night.lessonNums.length)
+        ? night.lessonNums
+        : ((state.story && state.story.lessons) || [1, 2, 3]));
     const epWords = getLessonWords((state.story && state.story.hskLevel) || 1, lessons);
     epWords.forEach((item) => pushIfValid(item.word, item.pinyin, item.vi));
 
@@ -2623,7 +2708,7 @@
         renderOverlayDom();
         mountBossWriter();
       } else {
-        // 3/3 COMPLETE -> Crimson-Gold Shockwaves + Dawn Victory (+50 SC)!
+        const totalSeals = bctx.queue.length;
         teardownBossWriter();
         state.bossCtx = null;
         state.doorHp = 100;
@@ -2632,7 +2717,7 @@
         state.screenFlash = 0.68;
         state.flashColor = '251,191,36';
         addTrauma(0.62);
-        showToast('🧧 ĐẠI TRẬN CHU SA 3/3 HOÀN TẤT! Vết nứt đã khép — Bình minh 05:00 đang lên!', 'ok', 4800);
+        showToast(`🧧 ĐẠI TRẬN CHU SA ${totalSeals}/${totalSeals} HOÀN TẤT! Vết nứt đã khép — Bình minh 05:00 đang lên!`, 'ok', 4800);
         finishNight();
       }
     }, 680);
@@ -3101,7 +3186,10 @@
     if (obj.id === 'radio') return state.radioCooldown > 0 ? `📻 Đài Radio (chờ ${Math.ceil(state.radioCooldown)}s)` : '📻 Đài Radio Dò Sóng (Dự báo khách)';
     if (obj.id === 'coinCharm') return state.coinCharmCooldown > 0 ? `🪙 Bùa Đồng Tiền (chờ ${Math.ceil(state.coinCharmCooldown)}s)` : (state.tranceEvent ? '🪙 DÙNG BÙA ĐÁNH THỨC NGAY!' : '🪙 Quét Bùa Đồng Tiền');
     if (obj.id === 'generator') return state.generatorCooldown > 0 ? `⚡ Máy Phát Điện (chờ ${Math.ceil(state.generatorCooldown)}s)` : '⚡ Quay Máy Phát Điện (+22% Pin)';
-    if (obj.id === 'inkstone') return state.talismanCount >= 3 ? '🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN 门!' : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
+    if (obj.id === 'inkstone') {
+      const fc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
+      return state.talismanCount >= 3 ? `🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN ${fc}!` : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
+    }
     if (obj.id === 'phone') return state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
     if (obj.id === 'locker') return state.spotsDone.has('locker') ? 'Tủ sắt (Đã mở)' : 'Lục Tủ sắt';
     if (obj.id === 'supplyBox') return state.spotsDone.has('supplyBox') ? 'Thùng mì (Đã lục)' : 'Lục Thùng mì dự trữ';
@@ -3121,7 +3209,7 @@
   }
 
   function pickHoverTarget(mx, my) {
-    if (state.phase !== 'play' || state.overlay || state.paused || state.battery <= 0) return null;
+    if (state.phase !== 'play' || state.overlay || state.paused || state.guideOpen || state.battery <= 0) return null;
     for (let i = state.npcs.length - 1; i >= 0; i--) {
       const npc = state.npcs[i];
       if (mx >= npc.x - 16 && mx <= npc.x + 16 && my >= npc.y - 44 && my <= npc.y + 4) {
@@ -3136,6 +3224,7 @@
     // Check smaller items (phone, kettle, radio, inkstone, switch, rules, coinCharm) before larger backdrops
     for (let i = INTERACTABLES.length - 1; i >= 0; i--) {
       const obj = INTERACTABLES[i];
+      if (obj.bossOnly && !isBossNight()) continue;
       if ((obj.minNight || 1) > nightNum) continue;
       const pad = (obj.w <= 34 || obj.h <= 34) ? 5 : 2;
       if (hitPolygon(mx, my, obj.hoverPoly, pad)) {
@@ -3164,6 +3253,7 @@
     });
 
     for (const obj of INTERACTABLES) {
+      if (obj.bossOnly && !isBossNight()) continue;
       if ((obj.minNight || 1) > nightNum) continue;
       const sp = obj.standPoint || { x: obj.x + obj.w * 0.5, y: obj.y + obj.h * 0.5 };
       const cx = Math.max(obj.x, Math.min(p.x, obj.x + obj.w));
@@ -3209,14 +3299,14 @@
       const myN = mouse.active ? ((CH / 2 - mouse.y) / (CH / 2)) : 0;
       const pxN = (CW / 2 - state.player.x) / (CW / 2);
       const pyN = (CH / 2 - state.player.y) / (CH / 2);
-      cam.targetX = clamp(mxN * 5.2 + pxN * 2.8, -8, 8);
-      cam.targetY = clamp(myN * 3.0 + pyN * 2.0 + Math.sin(cam.breathT * 0.9) * 1.1, -5, 5);
+      cam.targetX = clamp(mxN * 3.0 + pxN * 1.4, -3.4, 3.4);
+      cam.targetY = clamp(myN * 2.0 + pyN * 1.2 + Math.sin(cam.breathT * 0.9) * 0.85, -2.8, 2.8);
       cam.targetZoom = 1.0;
     }
 
-    cam.x = damp(cam.x, cam.targetX, 3.5, dt);
-    cam.y = damp(cam.y, cam.targetY, 3.5, dt);
-    cam.zoom = damp(cam.zoom, cam.targetZoom, 3.6, dt);
+    cam.x = damp(cam.x, cam.targetX, 4.0, dt);
+    cam.y = damp(cam.y, cam.targetY, 4.0, dt);
+    cam.zoom = damp(cam.zoom, cam.targetZoom, 4.0, dt);
   }
 
   function updateParticlePool(dt, isPreMoonLift) {
@@ -3346,7 +3436,7 @@
   }
 
   function updateSimulation(dt) {
-    if (state.paused) return;
+    if (state.paused || state.guideOpen) return;
 
     // Camera & trauma always advance smoothly even during Hit-Stop
     updateCameraRig(dt);
@@ -4547,7 +4637,10 @@
     // LAYER 2: PAINTED ROOM 404 BASE + WALL EVOLUTION PROPS
     // ========================================================
     if (assets.room && assets.room.complete && assets.room.naturalWidth) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(assets.room, 0, 0, CW, CH);
+      ctx.imageSmoothingEnabled = false;
     } else {
       ctx.fillStyle = '#18141f'; ctx.fillRect(0, 0, CW, CH);
     }
@@ -4763,7 +4856,7 @@
               ctx.beginPath(); ctx.arc(363, 168, 5, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke();
             }
           }
-          if (nightNum >= 5) {
+          if (isBossNight()) {
             ctx.fillStyle = '#18141c'; ctx.fillRect(314, 188, 16, 10);
             ctx.fillStyle = '#dc2626'; ctx.fillRect(316, 190, 9, 6);
             ctx.fillStyle = '#fca5a5'; ctx.fillRect(318, 191, 3, 2);
@@ -4968,22 +5061,24 @@
     // ========================================================
     // LAYER 7: DYNAMIC LIGHTING (MULTIPLY), VOLUMETRIC SHAFTS, POOLED PARTICLES & SHOCKWAVES
     // ========================================================
+    const brightMul = state.brightness === 'brighter' ? 1.46 : (state.brightness === 'bright' ? 1.24 : 1.0);
     lightCtx.globalCompositeOperation = 'source-over';
     if (lightsDead) {
       lightCtx.fillStyle = 'rgb(4,3,7)';
     } else if (!roomLit) {
-      // Preserved 55-65% darkness lights off (70-75% with curtains closed + flashlight off)
+      // Gently lifted ~10% ambient visibility while preserving moody horror darkness (Pin 0% stays pitch black)
       const hideStealth = (!state.flashlightOn && state.curtainProgress > 0.25)
-        ? lerp(1.0, 0.64, state.curtainProgress)
-        : lerp(1.0, 0.80, state.curtainProgress);
-      const dr = Math.round(lerp(52, 66, bloodGrade) * hideStealth);
-      const dg = Math.round(lerp(60, 30, bloodGrade) * hideStealth);
-      const db = Math.round(lerp(82, 40, bloodGrade) * hideStealth);
+        ? lerp(1.0, 0.66, state.curtainProgress)
+        : lerp(1.0, 0.82, state.curtainProgress);
+      const dr = Math.min(198, Math.round(lerp(62, 78, bloodGrade) * hideStealth * brightMul));
+      const dg = Math.min(198, Math.round(lerp(70, 38, bloodGrade) * hideStealth * brightMul));
+      const db = Math.min(208, Math.round(lerp(94, 50, bloodGrade) * hideStealth * brightMul));
       lightCtx.fillStyle = `rgb(${dr},${dg},${db})`;
     } else {
-      const lr = Math.round(lerp(144, 158, bloodGrade) * tubeStrength);
-      const lg = Math.round(lerp(150, 100, bloodGrade) * tubeStrength);
-      const lb = Math.round(lerp(168, 110, bloodGrade) * tubeStrength);
+      const litMul = Math.min(1.22, brightMul);
+      const lr = Math.min(238, Math.round(lerp(152, 166, bloodGrade) * tubeStrength * litMul));
+      const lg = Math.min(238, Math.round(lerp(158, 108, bloodGrade) * tubeStrength * litMul));
+      const lb = Math.min(242, Math.round(lerp(176, 118, bloodGrade) * tubeStrength * litMul));
       lightCtx.fillStyle = `rgb(${lr},${lg},${lb})`;
     }
     lightCtx.fillRect(0, 0, CW, CH);
@@ -5006,8 +5101,8 @@
         const ts = tubeStrength;
         addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.92)`, 'rgba(0,0,0,0)');
       } else {
-        const auraA = (!state.flashlightOn && state.curtainProgress > 0.5) ? 0.18 : 0.25;
-        addGlow(p.x, p.y - 18, 6, 54, `rgba(74,80,98,${auraA})`, 'rgba(0,0,0,0)');
+        const auraA = Math.min(0.42, ((!state.flashlightOn && state.curtainProgress > 0.5) ? 0.22 : 0.30) * Math.min(1.28, brightMul));
+        addGlow(p.x, p.y - 18, 6, 58, `rgba(84,92,114,${auraA.toFixed(2)})`, 'rgba(0,0,0,0)');
       }
 
       const frA = 0.36 + state.fridgeLightAmt * 0.58;
@@ -5025,7 +5120,7 @@
       if (nightNum >= 4) {
         addGlow(136, 316, 2, 28, state.generatorCooldown <= 0 ? 'rgba(74,222,128,0.52)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
       }
-      if (nightNum >= 5) {
+      if (isBossNight()) {
         const inkA = 0.38 + (state.talismanCount * 0.14) + Math.sin(t * 4) * 0.08;
         addGlow(322, 192, 3, 38, `rgba(239,68,68,${inkA.toFixed(2)})`, 'rgba(0,0,0,0)');
       }
@@ -5063,6 +5158,51 @@
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(lightCanvas, 0, 0);
     ctx.restore();
+
+    // Post-Darkness Shadow Lurker Eerie Rim, Glowing Eyes & Burn Ring (NEVER swallowed by darkness!)
+    if (state.shadowLurker && !lightsDead) {
+      const sl = state.shadowLurker;
+      const wb = Math.sin(t * 9) * 2;
+      const sx = sl.x + wb;
+      const sy = sl.y - 16;
+      const pulse = 0.72 + Math.sin(t * 7.5) * 0.28;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const rim = ctx.createRadialGradient(sx, sy, 8, sx, sy, 26);
+      rim.addColorStop(0, 'rgba(124, 58, 237, 0.08)');
+      rim.addColorStop(0.55, `rgba(139, 92, 246, ${(0.28 * sl.alpha * pulse).toFixed(2)})`);
+      rim.addColorStop(0.82, `rgba(125, 211, 252, ${(0.18 * sl.alpha).toFixed(2)})`);
+      rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = rim;
+      ctx.beginPath(); ctx.arc(sx, sy, 26, 0, Math.PI * 2); ctx.fill();
+
+      // Piercing glowing eyes on top of multiply darkness
+      const eyeGlow = ctx.createRadialGradient(sx, sl.y - 19, 1, sx, sl.y - 19, 12);
+      eyeGlow.addColorStop(0, sl.burn > 0.1 ? 'rgba(251, 191, 36, 0.92)' : 'rgba(248, 113, 113, 0.78)');
+      eyeGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = eyeGlow;
+      ctx.beginPath(); ctx.arc(sx, sl.y - 19, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = clamp(sl.alpha + 0.15, 0, 1);
+      ctx.fillStyle = sl.burn > 0.1 ? '#fde047' : '#f8fafc';
+      ctx.fillRect(Math.round(sl.x - 5 + wb), Math.round(sl.y - 20), 3, 3);
+      ctx.fillRect(Math.round(sl.x + 3 + wb), Math.round(sl.y - 20), 3, 3);
+
+      // Crisp Burn Ring & Progress Bar when flashlight is burning the Shadow Lurker
+      if (sl.burn > 0.05) {
+        const bFrac = clamp(sl.burn / 2.4, 0, 1);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.92)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * bFrac);
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(sl.x - 15), Math.round(sl.y - 39), 30, 5);
+        ctx.fillStyle = '#fde047'; ctx.fillRect(Math.round(sl.x - 14), Math.round(sl.y - 38), Math.round(28 * bFrac), 3);
+      }
+      ctx.restore();
+    }
 
     // Volumetric God-Rays through Window Bars
     if (!lightsDead && state.curtainProgress < 0.88) {
@@ -5174,7 +5314,7 @@
     const isLowSanity = state.phase === 'play' && state.air < 35;
     const stressVig = isStarving
       ? (0.76 + Math.sin(t * 4.2) * 0.06)
-      : ((state.phase === 'play' && (state.hunger < 40 || isLowSanity)) ? 0.56 : 0.38);
+      : ((state.phase === 'play' && (state.hunger < 40 || isLowSanity)) ? 0.56 : 0.36);
     const vigInner = isStarving ? CW * 0.16 : CW * 0.28;
     const vg = ctx.createRadialGradient(CW / 2, CH / 2, vigInner, CW / 2, CH / 2, CW * 0.68);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(6,3,10,${(stressVig * (1 - state.dawnBlend * 0.65)).toFixed(2)})`);
@@ -5230,25 +5370,252 @@
       }
     }
 
-    updateSimulation(dt);
-    if (state.phase === 'cutscene') renderCutsceneCanvas(nowMs);
-    else renderRoomCanvas(nowMs);
+    if (state.phase === 'title') {
+      renderTitleBgCanvas(nowMs, dt);
+    } else {
+      updateSimulation(dt);
+      if (state.phase === 'cutscene') renderCutsceneCanvas(nowMs);
+      else renderRoomCanvas(nowMs);
+    }
     rafId = requestAnimationFrame(gameLoop);
   }
 
   // ============================================================
   // 13. HUD, OBJECTIVE HINT, NEUTRAL PEEPHOLE & PORTRAITS
   // ============================================================
+  let titleBgCanvas = null;
+  let titleBgCtx = null;
+  let lastHoverMedallionEl = null;
+  let lastHoverSfxAt = 0;
+  const titleBgState = {
+    tx: 0, ty: 0, mx: 0, my: 0,
+    w: 960, h: 540,
+    embers: [],
+    clouds: [],
+  };
+
+  function ensureTitleBgData() {
+    if (titleBgState.embers.length) return;
+    for (let i = 0; i < 58; i++) {
+      const front = i >= 36;
+      titleBgState.embers.push({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * (front ? 0.014 : 0.008),
+        vy: -(front ? (0.042 + Math.random() * 0.036) : (0.018 + Math.random() * 0.022)),
+        size: front ? (2.2 + Math.random() * 2.0) : (1.2 + Math.random() * 1.4),
+        alpha: front ? (0.45 + Math.random() * 0.42) : (0.20 + Math.random() * 0.25),
+        phase: Math.random() * Math.PI * 2,
+        front,
+      });
+    }
+    for (let i = 0; i < 7; i++) {
+      titleBgState.clouds.push({
+        x: (i / 7) + Math.random() * 0.14,
+        y: 0.10 + (i % 4) * 0.11 + Math.random() * 0.04,
+        rx: 0.16 + Math.random() * 0.14,
+        ry: 0.055 + Math.random() * 0.04,
+        spd: 0.006 + Math.random() * 0.007,
+        alpha: 0.24 + Math.random() * 0.22,
+      });
+    }
+  }
+
+  function resizeTitleBgCanvas() {
+    const c = document.getElementById('rpg-title-bg-canvas');
+    if (!c) { titleBgCanvas = null; titleBgCtx = null; return; }
+    titleBgCanvas = c;
+    const vw = Math.max(640, Math.min(1280, Math.round(window.innerWidth || 1280)));
+    const vh = Math.max(360, Math.min(720, Math.round(window.innerHeight || 720)));
+    if (c.width !== vw || c.height !== vh) {
+      c.width = vw;
+      c.height = vh;
+    }
+    titleBgState.w = vw;
+    titleBgState.h = vh;
+    titleBgCtx = c.getContext('2d', { alpha: false });
+  }
+
+  function renderTitleBgCanvas(nowMs, dt) {
+    if (state.phase !== 'title') return;
+    if (!titleBgCanvas || !titleBgCanvas.isConnected) resizeTitleBgCanvas();
+    if (!titleBgCtx) return;
+    ensureTitleBgData();
+
+    const g = titleBgCtx;
+    const w = titleBgState.w;
+    const h = titleBgState.h;
+    const t = nowMs * 0.001;
+
+    titleBgState.mx = damp(titleBgState.mx, titleBgState.tx, 4.2, dt);
+    titleBgState.my = damp(titleBgState.my, titleBgState.ty, 4.2, dt);
+    const px = clamp(titleBgState.mx, -1, 1);
+    const py = clamp(titleBgState.my, -1, 1);
+
+    // 1. Deep nocturnal crimson-violet sky gradient
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#07030c');
+    sky.addColorStop(0.42, '#130614');
+    sky.addColorStop(0.78, '#1b070e');
+    sky.addColorStop(1, '#080309');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h);
+
+    // 2. Breathing Blood Moon (far layer parallax)
+    const moonX = w * 0.50 - px * 16;
+    const moonY = h * 0.28 - py * 10 + Math.sin(t * 0.65) * 3.5;
+    const breathe = 1 + Math.sin(t * 1.15) * 0.032;
+    const moonR = Math.min(w, h) * 0.175 * breathe;
+
+    const halo = g.createRadialGradient(moonX, moonY, moonR * 0.35, moonX, moonY, moonR * 3.4);
+    halo.addColorStop(0, 'rgba(220, 38, 38, 0.38)');
+    halo.addColorStop(0.32, 'rgba(153, 27, 27, 0.20)');
+    halo.addColorStop(0.68, 'rgba(88, 12, 24, 0.08)');
+    halo.addColorStop(1, 'rgba(8, 3, 9, 0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, w, h);
+
+    const disc = g.createRadialGradient(
+      moonX - moonR * 0.22, moonY - moonR * 0.22, moonR * 0.1,
+      moonX, moonY, moonR
+    );
+    disc.addColorStop(0, '#fca5a5');
+    disc.addColorStop(0.32, '#dc2626');
+    disc.addColorStop(0.75, '#7f1d1d');
+    disc.addColorStop(1, '#3b070c');
+    g.fillStyle = disc;
+    g.beginPath();
+    g.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+    g.fill();
+
+    // Subtle dark lunar ink stains & eerie eye slit glint inside the moon
+    g.save();
+    g.beginPath();
+    g.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+    g.clip();
+    g.fillStyle = 'rgba(26, 4, 10, 0.30)';
+    g.beginPath(); g.ellipse(moonX - moonR * 0.28, moonY - moonR * 0.16, moonR * 0.32, moonR * 0.22, -0.3, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(moonX + moonR * 0.26, moonY + moonR * 0.24, moonR * 0.38, moonR * 0.20, 0.25, 0, Math.PI * 2); g.fill();
+    const slitA = 0.28 + Math.sin(t * 1.4) * 0.12;
+    g.fillStyle = `rgba(10, 2, 6, ${slitA.toFixed(2)})`;
+    g.beginPath(); g.ellipse(moonX, moonY, moonR * 0.11, moonR * 0.56, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+
+    // 3. Drifting ink clouds across the Blood Moon
+    for (let i = 0; i < titleBgState.clouds.length; i++) {
+      const cl = titleBgState.clouds[i];
+      cl.x += cl.spd * dt;
+      if (cl.x > 1.32) cl.x = -0.32;
+      const cx = cl.x * w - px * 24;
+      const cy = cl.y * h - py * 12;
+      const rx = cl.rx * w;
+      const ry = cl.ry * h;
+      const cg = g.createRadialGradient(cx, cy, ry * 0.2, cx, cy, rx);
+      cg.addColorStop(0, `rgba(10, 4, 14, ${cl.alpha.toFixed(2)})`);
+      cg.addColorStop(0.6, `rgba(18, 6, 20, ${(cl.alpha * 0.55).toFixed(2)})`);
+      cg.addColorStop(1, 'rgba(10, 4, 14, 0)');
+      g.fillStyle = cg;
+      g.beginPath();
+      g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 4. Silhouette Dormitory Iron Window Bars on left & right edges (mid parallax)
+    const barShiftX = -px * 10;
+    const barPositions = [0.045, 0.115, 0.185, 0.815, 0.885, 0.955];
+    g.fillStyle = 'rgba(5, 2, 8, 0.82)';
+    for (let i = 0; i < barPositions.length; i++) {
+      const bx = Math.round(barPositions[i] * w + barShiftX);
+      g.fillRect(bx, 0, 9, h);
+      g.fillStyle = 'rgba(220, 38, 38, 0.12)';
+      g.fillRect(bx + (i < 3 ? 8 : 0), 0, 1.5, h);
+      g.fillStyle = 'rgba(5, 2, 8, 0.82)';
+    }
+    g.fillStyle = 'rgba(5, 2, 8, 0.72)';
+    g.fillRect(0, Math.round(h * 0.18 - py * 6), Math.round(w * 0.21 + barShiftX), 7);
+    g.fillRect(Math.round(w * 0.79 + barShiftX), Math.round(h * 0.18 - py * 6), Math.round(w * 0.25), 7);
+    g.fillRect(0, Math.round(h * 0.78 - py * 6), Math.round(w * 0.21 + barShiftX), 7);
+    g.fillRect(Math.round(w * 0.79 + barShiftX), Math.round(h * 0.78 - py * 6), Math.round(w * 0.25), 7);
+
+    // 5. Seamless Continuous Drifting Crimson Fog & Ink Mist (ZERO horizontal cutoff!)
+    for (let band = 0; band < 3; band++) {
+      const drift = ((t * (14 + band * 8) * (band % 2 === 0 ? 1 : -1)) % w + w) % w;
+      const baseY = h * (0.48 + band * 0.18) - py * (14 + band * 6);
+      const rad = w * (0.34 + band * 0.06);
+      const mistA = band === 1 ? 0.16 : 0.11;
+      for (let k = -1; k <= 2; k++) {
+        const mx = drift + k * (w * 0.55) - px * (18 + band * 6);
+        const my = baseY + Math.sin(t * 0.45 + k * 1.6 + band) * 14;
+        const mg = g.createRadialGradient(mx, my, rad * 0.08, mx, my, rad);
+        mg.addColorStop(0, band === 2 ? `rgba(127, 29, 29, ${mistA})` : `rgba(185, 28, 28, ${mistA})`);
+        mg.addColorStop(0.55, `rgba(42, 8, 18, ${(mistA * 0.45).toFixed(3)})`);
+        mg.addColorStop(1, 'rgba(10, 4, 12, 0)');
+        g.fillStyle = mg;
+        g.beginPath();
+        g.ellipse(mx, my, rad, rad * 0.34, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    // 6. 2 Parallax Layers of Rising Red Embers
+    for (let i = 0; i < titleBgState.embers.length; i++) {
+      const em = titleBgState.embers[i];
+      em.y += em.vy * dt;
+      em.x += (em.vx + Math.sin(t * 1.6 + em.phase) * 0.005) * dt;
+      if (em.y < -0.04) { em.y = 1.04; em.x = Math.random(); }
+      if (em.x < -0.04) em.x = 1.04;
+      if (em.x > 1.04) em.x = -0.04;
+      const mul = em.front ? 28 : 12;
+      const ex = em.x * w - px * mul;
+      const ey = em.y * h - py * (mul * 0.6);
+      const flicker = 0.72 + Math.sin(t * 5.2 + em.phase) * 0.28;
+      const a = em.alpha * flicker;
+      g.fillStyle = em.front
+        ? `rgba(251, 146, 60, ${a.toFixed(2)})`
+        : `rgba(239, 68, 68, ${a.toFixed(2)})`;
+      g.fillRect(Math.round(ex), Math.round(ey), em.size, em.size);
+    }
+
+    // 7. Subtle Film Grain + Deep 4-Corner Vignette
+    const gr = bakeGrainTile();
+    g.save();
+    g.globalAlpha = 0.032;
+    const gx = Math.floor(Math.random() * 64);
+    const gy = Math.floor(Math.random() * 64);
+    for (let y = -gy; y < h; y += 128) {
+      for (let x = -gx; x < w; x += 128) g.drawImage(gr, x, y);
+    }
+    g.restore();
+
+    const vg = g.createRadialGradient(w * 0.5, h * 0.45, Math.min(w, h) * 0.22, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.68, 'rgba(6, 2, 10, 0.34)');
+    vg.addColorStop(1, 'rgba(4, 1, 8, 0.84)');
+    g.fillStyle = vg;
+    g.fillRect(0, 0, w, h);
+  }
+
   function handleRootMouseMove(e) {
     if (state.phase !== 'title' || !rootEl) return;
-    const frame = rootEl.querySelector('.rpg-roadmap-frame');
-    if (!frame) return;
-    const r = frame.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return;
-    const nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
-    const ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
-    frame.style.setProperty('--mist-x', `${(-nx * 8).toFixed(1)}px`);
-    frame.style.setProperty('--mist-y', `${(-ny * 8).toFixed(1)}px`);
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 720;
+    titleBgState.tx = clamp((e.clientX / vw - 0.5) * 2, -1, 1);
+    titleBgState.ty = clamp((e.clientY / vh - 0.5) * 2, -1, 1);
+  }
+
+  function handleRootMouseOver(e) {
+    if (state.phase !== 'title' || state.guideOpen) return;
+    const med = e.target && e.target.closest ? e.target.closest('.rpg-smap-medallion:not(.is-locked)') : null;
+    if (med && med !== lastHoverMedallionEl) {
+      lastHoverMedallionEl = med;
+      const now = performance.now();
+      if (now - lastHoverSfxAt > 95) {
+        lastHoverSfxAt = now;
+        Sfx.hoverTick();
+      }
+    } else if (!med) {
+      lastHoverMedallionEl = null;
+    }
   }
 
   function ensureRoot() {
@@ -5261,6 +5628,7 @@
     rootEl.addEventListener('click', handleClick);
     rootEl.addEventListener('input', handleInput);
     rootEl.addEventListener('mousemove', handleRootMouseMove);
+    rootEl.addEventListener('mouseover', handleRootMouseOver);
     document.body.appendChild(rootEl);
     return rootEl;
   }
@@ -5277,19 +5645,26 @@
   }
 
   function updateProjectedHtmlLabels() {
-    const layer = document.getElementById('rpg-world-labels');
-    if (!layer || !canvas) return;
-    if (state.phase !== 'play' || state.overlay || state.paused || state.bloodMoonSeq.active) {
-      if (layer.innerHTML) { layer.innerHTML = ''; layer.dataset.lastHtml = ''; }
+    const promptEl = document.getElementById('rpg-hover-prompt');
+    const lurkerEl = document.getElementById('rpg-lurker-alert');
+    const bubblesEl = document.getElementById('rpg-npc-bubbles');
+    if (!canvas || (!promptEl && !lurkerEl && !bubblesEl)) return;
+
+    const hidden = state.phase !== 'play' || state.overlay || state.paused || state.guideOpen || state.bloodMoonSeq.active;
+    if (hidden) {
+      if (promptEl && promptEl.dataset.vis !== '0') { promptEl.dataset.vis = '0'; promptEl.style.display = 'none'; }
+      if (lurkerEl && lurkerEl.dataset.vis !== '0') { lurkerEl.dataset.vis = '0'; lurkerEl.classList.remove('is-show'); }
+      if (bubblesEl && bubblesEl.dataset.lastHtml) { bubblesEl.innerHTML = ''; bubblesEl.dataset.lastHtml = ''; }
       return;
     }
+
     const now = performance.now();
     const vw = window.innerWidth || 1280;
     const vh = window.innerHeight || 720;
-    let html = '';
 
-    if (state.battery > 0) {
-      const labelTgt = state.hoverTarget || state.nearTarget;
+    // 1. Persistent GPU-positioned Hover / Near Target Prompt (ZERO DOM rebuilds!)
+    if (promptEl) {
+      const labelTgt = state.battery > 0 ? (state.hoverTarget || state.nearTarget) : null;
       if (labelTgt) {
         const ax = state.hoverTarget ? labelTgt.anchorX : state.player.x;
         const ay = state.hoverTarget ? (labelTgt.anchorY - 8) : (state.player.y - 50);
@@ -5297,30 +5672,62 @@
         const px = Math.max(120, Math.min(vw - 120, pt.x));
         const py = Math.max(76, Math.min(vh - 64, pt.y));
         const prefix = state.hoverTarget ? '[Click]' : '[Space / Click]';
-        html += `<div class="rpg-world-prompt" style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px">${prefix} ${esc(labelTgt.label)}</div>`;
+        const txt = `${prefix} ${labelTgt.label}`;
+        if (promptEl.dataset.vis !== '1') { promptEl.dataset.vis = '1'; promptEl.style.display = 'block'; }
+        if (promptEl.dataset.txt !== txt) { promptEl.dataset.txt = txt; promptEl.textContent = txt; }
+        promptEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -100%)`;
+      } else if (promptEl.dataset.vis !== '0') {
+        promptEl.dataset.vis = '0';
+        promptEl.style.display = 'none';
       }
     }
 
-    state.npcs.forEach((npc) => {
-      if (!npc.bubble || now > npc.bubbleUntil) return;
-      const pt = canvasToViewportPx(npc.x, npc.y - 50);
-      const bx = Math.max(110, Math.min(vw - 110, pt.x));
-      const by = Math.max(128, Math.min(vh - 70, pt.y));
-      html += `<div class="rpg-npc-bubble" style="left:${bx.toFixed(0)}px;top:${by.toFixed(0)}px"><strong>${esc(npc.name)}:</strong> ${esc(npc.bubble)}</div>`;
-    });
+    // 2. Persistent GPU-positioned Red Alert Marker (!) directly above Shadow Lurker!
+    if (lurkerEl) {
+      if (state.shadowLurker && state.battery > 0) {
+        const sl = state.shadowLurker;
+        const pt = canvasToViewportPx(sl.x, sl.y - 44);
+        const lx = Math.max(40, Math.min(vw - 40, pt.x));
+        const ly = Math.max(62, Math.min(vh - 60, pt.y));
+        if (lurkerEl.dataset.vis !== '1') { lurkerEl.dataset.vis = '1'; lurkerEl.classList.add('is-show'); }
+        lurkerEl.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translate(-50%, -100%)`;
+      } else if (lurkerEl.dataset.vis !== '0') {
+        lurkerEl.dataset.vis = '0';
+        lurkerEl.classList.remove('is-show');
+      }
+    }
 
-    if (layer.dataset.lastHtml !== html) { layer.dataset.lastHtml = html; layer.innerHTML = html; }
+    // 3. NPC speech bubbles (only rebuild when changed)
+    if (bubblesEl) {
+      let bHtml = '';
+      state.npcs.forEach((npc) => {
+        if (!npc.bubble || now > npc.bubbleUntil) return;
+        const pt = canvasToViewportPx(npc.x, npc.y - 50);
+        const bx = Math.max(110, Math.min(vw - 110, pt.x));
+        const by = Math.max(128, Math.min(vh - 70, pt.y));
+        bHtml += `<div class="rpg-npc-bubble" style="left:${bx.toFixed(0)}px;top:${by.toFixed(0)}px"><strong>${esc(npc.name)}:</strong> ${esc(npc.bubble)}</div>`;
+      });
+      if (bubblesEl.dataset.lastHtml !== bHtml) { bubblesEl.dataset.lastHtml = bHtml; bubblesEl.innerHTML = bHtml; }
+    }
   }
 
   function renderShell() {
     if (!rootEl || !state.story) return;
     const night = curNight();
+    const totalNights = state.story.nights.length || 15;
     const isPlaying = state.phase === 'play';
 
     rootEl.innerHTML = `
       <div class="rpg-viewport-full">
         <canvas id="rpg-game-canvas" width="${CW}" height="${CH}"></canvas>
-        <div id="rpg-world-labels" class="rpg-world-labels"></div>
+        <div id="rpg-world-labels" class="rpg-world-labels">
+          <div id="rpg-hover-prompt" class="rpg-world-prompt" style="display:none;" data-vis="0"></div>
+          <div id="rpg-lurker-alert" class="rpg-lurker-alert" aria-hidden="true" data-vis="0">
+            <span class="rpg-lurker-alert-badge">!</span>
+            <span class="rpg-lurker-alert-arrow"></span>
+          </div>
+          <div id="rpg-npc-bubbles"></div>
+        </div>
         <div id="rpg-bm-banner" class="rpg-bm-banner" aria-hidden="true">
           <div class="rpg-bm-zh">血月降临</div>
           <div class="rpg-bm-vi">Trăng Máu Đã Thức Giấc</div>
@@ -5329,40 +5736,45 @@
         ${state.phase === 'cutscene' ? '<button type="button" class="rpg-skip-btn" data-rpg-action="skip-cutscene">Bỏ qua [Space / Click] →</button>' : ''}
 
         <!-- SPLIT TOP-LEFT CLUSTER + OBJECTIVE HINT -->
-        <div class="rpg-corner-tl">
-          <div class="rpg-tl-row">
-            <span class="rpg-title-badge"><span class="zh">${esc(state.story.titleZh)}</span><span>${isPlaying ? `Đêm ${night.night}/5` : '404'}</span></span>
-            ${isPlaying ? `<span class="rpg-clock-pill" id="rpg-hud-clock">🌙 23:00</span>` : ''}
-            <span class="rpg-fps-badge ${state.showFps ? 'show' : ''}" id="rpg-fps-badge">60 FPS</span>
-          </div>
-          ${isPlaying ? `
-            <div class="rpg-tl-stats">
-              <span class="rpg-stat-meter" id="rpg-stat-hp" title="Độ bền Cửa 404">🚪 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-hp" style="transform:scaleX(1)"></span><span class="rpg-meter-fill hp" id="rpg-bar-hp" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-hp">100%</strong></span>
-              <span class="rpg-stat-meter" id="rpg-stat-bat" title="Pin điện & đèn pin (<30% nguy hiểm)">🔋 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-bat" style="transform:scaleX(1)"></span><span class="rpg-meter-fill pwr" id="rpg-bar-bat" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-bat">100%</strong></span>
-              <span class="rpg-stat-meter" id="rpg-stat-hun" title="Đói bụng (<40% chậm & run tay, <15% tụt Tỉnh táo)">🍜 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-hun" style="transform:scaleX(1)"></span><span class="rpg-meter-fill hun" id="rpg-bar-hun" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-hun">100%</strong></span>
-              <span class="rpg-stat-meter" id="rpg-stat-air" title="Tỉnh táo / Không khí (<35% ảo giác & Bóng Đen nhanh hơn)">🧠 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-air" style="transform:scaleX(1)"></span><span class="rpg-meter-fill air" id="rpg-bar-air" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-air">100%</strong></span>
+        ${state.phase !== 'title' ? `
+          <div class="rpg-corner-tl">
+            <div class="rpg-tl-row">
+              <span class="rpg-title-badge"><span class="zh">${esc(state.story.titleZh)}</span><span>${isPlaying && night ? `Đêm ${night.night}/${totalNights}` : '404'}</span></span>
+              ${isPlaying ? `<span class="rpg-clock-pill" id="rpg-hud-clock">🌙 23:00</span>` : ''}
+              <span class="rpg-fps-badge ${state.showFps ? 'show' : ''}" id="rpg-fps-badge">60 FPS</span>
             </div>
-            <div id="rpg-obj-hint" class="rpg-obj-hint"></div>
-          ` : ''}
-        </div>
-
-        <!-- SPLIT TOP-RIGHT CLUSTER + SLIM TOAST -->
-        <div class="rpg-corner-tr">
-          <div class="rpg-tr-controls">
             ${isPlaying ? `
-              <button type="button" class="rpg-hud-btn" id="rpg-btn-speed" data-rpg-action="toggle-speed">⏩ x1</button>
-              <button type="button" class="rpg-hud-btn" id="rpg-btn-flash" data-rpg-action="toggle-flash">🔦 Tắt</button>
-              <button type="button" class="rpg-hud-btn" id="rpg-btn-py" data-rpg-action="toggle-py">PY: Bật</button>
-              <button type="button" class="rpg-hud-btn" data-rpg-action="open-pause">⏸</button>
+              <div class="rpg-tl-stats">
+                <span class="rpg-stat-meter" id="rpg-stat-hp" title="Độ bền Cửa 404">🚪 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-hp" style="transform:scaleX(1)"></span><span class="rpg-meter-fill hp" id="rpg-bar-hp" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-hp">100%</strong></span>
+                <span class="rpg-stat-meter" id="rpg-stat-bat" title="Pin điện & đèn pin (<30% nguy hiểm)">🔋 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-bat" style="transform:scaleX(1)"></span><span class="rpg-meter-fill pwr" id="rpg-bar-bat" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-bat">100%</strong></span>
+                <span class="rpg-stat-meter" id="rpg-stat-hun" title="Đói bụng (<40% chậm & run tay, <15% tụt Tỉnh táo)">🍜 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-hun" style="transform:scaleX(1)"></span><span class="rpg-meter-fill hun" id="rpg-bar-hun" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-hun">100%</strong></span>
+                <span class="rpg-stat-meter" id="rpg-stat-air" title="Tỉnh táo / Không khí (<35% ảo giác & Bóng Đen nhanh hơn)">🧠 <span class="rpg-meter-track"><span class="rpg-meter-ghost" id="rpg-ghost-air" style="transform:scaleX(1)"></span><span class="rpg-meter-fill air" id="rpg-bar-air" style="transform:scaleX(1)"></span></span> <strong id="rpg-val-air">100%</strong></span>
+              </div>
+              <div id="rpg-obj-hint" class="rpg-obj-hint"></div>
             ` : ''}
-            <button type="button" class="rpg-hud-btn" id="rpg-btn-mute" data-rpg-action="toggle-mute">🔊</button>
-            <button type="button" class="rpg-hud-btn" data-rpg-action="close" title="Về trang chủ">✕</button>
           </div>
-          <div id="rpg-toast-banner" class="rpg-toast-banner"></div>
-        </div>
+
+          <!-- SPLIT TOP-RIGHT CONTROLS -->
+          <div class="rpg-corner-tr">
+            <div class="rpg-tr-controls">
+              ${isPlaying ? `
+                <button type="button" class="rpg-hud-btn" id="rpg-btn-speed" data-rpg-action="toggle-speed">⏩ x1</button>
+                <button type="button" class="rpg-hud-btn" id="rpg-btn-flash" data-rpg-action="toggle-flash">🔦 Tắt</button>
+                <button type="button" class="rpg-hud-btn" id="rpg-btn-py" data-rpg-action="toggle-py">PY: Bật</button>
+                <button type="button" class="rpg-hud-btn" data-rpg-action="open-pause">⏸</button>
+              ` : ''}
+              <button type="button" class="rpg-hud-btn" id="rpg-btn-mute" data-rpg-action="toggle-mute">🔊</button>
+              <button type="button" class="rpg-hud-btn" data-rpg-action="close" title="Về trang chủ">✕</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- CENTERED TOP MULTI-TOAST STACK (MAX 3 SIMULTANEOUS) -->
+        <div id="rpg-toast-stack" class="rpg-toast-stack" aria-live="polite"></div>
 
         <div id="rpg-bat-dead-banner" class="rpg-bat-dead-banner"></div>
         <div id="rpg-overlay-layer" class="rpg-overlay-layer"></div>
+        <div id="rpg-guide-layer" class="rpg-overlay-layer rpg-guide-layer"></div>
 
         ${isPlaying ? `
           <footer class="rpg-dock-bl">
@@ -5375,18 +5787,21 @@
       </div>`;
 
     canvas = document.getElementById('rpg-game-canvas');
-    ctx = canvas.getContext('2d');
+    ctx = canvas.getContext('2d', { alpha: false });
     ctx.imageSmoothingEnabled = false;
     if (!lightCanvas) {
       lightCanvas = document.createElement('canvas');
       lightCanvas.width = CW; lightCanvas.height = CH;
       lightCtx = lightCanvas.getContext('2d');
     }
+    refreshCanvasRect();
     bindCanvasEvents();
     lastHudStamp = '';
-    lastToastStamp = '';
+    titleBgCanvas = null;
+    titleBgCtx = null;
     updateHudDom();
     renderOverlayDom();
+    if (state.guideOpen) renderGuideDom();
   }
 
   function bindCanvasEvents() {
@@ -5404,7 +5819,7 @@
     canvas.addEventListener('click', (e) => {
       if (state.phase === 'cutscene') { showTitleScreen(); return; }
       if (state.phase === 'nightIntro') { enterPlayFromIntro(); return; }
-      if (state.phase !== 'play' || state.paused || state.overlay || state.dawnActive || state.bloodMoonSeq.active) return;
+      if (state.phase !== 'play' || state.paused || state.guideOpen || state.overlay || state.dawnActive || state.bloodMoonSeq.active) return;
       const pt = clientToCanvas(e.clientX, e.clientY);
 
       const hit = pickHoverTarget(pt.x, pt.y);
@@ -5454,11 +5869,10 @@
     const air = Math.round(state.air);
     const clk = formatGameClock(state.timeSec);
     const objTxt = computeObjectiveHint();
-    const toastActive = state.toast && performance.now() < state.toast.until ? state.toast : null;
     const batDeadTxt = (state.phase === 'play' && state.battery <= 0)
       ? `⚡ PIN 0% — CỬA SẮP VỠ (${Math.max(0, state.batteryDeadTimer).toFixed(1)}s)` : '';
 
-    const stamp = `${clk}|${hp}|${bat}|${hun}|${air}|${objTxt}|${state.timeScale}|${state.flashlightOn}|${state.showPinyin}|${state.showFps}|${Sfx.isMuted()}|${state.wechatUnread}|${state.inventory.length}|${batDeadTxt}|${toastActive ? toastActive.id : ''}`;
+    const stamp = `${clk}|${hp}|${bat}|${hun}|${air}|${objTxt}|${state.timeScale}|${state.flashlightOn}|${state.showPinyin}|${state.showFps}|${Sfx.isMuted()}|${state.wechatUnread}|${state.inventory.length}|${batDeadTxt}`;
     if (stamp === lastHudStamp) return;
     lastHudStamp = stamp;
 
@@ -5506,27 +5920,221 @@
 
     const batDead = document.getElementById('rpg-bat-dead-banner');
     if (batDead) { batDead.textContent = batDeadTxt; batDead.classList.toggle('show', Boolean(batDeadTxt)); }
-
-    const toastEl = document.getElementById('rpg-toast-banner');
-    if (toastEl) {
-      if (toastActive) {
-        const tStamp = String(toastActive.id);
-        if (lastToastStamp !== tStamp) {
-          lastToastStamp = tStamp;
-          toastEl.style.setProperty('--toast-ms', `${toastActive.durMs || 3800}ms`);
-          toastEl.innerHTML = `<span>${esc(toastActive.text)}</span><span class="rpg-toast-bar"></span>`;
-          toastEl.className = `rpg-toast-banner ${toastActive.type || ''}`;
-          void toastEl.offsetWidth;
-          toastEl.classList.add('show');
-        }
-      } else if (lastToastStamp !== '') {
-        lastToastStamp = '';
-        toastEl.className = 'rpg-toast-banner';
-      }
-    }
   }
 
-  function renderRoadmapHtml(saved) {
+  function isGuideSeen() {
+    try { return localStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function markGuideSeen() {
+    try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (_) {}
+    const dot = document.getElementById('rpg-guide-dot');
+    if (dot) dot.remove();
+  }
+
+  function openGuideOverlay() {
+    markGuideSeen();
+    state.guideOpen = true;
+    Sfx.paperRustle();
+    renderGuideDom();
+  }
+
+  function closeGuideOverlay(immediate = false) {
+    if (!state.guideOpen) return;
+    Sfx.paperRustle();
+    const layer = document.getElementById('rpg-guide-layer');
+    if (immediate || !layer) {
+      state.guideOpen = false;
+      if (layer) { layer.className = 'rpg-overlay-layer rpg-guide-layer'; layer.innerHTML = ''; }
+      return;
+    }
+    closeModalAnimated(layer, () => {
+      state.guideOpen = false;
+      layer.className = 'rpg-overlay-layer rpg-guide-layer';
+      layer.innerHTML = '';
+    }, 220);
+  }
+
+  function renderGuideBodyHtml(tab) {
+    if (tab === 'learn') {
+      return `
+        <div class="rpg-g-card" style="--g-i:0;">
+          Toàn bộ <strong>300 từ vựng HSK 1 thật (Bài 1 – Bài 15)</strong> trong <em>血月宿舍 · 404</em> được đồng bộ trực tiếp từ kho bài học chính của <strong>墨韵练字</strong>. Mỗi chữ Hán bạn ôn ngoài trang chủ đều là chìa khóa sống còn trong Phòng 404:
+        </div>
+        <div class="rpg-g-card rpg-g-hanzi-demo" style="--g-i:1;">
+          <div class="rpg-g-vein-char">门</div>
+          <div>
+            <div style="font-weight:800;color:#fef3c7;margin-bottom:4px;">Từ vựng thật quyết định sinh tử (mén · Cửa)</div>
+            <div style="font-size:0.79rem;color:#cbd5e1;line-height:1.5;">
+              • <strong>Soi Lỗ Mắt Thần:</strong> Khách ngoài hành lang nói tiếng Trung <em>không có dịch tiếng Việt</em> — phải đọc hiểu & đối chiếu <strong>Quy Tắc [R]</strong>.<br>
+              • <strong>Chặn Cửa & Công Cụ:</strong> Đẩy Zombie, dò Đài Radio, quay Máy Phát Điện hay đánh thức bạn bị Mê Mẩn đều giải nhanh HSK 1 theo đúng Bài của Đêm đó.<br>
+              • <strong>Boss Phong Ấn Viết Mù (Đêm 5 · 10 · 15):</strong> Viết tự do 3–4 chữ Hán bằng trí nhớ <em>không có khuôn mẫu</em>!
+            </div>
+          </div>
+        </div>
+        <div class="rpg-g-card" style="--g-i:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span>💡 Chưa thuộc từ vựng Bài 1–15? Quay lại <strong>墨韵练字</strong> luyện viết nét & ôn bài trước:</span>
+          <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="guide-go-home">← Mở 墨韵练字 ôn bài</button>
+        </div>`;
+    }
+
+    if (tab === 'play') {
+      return `
+        <div class="rpg-g-card" style="--g-i:0;">
+          <div style="font-weight:800;color:#fde68a;margin-bottom:8px;">1. Bốn Chỉ Số Sinh Tồn (23:00 → 05:00 · 10 phút thật)</div>
+          <div class="rpg-g-bars">
+            <div class="rpg-g-bar-item">
+              <div class="rpg-g-bar-lbl"><span>🚪 Độ bền Cửa 404</span><span style="color:#f87171;">0% → Thất thủ</span></div>
+              <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill hp"></span></div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Gia cố ở Cửa hoặc dùng Khóa sắt [E] khi hành lang yên tĩnh.</div>
+            </div>
+            <div class="rpg-g-bar-item">
+              <div class="rpg-g-bar-lbl"><span>🔋 Pin & Điện</span><span style="color:#f87171;">&lt;30% nguy · 0% Sập</span></div>
+              <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill bat"></span></div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Pin 0% tối đen 100%. Sạc bằng Pin [E] hoặc Máy Phát Điện (Đêm 4+).</div>
+            </div>
+            <div class="rpg-g-bar-item">
+              <div class="rpg-g-bar-lbl"><span>🍜 Đói Bụng</span><span style="color:#fbbf24;">&lt;40% chậm · &lt;15% tụt Tỉnh</span></div>
+              <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill hun"></span></div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Ăn đồ Tủ lạnh mini hoặc nấu Mì ly 方便面 trên Ấm siêu tốc.</div>
+            </div>
+            <div class="rpg-g-bar-item">
+              <div class="rpg-g-bar-lbl"><span>🧠 Tỉnh Táo</span><span style="color:#93c5fd;">&lt;35% ảo giác</span></div>
+              <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill san"></span></div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Trấn an NPC, uống nước lọc, ăn mì nóng hoặc hé cửa thông gió 6s.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rpg-g-card" style="--g-i:1;">
+          <div style="font-weight:800;color:#fde68a;margin-bottom:4px;">2. Điều Khiển & Phím Tắt Nhanh</div>
+          <div class="rpg-g-keys">
+            <span class="rpg-g-key"><kbd>WASD</kbd> Di chuyển</span>
+            <span class="rpg-g-key"><kbd>Click</kbd> Đi vòng & tương tác</span>
+            <span class="rpg-g-key"><kbd>F</kbd> Đèn pin theo chuột</span>
+            <span class="rpg-g-key"><kbd>Q</kbd> WeChat</span>
+            <span class="rpg-g-key"><kbd>E</kbd> Kho đồ</span>
+            <span class="rpg-g-key"><kbd>R</kbd> Quy Tắc</span>
+            <span class="rpg-g-key"><kbd>Esc</kbd> Tạm dừng · Độ sáng</span>
+          </div>
+        </div>`;
+    }
+
+    if (tab === 'chars') {
+      return `
+        <div class="rpg-g-card" style="--g-i:0;background:transparent;border:none;padding:0;">
+          <div class="rpg-g-npcs">
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitMinh}" alt="Tiểu Minh" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Tiểu Minh <span class="tok-hz">小明</span></div>
+              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🪟 Canh & kéo rèm cửa sổ</div>
+              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Nhút nhát nhưng tinh mắt, phản ứng nhanh trước Bóng Đen & Trăng Máu.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitKiet}" alt="A Kiệt" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">A Kiệt <span class="tok-hz">阿杰</span></div>
+              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🛡 Giữ cửa sắt (-35% ST)</div>
+              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Bình tĩnh, khỏe mạnh, giảm mạnh sát thương mỗi khi Quái đập cửa 404.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitHao}" alt="Lâm Hạo" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Lâm Hạo <span class="tok-hz">林浩</span></div>
+              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🔧 Sửa cửa & cầu dao (Đêm 2+)</div>
+              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Từ P.403 sang trú nhờ Đêm 2. Am hiểu Radio & sửa chốt cửa cực nhanh.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rpg-g-card rpg-g-trance-warn" style="--g-i:1;">
+          ⚠ CẢNH BÁO MÊ MẨN (TỪ ĐÊM 3): Sau 00:00, Trăng Máu có thể thôi miên một người bạn lững thững ra mở chốt cửa 404 trong 20s! Chạy lại bấm vào bạn để giải chữ Hán đánh thức, hoặc dùng 🪙 Bùa Đồng Tiền cạnh cửa để giải trừ tức thì.
+        </div>`;
+    }
+
+    return `
+      <div class="rpg-g-card rpg-g-threat" style="--g-i:0;">
+        <span class="rpg-g-threat-ico">🩸</span>
+        <div><strong>00:00 Trăng Máu & Con Mắt Quét Phòng:</strong> Nghe cảnh báo quét → lập tức <em>tắt đèn trần</em>, <em>tắt đèn pin [F]</em> và <em>kéo kín rèm cửa sổ</em>.</div>
+      </div>
+      <div class="rpg-g-card rpg-g-threat" style="--g-i:1;">
+        <span class="rpg-g-threat-ico">🚪</span>
+        <div><strong>Tiếng Gõ Cửa Hành Lang (Bẫy 2 Lớp):</strong> Soi mắt thần trong &lt;12s, đọc kỹ Chữ Hán (không bị lừa bởi <em>请问 / 你好</em>), đối chiếu <strong>Quy Tắc [R]</strong> hoặc dò trước bằng <strong>Đài Radio</strong>.</div>
+      </div>
+      <div class="rpg-g-card rpg-g-threat" style="--g-i:2;">
+        <span class="rpg-g-threat-ico">👁</span>
+        <div><strong>Bóng Đen Góc Tối:</strong> Thấy dấu đỏ <strong>[ ! ]</strong> nhấp nháy trong bóng tối → bật <strong>Đèn pin [F]</strong> rọi thẳng chuột ~2.5s để đốt tan.</div>
+      </div>
+      <div class="rpg-g-card rpg-g-threat" style="--g-i:3;">
+        <span class="rpg-g-threat-ico">⚡</span>
+        <div><strong>Cúp Điện & Pin Chạm 0%:</strong> Bật [F] lần theo đèn LED đỏ sang tường phải gạt <strong>Cầu dao</strong>; giữ Pin &gt;30% bằng <strong>Máy Phát Điện</strong> góc trái dưới.</div>
+      </div>
+      <div class="rpg-g-card rpg-g-threat" style="--g-i:4;border-left-color:#f59e0b;">
+        <span class="rpg-g-threat-ico">🧧</span>
+        <div><strong>Boss Phong Ấn Viết Mù (Đêm 5 · 10 · 15):</strong> Tích 3/3 bùa tại <strong>Nghiên Mực Chu Sa</strong> hoặc trụ tới 04:24; viết tự do 3–4 chữ Hán theo nghĩa & Pinyin (bí nét bấm <strong>✨ Lóe Bùa 1s</strong>).</div>
+      </div>`;
+  }
+
+  function renderGuideDom() {
+    const layer = document.getElementById('rpg-guide-layer');
+    if (!layer) return;
+    if (!state.guideOpen) {
+      layer.className = 'rpg-overlay-layer rpg-guide-layer';
+      layer.innerHTML = '';
+      return;
+    }
+    const wasOpen = layer.classList.contains('is-open');
+    const tab = state.guideTab || 'learn';
+    const tabs = [
+      { id: 'learn', icon: '📚', label: 'Học Ở Đâu?' },
+      { id: 'play', icon: '🎮', label: 'Cách Chơi' },
+      { id: 'chars', icon: '🧑‍🤝‍🧑', label: 'Nhân Vật' },
+      { id: 'threats', icon: '🩸', label: 'Mối Đe Dọa' },
+    ];
+    layer.className = `rpg-overlay-layer rpg-guide-layer active${wasOpen ? ' is-mounted is-open' : ''}`;
+    layer.innerHTML = `
+      <div class="rpg-modal-card rpg-guide-card">
+        <div class="rpg-guide-lamp" aria-hidden="true"></div>
+        <div class="rpg-guide-head">
+          <div>
+            <div class="rpg-modal-kicker" style="margin-bottom:3px;">📖 HỒ SƠ MẬT KÝ TÚC XÁ · FULL HSK 1</div>
+            <h3 class="rpg-guide-title">Sổ Tay Sinh Tồn 404</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="rpg-guide-stamp" aria-hidden="true">MẬT · PHÒNG 404</span>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-guide">Đóng [Esc]</button>
+          </div>
+        </div>
+        <div class="rpg-guide-tabs">
+          ${tabs.map((t) => `<button type="button" class="rpg-guide-tab ${t.id === tab ? 'active' : ''}" data-rpg-guide-tab="${t.id}">${t.icon} ${t.label}</button>`).join('')}
+        </div>
+        <div class="rpg-guide-body">
+          ${renderGuideBodyHtml(tab)}
+        </div>
+      </div>`;
+    if (!wasOpen) triggerOverlayEnter(layer);
+  }
+
+  function getNightPreviewWords(nightObj) {
+    if (!nightObj) return [];
+    const pool = getLessonWords((state.story && state.story.hskLevel) || 1, nightObj.lessonNums || [1]);
+    const want = Array.isArray(nightObj.previewChars) ? nightObj.previewChars : [];
+    const byWord = new Map();
+    pool.forEach((w) => { if (!byWord.has(w.word)) byWord.set(w.word, w); });
+    const out = [];
+    const used = new Set();
+    want.forEach((ch) => {
+      if (byWord.has(ch) && !used.has(ch)) {
+        out.push(byWord.get(ch));
+        used.add(ch);
+      }
+    });
+    for (let i = 0; i < pool.length && out.length < 6; i++) {
+      if (!used.has(pool[i].word)) {
+        out.push(pool[i]);
+        used.add(pool[i].word);
+      }
+    }
+    return out.slice(0, 6);
+  }
+
+  function buildRoadmapParts(saved) {
     const maxUnlocked = saved ? saved.maxUnlockedNight : 0;
     const currentIdx = saved ? Math.min(saved.currentNight || 0, maxUnlocked) : 0;
     const starsMap = (saved && saved.starsByNight) || {};
@@ -5535,10 +6143,11 @@
       : null;
 
     if (!roadmap) {
-      return `<div class="rpg-modal-desc">Đang tải bản đồ lộ trình…</div>`;
+      return { tabsHtml: '', sliderIdx: 0, tabCount: 3, chaptersHtml: '<div class="rpg-modal-desc">Đang tải bản đồ lộ trình…</div>', previewNode: null };
     }
 
-    const activeTier = roadmap.tiers.find((t) => t.id === state.roadmapTierId) || roadmap.tiers[0];
+    const activeTierIdx = Math.max(0, roadmap.tiers.findIndex((t) => t.id === state.roadmapTierId));
+    const activeTier = roadmap.tiers[activeTierIdx] || roadmap.tiers[0];
     state.roadmapTierId = activeTier.id;
 
     const tabsHtml = roadmap.tiers.map((t) => `
@@ -5548,7 +6157,6 @@
       </button>
     `).join('');
 
-    // Top-to-Bottom S-Curve: Night 1 at TOP, descending naturally through Night 5 Boss and future chapters below!
     const chaptersDesc = (activeTier.chapters || []).slice();
     let previewNode = null;
     let globalNodeIdx = 0;
@@ -5562,7 +6170,7 @@
       const trackH = padTop + Math.max(0, nodes.length - 1) * stepY + padBottom;
 
       const pts = nodes.map((node, i) => {
-        const xPct = Math.round((50 + Math.sin(i * 1.15) * 26) * 10) / 10;
+        const xPct = Math.round((50 + Math.sin(i * 1.15) * 24) * 10) / 10;
         const yPx = padTop + i * stepY;
         const xSvg = (xPct / 100) * 600;
         const nightNum = Number(node.night) || (i + 1);
@@ -5572,7 +6180,7 @@
         const isDone = isPlayableCh && (stars > 0 || nightIdx < maxUnlocked);
         const isCurrent = isPlayableCh && nightIdx === currentIdx;
         const isSelected = Boolean(state.selectedMapNode && state.selectedMapNode.id === node.id);
-        if (isSelected && unlocked) previewNode = { node, nightIdx, nightNum, stars };
+        if (isSelected && unlocked) previewNode = { node, chTitle: ch.title, nightIdx, nightNum, stars };
         return { node, i, orderIdx: globalNodeIdx++, xPct, yPx, xSvg, nightIdx, nightNum, unlocked, stars, isDone, isCurrent, isSelected };
       });
 
@@ -5587,7 +6195,7 @@
         if (isPlayableCh && b.unlocked) glowSegs.push(d);
       }
 
-      const gradId = `rpg-road-grad-${chIdx}`;
+      const gradId = `rpg-road-grad-${activeTier.id}-${chIdx}`;
       const svgHtml = `
         <svg class="rpg-smap-svg" viewBox="0 0 600 ${trackH}" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -5597,11 +6205,11 @@
               <stop offset="100%" stop-color="#b91c1c" />
             </linearGradient>
           </defs>
-          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(15,23,42,0.9)" stroke-width="16" stroke-linecap="round" />`).join('')}
-          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />`).join('')}
-          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(220,38,38,0.36)" stroke-width="12" stroke-linecap="round" />`).join('')}
-          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="url(#${gradId})" stroke-width="4.5" stroke-linecap="round" />`).join('')}
-          ${glowSegs.map((d) => `<path class="rpg-smap-flow" d="${d}" fill="none" stroke="rgba(254,240,138,0.72)" stroke-width="2.5" stroke-linecap="round" />`).join('')}
+          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(12,16,32,0.88)" stroke-width="16" stroke-linecap="round" />`).join('')}
+          ${baseSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.26)" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="rgba(220,38,38,0.40)" stroke-width="13" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path d="${d}" fill="none" stroke="url(#${gradId})" stroke-width="4.8" stroke-linecap="round" />`).join('')}
+          ${glowSegs.map((d) => `<path class="rpg-smap-flow" d="${d}" fill="none" stroke="rgba(254,240,138,0.78)" stroke-width="2.6" stroke-linecap="round" />`).join('')}
         </svg>`;
 
       const nodesHtml = pts.map((p) => {
@@ -5631,8 +6239,9 @@
           : (!isPlayableCh ? 'data-rpg-coming-soon="1"' : 'data-rpg-locked-night="1"');
 
         return `
-          <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;--node-i:${Math.min(p.orderIdx, 10)};">
+          <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;--node-i:${Math.min(p.orderIdx, 14)};">
             <button type="button" class="${medCls}" ${clickAttr} title="${esc(p.node.label + ' · ' + p.node.title)}">
+              ${p.node.isBoss ? '<span class="rpg-boss-orbit" aria-hidden="true"></span>' : ''}
               ${p.isCurrent ? '<span class="rpg-smap-avatar-pin">🧑 Đang ở đây</span>' : (p.node.isBoss ? '<span class="rpg-smap-boss-crest">🧧 BOSS</span>' : '')}
               <span>${iconTxt}</span>
               ${starsHtml}
@@ -5648,10 +6257,11 @@
           </div>`;
       }).join('');
 
+      const unlockedInCh = isPlayableCh ? pts.filter((p) => p.unlocked).length : 0;
       const earnedTotal = isPlayableCh ? pts.reduce((acc, p) => acc + (p.stars || 0), 0) : 0;
       const maxStars = nodes.length * 3;
       const pillText = isPlayableCh
-        ? `🌙 MỞ ${Math.min(maxUnlocked + 1, nodes.length)}/${nodes.length}`
+        ? `🌙 MỞ ${unlockedInCh}/${nodes.length}`
         : '🔒 SẮP RA MẮT';
 
       return `
@@ -5670,35 +6280,50 @@
         </div>`;
     }).join('');
 
-    let previewHtml = '';
-    if (previewNode) {
-      const pn = previewNode.node;
-      const starStr = [1, 2, 3].map((st) => (st <= previewNode.stars ? '★' : '☆')).join(' ');
-      const tags = (pn.unlockTags || []).map((tg) => `<span class="rpg-smap-tag">${esc(tg)}</span>`).join('');
-      previewHtml = `
-        <div class="rpg-map-preview">
-          <div class="rpg-map-preview-info">
-            <div class="rpg-map-preview-kicker">${esc(pn.label)} · ${esc(pn.lesson || '')} ${pn.isBoss ? '· 🧧 BOSS' : ''}</div>
-            <div class="rpg-map-preview-title">${esc(pn.title)}</div>
-            <div class="rpg-map-preview-stars">Thành tích cao nhất: ${starStr}</div>
-            ${tags ? `<div class="rpg-smap-tags">${tags}</div>` : ''}
-          </div>
-          <div class="rpg-btn-row" style="margin:0;">
-            <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-start-night="${previewNode.nightIdx}">▶ Bắt đầu ${esc(pn.label)}</button>
-            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-map-preview">✕</button>
-          </div>
-        </div>`;
-    }
+    return { tabsHtml, sliderIdx: activeTierIdx, tabCount: roadmap.tiers.length || 3, chaptersHtml, previewNode };
+  }
+
+  function renderDossierInnerHtml(previewNode) {
+    if (!previewNode) return '';
+    const pn = previewNode.node;
+    const nightObj = state.story && state.story.nights ? state.story.nights[previewNode.nightIdx] : null;
+    const words = getNightPreviewWords(nightObj);
+    const starsStr = [1, 2, 3].map((st) => (st <= previewNode.stars ? '★' : '☆')).join(' ');
+    const tags = (pn.unlockTags || []).map((tg) => `<span class="rpg-smap-tag">${esc(tg)}</span>`).join('');
+    const warnNote = nightObj && nightObj.bossSeal
+      ? `Boss Phong Ấn Viết Mù: ${nightObj.bossSeal.sealCount || 3} chữ Hán không khuôn mẫu (chốt ấn cuối: ${nightObj.bossSeal.finalChar || '门'}).`
+      : (nightObj && nightObj.unlockTag ? nightObj.unlockTag : 'Đọc kỹ Quy Tắc [R] và cảnh giác tiếng gõ cửa sau 00:00.');
 
     return `
-      <div class="rpg-tier-tabs">${tabsHtml}</div>
-      <div class="rpg-roadmap-frame">
-        <div class="rpg-roadmap-mist" aria-hidden="true"></div>
-        <div class="rpg-roadmap-scroll">
-          ${chaptersHtml}
+      <div class="rpg-dossier-head">
+        <div>
+          <div class="rpg-dossier-kicker">${esc(previewNode.chTitle || 'HỒ SƠ ĐÊM')} · ${esc(pn.label)} · ${esc(pn.lesson || '')}${pn.isBoss ? ' · 🧧 BOSS' : ''}</div>
+          <h3 class="rpg-dossier-title">${esc(pn.title)}</h3>
+        </div>
+        <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-map-preview" title="Đóng [Esc]" style="padding:5px 10px;">✕</button>
+      </div>
+      <div class="rpg-dossier-stars">
+        <span class="lbl">Thành tích cao nhất</span>
+        <span>${starsStr}</span>
+      </div>
+      ${tags ? `<div class="rpg-smap-tags">${tags}</div>` : ''}
+      <div>
+        <div class="rpg-dossier-sec-lbl">Từ vựng trọng tâm của Đêm</div>
+        <div class="rpg-dossier-chars">
+          ${words.map((w) => `
+            <div class="rpg-dossier-char" title="${esc(w.word + ' (' + (w.pinyin || '') + ') — ' + (w.vi || ''))}">
+              <span class="hz">${esc(w.word)}</span>
+              <span class="py">${esc(w.pinyin || '')}</span>
+              <span class="vi">${esc(w.vi || '')}</span>
+            </div>`).join('')}
         </div>
       </div>
-      ${previewHtml}`;
+      <div class="rpg-dossier-warn">
+        <strong>⚠ Lưu ý Đêm này:</strong> ${esc(warnNote)}
+      </div>
+      <button type="button" class="rpg-dossier-launch" data-rpg-start-night="${previewNode.nightIdx}">
+        ▶ BƯỚC VÀO ${esc(pn.label.toUpperCase())}
+      </button>`;
   }
 
   function startNpcTypewriter(fullText) {
@@ -5751,6 +6376,7 @@
     const layer = document.getElementById('rpg-overlay-layer');
     if (!layer) return;
     const night = curNight();
+    const totalNights = (state.story && state.story.nights && state.story.nights.length) || 15;
 
     if (state.phase === 'cutscene') { layer.className = 'rpg-overlay-layer'; layer.innerHTML = ''; return; }
 
@@ -5760,7 +6386,7 @@
       layer.innerHTML = `
         <div class="rpg-curtain-inner">
           <div class="rpg-curtain-kicker">血月宿舍 · PHÒNG 404 · ${esc(night.subtitle || '')}</div>
-          <h2 class="rpg-curtain-title">ĐÊM ${night.night} · ${esc(cleanTitle || night.title)}</h2>
+          <h2 class="rpg-curtain-title">ĐÊM ${night.night}/${totalNights} · ${esc(cleanTitle || night.title)}</h2>
           <div class="rpg-curtain-sub">${night.unlockTag ? esc(night.unlockTag) : 'Chuẩn bị bước vào màn đêm…'}</div>
           <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="skip-night-intro" style="margin-top:8px;">Bỏ qua [Space / Click] →</button>
         </div>`;
@@ -5769,26 +6395,82 @@
 
     if (state.phase === 'title') {
       const saved = loadProgress();
-      const wasOpen = layer.classList.contains('rpg-title-backdrop') && layer.classList.contains('is-open');
-      layer.className = `rpg-overlay-layer active rpg-title-backdrop${wasOpen ? ' is-mounted is-open' : ''}`;
+      const parts = buildRoadmapParts(saved);
+      const existingFull = layer.querySelector('.rpg-title-full');
+      const unseenDot = !isGuideSeen() ? '<span id="rpg-guide-dot" class="rpg-guide-dot" aria-hidden="true"></span>' : '';
+
+      if (existingFull) {
+        const scrollEl = existingFull.querySelector('.rpg-roadmap-scroll');
+        const innerEl = existingFull.querySelector('.rpg-roadmap-inner');
+        const prevScroll = scrollEl ? scrollEl.scrollTop : 0;
+        const prevTier = existingFull.dataset.tier || '';
+
+        const tabsBar = existingFull.querySelector('.rpg-tier-tabs-bar');
+        if (tabsBar) {
+          tabsBar.style.setProperty('--tier-idx', String(parts.sliderIdx));
+          tabsBar.innerHTML = `<span class="rpg-tier-slider" aria-hidden="true"></span>${parts.tabsHtml}`;
+        }
+        if (innerEl) {
+          innerEl.innerHTML = parts.chaptersHtml;
+          if (scrollEl) scrollEl.scrollTop = prevTier === state.roadmapTierId ? prevScroll : 0;
+        }
+        existingFull.dataset.tier = state.roadmapTierId;
+        existingFull.classList.toggle('has-dossier', Boolean(parts.previewNode));
+
+        const drawer = existingFull.querySelector('.rpg-dossier-drawer');
+        if (drawer) {
+          if (parts.previewNode) {
+            drawer.innerHTML = renderDossierInnerHtml(parts.previewNode);
+            drawer.classList.add('is-open');
+          } else {
+            drawer.classList.remove('is-open');
+          }
+        }
+        return;
+      }
+
+      layer.className = 'rpg-overlay-layer active rpg-title-backdrop';
       layer.innerHTML = `
-        <div class="rpg-title-panel">
-          <div class="rpg-title-head">
-            <div>
-              <div class="rpg-title-kicker">SINH TỒN KÝ TÚC XÁ · LỘ TRÌNH HSK</div>
+        <div class="rpg-title-full ${parts.previewNode ? 'has-dossier' : ''}" data-tier="${esc(state.roadmapTierId)}">
+          <canvas id="rpg-title-bg-canvas" aria-hidden="true"></canvas>
+
+          <header class="rpg-title-topbar">
+            <div class="rpg-topbar-brand">
               <h1 class="rpg-title-calli">${esc(state.story.titleZh)}</h1>
-              <div class="rpg-title-vi">${esc(state.story.titleVi)}</div>
+              <span class="rpg-topbar-sub">SINH TỒN KÝ TÚC XÁ · LỘ TRÌNH HSK</span>
             </div>
-            <div class="rpg-btn-row" style="margin:0;">
+
+            <div class="rpg-tier-tabs-bar" style="--tier-idx:${parts.sliderIdx};">
+              <span class="rpg-tier-slider" aria-hidden="true"></span>
+              ${parts.tabsHtml}
+            </div>
+
+            <div class="rpg-topbar-actions">
               ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
-              <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↻ Chơi mới</button>
+              <button type="button" class="rpg-guide-btn" data-rpg-action="open-guide">📖 Sổ Tay 404${unseenDot}</button>
+              <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↺ Chơi mới</button>
               <button type="button" class="rpg-home-btn" data-rpg-action="exit-home">← Về trang chủ</button>
             </div>
+          </header>
+
+          <div class="rpg-roadmap-stage">
+            <div class="rpg-roadmap-scroll">
+              <div class="rpg-roadmap-inner">
+                ${parts.chaptersHtml}
+              </div>
+            </div>
           </div>
-          ${renderRoadmapHtml(saved)}
-          <div class="rpg-title-controls">WASD / Click đi vòng né bàn · Chuột soi Đèn pin [F] · Q WeChat · E Kho · R Quy Tắc · Esc Về trang chủ / Tạm dừng</div>
+
+          <aside class="rpg-dossier-drawer ${parts.previewNode ? 'is-open' : ''}" aria-label="Hồ sơ đêm đã chọn">
+            ${renderDossierInnerHtml(parts.previewNode)}
+          </aside>
+
+          <div class="rpg-title-footer-bar">
+            <span>WASD / Click đi vòng né bàn · Chuột soi Đèn pin [F] · Q WeChat · E Kho · R Quy Tắc · Esc Đóng / Về trang chủ</span>
+          </div>
         </div>`;
-      if (!wasOpen) triggerOverlayEnter(layer);
+      resizeTitleBgCanvas();
+      triggerOverlayEnter(layer);
       return;
     }
 
@@ -5803,7 +6485,7 @@
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-dawn">
           <div class="rpg-modal-kicker">🌅 05:00 · BÌNH MINH ĐÃ LÊN</div>
-          <h3 class="rpg-modal-title">Sống sót qua Đêm ${night.night}/5!</h3>
+          <h3 class="rpg-modal-title">Sống sót qua Đêm ${night.night}/${totalNights}!</h3>
           <div class="rpg-dawn-stars">
             <span id="rpg-dawn-star-1" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
@@ -5824,14 +6506,14 @@
       layer.className = 'rpg-overlay-layer active';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-dawn">
-          <div class="rpg-modal-kicker">🎉 THÔNG QUAN PHÒNG 404</div>
-          <h3 class="rpg-modal-title">Phong Ấn Trăng Máu Thành Công!</h3>
+          <div class="rpg-modal-kicker">🎉 ĐẠI THÔNG QUAN HSK 1 · PHÒNG 404</div>
+          <h3 class="rpg-modal-title">Phong Ấn Trăng Máu Hoàn Toàn Thành Công!</h3>
           <div class="rpg-dawn-stars">
             <span id="rpg-dawn-star-1" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
           </div>
-          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn 5 đêm (57 từ HSK 1 Bài 1–3) và hoàn thành Đại Trận Phong Ấn!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 50} Social Credits</strong>.</p>
+          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn <strong>${totalNights} Đêm · 3 Tập (300 từ vựng HSK 1 Bài 1–15)</strong> và hoàn thành Đại Trận Phong Ấn 4 Ấn cuối cùng!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 200} Social Credits</strong>.</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">← Quay về học</button>
@@ -5865,16 +6547,26 @@
 
     if (state.overlay === 'pause') {
       const volPct = Math.round(Sfx.getVolume() * 100);
+      const br = state.brightness || 'normal';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-pause-card">
           <div class="rpg-modal-kicker">⏸ TẠM DỪNG · ĐÓNG BĂNG THỜI GIAN</div>
-          <h3 class="rpg-modal-title">Đêm ${night.night}/5 · ${esc(formatGameClock(state.timeSec))}</h3>
+          <h3 class="rpg-modal-title">Đêm ${night.night}/${totalNights} · ${esc(formatGameClock(state.timeSec))}</h3>
           <label class="rpg-vol-row">
             <span>🔊 Âm lượng SFX & BGM: <strong id="rpg-vol-val">${volPct}%</strong></span>
             <input type="range" id="rpg-vol-slider" min="0" max="100" value="${volPct}">
           </label>
+          <div class="rpg-vol-row">
+            <span>💡 Độ sáng phòng</span>
+            <div class="rpg-seg-row">
+              <button type="button" class="rpg-seg-btn ${br === 'normal' ? 'active' : ''}" data-rpg-brightness="normal">Chuẩn</button>
+              <button type="button" class="rpg-seg-btn ${br === 'bright' ? 'active' : ''}" data-rpg-brightness="bright">Sáng hơn</button>
+              <button type="button" class="rpg-seg-btn ${br === 'brighter' ? 'active' : ''}" data-rpg-brightness="brighter">Rất sáng</button>
+            </div>
+          </div>
           <div class="rpg-btn-row" style="flex-direction:column;">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="resume-pause">▶ Tiếp tục chơi [Esc]</button>
+            <button type="button" class="rpg-btn rpg-guide-btn" data-rpg-action="open-guide">📖 Sổ Tay 404 (Hướng dẫn)</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="toggle-py">Pinyin: ${state.showPinyin ? 'Đang Bật' : 'Đang Tắt'}</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="toggle-fps">Bộ đếm FPS: ${state.showFps ? 'Đang Bật' : 'Đang Tắt'}</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="retry-night">↻ Chơi lại Đêm ${night.night}</button>
@@ -6357,6 +7049,27 @@
     }
     const fEat = e.target.closest('[data-rpg-fridge-eat]');
     if (fEat) { consumeFood(fEat.dataset.rpgFridgeEat, true, false); return; }
+    const guideTabBtn = e.target.closest('[data-rpg-guide-tab]');
+    if (guideTabBtn) {
+      const tab = guideTabBtn.dataset.rpgGuideTab;
+      if (tab && tab !== state.guideTab) {
+        state.guideTab = tab;
+        Sfx.paperRustle();
+        renderGuideDom();
+      }
+      return;
+    }
+    const brightBtn = e.target.closest('[data-rpg-brightness]');
+    if (brightBtn) {
+      const val = brightBtn.dataset.rpgBrightness;
+      if (val === 'normal' || val === 'bright' || val === 'brighter') {
+        state.brightness = val;
+        Sfx.switchClick();
+        saveProgress(state.nightIdx, state.nightIdx);
+        renderOverlayDom();
+      }
+      return;
+    }
     const tierBtn = e.target.closest('[data-rpg-tier]');
     if (tierBtn) {
       state.roadmapTierId = tierBtn.dataset.rpgTier;
@@ -6368,20 +7081,20 @@
     const comingBtn = e.target.closest('[data-rpg-coming-soon]');
     if (comingBtn) {
       Sfx.switchClick();
-      showToast('🔒 Sắp mở khóa trong bản cập nhật HSK tiếp theo!', '', 2600);
+      showToast('🔒 Sắp mở khóa trong bản cập nhật HSK tiếp theo!', '', 2800);
       return;
     }
     const lockedBtn = e.target.closest('[data-rpg-locked-night]');
     if (lockedBtn) {
       Sfx.wrong();
-      showToast('🔒 Hãy vượt qua các đêm trước để mở khóa chặng này!', '', 2400);
+      showToast('🔒 Hãy vượt qua các đêm trước để mở khóa chặng này!', '', 2600);
       return;
     }
     const mapNodeBtn = e.target.closest('[data-rpg-map-select]');
     if (mapNodeBtn) {
       const nodeId = mapNodeBtn.dataset.rpgMapSelect;
       const nightIdx = Number(mapNodeBtn.dataset.rpgNightIdx);
-      Sfx.switchClick();
+      Sfx.paperRustle();
       state.selectedMapNode = { id: nodeId, nightIdx };
       renderOverlayDom();
       return;
@@ -6397,9 +7110,12 @@
     const act = actBtn.dataset.rpgAction;
 
     if (act === 'close' || act === 'exit-home') requestExitToHome();
+    else if (act === 'open-guide') openGuideOverlay();
+    else if (act === 'close-guide') closeGuideOverlay();
+    else if (act === 'guide-go-home') { closeGuideOverlay(true); requestExitToHome(); }
     else if (act === 'skip-cutscene' || act === 'to-title') showTitleScreen();
     else if (act === 'skip-night-intro') enterPlayFromIntro();
-    else if (act === 'close-map-preview') { state.selectedMapNode = null; renderOverlayDom(); }
+    else if (act === 'close-map-preview') { state.selectedMapNode = null; Sfx.switchClick(); renderOverlayDom(); }
     else if (act === 'continue-game') continueSavedGame(null);
     else if (act === 'new-game') {
       const saved = loadProgress();
@@ -6501,6 +7217,11 @@
     if (!state.open) return;
     const k = e.key.toLowerCase();
 
+    if (state.guideOpen) {
+      if (k === 'escape') { e.preventDefault(); closeGuideOverlay(); }
+      return;
+    }
+
     if (state.phase === 'cutscene' && (k === ' ' || k === 'escape' || k === 'enter')) {
       e.preventDefault(); showTitleScreen(); return;
     }
@@ -6512,6 +7233,9 @@
     }
     if (k === 'escape') {
       e.preventDefault();
+      if (state.phase === 'title' && state.selectedMapNode) {
+        state.selectedMapNode = null; Sfx.switchClick(); renderOverlayDom(); return;
+      }
       if (state.phase !== 'play') { requestExitToHome(); return; }
       if (state.overlay === 'defense' || state.overlay === 'boss') return;
       if (state.overlay === 'pause') { state.paused = false; closeOverlay(); }
@@ -6551,6 +7275,11 @@
     if (k === 'd' || e.key === 'ArrowRight') keys.d = false;
   }
 
+  function onWindowResize() {
+    refreshCanvasRect();
+    resizeTitleBgCanvas();
+  }
+
   async function open() {
     ensureRoot();
     // Kill root scrollbar & scrollbar-gutter cleanly (even in F11 fullscreen!)
@@ -6578,16 +7307,23 @@
       Sfx.setVolume(saved.volume);
       state.showPinyin = saved.showPinyin;
       state.showFps = saved.showFps;
+      state.brightness = saved.brightness || 'normal';
     }
     state.story = storyCache.stories[0];
     state.open = true;
+    state.guideOpen = false;
     keys.w = keys.a = keys.s = keys.d = false;
     startCutscene();
-    requestAnimationFrame(() => rootEl.classList.add('open'));
+    requestAnimationFrame(() => {
+      rootEl.classList.add('open');
+      refreshCanvasRect();
+    });
     document.removeEventListener('keydown', onKeydown);
     document.removeEventListener('keyup', onKeyup);
+    window.removeEventListener('resize', onWindowResize);
     document.addEventListener('keydown', onKeydown);
     document.addEventListener('keyup', onKeyup);
+    window.addEventListener('resize', onWindowResize);
     lastFrameTs = 0;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(gameLoop);
@@ -6596,6 +7332,7 @@
   function close() {
     state.open = false;
     state.paused = false;
+    state.guideOpen = false;
     state.bossCtx = null;
     state.autoWalk = null;
     state.hoverTarget = null;
@@ -6609,9 +7346,13 @@
     hideBloodMoonBanner();
     resetCam();
     clearParticles();
+    clearAllToasts();
     teardownBossWriter();
     clearDawnTimers();
     clearModalTimers();
+    titleBgCanvas = null;
+    titleBgCtx = null;
+    cachedCanvasRect = null;
     if (apertureTimer) { clearTimeout(apertureTimer); apertureTimer = 0; }
     if (quizPickTimer) { clearTimeout(quizPickTimer); quizPickTimer = 0; }
     floatTextTimers.forEach((id) => clearTimeout(id));
@@ -6622,6 +7363,7 @@
     if (rootEl) rootEl.classList.remove('open');
     document.removeEventListener('keydown', onKeydown);
     document.removeEventListener('keyup', onKeyup);
+    window.removeEventListener('resize', onWindowResize);
     // Restore host page scroll & classes cleanly!
     document.documentElement.classList.remove('moyun-rpg-open');
     document.body.classList.remove('moyun-rpg-open');
