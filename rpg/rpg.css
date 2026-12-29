@@ -95,9 +95,8 @@ body.moyun-rpg-open::-webkit-scrollbar {
   height: 100%;
   object-fit: cover;
   display: block;
-  image-rendering: auto;
-  transform: translateZ(0);
-  will-change: transform;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
   cursor: default;
 }
 
@@ -2802,26 +2801,31 @@ body.moyun-rpg-open::-webkit-scrollbar {
 }
 
 /* ============================================================
-   CENTERED TOP MULTI-TOAST STACK (2-3 SIMULTANEOUS, LARGER, +1s)
+   CENTERED TOP MULTI-TOAST STACK (MAX 2, COMPACT, CLICK TO DISMISS)
    ============================================================ */
 .rpg-toast-stack {
   position: fixed;
-  top: 16px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 82;
-  width: min(560px, calc(100vw - 380px));
-  min-width: 280px;
+  width: min(440px, calc(100vw - 40px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
+}
+#moyun-rpg-root.phase-title .rpg-toast-stack {
+  top: 78px;
 }
 @media (max-width: 1100px) {
   .rpg-toast-stack {
     top: 56px;
-    width: min(540px, calc(100vw - 32px));
+    width: min(440px, calc(100vw - 32px));
+  }
+  #moyun-rpg-root.phase-title .rpg-toast-stack {
+    top: 112px;
   }
 }
 
@@ -2829,36 +2833,59 @@ body.moyun-rpg-open::-webkit-scrollbar {
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 10px 18px 13px;
-  border-radius: 10px;
+  padding: 7px 32px 10px 14px;
+  border-radius: 9px;
   background: rgba(12, 8, 18, 0.93);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(251, 191, 36, 0.65);
-  border-left: 4px solid #f59e0b;
+  border: 1px solid rgba(251, 191, 36, 0.58);
+  border-left: 3.5px solid #f59e0b;
   color: #fef3c7;
-  font-size: 0.94rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  line-height: 1.42;
-  text-align: center;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
-  animation: rpgToastStackIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  line-height: 1.38;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: rpgToastStackIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.16s ease, filter 0.16s ease;
+}
+.rpg-toast-item:hover {
+  filter: brightness(1.08);
+  border-color: rgba(253, 224, 71, 0.88);
+}
+.rpg-toast-x {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-55%);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+.rpg-toast-item:hover .rpg-toast-x {
+  color: rgba(255, 255, 255, 0.92);
 }
 .rpg-toast-item.is-leaving {
   opacity: 0;
   transform: translateY(-10px) scale(0.96);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
 }
 @keyframes rpgToastStackIn {
-  from { opacity: 0; transform: translateY(-14px) scale(0.95); }
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .rpg-toast-item.ok {
-  border-color: rgba(74, 222, 128, 0.65);
+  border-color: rgba(74, 222, 128, 0.58);
   border-left-color: #22c55e;
   color: #dcfce7;
 }
 .rpg-toast-item.err {
-  border-color: rgba(248, 113, 113, 0.78);
+  border-color: rgba(248, 113, 113, 0.72);
   border-left-color: #ef4444;
   background: rgba(34, 8, 14, 0.95);
   color: #fee2e2;
@@ -2868,7 +2895,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 3px;
+  height: 2.5px;
   background: linear-gradient(90deg, rgba(251, 191, 36, 0.4), #fbbf24);
   transform-origin: left center;
   animation: rpgToastDrain var(--toast-ms, 4800ms) linear forwards;

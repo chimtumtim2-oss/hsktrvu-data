@@ -914,8 +914,10 @@
     const absSin = Math.abs(Math.sin(rot));
     const availX = Math.max(0, (CW * effZoom - CW) * 0.5 - (CH * 0.5) * absSin - 0.8);
     const availY = Math.max(0, (CH * effZoom - CH) * 0.5 - (CW * 0.5) * absSin - 0.8);
-    const tx = clamp(cam.x + cam.shakeX, -availX, availX);
-    const ty = clamp(cam.y + cam.shakeY, -availY, availY);
+    const rawTx = clamp(cam.x + cam.shakeX, -availX, availX);
+    const rawTy = clamp(cam.y + cam.shakeY, -availY, availY);
+    const tx = sh <= 0.0005 ? Math.round(rawTx) : rawTx;
+    const ty = sh <= 0.0005 ? Math.round(rawTy) : rawTy;
     return { zoom: effZoom, tx, ty, rot };
   }
 
@@ -1198,22 +1200,28 @@
     }
   }
 
+  const MAX_TOASTS = 2;
   function showToast(text, type = '', durMs = 3800) {
     const finalMs = Math.max(4600, (Number(durMs) || 3800) + 1000);
     const stack = document.getElementById('rpg-toast-stack');
     if (!stack) return;
     const live = activeToasts.filter((r) => !r.leaving);
-    while (live.length >= 3) {
+    while (live.length >= MAX_TOASTS) {
       const oldest = live.shift();
       dismissToastRecord(oldest);
     }
     const el = document.createElement('div');
     el.className = `rpg-toast-item ${type || ''}`;
+    el.setAttribute('title', 'Bấm để đóng thông báo');
     el.style.setProperty('--toast-ms', `${finalMs}ms`);
-    el.innerHTML = `<span class="rpg-toast-text">${esc(text)}</span><span class="rpg-toast-bar"></span>`;
+    el.innerHTML = `<span class="rpg-toast-text">${esc(text)}</span><span class="rpg-toast-x" aria-hidden="true">×</span><span class="rpg-toast-bar"></span>`;
     stack.appendChild(el);
     requestAnimationFrame(() => el.classList.add('is-in'));
     const rec = { el, leaving: false, timerId: 0, rmId: 0 };
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      dismissToastRecord(rec);
+    });
     rec.timerId = setTimeout(() => dismissToastRecord(rec), finalMs);
     activeToasts.push(rec);
   }
@@ -2851,7 +2859,6 @@
       state.batteryDeadTimer = 0;
       Sfx.pickup();
       spawnFloatText('🔋 +30% Pin', '#86efac');
-      showToast('🔋 Đã dùng Pin dự phòng (+30% Pin)!', 'ok', 3000);
     } else if (itemId === 'tea') {
       state.inventory.splice(idx, 1);
       state.hunger = Math.min(100, state.hunger + 14);
@@ -2859,7 +2866,6 @@
       state.doorHp = Math.min(100, state.doorHp + 16);
       Sfx.pickup();
       spawnFloatText('🍵 +14% Đói · +16% Tỉnh táo', '#fde68a');
-      showToast('🍵 Đã uống Trà nóng (+14% Đói, +16% Tỉnh táo, +16% HP cửa)!', 'ok', 3000);
     } else if (itemId === 'noodle') {
       state.inventory.splice(idx, 1);
       consumeFood('noodle', false, false);
@@ -2887,8 +2893,6 @@
         state.windowShadow.timer = 0;
         startEventBreather();
         showToast('🪟 Đã kéo rèm kịp lúc! Bóng đen đã biến mất.', 'ok', 3200);
-      } else {
-        showToast(state.curtainClosed ? '🪟 Đã KÉO RÈM che cửa sổ.' : '🪟 Đã MỞ RÈM cửa sổ.', '', 2200);
       }
       return;
     }
@@ -2909,7 +2913,6 @@
       state.hunger = Math.min(100, state.hunger + 6);
       Sfx.pickup();
       spawnFloatText('💧 +10% Tỉnh táo · +6% Đói', '#7dd3fc');
-      showToast('💧 Uống 1 cốc nước lọc từ bình (+10% Tỉnh táo, +6% Đói)!', 'ok', 3000);
       updateHudDom();
       return;
     }
@@ -2923,7 +2926,7 @@
       else { showToast('🍜 Hết Mì ly (方便面) rồi! Chờ tiếp tế ngoài cửa nhé.', 'err', 2600); return; }
       state.kettle = { active: true, timeLeft: 8.0, ready: false };
       Sfx.switchClick(); Sfx.boilBubble();
-      showToast('🫖 Đã bật Ấm đun siêu tốc nấu Mì ly (8s) — quay lại ăn khi chín!', 'ok', 3400);
+      spawnFloatText('🫖 Đang nấu mì (8s)', '#fde68a');
       updateHudDom();
       return;
     }
@@ -2945,7 +2948,6 @@
       if (state.blackoutActive) { showToast('⚡ Đang cúp điện tổng! Gạt Cầu dao ngay phía dưới!', 'err', 3000); return; }
       Sfx.switchClick();
       state.roomLightOn = !state.roomLightOn;
-      showToast(state.roomLightOn ? '💡 Đã BẬT đèn trần.' : '🌙 Đã TẮT đèn trần (tiết kiệm Pin & né Mắt Đỏ).', '', 2400);
       updateHudDom();
       return;
     }
@@ -2957,7 +2959,7 @@
         state.roomLightOn = true;
         startEventBreather();
         showToast('⚡ Đã đóng lại Cầu dao điện! Phòng sáng trở lại.', 'ok', 3000);
-      } else showToast('⚡ Hộp cầu dao đang hoạt động ổn định.', '', 2200);
+      }
       updateHudDom();
       return;
     }
@@ -2978,7 +2980,6 @@
       if (state.battery <= 0) { showToast('⚡ Pin 0% — không thể thao tác cửa!', 'err', 2400); return; }
       if (state.ventTimer > 0) {
         state.ventTimer = 0; state.doorOpenAmt = 0; Sfx.lockClick();
-        showToast('🔒 Đã đóng sập cửa sắt an toàn!', 'ok', 2200);
         return;
       }
       if (!state.activeEvent) { openOverlay('doorAction'); return; }
@@ -4636,11 +4637,9 @@
     // ========================================================
     // LAYER 2: PAINTED ROOM 404 BASE + WALL EVOLUTION PROPS
     // ========================================================
+    ctx.imageSmoothingEnabled = false;
     if (assets.room && assets.room.complete && assets.room.naturalWidth) {
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(assets.room, 0, 0, CW, CH);
-      ctx.imageSmoothingEnabled = false;
     } else {
       ctx.fillStyle = '#18141f'; ctx.fillRect(0, 0, CW, CH);
     }
@@ -5425,15 +5424,19 @@
     const c = document.getElementById('rpg-title-bg-canvas');
     if (!c) { titleBgCanvas = null; titleBgCtx = null; return; }
     titleBgCanvas = c;
-    const vw = Math.max(640, Math.min(1280, Math.round(window.innerWidth || 1280)));
-    const vh = Math.max(360, Math.min(720, Math.round(window.innerHeight || 720)));
-    if (c.width !== vw || c.height !== vh) {
-      c.width = vw;
-      c.height = vh;
+    const vw = Math.max(320, Math.round(window.innerWidth || 1280));
+    const vh = Math.max(240, Math.round(window.innerHeight || 720));
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const bw = Math.round(vw * dpr);
+    const bh = Math.round(vh * dpr);
+    if (c.width !== bw || c.height !== bh) {
+      c.width = bw;
+      c.height = bh;
     }
     titleBgState.w = vw;
     titleBgState.h = vh;
     titleBgCtx = c.getContext('2d', { alpha: false });
+    if (titleBgCtx) titleBgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function renderTitleBgCanvas(nowMs, dt) {
@@ -5454,66 +5457,66 @@
 
     // 1. Deep nocturnal crimson-violet sky gradient
     const sky = g.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#07030c');
-    sky.addColorStop(0.42, '#130614');
-    sky.addColorStop(0.78, '#1b070e');
-    sky.addColorStop(1, '#080309');
+    sky.addColorStop(0, '#06020b');
+    sky.addColorStop(0.45, '#100512');
+    sky.addColorStop(0.80, '#16060c');
+    sky.addColorStop(1, '#070209');
     g.fillStyle = sky;
     g.fillRect(0, 0, w, h);
 
-    // 2. Breathing Blood Moon (far layer parallax)
-    const moonX = w * 0.50 - px * 16;
-    const moonY = h * 0.28 - py * 10 + Math.sin(t * 0.65) * 3.5;
-    const breathe = 1 + Math.sin(t * 1.15) * 0.032;
-    const moonR = Math.min(w, h) * 0.175 * breathe;
+    // 2. Subtle 1:1 Round Cinematic Blood Moon (offset upper-right so it never glares behind center nodes!)
+    const moonX = w * 0.78 - px * 11;
+    const moonY = h * 0.24 - py * 7 + Math.sin(t * 0.65) * 2.5;
+    const breathe = 1 + Math.sin(t * 1.05) * 0.022;
+    const moonR = Math.round(Math.min(w, h) * 0.115 * breathe);
 
-    const halo = g.createRadialGradient(moonX, moonY, moonR * 0.35, moonX, moonY, moonR * 3.4);
-    halo.addColorStop(0, 'rgba(220, 38, 38, 0.38)');
-    halo.addColorStop(0.32, 'rgba(153, 27, 27, 0.20)');
-    halo.addColorStop(0.68, 'rgba(88, 12, 24, 0.08)');
-    halo.addColorStop(1, 'rgba(8, 3, 9, 0)');
+    const halo = g.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 3.1);
+    halo.addColorStop(0, 'rgba(153, 27, 27, 0.24)');
+    halo.addColorStop(0.38, 'rgba(127, 29, 29, 0.12)');
+    halo.addColorStop(0.72, 'rgba(69, 10, 20, 0.05)');
+    halo.addColorStop(1, 'rgba(6, 2, 10, 0)');
     g.fillStyle = halo;
     g.fillRect(0, 0, w, h);
 
+    g.save();
+    g.globalAlpha = 0.68;
     const disc = g.createRadialGradient(
-      moonX - moonR * 0.22, moonY - moonR * 0.22, moonR * 0.1,
+      moonX - moonR * 0.24, moonY - moonR * 0.22, moonR * 0.08,
       moonX, moonY, moonR
     );
-    disc.addColorStop(0, '#fca5a5');
-    disc.addColorStop(0.32, '#dc2626');
-    disc.addColorStop(0.75, '#7f1d1d');
-    disc.addColorStop(1, '#3b070c');
+    disc.addColorStop(0, '#b91c1c');
+    disc.addColorStop(0.42, '#7f1d1d');
+    disc.addColorStop(0.78, '#450a12');
+    disc.addColorStop(1, '#1f050a');
     g.fillStyle = disc;
     g.beginPath();
     g.arc(moonX, moonY, moonR, 0, Math.PI * 2);
     g.fill();
 
-    // Subtle dark lunar ink stains & eerie eye slit glint inside the moon
-    g.save();
+    // Soft dark lunar craters & veiled mist inside the moon disc
     g.beginPath();
     g.arc(moonX, moonY, moonR, 0, Math.PI * 2);
     g.clip();
-    g.fillStyle = 'rgba(26, 4, 10, 0.30)';
-    g.beginPath(); g.ellipse(moonX - moonR * 0.28, moonY - moonR * 0.16, moonR * 0.32, moonR * 0.22, -0.3, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(moonX + moonR * 0.26, moonY + moonR * 0.24, moonR * 0.38, moonR * 0.20, 0.25, 0, Math.PI * 2); g.fill();
-    const slitA = 0.28 + Math.sin(t * 1.4) * 0.12;
-    g.fillStyle = `rgba(10, 2, 6, ${slitA.toFixed(2)})`;
-    g.beginPath(); g.ellipse(moonX, moonY, moonR * 0.11, moonR * 0.56, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(15, 3, 8, 0.42)';
+    g.beginPath(); g.arc(moonX - moonR * 0.26, moonY - moonR * 0.14, moonR * 0.28, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(moonX + moonR * 0.24, moonY + moonR * 0.22, moonR * 0.34, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(220, 38, 38, 0.16)';
+    g.beginPath(); g.arc(moonX - moonR * 0.32, moonY - moonR * 0.30, moonR * 0.52, 0, Math.PI * 2); g.fill();
     g.restore();
 
-    // 3. Drifting ink clouds across the Blood Moon
+    // 3. Drifting dark ink clouds partially veiling the Blood Moon
     for (let i = 0; i < titleBgState.clouds.length; i++) {
       const cl = titleBgState.clouds[i];
       cl.x += cl.spd * dt;
       if (cl.x > 1.32) cl.x = -0.32;
-      const cx = cl.x * w - px * 24;
-      const cy = cl.y * h - py * 12;
+      const cx = cl.x * w - px * 20;
+      const cy = cl.y * h - py * 10;
       const rx = cl.rx * w;
       const ry = cl.ry * h;
-      const cg = g.createRadialGradient(cx, cy, ry * 0.2, cx, cy, rx);
-      cg.addColorStop(0, `rgba(10, 4, 14, ${cl.alpha.toFixed(2)})`);
-      cg.addColorStop(0.6, `rgba(18, 6, 20, ${(cl.alpha * 0.55).toFixed(2)})`);
-      cg.addColorStop(1, 'rgba(10, 4, 14, 0)');
+      const cg = g.createRadialGradient(cx, cy, ry * 0.18, cx, cy, rx);
+      cg.addColorStop(0, `rgba(8, 3, 12, ${(cl.alpha * 1.45).toFixed(2)})`);
+      cg.addColorStop(0.6, `rgba(14, 5, 18, ${(cl.alpha * 0.85).toFixed(2)})`);
+      cg.addColorStop(1, 'rgba(8, 3, 12, 0)');
       g.fillStyle = cg;
       g.beginPath();
       g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
@@ -5861,6 +5864,7 @@
     if (!rootEl) return;
     const isBlood = state.bloodTriggered || state.timeSec >= MIDNIGHT_SEC;
     rootEl.classList.toggle('phase-blood', isBlood);
+    rootEl.classList.toggle('phase-title', state.phase === 'title');
     rootEl.classList.toggle('hide-py', !state.showPinyin);
 
     const hp = Math.round(state.doorHp);
@@ -7151,7 +7155,6 @@
         const wantOrder = npc.id === 'xiaoming' ? 'guardWindow' : (npc.id === 'linhao' ? 'fixDoor' : 'braceDoor');
         npc.order = npc.order === wantOrder ? 'none' : wantOrder;
         Sfx.ok();
-        showToast(npc.order === 'none' ? `${npc.name} quay lại sinh hoạt tự do.` : `✓ Đã ra lệnh cho ${npc.name}: ${npc.def.orderLabel}`, 'ok', 3200);
         renderOverlayDom();
       }
     } else if (act === 'npc-comfort' && state.npcCtx) {
@@ -7162,7 +7165,6 @@
         Sfx.ok();
         spawnFloatText('🧠 +16% Tỉnh táo', '#93c5fd');
         npcSay(npc.id, '别怕，我们都在这里，一起撑到天亮！(Đừng sợ, cùng nhau trụ tới sáng!)', 4200);
-        showToast(`🧠 Đã trò chuyện trấn an cùng ${npc.name} (+16% Tỉnh táo)!`, 'ok', 3200);
         renderOverlayDom();
         updateHudDom();
       }
@@ -7176,7 +7178,6 @@
         Sfx.pickup();
         spawnFloatText(`🥟 ${npc.name} +35% Đói`, '#fde68a');
         npcSay(npc.id, '谢谢你！我有力气了！(Cảm ơn bạn! Có sức lại rồi!)', 4000);
-        showToast(`🥟 Đã chia đồ ăn cho ${npc.name} (+35% Đói)!`, 'ok', 3200);
         renderOverlayDom();
       }
     } else if (act === 'npc-hint' && state.npcCtx) {
