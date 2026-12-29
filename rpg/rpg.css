@@ -3162,4 +3162,21 @@ body.moyun-rpg-open::-webkit-scrollbar {
   background: radial-gradient(circle at 50% 50%, rgba(186, 230, 253, 0) 48%, rgba(56, 189, 248, 0.42) 100%);
   transition: opacity 0.25s ease;
 }
+.rpg-dev-poly-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(6, 10, 18, 0.86);
+  border: 1px solid rgba(34, 211, 238, 0.72);
+  color: #e0f2fe;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 

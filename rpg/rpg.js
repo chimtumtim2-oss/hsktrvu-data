@@ -545,86 +545,111 @@
     { id: 'shoeRack', x: 208, y: 310, w: 64, h: 26 },
   ];
 
+  const bgDrawRect = { x: 0, y: 0, w: CW, h: CH };
+
+  function polyToCanvas(poly) {
+    if (!poly || !poly.length) return [];
+    const out = new Array(poly.length);
+    for (let i = 0; i < poly.length; i++) {
+      const vx = poly[i][0];
+      const vy = poly[i][1];
+      const isNorm = vx >= -0.05 && vx <= 1.05 && vy >= -0.05 && vy <= 1.05;
+      out[i] = isNorm
+        ? [bgDrawRect.x + vx * bgDrawRect.w, bgDrawRect.y + vy * bgDrawRect.h]
+        : [vx, vy];
+    }
+    return out;
+  }
+
+  function polyArea(poly) {
+    if (!poly || poly.length < 3) return Infinity;
+    let sum = 0;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      sum += (poly[j][0] * poly[i][1]) - (poly[i][0] * poly[j][1]);
+    }
+    return Math.abs(sum) * 0.5;
+  }
+
   const INTERACTABLES = [
     {
       id: 'window', x: 242, y: 28, w: 156, h: 86, anchorX: 319, anchorY: 112, minNight: 1,
       standPoint: { x: 319, y: 148 },
-      hoverPoly: [[241, 28], [398, 28], [398, 113], [379, 113], [377, 101], [262, 101], [259, 113], [241, 113]],
+      hoverPoly: [[0.377, 0.078], [0.622, 0.078], [0.622, 0.314], [0.592, 0.314], [0.589, 0.281], [0.409, 0.281], [0.405, 0.314], [0.377, 0.314]],
     },
     {
       id: 'locker', x: 47, y: 130, w: 52, h: 124, anchorX: 74, anchorY: 162, minNight: 1,
       standPoint: { x: 112, y: 204 },
-      hoverPoly: [[47, 168], [66, 130], [94, 130], [98, 208], [79, 254], [49, 244]],
+      hoverPoly: [[0.073, 0.467], [0.103, 0.361], [0.147, 0.361], [0.153, 0.578], [0.123, 0.706], [0.077, 0.678]],
     },
     {
       id: 'fridge', x: 40, y: 218, w: 38, h: 66, anchorX: 62, anchorY: 222, minNight: 1,
       standPoint: { x: 96, y: 256 },
-      hoverPoly: [[40, 240], [53, 218], [74, 218], [76, 270], [64, 283], [40, 276]],
+      hoverPoly: [[0.062, 0.667], [0.083, 0.606], [0.116, 0.606], [0.119, 0.750], [0.100, 0.786], [0.062, 0.767]],
     },
     {
       id: 'dispenser', x: 29, y: 240, w: 30, h: 84, anchorX: 46, anchorY: 242, minNight: 1,
       standPoint: { x: 76, y: 294 },
-      hoverPoly: [[30, 264], [38, 240], [52, 240], [57, 264], [57, 316], [44, 324], [31, 318]],
+      hoverPoly: [[0.047, 0.733], [0.059, 0.667], [0.081, 0.667], [0.089, 0.733], [0.089, 0.878], [0.069, 0.900], [0.048, 0.883]],
     },
     {
       id: 'bins', x: 65, y: 294, w: 50, h: 46, anchorX: 90, anchorY: 296, minNight: 1,
       standPoint: { x: 128, y: 316 },
-      hoverPoly: [[65, 308], [74, 294], [110, 294], [114, 326], [104, 340], [67, 338]],
+      hoverPoly: [[0.102, 0.856], [0.116, 0.817], [0.172, 0.817], [0.178, 0.906], [0.163, 0.944], [0.105, 0.939]],
     },
     {
-      id: 'kettle', x: 259, y: 160, w: 24, h: 26, anchorX: 270, anchorY: 160, minNight: 1,
+      id: 'kettle', x: 259, y: 160, w: 24, h: 26, anchorX: 270, anchorY: 160, minNight: 1, hitPriority: 2,
       standPoint: { x: 268, y: 162 },
-      hoverPoly: [[262, 162], [276, 160], [281, 170], [279, 185], [262, 185], [259, 173]],
+      hoverPoly: [[0.409, 0.450], [0.431, 0.444], [0.439, 0.472], [0.436, 0.514], [0.409, 0.514], [0.405, 0.481]],
     },
     {
-      id: 'radio', x: 350, y: 154, w: 32, h: 32, anchorX: 365, anchorY: 154, minNight: 2,
+      id: 'radio', x: 350, y: 154, w: 32, h: 32, anchorX: 365, anchorY: 154, minNight: 2, hitPriority: 2,
       standPoint: { x: 364, y: 162 },
-      hoverPoly: [[351, 164], [356, 154], [379, 158], [380, 185], [352, 180]],
+      hoverPoly: [[0.548, 0.456], [0.556, 0.428], [0.592, 0.439], [0.594, 0.514], [0.550, 0.500]],
     },
     {
-      id: 'inkstone', x: 308, y: 176, w: 32, h: 28, anchorX: 324, anchorY: 176, minNight: 5, bossOnly: true,
+      id: 'inkstone', x: 308, y: 176, w: 32, h: 28, anchorX: 324, anchorY: 176, minNight: 5, bossOnly: true, hitPriority: 3,
       standPoint: { x: 324, y: 244 },
-      hoverPoly: [[308, 184], [318, 176], [336, 178], [340, 196], [326, 204], [310, 200]],
+      hoverPoly: [[0.481, 0.511], [0.497, 0.489], [0.525, 0.494], [0.531, 0.544], [0.509, 0.567], [0.484, 0.556]],
     },
     {
-      id: 'phone', x: 362, y: 187, w: 22, h: 18, anchorX: 372, anchorY: 187, minNight: 1,
+      id: 'phone', x: 362, y: 187, w: 22, h: 18, anchorX: 372, anchorY: 187, minNight: 1, hitPriority: 2,
       standPoint: { x: 374, y: 244 },
-      hoverPoly: [[363, 196], [373, 188], [381, 192], [371, 204]],
+      hoverPoly: [[0.567, 0.544], [0.583, 0.522], [0.595, 0.533], [0.580, 0.567]],
     },
     {
-      id: 'switch', x: 572, y: 179, w: 14, h: 18, anchorX: 578, anchorY: 178, minNight: 1,
+      id: 'switch', x: 572, y: 179, w: 14, h: 18, anchorX: 578, anchorY: 178, minNight: 1, hitPriority: 2,
       standPoint: { x: 544, y: 192 },
-      hoverPoly: [[573, 180], [583, 183], [584, 196], [574, 193]],
+      hoverPoly: [[0.895, 0.497], [0.912, 0.508], [0.913, 0.544], [0.896, 0.534]],
     },
     {
       id: 'rules', x: 586, y: 171, w: 18, h: 38, anchorX: 594, anchorY: 172, minNight: 1,
       standPoint: { x: 552, y: 196 },
-      hoverPoly: [[588, 171], [602, 181], [599, 208], [586, 197]],
+      hoverPoly: [[0.919, 0.475], [0.941, 0.503], [0.936, 0.578], [0.916, 0.547]],
     },
     {
       id: 'supplyBox', x: 549, y: 211, w: 37, h: 52, anchorX: 568, anchorY: 214, minNight: 1,
       standPoint: { x: 530, y: 246 },
-      hoverPoly: [[550, 224], [566, 211], [585, 222], [585, 258], [565, 263], [549, 250]],
+      hoverPoly: [[0.859, 0.622], [0.884, 0.586], [0.914, 0.617], [0.914, 0.717], [0.883, 0.731], [0.858, 0.694]],
     },
     {
       id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 1,
       standPoint: { x: 572, y: 274 },
-      hoverPoly: [[593, 214], [617, 228], [618, 268], [594, 252]],
+      hoverPoly: [[0.927, 0.594], [0.964, 0.633], [0.966, 0.744], [0.928, 0.700]],
     },
     {
       id: 'generator', x: 118, y: 298, w: 38, h: 36, anchorX: 136, anchorY: 296, minNight: 4,
       standPoint: { x: 168, y: 310 },
-      hoverPoly: [[118, 308], [126, 298], [150, 298], [156, 310], [154, 332], [120, 332]],
+      hoverPoly: [[0.184, 0.856], [0.197, 0.828], [0.234, 0.828], [0.244, 0.861], [0.241, 0.922], [0.188, 0.922]],
     },
     {
-      id: 'coinCharm', x: 355, y: 286, w: 22, h: 40, anchorX: 366, anchorY: 284, minNight: 3,
+      id: 'coinCharm', x: 355, y: 286, w: 22, h: 40, anchorX: 366, anchorY: 284, minNight: 3, hitPriority: 2,
       standPoint: { x: 374, y: 312 },
-      hoverPoly: [[355, 286], [375, 286], [376, 326], [355, 326]],
+      hoverPoly: [[0.555, 0.794], [0.586, 0.794], [0.588, 0.906], [0.555, 0.906]],
     },
     {
       id: 'door', x: 288, y: 275, w: 64, h: 84, anchorX: 320, anchorY: 274, minNight: 1,
       standPoint: { x: 320, y: 316 },
-      hoverPoly: [[288, 275], [352, 275], [352, 359], [288, 359]],
+      hoverPoly: [[0.450, 0.764], [0.550, 0.764], [0.550, 0.997], [0.450, 0.997]],
     },
   ];
 
@@ -636,6 +661,7 @@
       id: 1,
       title: 'Phòng 404',
       shortName: 'P.404',
+      wechatGroup: '404 宿舍群 · Nhóm Ký Túc Xá 404',
       doorName: 'Cửa 404',
       doorInspectVerb: 'soi mắt thần',
       doorInspectTag: '👁 LỖ MẮT THẦN · Có người ngoài cửa',
@@ -661,6 +687,7 @@
       id: 2,
       title: 'Trạm Cách Ly 502',
       shortName: 'Trạm 502',
+      wechatGroup: '502 隔离群 · Trạm Cách Ly 502',
       doorName: 'Cửa Sắt 502',
       doorInspectVerb: 'soi ô kính lưới',
       doorInspectTag: '👁 Ô KÍNH LƯỚI 502 · Có người ngoài hành lang',
@@ -691,62 +718,62 @@
         {
           id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 6,
           standPoint: { x: 320, y: 150 },
-          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+          hoverPoly: [[0.378, 0.078], [0.622, 0.078], [0.622, 0.312], [0.594, 0.312], [0.589, 0.276], [0.409, 0.276], [0.405, 0.312], [0.378, 0.312]],
         },
         {
-          id: 'serumBench', x: 254, y: 160, w: 78, h: 56, anchorX: 292, anchorY: 158, minNight: 6,
+          id: 'serumBench', x: 256, y: 160, w: 68, h: 46, anchorX: 288, anchorY: 158, minNight: 6,
           standPoint: { x: 294, y: 242 },
-          hoverPoly: [[255, 170], [268, 162], [312, 160], [332, 170], [331, 208], [292, 214], [255, 206]],
+          hoverPoly: [[0.402, 0.464], [0.422, 0.445], [0.486, 0.445], [0.506, 0.468], [0.504, 0.568], [0.452, 0.572], [0.400, 0.564]],
         },
         {
           id: 'fridge', x: 30, y: 232, w: 46, h: 80, anchorX: 54, anchorY: 232, minNight: 6,
           standPoint: { x: 96, y: 274 },
-          hoverPoly: [[30, 248], [46, 232], [72, 232], [76, 294], [62, 312], [32, 306]],
+          hoverPoly: [[0.047, 0.706], [0.068, 0.646], [0.111, 0.646], [0.119, 0.816], [0.097, 0.869], [0.052, 0.866]],
         },
         {
           id: 'locker', x: 46, y: 136, w: 52, h: 120, anchorX: 74, anchorY: 146, minNight: 6,
           standPoint: { x: 112, y: 204 },
-          hoverPoly: [[47, 170], [66, 136], [93, 136], [98, 214], [80, 256], [49, 244]],
+          hoverPoly: [[0.072, 0.468], [0.104, 0.376], [0.146, 0.376], [0.153, 0.614], [0.125, 0.728], [0.076, 0.692]],
         },
         {
-          id: 'sprayBottle', x: 360, y: 316, w: 18, h: 34, anchorX: 369, anchorY: 314, minNight: 7,
+          id: 'sprayBottle', x: 360, y: 316, w: 18, h: 34, anchorX: 369, anchorY: 314, minNight: 7, hitPriority: 2,
           standPoint: { x: 374, y: 312 },
-          hoverPoly: [[364, 318], [374, 318], [376, 330], [376, 348], [362, 348], [362, 330]],
+          hoverPoly: [[0.568, 0.892], [0.585, 0.892], [0.588, 0.919], [0.588, 0.961], [0.570, 0.961], [0.570, 0.919]],
         },
         {
-          id: 'phone', x: 360, y: 186, w: 22, h: 18, anchorX: 371, anchorY: 185, minNight: 6,
+          id: 'phone', x: 360, y: 186, w: 22, h: 18, anchorX: 371, anchorY: 185, minNight: 6, hitPriority: 2,
           standPoint: { x: 372, y: 242 },
-          hoverPoly: [[362, 196], [372, 187], [381, 191], [372, 204]],
+          hoverPoly: [[0.568, 0.546], [0.582, 0.524], [0.593, 0.534], [0.580, 0.562]],
         },
         {
-          id: 'inkstone', x: 326, y: 168, w: 30, h: 26, anchorX: 341, anchorY: 166, minNight: 9, bossOnly: true,
+          id: 'inkstone', x: 325, y: 163, w: 26, h: 19, anchorX: 338, anchorY: 160, minNight: 9, bossOnly: true, hitPriority: 3,
           standPoint: { x: 338, y: 242 },
-          hoverPoly: [[327, 176], [335, 168], [352, 170], [356, 186], [344, 194], [328, 190]],
+          hoverPoly: [[0.508, 0.464], [0.520, 0.454], [0.544, 0.456], [0.548, 0.494], [0.532, 0.504], [0.508, 0.498]],
         },
         {
-          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 6,
+          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 6, hitPriority: 2,
           standPoint: { x: 540, y: 196 },
-          hoverPoly: [[574, 180], [584, 183], [585, 197], [575, 194]],
+          hoverPoly: [[0.898, 0.497], [0.912, 0.511], [0.912, 0.544], [0.898, 0.531]],
         },
         {
           id: 'rules', x: 587, y: 171, w: 18, h: 36, anchorX: 596, anchorY: 170, minNight: 6,
           standPoint: { x: 546, y: 208 },
-          hoverPoly: [[589, 171], [603, 180], [601, 207], [587, 197]],
+          hoverPoly: [[0.920, 0.478], [0.941, 0.506], [0.938, 0.572], [0.918, 0.544]],
         },
         {
           id: 'supplyBox', x: 548, y: 220, w: 38, h: 44, anchorX: 567, anchorY: 220, minNight: 6,
           standPoint: { x: 524, y: 248 },
-          hoverPoly: [[549, 232], [566, 221], [585, 230], [585, 258], [566, 263], [549, 252]],
+          hoverPoly: [[0.858, 0.648], [0.888, 0.616], [0.914, 0.644], [0.914, 0.716], [0.880, 0.724], [0.858, 0.692]],
         },
         {
           id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 6,
           standPoint: { x: 566, y: 274 },
-          hoverPoly: [[593, 214], [617, 228], [617, 268], [593, 252]],
+          hoverPoly: [[0.927, 0.600], [0.961, 0.648], [0.961, 0.742], [0.927, 0.692]],
         },
         {
           id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 6,
           standPoint: { x: 320, y: 314 },
-          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+          hoverPoly: [[0.451, 0.764], [0.548, 0.764], [0.548, 0.998], [0.451, 0.998]],
         },
       ],
     },
@@ -754,6 +781,7 @@
       id: 3,
       title: 'Căn-tin Đêm 108',
       shortName: 'Căn-tin 108',
+      wechatGroup: '108 食堂群 · Căn-tin Đêm 108',
       doorName: 'Cửa Cuốn 108',
       doorInspectVerb: 'kiểm tra khe cửa',
       doorInspectTag: '👁 KHE CỬA CUỐN 108 · Có bóng người bên ngoài',
@@ -783,62 +811,62 @@
         {
           id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 10,
           standPoint: { x: 320, y: 152 },
-          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+          hoverPoly: [[0.378, 0.078], [0.622, 0.078], [0.622, 0.312], [0.594, 0.312], [0.589, 0.276], [0.409, 0.276], [0.405, 0.312], [0.378, 0.312]],
         },
         {
           id: 'ghostCounter', x: 126, y: 48, w: 92, h: 60, anchorX: 172, anchorY: 50, minNight: 11,
           standPoint: { x: 172, y: 152 },
-          hoverPoly: [[127, 49], [216, 49], [216, 100], [220, 107], [124, 107], [127, 100]],
+          hoverPoly: [[0.198, 0.136], [0.338, 0.136], [0.338, 0.278], [0.344, 0.296], [0.194, 0.296], [0.198, 0.278]],
         },
         {
           id: 'wallCalendar', x: 408, y: 54, w: 30, h: 50, anchorX: 423, anchorY: 54, minNight: 10,
           standPoint: { x: 424, y: 152 },
-          hoverPoly: [[409, 58], [423, 52], [437, 58], [437, 103], [409, 103]],
+          hoverPoly: [[0.638, 0.161], [0.660, 0.144], [0.684, 0.161], [0.684, 0.284], [0.638, 0.284]],
         },
         {
           id: 'gasStove', x: 70, y: 124, w: 54, h: 90, anchorX: 98, anchorY: 124, minNight: 10,
           standPoint: { x: 136, y: 196 },
-          hoverPoly: [[71, 164], [85, 130], [114, 130], [124, 152], [124, 198], [108, 216], [72, 214]],
+          hoverPoly: [[0.111, 0.460], [0.132, 0.356], [0.178, 0.356], [0.194, 0.422], [0.194, 0.548], [0.169, 0.598], [0.114, 0.596]],
         },
         {
           id: 'fridge', x: 28, y: 132, w: 40, h: 160, anchorX: 52, anchorY: 160, minNight: 10,
           standPoint: { x: 88, y: 248 },
-          hoverPoly: [[29, 164], [58, 132], [67, 138], [67, 256], [42, 292], [32, 286]],
+          hoverPoly: [[0.046, 0.464], [0.091, 0.365], [0.103, 0.380], [0.103, 0.712], [0.066, 0.812], [0.052, 0.796]],
         },
         {
-          id: 'inkstone', x: 304, y: 184, w: 32, h: 28, anchorX: 320, anchorY: 182, minNight: 13, bossOnly: true,
+          id: 'inkstone', x: 304, y: 184, w: 32, h: 28, anchorX: 320, anchorY: 182, minNight: 13, bossOnly: true, hitPriority: 3,
           standPoint: { x: 320, y: 262 },
-          hoverPoly: [[305, 192], [314, 184], [332, 186], [336, 204], [324, 212], [306, 208]],
+          hoverPoly: [[0.478, 0.515], [0.522, 0.515], [0.525, 0.578], [0.475, 0.578]],
         },
         {
-          id: 'phone', x: 434, y: 198, w: 20, h: 18, anchorX: 444, anchorY: 198, minNight: 10,
+          id: 'phone', x: 434, y: 198, w: 20, h: 18, anchorX: 444, anchorY: 198, minNight: 10, hitPriority: 2,
           standPoint: { x: 448, y: 262 },
-          hoverPoly: [[435, 208], [444, 199], [453, 204], [444, 216]],
+          hoverPoly: [[0.680, 0.583], [0.694, 0.558], [0.706, 0.569], [0.692, 0.597]],
         },
         {
-          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 10,
+          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 10, hitPriority: 2,
           standPoint: { x: 536, y: 192 },
-          hoverPoly: [[574, 180], [584, 183], [585, 197], [575, 194]],
+          hoverPoly: [[0.898, 0.497], [0.912, 0.511], [0.912, 0.544], [0.898, 0.531]],
         },
         {
           id: 'rules', x: 587, y: 171, w: 18, h: 36, anchorX: 596, anchorY: 170, minNight: 10,
           standPoint: { x: 534, y: 192 },
-          hoverPoly: [[589, 171], [603, 180], [601, 207], [587, 197]],
+          hoverPoly: [[0.920, 0.478], [0.941, 0.506], [0.938, 0.572], [0.918, 0.544]],
         },
         {
           id: 'supplyBox', x: 536, y: 202, w: 50, h: 56, anchorX: 562, anchorY: 202, minNight: 10,
           standPoint: { x: 516, y: 248 },
-          hoverPoly: [[536, 208], [558, 202], [586, 218], [586, 254], [564, 259], [538, 240]],
+          hoverPoly: [[0.836, 0.561], [0.875, 0.558], [0.914, 0.614], [0.914, 0.706], [0.880, 0.722], [0.838, 0.656]],
         },
         {
           id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 10,
           standPoint: { x: 564, y: 278 },
-          hoverPoly: [[593, 214], [617, 228], [617, 268], [593, 252]],
+          hoverPoly: [[0.927, 0.600], [0.961, 0.648], [0.961, 0.742], [0.927, 0.692]],
         },
         {
           id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 10,
           standPoint: { x: 320, y: 314 },
-          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+          hoverPoly: [[0.451, 0.764], [0.548, 0.764], [0.548, 0.998], [0.451, 0.998]],
         },
       ],
     },
@@ -846,6 +874,7 @@
       id: 4,
       title: 'Phòng Máy Chủ 307',
       shortName: 'Máy Chủ 307',
+      wechatGroup: '307 机房群 · Phòng Máy 307',
       doorName: 'Cửa 307',
       doorInspectVerb: 'kiểm tra an ninh / CCTV',
       doorInspectTag: '👁 CẢM BIẾN CỬA 307 · Có người ngoài cửa an ninh',
@@ -875,67 +904,67 @@
         {
           id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 14,
           standPoint: { x: 320, y: 156 },
-          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+          hoverPoly: [[0.378, 0.078], [0.622, 0.078], [0.622, 0.312], [0.594, 0.312], [0.589, 0.276], [0.409, 0.276], [0.405, 0.312], [0.378, 0.312]],
         },
         {
           id: 'cctvDesk', x: 216, y: 154, w: 102, h: 68, anchorX: 266, anchorY: 152, minNight: 14,
           standPoint: { x: 268, y: 254 },
-          hoverPoly: [[221, 168], [256, 157], [312, 158], [318, 198], [314, 214], [218, 214]],
+          hoverPoly: [[0.341, 0.470], [0.398, 0.436], [0.490, 0.440], [0.498, 0.540], [0.494, 0.596], [0.338, 0.596]],
         },
         {
           id: 'serverPc', x: 322, y: 154, w: 100, h: 68, anchorX: 372, anchorY: 152, minNight: 14,
           standPoint: { x: 374, y: 254 },
-          hoverPoly: [[324, 174], [360, 156], [408, 162], [422, 196], [420, 214], [322, 214]],
+          hoverPoly: [[0.504, 0.488], [0.566, 0.434], [0.638, 0.450], [0.660, 0.544], [0.660, 0.596], [0.504, 0.596]],
         },
         {
           id: 'emDoorLeftBtn', x: 44, y: 120, w: 32, h: 132, anchorX: 60, anchorY: 158, minNight: 14,
           standPoint: { x: 96, y: 226 },
-          hoverPoly: [[44, 146], [66, 120], [74, 126], [76, 222], [54, 252], [46, 246]],
+          hoverPoly: [[0.068, 0.412], [0.105, 0.338], [0.116, 0.350], [0.118, 0.618], [0.084, 0.697], [0.072, 0.686]],
         },
         {
           id: 'emDoorRightBtn', x: 564, y: 120, w: 32, h: 132, anchorX: 580, anchorY: 158, minNight: 14,
           standPoint: { x: 540, y: 226 },
-          hoverPoly: [[564, 126], [574, 120], [596, 146], [594, 246], [584, 252], [564, 222]],
+          hoverPoly: [[0.883, 0.348], [0.896, 0.336], [0.930, 0.410], [0.928, 0.664], [0.916, 0.674], [0.883, 0.614]],
         },
         {
           id: 'heater', x: 36, y: 260, w: 36, h: 62, anchorX: 54, anchorY: 260, minNight: 16,
           standPoint: { x: 96, y: 294 },
-          hoverPoly: [[38, 282], [54, 260], [68, 262], [70, 304], [54, 322], [38, 318]],
+          hoverPoly: [[0.060, 0.783], [0.086, 0.725], [0.105, 0.728], [0.108, 0.842], [0.085, 0.892], [0.060, 0.882]],
         },
         {
           id: 'batteryRack', x: 564, y: 238, w: 48, h: 92, anchorX: 586, anchorY: 238, minNight: 14,
           standPoint: { x: 538, y: 288 },
-          hoverPoly: [[566, 244], [590, 238], [610, 258], [610, 328], [584, 328], [564, 304]],
+          hoverPoly: [[0.884, 0.678], [0.922, 0.662], [0.955, 0.716], [0.955, 0.910], [0.912, 0.910], [0.882, 0.844]],
         },
         {
           id: 'fridge', x: 80, y: 152, w: 36, h: 52, anchorX: 98, anchorY: 152, minNight: 14,
           standPoint: { x: 132, y: 192 },
-          hoverPoly: [[80, 162], [94, 152], [114, 154], [116, 196], [104, 204], [81, 200]],
+          hoverPoly: [[0.125, 0.447], [0.145, 0.419], [0.178, 0.422], [0.181, 0.544], [0.163, 0.564], [0.127, 0.558]],
         },
         {
-          id: 'inkstone', x: 304, y: 180, w: 32, h: 26, anchorX: 320, anchorY: 178, minNight: 17, bossOnly: true,
+          id: 'inkstone', x: 304, y: 184, w: 32, h: 24, anchorX: 320, anchorY: 182, minNight: 17, bossOnly: true, hitPriority: 3,
           standPoint: { x: 320, y: 254 },
-          hoverPoly: [[305, 188], [314, 180], [332, 182], [336, 198], [324, 206], [306, 202]],
+          hoverPoly: [[0.480, 0.514], [0.520, 0.514], [0.524, 0.576], [0.476, 0.576]],
         },
         {
-          id: 'switch', x: 588, y: 191, w: 12, h: 20, anchorX: 594, anchorY: 189, minNight: 14,
+          id: 'switch', x: 588, y: 191, w: 12, h: 20, anchorX: 594, anchorY: 189, minNight: 14, hitPriority: 2,
           standPoint: { x: 544, y: 214 },
-          hoverPoly: [[589, 192], [598, 196], [598, 210], [589, 206]],
+          hoverPoly: [[0.922, 0.531], [0.936, 0.546], [0.936, 0.583], [0.922, 0.569]],
         },
         {
           id: 'rules', x: 598, y: 178, w: 20, h: 60, anchorX: 608, anchorY: 178, minNight: 14,
           standPoint: { x: 546, y: 224 },
-          hoverPoly: [[601, 178], [617, 194], [615, 238], [598, 220]],
+          hoverPoly: [[0.938, 0.497], [0.964, 0.542], [0.960, 0.662], [0.934, 0.612]],
         },
         {
           id: 'breaker', x: 548, y: 112, w: 22, h: 52, anchorX: 558, anchorY: 112, minNight: 14,
           standPoint: { x: 524, y: 184 },
-          hoverPoly: [[549, 114], [568, 126], [568, 162], [549, 150]],
+          hoverPoly: [[0.858, 0.320], [0.888, 0.354], [0.888, 0.447], [0.858, 0.414]],
         },
         {
           id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 14,
           standPoint: { x: 320, y: 314 },
-          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+          hoverPoly: [[0.451, 0.764], [0.548, 0.764], [0.548, 0.998], [0.451, 0.998]],
         },
       ],
     },
@@ -943,6 +972,7 @@
       id: 5,
       title: 'Cổng Sau & Bến Xe Đêm',
       shortName: 'Bến Xe Đêm',
+      wechatGroup: '后门撤离群 · Nhóm Thoát Hiểm Cổng Sau',
       doorName: 'Cổng Rào Sắt',
       doorInspectVerb: 'quan sát ngoài cổng',
       doorInspectTag: '👁 CỔNG RÀO SẮT · Có bóng người ngoài cổng đêm',
@@ -951,7 +981,7 @@
       isOutdoor: true,
       bossSealCount: 4,
       inkstoneName: 'Ấn Phong Ấn Cổng Sau',
-      inkstoneSpot: 'nắp capo Xe Buýt',
+      inkstoneSpot: 'bệ cửa sổ Bốt Gác',
       roomKey: 'roomGateBus',
       floorSurface: 'concrete',
       nightIndices: [17, 18, 19, 20],
@@ -968,44 +998,44 @@
       ],
       interactables: [
         {
-          id: 'redPhone', x: 96, y: 144, w: 30, h: 26, anchorX: 112, anchorY: 140, minNight: 18,
+          id: 'redPhone', x: 98, y: 145, w: 26, h: 22, anchorX: 111, anchorY: 142, minNight: 18, hitPriority: 2,
           standPoint: { x: 132, y: 234 },
-          hoverPoly: [[98, 152], [108, 144], [122, 148], [124, 166], [106, 168], [97, 162]],
+          hoverPoly: [[0.155, 0.415], [0.174, 0.404], [0.191, 0.422], [0.191, 0.456], [0.165, 0.462], [0.153, 0.446]],
         },
         {
-          id: 'guardBoard', x: 140, y: 108, w: 32, h: 52, anchorX: 156, anchorY: 106, minNight: 18,
+          id: 'guardBoard', x: 142, y: 108, w: 28, h: 46, anchorX: 156, anchorY: 106, minNight: 18, hitPriority: 2,
           standPoint: { x: 178, y: 234 },
-          hoverPoly: [[142, 112], [156, 108], [170, 114], [170, 156], [142, 156]],
+          hoverPoly: [[0.222, 0.300], [0.262, 0.300], [0.264, 0.422], [0.222, 0.422]],
         },
         {
-          id: 'rules', x: 240, y: 106, w: 20, h: 32, anchorX: 250, anchorY: 104, minNight: 18,
+          id: 'inkstone', x: 122, y: 168, w: 36, h: 17, anchorX: 140, anchorY: 166, minNight: 21, bossOnly: true, hitPriority: 3,
+          standPoint: { x: 146, y: 234 },
+          hoverPoly: [[0.194, 0.468], [0.244, 0.468], [0.248, 0.512], [0.190, 0.512]],
+        },
+        {
+          id: 'rules', x: 240, y: 106, w: 20, h: 32, anchorX: 250, anchorY: 104, minNight: 18, hitPriority: 2,
           standPoint: { x: 252, y: 168 },
-          hoverPoly: [[241, 108], [259, 108], [259, 136], [241, 136]],
+          hoverPoly: [[0.376, 0.298], [0.404, 0.298], [0.404, 0.378], [0.376, 0.378]],
         },
         {
           id: 'fuelCan', x: 30, y: 218, w: 80, h: 100, anchorX: 68, anchorY: 222, minNight: 19,
           standPoint: { x: 118, y: 282 },
-          hoverPoly: [[54, 218], [90, 222], [96, 274], [108, 294], [84, 318], [32, 314], [32, 274]],
+          hoverPoly: [[0.086, 0.600], [0.142, 0.614], [0.148, 0.760], [0.169, 0.818], [0.132, 0.884], [0.052, 0.870], [0.052, 0.762], [0.086, 0.728]],
         },
         {
-          id: 'busFront', x: 422, y: 102, w: 144, h: 170, anchorX: 492, anchorY: 148, minNight: 18,
+          id: 'busFront', x: 422, y: 92, w: 146, h: 180, anchorX: 492, anchorY: 144, minNight: 18,
           standPoint: { x: 402, y: 254 },
-          hoverPoly: [[426, 128], [456, 102], [510, 104], [556, 162], [564, 246], [534, 272], [468, 272], [424, 198]],
-        },
-        {
-          id: 'inkstone', x: 472, y: 204, w: 38, h: 28, anchorX: 491, anchorY: 202, minNight: 21, bossOnly: true,
-          standPoint: { x: 408, y: 262 },
-          hoverPoly: [[474, 212], [486, 204], [506, 206], [510, 224], [496, 232], [474, 228]],
+          hoverPoly: [[0.665, 0.312], [0.684, 0.254], [0.758, 0.252], [0.795, 0.280], [0.870, 0.448], [0.882, 0.682], [0.844, 0.754], [0.734, 0.754], [0.662, 0.556]],
         },
         {
           id: 'breaker', x: 590, y: 214, w: 28, h: 54, anchorX: 604, anchorY: 214, minNight: 18,
           standPoint: { x: 562, y: 292 },
-          hoverPoly: [[592, 214], [616, 230], [616, 268], [592, 250]],
+          hoverPoly: [[0.927, 0.600], [0.962, 0.652], [0.962, 0.742], [0.927, 0.690]],
         },
         {
           id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 18,
           standPoint: { x: 320, y: 312 },
-          hoverPoly: [[287, 274], [353, 274], [353, 359], [287, 359]],
+          hoverPoly: [[0.448, 0.764], [0.552, 0.764], [0.552, 0.998], [0.448, 0.998]],
         },
       ],
     },
@@ -1196,6 +1226,7 @@
     guideTab: 'learn',
     devPanelOpen: false,
     devGodMode: false,
+    devShowHoverPolys: false,
     // Event Mutex Breather (night-scaled calm window after ANY major event ends)
     eventBreatherSec: 0,
     // Clean punchy impact feedback (0.35s shake + 4-corner crimson vignette)
@@ -2506,6 +2537,21 @@
   function buildVocabQuestion(target) {
     const distractors = shuffle(state.tonightWords.filter((w) => w.word !== target.word)).slice(0, 2);
     return { target, options: shuffle([target, ...distractors]) };
+  }
+
+  function togglePauseMenu(forceState) {
+    if (!state.open || state.phase !== 'play') return false;
+    if (state.overlay === 'defense' || state.overlay === 'boss') return false;
+    const wantPause = typeof forceState === 'boolean' ? forceState : !(state.paused || state.overlay === 'pause');
+    if (wantPause) {
+      state.paused = true;
+      openOverlay('pause');
+    } else {
+      state.paused = false;
+      if (state.overlay === 'pause') closeOverlay();
+      else { renderOverlayDom(); updateHudDom(); }
+    }
+    return true;
   }
 
   function openOverlay(name) {
@@ -4027,14 +4073,28 @@
     }
     const nightNum = state.nightIdx + 1;
     const list = curInteractables();
-    for (let i = list.length - 1; i >= 0; i--) {
+    let bestObj = null;
+    let bestPrio = -Infinity;
+    let bestArea = Infinity;
+    for (let i = 0; i < list.length; i++) {
       const obj = list[i];
       if (obj.bossOnly && !isBossNight()) continue;
       if ((obj.minNight || 1) > nightNum) continue;
-      const pad = (obj.w <= 34 || obj.h <= 34) ? 5 : 2;
-      if (hitPolygon(mx, my, obj.hoverPoly, pad)) {
-        return { id: obj.id, label: getInteractableLabel(obj), anchorX: obj.anchorX, anchorY: obj.anchorY };
+      if (!obj.hoverPoly || obj.hoverPoly.length < 3) continue;
+      const cPoly = polyToCanvas(obj.hoverPoly);
+      const pad = (obj.w <= 34 || obj.h <= 34) ? 4 : 1.5;
+      if (hitPolygon(mx, my, cPoly, pad)) {
+        const prio = obj.hitPriority || 0;
+        const area = polyArea(cPoly);
+        if (!bestObj || prio > bestPrio || (prio === bestPrio && area < bestArea)) {
+          bestObj = obj;
+          bestPrio = prio;
+          bestArea = area;
+        }
       }
+    }
+    if (bestObj) {
+      return { id: bestObj.id, label: getInteractableLabel(bestObj), anchorX: bestObj.anchorX, anchorY: bestObj.anchorY };
     }
     return null;
   }
@@ -5430,7 +5490,18 @@
       night.wechat.forEach((msg, idx) => {
         if (!state.wechatDelivered.has(idx) && state.timeSec >= msg.atSec) {
           state.wechatDelivered.add(idx);
-          const payload = { time: formatGameClock(msg.atSec), sender: msg.sender, text: msg.text };
+          const zhVal = msg.zh || msg.cn || msg.hanzi || '';
+          const pyVal = msg.py || msg.pinyin || '';
+          const viVal = msg.vi || msg.vn || msg.meaning || '';
+          const richText = msg.text || (zhVal ? `${zhVal}${pyVal ? ` (${pyVal})` : ''}${viVal ? ` — ${viVal}` : ''}` : viVal);
+          const payload = {
+            time: formatGameClock(msg.atSec),
+            sender: msg.sender || 'Đồng đội',
+            text: richText,
+            zh: zhVal,
+            py: pyVal,
+            vi: viVal,
+          };
           Sfx.wechat();
           if (state.overlay === 'wechat') {
             state.wechatTyping = true;
@@ -5445,8 +5516,9 @@
           } else {
             state.wechatFeed.push(payload);
             state.wechatUnread += 1;
-            npcSay('ajie', '手机响了！快看微信 [Q]！(Điện thoại có tin mới!)', 3800);
-            showToast(`💬 WeChat mới từ ${msg.sender} — bấm [Q] đọc!`, '', 3600);
+            const epNotifyNpc = (state.npcs && state.npcs[0] && state.npcs[0].id) || 'ajie';
+            npcSay(epNotifyNpc, '手机响了！快看微信 [Q]！(Điện thoại có tin mới!)', 3800);
+            showToast(`💬 WeChat mới từ ${payload.sender} — bấm [Q] đọc!`, '', 3600);
           }
         }
       });
@@ -5748,60 +5820,131 @@
   }
 
   function renderWindowDynamic(t, bloodGrade, lookX, lookY) {
+    const epId = curEpisodeId();
     const epCfg = curEpisodeConfig();
     const seq = state.bloodMoonSeq;
     const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
     const seqT = state.bloodTriggered ? (seq.active ? seq.t : state.eclipseTimer) : 0;
+    const nightNum = state.nightIdx + 1;
 
-    // Episode 5 (Outdoor Back Gate & Night Bus): open night sky aura above gate arch — NO bedroom window bars/curtains!
+    // ========================================================
+    // EPISODE 5 (OUTDOOR BACK GATE & NIGHT BUS): GIANT 1:1 ROUND BLOOD MOON BEHIND ARCH + DRIFTING NIGHT CLOUDS
+    // ========================================================
     if (!epCfg.hasWindow) {
       ctx.save();
       ctx.beginPath();
-      ctx.rect(0, 0, CW, 128);
+      ctx.rect(0, 0, CW, 118);
       ctx.clip();
-      const mx = 320, my = 22, mr = 18;
+      const mx = 320, my = 46, mr = 32; // 1:1 round disc (~82% full disc visible cleanly inside sky above gate arch!)
+      const isNight21 = nightNum >= 21;
       if (!state.bloodTriggered || seqT < 1.60) {
-        const mR = Math.round(lerp(245, 228, preT));
-        const mG = Math.round(lerp(220, 126, preT));
-        const mB = Math.round(lerp(156, 58, preT));
-        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 84);
-        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.34)`);
+        const mR = Math.round(lerp(246, 232, preT));
+        const mG = Math.round(lerp(222, 128, preT));
+        const mB = Math.round(lerp(158, 60, preT));
+        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 138);
+        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.42)`);
+        mg.addColorStop(0.55, `rgba(${mR},${Math.round(mG * 0.72)},${Math.round(mB * 0.6)},0.14)`);
         mg.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, 84, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, 138, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(${mR},${mG},${mB},0.88)`;
+        ctx.beginPath(); ctx.arc(mx, my, mr * 0.92, 0, Math.PI * 2); ctx.fill();
+        if (state.bloodTriggered) {
+          const ep = easeInOutQuint(clamp(seqT / 1.48, 0, 1));
+          const shX = mx + (1 - ep) * (mr * 2.15);
+          ctx.fillStyle = '#120408';
+          ctx.beginPath(); ctx.arc(shX, my, mr + 1, 0, Math.PI * 2); ctx.fill();
+        }
       } else {
-        const pulse = 1 + Math.sin(t * (state.eyeSweep.phase !== 'idle' ? 9 : 3.0)) * 0.06;
-        const aura = ctx.createRadialGradient(mx, my, 6, mx, my, 118 * pulse);
-        aura.addColorStop(0, 'rgba(220,38,38,0.44)');
-        aura.addColorStop(0.55, 'rgba(153,27,27,0.18)');
+        const pulse = 1 + Math.sin(t * (state.eyeSweep.phase !== 'idle' ? 8.5 : (isNight21 ? 3.8 : 2.6))) * 0.045;
+        // Wide crimson eclipse sky halo
+        const aura = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, (isNight21 ? 195 : 162) * pulse);
+        aura.addColorStop(0, isNight21 ? 'rgba(239,68,68,0.58)' : 'rgba(220,38,38,0.48)');
+        aura.addColorStop(0.42, 'rgba(153,27,27,0.24)');
         aura.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.arc(mx, my, 118 * pulse, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(185,28,28,0.68)';
-        ctx.beginPath(); ctx.arc(mx, my, mr * 0.85 * pulse, 0, Math.PI * 2); ctx.fill();
-        const ang = Math.atan2(lookY - my, lookX - mx);
-        ctx.fillStyle = '#090306';
+        ctx.beginPath(); ctx.arc(mx, my, (isNight21 ? 195 : 162) * pulse, 0, Math.PI * 2); ctx.fill();
+
+        // Full 1:1 Crimson Blood Moon Disc with layered rim & lunar maria
+        const discR = mr * pulse;
+        const discG = ctx.createRadialGradient(mx - 6, my - 6, 4, mx, my, discR);
+        discG.addColorStop(0, '#f87171');
+        discG.addColorStop(0.55, '#b91c1c');
+        discG.addColorStop(0.88, '#7f1d1d');
+        discG.addColorStop(1, '#450a0a');
+        ctx.fillStyle = discG;
+        ctx.beginPath(); ctx.arc(mx, my, discR, 0, Math.PI * 2); ctx.fill();
+
+        // Subtle dark crimson lunar craters + eclipse rim ring
+        ctx.fillStyle = 'rgba(48, 6, 12, 0.34)';
+        ctx.beginPath(); ctx.arc(mx - 10, my - 4, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx + 9, my + 7, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx + 4, my - 12, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(252, 165, 165, 0.45)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(mx, my, discR - 0.6, 0, Math.PI * 2); ctx.stroke();
+
+        // Subtle dark pupil silhouette tracking player on Night 21 / Eye Sweep
+        if (isNight21 || state.eyeSweep.phase !== 'idle') {
+          const ang = Math.atan2(lookY - my, lookX - mx);
+          ctx.fillStyle = 'rgba(14, 3, 8, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(mx + Math.cos(ang) * 4, my + Math.sin(ang) * 2.5, 4.5, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3 Slow Drifting Dark-Crimson Night Cloud Bands slicing cleanly across the sky/moon
+      const cloudBands = [
+        { y: 26, h: 11, w: 138, speed: 6.5, off: 40, a: 0.44 },
+        { y: 48, h: 13, w: 168, speed: -4.8, off: 270, a: 0.50 },
+        { y: 69, h: 10, w: 152, speed: 5.2, off: 480, a: 0.38 },
+      ];
+      for (let ci = 0; ci < cloudBands.length; ci++) {
+        const cb = cloudBands[ci];
+        const span = CW + cb.w * 2;
+        const cx = (((cb.off + t * cb.speed) % span) + span) % span - cb.w;
+        const cCol = state.bloodTriggered ? `rgba(26, 6, 12, ${cb.a})` : `rgba(12, 16, 28, ${cb.a * 0.85})`;
+        ctx.fillStyle = cCol;
         ctx.beginPath();
-        ctx.arc(mx + Math.cos(ang) * 3, my + Math.sin(ang) * 2, 4.5, 0, Math.PI * 2);
+        ctx.ellipse(cx + cb.w * 0.5, cb.y, cb.w * 0.5, cb.h * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(cx + cb.w * 0.32, cb.y - 3, cb.w * 0.28, cb.h * 0.48, 0, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
       return;
     }
 
+    // ========================================================
+    // INDOOR EPISODES 1–4 WINDOW
+    // ========================================================
     ctx.save();
     ctx.beginPath();
     ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
     ctx.clip();
 
     // 3-stage sky color grading: Cold Night -> Ash Eclipse -> Crimson Blood Moon
-    const skyR = Math.round(lerp(lerp(11, 26, preT), 44, bloodGrade));
-    const skyG = Math.round(lerp(lerp(18, 12, preT), 7, bloodGrade));
-    const skyB = Math.round(lerp(lerp(38, 22, preT), 14, bloodGrade));
+    const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
+    const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
+    const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
     ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
     ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
 
-    const clX = WIN.x + ((t * 8) % 160) - 35;
+    // Ep4 Distant Crimson Lightning Flash illuminating storm clouds outside window
+    let ep4Lightning = 0;
+    if (epId === 4 && state.bloodTriggered) {
+      const boltCycle = (t * 0.34) % 1;
+      if (boltCycle > 0.91 && boltCycle < 0.945) ep4Lightning = 0.72;
+      else if (boltCycle > 0.955 && boltCycle < 0.975) ep4Lightning = 0.45;
+      if (ep4Lightning > 0) {
+        ctx.fillStyle = `rgba(248, 113, 113, ${(ep4Lightning * 0.42).toFixed(2)})`;
+        ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+      }
+    }
+
+    const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
     ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
     ctx.fillRect(clX, WIN.y + 8, 48, 7);
     ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
@@ -5819,13 +5962,11 @@
       ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
 
       if (state.bloodTriggered) {
-        // Phase 1 (0.00 -> 1.60s): Shadow eclipse disc glides across moon
         const ep = easeInOutQuint(clamp(seqT / 1.48, 0, 1));
         const shX = mx + (1 - ep) * (mr * 2.15);
         ctx.fillStyle = '#120408';
         ctx.beginPath(); ctx.arc(shX, my, mr + 1, 0, Math.PI * 2); ctx.fill();
 
-        // Corona Flare 8 rays peaking at 1.32s -> 1.60s!
         if (seqT >= 1.24) {
           const flareP = smoothstep(1.24, 1.56, seqT);
           ctx.save();
@@ -5846,8 +5987,49 @@
           ctx.restore();
         }
       }
+    } else if (epId === 2) {
+      // EPISODE 2 EXCLUSIVE: DARK-CORE CRIMSON SOLAR ECLIPSE MOON (NO EYE, NO STRAIGHT VERTICAL RAIN!)
+      const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
+      const pulse = 1 + Math.sin(t * (rushActive ? 7.5 : 2.8)) * (rushActive ? 0.08 : 0.04);
+      const corona = ctx.createRadialGradient(mx, my, mr * 0.72, mx, my, mr * 2.25 * pulse);
+      corona.addColorStop(0, rushActive ? 'rgba(255,120,100,0.92)' : 'rgba(239,68,68,0.82)');
+      corona.addColorStop(0.38, 'rgba(185,28,28,0.44)');
+      corona.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = corona;
+      ctx.beginPath(); ctx.arc(mx, my, mr * 2.25 * pulse, 0, Math.PI * 2); ctx.fill();
+      // Fiery eclipse ring
+      ctx.strokeStyle = rushActive ? '#fca5a5' : '#ef4444';
+      ctx.lineWidth = rushActive ? 3.0 : 2.2;
+      ctx.beginPath(); ctx.arc(mx, my, mr * 0.86 * pulse, 0, Math.PI * 2); ctx.stroke();
+      // Jet-black eclipsed core
+      ctx.fillStyle = '#120308';
+      ctx.beginPath(); ctx.arc(mx, my, mr * 0.78 * pulse, 0, Math.PI * 2); ctx.fill();
+    } else if (epId === 3 || epId === 4) {
+      // EPISODE 3 & 4: DEEP SCARLET BLOOD MOON BEHIND MIST/STORM
+      const pulse = 1 + Math.sin(t * 2.8) * 0.04;
+      const aura = ctx.createRadialGradient(mx, my, 6, mx, my, mr * 2.1 * pulse);
+      aura.addColorStop(0, epId === 4 ? 'rgba(220,38,68,0.72)' : 'rgba(220,38,38,0.68)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(mx, my, mr * 2.1 * pulse, 0, Math.PI * 2); ctx.fill();
+      const mg = ctx.createRadialGradient(mx - 4, my - 4, 2, mx, my, mr * 0.92 * pulse);
+      mg.addColorStop(0, '#f87171');
+      mg.addColorStop(0.65, '#991b1b');
+      mg.addColorStop(1, '#3b070e');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(mx, my, mr * 0.92 * pulse, 0, Math.PI * 2); ctx.fill();
+      if (ep4Lightning > 0.3) {
+        // Distant lightning fork silhouette beside moon in Ep4
+        ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4Lightning * 0.9).toFixed(2)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(WIN.x + 28, WIN.y + 2);
+        ctx.lineTo(WIN.x + 22, WIN.y + 22);
+        ctx.lineTo(WIN.x + 31, WIN.y + 34);
+        ctx.lineTo(WIN.x + 19, WIN.y + 56);
+        ctx.stroke();
+      }
     } else {
-      // Phase 2 (1.60 -> 2.90s): Horizontal eyelid lens split (easeOutExpo) + pupil lock 1.25x -> 0.78x
+      // EPISODE 1 EXCLUSIVE: HUYẾT NGUYỆT KHAI NHÃN — DEEP MULTI-LAYERED IRIS + BLOOD VESSELS
       const openProg = easeOutExpo(clamp((seqT - 1.60) / 1.28, 0, 1));
       const blinkClose = (state.eyeSweep.phase !== 'idle' || seq.active) ? 0 : Math.sin(state.eyeBlink);
       const lidAmt = Math.max(0.05, openProg * (1 - blinkClose * 0.94));
@@ -5867,7 +6049,6 @@
       ctx.closePath();
       ctx.clip();
 
-      // Pupil dilation/contraction 1.25x -> 0.78x as eye locks onto player!
       const lockP = easeOutCubic(clamp((seqT - 1.75) / 1.1, 0, 1));
       const pupilScale = seq.active && seqT < 3.2 ? lerp(1.25, 0.78, lockP) : 1.0;
       const ang = Math.atan2(lookY - my, lookX - mx);
@@ -5881,6 +6062,30 @@
       } else {
         ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx + offX, my + offY, mr * 0.42 * pupilScale, 0, Math.PI * 2); ctx.fill();
       }
+
+      // Fine radiating crimson capillaries & multi-layer iris rings inside eye
+      const icx = mx + offX;
+      const icy = my + offY;
+      ctx.strokeStyle = 'rgba(185, 28, 28, 0.48)';
+      ctx.lineWidth = 0.9;
+      for (let v = 0; v < 8; v++) {
+        const va = (v * Math.PI) / 4 + Math.sin(t * 1.1 + v) * 0.04;
+        ctx.beginPath();
+        ctx.moveTo(icx + Math.cos(va) * (mr * 0.44), icy + Math.sin(va) * (mr * 0.44));
+        ctx.quadraticCurveTo(
+          icx + Math.cos(va + 0.14) * (mr * 0.72),
+          icy + Math.sin(va + 0.14) * (mr * 0.72),
+          icx + Math.cos(va) * (mr * 0.96),
+          icy + Math.sin(va) * (mr * 0.96)
+        );
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(254, 178, 178, 0.42)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(icx, icy, mr * 0.40 * pupilScale, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(127, 29, 29, 0.72)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(icx, icy, mr * 0.25 * pupilScale, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
 
       ctx.strokeStyle = 'rgba(239,68,68,0.75)'; ctx.lineWidth = 1.25;
@@ -5894,19 +6099,56 @@
       ctx.fillStyle = '#ef4444'; ctx.fillRect(WIN.cx - 12, WIN.y + 32, 5, 3); ctx.fillRect(WIN.cx + 7, WIN.y + 32, 5, 3);
     }
 
-    const nightNum = state.nightIdx + 1;
-
-    // 2-Layer Parallax Blood Rain after Phase 3 impact
+    // Episode-Exclusive Window Weather after Phase 3 impact
     if (state.bloodTriggered && seqT > 2.95) {
-      for (let ri = 0; ri < state.rain.length; ri++) {
-        const r = state.rain[ri];
-        const fg = r.layer === 1;
-        ctx.fillStyle = fg
-          ? (nightNum >= 4 ? 'rgba(248,113,113,0.82)' : 'rgba(239,68,68,0.70)')
-          : 'rgba(185,28,28,0.44)';
-        const rx = WIN.x + r.x * WIN.w;
-        const ry = WIN.y + r.y * WIN.h;
-        ctx.fillRect(rx, ry, fg ? 1.2 : 1, fg ? (nightNum >= 4 ? 8 : 6) : 4);
+      if (epId === 1) {
+        // Ep1: 2-Layer Parallax Blood Rain
+        for (let ri = 0; ri < state.rain.length; ri++) {
+          const r = state.rain[ri];
+          const fg = r.layer === 1;
+          ctx.fillStyle = fg
+            ? (nightNum >= 4 ? 'rgba(248,113,113,0.82)' : 'rgba(239,68,68,0.70)')
+            : 'rgba(185,28,28,0.44)';
+          ctx.fillRect(WIN.x + r.x * WIN.w, WIN.y + r.y * WIN.h, fg ? 1.2 : 1, fg ? (nightNum >= 4 ? 8 : 6) : 4);
+        }
+      } else if (epId === 2) {
+        // Ep2: Glossy Curved Blood Drops Sliding Organically Down Cracked Glass (NO harsh straight rain!)
+        const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
+        const dropCount = rushActive ? 16 : 7;
+        const speedMul = rushActive ? 34 : 11;
+        for (let di = 0; di < dropCount; di++) {
+          const seed = di * 19.7 + 3.1;
+          const prog = ((t * speedMul * (0.75 + (di % 3) * 0.25) + seed * 9) % (WIN.h + 14)) / (WIN.h + 14);
+          const baseX = WIN.x + 12 + ((di * 23 + 7) % (WIN.w - 24));
+          const driftX = Math.sin(prog * 9 + seed) * (rushActive ? 3.2 : 2.2);
+          const dx = baseX + driftX;
+          const dy = WIN.y - 4 + prog * (WIN.h + 10);
+          const dr = rushActive ? (2.2 + (di % 2) * 0.8) : 1.7;
+          // Wet crimson trail
+          ctx.strokeStyle = rushActive ? 'rgba(185, 28, 28, 0.52)' : 'rgba(153, 27, 27, 0.36)';
+          ctx.lineWidth = dr * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(baseX + Math.sin((prog - 0.16) * 9 + seed) * 2, dy - (rushActive ? 14 : 9));
+          ctx.quadraticCurveTo(dx - driftX * 0.4, dy - 4, dx, dy);
+          ctx.stroke();
+          // Glossy teardrop bead
+          ctx.fillStyle = rushActive ? '#dc2626' : '#b91c1c';
+          ctx.beginPath(); ctx.ellipse(dx, dy, dr * 0.85, dr * 1.2, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(254, 226, 226, 0.72)';
+          ctx.fillRect(dx - 0.6, dy - dr * 0.45, 1.1, 1.1);
+        }
+      } else if (epId === 4) {
+        // Ep4: Heavy Diagonal Blood & Freezing Sleet Storm (dx = -5, dy = 11)
+        const icy = state.coldRainActive;
+        for (let ri = 0; ri < 24; ri++) {
+          const rx = WIN.x + 6 + (((ri * 17.3 + t * 54) % (WIN.w + 18)));
+          const ry = WIN.y - 6 + (((ri * 29.1 + t * (icy ? 148 : 112)) % (WIN.h + 14)));
+          ctx.strokeStyle = (ri % 3 === 0 && icy)
+            ? 'rgba(147, 197, 253, 0.78)'
+            : (ri % 2 === 0 ? 'rgba(239, 68, 68, 0.76)' : 'rgba(185, 28, 28, 0.50)');
+          ctx.lineWidth = ri % 2 === 0 ? 1.5 : 1.0;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 11); ctx.stroke();
+        }
       }
     }
 
@@ -5951,8 +6193,10 @@
     ctx.fillRect(WIN.cx - 2, WIN.y, 4, WIN.h);
     ctx.fillRect(WIN.x, WIN.cy - 1, WIN.w, 3);
 
-    ctx.fillStyle = '#dc2626';
-    state.bloodDrops.forEach((d) => ctx.fillRect(d.x, d.y, 2, 5));
+    if (epId === 1) {
+      ctx.fillStyle = '#dc2626';
+      state.bloodDrops.forEach((d) => ctx.fillRect(d.x, d.y, 2, 5));
+    }
 
     // Curtains: 3.5x dramatic wind billowing during Phase 4 (3.20 -> 4.70s), gentle sway otherwise!
     const billowMult = (seq.active && seqT >= 3.15 && seqT <= 4.75) ? 3.5 : 1.0;
@@ -6434,8 +6678,68 @@
       });
     }
 
-    // Episode 2: Floor Crawler + Bitten NPC infection ring + Blood Rain window streaks
-    if (curEpisodeId() === 2) {
+    // Episode 1: Slanted crimson window-bar floor shadow + rising crimson ash embers after 00:00
+    if (epId === 1 && state.bloodTriggered && !state.dawnActive) {
+      if (state.curtainProgress < 0.85) {
+        const vis = 1 - state.curtainProgress;
+        ctx.save();
+        ctx.fillStyle = `rgba(185, 28, 28, ${(0.12 * vis).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(256, 114); ctx.lineTo(384, 114);
+        ctx.lineTo(418, 244); ctx.lineTo(222, 244);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = `rgba(18, 4, 8, ${(0.34 * vis).toFixed(3)})`;
+        ctx.lineWidth = 3;
+        for (let bi = 0; bi < 6; bi++) {
+          const bxTop = 266 + bi * 21.5;
+          const bxBot = 236 + bi * 33.5;
+          ctx.beginPath(); ctx.moveTo(bxTop, 116); ctx.lineTo(bxBot, 242); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      ctx.save();
+      for (let ei = 0; ei < 12; ei++) {
+        const ex = 228 + ((ei * 37.3 + Math.sin(t * 1.4 + ei) * 14) % 184);
+        const ey = 256 - ((t * (14 + (ei % 4) * 5) + ei * 23) % 142);
+        const ea = (0.30 + Math.sin(t * 5 + ei) * 0.18) * clamp((ey - 114) / 36, 0, 1);
+        ctx.fillStyle = `rgba(248, 113, 113, ${ea.toFixed(2)})`;
+        ctx.fillRect(Math.round(ex), Math.round(ey), ei % 3 === 0 ? 2 : 1.4, ei % 3 === 0 ? 2 : 1.4);
+      }
+      ctx.restore();
+    }
+
+    // Episode 2: Floor Crawler + Bitten NPC ring + Quarantine Strobe + Door 502 Seeping Mist (NO straight rain lines!)
+    if (epId === 2) {
+      if (state.bloodTriggered && !state.dawnActive) {
+        // Slow-blinking crimson quarantine strobe on upper right wall + wet tile floor bounce
+        const strobe = Math.max(0, Math.sin(t * 2.4));
+        const strobePow = strobe * strobe;
+        if (strobePow > 0.05) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const sg = ctx.createRadialGradient(526, 56, 2, 526, 56, 42);
+          sg.addColorStop(0, `rgba(239, 68, 68, ${(0.72 * strobePow).toFixed(2)})`);
+          sg.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(526, 56, 42, 0, Math.PI * 2); ctx.fill();
+          const fg = ctx.createRadialGradient(502, 162, 6, 502, 162, 74);
+          fg.addColorStop(0, `rgba(220, 38, 38, ${(0.22 * strobePow).toFixed(2)})`);
+          fg.addColorStop(1, 'rgba(220, 38, 38, 0)');
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(502, 162, 74, 34, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#fca5a5'; ctx.fillRect(524, 54, 4, 4);
+        }
+        // Drifting gray-red mist creeping under Door 502
+        ctx.save();
+        for (let mi = 0; mi < 4; mi++) {
+          const mx0 = 290 + ((mi * 21 + Math.sin(t * 0.9 + mi * 1.7) * 14));
+          const my0 = 334 + Math.sin(t * 1.3 + mi) * 3;
+          const mg = ctx.createRadialGradient(mx0, my0, 2, mx0, my0, 28);
+          mg.addColorStop(0, 'rgba(156, 68, 76, 0.24)');
+          mg.addColorStop(1, 'rgba(156, 68, 76, 0)');
+          ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(mx0, my0, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
       if (state.infectedNpcId) {
         const bn = state.npcs.find((n) => n.id === state.infectedNpcId);
         if (bn) {
@@ -6478,22 +6782,42 @@
           },
         });
       }
-      if (state.bloodRainActive) {
-        const wr = curWindowRect();
+    }
+
+    // Episode 3: Stainless-Steel Table Crimson Sheen + Under-Table Smoke + Black Cat + Bleeding Calendar
+    if (epId === 3) {
+      if (state.bloodTriggered && !state.dawnActive) {
+        const vis = 1 - state.curtainProgress;
+        const tableCenters = [192, 320, 448];
+        // 3 Metallic Crimson Sheen Strips across the 3 stainless-steel dining tables
+        if (vis > 0.12) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (let ti = 0; ti < 3; ti++) {
+            const tx = tableCenters[ti];
+            const shimmer = 0.16 + Math.sin(t * 2.2 + ti * 1.4) * 0.05;
+            const sg = ctx.createLinearGradient(tx - 28, 178, tx + 28, 224);
+            sg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+            sg.addColorStop(0.45, `rgba(248, 113, 113, ${(shimmer * vis).toFixed(3)})`);
+            sg.addColorStop(0.55, `rgba(254, 202, 202, ${(shimmer * 1.25 * vis).toFixed(3)})`);
+            sg.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            ctx.fillStyle = sg;
+            ctx.fillRect(tx - 30, 179, 60, 46);
+          }
+          ctx.restore();
+        }
+        // Slow-moving dark smoke swirls beneath the 3 tables
         ctx.save();
-        ctx.strokeStyle = 'rgba(185, 28, 28, 0.72)';
-        ctx.lineWidth = 1.6;
-        for (let ri = 0; ri < 14; ri++) {
-          const rx = wr.x + 8 + ((ri * 19 + Math.floor(t * 24)) % (wr.w - 16));
-          const ry = wr.y + ((t * 78 + ri * 23) % (wr.h - 10));
-          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 2, ry + 11); ctx.stroke();
+        for (let ti = 0; ti < 3; ti++) {
+          const sx = tableCenters[ti] + Math.sin(t * 0.8 + ti * 2.1) * 14;
+          const sy = 230 + Math.cos(t * 0.7 + ti) * 3;
+          const dg = ctx.createRadialGradient(sx, sy, 3, sx, sy, 28);
+          dg.addColorStop(0, 'rgba(10, 4, 14, 0.44)');
+          dg.addColorStop(1, 'rgba(10, 4, 14, 0)');
+          ctx.fillStyle = dg; ctx.beginPath(); ctx.ellipse(sx, sy, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
-    }
-
-    // Episode 3: Patrolling Black Cat + Under-Table Lurker + Bleeding Calendar
-    if (curEpisodeId() === 3) {
       const cat = state.blackCat;
       renderables.push({
         bottomY: cat.y + 2,
@@ -6504,17 +6828,13 @@
           ctx.fillStyle = 'rgba(0,0,0,0.45)';
           ctx.beginPath(); ctx.ellipse(cx, cy + 2, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#0b0a12';
-          // Body (arched higher when hissing!)
           ctx.fillRect(cx - 7, Math.round(cy - (cat.hissing ? 11 : 8) - hop), 14, cat.hissing ? 9 : 7);
-          // Tail
           const tw = Math.round(Math.sin(t * (cat.hissing ? 18 : 5)) * 2);
           ctx.fillRect(cat.dir === 'right' ? cx - 9 : cx + 7, Math.round(cy - 13 - hop), 2, 7 + tw * 0.3);
-          // Head & ears
           const hx = cat.dir === 'right' ? cx + 3 : cx - 9;
           ctx.fillRect(hx, Math.round(cy - 13 - hop), 6, 6);
           ctx.fillRect(hx, Math.round(cy - 15 - hop), 2, 2);
           ctx.fillRect(hx + 4, Math.round(cy - 15 - hop), 2, 2);
-          // Glowing amber/crimson cat eyes
           ctx.fillStyle = cat.hissing ? '#ef4444' : '#facc15';
           ctx.fillRect(hx + 1, Math.round(cy - 11 - hop), 1, 2);
           ctx.fillRect(hx + 4, Math.round(cy - 11 - hop), 1, 2);
@@ -6543,14 +6863,42 @@
       }
       if (state.calendarAnomaly) {
         ctx.save();
-        ctx.fillStyle = `rgba(220, 38, 38, ${(0.28 + Math.sin(t * 8) * 0.15).toFixed(2)})`;
-        ctx.fillRect(406, 54, 36, 48);
+        const calPulse = 0.28 + Math.sin(t * 7.5) * 0.14;
+        ctx.fillStyle = `rgba(185, 28, 28, ${calPulse.toFixed(2)})`;
+        ctx.fillRect(408, 56, 30, 46);
+        // Crimson blood seeping down wall calendar edges
+        ctx.fillStyle = 'rgba(153, 27, 27, 0.85)';
+        for (let di = 0; di < 4; di++) {
+          const dx = 411 + di * 8;
+          const dLen = 6 + ((t * (10 + di * 3) + di * 7) % 16);
+          ctx.fillRect(dx, 100, 2, dLen);
+        }
         ctx.restore();
       }
     }
 
-    // Episode 4: EM Door lock glows, Heater glow, Cold Rain icy streaks
-    if (curEpisodeId() === 4) {
+    // Episode 4: EM Door lock glows, Heater glow, Frantic Red Server LEDs & CCTV Red Interference Scanline
+    if (epId === 4) {
+      if (state.bloodTriggered && !state.dawnActive && !state.blackoutActive && state.battery > 0) {
+        // Frantic chaotic red server-rack LEDs on left & right server racks
+        ctx.save();
+        for (let ri = 0; ri < 14; ri++) {
+          const blinkL = Math.sin(t * (11 + (ri % 5) * 4.3) + ri * 2.1) > 0.1;
+          const blinkR = Math.sin(t * (12 + ((ri + 2) % 5) * 3.9) + ri * 1.7) > 0.15;
+          const lx = 102 + (ri % 7) * 16;
+          const ly = 114 + Math.floor(ri / 7) * 13;
+          if (blinkL) { ctx.fillStyle = ri % 3 === 0 ? '#fca5a5' : '#ef4444'; ctx.fillRect(lx, ly, 2, 2); }
+          const rx = 426 + (ri % 7) * 16;
+          if (blinkR) { ctx.fillStyle = ri % 4 === 0 ? '#fca5a5' : '#ef4444'; ctx.fillRect(rx, ly, 2, 2); }
+        }
+        // Thin horizontal red interference scanline gliding smoothly across the 3 CCTV screens
+        const scanY = 160 + ((t * 28) % 30);
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.58)';
+        ctx.fillRect(224, Math.round(scanY), 88, 1.5);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.18)';
+        ctx.fillRect(224, Math.round(scanY) - 2, 88, 5);
+        ctx.restore();
+      }
       if (state.emDoorLeft) {
         ctx.save();
         ctx.fillStyle = 'rgba(239, 68, 68, 0.34)';
@@ -6578,22 +6926,48 @@
         ctx.beginPath(); ctx.arc(54, 290, 56, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
-      if (state.coldRainActive) {
-        const wr = curWindowRect();
-        ctx.save();
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
-        ctx.lineWidth = 1.4;
-        for (let ri = 0; ri < 16; ri++) {
-          const rx = wr.x + 8 + ((ri * 17 + Math.floor(t * 36)) % (wr.w - 16));
-          const ry = wr.y + ((t * 96 + ri * 19) % (wr.h - 10));
-          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 10); ctx.stroke();
-        }
-        ctx.restore();
-      }
     }
 
-    // Episode 5: Bus High-Beam Headlights, Red Phone ringing aura, Carrying Diesel Can
-    if (curEpisodeId() === 5) {
+    // Episode 5: Rippling Courtyard Puddle Blood-Moon Reflection, Night 21 Red Fog/Embers & Twin Crisp Bus Headlights
+    if (epId === 5) {
+      if (state.bloodTriggered && !state.dawnActive) {
+        // Shimmering wave-rippled crimson moon reflection inside courtyard concrete puddle
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(326, 184, 54, 15, 0, 0, Math.PI * 2);
+        ctx.clip();
+        const pg = ctx.createRadialGradient(326, 184, 3, 326, 184, 48);
+        pg.addColorStop(0, 'rgba(239, 68, 68, 0.46)');
+        pg.addColorStop(0.55, 'rgba(185, 28, 28, 0.24)');
+        pg.addColorStop(1, 'rgba(127, 29, 29, 0)');
+        ctx.fillStyle = pg;
+        ctx.fillRect(270, 168, 112, 34);
+        for (let wi = 0; wi < 7; wi++) {
+          const wy = 172 + wi * 3.6;
+          const waveX = Math.sin(t * 2.8 + wi * 1.1) * 5.5;
+          const waveW = 36 - Math.abs(wi - 3) * 7;
+          ctx.fillStyle = wi === 3 ? 'rgba(254, 202, 202, 0.34)' : 'rgba(248, 113, 113, 0.26)';
+          ctx.fillRect(Math.round(326 - waveW * 0.5 + waveX), Math.round(wy), Math.round(waveW), 1.6);
+        }
+        ctx.restore();
+
+        // Intensified crimson fog & rising ash embers on Night 21 Grand Boss
+        if (nightNum >= 21) {
+          ctx.save();
+          const fPulse = 0.16 + Math.sin(t * 1.8) * 0.05;
+          const bf = ctx.createLinearGradient(0, 120, 0, CH);
+          bf.addColorStop(0, 'rgba(153, 27, 27, 0)');
+          bf.addColorStop(1, `rgba(185, 28, 28, ${fPulse.toFixed(3)})`);
+          ctx.fillStyle = bf; ctx.fillRect(0, 120, CW, CH - 120);
+          for (let ei = 0; ei < 16; ei++) {
+            const ex = ((ei * 43.7 + Math.sin(t * 1.5 + ei) * 20) % CW + CW) % CW;
+            const ey = CH - ((t * (18 + (ei % 4) * 7) + ei * 29) % 240);
+            ctx.fillStyle = `rgba(252, 165, 165, ${(0.34 + Math.sin(t * 6 + ei) * 0.22).toFixed(2)})`;
+            ctx.fillRect(Math.round(ex), Math.round(ey), ei % 3 === 0 ? 2 : 1.4, ei % 3 === 0 ? 2 : 1.4);
+          }
+          ctx.restore();
+        }
+      }
       if (state.phoneCallActive) {
         ctx.save();
         const pr = 14 + Math.abs(Math.sin(t * 14)) * 12;
@@ -6611,19 +6985,31 @@
         ctx.restore();
       }
       if (state.headlightsTimer > 0) {
+        // Crisp twin yellow-white Bus Headlight cones slicing cleanly through red fog!
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        const beamAlpha = Math.min(0.68, state.headlightsTimer * 0.25);
-        const bg = ctx.createRadialGradient(472, 236, 12, 320, 260, 290);
-        bg.addColorStop(0, `rgba(254, 249, 195, ${beamAlpha.toFixed(2)})`);
-        bg.addColorStop(1, 'rgba(254, 249, 195, 0)');
-        ctx.fillStyle = bg;
-        ctx.beginPath();
-        ctx.moveTo(476, 224);
-        ctx.lineTo(140, 150);
-        ctx.lineTo(160, 340);
-        ctx.closePath();
-        ctx.fill();
+        const beamAlpha = Math.min(0.76, state.headlightsTimer * 0.28);
+        const lamps = [
+          { sx: 486, sy: 247, tx1: 118, ty1: 170, tx2: 150, ty2: 306 },
+          { sx: 549, sy: 245, tx1: 170, ty1: 192, tx2: 218, ty2: 348 },
+        ];
+        for (let li = 0; li < lamps.length; li++) {
+          const lm = lamps[li];
+          const lg = ctx.createLinearGradient(lm.sx, lm.sy, (lm.tx1 + lm.tx2) * 0.5, (lm.ty1 + lm.ty2) * 0.5);
+          lg.addColorStop(0, `rgba(255, 253, 224, ${beamAlpha.toFixed(2)})`);
+          lg.addColorStop(0.55, `rgba(254, 240, 138, ${(beamAlpha * 0.44).toFixed(2)})`);
+          lg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.moveTo(lm.sx, lm.sy);
+          ctx.lineTo(lm.tx1, lm.ty1);
+          ctx.lineTo(lm.tx2, lm.ty2);
+          ctx.closePath();
+          ctx.fill();
+          // Lamp core flare
+          ctx.fillStyle = `rgba(255, 255, 240, ${Math.min(0.95, beamAlpha * 1.25).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(lm.sx, lm.sy, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
       }
     }
@@ -6640,28 +7026,30 @@
     renderables.forEach((r) => r.draw());
 
     // ========================================================
-    // LAYER 6: HOVER POLYGON SILHOUETTE + PERIMETER GLINT + UNLOCK SPOTLIGHT
+    // LAYER 6: CRISP 2-LAYER HOVER POLYGON + PERIMETER GLINT + DEV POLY DEBUG + UNLOCK SPOTLIGHT
     // ========================================================
     const drawHoverPoly = (poly, alpha = 1, isSpotlight = false) => {
       if (!poly || poly.length < 3 || alpha <= 0.02) return;
+      const cPoly = polyToCanvas(poly);
       ctx.save();
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(poly[0][0], poly[0][1]);
-      for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
+      ctx.moveTo(cPoly[0][0], cPoly[0][1]);
+      for (let i = 1; i < cPoly.length; i++) ctx.lineTo(cPoly[i][0], cPoly[i][1]);
       ctx.closePath();
 
-      // Clean double-stroke contour ONLY (zero muddy yellow fill, zero shadowBlur)
-      ctx.strokeStyle = `rgba(255, 204, 72, ${((isSpotlight ? 0.42 : 0.28) * alpha).toFixed(3)})`;
-      ctx.lineWidth = isSpotlight ? 4.4 : 3.4;
+      // Crisp 2-layer stroke ONLY (outer 5px halo + inner 2.2px #ffdc73, zero fill, zero shadowBlur)
+      const breathe = 0.85 + (0.5 + 0.5 * Math.sin(t * 4.2)) * 0.15;
+      ctx.strokeStyle = `rgba(255, 190, 60, ${((isSpotlight ? 0.38 : 0.30) * alpha).toFixed(3)})`;
+      ctx.lineWidth = isSpotlight ? 5.6 : 5.0;
       ctx.stroke();
-      ctx.strokeStyle = `rgba(255, 232, 146, ${((isSpotlight ? 0.98 : 0.94) * alpha).toFixed(3)})`;
-      ctx.lineWidth = isSpotlight ? 2.0 : 1.5;
+      ctx.strokeStyle = `rgba(255, 220, 115, ${((isSpotlight ? 1.0 : breathe) * alpha).toFixed(3)})`;
+      ctx.lineWidth = isSpotlight ? 2.5 : 2.2;
       ctx.stroke();
 
       // Gliding golden perimeter dot (perimeterT = (t * 0.42) % 1)
-      const gp = samplePolyPoint(poly, (t * 0.42) % 1);
+      const gp = samplePolyPoint(cPoly, (t * 0.42) % 1);
       ctx.fillStyle = `rgba(255, 250, 215, ${(0.95 * alpha).toFixed(2)})`;
       ctx.beginPath(); ctx.arc(gp.x, gp.y, isSpotlight ? 2.4 : 1.9, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
@@ -6672,9 +7060,28 @@
       const obj = epInter[i];
       const ha = hoverAlphas[obj.id] || 0;
       if (ha > 0.02 && obj.hoverPoly) {
-        const pulse = (0.82 + Math.sin(t * 5.2) * 0.18) * ha;
-        drawHoverPoly(obj.hoverPoly, pulse, false);
+        drawHoverPoly(obj.hoverPoly, ha, false);
       }
+    }
+
+    // DEV-ONLY Debug Overlay: draw all interactable hoverPolys cleanly (HTML labels in #rpg-dev-poly-labels, ZERO ctx.fillText!)
+    if (isDevAccount() && state.devShowHoverPolys && state.phase === 'play') {
+      const dbgCols = ['#22d3ee', '#4ade80', '#facc15', '#fb7185', '#c084fc', '#fb923c', '#38bdf8', '#a3e635'];
+      ctx.save();
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < epInter.length; i++) {
+        const obj = epInter[i];
+        if (!obj.hoverPoly || obj.hoverPoly.length < 3) continue;
+        const cPoly = polyToCanvas(obj.hoverPoly);
+        ctx.strokeStyle = dbgCols[i % dbgCols.length];
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cPoly[0][0], cPoly[0][1]);
+        for (let k = 1; k < cPoly.length; k++) ctx.lineTo(cPoly[k][0], cPoly[k][1]);
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     if (state.unlockSpotlight && state.phase === 'play' && !state.overlay) {
@@ -6702,7 +7109,6 @@
     if (lightsDead) {
       lightCtx.fillStyle = 'rgb(4,3,7)';
     } else if (!roomLit) {
-      // Gently lifted ~10% ambient visibility while preserving moody horror darkness (Pin 0% stays pitch black)
       const hideStealth = (!state.flashlightOn && epCfg.hasWindow && state.curtainProgress > 0.25)
         ? lerp(1.0, 0.66, state.curtainProgress)
         : (epCfg.hasWindow ? lerp(1.0, 0.82, state.curtainProgress) : 0.92);
@@ -6712,9 +7118,11 @@
       lightCtx.fillStyle = `rgb(${dr},${dg},${db})`;
     } else {
       const litMul = Math.min(1.22, brightMul);
-      const lr = Math.min(238, Math.round(lerp(152, 166, bloodGrade) * tubeStrength * litMul));
-      const lg = Math.min(238, Math.round(lerp(158, 108, bloodGrade) * tubeStrength * litMul));
-      const lb = Math.min(242, Math.round(lerp(176, 118, bloodGrade) * tubeStrength * litMul));
+      // Ep3 Neon tube shifts cold cyan-red uneasily at 00:00!
+      const ep3NeonShift = (epId === 3 && state.bloodTriggered) ? (0.5 + 0.5 * Math.sin(t * 7.4)) : 0;
+      const lr = Math.min(238, Math.round(lerp(152, epId === 3 ? lerp(136, 174, ep3NeonShift) : 166, bloodGrade) * tubeStrength * litMul));
+      const lg = Math.min(238, Math.round(lerp(158, epId === 3 ? lerp(146, 98, ep3NeonShift) : 108, bloodGrade) * tubeStrength * litMul));
+      const lb = Math.min(242, Math.round(lerp(176, epId === 3 ? lerp(164, 108, ep3NeonShift) : 118, bloodGrade) * tubeStrength * litMul));
       lightCtx.fillStyle = `rgb(${lr},${lg},${lb})`;
     }
     lightCtx.fillRect(0, 0, CW, CH);
@@ -7001,6 +7409,45 @@
       iv.addColorStop(1, `rgba(153, 18, 24, ${(state.impactVignette * 0.78).toFixed(2)})`);
       ctx.fillStyle = iv;
       ctx.fillRect(0, 0, CW, CH);
+    }
+
+    // Episode 4 Exclusive: 4-Corner Blue-Crimson Frost Crystals scaling up when bodyTemp < 70% (melts when heaterOn)
+    if (epId === 4 && state.phase === 'play' && state.bodyTemp < 70) {
+      const frostAmt = clamp((70 - state.bodyTemp) / 55, 0, 1);
+      const corners = [
+        [0, 0, 1, 1], [CW, 0, -1, 1], [0, CH, 1, -1], [CW, CH, -1, -1],
+      ];
+      ctx.save();
+      for (let ci = 0; ci < 4; ci++) {
+        const [cx0, cy0, sx, sy] = corners[ci];
+        const r = 46 + frostAmt * 74;
+        const cg = ctx.createRadialGradient(cx0, cy0, 4, cx0, cy0, r);
+        cg.addColorStop(0, `rgba(147, 197, 253, ${(0.34 * frostAmt).toFixed(2)})`);
+        cg.addColorStop(0.52, state.bloodTriggered ? `rgba(190, 64, 118, ${(0.22 * frostAmt).toFixed(2)})` : `rgba(56, 189, 248, ${(0.18 * frostAmt).toFixed(2)})`);
+        cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath(); ctx.arc(cx0, cy0, r, 0, Math.PI * 2); ctx.fill();
+        // Crisp geometric frost crystal branches
+        ctx.strokeStyle = `rgba(219, 234, 254, ${(0.48 * frostAmt).toFixed(2)})`;
+        ctx.lineWidth = 1.2;
+        for (let br = 0; br < 4; br++) {
+          const ang = (0.22 + br * 0.36);
+          const len = (24 + frostAmt * 44) * (br % 2 === 0 ? 1 : 0.72);
+          const ex = cx0 + Math.cos(ang) * len * sx;
+          const ey = cy0 + Math.sin(ang) * len * sy;
+          ctx.beginPath();
+          ctx.moveTo(cx0, cy0);
+          ctx.lineTo(ex, ey);
+          const mx0 = cx0 + (ex - cx0) * 0.58;
+          const my0 = cy0 + (ey - cy0) * 0.58;
+          ctx.moveTo(mx0, my0);
+          ctx.lineTo(mx0 + Math.cos(ang + 0.55) * (len * 0.28) * sx, my0 + Math.sin(ang + 0.55) * (len * 0.28) * sy);
+          ctx.moveTo(mx0, my0);
+          ctx.lineTo(mx0 + Math.cos(ang - 0.55) * (len * 0.28) * sx, my0 + Math.sin(ang - 0.55) * (len * 0.28) * sy);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
     }
 
     const gr = bakeGrainTile();
@@ -7391,6 +7838,29 @@
       });
       if (bubblesEl.dataset.lastHtml !== bHtml) { bubblesEl.dataset.lastHtml = bHtml; bubblesEl.innerHTML = bHtml; }
     }
+
+    // 4. DEV-ONLY HTML polygon ID labels (ZERO ctx.fillText!)
+    const devPolyEl = document.getElementById('rpg-dev-poly-labels');
+    if (devPolyEl) {
+      if (isDevAccount() && state.devShowHoverPolys && state.phase === 'play') {
+        const list = curInteractables();
+        let pHtml = '';
+        for (let i = 0; i < list.length; i++) {
+          const obj = list[i];
+          if (!obj.hoverPoly || obj.hoverPoly.length < 3) continue;
+          const cPoly = polyToCanvas(obj.hoverPoly);
+          let cx = 0, cy = 0;
+          for (let k = 0; k < cPoly.length; k++) { cx += cPoly[k][0]; cy += cPoly[k][1]; }
+          cx /= cPoly.length; cy /= cPoly.length;
+          const pt = canvasToViewportPx(cx, cy);
+          pHtml += `<span class="rpg-dev-poly-tag" style="transform:translate3d(${Math.round(pt.x)}px,${Math.round(pt.y)}px,0) translate(-50%,-50%)">${esc(obj.id)}</span>`;
+        }
+        if (devPolyEl.dataset.lastHtml !== pHtml) { devPolyEl.dataset.lastHtml = pHtml; devPolyEl.innerHTML = pHtml; }
+      } else if (devPolyEl.dataset.lastHtml) {
+        devPolyEl.dataset.lastHtml = '';
+        devPolyEl.innerHTML = '';
+      }
+    }
   }
 
   function renderShell() {
@@ -7412,6 +7882,7 @@
             <span class="rpg-lurker-alert-arrow"></span>
           </div>
           <div id="rpg-npc-bubbles"></div>
+          ${isDev ? '<div id="rpg-dev-poly-labels"></div>' : ''}
         </div>
         <div id="rpg-bm-banner" class="rpg-bm-banner" aria-hidden="true">
           <div class="rpg-bm-zh">血月降临</div>
@@ -8741,13 +9212,28 @@
     }
 
     if (state.overlay === 'wechat') {
+      const grpName = epCfg.wechatGroup || '404 宿舍群 · Nhóm Ký Túc Xá 404';
       const msgsHtml = state.wechatFeed.length
-        ? state.wechatFeed.map((m, idx) => `
+        ? state.wechatFeed.map((m, idx) => {
+            const rawText = m.text || '';
+            const zhVal = m.zh || m.cn || m.hanzi || '';
+            const pyVal = m.py || m.pinyin || '';
+            const viVal = m.vi || m.vn || m.meaning || '';
+            let bodyHtml = '';
+            if (rawText) {
+              bodyHtml = renderRichText(rawText);
+            } else if (zhVal || viVal) {
+              bodyHtml = `${zhVal ? `<span class="tok-hz">${esc(zhVal)}</span>` : ''}${pyVal && state.showPinyin ? ` <span class="tok-py">(${esc(pyVal)})</span>` : ''}${viVal ? `<div style="margin-top:3px;">${esc(viVal)}</div>` : ''}`;
+            } else {
+              bodyHtml = '<em>(Tín hiệu nhiễu — không có nội dung)</em>';
+            }
+            return `
             <div class="rpg-wc-msg" style="--stagger:${Math.min(idx, 8)};">
-              <div class="rpg-wc-meta"><strong>${esc(m.sender)}</strong><span>${esc(m.time)}</span></div>
-              <div class="rpg-wc-bubble">${renderRichText(m.text)}</div>
-            </div>`).join('')
-        : '<div class="rpg-wc-empty">Chưa có tin nhắn mới trong nhóm 404 宿舍群…</div>';
+              <div class="rpg-wc-meta"><strong>${esc(m.sender || 'Đồng đội')}</strong><span>${esc(m.time || '')}</span></div>
+              <div class="rpg-wc-bubble">${bodyHtml}</div>
+            </div>`;
+          }).join('')
+        : `<div class="rpg-wc-empty">Chưa có tin nhắn mới trong nhóm ${esc(grpName)}…</div>`;
       const typingHtml = state.wechatTyping
         ? '<div class="rpg-wc-typing" aria-label="Đang nhập tin nhắn"><span></span><span></span><span></span></div>'
         : '';
@@ -8755,8 +9241,8 @@
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-phone-card">
           <div class="rpg-phone-head">
-            <span>💬 404 宿舍群 · Nhóm WeChat Ký Túc Xá</span>
-            <button type="button" class="rpg-hud-btn" data-rpg-action="close-overlay">✕ Cất máy [Q]</button>
+            <span>💬 ${esc(grpName)}</span>
+            <button type="button" class="rpg-hud-btn" data-rpg-action="close-overlay">✕ Cất máy [Q / Esc]</button>
           </div>
           <div class="rpg-wc-feed">${msgsHtml}${typingHtml}</div>
           <div class="rpg-wc-tip">Di chuột lên từ tiếng Trung in đậm để xem nhanh nghĩa & Pinyin (HSK 1).</div>
@@ -8993,6 +9479,16 @@
           </div>
         </div>`;
       if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    // Safety guard: if an overlay context expired/became null (e.g. Ep5 phoneCall timed out), clear ghost overlay cleanly so Esc/input never locks!
+    if (state.overlay) {
+      state.overlay = null;
+      state.overlayClosing = false;
+      layer.className = 'rpg-overlay-layer';
+      layer.innerHTML = '';
+      delete layer.dataset.openOverlay;
     }
   }
 
@@ -9026,6 +9522,9 @@
       updateHudDom();
     } else if (e.target && e.target.id === 'rpg-dev-skip-intro' && isDevAccount()) {
       try { localStorage.setItem(DEV_SKIP_INTRO_KEY, e.target.checked ? '1' : '0'); } catch (_) {}
+    } else if (e.target && e.target.id === 'rpg-dev-show-polys' && isDevAccount()) {
+      state.devShowHoverPolys = Boolean(e.target.checked);
+      updateProjectedHtmlLabels();
     }
   }
 
@@ -9244,11 +9743,8 @@
       if (saved && saved.maxUnlockedNight > 0 && !window.confirm('Bắt đầu chơi mới từ Đêm 1? (Các đêm đã mở khóa vẫn được giữ)')) return;
       startNewGame();
     } else if (act === 'close-overlay') closeOverlay();
-    else if (act === 'open-pause') {
-      if (state.phase === 'play' && state.overlay !== 'defense' && state.overlay !== 'boss') {
-        state.paused = true; openOverlay('pause');
-      }
-    } else if (act === 'resume-pause') { state.paused = false; closeOverlay(); }
+    else if (act === 'open-pause') togglePauseMenu(true);
+    else if (act === 'resume-pause') togglePauseMenu(false);
     else if (act === 'start-vent') {
       closeOverlay(true); state.ventTimer = 6.0; Sfx.lockClick();
       showToast('🌬 Đang hé cửa thông gió (6s)… Có động tĩnh hãy đóng sập ngay!', '', 3400);
@@ -9469,6 +9965,10 @@
         <input type="checkbox" id="rpg-dev-skip-intro" ${isDevSkipIntro() ? 'checked' : ''}>
         <span>Bỏ qua Intro 10s khi mở game</span>
       </label>
+      <label class="rpg-dev-chk">
+        <input type="checkbox" id="rpg-dev-show-polys" ${state.devShowHoverPolys ? 'checked' : ''}>
+        <span>Hiện toàn bộ khung hoverPoly</span>
+      </label>
       <div class="rpg-dev-sec">Thời gian & Tốc độ</div>
       <div class="rpg-dev-grid">
         <button type="button" class="rpg-dev-btn" data-rpg-dev-action="time-2357">23:57</button>
@@ -9673,38 +10173,64 @@
 
     if (e.key === 'F9' && isDevAccount()) {
       e.preventDefault();
+      e.stopPropagation();
       state.devPanelOpen = !state.devPanelOpen;
       renderDevPanel();
       return;
     }
 
-    const k = e.key.toLowerCase();
+    const k = (e.key || '').toLowerCase();
+    const isEsc = k === 'escape' || k === 'esc' || e.keyCode === 27;
 
-    if (state.guideOpen) {
-      if (k === 'escape') { e.preventDefault(); closeGuideOverlay(); }
+    if (isEsc) {
+      e.preventDefault();
+      e.stopPropagation();
+      // Priority 1: Dev Menu -> Guide -> Cutscene/Intro
+      if (state.devPanelOpen) {
+        state.devPanelOpen = false;
+        renderDevPanel();
+        return;
+      }
+      if (state.guideOpen) {
+        closeGuideOverlay();
+        return;
+      }
+      if (state.phase === 'cutscene') { showTitleScreen(); return; }
+      if (state.phase === 'nightIntro') { enterPlayFromIntro(); return; }
+      // Priority 2: Title Screen -> close dossier first, then exit to Home
+      if (state.phase === 'title') {
+        if (state.selectedMapNode) {
+          state.selectedMapNode = null;
+          Sfx.switchClick();
+          renderOverlayDom();
+        } else {
+          requestExitToHome();
+        }
+        return;
+      }
+      if (state.phase !== 'play') { requestExitToHome(); return; }
+      // Priority 3: Room Play (works identically across Ep1-5, before/during/after 00:00)
+      if (state.overlay === 'defense' || state.overlay === 'boss') return;
+      if (state.overlay === 'pause' || state.paused) {
+        togglePauseMenu(false);
+      } else if (state.overlay) {
+        closeOverlay();
+      } else {
+        togglePauseMenu(true);
+      }
       return;
     }
 
-    if (state.phase === 'cutscene' && (k === ' ' || k === 'escape' || k === 'enter')) {
+    if (state.guideOpen) return;
+
+    if (state.phase === 'cutscene' && (k === ' ' || k === 'enter')) {
       e.preventDefault(); showTitleScreen(); return;
     }
-    if (state.phase === 'nightIntro' && (k === ' ' || k === 'escape' || k === 'enter')) {
+    if (state.phase === 'nightIntro' && (k === ' ' || k === 'enter')) {
       e.preventDefault(); enterPlayFromIntro(); return;
     }
     if (k === ' ' && state.overlay === 'npc' && state.npcCtx && !state.npcCtx.typedDone) {
       e.preventDefault(); completeNpcTypewriterNow(); return;
-    }
-    if (k === 'escape') {
-      e.preventDefault();
-      if (state.phase === 'title' && state.selectedMapNode) {
-        state.selectedMapNode = null; Sfx.switchClick(); renderOverlayDom(); return;
-      }
-      if (state.phase !== 'play') { requestExitToHome(); return; }
-      if (state.overlay === 'defense' || state.overlay === 'boss') return;
-      if (state.overlay === 'pause') { state.paused = false; closeOverlay(); }
-      else if (state.overlay) closeOverlay();
-      else { state.paused = true; openOverlay('pause'); }
-      return;
     }
     if (state.paused) return;
 
@@ -9781,6 +10307,7 @@
     state.guideOpen = false;
     state.devPanelOpen = false;
     state.devGodMode = false;
+    state.devShowHoverPolys = false;
     rawMouseDirty = false;
     lastCanvasCursor = '';
     keys.w = keys.a = keys.s = keys.d = false;
@@ -9790,11 +10317,11 @@
       rootEl.classList.add('open');
       refreshCanvasRect();
     });
-    document.removeEventListener('keydown', onKeydown);
-    document.removeEventListener('keyup', onKeyup);
+    window.removeEventListener('keydown', onKeydown, true);
+    window.removeEventListener('keyup', onKeyup, true);
     window.removeEventListener('resize', onWindowResize);
-    document.addEventListener('keydown', onKeydown);
-    document.addEventListener('keyup', onKeyup);
+    window.addEventListener('keydown', onKeydown, true);
+    window.addEventListener('keyup', onKeyup, true);
     window.addEventListener('resize', onWindowResize);
     lastFrameTs = 0;
     if (rafId) cancelAnimationFrame(rafId);
@@ -9807,6 +10334,7 @@
     state.guideOpen = false;
     state.devPanelOpen = false;
     state.devGodMode = false;
+    state.devShowHoverPolys = false;
     rawMouseDirty = false;
     lastCanvasCursor = '';
     state.bossCtx = null;
@@ -9838,8 +10366,8 @@
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     Sfx.shutdown();
     if (rootEl) rootEl.classList.remove('open');
-    document.removeEventListener('keydown', onKeydown);
-    document.removeEventListener('keyup', onKeyup);
+    window.removeEventListener('keydown', onKeydown, true);
+    window.removeEventListener('keyup', onKeyup, true);
     window.removeEventListener('resize', onWindowResize);
     // Restore host page scroll & classes cleanly!
     document.documentElement.classList.remove('moyun-rpg-open');

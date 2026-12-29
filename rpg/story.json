@@ -2683,21 +2683,24 @@
               "sender": "A Kiệt",
               "zh": "我们被困在四楼楼梯口！你们先守住五零二，我去找路！",
               "py": "Wǒmen bèi kùn zài sìlóu lóutīkǒu! Nǐmen xiān shǒuzhù wǔ-líng-èr, wǒ qù zhǎo lù!",
-              "vi": "Tụi mình bị kẹt ở cầu thang tầng 4! Cậu giữ chặt Phòng 502 trước, mình tìm đường sang!"
+              "vi": "Tụi mình bị kẹt ở cầu thang tầng 4! Cậu giữ chặt Phòng 502 trước, mình tìm đường sang!",
+              "text": "Tụi mình bị kẹt ở cầu thang tầng {{四|sì|bốn}}! Cậu giữ chặt Trạm {{五|wǔ|năm}}-{{零|líng|không}}-{{二|èr|hai}} trước, mình đang tìm đường sang!"
             },
             {
               "atSec": 42,
               "sender": "Trần Tĩnh",
               "zh": "你好，这里有零、一、二、两、三、四号药瓶，趁现在先熟悉配药桌吧。",
               "py": "Nǐ hǎo, zhèlǐ yǒu líng, yī, èr, liǎng, sān, sì hào yàopíng, chèn xiànzài xiān shúxī pèiyàozhuō ba.",
-              "vi": "Chào cậu, ở đây có các lọ số 0, 1, 2, 3, 4 — tranh thủ lúc yên làm quen bàn pha thuốc đi."
+              "vi": "Chào cậu, ở đây có các lọ số 0, 1, 2, 3, 4 — tranh thủ lúc yên làm quen bàn pha thuốc đi.",
+              "text": "Chào cậu, trên bàn thuốc có đủ lọ số {{零|líng|không}}, {{一|yī|một}}, {{两|liǎng|hai}}, {{三|sān|ba}}, {{四|sì|bốn}} — tranh thủ lúc yên ắng pha sẵn 1 ống Huyết Thanh đi nhé."
             },
             {
               "atSec": 122,
               "sender": "Lâm Hạo",
               "zh": "五楼走廊不对劲！任何报不出五零二房号的都别开！",
               "py": "Wǔlóu zǒuláng bù duìjìn! Rènhé bào bù chū wǔ-líng-èr fánghào de dōu bié kāi!",
-              "vi": "Hành lang tầng 5 có biến! Ai không báo đúng số phòng 502 thì đừng mở!"
+              "vi": "Hành lang tầng 5 có biến! Ai không báo đúng số phòng 502 thì đừng mở!",
+              "text": "Cảnh báo khẩn!! Hành lang tầng {{五|wǔ|năm}} đang có thứ lạ đi qua! Ai gõ cửa mà báo sai số {{五零二|wǔ líng èr|502}} thì tuyệt đối {{不|bù|không}} mở!"
             }
           ],
           "knocks": [
@@ -2776,14 +2779,24 @@
               "sender": "Tô Nhiên",
               "zh": "门我来顶着！大家小心门底下的缝隙，刚才听见里面有抓挠声。",
               "py": "Mén wǒ lái dǐngzhe! Dàjiā xiǎoxīn mén dǐxia de fèngxì, gāngcái tīngjiàn lǐmiàn yǒu zhuānáo shēng.",
-              "vi": "Cửa để chị gác! Cẩn thận khe sát sàn cửa, vừa nãy nghe tiếng cào lạo xạo dưới đó."
+              "vi": "Cửa để chị gác! Cẩn thận khe sát sàn cửa, vừa nãy nghe tiếng cào lạo xạo dưới đó.",
+              "text": "Cửa để chị gác! Mọi người cẩn thận khe sát sàn, vừa nãy nghe tiếng cào lạo xạo — thấy thứ gì bò vào lập tức dùng {{水|shuǐ|nước/cồn xịt}} hoặc đèn pin [F]!"
+            },
+            {
+              "atSec": 52,
+              "sender": "Trần Tĩnh",
+              "zh": "趁现在还平静，记得看看墙上的规则，家里的称呼要分清。",
+              "py": "Chèn xiànzài hái píngjìng, jìde kànkan qiáng shàng de guīzé, jiālǐ de chēnghu yào fēnqīng.",
+              "vi": "Tranh thủ lúc yên hãy đọc Quy Tắc dán tường, phân biệt kỹ các từ chỉ người thân.",
+              "text": "Tranh thủ lúc yên hãy đọc Quy Tắc [R]: phân biệt rõ {{爸爸|bàba|bố}}, {{妈妈|māma|mẹ}}, {{哥哥|gēge|anh trai}}, {{姐姐|jiějie|chị gái}} kẻo nghe nhầm ngoài hành lang."
             },
             {
               "atSec": 118,
               "sender": "Trần Tĩnh",
               "zh": "大家记住：家人不可能半夜上五楼！如果门外喊“妈妈、哥哥”，立刻赶走！",
               "py": "Dàjiā jìzhù: jiārén bù kěnéng bànyè shàng wǔlóu! Rúguǒ ménwài hǎn “māma, gēge”, lìkè gǎnzǒu!",
-              "vi": "Nhớ kỹ: người nhà không thể lên tầng 5 nửa đêm! Ai gọi 妈妈/哥哥 hãy chặn ngay!"
+              "vi": "Nhớ kỹ: người nhà không thể lên tầng 5 nửa đêm! Ai gọi 妈妈/哥哥 hãy chặn ngay!",
+              "text": "ĐÃ QUÁ 00:00! Nhớ kỹ {{家|jiā|nhà}} không ai lên tầng 5 giờ này! Ngoài cửa ai giả giọng gọi {{妈妈|māma|mẹ}} hay {{哥哥|gēge|anh trai}} thì chặn ngay lập tức!"
             }
           ],
           "knocks": [
@@ -2861,15 +2874,25 @@
               "atSec": 9,
               "sender": "Trần Tĩnh",
               "zh": "今晚气压太低，窗外云层沉得吓人。请先在药柜备好一支血清！",
-              "py": "Jīnwǎn qìyā tài dī, chuāngwài yúncéng chén de xiàrén. Qǐng xiān zài yàoguì bèihǎo yī zhī xuèqīng!",
-              "vi": "Tối nay áp suất thấp lạ thường. Làm ơn pha dự phòng sẵn 1 ống Huyết Thanh tại Tủ Thuốc trước!"
+              "py": "Jīnwǎn qìyā tài dī, chuāngwài yúncéng chén de xiàrén. Qǐng xiān zài yàoguì bèi hǎo yī zhī xuèqīng!",
+              "vi": "Tối nay áp suất thấp lạ thường. Làm ơn pha dự phòng sẵn 1 ống Huyết Thanh trước!",
+              "text": "Tối nay không khí nặng nề lạ thường, có {{多|duō|nhiều}} tiếng bước chân dưới tầng 4. Hãy pha sẵn {{一|yī|một}} ống Huyết Thanh trên bàn thuốc trước đi!"
             },
             {
               "atSec": 115,
               "sender": "Tô Nhiên",
               "zh": "玻璃上开始往下滑暗红色的水痕了……有大群东西冲上五楼了！",
-              "py": "Bōli shàng kāishǐ wǎngxià huá ànhóngsè de shuǐhén le… yǒu dàqún dōngxi chōngshàng wǔlóu le!",
-              "vi": "Mặt kính bắt đầu chảy vệt nước đỏ sẫm rồi… cả bầy đang tràn lên tầng 5!"
+              "py": "Bōli shàng kāishǐ wǎng xià huá ànhóngsè de shuǐhén le… yǒu dàqún dōngxi chōng shàng wǔlóu le!",
+              "vi": "Mặt kính bắt đầu chảy vệt nước đỏ sẫm rồi… cả bầy đang tràn lên tầng 5!",
+              "text": "Mặt kính bắt đầu chảy vệt đỏ sẫm rồi!! Một bầy {{大|dà|lớn}} đang tràn lên tầng 5 — chuẩn bị đỡ đợt **Zombie Rush** 3 câu liên tiếp ở Cửa 502!"
+            },
+            {
+              "atSec": 185,
+              "sender": "Trần Tĩnh",
+              "zh": "如果有人被咬伤，千万别慌！拿血清直接点他就能救回来！",
+              "py": "Rúguǒ yǒu rén bèi yǎoshāng, qiānwàn bié huāng! Ná xuèqīng zhíjiē diǎn tā jiù néng jiù huílai!",
+              "vi": "Nếu ai bị cắn đừng hoảng! Cầm Huyết Thanh bấm thẳng vào người đó để tiêm cứu ngay!",
+              "text": "Nếu thấy {{人|rén|người}} trong phòng bị cắn đừng hoảng! Pha xong Huyết Thanh bấm thẳng vào đồng đội để tiêm cứu kịp thời!"
             }
           ],
           "knocks": [
@@ -2956,14 +2979,16 @@
               "sender": "Tô Nhiên",
               "zh": "我找到一条通往一楼食堂的送餐井道！只要撑过今晚封住五零二，天亮我们就下去！",
               "py": "Wǒ zhǎodào yī tiáo tōngwǎng yīlóu shítáng de sòngcān jǐngdào! Zhǐyào chēngguò jīnwǎn fēngzhù wǔ-líng-èr, tiānliàng wǒmen jiù xiàqù!",
-              "vi": "Chị tìm thấy trục thang thực phẩm tụt thẳng xuống Căn-tin Tầng 1! Phong ấn xong 502 sáng mai ta đi!"
+              "vi": "Chị tìm thấy trục thang thực phẩm tụt thẳng xuống Căn-tin Tầng 1! Phong ấn xong 502 sáng mai ta đi!",
+              "text": "Chị tìm thấy trục thang thực phẩm xuống tầng {{一|yī|một}} rồi! Tối nay cố trụ vững, tích đủ {{三|sān|ba}} lá bùa tại Nghiên Mực bàn thuốc để phong ấn Trạm 502!"
             },
             {
               "atSec": 120,
               "sender": "Trần Tĩnh",
               "zh": "所有感染源都在往五零二聚拢！血清备好，坚持住！",
-              "py": "Suǒyǒu gǎnrǎnyuán dōu zài wǎng wǔ-líng-èr jùlǒng! Xuèqīng bèihǎo, jiānchí zhù!",
-              "vi": "Mọi nguồn lây đang dồn về 502! Giữ sẵn Huyết Thanh và trụ vững!"
+              "py": "Suǒyǒu gǎnrǎnyuán dōu zài wǎng wǔ-líng-èr jùlǒng! Xuèqīng bèi hǎo, jiānchí zhù!",
+              "vi": "Mọi nguồn lây đang dồn về 502! Giữ sẵn Huyết Thanh và trụ vững!",
+              "text": "Mọi nguồn lây đang dồn về 502!! Nhớ nét chữ {{大|dà|lớn}} cho ấn phong ấn Boss cuối đêm — giữ sẵn Huyết Thanh và đừng để cạn Pin!"
             }
           ],
           "knocks": [
@@ -3049,15 +3074,25 @@
               "atSec": 8,
               "sender": "Lão Vương",
               "zh": "你们终于从送餐井道滑下来了！三零七机房门禁卡在我兜里，今晚先记住今天是九月十二号星期四！",
-              "py": "Nǐmen zhōngyú cóng sòngcān jǐngdào huá xiàlái le! Sān-líng-qī jīfáng ménjìnkǎ zài wǒ dōulǐ, jīnwǎn xiān jìzhù jīntiān shì jiǔyuè shíèr hào xīngqīsì!",
-              "vi": "Tụi cháu trượt trục thang xuống tới nơi rồi! Thẻ Từ phòng máy 307 chú giữ trong túi — tối nay nhớ kỹ hôm nay là ngày 12/9 Thứ Năm!"
+              "py": "Nǐmen zhōngyú cóng sòngcān jǐngdào huá xiàlái le! Sān-líng-qī jīfáng ménjìnkǎ zài wǒ dōu lǐ, jīnwǎn xiān jìzhù jīntiān shì jiǔyuè shíèr hào xīngqīsì!",
+              "vi": "Tụi cháu trượt trục thang xuống tới nơi rồi! Thẻ Từ phòng máy 307 chú giữ — tối nay nhớ kỹ hôm nay là ngày 12/9 Thứ Năm!",
+              "text": "Tụi cháu xuống tới Căn-tin 108 an toàn rồi! Thẻ từ phòng 307 chú đang giữ. Tối nay nhớ kỹ {{今天|jīntiān|hôm nay}} là {{九月|jiǔyuè|tháng 9}} {{十二号|shíèr hào|ngày 12}} {{星期四|xīngqīsì|Thứ Năm}}!"
+            },
+            {
+              "atSec": 46,
+              "sender": "Lão Vương",
+              "zh": "饿了就去左边的煤气灶做热饭，冷库里也有包子和水。",
+              "py": "È le jiù qù zuǒbiān de méiqìzào zuò rèfàn, lěngkù lǐ yě yǒu bāozi hé shuǐ.",
+              "vi": "Đói thì ra Bếp Ga bên trái nấu cơm nóng, trong Kho Lạnh cũng có bánh bao và nước.",
+              "text": "Đói thì ra Bếp Ga góc trái nấu {{米饭|mǐfàn|cơm}} nóng (+45% Đói), trong Kho Lạnh cũng còn {{水|shuǐ|nước}} và bánh bao dự trữ."
             },
             {
               "atSec": 120,
               "sender": "Lão Vương",
               "zh": "盯紧墙上的撕页挂历！刚才它自己翻了一页！",
-              "py": "Dīngjǐn qiángshàng de sīyè guàlì! Gāngcái tā zìjǐ fān le yī yè!",
-              "vi": "Để mắt tới tờ lịch treo tường! Vừa nãy nó tự lật trang đấy!"
+              "py": "Dīngjǐn qiáng shàng de sīyè guàlì! Gāngcái tā zìjǐ fān le yī yè!",
+              "vi": "Để mắt tới tờ lịch treo tường! Vừa nãy nó tự lật trang đấy!",
+              "text": "COI CHỪNG!! Tờ lịch treo tường vừa tự lật sang {{明天|míngtiān|ngày mai}}! Thấy sai ngày {{九月十二号|jiǔyuè shíèr hào|12 tháng 9}} là phải chạy tới xé ngay!"
             }
           ],
           "knocks": [
@@ -3173,8 +3208,17 @@
               "atSec": 9,
               "sender": "Lục Dao",
               "zh": "我和小黑猫一直躲在冷库后面！听说取餐窗口半夜会响铃，按它要的给对就不会砸门！",
-              "py": "Wǒ hé xiǎo hēimāo yīzhí duǒ zài lěngkù hòumiàn! Tīngshuō qǔcān chuāngkǒu bànyè huì xiǎnglíng, àn tā yào de gěiduì jiù bùhuì zámén!",
-              "vi": "Em với bé Mèo Đen trốn sau kho lạnh từ nãy! Nghe nói ô quầy chia cơm nửa đêm sẽ rung chuông, đưa đúng món nó gọi là nó không đập cửa!"
+              "py": "Wǒ hé xiǎo hēimāo yīzhí duǒ zài lěngkù hòumiàn! Tīngshuō qǔcān chuāngkǒu bànyè huì xiǎnglíng, àn tā yào de gěi duì jiù bù huì zámén!",
+              "vi": "Em với bé Mèo Đen trốn sau kho lạnh từ nãy! Ô quầy chia cơm nửa đêm sẽ rung chuông, đưa đúng món nó gọi là nó không đập cửa!",
+              "text": "Em với bé {{猫|māo|mèo}} đen trốn sau Kho Lạnh nãy giờ! Ô Quầy Chia Cơm nửa đêm hay rung chuông gọi {{吃|chī|ăn}} / {{喝|hē|uống}} — chọn đúng món là nó bỏ đi!"
+            },
+            {
+              "atSec": 118,
+              "sender": "Lão Vương",
+              "zh": "取餐窗口铃响了！听清楚它要茶、米饭还是菜，千万别端错！",
+              "py": "Qǔcān chuāngkǒu líng xiǎng le! Tīng qīngchu tā yào chá, mǐfàn háishi cài, qiānwàn bié duān cuò!",
+              "vi": "Chuông quầy chia cơm vừa rung! Xem kỹ nó gọi trà, cơm hay thức ăn — đừng đưa nhầm!",
+              "text": "Nửa đêm rồi, Quầy Ma sắp rung chuông! Phân biệt kỹ {{茶|chá|trà}}, {{米饭|mǐfàn|cơm}}, {{菜|cài|món ăn}} và {{苹果|píngguǒ|táo}} để đưa chuẩn nhé!"
             }
           ],
           "knocks": [
@@ -3278,8 +3322,17 @@
               "atSec": 10,
               "sender": "Lục Dao",
               "zh": "小黑猫一直盯着中间三张不锈钢餐桌底下看，它平时不会这样……",
-              "py": "Xiǎo hēimāo yīzhí dīngzhe zhōngjiān sān zhāng bùxiùgāng cānzhuō dǐxia kàn, tā píngshí bùhuì zhèyàng…",
-              "vi": "Mèo Đen cứ nhìn chằm chằm xuống gầm 3 cái bàn inox ở giữa, bình thường nó không vậy đâu…"
+              "py": "Xiǎo hēimāo yīzhí dīngzhe zhōngjiān sān zhāng bùxiùgāng cānzhuō dǐxia kàn, tā píngshí bù huì zhèyàng…",
+              "vi": "Mèo Đen cứ nhìn chằm chằm xuống gầm 3 cái bàn inox ở giữa, bình thường nó không vậy đâu…",
+              "text": "Bé {{猫|māo|mèo}} đen cứ nhìn chằm chằm xuống gầm 3 cái {{桌子|zhuōzi|bàn}} inox ở giữa… Lúc nữa thấy nó chạy tới bàn nào xù lông rít thì rọi Đèn Pin [F] ngay!"
+            },
+            {
+              "atSec": 126,
+              "sender": "Lão Vương",
+              "zh": "桌底下有黑影在爬！快拿手电筒照它两秒，同时别忘看墙上的日历！",
+              "py": "Zhuō dǐxia yǒu hēiyǐng zài pá! Kuài ná shǒudiàntǒng zhào tā liǎng miǎo, tóngshí bié wàng kàn qiáng shàng de rìlì!",
+              "vi": "Dưới gầm bàn có bóng đen đang bò! Rọi đèn pin 2 giây xua nó đi, đừng quên canh tờ lịch!",
+              "text": "Dưới gầm {{桌子|zhuōzi|bàn}} có thứ đang bò ra!! Nhìn dấu đỏ **[ ! ]** rọi Đèn Pin [F] đốt tan nó, đồng thời canh Lịch Tường & Quầy Ma!"
             }
           ],
           "knocks": [
@@ -3382,7 +3435,16 @@
               "sender": "Lão Vương",
               "zh": "307机房的门禁卡我擦干净了！天一亮我就带你们上三楼找王主任和周明！",
               "py": "307 jīfáng de ménjìnkǎ wǒ cā gānjìng le! Tiān yī liàng wǒ jiù dài nǐmen shàng sānlóu zhǎo Wáng zhǔrèn hé Zhōu Míng!",
-              "vi": "Thẻ Từ phòng máy 307 chú lau sạch rồi! Qua đêm nay ta lên tầng 3 gặp Cô Vương và Học trưởng Chu Minh!"
+              "vi": "Thẻ Từ phòng máy 307 chú lau sạch rồi! Qua đêm nay ta lên tầng 3 gặp Cô Vương và Chu Minh!",
+              "text": "Thẻ từ phòng 307 chú lau sạch rồi! Đêm cuối ở Căn-tin 108 — tích đủ {{三|sān|ba}} lá bùa trên Nghiên Mực bàn inox giữa để phong ấn Quầy Ma!"
+            },
+            {
+              "atSec": 116,
+              "sender": "Lục Dao",
+              "zh": "餐桌上的红光越来越亮了！记住“饭”字的笔顺，最后靠它封印食堂！",
+              "py": "Cānzhuō shàng de hóngguāng yuèláiyuè liàng le! Jìzhù “fàn” zì de bǐshùn, zuìhòu kào tā fēngyìn shítáng!",
+              "vi": "Ánh đỏ trên bàn inox sáng rực rồi! Nhớ thứ tự nét chữ 饭 để phong ấn căn-tin nhé!",
+              "text": "Ánh đỏ hắt lên 3 bàn inox sáng rực rồi!! Nhớ kỹ nét viết chữ {{饭|fàn|cơm}} — hết giờ hoặc đủ 3 bùa là vào trận phong ấn Boss ngay!"
             }
           ],
           "knocks": [
@@ -3458,7 +3520,16 @@
               "sender": "Chu Minh",
               "zh": "太好了！307门禁卡刷开了，我和王主任一直守着总控主机。左门右门都有电磁锁，记得省电！",
               "py": "Tài hǎo le! 307 ménjìnkǎ shuākāi le, wǒ hé Wáng zhǔrèn yīzhí shǒuzhe zǒngkòng zhǔjī. Zuǒmén yòumén dōu yǒu diàncísuǒ, jìde shěngdiàn!",
-              "vi": "Tuyệt quá! Thẻ 307 mở được rồi, anh với Cô Vương đang giữ máy chủ chính. Cửa Trái/Phải đều có khóa từ — nhớ canh điện kẻo sập!"
+              "vi": "Tuyệt quá! Thẻ 307 mở được rồi, anh với Cô Vương đang giữ máy chủ. Cửa Trái/Phải có khóa từ — nhớ canh điện!",
+              "text": "Tuyệt quá! Vào được Phòng Máy 307 rồi! Màn hình {{电脑|diànnǎo|máy tính}} có CCTV 3 góc: thấy quái bên trái hay bên phải thì khóa đúng Cửa Điện Từ 5 giây nhé!"
+            },
+            {
+              "atSec": 118,
+              "sender": "Cô Vương",
+              "zh": "走廊两边都有动静！先看CCTV确认方向再锁门，别白白浪费电！",
+              "py": "Zǒuláng liǎngbiān dōu yǒu dòngjìng! Xiān kàn CCTV quèrèn fāngxiàng zài suǒmén, bié báibái làngfèi diàn!",
+              "vi": "Hai bên hành lang đều có động tĩnh! Soi CCTV xác định đúng hướng rồi hẵng khóa cửa!",
+              "text": "ĐÃ QUÁ 00:00! Hai hành lang {{前面|qiánmiàn|phía trước}} và {{后面|hòumiàn|phía sau}} đều có bóng quái! Soi CCTV trước khi bấm khóa để tiết kiệm {{电|diàn|điện}}!"
             }
           ],
           "knocks": [
@@ -3548,8 +3619,17 @@
               "atSec": 9,
               "sender": "Chu Minh",
               "zh": "系统时钟每隔一会儿就被磁场干扰，必须在电脑上同步时间！同时盯紧CCTV外边和后边！",
-              "py": "Xìtǒng shízhōng měigé yīhuìr jiù bèi cíchǎng gānrǎo, bìxū zài diànnǎo shàng tóngbù shíjiān! Tóngshí dīngjǐn CCTV wàibian hé hòubian!",
-              "vi": "Đồng hồ hệ thống hay bị nhiễu từ trường, phải chạy lại máy chủ đồng bộ giờ! Đồng thời canh CCTV ngoài hành lang!"
+              "py": "Xìtǒng shízhōng měigé yīhuìr jiù bèi cíchǎng gānrǎo, bìxū zài diànnǎo shàng tóngbù shíjiān! Tóngshí dīngjǐn CCTV wàibiān hé hòubiān!",
+              "vi": "Đồng hồ hệ thống hay bị nhiễu từ trường, phải chạy lại máy chủ đồng bộ giờ! Đồng thời canh CCTV!",
+              "text": "Từ trường đang làm lệch giờ trên {{电脑|diànnǎo|máy tính}}! Khi báo lệch {{点|diǎn|giờ}} / {{分钟|fēnzhōng|phút}}, lập tức chạy lại Máy Chủ 307 đồng bộ kẻo bung khóa từ!"
+            },
+            {
+              "atSec": 124,
+              "sender": "Cô Vương",
+              "zh": "电池柜在右下角，电量低了记得去紧急充电！注意屏幕上的时间提示！",
+              "py": "Diànchíguì zài yòuxiàjiǎo, diànliàng dī le jìde qù jǐnjí chōngdiàn! Zhùyì píngmù shàng de shíjiān tíshì!",
+              "vi": "Tủ Ắc Quy ở góc phải dưới, Pin yếu nhớ chạy ra nạp khẩn cấp! Chú ý đồng hồ trên màn hình!",
+              "text": "Pin xuống thấp nhớ chạy sang Tủ Ắc Quy góc phải dưới nạp {{电|diàn|điện}} (+28% Pin)! Đừng để mất {{现在|xiànzài|hiện tại}} đồng bộ hệ thống!"
             }
           ],
           "knocks": [
@@ -3629,7 +3709,16 @@
               "sender": "Cô Vương",
               "zh": "外边温度骤降了！大家把左下角取暖器检查好，别冻坏了，也别把电耗光！",
               "py": "Wàibian wēndù zhòujiàng le! Dàjiā bǎ zuǒxiàjiǎo qǔnuǎnqì jiǎnchá hǎo, bié dònghuài le, yě bié bǎ diàn hàoguāng!",
-              "vi": "Ngoài kia nhiệt độ giảm đột ngột! Kiểm tra Máy Sưởi góc dưới trái đi, đừng để cóng mà cũng đừng xả cạn điện!"
+              "vi": "Ngoài kia nhiệt độ giảm đột ngột! Kiểm tra Máy Sưởi góc dưới trái đi, đừng để cóng mà cũng đừng xả cạn điện!",
+              "text": "Ngoài kia trời trở {{冷|lěng|lạnh}} bất thường rồi! Kiểm tra Máy Sưởi góc trái dưới — khi có {{下雨|xiàyǔ|mưa}} lạnh thì bật giữ Thân Nhiệt > 35%, ấm lại nhớ tắt kẻo hao Pin!"
+            },
+            {
+              "atSec": 122,
+              "sender": "Chu Minh",
+              "zh": "窗玻璃结冰了！快开取暖器回温，同时盯紧机柜旁边的警报灯！",
+              "py": "Chuāng bōli jiébīng le! Kuài kāi qǔnuǎnqì huíwēn, tóngshí dīngjǐn jīguì pángbiān de jǐngbào dēng!",
+              "vi": "Kính cửa sổ đóng băng rồi! Mau bật Máy Sưởi hồi Thân Nhiệt và canh đèn báo tủ server!",
+              "text": "Kính đóng băng rồi, {{天气|tiānqì|thời tiết}} rớt âm độ!! Bật Máy Sưởi hồi Thân Nhiệt ngay, còn 3 màn CCTV đang bị nhiễu đỏ — giữ vững!"
             }
           ],
           "knocks": [
@@ -3712,8 +3801,17 @@
               "atSec": 8,
               "sender": "A Kiệt",
               "zh": "刚收到信号！我和苏然已经冲到后门保安亭了，老赵的夜班大巴就在外面！307一解锁就立刻下来会合！",
-              "py": "Gāng shōudào xìnhào! Wǒ hé Sū Rán yǐjīng chōngdào hòumén bǎoāntíng le, Lǎo Zhào de yèbān dàbā jiù zài wàimiàn! 307 yī jiěsuǒ jiù lìkè xiàlái huìhé!",
-              "vi": "Bắt được sóng rồi! Mình với chị Tô Nhiên đã ra tới Bốt Gác Cổng Sau, xe buýt đêm của Lão Triệu đang chờ! 307 mở khóa xong xuống hội quân ngay!"
+              "py": "Gāng shōudào xìnhào! Wǒ hé Sū Rán yǐjīng chōng dào hòumén bǎoāntíng le, Lǎo Zhào de yèbān dàbā jiù zài wàimiàn! 307 yī jiěsuǒ jiù lìkè xiàlái huìhé!",
+              "vi": "Bắt được sóng rồi! Mình với chị Tô Nhiên đã ra tới Bốt Gác Cổng Sau, xe buýt đêm của Lão Triệu đang chờ!",
+              "text": "Bắt được sóng rồi!! Mình với Tô Nhiên đã ra tới Bốt Gác Cổng Sau, có {{出租车|chūzūchē|xe/xe buýt đêm}} của Lão Triệu chờ sẵn! Mở xong khóa 307 xuống hội quân ngay!"
+            },
+            {
+              "atSec": 118,
+              "sender": "Chu Minh",
+              "zh": "机房主控正在被入侵！记住“电”字的写法，凑齐三道符立刻切断血月连接！",
+              "py": "Jīfáng zhǔkòng zhèngzài bèi rùqīn! Jìzhù “diàn” zì de xiěfǎ, còuqí sāndào fú lìkè qiēduàn xuèyuè liánjiē!",
+              "vi": "Máy chủ trung tâm đang bị xâm nhập! Nhớ cách viết chữ 电, gom đủ 3 bùa cắt kết nối Trăng Máu ngay!",
+              "text": "Hệ thống đang báo động đỏ!! Nhớ nét chữ {{电|diàn|điện}} — tích đủ 3 lá bùa tại bàn điều khiển 307 để ngắt kết nối và chạy xuống Cổng Sau!"
             }
           ],
           "knocks": [
@@ -3793,7 +3891,24 @@
               "sender": "Lão Triệu",
               "zh": "大家都平安到后门了！大巴发动前先接听亭子里的红电话，别听信假声音开栏杆！",
               "py": "Dàjiā dōu píngān dào hòumén le! Dàbā fādòng qián xiān jiētīng tíngzi lǐ de hóng diànhuà, bié tīngxìn jiǎ shēngyīn kāi lángān!",
-              "vi": "Mọi người xuống tới Cổng Sau an toàn rồi! Trước khi nổ máy xe buýt, canh kỹ điện thoại đỏ trong bốt gác — đừng nghe giọng giả mở barie!"
+              "vi": "Mọi người xuống tới Cổng Sau an toàn rồi! Trước khi nổ máy xe buýt, canh kỹ điện thoại đỏ trong bốt gác!",
+              "text": "Tất cả xuống tới Bến Xe Cổng Sau an toàn rồi! Chú đang kiểm tra {{车|chē|xe}}, còn cháu canh {{打电话|dǎ diànhuà|điện thoại}} đỏ trong Bốt Gác nhé!"
+            },
+            {
+              "atSec": 48,
+              "sender": "Tô Nhiên",
+              "zh": "保安亭窗边有大灯和喇叭开关，等下有黑影靠近就开高灯扫清院子！",
+              "py": "Bǎoāntíng chuāngbiān yǒu dàdēng hé lǎba kāiguān, děngxià yǒu hēiyǐng kàojìn jiù kāi gāodēng sǎoqīng yuànzi!",
+              "vi": "Ở ô kính Bốt Gác có công tắc Đèn Pha và Còi Hú — lát nữa có Bóng Đen thì bật Đèn Pha quét sạch sân!",
+              "text": "Ô kính Bốt Gác có Bảng Đèn Pha & Còi Hú — nhớ đọc tờ Quy Tắc [R] dán trên trụ gạch cổng sau trước khi trời tối hẳn nhé!"
+            },
+            {
+              "atSec": 120,
+              "sender": "A Kiệt",
+              "zh": "红电话响了！听清楚是谁打来的，如果是假声音诱骗开门，马上挂断！",
+              "py": "Hóng diànhuà xiǎng le! Tīng qīngchu shì shéi dǎ lái de, rúguǒ shì jiǎ shēngyīn yòupiàn kāimén, mǎshàng guàduàn!",
+              "vi": "Điện thoại đỏ sắp reo! Nghe kỹ ai gọi, nếu là giọng giả dụ mở cổng thì dập máy ngay!",
+              "text": "00:00 RỒI!! Trên bầu trời cổng sau trăng đổi màu đỏ rực!! Ai gọi {{电话|diànhuà|điện thoại}} đỏ nhớ kiểm tra thật kỹ — giọng giả thì dập máy ngay!"
             }
           ],
           "knocks": [
@@ -3871,8 +3986,17 @@
               "atSec": 9,
               "sender": "A Kiệt",
               "zh": "大巴油箱见底了！趁间隙从左边油桶提油给大巴加满，铁门我先顶着！",
-              "py": "Dàbā yóuxiāng jiàndǐ le! Chèn jiànxì cóng zuǒbian yóutǒng tíyóu gěi dàbā jiāmǎn, tiěmén wǒ xiān dǐngzhe!",
-              "vi": "Bình xăng xe buýt cạn rồi! Tranh thủ lúc vắng xách từ thùng xăng bên trái đổ đầy xe, cổng rào để mình gác!"
+              "py": "Dàbā yóuxiāng jiàndǐ le! Chèn jiànxì cóng zuǒbiān yóutǒng tí yóu gěi dàbā jiāmǎn, tiěmén wǒ xiān dǐngzhe!",
+              "vi": "Bình xăng xe buýt cạn rồi! Tranh thủ lúc vắng xách từ thùng xăng bên trái đổ đầy xe, cổng rào để mình gác!",
+              "text": "Bình nhiên liệu xe buýt cạn đáy rồi! Tranh thủ lúc yên chạy sang góc trái xách Can Dầu đổ vào đầu xe (mỗi chuyến +25%), {{来|lái|đến}} nhanh lên!"
+            },
+            {
+              "atSec": 118,
+              "sender": "Lão Triệu",
+              "zh": "院子里起红雾了！提油跑过去时注意脚下，必要时让阿杰按喇叭稳住大门！",
+              "py": "Yuànzi lǐ qǐ hóngwù le! Tí yóu pǎo guòqù shí zhùyì jiǎoxià, bìyào shí ràng Ā Jié àn lǎba wěnzhù dàmén!",
+              "vi": "Sân nổi sương đỏ rồi! Lúc xách dầu chạy sang nhớ canh cổng, cần thì bấm Còi Hú giảm áp lực!",
+              "text": "Sương đỏ tràn vào sân bê tông rồi!! Xách dầu chạy sang {{去|qù|đi}} đầu xe cẩn thận — thấy Cổng Rào yếu thì bấm Còi Hú (+12% HP Cổng)!"
             }
           ],
           "knocks": [
@@ -3944,7 +4068,16 @@
               "sender": "Tô Nhiên",
               "zh": "引擎终于热起来了！今晚熬过去，明晚就是最终突围！",
               "py": "Yǐnqíng zhōngyú rè qǐlái le! Jīnwǎn áoguòqù, míngwǎn jiùshì zuìzhōng tūwéi!",
-              "vi": "Động cơ nóng máy rồi! Vượt qua đêm nay, đêm mai là trận phá vòng vây cuối cùng!"
+              "vi": "Động cơ nóng máy rồi! Vượt qua đêm nay, đêm mai là trận phá vòng vây cuối cùng!",
+              "text": "Động cơ xe buýt {{高兴|gāoxìng|vui mừng}} nổ giòn rồi! Chỉ cần trụ qua đêm nay, {{明天|míngtiān|ngày mai}} sẽ là đêm phá vòng vây thoát khỏi ký túc xá!"
+            },
+            {
+              "atSec": 122,
+              "sender": "A Kiệt",
+              "zh": "后门外全都是影子！电话、油箱、高灯全都盯紧，千万别在黎明前倒下！",
+              "py": "Hòumén wài quándōu shì yǐngzi! Diànhuà, yóuxiāng, gāodēng quándōu dīngjǐn, qiānwàn bié zài límíng qián dǎoxià!",
+              "vi": "Ngoài cổng sau dày đặc bóng đen! Canh kỹ điện thoại, bình xăng và đèn pha, đừng gục trước bình minh!",
+              "text": "Ngoài Cổng Rào Sắt dày đặc bóng quái rồi!! {{谢谢|xièxie|cảm ơn}} mọi người đã kiên cường tới tận đây — giữ vững Điện Thoại Đỏ, Đèn Pha & Xăng tới 05:00!"
             }
           ],
           "knocks": [
@@ -4054,15 +4187,17 @@
               "atSec": 7,
               "sender": "Lão Triệu",
               "zh": "全员上车准备！只要破开原主的最后封印，我就一脚油门冲出后门！",
-              "py": "Quányuán shàngchē zhǔnbèi! Zhǐyào pòkāi yuánzhǔ de zuìhòu fēngyìn, wǒ jiù yījiǎo yóumén chōngchū hòumén!",
-              "vi": "Tất cả sẵn sàng lên xe! Chỉ cần phá ấn cuối của Nguyên Chủ là chú đạp ga tông xuyên Cổng Sau!"
+              "py": "Quányuán shàngchē zhǔnbèi! Zhǐyào pòkāi yuánzhǔ de zuìhòu fēngyìn, wǒ jiù yī jiǎo yóumén chōngchū hòumén!",
+              "vi": "Tất cả sẵn sàng lên xe! Chỉ cần phá ấn cuối của Nguyên Chủ là chú đạp ga tông xuyên Cổng Sau!",
+              "text": "ĐÊM CUỐI HSK 1!! Toàn đội sẵn sàng lên xe! Tích đủ **4/4 lá bùa** tại **Ấn Phong Ấn bệ cửa sổ Bốt Gác** rồi phá ấn {{门|mén|cửa}} để chú đạp ga thoát khỏi đây!"
             },
             {
               "atSec": 118,
               "sender": "A Kiệt",
               "zh": "血月原主堵在大巴车头了！把高灯打开，稳住最后一战！",
-              "py": "Xuèyuè yuánzhǔ dǔ zài dàbā chētóu le! Bǎ gāodēng dǎkāi, wěnzhù zuìhòu yī zhàn!",
-              "vi": "Huyết Nguyệt Nguyên Chủ chặn ngay đầu xe buýt rồi! Bật Đèn Pha lên, trụ trận cuối này!"
+              "py": "Xuèyuè Yuánzhǔ dǔ zài dàbā chētóu le! Bǎ gāodēng dǎkāi, wěnzhù zuìhòu yī zhàn!",
+              "vi": "Huyết Nguyệt Nguyên Chủ chặn ngay đầu xe buýt rồi! Bật Đèn Pha lên, trụ trận cuối này!",
+              "text": "HUYẾT NGUYỆT NGUYÊN CHỦ ÁP SÁT CỔNG SAU RỒI!! Bật Đèn Pha xé toạc sương đỏ, giữ vững tinh thần cho **4 ấn phong ấn tự do** cuối cùng — {{再见|zàijiàn|tạm biệt}} cơn ác mộng 404!"
             }
           ],
           "knocks": [
