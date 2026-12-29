@@ -1236,10 +1236,12 @@
     // Low-Sanity (<35%) subtle hallucination flash & timer
     hallucinationFlash: 0,
     hallucinationCd: 9,
-    // 5.5s Choreographed "Trăng Máu Nhập" (00:00 Blood Moon Arrival)
+    // Choreographed "Trăng Máu Nhập" (00:00 Blood Moon Arrival — 3.2s curve)
     preEclipseHush: false,
     bloodTriggered: false,
     eclipseTimer: 0,
+    bloodMoonAnimT: 0,
+    eyelidOpen: 0,
     bloodMoonSeq: {
       active: false, t: 0,
       hitDone: false, npcStartled: false,
@@ -1251,7 +1253,11 @@
     chromaAmp: 0,
     eclipseEyeFired: false,
     eyeBlink: 0,
-    nextBlinkIn: 7.0,
+    eyeBlinkTimer: 0,
+    nextBlinkIn: 6.2,
+    eyeTrail: [],
+    eyeGazeX: 0,
+    eyeGazeY: 0,
     fanAngle: 0,
     // 4 Core Survival Stats
     doorHp: 100,
@@ -1564,6 +1570,14 @@
     state.preEclipseHush = true;
     state.bloodTriggered = true;
     state.eclipseTimer = 0;
+    state.bloodMoonAnimT = 0;
+    state.eyelidOpen = 0;
+    state.eyeBlink = 0;
+    state.eyeBlinkTimer = 0;
+    state.nextBlinkIn = 5.5 + Math.random() * 2.5;
+    state.eyeTrail = [];
+    state.eyeGazeX = 0;
+    state.eyeGazeY = 0;
     state.eclipseEyeFired = false;
     state.bloodMoonSeq = {
       active: true, t: 0,
@@ -2145,6 +2159,10 @@
     state.bloodTriggered = true;
     state.bloodMoonSeq.active = false;
     state.eclipseTimer = 5.5;
+    state.bloodMoonAnimT = 1;
+    state.eyelidOpen = 0.96;
+    state.eyeBlinkTimer = 0;
+    state.eyeTrail = [];
     state.eclipseEyeFired = true;
     state.shockwaves = [];
     state.curtainClosed = false;
@@ -2287,6 +2305,8 @@
     state.preEclipseHush = false;
     state.bloodTriggered = false;
     state.eclipseTimer = 0;
+    state.bloodMoonAnimT = 0;
+    state.eyelidOpen = 0;
     state.bloodMoonSeq = {
       active: false, t: 0,
       hitDone: false, npcStartled: false,
@@ -2298,7 +2318,11 @@
     state.chromaAmp = 0;
     state.eclipseEyeFired = false;
     state.eyeBlink = 0;
-    state.nextBlinkIn = 7.0;
+    state.eyeBlinkTimer = 0;
+    state.nextBlinkIn = 5.5 + Math.random() * 2.5;
+    state.eyeTrail = [];
+    state.eyeGazeX = 0;
+    state.eyeGazeY = 0;
     state.doorHp = Math.max(70, Math.min(100, idx === 0 ? 100 : state.doorHp + 25));
     state.battery = Math.max(80, Math.min(100, idx === 0 ? 100 : state.battery + 30));
     state.hunger = 100;
@@ -4209,50 +4233,55 @@
     const seq = state.bloodMoonSeq;
     if (!seq.active) return;
     seq.t += dt;
-    state.eclipseTimer = seq.t;
+    const animT = clamp(seq.t / 3.2, 0, 1);
+    state.bloodMoonAnimT = animT;
+    state.eclipseTimer = animT * 5.5;
 
-    // Phase 1 (0.00 -> 1.60s): Push-in toward window + shadow disc + corona flare
-    if (seq.t < 4.70) {
+    // Continuous eyelid opening curve across all 5 episodes (0.42 -> 0.78 of 3.2s)
+    state.eyelidOpen = animT < 0.42 ? 0 : easeOutExpo(clamp((animT - 0.42) / 0.36, 0, 1));
+
+    // Camera push-in toward moon/window, then ease back smoothly at the end
+    if (animT < 0.84) {
       cam.targetZoom = 1.11;
       cam.targetX = 0;
       cam.targetY = 24;
     } else {
-      // Phase 5 (4.70 -> 5.50s): Ease camera back to room wide shot + 1.8s BGM crossfade
       cam.targetZoom = 1.0;
       cam.targetX = 0;
       cam.targetY = 0;
       if (!seq.bgmSwitched) {
         seq.bgmSwitched = true;
-        Sfx.setAmbient('blood', 1.8);
+        Sfx.setAmbient('blood', 1.6);
       }
     }
 
-    // Phase 2 (1.60 -> 2.90s): 250ms -24dB silence vacuum + eyelid lens split
-    if (seq.t >= 1.60 && !seq.silenceDipped) {
+    // 250ms -24dB silence vacuum right before compress/bounce burst (animT >= 0.34)
+    if (animT >= 0.34 && !seq.silenceDipped) {
       seq.silenceDipped = true;
       Sfx.dipBgm(-24, 0.25);
     }
 
-    // Phase 3 (2.90 -> 3.80s): Impact hit-stop + trauma + 2 concentric crimson shockwaves + chroma split + banner
-    if (seq.t >= 2.90 && !seq.hitDone) {
+    // Impact burst + hit-stop + 2 concentric crimson shockwaves + chroma split + banner (animT >= 0.48)
+    if (animT >= 0.48 && !seq.hitDone) {
       seq.hitDone = true;
       state.eclipseEyeFired = true;
-      triggerHitStop(0.055);
+      triggerHitStop(0.05);
       addTrauma(0.85);
       Sfx.bloodMoonImpact();
       state.shockwaves.push({ r: 24, maxR: 1450, alpha: 0.92, width: 6, col: '239,68,68', spd: 1820 });
       state.shockwaves.push({ r: 10, maxR: 1200, alpha: 0.68, width: 3.5, col: '248,113,113', spd: 1460 });
-      state.chromaTimer = 0.45;
+      state.chromaTimer = 0.42;
       state.chromaAmp = 5.0;
-      state.screenFlash = 0.42;
+      state.screenFlash = 0.40;
       state.flashColor = '220,38,38';
+      const wRect = curEpisodeConfig().hasWindow ? WIN : { cx: 320, cy: 48, w: 140, h: 72 };
       for (let i = 0; i < 30; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 28 + Math.random() * 95;
         spawnParticle(
           'ash',
-          WIN.cx + (Math.random() - 0.5) * WIN.w * 0.75,
-          WIN.cy + (Math.random() - 0.5) * WIN.h * 0.6,
+          wRect.cx + (Math.random() - 0.5) * wRect.w * 0.75,
+          wRect.cy + (Math.random() - 0.5) * wRect.h * 0.6,
           Math.cos(ang) * spd,
           Math.sin(ang) * spd + 18,
           1.2 + Math.random() * 1.4,
@@ -4268,8 +4297,8 @@
       }
     }
 
-    // Phase 4 (3.25s): NPCs startle squash/rebound + exclamation mark + face window
-    if (seq.t >= 3.25 && !seq.npcStartled) {
+    // NPCs startle squash/rebound + exclamation mark + face moon (animT >= 0.62)
+    if (animT >= 0.62 && !seq.npcStartled) {
       seq.npcStartled = true;
       state.npcs.forEach((npc) => {
         npc.startleTimer = 0.42;
@@ -4280,15 +4309,23 @@
       });
     }
 
-    // Fade HTML banner out cleanly after 420ms sweep + 950ms hold (~4.27s)
-    if (seq.t >= 4.27 && !seq.bannerHidden) {
+    // Fade HTML banner smoothly near sequence end (animT >= 0.88)
+    if (animT >= 0.88 && !seq.bannerHidden) {
       seq.bannerHidden = true;
       const bn = document.getElementById('rpg-bm-banner');
       if (bn) bn.classList.add('is-fade');
     }
 
-    if (seq.t >= 5.50) {
+    // Complete at 3.20s — MANDATORY: release Mutex to FREE (seq.active = false)
+    if (seq.t >= 3.20) {
       seq.active = false;
+      state.bloodMoonAnimT = 1;
+      state.eclipseTimer = 5.5;
+      state.eyelidOpen = 0.96;
+      if (!seq.bgmSwitched) {
+        seq.bgmSwitched = true;
+        Sfx.setAmbient('blood', 1.6);
+      }
       hideBloodMoonBanner();
       cam.targetZoom = 1.0;
       cam.targetX = 0;
@@ -4868,11 +4905,19 @@
 
     if (state.phase === 'title') {
       if (state.bloodTriggered) {
+        state.bloodMoonAnimT = 1;
         state.nextBlinkIn -= dt;
-        if (state.nextBlinkIn <= 0) {
-          state.eyeBlink += dt * 4.5;
-          if (state.eyeBlink >= Math.PI) { state.eyeBlink = 0; state.nextBlinkIn = 6 + Math.random() * 3.2; }
+        if (state.nextBlinkIn <= 0 && state.eyeBlinkTimer <= 0) {
+          state.eyeBlinkTimer = 0.18;
+          state.nextBlinkIn = 5.0 + Math.random() * 3.0;
         }
+        if (state.eyeBlinkTimer > 0) {
+          state.eyeBlinkTimer = Math.max(0, state.eyeBlinkTimer - dt);
+          state.eyeBlink = (1 - state.eyeBlinkTimer / 0.18) * Math.PI;
+        } else {
+          state.eyeBlink = 0;
+        }
+        state.eyelidOpen = 0.96 + Math.sin(performance.now() * 0.002) * 0.04;
       }
       return;
     }
@@ -4995,19 +5040,32 @@
       if (state.unlockSpotlight.timer <= 0) state.unlockSpotlight = null;
     }
 
-    // ---- 5.5s Choreographed "Trăng Máu Nhập" Progression ----
+    // ---- 3.2s Choreographed "Trăng Máu Nhập" Progression ----
     if (state.bloodMoonSeq.active) {
       updateBloodMoonSequence(dt);
     }
 
     if (state.bloodTriggered) {
-      if (!state.bloodMoonSeq.active && state.eclipseTimer < 5.5) {
-        state.eclipseTimer = Math.min(5.5, state.eclipseTimer + dt);
+      if (!state.bloodMoonSeq.active) {
+        state.bloodMoonAnimT = 1;
+        if (state.eclipseTimer < 5.5) state.eclipseTimer = Math.min(5.5, state.eclipseTimer + dt);
+        state.eyelidOpen = 0.96 + Math.sin(performance.now() * 0.0021) * 0.04;
       }
-      state.nextBlinkIn -= dt;
-      if (state.nextBlinkIn <= 0) {
-        state.eyeBlink += dt * 4.5;
-        if (state.eyeBlink >= Math.PI) { state.eyeBlink = 0; state.nextBlinkIn = 6 + Math.random() * 3.2; }
+      if (!state.bloodMoonSeq.active && state.eyeSweep.phase === 'idle') {
+        state.nextBlinkIn -= dt;
+        if (state.nextBlinkIn <= 0 && state.eyeBlinkTimer <= 0) {
+          state.eyeBlinkTimer = 0.18;
+          state.nextBlinkIn = 5.0 + Math.random() * 3.0;
+        }
+        if (state.eyeBlinkTimer > 0) {
+          state.eyeBlinkTimer = Math.max(0, state.eyeBlinkTimer - dt);
+          state.eyeBlink = (1 - state.eyeBlinkTimer / 0.18) * Math.PI;
+        } else {
+          state.eyeBlink = 0;
+        }
+      } else {
+        state.eyeBlinkTimer = 0;
+        state.eyeBlink = 0;
       }
       if (state.eclipseTimer > 3.1 && Math.random() < dt * 2.4) {
         const bars = [266, 280, 294, 309, 323, 338, 353, 368];
@@ -5819,290 +5877,639 @@
     ctx.restore();
   }
 
-  function renderWindowDynamic(t, bloodGrade, lookX, lookY) {
-    const epId = curEpisodeId();
-    const epCfg = curEpisodeConfig();
-    const seq = state.bloodMoonSeq;
-    const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
-    const seqT = state.bloodTriggered ? (seq.active ? seq.t : state.eclipseTimer) : 0;
-    const nightNum = state.nightIdx + 1;
+  function drawSingleEye(g, ex, ey, rx, ry, opts) {
+    const lidOpen = clamp(opts.lidOpen, 0.02, 1.0);
+    const slant = opts.slant || 0;
+    const gx = opts.gazeX || 0;
+    const gy = opts.gazeY || 0;
+    const trail = opts.trail || [];
+    const irisR = Math.min(rx, ry) * (opts.irisScale || 0.72);
+    const t = opts.t || 0;
+    const epId = opts.epId || 1;
+    const openH = ry * lidOpen;
 
-    // ========================================================
-    // EPISODE 5 (OUTDOOR BACK GATE & NIGHT BUS): GIANT 1:1 ROUND BLOOD MOON BEHIND ARCH + DRIFTING NIGHT CLOUDS
-    // ========================================================
-    if (!epCfg.hasWindow) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, CW, 118);
-      ctx.clip();
-      const mx = 320, my = 46, mr = 32; // 1:1 round disc (~82% full disc visible cleanly inside sky above gate arch!)
-      const isNight21 = nightNum >= 21;
-      if (!state.bloodTriggered || seqT < 1.60) {
-        const mR = Math.round(lerp(246, 232, preT));
-        const mG = Math.round(lerp(222, 128, preT));
-        const mB = Math.round(lerp(158, 60, preT));
-        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 138);
-        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.42)`);
-        mg.addColorStop(0.55, `rgba(${mR},${Math.round(mG * 0.72)},${Math.round(mB * 0.6)},0.14)`);
-        mg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, 138, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(${mR},${mG},${mB},0.88)`;
-        ctx.beginPath(); ctx.arc(mx, my, mr * 0.92, 0, Math.PI * 2); ctx.fill();
-        if (state.bloodTriggered) {
-          const ep = easeInOutQuint(clamp(seqT / 1.48, 0, 1));
-          const shX = mx + (1 - ep) * (mr * 2.15);
-          ctx.fillStyle = '#120408';
-          ctx.beginPath(); ctx.arc(shX, my, mr + 1, 0, Math.PI * 2); ctx.fill();
+    g.save();
+    g.globalCompositeOperation = 'source-over';
+    g.translate(ex, ey);
+    if (slant) g.rotate(slant);
+
+    // 1. Almond eyelid clip path
+    g.beginPath();
+    g.moveTo(-rx, 0);
+    g.quadraticCurveTo(0, -openH * 1.48, rx, 0);
+    g.quadraticCurveTo(0, openH * 1.48, -rx, 0);
+    g.closePath();
+
+    g.save();
+    g.clip();
+
+    // 2. High-contrast Sclera (bright center, shaded outer rim + fine crimson veins)
+    const scG = g.createRadialGradient(gx * 0.25, gy * 0.25, irisR * 0.45, 0, 0, rx * 1.04);
+    scG.addColorStop(0, opts.scleraCenter || '#f2d8d0');
+    scG.addColorStop(0.68, opts.scleraMid || '#e6bfb5');
+    scG.addColorStop(1, opts.scleraEdge || '#7f242c');
+    g.fillStyle = scG;
+    g.fillRect(-rx - 2, -ry - 2, rx * 2 + 4, ry * 2 + 4);
+
+    // Fine branching crimson capillaries creeping inward from corners
+    g.strokeStyle = opts.veinColor || 'rgba(185, 28, 28, 0.62)';
+    g.lineWidth = Math.max(0.75, rx * 0.032);
+    const veinDirs = [-0.26, -0.08, 0.12, 0.28];
+    for (let side = -1; side <= 1; side += 2) {
+      for (let vi = 0; vi < veinDirs.length; vi++) {
+        const va = veinDirs[vi];
+        const sx = side * rx * 0.96;
+        const sy = va * ry * 0.9;
+        const mx = side * rx * 0.58;
+        const my = (va + (vi % 2 === 0 ? 0.09 : -0.09)) * ry * 0.72;
+        const tx = side * rx * 0.34;
+        const ty = va * ry * 0.45;
+        g.beginPath();
+        g.moveTo(sx, sy);
+        g.quadraticCurveTo(mx, my, tx, ty);
+        g.stroke();
+      }
+    }
+
+    // 3. Motion-blur trail (4-5 translucent historical copies of iris + pupil)
+    const drawPupilCore = (px, py, alphaMul, isGhost) => {
+      g.save();
+      if (alphaMul < 0.99) g.globalAlpha = alphaMul;
+
+      // 4. Episode-specific vibrant Iris
+      const ig = g.createRadialGradient(px - irisR * 0.18, py - irisR * 0.18, irisR * 0.12, px, py, irisR);
+      ig.addColorStop(0, opts.irisInner || '#ff4d4d');
+      ig.addColorStop(0.62, opts.irisMid || '#dc2626');
+      ig.addColorStop(1, opts.irisOuter || '#450a0a');
+      g.fillStyle = ig;
+      g.beginPath();
+      g.arc(px, py, irisR, 0, Math.PI * 2);
+      g.fill();
+
+      if (!isGhost) {
+        // Thick limbal ring
+        g.strokeStyle = opts.limbalColor || '#1f0408';
+        g.lineWidth = Math.max(1.1, irisR * 0.14);
+        g.beginPath();
+        g.arc(px, py, irisR * 0.96, 0, Math.PI * 2);
+        g.stroke();
+
+        // Radial iris striations
+        const spokes = epId === 2 ? 10 : (epId === 3 ? 14 : 12);
+        g.strokeStyle = opts.striationColor || 'rgba(255, 210, 180, 0.38)';
+        g.lineWidth = Math.max(0.65, irisR * 0.055);
+        for (let si = 0; si < spokes; si++) {
+          const sa = (si * Math.PI * 2) / spokes + (epId === 5 ? t * 0.65 : 0);
+          const r0 = irisR * 0.34;
+          const r1 = irisR * 0.90;
+          g.beginPath();
+          g.moveTo(px + Math.cos(sa) * r0, py + Math.sin(sa) * r0);
+          if (epId === 2) {
+            // Cracked jagged fracture rays for Ep2
+            const midA = sa + (si % 2 === 0 ? 0.14 : -0.14);
+            g.lineTo(px + Math.cos(midA) * (irisR * 0.62), py + Math.sin(midA) * (irisR * 0.62));
+          } else if (epId === 5) {
+            // Swirling eldritch arcs for Ep5
+            g.quadraticCurveTo(
+              px + Math.cos(sa + 0.38) * (irisR * 0.62),
+              py + Math.sin(sa + 0.38) * (irisR * 0.62),
+              px + Math.cos(sa + 0.22) * r1,
+              py + Math.sin(sa + 0.22) * r1
+            );
+            g.stroke();
+            continue;
+          }
+          g.lineTo(px + Math.cos(sa) * r1, py + Math.sin(sa) * r1);
+          g.stroke();
+        }
+
+        // Ep4 Cyber Lens: 2 counter-rotating geometric reticle rings
+        if (epId === 4) {
+          g.save();
+          g.translate(px, py);
+          g.strokeStyle = 'rgba(255, 196, 206, 0.82)';
+          g.lineWidth = 0.95;
+          g.rotate(t * 1.05);
+          for (let q = 0; q < 4; q++) {
+            const a0 = (q * Math.PI) / 2 + 0.18;
+            g.beginPath();
+            g.arc(0, 0, irisR * 0.82, a0, a0 + Math.PI * 0.28);
+            g.stroke();
+          }
+          g.rotate(-t * 2.45);
+          g.strokeStyle = 'rgba(56, 242, 255, 0.72)';
+          g.lineWidth = 0.85;
+          for (let q = 0; q < 6; q++) {
+            const a0 = (q * Math.PI) / 3;
+            g.beginPath();
+            g.moveTo(Math.cos(a0) * irisR * 0.48, Math.sin(a0) * irisR * 0.48);
+            g.lineTo(Math.cos(a0) * irisR * 0.68, Math.sin(a0) * irisR * 0.68);
+            g.stroke();
+          }
+          g.restore();
+        }
+      }
+
+      // 5. Jet-Black Pupil (#080204)
+      g.fillStyle = '#080204';
+      const pStyle = opts.pupilStyle || 'round';
+      if (pStyle === 'slit') {
+        const slitW = Math.max(1.2, irisR * (opts.slitWidth || 0.18));
+        const slitH = irisR * 0.90;
+        g.beginPath();
+        g.moveTo(px, py - slitH);
+        g.quadraticCurveTo(px + slitW * 1.45, py, px, py + slitH);
+        g.quadraticCurveTo(px - slitW * 1.45, py, px, py - slitH);
+        g.closePath();
+        g.fill();
+      } else if (pStyle === 'hex') {
+        const hr = irisR * (opts.pupilScale || 0.44);
+        g.beginPath();
+        for (let hi = 0; hi < 6; hi++) {
+          const ha = (hi * Math.PI) / 3 + t * 0.25;
+          const hx = px + Math.cos(ha) * hr;
+          const hy = py + Math.sin(ha) * hr;
+          if (hi === 0) g.moveTo(hx, hy); else g.lineTo(hx, hy);
+        }
+        g.closePath();
+        g.fill();
+        if (!isGhost) {
+          // Glowing red surveillance crosshair inside hex pupil
+          g.strokeStyle = '#ff2244';
+          g.lineWidth = 0.85;
+          g.beginPath();
+          g.moveTo(px - hr * 0.72, py); g.lineTo(px + hr * 0.72, py);
+          g.moveTo(px, py - hr * 0.72); g.lineTo(px, py + hr * 0.72);
+          g.stroke();
         }
       } else {
-        const pulse = 1 + Math.sin(t * (state.eyeSweep.phase !== 'idle' ? 8.5 : (isNight21 ? 3.8 : 2.6))) * 0.045;
-        // Wide crimson eclipse sky halo
-        const aura = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, (isNight21 ? 195 : 162) * pulse);
-        aura.addColorStop(0, isNight21 ? 'rgba(239,68,68,0.58)' : 'rgba(220,38,38,0.48)');
-        aura.addColorStop(0.42, 'rgba(153,27,27,0.24)');
-        aura.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.arc(mx, my, (isNight21 ? 195 : 162) * pulse, 0, Math.PI * 2); ctx.fill();
+        const pr = irisR * (opts.pupilScale || 0.44);
+        g.beginPath();
+        g.arc(px, py, pr, 0, Math.PI * 2);
+        g.fill();
+      }
 
-        // Full 1:1 Crimson Blood Moon Disc with layered rim & lunar maria
-        const discR = mr * pulse;
-        const discG = ctx.createRadialGradient(mx - 6, my - 6, 4, mx, my, discR);
-        discG.addColorStop(0, '#f87171');
-        discG.addColorStop(0.55, '#b91c1c');
-        discG.addColorStop(0.88, '#7f1d1d');
-        discG.addColorStop(1, '#450a0a');
-        ctx.fillStyle = discG;
-        ctx.beginPath(); ctx.arc(mx, my, discR, 0, Math.PI * 2); ctx.fill();
+      // 6. Specular Highlight (#fff2ee) upper-left of pupil
+      if (!isGhost) {
+        const hlX = px - irisR * 0.30;
+        const hlY = py - irisR * 0.30;
+        const hlR = Math.max(1.3, irisR * 0.20);
+        g.fillStyle = '#fff2ee';
+        g.beginPath();
+        g.arc(hlX, hlY, hlR, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255, 242, 238, 0.72)';
+        g.beginPath();
+        g.arc(px + irisR * 0.24, py + irisR * 0.22, Math.max(0.75, hlR * 0.42), 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+    };
 
-        // Subtle dark crimson lunar craters + eclipse rim ring
-        ctx.fillStyle = 'rgba(48, 6, 12, 0.34)';
-        ctx.beginPath(); ctx.arc(mx - 10, my - 4, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(mx + 9, my + 7, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(mx + 4, my - 12, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(252, 165, 165, 0.45)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(mx, my, discR - 0.6, 0, Math.PI * 2); ctx.stroke();
+    // Draw 4-5 motion-blur ghost trails behind current pupil
+    for (let ti = 0; ti < trail.length; ti++) {
+      const tp = trail[ti];
+      const frac = (ti + 1) / (trail.length + 1);
+      drawPupilCore(tp.x * opts.trailScaleX, tp.y * opts.trailScaleY, 0.08 + frac * 0.20, true);
+    }
+    drawPupilCore(gx, gy, 1.0, false);
 
-        // Subtle dark pupil silhouette tracking player on Night 21 / Eye Sweep
-        if (isNight21 || state.eyeSweep.phase !== 'idle') {
-          const ang = Math.atan2(lookY - my, lookX - mx);
-          ctx.fillStyle = 'rgba(14, 3, 8, 0.72)';
-          ctx.beginPath();
-          ctx.ellipse(mx + Math.cos(ang) * 4, my + Math.sin(ang) * 2.5, 4.5, 11, 0, 0, Math.PI * 2);
-          ctx.fill();
+    // Subtle upper eyelid cast shadow for 3D depth
+    const topSh = g.createLinearGradient(0, -openH, 0, -openH * 0.25);
+    topSh.addColorStop(0, 'rgba(8, 2, 4, 0.62)');
+    topSh.addColorStop(1, 'rgba(8, 2, 4, 0)');
+    g.fillStyle = topSh;
+    g.fillRect(-rx, -openH * 1.1, rx * 2, openH * 0.9);
+
+    g.restore(); // end eyelid clip
+
+    // Thick black upper & lower eyelid rims (almond frame)
+    g.strokeStyle = '#070204';
+    g.lineWidth = Math.max(2.0, rx * 0.11);
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(-rx, 0);
+    g.quadraticCurveTo(0, -openH * 1.48, rx, 0);
+    g.quadraticCurveTo(0, openH * 1.48, -rx, 0);
+    g.closePath();
+    g.stroke();
+
+    // Thin crimson rim glow on lid crease
+    g.strokeStyle = opts.lidRimColor || 'rgba(239, 68, 68, 0.65)';
+    g.lineWidth = 0.95;
+    g.beginPath();
+    g.moveTo(-rx * 0.92, 0);
+    g.quadraticCurveTo(0, -openH * 1.56, rx * 0.92, 0);
+    g.stroke();
+
+    g.restore();
+  }
+
+  function drawBloodMoonAndEye(g, epId, cx, cy, r, st) {
+    const t = st.t;
+    const animT = st.bloodMoonAnimT;
+    const isSeq = st.seqActive;
+    const sweepActive = st.sweepPhase !== 'idle';
+    const rushActive = st.rushActive;
+    const nightNum = st.nightNum;
+    const preT = st.preT;
+
+    g.save();
+    g.globalCompositeOperation = 'source-over';
+
+    // ========================================================
+    // PHASE A (animT < 0.38): ECLIPSE SHADOW SLIDING OVER GOLDEN MOON + CORONA FLARE
+    // ========================================================
+    if (isSeq && animT < 0.38) {
+      const mR = Math.round(lerp(248, 232, preT));
+      const mG = Math.round(lerp(222, 128, preT));
+      const mB = Math.round(lerp(154, 56, preT));
+      const mg = g.createRadialGradient(cx, cy, 4, cx, cy, r * 1.8);
+      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.52)`);
+      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = mg;
+      g.beginPath(); g.arc(cx, cy, r * 1.8, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = `rgb(${mR},${mG},${mB})`;
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+
+      const ep = easeInOutQuint(clamp(animT / 0.36, 0, 1));
+      const shX = cx + (1 - ep) * (r * 2.15);
+      g.fillStyle = '#120408';
+      g.beginPath(); g.arc(shX, cy, r + 1.2, 0, Math.PI * 2); g.fill();
+
+      if (animT >= 0.26) {
+        const flareP = smoothstep(0.26, 0.38, animT);
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        g.translate(cx, cy);
+        g.rotate(t * 0.65);
+        for (let ray = 0; ray < 8; ray++) {
+          const ra = (ray * Math.PI) / 4;
+          const len = r * (1.2 + flareP * 1.45 + (ray % 2) * 0.35);
+          const rg = g.createLinearGradient(0, 0, Math.cos(ra) * len, Math.sin(ra) * len);
+          rg.addColorStop(0, `rgba(255,140,80,${(0.80 * flareP).toFixed(2)})`);
+          rg.addColorStop(0.55, `rgba(239,68,68,${(0.45 * flareP).toFixed(2)})`);
+          rg.addColorStop(1, 'rgba(239,68,68,0)');
+          g.strokeStyle = rg;
+          g.lineWidth = ray % 2 === 0 ? 3.0 : 1.6;
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(ra) * len, Math.sin(ra) * len); g.stroke();
         }
+        g.restore();
       }
-
-      // 3 Slow Drifting Dark-Crimson Night Cloud Bands slicing cleanly across the sky/moon
-      const cloudBands = [
-        { y: 26, h: 11, w: 138, speed: 6.5, off: 40, a: 0.44 },
-        { y: 48, h: 13, w: 168, speed: -4.8, off: 270, a: 0.50 },
-        { y: 69, h: 10, w: 152, speed: 5.2, off: 480, a: 0.38 },
-      ];
-      for (let ci = 0; ci < cloudBands.length; ci++) {
-        const cb = cloudBands[ci];
-        const span = CW + cb.w * 2;
-        const cx = (((cb.off + t * cb.speed) % span) + span) % span - cb.w;
-        const cCol = state.bloodTriggered ? `rgba(26, 6, 12, ${cb.a})` : `rgba(12, 16, 28, ${cb.a * 0.85})`;
-        ctx.fillStyle = cCol;
-        ctx.beginPath();
-        ctx.ellipse(cx + cb.w * 0.5, cb.y, cb.w * 0.5, cb.h * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(cx + cb.w * 0.32, cb.y - 3, cb.w * 0.28, cb.h * 0.48, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
+      g.restore();
       return;
     }
 
     // ========================================================
-    // INDOOR EPISODES 1–4 WINDOW
+    // PHASE B (0.36 -> 0.56): COMPRESS -> BOUNCE + 5-LAYER RADIAL ZOOM MOTION BLUR
     // ========================================================
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
-    ctx.clip();
-
-    // 3-stage sky color grading: Cold Night -> Ash Eclipse -> Crimson Blood Moon
-    const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
-    const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
-    const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
-    ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
-    ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
-
-    // Ep4 Distant Crimson Lightning Flash illuminating storm clouds outside window
-    let ep4Lightning = 0;
-    if (epId === 4 && state.bloodTriggered) {
-      const boltCycle = (t * 0.34) % 1;
-      if (boltCycle > 0.91 && boltCycle < 0.945) ep4Lightning = 0.72;
-      else if (boltCycle > 0.955 && boltCycle < 0.975) ep4Lightning = 0.45;
-      if (ep4Lightning > 0) {
-        ctx.fillStyle = `rgba(248, 113, 113, ${(ep4Lightning * 0.42).toFixed(2)})`;
-        ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+    let bounceScale = 1.0;
+    if (isSeq && animT < 0.58) {
+      if (animT < 0.44) {
+        bounceScale = lerp(1.0, 0.84, smoothstep(0.36, 0.44, animT));
+      } else {
+        const bp = smoothstep(0.44, 0.58, animT);
+        bounceScale = bp < 0.42
+          ? lerp(0.84, 1.24, bp / 0.42)
+          : lerp(1.24, 1.0, (bp - 0.42) / 0.58);
       }
-    }
-
-    const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
-    ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
-    ctx.fillRect(clX, WIN.y + 8, 48, 7);
-    ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
-
-    const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
-
-    if (!state.bloodTriggered || seqT < 1.60) {
-      const mR = Math.round(lerp(248, 232, preT));
-      const mG = Math.round(lerp(222, 130, preT));
-      const mB = Math.round(lerp(152, 56, preT));
-      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr * 1.65);
-      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.48)`); mg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 1.65, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgb(${mR},${mG},${mB})`;
-      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-
-      if (state.bloodTriggered) {
-        const ep = easeInOutQuint(clamp(seqT / 1.48, 0, 1));
-        const shX = mx + (1 - ep) * (mr * 2.15);
-        ctx.fillStyle = '#120408';
-        ctx.beginPath(); ctx.arc(shX, my, mr + 1, 0, Math.PI * 2); ctx.fill();
-
-        if (seqT >= 1.24) {
-          const flareP = smoothstep(1.24, 1.56, seqT);
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.translate(mx, my);
-          ctx.rotate(t * 0.45);
-          for (let ray = 0; ray < 8; ray++) {
-            const ra = (ray * Math.PI) / 4;
-            const len = mr * (1.2 + flareP * 1.35 + (ray % 2) * 0.35);
-            const rg = ctx.createLinearGradient(0, 0, Math.cos(ra) * len, Math.sin(ra) * len);
-            rg.addColorStop(0, `rgba(255,140,80,${(0.75 * flareP).toFixed(2)})`);
-            rg.addColorStop(0.55, `rgba(239,68,68,${(0.45 * flareP).toFixed(2)})`);
-            rg.addColorStop(1, 'rgba(239,68,68,0)');
-            ctx.strokeStyle = rg;
-            ctx.lineWidth = ray % 2 === 0 ? 3.2 : 1.8;
-            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ra) * len, Math.sin(ra) * len); ctx.stroke();
+      // 5-layer radial zoom motion blur rings during burst
+      if (animT >= 0.42) {
+        const zBurst = 1 - Math.abs((animT - 0.50) / 0.08);
+        const zAlpha = clamp(zBurst, 0, 1);
+        if (zAlpha > 0.02) {
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          for (let zi = 1; zi <= 5; zi++) {
+            const zr = r * (1.0 + zi * 0.17 * (0.6 + zAlpha * 0.7));
+            g.strokeStyle = `rgba(248, 86, 86, ${(zAlpha * (0.36 - zi * 0.055)).toFixed(3)})`;
+            g.lineWidth = Math.max(1.2, 4.2 - zi * 0.55);
+            g.beginPath(); g.arc(cx, cy, zr, 0, Math.PI * 2); g.stroke();
           }
-          ctx.restore();
+          g.restore();
         }
       }
-    } else if (epId === 2) {
-      // EPISODE 2 EXCLUSIVE: DARK-CORE CRIMSON SOLAR ECLIPSE MOON (NO EYE, NO STRAIGHT VERTICAL RAIN!)
-      const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
-      const pulse = 1 + Math.sin(t * (rushActive ? 7.5 : 2.8)) * (rushActive ? 0.08 : 0.04);
-      const corona = ctx.createRadialGradient(mx, my, mr * 0.72, mx, my, mr * 2.25 * pulse);
-      corona.addColorStop(0, rushActive ? 'rgba(255,120,100,0.92)' : 'rgba(239,68,68,0.82)');
-      corona.addColorStop(0.38, 'rgba(185,28,28,0.44)');
-      corona.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = corona;
-      ctx.beginPath(); ctx.arc(mx, my, mr * 2.25 * pulse, 0, Math.PI * 2); ctx.fill();
-      // Fiery eclipse ring
-      ctx.strokeStyle = rushActive ? '#fca5a5' : '#ef4444';
-      ctx.lineWidth = rushActive ? 3.0 : 2.2;
-      ctx.beginPath(); ctx.arc(mx, my, mr * 0.86 * pulse, 0, Math.PI * 2); ctx.stroke();
-      // Jet-black eclipsed core
-      ctx.fillStyle = '#120308';
-      ctx.beginPath(); ctx.arc(mx, my, mr * 0.78 * pulse, 0, Math.PI * 2); ctx.fill();
-    } else if (epId === 3 || epId === 4) {
-      // EPISODE 3 & 4: DEEP SCARLET BLOOD MOON BEHIND MIST/STORM
-      const pulse = 1 + Math.sin(t * 2.8) * 0.04;
-      const aura = ctx.createRadialGradient(mx, my, 6, mx, my, mr * 2.1 * pulse);
-      aura.addColorStop(0, epId === 4 ? 'rgba(220,38,68,0.72)' : 'rgba(220,38,38,0.68)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(mx, my, mr * 2.1 * pulse, 0, Math.PI * 2); ctx.fill();
-      const mg = ctx.createRadialGradient(mx - 4, my - 4, 2, mx, my, mr * 0.92 * pulse);
-      mg.addColorStop(0, '#f87171');
-      mg.addColorStop(0.65, '#991b1b');
-      mg.addColorStop(1, '#3b070e');
-      ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(mx, my, mr * 0.92 * pulse, 0, Math.PI * 2); ctx.fill();
-      if (ep4Lightning > 0.3) {
-        // Distant lightning fork silhouette beside moon in Ep4
-        ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4Lightning * 0.9).toFixed(2)})`;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(WIN.x + 28, WIN.y + 2);
-        ctx.lineTo(WIN.x + 22, WIN.y + 22);
-        ctx.lineTo(WIN.x + 31, WIN.y + 34);
-        ctx.lineTo(WIN.x + 19, WIN.y + 56);
-        ctx.stroke();
-      }
-    } else {
-      // EPISODE 1 EXCLUSIVE: HUYẾT NGUYỆT KHAI NHÃN — DEEP MULTI-LAYERED IRIS + BLOOD VESSELS
-      const openProg = easeOutExpo(clamp((seqT - 1.60) / 1.28, 0, 1));
-      const blinkClose = (state.eyeSweep.phase !== 'idle' || seq.active) ? 0 : Math.sin(state.eyeBlink);
-      const lidAmt = Math.max(0.05, openProg * (1 - blinkClose * 0.94));
-      const pulse = 1 + Math.sin(t * (state.eyeSweep.phase !== 'idle' ? 9 : 3.2)) * 0.05;
-
-      const aura = ctx.createRadialGradient(mx, my, 8, mx, my, mr * 2.2 * pulse);
-      aura.addColorStop(0, 'rgba(220,38,38,0.78)'); aura.addColorStop(1, 'rgba(220,38,38,0)');
-      ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(mx, my, mr * 2.2 * pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#29050a'; ctx.beginPath(); ctx.arc(mx, my, mr * pulse, 0, Math.PI * 2); ctx.fill();
-
-      ctx.save();
-      ctx.beginPath();
-      const eyH = mr * 0.98 * lidAmt;
-      ctx.moveTo(mx - mr, my);
-      ctx.quadraticCurveTo(mx, my - eyH * 1.5, mx + mr, my);
-      ctx.quadraticCurveTo(mx, my + eyH * 1.5, mx - mr, my);
-      ctx.closePath();
-      ctx.clip();
-
-      const lockP = easeOutCubic(clamp((seqT - 1.75) / 1.1, 0, 1));
-      const pupilScale = seq.active && seqT < 3.2 ? lerp(1.25, 0.78, lockP) : 1.0;
-      const ang = Math.atan2(lookY - my, lookX - mx);
-      const trackD = openProg > 0.35 ? Math.min(5.8, Math.hypot(lookX - mx, lookY - my) * 0.026) * lockP : 0;
-      const offX = Math.cos(ang) * trackD;
-      const offY = Math.sin(ang) * trackD * 0.45;
-      const drawR = mr * 1.14 * pulse * pupilScale;
-
-      if (assets.bloodEye && assets.bloodEye.complete && assets.bloodEye.naturalWidth) {
-        ctx.drawImage(assets.bloodEye, mx - drawR + offX, my - drawR + offY, drawR * 2, drawR * 2);
-      } else {
-        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx + offX, my + offY, mr * 0.42 * pupilScale, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Fine radiating crimson capillaries & multi-layer iris rings inside eye
-      const icx = mx + offX;
-      const icy = my + offY;
-      ctx.strokeStyle = 'rgba(185, 28, 28, 0.48)';
-      ctx.lineWidth = 0.9;
-      for (let v = 0; v < 8; v++) {
-        const va = (v * Math.PI) / 4 + Math.sin(t * 1.1 + v) * 0.04;
-        ctx.beginPath();
-        ctx.moveTo(icx + Math.cos(va) * (mr * 0.44), icy + Math.sin(va) * (mr * 0.44));
-        ctx.quadraticCurveTo(
-          icx + Math.cos(va + 0.14) * (mr * 0.72),
-          icy + Math.sin(va + 0.14) * (mr * 0.72),
-          icx + Math.cos(va) * (mr * 0.96),
-          icy + Math.sin(va) * (mr * 0.96)
-        );
-        ctx.stroke();
-      }
-      ctx.strokeStyle = 'rgba(254, 178, 178, 0.42)';
-      ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(icx, icy, mr * 0.40 * pupilScale, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(127, 29, 29, 0.72)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(icx, icy, mr * 0.25 * pupilScale, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-
-      ctx.strokeStyle = 'rgba(239,68,68,0.75)'; ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.moveTo(mx - mr, my); ctx.quadraticCurveTo(mx, my - eyH * 1.5, mx + mr, my);
-      ctx.quadraticCurveTo(mx, my + eyH * 1.5, mx - mr, my); ctx.stroke();
     }
+
+    const pulse = (1 + Math.sin(t * (sweepActive ? 8.5 : (rushActive ? 6.5 : 2.9))) * (sweepActive ? 0.055 : 0.032)) * bounceScale;
+    const discR = r * pulse;
+
+    // Lock eyelidOpen: during 00:00 opens 0 -> 1; after 00:00 always 0.92 -> 1.0 with 0.18s blink every 5-8s
+    const blinkClose = (isSeq || sweepActive) ? 0 : Math.sin(st.eyeBlink);
+    const baseOpen = isSeq ? st.eyelidOpen : clamp(st.eyelidOpen || 0.96, 0.92, 1.0);
+    const lidAmt = Math.max(0.04, baseOpen * (1 - blinkClose * 0.92));
+
+    // Compute gaze target (during animT 0.72->1.0 performs a full menacing glance sweep!)
+    let targetNx = 0, targetNy = 0;
+    if (isSeq && animT >= 0.70 && animT < 1.0) {
+      const gp = (animT - 0.70) / 0.30;
+      const gAng = gp * Math.PI * 2.2 - Math.PI * 0.5;
+      targetNx = Math.cos(gAng) * 0.92;
+      targetNy = Math.sin(gAng) * 0.45;
+    } else if (epId === 3) {
+      // Ep3 predator eye darts rapidly horizontally
+      const dart = Math.sin(t * (sweepActive ? 7.5 : 3.4)) * 0.85 + Math.sin(t * 9.2) * 0.15;
+      targetNx = clamp(dart, -1, 1);
+      targetNy = clamp((st.lookY - cy) / 260, -0.35, 0.35);
+    } else if (epId === 2) {
+      // Ep2 staring constricted eye with nervous micro-jitter
+      const ang = Math.atan2(st.lookY - cy, st.lookX - cx);
+      const d = Math.min(0.75, Math.hypot(st.lookX - cx, st.lookY - cy) / 220);
+      targetNx = Math.cos(ang) * d + Math.sin(t * 37) * 0.12;
+      targetNy = Math.sin(ang) * d * 0.5 + Math.cos(t * 43) * 0.08;
+    } else {
+      const ang = Math.atan2(st.lookY - cy, st.lookX - cx);
+      const d = Math.min(0.85, Math.hypot(st.lookX - cx, st.lookY - cy) / 190);
+      targetNx = Math.cos(ang) * d;
+      targetNy = Math.sin(ang) * d * 0.52;
+    }
+
+    // Update smooth gaze & 5-sample motion-blur trail
+    state.eyeGazeX = lerp(state.eyeGazeX, targetNx, 0.32);
+    state.eyeGazeY = lerp(state.eyeGazeY, targetNy, 0.32);
+    const moveDelta = Math.hypot(targetNx - state.eyeGazeX, targetNy - state.eyeGazeY);
+    if (moveDelta > 0.035 || isSeq || epId === 3 || sweepActive) {
+      state.eyeTrail.push({ x: state.eyeGazeX, y: state.eyeGazeY });
+      if (state.eyeTrail.length > 5) state.eyeTrail.shift();
+    } else if (state.eyeTrail.length > 0) {
+      state.eyeTrail.shift();
+    }
+
+    // ========================================================
+    // EPISODE 1: CLASSIC HUMAN BLOOD EYE (Phòng 404)
+    // ========================================================
+    if (epId === 1) {
+      const aura = g.createRadialGradient(cx, cy, discR * 0.5, cx, cy, discR * 2.25);
+      aura.addColorStop(0, 'rgba(220,38,38,0.72)');
+      aura.addColorStop(1, 'rgba(220,38,38,0)');
+      g.fillStyle = aura;
+      g.beginPath(); g.arc(cx, cy, discR * 2.25, 0, Math.PI * 2); g.fill();
+
+      const discG = g.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, discR);
+      discG.addColorStop(0, '#991b1b');
+      discG.addColorStop(0.75, '#450a0a');
+      discG.addColorStop(1, '#1f0408');
+      g.fillStyle = discG;
+      g.beginPath(); g.arc(cx, cy, discR, 0, Math.PI * 2); g.fill();
+
+      const pupilDilate = 0.42 + Math.sin(t * 2.1) * 0.06;
+      drawSingleEye(g, cx, cy, discR * 0.96, discR * 0.58, {
+        epId: 1, t, lidOpen: lidAmt,
+        gazeX: state.eyeGazeX * discR * 0.34,
+        gazeY: state.eyeGazeY * discR * 0.22,
+        trail: state.eyeTrail,
+        trailScaleX: discR * 0.34,
+        trailScaleY: discR * 0.22,
+        scleraCenter: '#f5ded8', scleraMid: '#e8c0b8', scleraEdge: '#8a232c',
+        irisInner: '#ff3344', irisMid: '#cc1424', irisOuter: '#4a050b',
+        irisScale: 0.76, pupilScale: pupilDilate, pupilStyle: 'round',
+      });
+    }
+
+    // ========================================================
+    // EPISODE 2: INFECTED ECLIPSE EYE + GLOSSY BLOOD TEARS (Trạm Cách Ly 502)
+    // ========================================================
+    else if (epId === 2) {
+      // Blazing fiery corona outside jet-black eclipse core
+      const corona = g.createRadialGradient(cx, cy, discR * 0.76, cx, cy, discR * 2.35);
+      corona.addColorStop(0, rushActive ? 'rgba(255,130,90,0.95)' : 'rgba(239,68,68,0.86)');
+      corona.addColorStop(0.36, 'rgba(185,28,28,0.44)');
+      corona.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = corona;
+      g.beginPath(); g.arc(cx, cy, discR * 2.35, 0, Math.PI * 2); g.fill();
+
+      // Jet-black eclipsed moon core + blazing corona ring
+      g.fillStyle = '#0c0206';
+      g.beginPath(); g.arc(cx, cy, discR * 0.96, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = rushActive ? '#fed7aa' : '#f97316';
+      g.lineWidth = rushActive ? 3.0 : 2.3;
+      g.beginPath(); g.arc(cx, cy, discR * 0.96, 0, Math.PI * 2); g.stroke();
+
+      // Wide staring infected eye inside black core: jaundiced yellow sclera + cracked orange-red iris + tiny jitter pupil
+      drawSingleEye(g, cx, cy, discR * 0.86, discR * 0.64, {
+        epId: 2, t, lidOpen: lidAmt,
+        gazeX: state.eyeGazeX * discR * 0.28,
+        gazeY: state.eyeGazeY * discR * 0.20,
+        trail: state.eyeTrail,
+        trailScaleX: discR * 0.28,
+        trailScaleY: discR * 0.20,
+        scleraCenter: '#e8e2b0', scleraMid: '#dfd8a8', scleraEdge: '#7d6b28',
+        veinColor: 'rgba(185, 28, 28, 0.78)',
+        irisInner: '#ff6a2b', irisMid: '#dc2626', irisOuter: '#5c0c0c',
+        striationColor: 'rgba(255, 236, 179, 0.58)',
+        irisScale: 0.70, pupilScale: rushActive ? 0.24 : 0.28, pupilStyle: 'round',
+        lidRimColor: 'rgba(251, 146, 60, 0.78)',
+      });
+
+      // 3 glossy blood tears dripping continuously from lower eyelid corners down toward glass bottom
+      if (lidAmt > 0.35) {
+        const tearOffsets = [-discR * 0.42, 0.08 * discR, discR * 0.44];
+        const tearSpeed = rushActive ? 42 : 17;
+        for (let di = 0; di < tearOffsets.length; di++) {
+          const bx = cx + tearOffsets[di];
+          const startY = cy + discR * 0.36;
+          const maxLen = Math.max(24, (WIN.y + WIN.h) - startY + 6);
+          const prog = ((t * tearSpeed * (0.85 + di * 0.18) + di * 17.3) % maxLen) / maxLen;
+          const ty = startY + prog * maxLen;
+          const swayX = Math.sin(prog * 7 + di * 2.1) * 1.6;
+          const tw = rushActive ? 2.6 : 1.9;
+          // Wet crimson tear streak from lower lid
+          g.strokeStyle = rushActive ? 'rgba(220, 38, 38, 0.85)' : 'rgba(185, 28, 28, 0.70)';
+          g.lineWidth = tw * 0.85;
+          g.beginPath();
+          g.moveTo(bx, startY);
+          g.quadraticCurveTo(bx + swayX * 0.6, (startY + ty) * 0.5, bx + swayX, ty);
+          g.stroke();
+          // Glossy droplet bead + specular highlight
+          g.fillStyle = rushActive ? '#ef4444' : '#dc2626';
+          g.beginPath();
+          g.ellipse(bx + swayX, ty, tw * 0.9, tw * 1.35, 0, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = '#fff2ee';
+          g.fillRect(bx + swayX - 0.7, ty - tw * 0.5, 1.1, 1.1);
+        }
+      }
+    }
+
+    // ========================================================
+    // EPISODE 3: SLIT-PUPIL PREDATOR CAT EYE (Căn-tin 108)
+    // ========================================================
+    else if (epId === 3) {
+      const aura = g.createRadialGradient(cx, cy, discR * 0.45, cx, cy, discR * 2.2);
+      aura.addColorStop(0, 'rgba(249,115,22,0.72)');
+      aura.addColorStop(0.5, 'rgba(185,28,28,0.34)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = aura;
+      g.beginPath(); g.arc(cx, cy, discR * 2.2, 0, Math.PI * 2); g.fill();
+
+      // Amber-orange blood moon disc
+      const discG = g.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, discR);
+      discG.addColorStop(0, '#f97316');
+      discG.addColorStop(0.62, '#b91c1c');
+      discG.addColorStop(1, '#3b0908');
+      g.fillStyle = discG;
+      g.beginPath(); g.arc(cx, cy, discR, 0, Math.PI * 2); g.fill();
+
+      // Slit dilates sharply when detecting/sweeping then snaps thin
+      const slitW = sweepActive
+        ? (0.34 + Math.sin(t * 14) * 0.14)
+        : (0.14 + Math.max(0, Math.sin(t * 1.9)) * 0.06);
+
+      drawSingleEye(g, cx, cy, discR * 0.96, discR * 0.54, {
+        epId: 3, t, lidOpen: lidAmt, slant: -0.14,
+        gazeX: state.eyeGazeX * discR * 0.42,
+        gazeY: state.eyeGazeY * discR * 0.12,
+        trail: state.eyeTrail,
+        trailScaleX: discR * 0.42,
+        trailScaleY: discR * 0.12,
+        scleraCenter: '#f2d9a8', scleraMid: '#c47a38', scleraEdge: '#3d1008',
+        veinColor: 'rgba(153, 27, 27, 0.55)',
+        irisInner: '#ffd166', irisMid: '#ffb833', irisOuter: '#d9381e',
+        striationColor: 'rgba(255, 245, 200, 0.50)',
+        irisScale: 0.84, pupilStyle: 'slit', slitWidth: slitW,
+        lidRimColor: 'rgba(251, 191, 36, 0.72)',
+      });
+    }
+
+    // ========================================================
+    // EPISODE 4: CYBER GLITCH SURVEILLANCE EYE (Phòng Máy 307)
+    // ========================================================
+    else if (epId === 4) {
+      const aura = g.createRadialGradient(cx, cy, discR * 0.45, cx, cy, discR * 2.15);
+      aura.addColorStop(0, 'rgba(225,29,72,0.72)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = aura;
+      g.beginPath(); g.arc(cx, cy, discR * 2.15, 0, Math.PI * 2); g.fill();
+
+      const discG = g.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, discR);
+      discG.addColorStop(0, '#9f1239');
+      discG.addColorStop(0.7, '#3b0716');
+      discG.addColorStop(1, '#120309');
+      g.fillStyle = discG;
+      g.beginPath(); g.arc(cx, cy, discR, 0, Math.PI * 2); g.fill();
+
+      drawSingleEye(g, cx, cy, discR * 0.94, discR * 0.56, {
+        epId: 4, t, lidOpen: lidAmt,
+        gazeX: state.eyeGazeX * discR * 0.34,
+        gazeY: state.eyeGazeY * discR * 0.20,
+        trail: state.eyeTrail,
+        trailScaleX: discR * 0.34,
+        trailScaleY: discR * 0.20,
+        scleraCenter: '#ece2ec', scleraMid: '#cbd5e1', scleraEdge: '#475569',
+        veinColor: 'rgba(225, 29, 72, 0.52)',
+        irisInner: '#ff2244', irisMid: '#e11d48', irisOuter: '#4c0519',
+        striationColor: 'rgba(255, 160, 180, 0.44)',
+        irisScale: 0.78, pupilScale: 0.44, pupilStyle: 'hex',
+        lidRimColor: 'rgba(56, 242, 255, 0.65)',
+      });
+
+      // Periodic Cyber Glitch every 1.2-2.2s (lasts ~0.18s): 2-3 horizontal Cyan (#38f2ff) & Red (#ff2244) ±4px bands
+      const glitchCycle = (t * 0.58) % 1;
+      if (glitchCycle > 0.88 || sweepActive) {
+        const bandCount = 3;
+        for (let bi = 0; bi < bandCount; bi++) {
+          const by = cy - discR * 0.55 + bi * (discR * 0.44) + Math.sin(t * 60 + bi * 5) * 3;
+          const bh = 2.6 + (bi % 2) * 1.4;
+          const bw = discR * (1.45 - bi * 0.14);
+          g.fillStyle = 'rgba(56, 242, 255, 0.58)';
+          g.fillRect(cx - bw * 0.5 - 4, by, bw, bh);
+          g.fillStyle = 'rgba(255, 34, 68, 0.58)';
+          g.fillRect(cx - bw * 0.5 + 4, by + 1, bw, bh);
+        }
+      }
+    }
+
+    // ========================================================
+    // EPISODE 5: ELDRITCH TRIPLE-EYE MOON (Trạm Gác Cổng Sau)
+    // ========================================================
+    else {
+      const isHighAwake = nightNum >= 20 || sweepActive || rushActive;
+      const aura = g.createRadialGradient(cx, cy, discR * 0.55, cx, cy, discR * 4.4);
+      aura.addColorStop(0, isHighAwake ? 'rgba(239,68,68,0.62)' : 'rgba(220,38,38,0.48)');
+      aura.addColorStop(0.45, 'rgba(153,27,27,0.22)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = aura;
+      g.beginPath(); g.arc(cx, cy, discR * 4.4, 0, Math.PI * 2); g.fill();
+
+      // Clean 1:1 giant crimson Blood Moon disc (NO bowling-ball craters!)
+      const discG = g.createRadialGradient(cx - 5, cy - 6, 4, cx, cy, discR);
+      discG.addColorStop(0, '#dc2626');
+      discG.addColorStop(0.58, '#88131d');
+      discG.addColorStop(0.90, '#450a0a');
+      discG.addColorStop(1, '#1c0407');
+      g.fillStyle = discG;
+      g.beginPath(); g.arc(cx, cy, discR, 0, Math.PI * 2); g.fill();
+
+      // Slowly rotating crimson eclipse seal ring around the Grand Eye
+      g.save();
+      g.translate(cx, cy);
+      g.rotate(t * 0.24);
+      g.strokeStyle = 'rgba(254, 202, 202, 0.52)';
+      g.lineWidth = 1.1;
+      g.beginPath(); g.arc(0, 0, discR * 0.90, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+      g.lineWidth = 0.9;
+      g.beginPath(); g.arc(0, 0, discR * 0.78, 0, Math.PI * 2); g.stroke();
+      for (let ri = 0; ri < 8; ri++) {
+        const ra = (ri * Math.PI) / 4;
+        g.beginPath();
+        g.moveTo(Math.cos(ra) * discR * 0.78, Math.sin(ra) * discR * 0.78);
+        g.lineTo(Math.cos(ra) * discR * 0.92, Math.sin(ra) * discR * 0.92);
+        g.stroke();
+      }
+      g.restore();
+
+      // Central Grand White-Red Eyeball
+      drawSingleEye(g, cx, cy - discR * 0.06, discR * 0.64, discR * 0.42, {
+        epId: 5, t, lidOpen: lidAmt,
+        gazeX: state.eyeGazeX * discR * 0.24,
+        gazeY: state.eyeGazeY * discR * 0.14,
+        trail: state.eyeTrail,
+        trailScaleX: discR * 0.24,
+        trailScaleY: discR * 0.14,
+        scleraCenter: '#fff0ec', scleraMid: '#f2d8d0', scleraEdge: '#881337',
+        irisInner: '#ff2e4c', irisMid: '#be123c', irisOuter: '#3b0716',
+        striationColor: 'rgba(255, 224, 230, 0.52)',
+        irisScale: 0.76, pupilScale: 0.48, pupilStyle: 'round',
+        lidRimColor: 'rgba(254, 202, 202, 0.78)',
+      });
+
+      // 2 Symmetrical Side Eyes (half-open Nights 18-19; wide open gazing together Nights 20-21 or Rush!)
+      const sideLid = lidAmt * (isHighAwake ? 1.0 : 0.48);
+      const sideOffX = discR * 0.56;
+      const sideOffY = discR * 0.30;
+      const sideOpts = (slantDir) => ({
+        epId: 5, t, lidOpen: sideLid, slant: slantDir * 0.28,
+        gazeX: state.eyeGazeX * discR * 0.13,
+        gazeY: state.eyeGazeY * discR * 0.08,
+        trail: isHighAwake ? state.eyeTrail : [],
+        trailScaleX: discR * 0.13,
+        trailScaleY: discR * 0.08,
+        scleraCenter: '#f5ded8', scleraMid: '#e6b8b2', scleraEdge: '#7f1d1d',
+        irisInner: '#ff4d5e', irisMid: '#dc2626', irisOuter: '#450a0a',
+        irisScale: 0.76, pupilScale: 0.44, pupilStyle: 'round',
+        lidRimColor: 'rgba(248, 113, 113, 0.72)',
+      });
+      drawSingleEye(g, cx - sideOffX, cy + sideOffY, discR * 0.32, discR * 0.20, sideOpts(1));
+      drawSingleEye(g, cx + sideOffX, cy + sideOffY, discR * 0.32, discR * 0.20, sideOpts(-1));
+    }
+
+    g.restore();
+  }
+
+  function drawWindowWeatherBarsCurtains(t, preT, epId, nightNum) {
+    const seq = state.bloodMoonSeq;
+    const animT = state.bloodTriggered ? (seq.active ? state.bloodMoonAnimT : 1) : 0;
 
     if (state.windowShadow.active && !state.curtainClosed) {
       ctx.fillStyle = 'rgba(6,2,8,0.92)'; ctx.fillRect(WIN.cx - 24, WIN.y + 16, 48, 46);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(WIN.cx - 12, WIN.y + 32, 5, 3); ctx.fillRect(WIN.cx + 7, WIN.y + 32, 5, 3);
     }
 
-    // Episode-Exclusive Window Weather after Phase 3 impact
-    if (state.bloodTriggered && seqT > 2.95) {
+    // Episode-Exclusive Window Weather after 00:00 impact
+    if (state.bloodTriggered && animT >= 0.48) {
       if (epId === 1) {
-        // Ep1: 2-Layer Parallax Blood Rain
         for (let ri = 0; ri < state.rain.length; ri++) {
           const r = state.rain[ri];
           const fg = r.layer === 1;
@@ -6112,9 +6519,8 @@
           ctx.fillRect(WIN.x + r.x * WIN.w, WIN.y + r.y * WIN.h, fg ? 1.2 : 1, fg ? (nightNum >= 4 ? 8 : 6) : 4);
         }
       } else if (epId === 2) {
-        // Ep2: Glossy Curved Blood Drops Sliding Organically Down Cracked Glass (NO harsh straight rain!)
         const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
-        const dropCount = rushActive ? 16 : 7;
+        const dropCount = rushActive ? 14 : 6;
         const speedMul = rushActive ? 34 : 11;
         for (let di = 0; di < dropCount; di++) {
           const seed = di * 19.7 + 3.1;
@@ -6124,21 +6530,18 @@
           const dx = baseX + driftX;
           const dy = WIN.y - 4 + prog * (WIN.h + 10);
           const dr = rushActive ? (2.2 + (di % 2) * 0.8) : 1.7;
-          // Wet crimson trail
           ctx.strokeStyle = rushActive ? 'rgba(185, 28, 28, 0.52)' : 'rgba(153, 27, 27, 0.36)';
           ctx.lineWidth = dr * 0.85;
           ctx.beginPath();
           ctx.moveTo(baseX + Math.sin((prog - 0.16) * 9 + seed) * 2, dy - (rushActive ? 14 : 9));
           ctx.quadraticCurveTo(dx - driftX * 0.4, dy - 4, dx, dy);
           ctx.stroke();
-          // Glossy teardrop bead
           ctx.fillStyle = rushActive ? '#dc2626' : '#b91c1c';
           ctx.beginPath(); ctx.ellipse(dx, dy, dr * 0.85, dr * 1.2, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = 'rgba(254, 226, 226, 0.72)';
           ctx.fillRect(dx - 0.6, dy - dr * 0.45, 1.1, 1.1);
         }
       } else if (epId === 4) {
-        // Ep4: Heavy Diagonal Blood & Freezing Sleet Storm (dx = -5, dy = 11)
         const icy = state.coldRainActive;
         for (let ri = 0; ri < 24; ri++) {
           const rx = WIN.x + 6 + (((ri * 17.3 + t * 54) % (WIN.w + 18)));
@@ -6152,7 +6555,6 @@
       }
     }
 
-    // Night 2+ Evolution: Fine hairline glass crack on window pane
     if (nightNum >= 2) {
       ctx.strokeStyle = 'rgba(214,224,238,0.34)';
       ctx.lineWidth = 1;
@@ -6166,7 +6568,6 @@
       ctx.stroke();
     }
 
-    // Night 4+ Evolution: Crimson mist seeping through window cracks
     if (nightNum >= 4 && state.curtainProgress < 0.85) {
       const mPulse = 0.24 + Math.sin(t * 2.6) * 0.08;
       const mgMist = ctx.createLinearGradient(WIN.cx, WIN.y + WIN.h - 22, WIN.cx, WIN.y + WIN.h + 4);
@@ -6176,7 +6577,7 @@
       ctx.fillRect(WIN.x, WIN.y + WIN.h - 22, WIN.w, 24);
     }
 
-    // Iron bars with pre-buildup orange-red rim highlight at 23:55–23:59
+    // Dark iron bars & mullions layered ON TOP of Moon + Eye
     const bars = [266, 279, 294, 309, 323, 338, 353, 368];
     const barRimA = preT > 0.05 ? (state.bloodTriggered ? 0.36 : preT * 0.55) : 0;
     bars.forEach((bx) => {
@@ -6198,8 +6599,8 @@
       state.bloodDrops.forEach((d) => ctx.fillRect(d.x, d.y, 2, 5));
     }
 
-    // Curtains: 3.5x dramatic wind billowing during Phase 4 (3.20 -> 4.70s), gentle sway otherwise!
-    const billowMult = (seq.active && seqT >= 3.15 && seqT <= 4.75) ? 3.5 : 1.0;
+    // Curtains hide eye cleanly when drawn shut
+    const billowMult = (seq.active && animT >= 0.56 && animT <= 0.92) ? 3.2 : 1.0;
     const sway = (state.bloodTriggered ? Math.sin(t * 5.2 * (billowMult > 1 ? 1.5 : 1)) * 2.4 : Math.sin(t * 2.1) * 1.2) * billowMult;
     const cw = 6 + state.curtainProgress * (WIN.w * 0.48);
     const drawDrape = (x0, w) => {
@@ -6210,6 +6611,155 @@
     };
     drawDrape(WIN.x, cw + sway);
     drawDrape(WIN.x + WIN.w - cw + sway, cw - sway + 2);
+  }
+
+  function drawEp5NightClouds(t) {
+    const cloudBands = [
+      { y: 20, h: 9, w: 132, speed: 6.2, off: 40, a: 0.32 },
+      { y: 66, h: 11, w: 162, speed: -4.8, off: 270, a: 0.36 },
+      { y: 84, h: 9, w: 146, speed: 5.0, off: 480, a: 0.30 },
+    ];
+    for (let ci = 0; ci < cloudBands.length; ci++) {
+      const cb = cloudBands[ci];
+      const span = CW + cb.w * 2;
+      const cx = (((cb.off + t * cb.speed) % span) + span) % span - cb.w;
+      const cCol = state.bloodTriggered ? `rgba(24, 5, 11, ${cb.a})` : `rgba(12, 16, 28, ${cb.a * 0.85})`;
+      ctx.fillStyle = cCol;
+      ctx.beginPath();
+      ctx.ellipse(cx + cb.w * 0.5, cb.y, cb.w * 0.5, cb.h * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + cb.w * 0.32, cb.y - 2.5, cb.w * 0.28, cb.h * 0.46, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function renderWindowDynamic(t, bloodGrade, lookX, lookY) {
+    const epId = curEpisodeId();
+    const epCfg = curEpisodeConfig();
+    const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
+    const nightNum = state.nightIdx + 1;
+
+    // Pre-00:00 sky & golden harvest moon (Post-00:00 Blood Moon + Eye is drawn in source-over AFTER multiply!)
+    if (!epCfg.hasWindow) {
+      if (!state.bloodTriggered) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, CW, 124);
+        ctx.clip();
+        const mx = 320, my = 48, mr = 35;
+        const mR = Math.round(lerp(246, 232, preT));
+        const mG = Math.round(lerp(222, 128, preT));
+        const mB = Math.round(lerp(158, 60, preT));
+        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 138);
+        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.42)`);
+        mg.addColorStop(0.55, `rgba(${mR},${Math.round(mG * 0.72)},${Math.round(mB * 0.6)},0.14)`);
+        mg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(mx, my, 138, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(${mR},${mG},${mB},0.88)`;
+        ctx.beginPath(); ctx.arc(mx, my, mr * 0.92, 0, Math.PI * 2); ctx.fill();
+        drawEp5NightClouds(t);
+        ctx.restore();
+      }
+      return;
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
+    ctx.clip();
+
+    const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
+    const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
+    const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
+    ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
+    ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+
+    if (epId === 4 && state.bloodTriggered) {
+      const boltCycle = (t * 0.34) % 1;
+      const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
+      if (ep4L > 0) {
+        ctx.fillStyle = `rgba(248, 113, 113, ${(ep4L * 0.42).toFixed(2)})`;
+        ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+      }
+    }
+
+    const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
+    ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
+    ctx.fillRect(clX, WIN.y + 8, 48, 7);
+    ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
+
+    if (!state.bloodTriggered) {
+      const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
+      const mR = Math.round(lerp(248, 232, preT));
+      const mG = Math.round(lerp(222, 130, preT));
+      const mB = Math.round(lerp(152, 56, preT));
+      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr * 1.65);
+      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.48)`); mg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 1.65, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgb(${mR},${mG},${mB})`;
+      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+    ctx.restore();
+  }
+
+  function renderPostMultiplyBloodMoon(t, bloodGrade, lookX, lookY) {
+    if (!state.bloodTriggered || state.dawnBlend >= 0.98) return;
+    const epId = curEpisodeId();
+    const epCfg = curEpisodeConfig();
+    const preT = 1;
+    const nightNum = state.nightIdx + 1;
+    const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
+    const moonSt = {
+      t,
+      preT,
+      nightNum,
+      lookX,
+      lookY,
+      seqActive: state.bloodMoonSeq.active,
+      bloodMoonAnimT: state.bloodMoonSeq.active ? state.bloodMoonAnimT : 1,
+      eyelidOpen: state.bloodMoonSeq.active ? state.eyelidOpen : clamp(state.eyelidOpen || 0.96, 0.92, 1.0),
+      eyeBlink: state.eyeBlink,
+      sweepPhase: state.eyeSweep.phase,
+      rushActive,
+    };
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    if (state.dawnBlend > 0.01) ctx.globalAlpha = clamp(1 - state.dawnBlend, 0, 1);
+
+    if (!epCfg.hasWindow) {
+      // Ep5: Giant 1:1 Triple-Eye Blood Moon cleanly above gate arch (~85% full disc visible)
+      ctx.beginPath();
+      ctx.rect(0, 0, CW, 124);
+      ctx.clip();
+      drawBloodMoonAndEye(ctx, 5, 320, 48, 36, moonSt);
+      drawEp5NightClouds(t);
+    } else if (state.curtainProgress < 0.98) {
+      // Ep1-4: Clipped cleanly to window glass, Blood Moon + Eye in source-over, then bars & curtains on top!
+      ctx.beginPath();
+      ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
+      ctx.clip();
+      drawBloodMoonAndEye(ctx, epId, WIN.cx, WIN.cy - 2, 25, moonSt);
+      if (epId === 4) {
+        const boltCycle = (t * 0.34) % 1;
+        const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
+        if (ep4L > 0.3) {
+          ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4L * 0.9).toFixed(2)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(WIN.x + 28, WIN.y + 2);
+          ctx.lineTo(WIN.x + 22, WIN.y + 22);
+          ctx.lineTo(WIN.x + 31, WIN.y + 34);
+          ctx.lineTo(WIN.x + 19, WIN.y + 56);
+          ctx.stroke();
+        }
+      }
+      drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+    }
     ctx.restore();
   }
 
@@ -6949,6 +7499,20 @@
           ctx.fillStyle = wi === 3 ? 'rgba(254, 202, 202, 0.34)' : 'rgba(248, 113, 113, 0.26)';
           ctx.fillRect(Math.round(326 - waveW * 0.5 + waveX), Math.round(wy), Math.round(waveW), 1.6);
         }
+        // Faint crimson Triple-Eye reflection shimmering in the courtyard puddle
+        const refSway = Math.sin(t * 2.4) * 2.2;
+        ctx.fillStyle = 'rgba(255, 224, 220, 0.22)';
+        ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 15, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.42)';
+        ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 7.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(12, 2, 5, 0.55)';
+        ctx.beginPath(); ctx.arc(326 + refSway, 184, 2.4, 0, Math.PI * 2); ctx.fill();
+        if (nightNum >= 18) {
+          const sA = nightNum >= 20 ? 0.34 : 0.18;
+          ctx.fillStyle = `rgba(248, 113, 113, ${sA})`;
+          ctx.beginPath(); ctx.ellipse(307 + refSway * 0.8, 186, 6.5, 2.2, 0.18, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(345 + refSway * 0.8, 186, 6.5, 2.2, -0.18, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
 
         // Intensified crimson fog & rising ash embers on Night 21 Grand Boss
@@ -7228,6 +7792,9 @@
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(lightCanvas, 0, 0);
     ctx.restore();
+
+    // Post-Multiply Blood Moon & Episode-Exclusive Eye in source-over (NEVER darkened by multiply!)
+    renderPostMultiplyBloodMoon(t, bloodGrade, lookX, lookY);
 
     // Post-Darkness Shadow Lurker Eerie Rim, Glowing Eyes & Burn Ring (NEVER swallowed by darkness!)
     if (state.shadowLurker && !lightsDead) {
@@ -10079,10 +10646,10 @@
     const epCfg = curEpisodeConfig();
 
     if (act === 'win-night') { finishNight(); }
-    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; }
-    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
-    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; }
-    else if (act === 'ev-bloodmoon') { state.timeSec = 100; startBloodMoonSequence(); }
+    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; }
+    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
+    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
+    else if (act === 'ev-bloodmoon') { state.timeSec = 100; state.activeEvent = null; state.eyeSweep.phase = 'idle'; startBloodMoonSequence(); }
     else if (act === 'ev-knock-real' || act === 'ev-knock-fake') {
       const wantZombie = act === 'ev-knock-fake';
       const list = (night && night.knocks) || [];
