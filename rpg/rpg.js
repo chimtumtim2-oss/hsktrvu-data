@@ -598,7 +598,7 @@
     },
     {
       id: 'rules', x: 586, y: 171, w: 18, h: 38, anchorX: 594, anchorY: 172, minNight: 1,
-      standPoint: { x: 552, y: 204 },
+      standPoint: { x: 552, y: 196 },
       hoverPoly: [[588, 171], [602, 181], [599, 208], [586, 197]],
     },
     {
@@ -636,6 +636,15 @@
       id: 1,
       title: 'Phòng 404',
       shortName: 'P.404',
+      doorName: 'Cửa 404',
+      doorInspectVerb: 'soi mắt thần',
+      doorInspectTag: '👁 LỖ MẮT THẦN · Có người ngoài cửa',
+      allowVent: true,
+      hasWindow: true,
+      isOutdoor: false,
+      bossSealCount: 3,
+      inkstoneName: 'Nghiên Mực Chu Sa',
+      inkstoneSpot: 'bàn giữa',
       roomKey: 'room',
       floorSurface: 'wood',
       nightIndices: [0, 1, 2, 3, 4],
@@ -652,6 +661,15 @@
       id: 2,
       title: 'Trạm Cách Ly 502',
       shortName: 'Trạm 502',
+      doorName: 'Cửa Sắt 502',
+      doorInspectVerb: 'soi ô kính lưới',
+      doorInspectTag: '👁 Ô KÍNH LƯỚI 502 · Có người ngoài hành lang',
+      allowVent: true,
+      hasWindow: true,
+      isOutdoor: false,
+      bossSealCount: 3,
+      inkstoneName: 'Nghiên Mực Chu Sa',
+      inkstoneSpot: 'bàn thuốc giữa',
       roomKey: 'roomWard502',
       floorSurface: 'tile',
       nightIndices: [5, 6, 7, 8],
@@ -659,35 +677,92 @@
       ambientPalette: { darkRgb: '40,62,68', bloodRgb: '94,38,44' },
       episodeHudGauges: ['serum'],
       windowRect: { x: 256, y: 36, w: 128, h: 62, cx: 320, cy: 67 },
-      playerSpawn: { x: 320, y: 266 },
+      playerSpawn: { x: 320, y: 268 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'medBed1', x: 86, y: 122, w: 114, h: 48 },
-        { id: 'medBed2', x: 440, y: 122, w: 114, h: 48 },
-        { id: 'medCabinet', x: 46, y: 158, w: 50, h: 80 },
-        { id: 'fridge', x: 30, y: 242, w: 46, h: 68 },
-        { id: 'serumTable', x: 252, y: 168, w: 136, h: 56 },
-        { id: 'supplyBox', x: 548, y: 222, w: 40, h: 38 },
+        { id: 'medBed1', x: 88, y: 122, w: 108, h: 44 },
+        { id: 'medBed2', x: 444, y: 122, w: 108, h: 44 },
+        { id: 'medCabinet', x: 46, y: 158, w: 48, h: 78 },
+        { id: 'fridge', x: 30, y: 244, w: 44, h: 64 },
+        { id: 'serumTable', x: 254, y: 170, w: 132, h: 52 },
+        { id: 'supplyBox', x: 548, y: 224, w: 38, h: 36 },
       ],
       interactables: [
-        { id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 6, standPoint: { x: 320, y: 148 }, hoverPoly: [[242, 28], [398, 28], [398, 112], [242, 112]] },
-        { id: 'serumBench', x: 252, y: 162, w: 136, h: 62, anchorX: 318, anchorY: 160, minNight: 6, standPoint: { x: 320, y: 244 }, hoverPoly: [[252, 166], [388, 166], [388, 224], [252, 224]] },
-        { id: 'fridge', x: 30, y: 232, w: 48, h: 80, anchorX: 54, anchorY: 232, minNight: 6, standPoint: { x: 94, y: 274 }, hoverPoly: [[30, 234], [76, 234], [78, 312], [30, 312]] },
-        { id: 'locker', x: 46, y: 136, w: 54, h: 114, anchorX: 74, anchorY: 148, minNight: 6, standPoint: { x: 110, y: 204 }, hoverPoly: [[46, 138], [98, 138], [98, 250], [46, 250]] },
-        { id: 'sprayBottle', x: 356, y: 312, w: 24, h: 38, anchorX: 368, anchorY: 310, minNight: 7, standPoint: { x: 372, y: 316 }, hoverPoly: [[356, 314], [380, 314], [380, 350], [356, 350]] },
-        { id: 'inkstone', x: 296, y: 170, w: 48, h: 32, anchorX: 320, anchorY: 168, minNight: 9, bossOnly: true, standPoint: { x: 320, y: 244 }, hoverPoly: [[296, 170], [344, 170], [344, 202], [296, 202]] },
-        { id: 'phone', x: 358, y: 186, w: 24, h: 20, anchorX: 370, anchorY: 186, minNight: 6, standPoint: { x: 374, y: 244 }, hoverPoly: [[358, 186], [382, 186], [382, 206], [358, 206]] },
-        { id: 'switch', x: 572, y: 176, w: 16, h: 22, anchorX: 578, anchorY: 176, minNight: 6, standPoint: { x: 542, y: 196 }, hoverPoly: [[572, 176], [588, 176], [588, 198], [572, 198]] },
-        { id: 'rules', x: 586, y: 170, w: 20, h: 38, anchorX: 596, anchorY: 170, minNight: 6, standPoint: { x: 548, y: 208 }, hoverPoly: [[586, 170], [606, 170], [606, 208], [586, 208]] },
-        { id: 'supplyBox', x: 548, y: 218, w: 42, h: 46, anchorX: 568, anchorY: 218, minNight: 6, standPoint: { x: 526, y: 248 }, hoverPoly: [[548, 218], [590, 218], [590, 264], [548, 264]] },
-        { id: 'breaker', x: 590, y: 214, w: 28, h: 54, anchorX: 604, anchorY: 214, minNight: 6, standPoint: { x: 568, y: 274 }, hoverPoly: [[590, 214], [618, 214], [618, 268], [590, 268]] },
-        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 6, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+        {
+          id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 6,
+          standPoint: { x: 320, y: 150 },
+          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+        },
+        {
+          id: 'serumBench', x: 254, y: 160, w: 78, h: 56, anchorX: 292, anchorY: 158, minNight: 6,
+          standPoint: { x: 294, y: 242 },
+          hoverPoly: [[255, 170], [268, 162], [312, 160], [332, 170], [331, 208], [292, 214], [255, 206]],
+        },
+        {
+          id: 'fridge', x: 30, y: 232, w: 46, h: 80, anchorX: 54, anchorY: 232, minNight: 6,
+          standPoint: { x: 96, y: 274 },
+          hoverPoly: [[30, 248], [46, 232], [72, 232], [76, 294], [62, 312], [32, 306]],
+        },
+        {
+          id: 'locker', x: 46, y: 136, w: 52, h: 120, anchorX: 74, anchorY: 146, minNight: 6,
+          standPoint: { x: 112, y: 204 },
+          hoverPoly: [[47, 170], [66, 136], [93, 136], [98, 214], [80, 256], [49, 244]],
+        },
+        {
+          id: 'sprayBottle', x: 360, y: 316, w: 18, h: 34, anchorX: 369, anchorY: 314, minNight: 7,
+          standPoint: { x: 374, y: 312 },
+          hoverPoly: [[364, 318], [374, 318], [376, 330], [376, 348], [362, 348], [362, 330]],
+        },
+        {
+          id: 'phone', x: 360, y: 186, w: 22, h: 18, anchorX: 371, anchorY: 185, minNight: 6,
+          standPoint: { x: 372, y: 242 },
+          hoverPoly: [[362, 196], [372, 187], [381, 191], [372, 204]],
+        },
+        {
+          id: 'inkstone', x: 326, y: 168, w: 30, h: 26, anchorX: 341, anchorY: 166, minNight: 9, bossOnly: true,
+          standPoint: { x: 338, y: 242 },
+          hoverPoly: [[327, 176], [335, 168], [352, 170], [356, 186], [344, 194], [328, 190]],
+        },
+        {
+          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 6,
+          standPoint: { x: 540, y: 196 },
+          hoverPoly: [[574, 180], [584, 183], [585, 197], [575, 194]],
+        },
+        {
+          id: 'rules', x: 587, y: 171, w: 18, h: 36, anchorX: 596, anchorY: 170, minNight: 6,
+          standPoint: { x: 546, y: 208 },
+          hoverPoly: [[589, 171], [603, 180], [601, 207], [587, 197]],
+        },
+        {
+          id: 'supplyBox', x: 548, y: 220, w: 38, h: 44, anchorX: 567, anchorY: 220, minNight: 6,
+          standPoint: { x: 524, y: 248 },
+          hoverPoly: [[549, 232], [566, 221], [585, 230], [585, 258], [566, 263], [549, 252]],
+        },
+        {
+          id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 6,
+          standPoint: { x: 566, y: 274 },
+          hoverPoly: [[593, 214], [617, 228], [617, 268], [593, 252]],
+        },
+        {
+          id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 6,
+          standPoint: { x: 320, y: 314 },
+          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+        },
       ],
     },
     3: {
       id: 3,
       title: 'Căn-tin Đêm 108',
       shortName: 'Căn-tin 108',
+      doorName: 'Cửa Cuốn 108',
+      doorInspectVerb: 'kiểm tra khe cửa',
+      doorInspectTag: '👁 KHE CỬA CUỐN 108 · Có bóng người bên ngoài',
+      allowVent: false,
+      hasWindow: true,
+      isOutdoor: false,
+      bossSealCount: 3,
+      inkstoneName: 'Nghiên Mực Chu Sa',
+      inkstoneSpot: 'bàn inox giữa',
       roomKey: 'roomCanteen108',
       floorSurface: 'tile',
       nightIndices: [9, 10, 11, 12],
@@ -695,34 +770,91 @@
       ambientPalette: { darkRgb: '52,48,44', bloodRgb: '98,40,36' },
       episodeHudGauges: ['calendar'],
       windowRect: { x: 256, y: 36, w: 128, h: 62, cx: 320, cy: 67 },
-      playerSpawn: { x: 320, y: 278 },
+      playerSpawn: { x: 320, y: 282 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'stove', x: 70, y: 142, w: 54, h: 70 },
-        { id: 'steelTable0', x: 148, y: 174, w: 86, h: 72 },
-        { id: 'steelTable1', x: 276, y: 174, w: 86, h: 72 },
-        { id: 'steelTable2', x: 404, y: 174, w: 86, h: 72 },
-        { id: 'supplyBox', x: 536, y: 204, w: 52, h: 52 },
+        { id: 'stove', x: 70, y: 146, w: 50, h: 64 },
+        { id: 'steelTable0', x: 156, y: 178, w: 72, h: 62 },
+        { id: 'steelTable1', x: 284, y: 178, w: 72, h: 62 },
+        { id: 'steelTable2', x: 412, y: 178, w: 72, h: 62 },
+        { id: 'supplyBox', x: 538, y: 204, w: 48, h: 50 },
       ],
       interactables: [
-        { id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 10, standPoint: { x: 320, y: 148 }, hoverPoly: [[242, 28], [398, 28], [398, 112], [242, 112]] },
-        { id: 'ghostCounter', x: 126, y: 48, w: 92, h: 60, anchorX: 172, anchorY: 50, minNight: 11, standPoint: { x: 172, y: 148 }, hoverPoly: [[126, 48], [218, 48], [218, 108], [126, 108]] },
-        { id: 'wallCalendar', x: 406, y: 54, w: 36, h: 48, anchorX: 424, anchorY: 54, minNight: 10, standPoint: { x: 424, y: 148 }, hoverPoly: [[406, 54], [442, 54], [442, 102], [406, 102]] },
-        { id: 'gasStove', x: 70, y: 122, w: 56, h: 90, anchorX: 98, anchorY: 124, minNight: 10, standPoint: { x: 132, y: 186 }, hoverPoly: [[70, 122], [126, 122], [126, 212], [70, 212]] },
-        { id: 'fridge', x: 26, y: 132, w: 44, h: 158, anchorX: 52, anchorY: 162, minNight: 10, standPoint: { x: 88, y: 232 }, hoverPoly: [[26, 148], [68, 132], [70, 272], [32, 290]] },
-        { id: 'inkstone', x: 298, y: 180, w: 44, h: 36, anchorX: 320, anchorY: 178, minNight: 13, bossOnly: true, standPoint: { x: 320, y: 262 }, hoverPoly: [[298, 180], [342, 180], [342, 216], [298, 216]] },
-        { id: 'phone', x: 430, y: 196, w: 24, h: 20, anchorX: 442, anchorY: 196, minNight: 10, standPoint: { x: 446, y: 262 }, hoverPoly: [[430, 196], [454, 196], [454, 216], [430, 216]] },
-        { id: 'switch', x: 572, y: 176, w: 16, h: 22, anchorX: 578, anchorY: 176, minNight: 10, standPoint: { x: 540, y: 196 }, hoverPoly: [[572, 176], [588, 176], [588, 198], [572, 198]] },
-        { id: 'rules', x: 586, y: 170, w: 20, h: 38, anchorX: 596, anchorY: 170, minNight: 10, standPoint: { x: 548, y: 206 }, hoverPoly: [[586, 170], [606, 170], [606, 208], [586, 208]] },
-        { id: 'supplyBox', x: 536, y: 202, w: 52, h: 56, anchorX: 562, anchorY: 202, minNight: 10, standPoint: { x: 520, y: 246 }, hoverPoly: [[536, 202], [588, 202], [588, 258], [536, 258]] },
-        { id: 'breaker', x: 590, y: 214, w: 28, h: 54, anchorX: 604, anchorY: 214, minNight: 10, standPoint: { x: 568, y: 274 }, hoverPoly: [[590, 214], [618, 214], [618, 268], [590, 268]] },
-        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 10, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+        {
+          id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 10,
+          standPoint: { x: 320, y: 152 },
+          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+        },
+        {
+          id: 'ghostCounter', x: 126, y: 48, w: 92, h: 60, anchorX: 172, anchorY: 50, minNight: 11,
+          standPoint: { x: 172, y: 152 },
+          hoverPoly: [[127, 49], [216, 49], [216, 100], [220, 107], [124, 107], [127, 100]],
+        },
+        {
+          id: 'wallCalendar', x: 408, y: 54, w: 30, h: 50, anchorX: 423, anchorY: 54, minNight: 10,
+          standPoint: { x: 424, y: 152 },
+          hoverPoly: [[409, 58], [423, 52], [437, 58], [437, 103], [409, 103]],
+        },
+        {
+          id: 'gasStove', x: 70, y: 124, w: 54, h: 90, anchorX: 98, anchorY: 124, minNight: 10,
+          standPoint: { x: 136, y: 196 },
+          hoverPoly: [[71, 164], [85, 130], [114, 130], [124, 152], [124, 198], [108, 216], [72, 214]],
+        },
+        {
+          id: 'fridge', x: 28, y: 132, w: 40, h: 160, anchorX: 52, anchorY: 160, minNight: 10,
+          standPoint: { x: 88, y: 248 },
+          hoverPoly: [[29, 164], [58, 132], [67, 138], [67, 256], [42, 292], [32, 286]],
+        },
+        {
+          id: 'inkstone', x: 304, y: 184, w: 32, h: 28, anchorX: 320, anchorY: 182, minNight: 13, bossOnly: true,
+          standPoint: { x: 320, y: 262 },
+          hoverPoly: [[305, 192], [314, 184], [332, 186], [336, 204], [324, 212], [306, 208]],
+        },
+        {
+          id: 'phone', x: 434, y: 198, w: 20, h: 18, anchorX: 444, anchorY: 198, minNight: 10,
+          standPoint: { x: 448, y: 262 },
+          hoverPoly: [[435, 208], [444, 199], [453, 204], [444, 216]],
+        },
+        {
+          id: 'switch', x: 573, y: 179, w: 13, h: 18, anchorX: 579, anchorY: 178, minNight: 10,
+          standPoint: { x: 536, y: 192 },
+          hoverPoly: [[574, 180], [584, 183], [585, 197], [575, 194]],
+        },
+        {
+          id: 'rules', x: 587, y: 171, w: 18, h: 36, anchorX: 596, anchorY: 170, minNight: 10,
+          standPoint: { x: 534, y: 192 },
+          hoverPoly: [[589, 171], [603, 180], [601, 207], [587, 197]],
+        },
+        {
+          id: 'supplyBox', x: 536, y: 202, w: 50, h: 56, anchorX: 562, anchorY: 202, minNight: 10,
+          standPoint: { x: 516, y: 248 },
+          hoverPoly: [[536, 208], [558, 202], [586, 218], [586, 254], [564, 259], [538, 240]],
+        },
+        {
+          id: 'breaker', x: 592, y: 214, w: 26, h: 54, anchorX: 604, anchorY: 214, minNight: 10,
+          standPoint: { x: 564, y: 278 },
+          hoverPoly: [[593, 214], [617, 228], [617, 268], [593, 252]],
+        },
+        {
+          id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 10,
+          standPoint: { x: 320, y: 314 },
+          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+        },
       ],
     },
     4: {
       id: 4,
       title: 'Phòng Máy Chủ 307',
       shortName: 'Máy Chủ 307',
+      doorName: 'Cửa 307',
+      doorInspectVerb: 'kiểm tra an ninh / CCTV',
+      doorInspectTag: '👁 CẢM BIẾN CỬA 307 · Có người ngoài cửa an ninh',
+      allowVent: true,
+      hasWindow: true,
+      isOutdoor: false,
+      bossSealCount: 3,
+      inkstoneName: 'Nghiên Mực Chu Sa',
+      inkstoneSpot: 'bàn điều khiển 307',
       roomKey: 'roomServer307',
       floorSurface: 'metal',
       nightIndices: [13, 14, 15, 16],
@@ -730,35 +862,96 @@
       ambientPalette: { darkRgb: '34,48,70', bloodRgb: '86,36,56' },
       episodeHudGauges: ['temp'],
       windowRect: { x: 256, y: 36, w: 128, h: 62, cx: 320, cy: 67 },
-      playerSpawn: { x: 320, y: 270 },
+      playerSpawn: { x: 320, y: 274 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'serverRackL', x: 92, y: 124, w: 138, h: 42 },
-        { id: 'serverRackR', x: 408, y: 124, w: 138, h: 42 },
-        { id: 'consoleDesk', x: 214, y: 176, w: 208, h: 62 },
-        { id: 'fridge', x: 78, y: 158, w: 38, h: 44 },
-        { id: 'batteryRack', x: 564, y: 244, w: 46, h: 74 },
+        { id: 'serverRackL', x: 94, y: 124, w: 112, h: 34 },
+        { id: 'serverRackR', x: 434, y: 124, w: 112, h: 34 },
+        { id: 'consoleDesk', x: 230, y: 188, w: 180, h: 46 },
+        { id: 'fridge', x: 80, y: 164, w: 34, h: 38 },
+        { id: 'batteryRack', x: 566, y: 254, w: 42, h: 66 },
       ],
       interactables: [
-        { id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 14, standPoint: { x: 320, y: 148 }, hoverPoly: [[242, 28], [398, 28], [398, 112], [242, 112]] },
-        { id: 'cctvDesk', x: 216, y: 152, w: 106, h: 74, anchorX: 268, anchorY: 152, minNight: 14, standPoint: { x: 268, y: 258 }, hoverPoly: [[216, 152], [322, 152], [322, 226], [216, 226]] },
-        { id: 'serverPc', x: 324, y: 154, w: 98, h: 72, anchorX: 372, anchorY: 154, minNight: 14, standPoint: { x: 372, y: 258 }, hoverPoly: [[324, 154], [422, 154], [422, 226], [324, 226]] },
-        { id: 'emDoorLeftBtn', x: 42, y: 122, w: 34, h: 128, anchorX: 60, anchorY: 162, minNight: 14, standPoint: { x: 96, y: 224 }, hoverPoly: [[42, 124], [76, 124], [76, 250], [42, 250]] },
-        { id: 'emDoorRightBtn', x: 562, y: 122, w: 34, h: 124, anchorX: 578, anchorY: 162, minNight: 14, standPoint: { x: 538, y: 224 }, hoverPoly: [[562, 124], [596, 124], [596, 246], [562, 246]] },
-        { id: 'heater', x: 36, y: 258, w: 36, h: 64, anchorX: 54, anchorY: 258, minNight: 16, standPoint: { x: 94, y: 294 }, hoverPoly: [[36, 258], [72, 258], [72, 322], [36, 322]] },
-        { id: 'batteryRack', x: 564, y: 238, w: 48, h: 92, anchorX: 586, anchorY: 238, minNight: 14, standPoint: { x: 534, y: 288 }, hoverPoly: [[564, 238], [612, 238], [612, 330], [564, 330]] },
-        { id: 'fridge', x: 78, y: 152, w: 40, h: 52, anchorX: 98, anchorY: 152, minNight: 14, standPoint: { x: 128, y: 196 }, hoverPoly: [[78, 152], [118, 152], [118, 204], [78, 204]] },
-        { id: 'inkstone', x: 298, y: 174, w: 44, h: 36, anchorX: 320, anchorY: 172, minNight: 17, bossOnly: true, standPoint: { x: 320, y: 258 }, hoverPoly: [[298, 174], [342, 174], [342, 210], [298, 210]] },
-        { id: 'switch', x: 584, y: 184, w: 16, h: 24, anchorX: 592, anchorY: 184, minNight: 14, standPoint: { x: 544, y: 214 }, hoverPoly: [[584, 184], [600, 184], [600, 208], [584, 208]] },
-        { id: 'rules', x: 596, y: 176, w: 24, h: 48, anchorX: 606, anchorY: 176, minNight: 14, standPoint: { x: 548, y: 222 }, hoverPoly: [[596, 176], [620, 176], [620, 224], [596, 224]] },
-        { id: 'breaker', x: 546, y: 112, w: 26, h: 52, anchorX: 558, anchorY: 112, minNight: 14, standPoint: { x: 534, y: 186 }, hoverPoly: [[546, 112], [572, 112], [572, 164], [546, 164]] },
-        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 14, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+        {
+          id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 14,
+          standPoint: { x: 320, y: 156 },
+          hoverPoly: [[242, 28], [398, 28], [398, 112], [380, 112], [377, 99], [262, 99], [259, 112], [242, 112]],
+        },
+        {
+          id: 'cctvDesk', x: 216, y: 154, w: 102, h: 68, anchorX: 266, anchorY: 152, minNight: 14,
+          standPoint: { x: 268, y: 254 },
+          hoverPoly: [[221, 168], [256, 157], [312, 158], [318, 198], [314, 214], [218, 214]],
+        },
+        {
+          id: 'serverPc', x: 322, y: 154, w: 100, h: 68, anchorX: 372, anchorY: 152, minNight: 14,
+          standPoint: { x: 374, y: 254 },
+          hoverPoly: [[324, 174], [360, 156], [408, 162], [422, 196], [420, 214], [322, 214]],
+        },
+        {
+          id: 'emDoorLeftBtn', x: 44, y: 120, w: 32, h: 132, anchorX: 60, anchorY: 158, minNight: 14,
+          standPoint: { x: 96, y: 226 },
+          hoverPoly: [[44, 146], [66, 120], [74, 126], [76, 222], [54, 252], [46, 246]],
+        },
+        {
+          id: 'emDoorRightBtn', x: 564, y: 120, w: 32, h: 132, anchorX: 580, anchorY: 158, minNight: 14,
+          standPoint: { x: 540, y: 226 },
+          hoverPoly: [[564, 126], [574, 120], [596, 146], [594, 246], [584, 252], [564, 222]],
+        },
+        {
+          id: 'heater', x: 36, y: 260, w: 36, h: 62, anchorX: 54, anchorY: 260, minNight: 16,
+          standPoint: { x: 96, y: 294 },
+          hoverPoly: [[38, 282], [54, 260], [68, 262], [70, 304], [54, 322], [38, 318]],
+        },
+        {
+          id: 'batteryRack', x: 564, y: 238, w: 48, h: 92, anchorX: 586, anchorY: 238, minNight: 14,
+          standPoint: { x: 538, y: 288 },
+          hoverPoly: [[566, 244], [590, 238], [610, 258], [610, 328], [584, 328], [564, 304]],
+        },
+        {
+          id: 'fridge', x: 80, y: 152, w: 36, h: 52, anchorX: 98, anchorY: 152, minNight: 14,
+          standPoint: { x: 132, y: 192 },
+          hoverPoly: [[80, 162], [94, 152], [114, 154], [116, 196], [104, 204], [81, 200]],
+        },
+        {
+          id: 'inkstone', x: 304, y: 180, w: 32, h: 26, anchorX: 320, anchorY: 178, minNight: 17, bossOnly: true,
+          standPoint: { x: 320, y: 254 },
+          hoverPoly: [[305, 188], [314, 180], [332, 182], [336, 198], [324, 206], [306, 202]],
+        },
+        {
+          id: 'switch', x: 588, y: 191, w: 12, h: 20, anchorX: 594, anchorY: 189, minNight: 14,
+          standPoint: { x: 544, y: 214 },
+          hoverPoly: [[589, 192], [598, 196], [598, 210], [589, 206]],
+        },
+        {
+          id: 'rules', x: 598, y: 178, w: 20, h: 60, anchorX: 608, anchorY: 178, minNight: 14,
+          standPoint: { x: 546, y: 224 },
+          hoverPoly: [[601, 178], [617, 194], [615, 238], [598, 220]],
+        },
+        {
+          id: 'breaker', x: 548, y: 112, w: 22, h: 52, anchorX: 558, anchorY: 112, minNight: 14,
+          standPoint: { x: 524, y: 184 },
+          hoverPoly: [[549, 114], [568, 126], [568, 162], [549, 150]],
+        },
+        {
+          id: 'door', x: 288, y: 274, w: 64, h: 86, anchorX: 320, anchorY: 274, minNight: 14,
+          standPoint: { x: 320, y: 314 },
+          hoverPoly: [[289, 274], [351, 274], [351, 359], [289, 359]],
+        },
       ],
     },
     5: {
       id: 5,
       title: 'Cổng Sau & Bến Xe Đêm',
       shortName: 'Bến Xe Đêm',
+      doorName: 'Cổng Rào Sắt',
+      doorInspectVerb: 'quan sát ngoài cổng',
+      doorInspectTag: '👁 CỔNG RÀO SẮT · Có bóng người ngoài cổng đêm',
+      allowVent: false,
+      hasWindow: false,
+      isOutdoor: true,
+      bossSealCount: 4,
+      inkstoneName: 'Ấn Phong Ấn Cổng Sau',
+      inkstoneSpot: 'nắp capo Xe Buýt',
       roomKey: 'roomGateBus',
       floorSurface: 'concrete',
       nightIndices: [17, 18, 19, 20],
@@ -766,24 +959,54 @@
       ambientPalette: { darkRgb: '42,46,60', bloodRgb: '104,34,38' },
       episodeHudGauges: ['fuel'],
       windowRect: { x: 260, y: 42, w: 120, h: 82, cx: 320, cy: 82 },
-      playerSpawn: { x: 320, y: 254 },
+      playerSpawn: { x: 320, y: 256 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'guardBooth', x: 68, y: 124, w: 142, h: 98 },
-        { id: 'busBody', x: 424, y: 132, w: 140, h: 142 },
-        { id: 'fuelDrum', x: 36, y: 220, w: 64, h: 86 },
+        { id: 'guardBooth', x: 66, y: 124, w: 144, h: 90 },
+        { id: 'busBody', x: 428, y: 134, w: 128, h: 132 },
+        { id: 'fuelDrum', x: 36, y: 222, w: 60, h: 80 },
       ],
       interactables: [
-        { id: 'window', x: 254, y: 28, w: 132, h: 114, anchorX: 320, anchorY: 122, minNight: 18, standPoint: { x: 320, y: 158 }, hoverPoly: [[254, 28], [386, 28], [386, 142], [254, 142]] },
-        { id: 'redPhone', x: 92, y: 132, w: 46, h: 44, anchorX: 116, anchorY: 132, minNight: 18, standPoint: { x: 146, y: 236 }, hoverPoly: [[92, 132], [138, 132], [138, 176], [92, 176]] },
-        { id: 'guardBoard', x: 138, y: 108, w: 44, h: 66, anchorX: 160, anchorY: 110, minNight: 18, standPoint: { x: 178, y: 236 }, hoverPoly: [[138, 108], [182, 108], [182, 174], [138, 174]] },
-        { id: 'fuelCan', x: 28, y: 216, w: 84, h: 104, anchorX: 68, anchorY: 224, minNight: 19, standPoint: { x: 124, y: 274 }, hoverPoly: [[28, 216], [112, 216], [112, 320], [28, 320]] },
-        { id: 'busFront', x: 422, y: 130, w: 144, h: 144, anchorX: 486, anchorY: 144, minNight: 18, standPoint: { x: 404, y: 248 }, hoverPoly: [[422, 130], [566, 130], [566, 274], [422, 274]] },
-        { id: 'inkstone', x: 296, y: 186, w: 48, h: 40, anchorX: 320, anchorY: 184, minNight: 21, bossOnly: true, standPoint: { x: 320, y: 246 }, hoverPoly: [[296, 186], [344, 186], [344, 226], [296, 226]] },
-        { id: 'switch', x: 552, y: 130, w: 16, h: 24, anchorX: 560, anchorY: 130, minNight: 18, standPoint: { x: 406, y: 222 }, hoverPoly: [[552, 130], [568, 130], [568, 154], [552, 154]] },
-        { id: 'rules', x: 566, y: 122, w: 30, h: 72, anchorX: 580, anchorY: 126, minNight: 18, standPoint: { x: 408, y: 236 }, hoverPoly: [[566, 122], [596, 122], [596, 194], [566, 194]] },
-        { id: 'breaker', x: 590, y: 212, w: 28, h: 56, anchorX: 604, anchorY: 212, minNight: 18, standPoint: { x: 562, y: 286 }, hoverPoly: [[590, 212], [618, 212], [618, 268], [590, 268]] },
-        { id: 'door', x: 284, y: 274, w: 72, h: 86, anchorX: 320, anchorY: 274, minNight: 18, standPoint: { x: 320, y: 316 }, hoverPoly: [[284, 274], [356, 274], [356, 360], [284, 360]] },
+        {
+          id: 'redPhone', x: 96, y: 144, w: 30, h: 26, anchorX: 112, anchorY: 140, minNight: 18,
+          standPoint: { x: 132, y: 234 },
+          hoverPoly: [[98, 152], [108, 144], [122, 148], [124, 166], [106, 168], [97, 162]],
+        },
+        {
+          id: 'guardBoard', x: 140, y: 108, w: 32, h: 52, anchorX: 156, anchorY: 106, minNight: 18,
+          standPoint: { x: 178, y: 234 },
+          hoverPoly: [[142, 112], [156, 108], [170, 114], [170, 156], [142, 156]],
+        },
+        {
+          id: 'rules', x: 240, y: 106, w: 20, h: 32, anchorX: 250, anchorY: 104, minNight: 18,
+          standPoint: { x: 252, y: 168 },
+          hoverPoly: [[241, 108], [259, 108], [259, 136], [241, 136]],
+        },
+        {
+          id: 'fuelCan', x: 30, y: 218, w: 80, h: 100, anchorX: 68, anchorY: 222, minNight: 19,
+          standPoint: { x: 118, y: 282 },
+          hoverPoly: [[54, 218], [90, 222], [96, 274], [108, 294], [84, 318], [32, 314], [32, 274]],
+        },
+        {
+          id: 'busFront', x: 422, y: 102, w: 144, h: 170, anchorX: 492, anchorY: 148, minNight: 18,
+          standPoint: { x: 402, y: 254 },
+          hoverPoly: [[426, 128], [456, 102], [510, 104], [556, 162], [564, 246], [534, 272], [468, 272], [424, 198]],
+        },
+        {
+          id: 'inkstone', x: 472, y: 204, w: 38, h: 28, anchorX: 491, anchorY: 202, minNight: 21, bossOnly: true,
+          standPoint: { x: 408, y: 262 },
+          hoverPoly: [[474, 212], [486, 204], [506, 206], [510, 224], [496, 232], [474, 228]],
+        },
+        {
+          id: 'breaker', x: 590, y: 214, w: 28, h: 54, anchorX: 604, anchorY: 214, minNight: 18,
+          standPoint: { x: 562, y: 292 },
+          hoverPoly: [[592, 214], [616, 230], [616, 268], [592, 250]],
+        },
+        {
+          id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 18,
+          standPoint: { x: 320, y: 312 },
+          hoverPoly: [[287, 274], [353, 274], [353, 359], [287, 359]],
+        },
       ],
     },
   };
@@ -801,6 +1024,10 @@
   }
   function curEpisodeConfig() {
     return EPISODE_CONFIGS[curEpisodeId()] || EPISODE_CONFIGS[1];
+  }
+  function curBossSealCount() {
+    const n = curNight();
+    return (n && n.bossSeal && Number(n.bossSeal.sealCount)) || (curEpisodeConfig().bossSealCount || 3);
   }
   function curColliders() {
     return curEpisodeConfig().colliders || COLLIDERS;
@@ -1324,21 +1551,24 @@
   }
 
   function addBossTalisman(sourceLabel) {
-    if (!isBossNight() || state.talismanCount >= 3) return;
-    state.talismanCount = Math.min(3, state.talismanCount + 1);
+    const need = curBossSealCount();
+    if (!isBossNight() || state.talismanCount >= need) return;
+    state.talismanCount = Math.min(need, state.talismanCount + 1);
+    const epCfg = curEpisodeConfig();
     const fc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
-    if (state.talismanCount >= 3) {
+    if (state.talismanCount >= need) {
       Sfx.ok();
-      showToast(`🖋 Đủ 3/3 lá bùa trấn trạch (${sourceLabel})! Ra Nghiên Mực Chu Sa bàn giữa kích hoạt đại trận ${fc}!`, 'ok', 5200);
+      showToast(`🖋 Đủ ${need}/${need} bùa (${sourceLabel})! Ra ${epCfg.inkstoneName} (${epCfg.inkstoneSpot}) kích hoạt đại trận ${fc}!`, 'ok', 5200);
     } else {
-      showToast(`🖋 Nghiên Mực Chu Sa tích tụ: ${state.talismanCount}/3 lá bùa (${sourceLabel})!`, 'ok', 3600);
+      showToast(`🖋 ${epCfg.inkstoneName} tích tụ: ${state.talismanCount}/${need} bùa (${sourceLabel})!`, 'ok', 3600);
     }
   }
 
   function triggerBossRitual(fromInkstone = false) {
     const night = curNight();
     if (!night || !night.bossSeal) return;
-    const sc = Number(night.bossSeal.sealCount) || 3;
+    const epCfg = curEpisodeConfig();
+    const sc = curBossSealCount();
     state.bossTriggered = true;
     state.activeEvent = { type: 'boss', timer: 0 };
     state.doorShake = 14;
@@ -1347,61 +1577,122 @@
     Sfx.slam(true);
     Sfx.screech();
     spawnDoorDust(22);
-    npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
-    npcSay('ajie', '我顶住铁门！快写封印！(Mình giữ cửa sắt, mau viết ấn phong ấn!)', 6000);
-    npcSay('linhao', '我锁死插销！大家一定能活下去！(Mình khóa chốt, cả 3 cùng trụ!)', 6000);
+    if (curEpisodeId() === 1) {
+      npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
+      npcSay('ajie', '我顶住铁门！快写封印！(Mình giữ cửa sắt, mau viết ấn phong ấn!)', 6000);
+      npcSay('linhao', '我锁死插销！大家一定能活下去！(Mình khóa chốt, cả 3 cùng trụ!)', 6000);
+    } else if (state.npcs.length) {
+      state.npcs.forEach((n, idx) => {
+        const lines = [
+          '快画封印！我顶住！(Mau vẽ ấn phong ấn! Mình giữ cửa!)',
+          '别怕，大家一起撑住！(Đừng sợ, cùng nhau trụ vững!)',
+          '马上天亮了，坚持住！(Sắp bình minh rồi, cố lên!)',
+        ];
+        npcSay(n.id, lines[idx % lines.length], 6000);
+      });
+    }
     if (fromInkstone) {
-      showToast(`🖋 Đại trận Chu Sa đã mở! Viết tự do ${sc} ấn phong ấn bằng trí nhớ!`, 'ok', 5200);
+      showToast(`🖋 ${epCfg.inkstoneName} đã mở! Viết tự do ${sc} ấn phong ấn bằng trí nhớ!`, 'ok', 5200);
       startBossSealBattle();
     } else {
-      showToast(`🩸 BOSS TRĂNG MÁU TÔNG CỬA!! Chạy ra Cửa 404 (hoặc Nghiên Chu Sa) viết ${sc} ấn phong ấn!`, 'err', 6000);
+      showToast(`🩸 BOSS TRĂNG MÁU TÔNG ${epCfg.doorName.toUpperCase()}!! Chạy ra ${epCfg.doorName} hoặc ${epCfg.inkstoneName} viết ${sc} ấn phong ấn!`, 'err', 6000);
     }
   }
 
   function computeObjectiveHint() {
     if (state.phase !== 'play') return '';
-    if (state.bloodMoonSeq.active) return '🩸 00:00 — TRĂNG MÁU ĐANG THỨC GIẤC NGOÀI CỬA SỔ…';
+    const ep = curEpisodeId();
+    const epCfg = curEpisodeConfig();
+    if (state.bloodMoonSeq.active) {
+      return epCfg.isOutdoor
+        ? '🩸 00:00 — TRĂNG MÁU ĐANG BỪNG SÁNG TRÊN BẦU TRỜI CỔNG SAU…'
+        : '🩸 00:00 — TRĂNG MÁU ĐANG THỨC GIẤC NGOÀI CỬA SỔ…';
+    }
     const nightNum = state.nightIdx + 1;
     const bossNow = isBossNight();
+    const bossNeed = curBossSealCount();
     const bossFc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
     if (state.tranceEvent) {
       const tn = state.npcs.find((n) => n.id === state.tranceEvent.npcId);
       return `🌀 KHẨN CẤP (${Math.ceil(state.tranceEvent.timer)}s): ${tn ? tn.name : 'Bạn'} bị MÊ MẨN đòi mở cửa! Đánh thức hoặc dùng Bùa Đồng Tiền!`;
     }
-    if (state.eyeSweep.phase !== 'idle') return '⚠ CẢNH BÁO: Tắt đèn trần, tắt đèn pin [F] & kéo rèm cửa sổ!';
-    if (state.activeEvent && state.activeEvent.type === 'boss') return `🩸 BOSS TÔNG CỬA · Chạy ra Cửa 404 vẽ bùa phong ấn ${bossFc}!`;
-    if (state.activeEvent && state.activeEvent.type === 'slam') return '⚔ Zombie đang đập cửa · Chạy ra Cửa 404 giải Hệ Thống!';
+    if (state.infectedNpcId) {
+      const bn = state.npcs.find((n) => n.id === state.infectedNpcId);
+      return `💉 KHẨN CẤP (${Math.ceil(state.biteCountdown)}s): ${bn ? bn.name : 'Đồng đội'} bị cắn! Pha Huyết Thanh & bấm tiêm ngay!`;
+    }
+    if (state.eyeSweep.phase !== 'idle') {
+      return epCfg.hasWindow
+        ? '⚠ CẢNH BÁO: Tắt đèn trần, tắt đèn pin [F] & kéo rèm cửa sổ!'
+        : '⚠ CẢNH BÁO: Con Mắt Trăng Máu đang quét sân! Tắt đèn pin [F] hoặc bật Đèn Pha Bốt Gác!';
+    }
+    if (state.activeEvent && state.activeEvent.type === 'boss') {
+      return `🩸 BOSS TÔNG ${epCfg.doorName.toUpperCase()} · Ra ${epCfg.doorName} hoặc ${epCfg.inkstoneName} vẽ ấn ${bossFc}!`;
+    }
+    if (state.activeEvent && state.activeEvent.type === 'slam') {
+      return `⚔ Quái đang đập ${epCfg.doorName} · Chạy ra ${epCfg.doorName} giải Hệ Thống!`;
+    }
+    if (state.zombieRush && state.zombieRush.phase === 'rush') {
+      return `🩸 ZOMBIE RUSH (${Math.ceil(state.zombieRush.timer)}s) · Chạy ra ${epCfg.doorName} chặn 3 câu!`;
+    }
     if (state.blackoutActive) return '⚡ Mất điện · Bật đèn pin [F] gạt Cầu dao tường phải!';
-    if (state.windowShadow.active && !state.curtainClosed) return '👁 Bóng đen ngoài cửa sổ · Chạy lại kéo rèm trong 10s!';
+    if (epCfg.hasWindow && state.windowShadow.active && !state.curtainClosed) return '👁 Bóng đen ngoài cửa sổ · Chạy lại kéo rèm trong 10s!';
+    if (state.calendarAnomaly) return `📅 Lịch Tường sai ngày (${Math.ceil(state.calendarAnomaly.timer)}s) · Chạy lại xé tờ lịch máu ngay!`;
+    if (state.ghostOrder) return `🛎 Quầy Ma gọi món (${Math.ceil(state.ghostOrder.timer)}s) · Chạy ra ô quầy chia cơm đáp lễ!`;
+    if (state.clockSyncPending) return `💻 Lệch giờ Máy Chủ (${Math.ceil(state.clockSyncPending.timer)}s) · Ra Máy Chủ 307 đồng bộ giờ!`;
+    if (state.corridorThreat) return `📹 Cảnh báo CCTV hành lang ${state.corridorThreat.side === 'left' ? 'TRÁI' : 'PHẢI'} · Khóa đúng Cửa Điện Từ!`;
+    if (state.phoneCallActive) return `☎ Điện Thoại Đỏ đang reo (${Math.ceil(state.phoneCallTimer)}s) · Ra Bốt Gác nghe máy!`;
     if (state.activeEvent && state.activeEvent.type === 'knock') {
       if (state.activeEvent.knock && state.activeEvent.knock.isHaoArrival) {
         return '🚪 Lâm Hạo (P.403) đang gõ cửa xin trú nhờ · Ra soi mắt thần!';
       }
-      return '🚪 Có tiếng gõ cửa · Ra Cửa 404 soi mắt thần ngay (tránh >12s)!';
+      return `🚪 Có tiếng gõ ${epCfg.doorName} · Ra ${epCfg.doorInspectVerb} ngay (tránh >12s)!`;
     }
+    if (state.crawler) return '🪳 Crawler đang bò sát sàn · Rọi đèn pin [F] hoặc bấm Bình Xịt Cồn!';
+    if (state.underTableLurker) return `🐾 Quái dưới gầm bàn #${state.underTableLurker.tableIdx + 1} · Rọi đèn pin [F] vào dấu [!] 2 giây!`;
     if (state.shadowLurker) return '🔦 Bóng Đen trong góc tối · Nhìn dấu đỏ [!] & rọi đèn pin [F] đốt tan ngay!';
-    if (bossNow && state.talismanCount >= 3 && !state.bossTriggered) {
-      return `🖋 Đủ 3/3 bùa trấn trạch! Chạy ra Nghiên Mực Chu Sa bàn giữa kích hoạt phong ấn ${bossFc}!`;
+    if (bossNow && state.talismanCount >= bossNeed && !state.bossTriggered) {
+      return `🖋 Đủ ${bossNeed}/${bossNeed} bùa! Chạy ra ${epCfg.inkstoneName} (${epCfg.inkstoneSpot}) kích hoạt phong ấn ${bossFc}!`;
     }
-    if (state.kettle.ready) return '🍜 Mì ly chín rồi · Ra bàn giữa ăn ngay (+38% Đói · +15% Tỉnh táo)';
-    if (state.hunger < 15) return '⚠ ĐÓI LẢ (<15%) · Đang tụt Tỉnh táo! Mở Tủ lạnh / Pha mì nóng ngay!';
+    if (ep === 1 && state.kettle.ready) return '🍜 Mì ly chín rồi · Ra bàn giữa ăn ngay (+38% Đói · +15% Tỉnh táo)';
+    if (ep === 4 && state.bodyTemp < 40) return '❄️ Thân Nhiệt < 40% · Bật Máy Sưởi góc trái dưới ngay!';
+    if (ep === 5 && state.carryingFuel) return '⛽ Đang xách Can Xăng · Chạy sang Đầu Xe Buýt nạp nhiên liệu (+25%)!';
+    if (state.hunger < 15) {
+      return ep === 3
+        ? '⚠ ĐÓI LẢ (<15%) · Mở Kho Lạnh hoặc nấu cơm trên Bếp Ga ngay!'
+        : (ep === 5 ? '⚠ ĐÓI LẢ (<15%) · Dùng đồ ăn trong Kho đồ [E] ngay!' : '⚠ ĐÓI LẢ (<15%) · Đang tụt Tỉnh táo! Mở Tủ lạnh / dùng đồ ăn ngay!');
+    }
     if (state.battery < 30) {
-      return nightNum >= 4 && state.generatorCooldown <= 0
-        ? '⚠ Pin < 30% → Quay Máy Phát Điện góc trái dưới hoặc dùng Pin [E]!'
-        : '⚠ Pin < 30% → Tắt đèn pin [F] hoặc dùng Pin dự phòng [E]!';
+      if (ep === 1 && nightNum >= 4 && state.generatorCooldown <= 0) return '⚠ Pin < 30% → Quay Máy Phát Điện góc trái dưới hoặc dùng Pin [E]!';
+      if (ep === 4 && state.batteryRackCd <= 0) return '⚠ Pin < 30% → Nạp khẩn cấp tại Tủ Ắc Quy góc phải dưới!';
+      return '⚠ Pin < 30% → Tắt đèn pin [F] hoặc dùng Pin dự phòng [E]!';
     }
-    if (state.hunger < 40) return '🍜 Đói < 40% (chậm & run tay) → Mở Tủ lạnh hoặc Pha mì nóng!';
-    if (state.air < 35) return '⚠ Tỉnh táo < 35% (ảo giác!) → Trấn an NPC / ăn nóng / thông gió!';
+    if (state.hunger < 40) {
+      return ep === 3 ? '🍳 Đói < 40% → Mở Kho Lạnh hoặc nấu cơm Bếp Ga!' : (ep === 5 ? '⚠ Đói < 40% → Dùng đồ ăn trong Kho đồ [E]!' : '🍜 Đói < 40% (chậm & run tay) → Mở Tủ lạnh hoặc dùng đồ ăn!');
+    }
+    if (state.air < 35) {
+      return epCfg.allowVent
+        ? `⚠ Tỉnh táo < 35% (ảo giác!) → Trấn an NPC / ăn nóng / hé ${epCfg.doorName}!`
+        : '⚠ Tỉnh táo < 35% (ảo giác!) → Trấn an đồng đội hoặc ăn nóng ngay!';
+    }
     if (!state.bloodTriggered) {
       if (nightNum === 2) return '📻 Mở khóa mới: Đài Radio bàn giữa · Chờ tin Lâm Hạo (P.403) trên WeChat [Q]';
       if (nightNum === 3) return '🪙 Mở khóa mới: Bùa Đồng Tiền cạnh cửa 404 · Cảnh giác NPC bị Mê Mẩn!';
       if (nightNum === 4) return '⚡⛓ Mở khóa mới: Máy Phát Điện (góc trái dưới) & Dây Xích An Toàn trên cửa 404';
-      if (bossNow) return `🖋 Nghiên Mực Chu Sa bàn giữa (${state.talismanCount}/3 bùa) · Chuẩn bị phong ấn Boss ${bossFc}!`;
+      if (bossNow) return `🖋 ${epCfg.inkstoneName} (${state.talismanCount}/${bossNeed} bùa · ${epCfg.inkstoneSpot}) · Chuẩn bị phong ấn Boss ${bossFc}!`;
+      if (ep === 2) return '🧪 Trạm 502 · Pha dự trữ 1 ống Huyết Thanh tại bàn thuốc & đọc Quy Tắc [R]';
+      if (ep === 3) return '📅 Căn-tin 108 · Ghi nhớ ngày thật trong Quy Tắc [R] & canh Lịch Tường';
+      if (ep === 4) return '📹 Phòng Máy Chủ 307 · Kiểm tra CCTV, Cửa Điện Từ & Quy Tắc [R]';
+      if (ep === 5) return '🚌 Bến Xe Đêm · Kiểm tra Bốt Gác, Quy Tắc [R] & chuẩn bị nhiên liệu Xe Buýt';
       return '🌙 Chuẩn bị trước 00:00 · Đọc Quy Tắc [R] & WeChat [Q]';
     }
-    if (bossNow) return `🖋 Tích bùa Nghiên Chu Sa (${state.talismanCount}/3): đẩy quái / Radio / cứu NPC / học nhanh`;
-    if (nightNum >= 4 && !state.chainIntact) return '⛓ Dây Xích An Toàn đã đứt · Ra Cửa 404 sửa lại khi hành lang yên tĩnh!';
-    return '🩸 Sống sót đến 05:00 · Lắng nghe tiếng gõ cửa & giữ Pin';
+    if (bossNow) {
+      return ep === 5
+        ? `🖋 Tích bùa ${epCfg.inkstoneName} (${state.talismanCount}/${bossNeed}): đổ xăng / đẩy quái / nghe điện thoại / học nhanh`
+        : `🖋 Tích bùa ${epCfg.inkstoneName} (${state.talismanCount}/${bossNeed}): đẩy quái / giải sự kiện / học nhanh`;
+    }
+    if (ep === 1 && nightNum >= 4 && !state.chainIntact) return '⛓ Dây Xích An Toàn đã đứt · Ra Cửa 404 sửa lại khi hành lang yên tĩnh!';
+    if (ep === 5 && state.busFuel < 100 && nightNum >= 19) return `⛽ Nhiên liệu Xe Buýt: ${Math.round(state.busFuel)}% · Xách Can Xăng bên trái nạp vào xe!`;
+    return `🩸 Sống sót đến 05:00 tại ${epCfg.shortName} · Cảnh giác ${epCfg.doorName} & giữ Pin`;
   }
 
   function spawnDoorDust(count = 10) {
@@ -1610,17 +1901,17 @@
       const list = [
         makeEpisodeNpc({
           id: 'tinh', name: 'Trần Tĩnh', zhName: '陈静', spriteKey: 'tinh', voiceProfile: 'tinh',
-          portraitUrl: ASSET_URLS.portraitTinh, x: 422, y: 162, patrolX: 392, patrolY: 166, dir: 'left', breathPhase: 0.4,
-          hint: 'Có thể pha dự trữ tối đa 1 ống Huyết Thanh tại bàn giữa để cứu đồng đội bị cắn!',
+          portraitUrl: ASSET_URLS.portraitTinh, x: 420, y: 196, patrolX: 416, patrolY: 238, dir: 'left', breathPhase: 0.4,
+          hint: 'Có thể pha dự trữ tối đa 1 ống Huyết Thanh tại bàn thuốc giữa để cứu đồng đội bị cắn!',
           orderLabel: '🧪 Canh bàn pha Huyết Thanh & giữ tỉnh táo',
         }),
       ];
       if (nightNum >= 7) {
         list.push(makeEpisodeNpc({
           id: 'nhien', name: 'Tô Nhiên', zhName: '苏然', spriteKey: 'nhien', voiceProfile: 'nhien',
-          portraitUrl: ASSET_URLS.portraitNhien, x: 164, y: 248, patrolX: 224, patrolY: 274, dir: 'right', breathPhase: 1.4,
+          portraitUrl: ASSET_URLS.portraitNhien, x: 174, y: 254, patrolX: 222, patrolY: 274, dir: 'right', breathPhase: 1.4,
           hint: 'Khi Crawler bò qua khe sát sàn, rọi Đèn pin [F] 2.2s hoặc bấm Bình Xịt Cồn sát cửa!',
-          orderLabel: '🛡 Gác cửa 502 (-35% sát thương Rush)',
+          orderLabel: '🛡 Gác Cửa Sắt 502 (-35% sát thương Rush)',
         }));
       }
       return list;
@@ -1629,15 +1920,15 @@
       const list = [
         makeEpisodeNpc({
           id: 'vuong', name: 'Lão Vương', zhName: '老王', spriteKey: 'vuong', voiceProfile: 'vuong',
-          portraitUrl: ASSET_URLS.portraitVuong, x: 146, y: 246, patrolX: 214, patrolY: 256, dir: 'right', breathPhase: 0.6,
+          portraitUrl: ASSET_URLS.portraitVuong, x: 118, y: 274, patrolX: 172, patrolY: 286, dir: 'right', breathPhase: 0.6,
           hint: 'Nhớ ngày thật trong Quy Tắc [R] — khi Lịch Tường nhảy sai lập tức chạy lại xé!',
-          orderLabel: '🍳 Canh bếp & giữ cửa cuốn (-35% sát thương)',
+          orderLabel: '🍳 Canh bếp & giữ Cửa Cuốn 108 (-35% sát thương)',
         }),
       ];
       if (nightNum >= 11) {
         list.push(makeEpisodeNpc({
           id: 'dao', name: 'Lục Dao', zhName: '陆瑶', spriteKey: 'dao', voiceProfile: 'dao',
-          portraitUrl: ASSET_URLS.portraitDao, x: 468, y: 168, patrolX: 432, patrolY: 238, dir: 'left', breathPhase: 1.8,
+          portraitUrl: ASSET_URLS.portraitDao, x: 384, y: 162, patrolX: 384, patrolY: 266, dir: 'left', breathPhase: 1.8,
           hint: 'Mèo Đen chạy tới gầm bàn inox nào xù lông rít thì lập tức rọi Đèn pin [F] xuống đó 2 giây!',
           orderLabel: '🐱 Quan sát Mèo Đen & cảnh báo gầm bàn',
         }));
@@ -1648,13 +1939,13 @@
       return [
         makeEpisodeNpc({
           id: 'chuminh', name: 'Chu Minh', zhName: '周明', spriteKey: 'chuminh', voiceProfile: 'chuminh',
-          portraitUrl: ASSET_URLS.portraitChuMinh, x: 218, y: 164, patrolX: 246, patrolY: 234, dir: 'down', breathPhase: 0.5,
+          portraitUrl: ASSET_URLS.portraitChuMinh, x: 184, y: 266, patrolX: 214, patrolY: 280, dir: 'right', breathPhase: 0.5,
           hint: 'Mở CCTV kiểm tra quái hành lang Trái/Phải rồi khóa đúng Cửa Điện Từ 5 giây!',
           orderLabel: '💻 Hỗ trợ máy chủ & tiết kiệm pin CCTV',
         }),
         makeEpisodeNpc({
           id: 'covuong', name: 'Cô Vương', zhName: '王老师', spriteKey: 'covuong', voiceProfile: 'covuong',
-          portraitUrl: ASSET_URLS.portraitCoVuong, x: 436, y: 166, patrolX: 416, patrolY: 244, dir: 'left', breathPhase: 1.9,
+          portraitUrl: ASSET_URLS.portraitCoVuong, x: 456, y: 266, patrolX: 428, patrolY: 280, dir: 'left', breathPhase: 1.9,
           hint: 'Khi Mưa Lạnh ập xuống, bật Máy Sưởi giữ Thân Nhiệt > 35% và nhớ tắt để tiết kiệm Pin!',
           orderLabel: '🔥 Canh Máy Sưởi & giữ vững tinh thần',
         }),
@@ -1664,19 +1955,19 @@
       return [
         makeEpisodeNpc({
           id: 'trieu', name: 'Lão Triệu', zhName: '老赵', spriteKey: 'trieu', voiceProfile: 'trieu',
-          portraitUrl: ASSET_URLS.portraitTrieu, x: 408, y: 236, patrolX: 440, patrolY: 252, dir: 'left', breathPhase: 0.3,
+          portraitUrl: ASSET_URLS.portraitTrieu, x: 382, y: 232, patrolX: 372, patrolY: 266, dir: 'left', breathPhase: 0.3,
           hint: 'Xách Can Xăng bên trái chạy sang Đầu Xe Buýt trả lời 1 câu để nạp +25% Nhiên Liệu!',
           orderLabel: '🚌 Kiểm tra động cơ & hộ tống nạp xăng',
         }),
         makeEpisodeNpc({
           id: 'ajie', name: 'A Kiệt', zhName: '阿杰', spriteKey: 'ajie', voiceProfile: 'kiet',
-          portraitUrl: ASSET_URLS.portraitKiet, x: 216, y: 274, patrolX: 256, patrolY: 288, dir: 'right', breathPhase: 1.3,
-          hint: 'Bấm Bảng Công Tắc trong bốt để bật Đèn Pha quét sạch Bóng Đen hoặc bấm Còi Hú giảm áp lực cổng!',
-          orderLabel: '🛡 Gác Cổng Sắt (-35% sát thương)',
+          portraitUrl: ASSET_URLS.portraitKiet, x: 244, y: 292, patrolX: 274, patrolY: 294, dir: 'right', breathPhase: 1.3,
+          hint: 'Bấm Bảng Công Tắc ở ô kính Bốt Gác để bật Đèn Pha quét sạch Bóng Đen hoặc bấm Còi Hú giảm áp lực cổng!',
+          orderLabel: '🛡 Gác Cổng Rào Sắt (-35% sát thương)',
         }),
         makeEpisodeNpc({
           id: 'nhien', name: 'Tô Nhiên', zhName: '苏然', spriteKey: 'nhien', voiceProfile: 'nhien',
-          portraitUrl: ASSET_URLS.portraitNhien, x: 164, y: 216, patrolX: 204, patrolY: 222, dir: 'right', breathPhase: 2.1,
+          portraitUrl: ASSET_URLS.portraitNhien, x: 232, y: 206, patrolX: 256, patrolY: 220, dir: 'right', breathPhase: 2.1,
           hint: 'Nghe kỹ Điện Thoại Đỏ: đúng đồng đội thì Xác nhận (+15% Tỉnh táo), giọng giả lập tức Dập máy!',
           orderLabel: '☎ Canh Điện Thoại Đỏ & cảnh báo sương mù',
         }),
@@ -1880,9 +2171,24 @@
     if (state.phase !== 'nightIntro') return;
     const nightNum = state.nightIdx + 1;
     const night = curNight();
+    const ep = curEpisodeId();
+    const epCfg = curEpisodeConfig();
     state.phase = 'play';
     state.nightIntroTimer = 0;
-    const spotMap = { 2: ['radio'], 3: ['coinCharm'], 4: ['generator', 'door'] };
+    const spotMap = {
+      2: ['radio'],
+      3: ['coinCharm'],
+      4: ['generator', 'door'],
+      6: ['serumBench'],
+      7: ['sprayBottle'],
+      10: ['wallCalendar', 'gasStove'],
+      11: ['ghostCounter'],
+      14: ['cctvDesk', 'emDoorLeftBtn', 'emDoorRightBtn'],
+      15: ['serverPc'],
+      16: ['heater'],
+      18: ['guardBoard', 'redPhone'],
+      19: ['fuelCan', 'busFront'],
+    };
     if (isBossNight()) state.unlockSpotlight = { ids: ['inkstone'], timer: 2.5 };
     else state.unlockSpotlight = spotMap[nightNum] ? { ids: spotMap[nightNum], timer: 2.5 } : null;
     renderShell();
@@ -1892,15 +2198,27 @@
       if (d && d.zh) npcSay(npc.id, `${d.zh} (${d.vi})`, 5200);
     });
     const fc = (night && night.bossSeal && night.bossSeal.finalChar) || '门';
-    const introMsg = nightNum === 2
-      ? `📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!`
-      : nightNum === 3
-        ? `🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!`
-        : nightNum === 4
-          ? `⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!`
-          : isBossNight()
-            ? `🖋 ${night.title} — Nghiên Mực Chu Sa bàn giữa đã kích hoạt! Tích 3/3 bùa hoặc trụ tới 04:24 để phong ấn ${fc}!`
-            : `🌙 ${night.title} — Quản lý Cửa · Pin · Đói · Tỉnh táo đến 05:00!`;
+    const need = curBossSealCount();
+    const customIntro = {
+      2: '📻 Đêm 2 mở khóa: Đài Radio Dò Sóng (bàn giữa) & sắp có Lâm Hạo (P.403) tới gõ cửa!',
+      3: '🪙 Đêm 3 mở khóa: Bùa Đồng Tiền (cạnh cửa 404) — cảnh giác sự kiện NPC Mê Mẩn!',
+      4: '⚡⛓ Đêm 4 mở khóa: Máy Phát Điện Quay Tay (góc trái dưới) & Dây Xích An Toàn trên cửa 404!',
+      6: '🧪 Trạm Cách Ly 502 · Pha dự trữ Huyết Thanh 血清 tại bàn thuốc & cảnh giác tiếng gõ Cửa Sắt 502!',
+      7: '🪳 Đêm 7 · Cảnh giác Crawler bò sát sàn — dùng Đèn Pin [F] hoặc Bình Xịt Cồn sát Cửa Sắt 502!',
+      8: '🩸 Đêm 8 · Nguy cơ Mưa Máu & Zombie Rush 3 câu dồn dập — chuẩn bị sẵn Huyết Thanh!',
+      10: '📅 Căn-tin Đêm 108 · Ghi nhớ ngày thật trong Quy Tắc [R], xé Lịch Máu sai & nấu cơm Bếp Ga!',
+      11: '🛎 Đêm 11 · Canh Ô Quầy Ma gọi món & theo dõi Mèo Đen cảnh báo Quái Gầm Bàn!',
+      12: '🐾 Đêm 12 · Lịch Máu, Quầy Ma & Quái Gầm Bàn tấn công liên hoàn — giữ vững Cửa Cuốn 108!',
+      14: '📹 Phòng Máy Chủ 307 · Soi CCTV 3 góc và khóa đúng Cửa Điện Từ Trái / Phải kịp lúc!',
+      15: '💻 Đêm 15 · Đồng bộ giờ Máy Chủ 307 khi đồng hồ lệch & tiết kiệm Pin Tủ Ắc Quy!',
+      16: '❄️ Đêm 16 · Cảnh báo Mưa Lạnh hạ Thân Nhiệt — bật Máy Sưởi góc trái dưới kịp thời!',
+      18: '🚨 Cổng Sau & Bến Xe Đêm · Canh Điện Thoại Đỏ & Bảng Đèn Pha/Còi Hú ở ô kính Bốt Gác!',
+      19: '⛽ Đêm 19 · Xách Can Xăng bên trái nạp đầy nhiên liệu Đầu Xe Buýt để chuẩn bị thoát hiểm!',
+      20: '🚌 Đêm 20 · Áp sát bình minh — giữ vững Cổng Rào Sắt, nạp xăng & phân biệt Điện Thoại Đỏ!',
+    };
+    const introMsg = isBossNight()
+      ? `🖋 ${night.title} — ${epCfg.inkstoneName} (${epCfg.inkstoneSpot}) đã kích hoạt! Tích ${need}/${need} bùa hoặc trụ tới 04:24 để phong ấn ${fc}!`
+      : (customIntro[nightNum] || `🌙 ${night.title} — Trụ vững tới 05:00 tại ${epCfg.title}!`);
     showToast(introMsg, '', 5200);
   }
 
@@ -3039,7 +3357,7 @@
           if (noteEl) { noteEl.className = 'rpg-boss-note'; noteEl.textContent = state.bossCtx.mistakeMsg; }
           updateHudDom();
           if (state.doorHp <= 0) {
-            triggerBossDefeat('Viết sai quá nhiều nét — Boss Trăng Máu đã tông vỡ cánh cửa Phòng 404!');
+            triggerBossDefeat(`Viết sai quá nhiều nét — Boss Trăng Máu đã tông vỡ ${curEpisodeConfig().doorName}!`);
           }
         },
         onComplete: () => {
@@ -3305,7 +3623,7 @@
     if (tgt.id === 'coinCharm') { useCoinCharm(); return; }
     if (tgt.id === 'generator') { startGeneratorCrank(); return; }
     if (tgt.id === 'inkstone') {
-      if (state.talismanCount >= 3) {
+      if (state.talismanCount >= curBossSealCount()) {
         triggerBossRitual(true);
       } else {
         Sfx.switchClick();
@@ -3437,30 +3755,76 @@
     return true;
   }
 
-  // Lightweight 32 x 18 grid A* pathfinder (navigates smoothly around Center Table & beds/lockers)
-  const GRID_COLS = 32;
-  const GRID_ROWS = 18;
-  const CELL_W = CW / GRID_COLS; // 20px
-  const CELL_H = CH / GRID_ROWS; // 20px
+  // Cached 40 x 24 grid A* pathfinder with corner-cut protection + LOS waypoint smoothing
+  const GRID_COLS = 40;
+  const GRID_ROWS = 24;
+  const CELL_W = CW / GRID_COLS; // 16px
+  const CELL_H = CH / GRID_ROWS; // 15px
+  let navGridEpId = -1;
+  let navGridWalkable = new Uint8Array(GRID_COLS * GRID_ROWS);
 
   function cellCenter(gx, gy) {
     return { x: gx * CELL_W + CELL_W * 0.5, y: gy * CELL_H + CELL_H * 0.5 };
   }
 
+  function ensureNavGrid() {
+    const epId = curEpisodeId();
+    if (navGridEpId === epId) return navGridWalkable;
+    navGridEpId = epId;
+    for (let gy = 0; gy < GRID_ROWS; gy++) {
+      for (let gx = 0; gx < GRID_COLS; gx++) {
+        const pt = cellCenter(gx, gy);
+        navGridWalkable[gy * GRID_COLS + gx] = isPointWalkable(pt.x, pt.y) ? 1 : 0;
+      }
+    }
+    return navGridWalkable;
+  }
+
+  function hasWalkableLineOfSight(ax, ay, bx, by) {
+    const dist = Math.hypot(bx - ax, by - ay);
+    const steps = Math.max(2, Math.ceil(dist / 6));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      if (!isPointWalkable(ax + (bx - ax) * t, ay + (by - ay) * t)) return false;
+    }
+    return true;
+  }
+
+  function smoothWaypoints(sx, sy, pts) {
+    if (pts.length <= 1) return pts;
+    const out = [];
+    let curX = sx, curY = sy;
+    let idx = 0;
+    while (idx < pts.length) {
+      let best = idx;
+      for (let j = pts.length - 1; j > idx; j--) {
+        if (hasWalkableLineOfSight(curX, curY, pts[j].x, pts[j].y)) {
+          best = j;
+          break;
+        }
+      }
+      out.push(pts[best]);
+      curX = pts[best].x;
+      curY = pts[best].y;
+      idx = best + 1;
+    }
+    return out;
+  }
+
   function nearestWalkableCell(x, y) {
+    const grid = ensureNavGrid();
     const baseX = Math.max(0, Math.min(GRID_COLS - 1, Math.floor(x / CELL_W)));
     const baseY = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(y / CELL_H)));
-    const cc = cellCenter(baseX, baseY);
-    if (isPointWalkable(cc.x, cc.y)) return { gx: baseX, gy: baseY };
+    if (grid[baseY * GRID_COLS + baseX]) return { gx: baseX, gy: baseY };
     let best = null;
     let bestD = Infinity;
-    for (let r = 1; r <= 6; r++) {
+    for (let r = 1; r <= 10; r++) {
       for (let dy = -r; dy <= r; dy++) {
         for (let dx = -r; dx <= r; dx++) {
           const gx = baseX + dx, gy = baseY + dy;
           if (gx < 0 || gx >= GRID_COLS || gy < 0 || gy >= GRID_ROWS) continue;
+          if (!grid[gy * GRID_COLS + gx]) continue;
           const pt = cellCenter(gx, gy);
-          if (!isPointWalkable(pt.x, pt.y)) continue;
           const d = Math.hypot(pt.x - x, pt.y - y);
           if (d < bestD) { bestD = d; best = { gx, gy }; }
         }
@@ -3471,6 +3835,11 @@
   }
 
   function findPathAStar(sx, sy, gxRaw, gyRaw) {
+    const grid = ensureNavGrid();
+    const finalPt = isPointWalkable(gxRaw, gyRaw) ? { x: gxRaw, y: gyRaw } : null;
+    if (finalPt && hasWalkableLineOfSight(sx, sy, finalPt.x, finalPt.y)) {
+      return [finalPt];
+    }
     const start = nearestWalkableCell(sx, sy);
     const goal = nearestWalkableCell(gxRaw, gyRaw);
     const key = (x, y) => y * GRID_COLS + x;
@@ -3479,12 +3848,14 @@
     const fScore = new Float32Array(total).fill(Infinity);
     const cameFrom = new Int16Array(total).fill(-1);
     const closed = new Uint8Array(total);
+    const inOpen = new Uint8Array(total);
     const startK = key(start.gx, start.gy);
     const goalK = key(goal.gx, goal.gy);
 
     gScore[startK] = 0;
     fScore[startK] = Math.hypot(goal.gx - start.gx, goal.gy - start.gy);
     const open = [startK];
+    inOpen[startK] = 1;
     const dirs = [
       [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
       [1, 1, 1.414], [-1, 1, 1.414], [1, -1, 1.414], [-1, -1, 1.414],
@@ -3497,6 +3868,7 @@
         if (fScore[open[i]] < fScore[open[bestI]]) bestI = i;
       }
       const cur = open.splice(bestI, 1)[0];
+      inOpen[cur] = 0;
       if (cur === goalK) { found = true; break; }
       if (closed[cur]) continue;
       closed[cur] = 1;
@@ -3507,21 +3879,17 @@
         const nx = cx + dx, ny = cy + dy;
         if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) continue;
         const nk = key(nx, ny);
-        if (closed[nk]) continue;
-        const pt = cellCenter(nx, ny);
-        if (!isPointWalkable(pt.x, pt.y)) continue;
-        // Prevent corner clipping diagonally around center table/furniture
+        if (closed[nk] || !grid[nk]) continue;
+        // Strict corner-cut protection around furniture & desk edges
         if (dx !== 0 && dy !== 0) {
-          const pA = cellCenter(cx + dx, cy);
-          const pB = cellCenter(cx, cy + dy);
-          if (!isPointWalkable(pA.x, pA.y) || !isPointWalkable(pB.x, pB.y)) continue;
+          if (!grid[key(cx + dx, cy)] || !grid[key(cx, cy + dy)]) continue;
         }
         const tentG = gScore[cur] + cost;
         if (tentG < gScore[nk]) {
           cameFrom[nk] = cur;
           gScore[nk] = tentG;
           fScore[nk] = tentG + Math.hypot(goal.gx - nx, goal.gy - ny);
-          if (!open.includes(nk)) open.push(nk);
+          if (!inOpen[nk]) { open.push(nk); inOpen[nk] = 1; }
         }
       }
     }
@@ -3535,19 +3903,24 @@
       }
       waypoints.reverse();
     }
-    const finalPt = isPointWalkable(gxRaw, gyRaw) ? { x: gxRaw, y: gyRaw } : cellCenter(goal.gx, goal.gy);
-    if (waypoints.length) waypoints[waypoints.length - 1] = finalPt;
-    else waypoints.push(finalPt);
-    return waypoints;
+    const endPt = finalPt || cellCenter(goal.gx, goal.gy);
+    if (waypoints.length) waypoints[waypoints.length - 1] = endPt;
+    else if (found || startK === goalK) waypoints.push(endPt);
+    else return [];
+    return smoothWaypoints(sx, sy, waypoints);
   }
 
   function startAutoWalkTo(gx, gy, target = null) {
     const path = findPathAStar(state.player.x, state.player.y, gx, gy);
-    if (!path.length) return;
+    if (!path.length) {
+      if (target) interactWithTarget(target);
+      return;
+    }
     const endPt = path[path.length - 1];
     state.autoWalk = {
       path,
       target,
+      stuckSec: 0,
       ripple: { x: endPt.x, y: endPt.y, t: 0 },
     };
   }
@@ -3577,6 +3950,7 @@
   function getInteractableLabel(obj) {
     const nightNum = state.nightIdx + 1;
     const ep = curEpisodeId();
+    const epCfg = curEpisodeConfig();
     if (obj.id === 'window') return state.curtainClosed ? 'Mở rèm cửa sổ' : (state.windowShadow.active || state.eyeSweep.phase !== 'idle' ? '⚠ KÉO RÈM NGAY!' : 'Kéo rèm cửa sổ');
     if (obj.id === 'fridge') return ep === 3 ? '🧊 Kho Lạnh thực phẩm' : 'Mở Tủ lạnh mini';
     if (obj.id === 'dispenser') return state.dispenserCooldown > 0 ? `💧 Bình lọc nước (chờ ${Math.ceil(state.dispenserCooldown)}s)` : '💧 Uống nước lọc (+10% Không khí)';
@@ -3587,7 +3961,10 @@
     if (obj.id === 'generator') return state.generatorCooldown > 0 ? `⚡ Máy Phát Điện (chờ ${Math.ceil(state.generatorCooldown)}s)` : '⚡ Quay Máy Phát Điện (+22% Pin)';
     if (obj.id === 'inkstone') {
       const fc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
-      return state.talismanCount >= 3 ? `🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN ${fc}!` : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
+      const need = curBossSealCount();
+      return state.talismanCount >= need
+        ? `🖋 KÍCH HOẠT ${epCfg.inkstoneName.toUpperCase()} (${fc})!`
+        : `🖋 ${epCfg.inkstoneName} (${state.talismanCount}/${need} bùa)`;
     }
     // Episode 2 interactables
     if (obj.id === 'serumBench') return state.serumCount >= 1 ? '🧪 Bàn Huyết Thanh (Đã có 1/1 ống)' : '🧪 Pha Huyết Thanh 血清 (0/1)';
@@ -3619,12 +3996,16 @@
       if (state.ventTimer > 0) return `🌬 Đang hé cửa (${Math.ceil(state.ventTimer)}s) — Đóng ngay`;
       if (state.zombieRush && state.zombieRush.phase === 'rush') return '⚔ CHẶN ĐỢT ZOMBIE RUSH (3 CÂU)!';
       if (state.activeEvent) {
-        if (state.activeEvent.type === 'knock') return '👁 Soi mắt thần (Có người gõ!)';
-        if (state.activeEvent.type === 'slam') return '⚔ Kích hoạt Hệ Thống chặn Zombie!';
+        if (state.activeEvent.type === 'knock') {
+          const v = epCfg.doorInspectVerb || 'soi mắt thần';
+          return `👁 ${v.charAt(0).toUpperCase() + v.slice(1)} (Có người gõ!)`;
+        }
+        if (state.activeEvent.type === 'slam') return '⚔ Kích hoạt Hệ Thống chặn Quái!';
         return '🧧 Vẽ bùa phong ấn Boss!';
       }
-      const dName = ep === 1 ? 'Cửa 404' : (ep === 2 ? 'Cửa 502' : (ep === 3 ? 'Cửa Cuốn 108' : (ep === 4 ? 'Cửa Chính 307' : 'Cổng Rào Sắt')));
-      return ep === 1 && nightNum >= 4 && !state.chainIntact ? `🚪 ${dName} (Thông gió / Gia cố / Sửa Xích)` : `🚪 ${dName} (Thông gió / Gia cố)`;
+      const dName = epCfg.doorName || 'Cửa 404';
+      if (ep === 1 && nightNum >= 4 && !state.chainIntact) return `🚪 ${dName} (Thông gió / Gia cố / Sửa Xích)`;
+      return epCfg.allowVent ? `🚪 ${dName} (Thông gió / Gia cố)` : `🚪 ${dName} (Kiểm tra / Gia cố)`;
     }
     return obj.id;
   }
@@ -4478,7 +4859,7 @@
           state.doorHp = Math.max(0, state.doorHp - 25);
           state.impactVignette = 0.85; addTrauma(0.75); triggerHitStop(0.05); state.doorShake = 14;
           Sfx.slam(true); spawnDoorDust(18); updateHudDom();
-          if (state.doorHp <= 0) { triggerGameOver('Hết giờ giải khóa Hệ Thống — Zombie đã tông vỡ cửa Phòng 404!'); return; }
+          if (state.doorHp <= 0) { triggerGameOver(`Hết giờ giải khóa Hệ Thống — Quái đã tông vỡ ${curEpisodeConfig().doorName}!`); return; }
           const rep = pickQuizWords(1)[0];
           if (rep) state.defenseCtx.queue[state.defenseCtx.qIdx] = buildVocabQuestion(rep);
           state.defenseCtx.timeLeft = state.defenseCtx.maxTime;
@@ -4532,7 +4913,7 @@
           spawnDoorDust(22);
           updateHudDom();
           if (state.doorHp <= 0) {
-            triggerBossDefeat('Hết 30 giây vẽ ấn phong ấn — Boss Trăng Máu đã tông nát cánh cửa Phòng 404!');
+            triggerBossDefeat(`Hết 30 giây vẽ ấn phong ấn — Boss Trăng Máu đã tông nát ${curEpisodeConfig().doorName}!`);
             return;
           }
           bctx.timeLeft = bctx.maxTime;
@@ -4629,8 +5010,9 @@
         const dx = wp.x - p.x;
         const dy = wp.y - p.y;
         const dist = Math.hypot(dx, dy);
-        if (dist <= 6) {
+        if (dist <= 7.5) {
           state.autoWalk.path.shift();
+          state.autoWalk.stuckSec = 0;
           if (!state.autoWalk.path.length) {
             const arriveTgt = state.autoWalk.target;
             state.autoWalk = null;
@@ -4654,8 +5036,26 @@
       if (spdNow > 3.5) {
         const ox = p.x, oy = p.y;
         tryMovePlayer(p.vx * dt, p.vy * dt);
-        if (state.autoWalk && Math.hypot(p.x - ox, p.y - oy) < 0.05) {
-          state.autoWalk.path.shift();
+        if (state.autoWalk) {
+          const moved = Math.hypot(p.x - ox, p.y - oy);
+          if (moved < 0.08) {
+            state.autoWalk.stuckSec = (state.autoWalk.stuckSec || 0) + dt;
+            if (state.autoWalk.stuckSec >= 0.35) {
+              if (state.autoWalk.path.length > 1) {
+                state.autoWalk.path.shift();
+                state.autoWalk.stuckSec = 0;
+              } else {
+                const arriveTgt = state.autoWalk.target;
+                state.autoWalk = null;
+                p.vx = 0; p.vy = 0;
+                p.moving = false;
+                p.walkFrame = 0;
+                if (arriveTgt) interactWithTarget(arriveTgt);
+              }
+            }
+          } else {
+            state.autoWalk.stuckSec = 0;
+          }
         }
         p.moving = true;
         if (!prevMoving) { p.scaleX = 0.92; p.scaleY = 1.09; }
@@ -4773,8 +5173,8 @@
           );
         }
       } else if (npc.exhausted) {
-        tx = npc.id === 'xiaoming' ? 454 : (npc.id === 'linhao' ? 204 : 152);
-        ty = 176;
+        tx = npc.homeX;
+        ty = npc.homeY;
       } else if (npc.id === 'ajie' && (npc.order === 'braceDoor' || isSlam)) {
         tx = 280; ty = 304;
       } else if (npc.id === 'linhao' && (npc.order === 'fixDoor' || isSlam || state.blackoutActive)) {
@@ -4936,7 +5336,8 @@
       }
     }
 
-    // 7. Crimson Eye Sweep (3.5s Nights 1-2 / 2.8s Nights 3-5; Spotted -> heavy Sanity drain + Shadow Lurker!)
+    // 7. Crimson Eye Sweep (3.5s Nights 1-2 / 2.8s Nights 3+; Ep5 outdoors uses Flashlight/Headlights!)
+    const epCfgSim = curEpisodeConfig();
     if (state.bloodTriggered && !state.bloodMoonSeq.active && state.eclipseTimer >= 5.0 && state.timeSec < NIGHT_DURATION_SEC - 20) {
       const sw = state.eyeSweep;
       if (sw.phase === 'idle') {
@@ -4947,11 +5348,14 @@
             sw.phase = 'warn'; sw.timer = warnDur; sw.spotted = false;
             Sfx.eyeWarnStart();
             const xm = state.npcs.find((n) => n.id === 'xiaoming');
-            if (xm && !xm.exhausted) {
+            if (xm && !xm.exhausted && epCfgSim.hasWindow) {
               npcSay('xiaoming', '红眼要扫过来了！快关灯拉窗帘！(Tắt đèn kéo rèm!)', 4500);
               if (xm.order === 'guardWindow' && !state.curtainClosed) { state.curtainClosed = true; Sfx.curtain(); }
             }
-            showToast(`👁 CẢNH BÁO (${warnDur.toFixed(1)}s): CON MẮT SẮP QUÉT PHÒNG! Tắt đèn trần, tắt đèn pin [F] & kéo rèm!`, 'err', 4200);
+            const sweepWarnMsg = epCfgSim.hasWindow
+              ? `👁 CẢNH BÁO (${warnDur.toFixed(1)}s): CON MẮT SẮP QUÉT PHÒNG! Tắt đèn trần, tắt đèn pin [F] & kéo rèm!`
+              : `👁 CẢNH BÁO (${warnDur.toFixed(1)}s): CON MẮT SẮP QUÉT SÂN! Tắt đèn pin [F] hoặc bật Đèn Pha Bốt Gác!`;
+            showToast(sweepWarnMsg, 'err', 4200);
           }
         }
       } else if (sw.phase === 'warn') {
@@ -4964,8 +5368,10 @@
         sw.timer -= dt;
         sw.angle = -0.8 + ((6.0 - sw.timer) / 6.0) * 1.6;
         Sfx.eyeSweepPan(clamp(sw.angle / 0.8, -1, 1));
-        const anyLightOn = (state.roomLightOn && !state.blackoutActive) || state.flashlightOn;
-        if (!sw.spotted && !state.curtainClosed && anyLightOn) {
+        const exposed = epCfgSim.hasWindow
+          ? (!state.curtainClosed && ((state.roomLightOn && !state.blackoutActive) || state.flashlightOn))
+          : (state.flashlightOn && state.headlightsTimer <= 0);
+        if (!sw.spotted && exposed) {
           sw.spotted = true;
           sw.phase = 'idle';
           Sfx.eyeSpotted();
@@ -4980,7 +5386,7 @@
             const c = corners[Math.floor(Math.random() * corners.length)];
             state.shadowLurker = { x: c.x, y: c.y, burn: 0, alpha: 0.35 };
           }
-          if (state.doorHp <= 0) { triggerGameOver('Con Mắt Trăng Máu phát hiện ánh đèn và gọi Zombie phá cửa!'); return; }
+          if (state.doorHp <= 0) { triggerGameOver(`Con Mắt Trăng Máu phát hiện ánh đèn và gọi Quái phá ${epCfgSim.doorName}!`); return; }
           state.activeEvent = { type: 'slam', timer: 0 };
           Sfx.playBgm('tension', 0.9);
           showToast('👁 BỊ CON MẮT PHÁT HIỆN! (-25% Cửa, -22% Tỉnh táo & Bóng Đen xuất hiện!)', 'err', 4800);
@@ -5012,7 +5418,7 @@
     if (!state.preEclipseHush && !state.bloodTriggered && state.timeSec >= 95) {
       state.preEclipseHush = true;
       Sfx.setAmbient('hush', 0.6);
-      showToast('🌑 23:57 — Không gian đột ngột lặng ngắt… Bụi lơ lửng bay ngược lên trần…', '', 4200);
+      showToast('🌑 23:57 — Không gian đột ngột lặng ngắt… Bụi lơ lửng bay ngược lên trời…', '', 4200);
     }
     if (!state.bloodTriggered && state.timeSec >= MIDNIGHT_SEC) {
       startBloodMoonSequence();
@@ -5060,7 +5466,7 @@
       if (state.corridorShadow.x < 288 || state.corridorShadow.x > 348) state.corridorShadow.active = false;
     }
 
-    if (state.windowShadow.active && !isReading && !state.bloodMoonSeq.active) {
+    if (epCfgSim.hasWindow && state.windowShadow.active && !isReading && !state.bloodMoonSeq.active) {
       if (state.curtainClosed) { state.windowShadow.active = false; state.windowShadow.timer = 0; startEventBreather(); }
       else {
         state.windowShadow.timer += simDt;
@@ -5073,9 +5479,12 @@
           startEventBreather();
           Sfx.screech();
           showToast('👁 Quên kéo rèm cửa sổ! (-15% Pin, -10% HP cửa, -12% Tỉnh táo)', 'err', 4200);
-          if (state.doorHp <= 0) { triggerGameOver('Cửa phòng vỡ do không kéo rèm kịp lúc!'); return; }
+          if (state.doorHp <= 0) { triggerGameOver(`${epCfgSim.doorName} vỡ do không kéo rèm kịp lúc!`); return; }
         }
       }
+    } else if (!epCfgSim.hasWindow && state.windowShadow.active) {
+      state.windowShadow.active = false;
+      state.windowShadow.timer = 0;
     }
 
     // 11. Scheduled Events — STRICT EVENT MUTEX + NIGHT-SCALED BREATHER + PAUSED WHILE READING WECHAT/RULES!
@@ -5108,15 +5517,19 @@
               }
             }
           } else if (ev.type === 'windowShadow') {
-            const xm = state.npcs.find((n) => n.id === 'xiaoming');
-            if (xm && !xm.exhausted && xm.order === 'guardWindow') {
-              state.curtainClosed = true; Sfx.curtain(); startEventBreather();
-              npcSay('xiaoming', '窗外有黑影，我拉上窗帘了！(Mình kéo rèm kịp rồi!)', 4000);
-            } else if (!state.curtainClosed) {
-              state.windowShadow = { active: true, timer: 0 };
-              Sfx.eyeWarn();
-              npcSay('xiaoming', '窗外有东西！(Có bóng đen ngoài cửa sổ!)', 4200);
-              showToast('👁 CÓ BÓNG ĐEN NGOÀI CỬA SỔ! Kéo rèm trong 10s!', 'err', 4600);
+            if (!epCfgSim.hasWindow) {
+              startEventBreather();
+            } else {
+              const xm = state.npcs.find((n) => n.id === 'xiaoming');
+              if (xm && !xm.exhausted && xm.order === 'guardWindow') {
+                state.curtainClosed = true; Sfx.curtain(); startEventBreather();
+                npcSay('xiaoming', '窗外有黑影，我拉上窗帘了！(Mình kéo rèm kịp rồi!)', 4000);
+              } else if (!state.curtainClosed) {
+                state.windowShadow = { active: true, timer: 0 };
+                Sfx.eyeWarn();
+                npcSay('xiaoming', '窗外有东西！(Có bóng đen ngoài cửa sổ!)', 4200);
+                showToast('👁 CÓ BÓNG ĐEN NGOÀI CỬA SỔ! Kéo rèm trong 10s!', 'err', 4600);
+              }
             }
           } else if (ev.type === 'knock' && ev.knock) {
             if (state.ventTimer > 0 && ev.knock.isZombie) {
@@ -5124,14 +5537,14 @@
               state.doorHp = Math.max(0, state.doorHp - 20);
               state.activeEvent = { type: 'slam', timer: 0 };
               Sfx.slam(true); addTrauma(0.55); triggerHitStop(0.045);
-              showToast('⚠ Đang hé cửa thì Zombie áp sát! (-20% HP cửa) — Đẩy lùi ngay!', 'err', 4500);
+              showToast(`⚠ Đang hé cửa thì Quái áp sát ${epCfgSim.doorName}! (-20% HP) — Đẩy lùi ngay!`, 'err', 4500);
             } else {
               state.activeEvent = { type: 'knock', knock: ev.knock, timer: 0, impatientWaves: 0 };
               state.doorShake = 4; Sfx.knock();
               showToast(
                 ev.knock.isHaoArrival
                   ? '🚪 Cộc… cộc! Hình như Lâm Hạo (P.403) đã chạy tới — ra cửa soi mắt thần kiểm tra!'
-                  : '🚪 Cộc… cộc… cộc! Có người gõ cửa! Chạy ra soi mắt thần ngay (chậm >12s sẽ bị đập cửa)!',
+                  : `🚪 Cộc… cộc… cộc! Có người gõ ${epCfgSim.doorName}! Chạy ra ${epCfgSim.doorInspectVerb} ngay (chậm >12s sẽ bị đập cửa)!`,
                 '',
                 4600
               );
@@ -5140,7 +5553,7 @@
             state.ventTimer = 0; state.activeEvent = { type: 'slam', timer: 0 };
             state.doorShake = 10; addTrauma(0.52); triggerHitStop(0.045); Sfx.slam(false); spawnDoorDust(14);
             npcSay('ajie', '有怪物撞门！(Quái vật đang tông cửa!)', 4200);
-            showToast('💥 RẦM!! ZOMBIE ĐANG ĐẬP CỬA! Chạy ra cửa giải Hệ Thống!', 'err', 4600);
+            showToast(`💥 RẦM!! QUÁI ĐANG ĐẬP ${epCfgSim.doorName.toUpperCase()}! Chạy ra cửa giải Hệ Thống!`, 'err', 4600);
           }
           break;
         }
@@ -5187,7 +5600,7 @@
         state.doorShake = Math.max(state.doorShake, 4.5);
         slamSfxAcc += dt;
         if (slamSfxAcc >= 1.75) { slamSfxAcc = 0; Sfx.slam(false); spawnDoorDust(7); addTrauma(0.26); }
-        if (state.doorHp <= 0) { triggerGameOver('Zombie đã phá tung cánh cửa Phòng 404!'); return; }
+        if (state.doorHp <= 0) { triggerGameOver(`Quái đã phá tung ${curEpisodeConfig().doorName}!`); return; }
       }
     }
 
@@ -5335,13 +5748,51 @@
   }
 
   function renderWindowDynamic(t, bloodGrade, lookX, lookY) {
+    const epCfg = curEpisodeConfig();
+    const seq = state.bloodMoonSeq;
+    const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
+    const seqT = state.bloodTriggered ? (seq.active ? seq.t : state.eclipseTimer) : 0;
+
+    // Episode 5 (Outdoor Back Gate & Night Bus): open night sky aura above gate arch — NO bedroom window bars/curtains!
+    if (!epCfg.hasWindow) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, CW, 128);
+      ctx.clip();
+      const mx = 320, my = 22, mr = 18;
+      if (!state.bloodTriggered || seqT < 1.60) {
+        const mR = Math.round(lerp(245, 228, preT));
+        const mG = Math.round(lerp(220, 126, preT));
+        const mB = Math.round(lerp(156, 58, preT));
+        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 84);
+        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.34)`);
+        mg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(mx, my, 84, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const pulse = 1 + Math.sin(t * (state.eyeSweep.phase !== 'idle' ? 9 : 3.0)) * 0.06;
+        const aura = ctx.createRadialGradient(mx, my, 6, mx, my, 118 * pulse);
+        aura.addColorStop(0, 'rgba(220,38,38,0.44)');
+        aura.addColorStop(0.55, 'rgba(153,27,27,0.18)');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.arc(mx, my, 118 * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(185,28,28,0.68)';
+        ctx.beginPath(); ctx.arc(mx, my, mr * 0.85 * pulse, 0, Math.PI * 2); ctx.fill();
+        const ang = Math.atan2(lookY - my, lookX - mx);
+        ctx.fillStyle = '#090306';
+        ctx.beginPath();
+        ctx.arc(mx + Math.cos(ang) * 3, my + Math.sin(ang) * 2, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
+
     ctx.save();
     ctx.beginPath();
     ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
     ctx.clip();
-
-    const seq = state.bloodMoonSeq;
-    const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
 
     // 3-stage sky color grading: Cold Night -> Ash Eclipse -> Crimson Blood Moon
     const skyR = Math.round(lerp(lerp(11, 26, preT), 44, bloodGrade));
@@ -5356,7 +5807,6 @@
     ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
 
     const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
-    const seqT = state.bloodTriggered ? (seq.active ? seq.t : state.eclipseTimer) : 0;
 
     if (!state.bloodTriggered || seqT < 1.60) {
       const mR = Math.round(lerp(248, 232, preT));
@@ -5546,6 +5996,8 @@
     if (!ctx || !lightCtx || !baked) return;
     const t = nowMs * 0.001;
     const nightNum = state.nightIdx + 1;
+    const epId = curEpisodeId();
+    const epCfg = curEpisodeConfig();
     const lightsDead = state.battery <= 0 && state.phase === 'play';
     const roomLit = !lightsDead && !state.blackoutActive && state.roomLightOn;
     const seq = state.bloodMoonSeq;
@@ -5575,7 +6027,7 @@
     ctx.translate(-CW / 2, -CH / 2);
 
     // ========================================================
-    // LAYER 2: PAINTED EPISODE ROOM BASE + WALL EVOLUTION PROPS
+    // LAYER 2: PAINTED EPISODE ROOM BASE + EPISODE-ISOLATED PROPS
     // ========================================================
     ctx.imageSmoothingEnabled = false;
     const roomImg = curRoomImg();
@@ -5586,107 +6038,129 @@
     }
 
     // ========================================================
-    // LAYER 3: CLIPPED WINDOW (Moon / Eclipse / Corona / Eye / 2-Layer Rain / Curtains)
+    // LAYER 3: CLIPPED WINDOW (Indoor Ep1-4) OR OPEN SKY AURA (Ep5)
     // ========================================================
     const lookX = state.phase === 'title' ? mouse.x : state.player.x;
     const lookY = state.phase === 'title' ? mouse.y : state.player.y;
     renderWindowDynamic(t, bloodGrade, lookX, lookY);
 
-    // Wall Evolution Props (Episode 1 Dorm 404)
-    if (curEpisodeId() === 1 && nightNum >= 2) {
-      ctx.save();
-      ctx.translate(226, 72);
-      ctx.rotate(-0.08);
-      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-5, -4, 13, 14);
-      ctx.fillStyle = '#e5cf8e'; ctx.fillRect(-6, -5, 13, 14);
-      ctx.fillStyle = '#991b1b'; ctx.fillRect(-4, -1, 9, 1); ctx.fillRect(-4, 2, 7, 1); ctx.fillRect(-4, 5, 8, 1);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(-1, -6, 3, 2);
-      ctx.restore();
-    }
-
-    if (nightNum >= 3) {
-      ctx.save();
-      const puddleG = ctx.createRadialGradient(320, 338, 6, 320, 338, 42);
-      puddleG.addColorStop(0, 'rgba(6,5,12,0.68)');
-      puddleG.addColorStop(1, 'rgba(6,5,12,0)');
-      ctx.fillStyle = puddleG;
-      ctx.beginPath(); ctx.ellipse(320, 336, 44, 13, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(20,8,14,0.42)';
-      ctx.fillRect(298, 316, 6, 6);
-      ctx.fillRect(298, 311, 1, 5); ctx.fillRect(300, 310, 1, 6); ctx.fillRect(302, 311, 1, 5); ctx.fillRect(304, 313, 1, 4);
-      ctx.restore();
-    }
-
-    // Live Analog Wall Clock at (422, 46)
-    const minAng = ((state.timeSec % 100) / 100) * Math.PI * 2 - Math.PI / 2;
-    const hrAng = ((23 + state.timeSec / 100) / 12) * Math.PI * 2 - Math.PI / 2;
-    ctx.fillStyle = '#d4d0c5'; ctx.beginPath(); ctx.arc(422, 46, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(hrAng) * 4.5, 46 + Math.sin(hrAng) * 4.5); ctx.stroke();
-    ctx.strokeStyle = state.bloodTriggered ? '#b91c1c' : '#334155'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(minAng) * 6.5, 46 + Math.sin(minAng) * 6.5); ctx.stroke();
-
-    // Standing Fan Spinning Blades at (542, 174)
-    if (!state.blackoutActive && state.battery > 0) {
-      ctx.save();
-      ctx.translate(542, 174);
-      ctx.fillStyle = 'rgba(203,213,225,0.12)';
-      ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(226,232,240,0.42)';
-      ctx.lineWidth = 2.4;
-      for (let b = 0; b < 3; b++) {
-        const ba = state.fanAngle + (b * Math.PI * 2) / 3;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ba) * 9, Math.sin(ba) * 9); ctx.stroke();
+    // Episode 1 Dorm 404 Exclusive Props (STRICTLY GUARDED: NEVER LEAK TO EP 2–5!)
+    if (epId === 1) {
+      if (nightNum >= 2) {
+        ctx.save();
+        ctx.translate(226, 72);
+        ctx.rotate(-0.08);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-5, -4, 13, 14);
+        ctx.fillStyle = '#e5cf8e'; ctx.fillRect(-6, -5, 13, 14);
+        ctx.fillStyle = '#991b1b'; ctx.fillRect(-4, -1, 9, 1); ctx.fillRect(-4, 2, 7, 1); ctx.fillRect(-4, 5, 8, 1);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(-1, -6, 3, 2);
+        ctx.restore();
       }
+
+      if (nightNum >= 3) {
+        ctx.save();
+        const puddleG = ctx.createRadialGradient(320, 338, 6, 320, 338, 42);
+        puddleG.addColorStop(0, 'rgba(6,5,12,0.68)');
+        puddleG.addColorStop(1, 'rgba(6,5,12,0)');
+        ctx.fillStyle = puddleG;
+        ctx.beginPath(); ctx.ellipse(320, 336, 44, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(20,8,14,0.42)';
+        ctx.fillRect(298, 316, 6, 6);
+        ctx.fillRect(298, 311, 1, 5); ctx.fillRect(300, 310, 1, 6); ctx.fillRect(302, 311, 1, 5); ctx.fillRect(304, 313, 1, 4);
+        ctx.restore();
+      }
+
+      // Live Analog Wall Clock at (422, 46) — Ep1 Dorm 404 ONLY
+      const minAng = ((state.timeSec % 100) / 100) * Math.PI * 2 - Math.PI / 2;
+      const hrAng = ((23 + state.timeSec / 100) / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.fillStyle = '#d4d0c5'; ctx.beginPath(); ctx.arc(422, 46, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(hrAng) * 4.5, 46 + Math.sin(hrAng) * 4.5); ctx.stroke();
+      ctx.strokeStyle = state.bloodTriggered ? '#b91c1c' : '#334155'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(minAng) * 6.5, 46 + Math.sin(minAng) * 6.5); ctx.stroke();
+
+      // Standing Fan Spinning Blades at (542, 174) — Ep1 Dorm 404 ONLY
+      if (!state.blackoutActive && state.battery > 0) {
+        ctx.save();
+        ctx.translate(542, 174);
+        ctx.fillStyle = 'rgba(203,213,225,0.12)';
+        ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(226,232,240,0.42)';
+        ctx.lineWidth = 2.4;
+        for (let b = 0; b < 3; b++) {
+          const ba = state.fanAngle + (b * Math.PI * 2) / 3;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ba) * 9, Math.sin(ba) * 9); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Kettle boiling bar — Ep1 Dorm 404 ONLY
+      if (state.kettle.active) {
+        const pct = Math.max(0, 1 - state.kettle.timeLeft / 8.0);
+        ctx.fillStyle = 'rgba(10,12,18,0.85)'; ctx.fillRect(260, 152, 24, 4);
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(261, 153, Math.round(22 * pct), 2);
+        ctx.fillStyle = Math.sin(t * 14) > 0 ? '#f97316' : '#9a3412';
+        ctx.fillRect(271, 174, 3, 3);
+      } else if (state.kettle.ready) {
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(271, 174, 3, 3);
+      }
+
+      // Coin Charm string — Ep1 Night 3+ ONLY
+      if (nightNum >= 3) {
+        const charmSway = Math.sin(t * 2.8) * 1.1;
+        const charmReady = state.coinCharmCooldown <= 0;
+        ctx.fillStyle = '#b91c1c';
+        ctx.fillRect(365, 286, 2, 6);
+        for (let c = 0; c < 3; c++) {
+          const cy = 293 + c * 6;
+          const cx = Math.round(366 + charmSway * (c * 0.45));
+          ctx.fillStyle = charmReady ? '#d97706' : '#785a3a';
+          ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1c120d';
+          ctx.fillRect(cx - 1, cy - 1, 2, 2);
+        }
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(Math.round(365 + charmSway), 310, 2, 5);
+      }
+
+      // Hand-Crank Generator — Ep1 Night 4+ ONLY
+      if (nightNum >= 4) {
+        ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(119, 323, 28, 6);
+        ctx.fillStyle = '#27313d'; ctx.fillRect(120, 306, 24, 18);
+        ctx.fillStyle = '#3b4a5c'; ctx.fillRect(121, 307, 22, 7);
+        ctx.fillStyle = '#b45309'; ctx.fillRect(124, 315, 9, 6);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(144, 311, 4, 2); ctx.fillRect(147, 307, 2, 6);
+        ctx.fillStyle = state.generatorCooldown <= 0 ? (Math.sin(t * 6) > 0 ? '#4ade80' : '#16a34a') : '#f59e0b';
+        ctx.fillRect(136, 316, 3, 3);
+      }
+    }
+
+    // Episode 5 Outdoor Notice Sheet pinned on left brick gate pillar (clear & reachable!)
+    if (epId === 5) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(243, 111, 15, 23);
+      ctx.fillStyle = '#e5cf8e'; ctx.fillRect(242, 110, 15, 23);
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(244, 114, 11, 2);
+      ctx.fillRect(244, 119, 9, 1);
+      ctx.fillRect(244, 123, 10, 1);
+      ctx.fillRect(244, 127, 8, 1);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(248, 108, 3, 2);
       ctx.restore();
     }
 
-    // Kettle boiling bar + WeChat ping ring + Night 3-4 Props
-    if (state.kettle.active) {
-      const pct = Math.max(0, 1 - state.kettle.timeLeft / 8.0);
-      ctx.fillStyle = 'rgba(10,12,18,0.85)'; ctx.fillRect(260, 152, 24, 4);
-      ctx.fillStyle = '#4ade80'; ctx.fillRect(261, 153, Math.round(22 * pct), 2);
-      ctx.fillStyle = Math.sin(t * 14) > 0 ? '#f97316' : '#9a3412';
-      ctx.fillRect(271, 174, 3, 3);
-    } else if (state.kettle.ready) {
-      ctx.fillStyle = '#4ade80'; ctx.fillRect(271, 174, 3, 3);
-    }
-
-    if (state.wechatUnread > 0) {
+    // WeChat ping ring ONLY when current episode actually has a 'phone' interactable (at its exact coords!)
+    const phoneObj = curInteractables().find((o) => o.id === 'phone');
+    if (phoneObj && state.wechatUnread > 0) {
+      const px0 = phoneObj.x + phoneObj.w * 0.5;
+      const py0 = phoneObj.y + phoneObj.h * 0.5;
       const rad = 5 + ((t * 18) % 14);
       ctx.strokeStyle = `rgba(34,197,94,${Math.max(0, 1 - rad / 19).toFixed(2)})`;
       ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(372, 194, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px0, py0, rad, 0, Math.PI * 2); ctx.stroke();
     }
 
-    if (nightNum >= 3) {
-      const charmSway = Math.sin(t * 2.8) * 1.1;
-      const charmReady = state.coinCharmCooldown <= 0;
-      ctx.fillStyle = '#b91c1c';
-      ctx.fillRect(365, 286, 2, 6);
-      for (let c = 0; c < 3; c++) {
-        const cy = 293 + c * 6;
-        const cx = Math.round(366 + charmSway * (c * 0.45));
-        ctx.fillStyle = charmReady ? '#d97706' : '#785a3a';
-        ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#1c120d';
-        ctx.fillRect(cx - 1, cy - 1, 2, 2);
-      }
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(Math.round(365 + charmSway), 310, 2, 5);
-    }
-
-    if (nightNum >= 4) {
-      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(119, 323, 28, 6);
-      ctx.fillStyle = '#27313d'; ctx.fillRect(120, 306, 24, 18);
-      ctx.fillStyle = '#3b4a5c'; ctx.fillRect(121, 307, 22, 7);
-      ctx.fillStyle = '#b45309'; ctx.fillRect(124, 315, 9, 6);
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(144, 311, 4, 2); ctx.fillRect(147, 307, 2, 6);
-      ctx.fillStyle = state.generatorCooldown <= 0 ? (Math.sin(t * 6) > 0 ? '#4ade80' : '#16a34a') : '#f59e0b';
-      ctx.fillRect(136, 316, 3, 3);
-    }
-
-    // Door local shake (±3px), cracks, safety chain & pulsing red mist under door when doorHp < 40%
+    // Door local shake (±3px), cracks, Ep1 safety chain & pulsing red mist under door when doorHp < 40%
     const dShakeX = state.doorShake > 0.2 ? Math.round(Math.sin(t * 58) * Math.min(3, state.doorShake * 0.35)) : 0;
     if (state.doorOpenAmt > 0.25) {
       ctx.fillStyle = 'rgba(24,4,8,0.85)'; ctx.fillRect(292, 282, 56, 74);
@@ -5694,7 +6168,7 @@
       if (state.doorHp < 75) { ctx.fillStyle = 'rgba(12,6,10,0.85)'; ctx.fillRect(302 + dShakeX, 294, 2, 18); }
       if (state.doorHp < 45) { ctx.fillStyle = 'rgba(135,24,24,0.85)'; ctx.fillRect(330 + dShakeX, 290, 2, 24); ctx.fillRect(334 + dShakeX, 294, 2, 20); }
       if (state.doorHp < 20) { ctx.fillStyle = 'rgba(220,38,38,0.9)'; ctx.fillRect(314 + dShakeX, 298, 3, 28); }
-      if (nightNum >= 4) {
+      if (epId === 1 && nightNum >= 4) {
         if (state.chainIntact) {
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(292 + dShakeX, 316); ctx.quadraticCurveTo(320 + dShakeX, 323, 348 + dShakeX, 316); ctx.stroke();
@@ -5769,7 +6243,7 @@
     }
 
     // ========================================================
-    // LAYER 5: Y-SORTED ENTITIES & CENTER TABLE DEPTH PATCH
+    // LAYER 5: Y-SORTED ENTITIES, EP1 TABLE DEPTH PATCH & BOSS INKSTONE (ALL 5 EPISODES!)
     // ========================================================
     const drawCharShadow = (cx, cy, sScale = 1) => {
       const leanX = Math.max(-5, Math.min(5, (cx - WIN.cx) * 0.025));
@@ -5782,7 +6256,7 @@
     };
 
     const renderables = [];
-    if (tableOverlayCanvas && curEpisodeConfig().useTableDepthPatch) {
+    if (tableOverlayCanvas && epCfg.useTableDepthPatch) {
       renderables.push({
         bottomY: 204,
         draw: () => {
@@ -5796,20 +6270,48 @@
               ctx.beginPath(); ctx.arc(363, 168, 5, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke();
             }
           }
-          if (isBossNight()) {
-            ctx.fillStyle = '#18141c'; ctx.fillRect(314, 188, 16, 10);
-            ctx.fillStyle = '#dc2626'; ctx.fillRect(316, 190, 9, 6);
-            ctx.fillStyle = '#fca5a5'; ctx.fillRect(318, 191, 3, 2);
-            ctx.strokeStyle = '#c89b62'; ctx.lineWidth = 1.6;
-            ctx.beginPath(); ctx.moveTo(327, 196); ctx.lineTo(336, 186); ctx.stroke();
-            ctx.fillStyle = '#ef4444'; ctx.fillRect(325, 195, 3, 2);
-            for (let pi = 0; pi < 3; pi++) {
-              ctx.fillStyle = pi < state.talismanCount ? '#f87171' : 'rgba(255,255,255,0.22)';
-              ctx.fillRect(314 + pi * 6, 183, 4, 3);
-            }
-          }
         },
       });
+    }
+
+    // Visible Glowing Boss Inkstone / Seal Altar Sprite on ALL 5 Boss Nights (Đ5, Đ9, Đ13, Đ17, Đ21)
+    if (isBossNight()) {
+      const inkObj = curInteractables().find((o) => o.id === 'inkstone');
+      if (inkObj) {
+        const ix = Math.round(inkObj.x + inkObj.w * 0.5);
+        const iy = Math.round(inkObj.y + inkObj.h * 0.5);
+        const sealNeed = curBossSealCount();
+        renderables.push({
+          bottomY: epId === 1 ? 205 : (inkObj.y + inkObj.h + 2),
+          draw: () => {
+            const pulse = 0.62 + Math.sin(t * 4.5) * 0.38;
+            ctx.save();
+            // Subtle crimson altar aura
+            const ig = ctx.createRadialGradient(ix, iy, 2, ix, iy, 18);
+            ig.addColorStop(0, `rgba(239,68,68,${(0.45 * pulse).toFixed(2)})`);
+            ig.addColorStop(1, 'rgba(239,68,68,0)');
+            ctx.fillStyle = ig;
+            ctx.beginPath(); ctx.arc(ix, iy, 18, 0, Math.PI * 2); ctx.fill();
+            // Carved stone inkwell + cinnabar pool + calligraphy brush
+            ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(ix - 10, iy - 3, 21, 13);
+            ctx.fillStyle = '#18141c'; ctx.fillRect(ix - 10, iy - 5, 20, 12);
+            ctx.fillStyle = '#312b38'; ctx.fillRect(ix - 9, iy - 4, 18, 2);
+            ctx.fillStyle = '#b91c1c'; ctx.fillRect(ix - 7, iy - 2, 11, 7);
+            ctx.fillStyle = '#f87171'; ctx.fillRect(ix - 5, iy - 1, 4, 2);
+            ctx.strokeStyle = '#d4a36a'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(ix + 3, iy + 4); ctx.lineTo(ix + 12, iy - 6); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.fillRect(ix + 1, iy + 3, 3, 2);
+            // Floating talisman progress pips (3 pips Ep1–4, 4 pips Ep5)
+            const totalW = sealNeed * 6 - 2;
+            const pxStart = Math.round(ix - totalW * 0.5);
+            for (let pi = 0; pi < sealNeed; pi++) {
+              ctx.fillStyle = pi < state.talismanCount ? '#f87171' : 'rgba(255,255,255,0.28)';
+              ctx.fillRect(pxStart + pi * 6, iy - 11, 4, 3);
+            }
+            ctx.restore();
+          },
+        });
+      }
     }
 
     const p = state.player;
@@ -6150,19 +6652,18 @@
       for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
       ctx.closePath();
 
-      ctx.fillStyle = `rgba(255, 214, 102, ${(isSpotlight ? 0.16 : 0.11) * alpha})`;
-      ctx.fill();
-      ctx.strokeStyle = `rgba(255, 198, 64, ${(isSpotlight ? 0.52 : 0.34) * alpha})`;
-      ctx.lineWidth = isSpotlight ? 6.5 : 4.8;
+      // Clean double-stroke contour ONLY (zero muddy yellow fill, zero shadowBlur)
+      ctx.strokeStyle = `rgba(255, 204, 72, ${((isSpotlight ? 0.42 : 0.28) * alpha).toFixed(3)})`;
+      ctx.lineWidth = isSpotlight ? 4.4 : 3.4;
       ctx.stroke();
-      ctx.strokeStyle = `rgba(255, 228, 132, ${(isSpotlight ? 0.98 : 0.92) * alpha})`;
-      ctx.lineWidth = isSpotlight ? 2.2 : 1.7;
+      ctx.strokeStyle = `rgba(255, 232, 146, ${((isSpotlight ? 0.98 : 0.94) * alpha).toFixed(3)})`;
+      ctx.lineWidth = isSpotlight ? 2.0 : 1.5;
       ctx.stroke();
 
       // Gliding golden perimeter dot (perimeterT = (t * 0.42) % 1)
       const gp = samplePolyPoint(poly, (t * 0.42) % 1);
       ctx.fillStyle = `rgba(255, 250, 215, ${(0.95 * alpha).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(gp.x, gp.y, isSpotlight ? 2.6 : 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(gp.x, gp.y, isSpotlight ? 2.4 : 1.9, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     };
 
@@ -6202,9 +6703,9 @@
       lightCtx.fillStyle = 'rgb(4,3,7)';
     } else if (!roomLit) {
       // Gently lifted ~10% ambient visibility while preserving moody horror darkness (Pin 0% stays pitch black)
-      const hideStealth = (!state.flashlightOn && state.curtainProgress > 0.25)
+      const hideStealth = (!state.flashlightOn && epCfg.hasWindow && state.curtainProgress > 0.25)
         ? lerp(1.0, 0.66, state.curtainProgress)
-        : lerp(1.0, 0.82, state.curtainProgress);
+        : (epCfg.hasWindow ? lerp(1.0, 0.82, state.curtainProgress) : 0.92);
       const dr = Math.min(198, Math.round(lerp(62, 78, bloodGrade) * hideStealth * brightMul));
       const dg = Math.min(198, Math.round(lerp(70, 38, bloodGrade) * hideStealth * brightMul));
       const db = Math.min(208, Math.round(lerp(94, 50, bloodGrade) * hideStealth * brightMul));
@@ -6236,38 +6737,64 @@
         const ts = tubeStrength;
         addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.92)`, 'rgba(0,0,0,0)');
       } else {
-        const auraA = Math.min(0.42, ((!state.flashlightOn && state.curtainProgress > 0.5) ? 0.22 : 0.30) * Math.min(1.28, brightMul));
+        const auraA = Math.min(0.42, ((!state.flashlightOn && epCfg.hasWindow && state.curtainProgress > 0.5) ? 0.22 : 0.30) * Math.min(1.28, brightMul));
         addGlow(p.x, p.y - 18, 6, 58, `rgba(84,92,114,${auraA.toFixed(2)})`, 'rgba(0,0,0,0)');
       }
 
-      const frA = 0.36 + state.fridgeLightAmt * 0.58;
-      addGlow(72, 252, 4, 70 + state.fridgeLightAmt * 38, `rgba(90,200,255,${frA.toFixed(2)})`, 'rgba(0,0,0,0)');
-      if (state.kettle.active) addGlow(272, 174, 3, 46, 'rgba(255,152,62,0.75)', 'rgba(0,0,0,0)');
-      const phCol = state.wechatUnread > 0 ? (Math.sin(t * 9) > 0 ? 'rgba(52,211,153,0.82)' : 'rgba(248,113,113,0.72)') : 'rgba(56,189,248,0.44)';
-      addGlow(372, 194, 2, 36, phCol, 'rgba(0,0,0,0)');
-      if (nightNum >= 2 && !state.blackoutActive) {
-        const radA = state.radioCooldown <= 0 ? (0.48 + Math.sin(t * 6) * 0.18) : 0.22;
-        addGlow(362, 174, 2, 26, `rgba(74,222,128,${radA.toFixed(2)})`, 'rgba(0,0,0,0)');
+      const findObj = (oid) => epInter.find((o) => o.id === oid);
+      const frObj = findObj('fridge');
+      if (frObj) {
+        const frA = 0.32 + state.fridgeLightAmt * 0.58;
+        addGlow(frObj.x + frObj.w * 0.5, frObj.y + frObj.h * 0.5, 4, 62 + state.fridgeLightAmt * 36, `rgba(90,200,255,${frA.toFixed(2)})`, 'rgba(0,0,0,0)');
       }
-      if (nightNum >= 3) {
-        addGlow(366, 298, 2, 24, state.tranceEvent ? 'rgba(250,204,21,0.78)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+      if (epId === 1) {
+        if (state.kettle.active) addGlow(272, 174, 3, 46, 'rgba(255,152,62,0.75)', 'rgba(0,0,0,0)');
+        if (nightNum >= 2 && !state.blackoutActive) {
+          const radA = state.radioCooldown <= 0 ? (0.48 + Math.sin(t * 6) * 0.18) : 0.22;
+          addGlow(362, 174, 2, 26, `rgba(74,222,128,${radA.toFixed(2)})`, 'rgba(0,0,0,0)');
+        }
+        if (nightNum >= 3) {
+          addGlow(366, 298, 2, 24, state.tranceEvent ? 'rgba(250,204,21,0.78)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+        }
+        if (nightNum >= 4) {
+          addGlow(136, 316, 2, 28, state.generatorCooldown <= 0 ? 'rgba(74,222,128,0.52)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+        }
       }
-      if (nightNum >= 4) {
-        addGlow(136, 316, 2, 28, state.generatorCooldown <= 0 ? 'rgba(74,222,128,0.52)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
+      if (epId === 5) {
+        // Warm guard booth lantern & window spill
+        addGlow(164, 152, 8, 92, 'rgba(251,191,108,0.52)', 'rgba(0,0,0,0)');
+      }
+      if (phoneObj) {
+        const phCol = state.wechatUnread > 0 ? (Math.sin(t * 9) > 0 ? 'rgba(52,211,153,0.82)' : 'rgba(248,113,113,0.72)') : 'rgba(56,189,248,0.44)';
+        addGlow(phoneObj.x + phoneObj.w * 0.5, phoneObj.y + phoneObj.h * 0.5, 2, 34, phCol, 'rgba(0,0,0,0)');
       }
       if (isBossNight()) {
-        const inkA = 0.38 + (state.talismanCount * 0.14) + Math.sin(t * 4) * 0.08;
-        addGlow(322, 192, 3, 38, `rgba(239,68,68,${inkA.toFixed(2)})`, 'rgba(0,0,0,0)');
+        const inkObj = findObj('inkstone');
+        if (inkObj) {
+          const inkA = 0.40 + (state.talismanCount * 0.14) + Math.sin(t * 4) * 0.08;
+          addGlow(inkObj.x + inkObj.w * 0.5, inkObj.y + inkObj.h * 0.5, 3, 42, `rgba(239,68,68,${inkA.toFixed(2)})`, 'rgba(0,0,0,0)');
+        }
       }
-      addGlow(579, 188, 1, 28, state.roomLightOn && !state.blackoutActive ? 'rgba(74,222,128,0.50)' : 'rgba(239,68,68,0.82)', 'rgba(0,0,0,0)');
-      addGlow(604, 244, 1, 34, state.blackoutActive ? 'rgba(239,68,68,0.90)' : 'rgba(74,222,128,0.44)', 'rgba(0,0,0,0)');
+      const swObj = findObj('switch');
+      if (swObj) {
+        addGlow(swObj.x + swObj.w * 0.5, swObj.y + swObj.h * 0.5, 1, 26, state.roomLightOn && !state.blackoutActive ? 'rgba(74,222,128,0.50)' : 'rgba(239,68,68,0.82)', 'rgba(0,0,0,0)');
+      }
+      const brObj = findObj('breaker');
+      if (brObj) {
+        addGlow(brObj.x + brObj.w * 0.5, brObj.y + brObj.h * 0.5, 1, 32, state.blackoutActive ? 'rgba(239,68,68,0.90)' : 'rgba(74,222,128,0.44)', 'rgba(0,0,0,0)');
+      }
 
-      if (state.curtainProgress < 0.92) {
+      if (epCfg.hasWindow && state.curtainProgress < 0.92) {
         const wVis = 1 - state.curtainProgress;
         const wr = Math.round(lerp(215, 232, bloodGrade));
         const wg = Math.round(lerp(190, 44, bloodGrade));
         const wb = Math.round(lerp(128, 52, bloodGrade));
         addGlow(WIN.cx, 128, 16, 178, `rgba(${wr},${wg},${wb},${(0.76 * wVis).toFixed(2)})`, 'rgba(0,0,0,0)');
+      } else if (!epCfg.hasWindow) {
+        const wr = Math.round(lerp(150, 215, bloodGrade));
+        const wg = Math.round(lerp(168, 42, bloodGrade));
+        const wb = Math.round(lerp(205, 52, bloodGrade));
+        addGlow(320, 82, 18, 220, `rgba(${wr},${wg},${wb},0.46)`, 'rgba(0,0,0,0)');
       }
 
       if (flashConeActive) {
@@ -6339,8 +6866,8 @@
       ctx.restore();
     }
 
-    // Volumetric God-Rays through Window Bars
-    if (!lightsDead && state.curtainProgress < 0.88) {
+    // Volumetric God-Rays through Window Bars (Indoor Episodes 1–4 only)
+    if (epCfg.hasWindow && !lightsDead && state.curtainProgress < 0.88) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const wVis = 1 - state.curtainProgress;
@@ -6371,16 +6898,18 @@
       ctx.fillRect(0, CH - 64, CW, 64);
     }
 
-    // Eye Sweep Crimson Cone
-    if (state.eyeSweep.phase === 'sweep' && !state.curtainClosed) {
+    // Eye Sweep Crimson Cone (from Window for Ep1–4, from Open Sky above Gate for Ep5)
+    if (state.eyeSweep.phase === 'sweep' && (!epCfg.hasWindow || !state.curtainClosed)) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
+      const swOriginX = epCfg.hasWindow ? WIN.cx : 320;
+      const swOriginY = epCfg.hasWindow ? (WIN.cy + 14) : 26;
       const sweepAng = Math.PI / 2 + state.eyeSweep.angle;
-      const swg = ctx.createRadialGradient(WIN.cx, WIN.cy + 14, 10, WIN.cx, WIN.cy + 14, 340);
+      const swg = ctx.createRadialGradient(swOriginX, swOriginY, 10, swOriginX, swOriginY, 340);
       swg.addColorStop(0, 'rgba(239,68,68,0.62)'); swg.addColorStop(1, 'rgba(220,38,38,0)');
       ctx.fillStyle = swg;
-      ctx.beginPath(); ctx.moveTo(WIN.cx, WIN.cy + 14);
-      ctx.arc(WIN.cx, WIN.cy + 14, 340, sweepAng - 0.30, sweepAng + 0.30);
+      ctx.beginPath(); ctx.moveTo(swOriginX, swOriginY);
+      ctx.arc(swOriginX, swOriginY, 340, sweepAng - 0.30, sweepAng + 0.30);
       ctx.closePath(); ctx.fill();
       ctx.restore();
     }
@@ -7009,7 +7538,7 @@
           const nearX = Math.max(obj.x, Math.min(state.player.x, obj.x + obj.w));
           const nearY = Math.max(obj.y, Math.min(state.player.y, obj.y + obj.h));
           const dist = Math.min(Math.hypot(state.player.x - nearX, state.player.y - nearY), Math.hypot(state.player.x - sp.x, state.player.y - sp.y));
-          if (dist < 62) {
+          if (dist < 68) {
             interactWithTarget({ id: obj.id });
           } else {
             startAutoWalkTo(sp.x, sp.y, { id: obj.id });
@@ -7492,7 +8021,7 @@
           : (!isPlayableCh ? 'data-rpg-coming-soon="1"' : 'data-rpg-locked-night="1"');
 
         return `
-          <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;--node-i:${Math.min(p.orderIdx, 14)};">
+          <div class="rpg-smap-node-wrap" style="left:${p.xPct}%;top:${p.yPx}px;--node-i:${Math.min(p.i, 8)};">
             <button type="button" class="${medCls}" ${clickAttr} title="${esc(p.node.label + ' · ' + p.node.title)}">
               ${p.node.isBoss ? '<span class="rpg-boss-orbit" aria-hidden="true"></span>' : ''}
               ${p.isCurrent ? '<span class="rpg-smap-avatar-pin">🧑 Đang ở đây</span>' : (p.node.isBoss ? '<span class="rpg-smap-boss-crest">🧧 BOSS</span>' : '')}
@@ -7642,7 +8171,8 @@
     const layer = document.getElementById('rpg-overlay-layer');
     if (!layer) return;
     const night = curNight();
-    const totalNights = (state.story && state.story.nights && state.story.nights.length) || 15;
+    const epCfg = curEpisodeConfig();
+    const totalNights = (state.story && state.story.nights && state.story.nights.length) || 21;
 
     if (state.phase === 'cutscene') { layer.className = 'rpg-overlay-layer'; layer.innerHTML = ''; return; }
 
@@ -7651,7 +8181,7 @@
       layer.className = 'rpg-overlay-layer active is-mounted is-open rpg-night-curtain';
       layer.innerHTML = `
         <div class="rpg-curtain-inner">
-          <div class="rpg-curtain-kicker">血月宿舍 · PHÒNG 404 · ${esc(night.subtitle || '')}</div>
+          <div class="rpg-curtain-kicker">血月宿舍 · ${esc(epCfg.title.toUpperCase())} · ${esc(night.subtitle || '')}</div>
           <h2 class="rpg-curtain-title">ĐÊM ${night.night}/${totalNights} · ${esc(cleanTitle || night.title)}</h2>
           <div class="rpg-curtain-sub">${night.unlockTag ? esc(night.unlockTag) : 'Chuẩn bị bước vào màn đêm…'}</div>
           <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="skip-night-intro" style="margin-top:8px;">Bỏ qua [Space / Click] →</button>
@@ -7664,23 +8194,41 @@
       const parts = buildRoadmapParts(saved);
       const existingFull = layer.querySelector('.rpg-title-full');
       const unseenDot = !isGuideSeen() ? '<span id="rpg-guide-dot" class="rpg-guide-dot" aria-hidden="true"></span>' : '';
+      const progKey = `${saved ? saved.maxUnlockedNight : 0}:${saved ? saved.currentNight : 0}:${saved && saved.starsByNight ? Object.values(saved.starsByNight).join(',') : ''}`;
 
       if (existingFull) {
         const scrollEl = existingFull.querySelector('.rpg-roadmap-scroll');
         const innerEl = existingFull.querySelector('.rpg-roadmap-inner');
         const prevScroll = scrollEl ? scrollEl.scrollTop : 0;
         const prevTier = existingFull.dataset.tier || '';
+        const prevProgKey = existingFull.dataset.progKey || '';
+        const needFullRebuild = prevTier !== state.roadmapTierId || prevProgKey !== progKey;
 
-        const tabsBar = existingFull.querySelector('.rpg-tier-tabs-bar');
-        if (tabsBar) {
-          tabsBar.style.setProperty('--tier-idx', String(parts.sliderIdx));
-          tabsBar.innerHTML = `<span class="rpg-tier-slider" aria-hidden="true"></span>${parts.tabsHtml}`;
+        if (needFullRebuild) {
+          const tabsBar = existingFull.querySelector('.rpg-tier-tabs-bar');
+          if (tabsBar) {
+            tabsBar.style.setProperty('--tier-idx', String(parts.sliderIdx));
+            tabsBar.innerHTML = `<span class="rpg-tier-slider" aria-hidden="true"></span>${parts.tabsHtml}`;
+          }
+          if (innerEl) {
+            innerEl.innerHTML = parts.chaptersHtml;
+            if (scrollEl) scrollEl.scrollTop = prevTier === state.roadmapTierId ? prevScroll : 0;
+          }
+          existingFull.dataset.tier = state.roadmapTierId;
+          existingFull.dataset.progKey = progKey;
+        } else if (innerEl) {
+          // Same HSK tier & progress: toggle .is-selected IN PLACE — zero DOM rebuild, zero node flicker!
+          const selId = state.selectedMapNode ? state.selectedMapNode.id : '';
+          innerEl.querySelectorAll('.rpg-smap-medallion.is-selected, .rpg-smap-card.is-selected').forEach((el) => {
+            if (el.dataset.rpgMapSelect !== selId) el.classList.remove('is-selected');
+          });
+          if (selId) {
+            const safeSel = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(selId) : selId.replace(/"/g, '\\"');
+            innerEl.querySelectorAll(`[data-rpg-map-select="${safeSel}"]`).forEach((el) => {
+              el.classList.add('is-selected');
+            });
+          }
         }
-        if (innerEl) {
-          innerEl.innerHTML = parts.chaptersHtml;
-          if (scrollEl) scrollEl.scrollTop = prevTier === state.roadmapTierId ? prevScroll : 0;
-        }
-        existingFull.dataset.tier = state.roadmapTierId;
         existingFull.classList.toggle('has-dossier', Boolean(parts.previewNode));
 
         const drawer = existingFull.querySelector('.rpg-dossier-drawer');
@@ -7697,7 +8245,7 @@
 
       layer.className = 'rpg-overlay-layer active rpg-title-backdrop';
       layer.innerHTML = `
-        <div class="rpg-title-full ${parts.previewNode ? 'has-dossier' : ''}" data-tier="${esc(state.roadmapTierId)}">
+        <div class="rpg-title-full ${parts.previewNode ? 'has-dossier' : ''}" data-tier="${esc(state.roadmapTierId)}" data-prog-key="${esc(progKey)}">
           <canvas id="rpg-title-bg-canvas" aria-hidden="true"></canvas>
 
           <header class="rpg-title-topbar">
@@ -7733,7 +8281,7 @@
           </aside>
 
           <div class="rpg-title-footer-bar">
-            <span>WASD / Click đi vòng né bàn · Chuột soi Đèn pin [F] · Q WeChat · E Kho · R Quy Tắc · Esc Đóng / Về trang chủ</span>
+            <span>WASD / Click đi vòng né vật cản · Chuột soi Đèn pin [F] · Q WeChat · E Kho · R Quy Tắc · Esc Đóng / Về trang chủ</span>
           </div>
         </div>`;
       resizeTitleBgCanvas();
@@ -7773,14 +8321,14 @@
       layer.className = 'rpg-overlay-layer active';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-dawn">
-          <div class="rpg-modal-kicker">🎉 ĐẠI THÔNG QUAN HSK 1 · PHÒNG 404</div>
+          <div class="rpg-modal-kicker">🎉 ĐẠI THÔNG QUAN HSK 1 · ${esc(epCfg.title.toUpperCase())}</div>
           <h3 class="rpg-modal-title">Phong Ấn Trăng Máu Hoàn Toàn Thành Công!</h3>
           <div class="rpg-dawn-stars">
             <span id="rpg-dawn-star-1" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
           </div>
-          <p class="rpg-modal-desc">Bạn cùng Tiểu Minh, A Kiệt và Lâm Hạo đã sống sót trọn vẹn <strong>${totalNights} Đêm · 3 Tập (300 từ vựng HSK 1 Bài 1–15)</strong> và hoàn thành Đại Trận Phong Ấn 4 Ấn cuối cùng!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 200} Social Credits</strong>.</p>
+          <p class="rpg-modal-desc">Bạn cùng các đồng đội đã sống sót trọn vẹn <strong>${totalNights} Đêm · 5 Tập (300 từ vựng HSK 1 Bài 1–15)</strong> và hoàn thành Đại Trận Phong Ấn 4 Ấn cuối cùng tại Cổng Sau!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 200} Social Credits</strong>.</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">← Quay về học</button>
@@ -7794,9 +8342,9 @@
       layer.className = 'rpg-overlay-layer active';
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-danger">
-          <div class="rpg-modal-kicker">💀 GAME OVER · PHÒNG 404 THẤT THỦ</div>
-          <h3 class="rpg-modal-title">Quái Vật Đã Xông Vào Phòng!</h3>
-          <p class="rpg-modal-desc">${esc(state.gameOverReason || 'Cánh cửa đã vỡ toang trong đêm Trăng Máu.')}</p>
+          <div class="rpg-modal-kicker">💀 GAME OVER · ${esc(epCfg.title.toUpperCase())} THẤT THỦ</div>
+          <h3 class="rpg-modal-title">${epCfg.isOutdoor ? 'Vòng Vây Cổng Sau Đã Vỡ!' : 'Quái Vật Đã Xông Vào Phòng!'}</h3>
+          <p class="rpg-modal-desc">${esc(state.gameOverReason || `${epCfg.doorName} đã vỡ toang trong đêm Trăng Máu.`)}</p>
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="retry-night">↻ Chơi lại Đêm ${night.night}</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
@@ -8053,17 +8601,17 @@
     }
 
     if (state.overlay === 'doorAction') {
-      const hasChain = state.nightIdx >= 3;
+      const hasChain = curEpisodeId() === 1 && state.nightIdx >= 3;
       const chainDesc = hasChain
         ? ` Dây Xích An Toàn: <strong style="color:${state.chainIntact ? '#4ade80' : '#f87171'};">${state.chainIntact ? 'Nguyên vẹn (đỡ 1 đòn)' : 'Đã đứt!'}</strong>`
         : '';
       layer.innerHTML = `
         <div class="rpg-modal-card">
-          <div class="rpg-modal-kicker">🚪 CỬA SẮT PHÒNG 404 (HÀNH LANG ĐANG IM ẮNG)</div>
-          <p class="rpg-modal-desc">Tỉnh táo / Không khí hiện tại: <strong>${Math.round(state.air)}%</strong> (Dưới 35% sẽ sinh ảo giác & gọi Bóng Đen nhanh hơn). Độ bền cửa: <strong>${Math.round(state.doorHp)}%</strong>.${chainDesc}</p>
+          <div class="rpg-modal-kicker">🚪 ${esc(epCfg.doorName.toUpperCase())} (${epCfg.isOutdoor ? 'NGOÀI CỔNG ĐANG IM ẮNG' : 'HÀNH LANG ĐANG IM ẮNG'})</div>
+          <p class="rpg-modal-desc">Tỉnh táo / Không khí hiện tại: <strong>${Math.round(state.air)}%</strong> (Dưới 35% sẽ sinh ảo giác & gọi Bóng Đen nhanh hơn). Độ bền ${esc(epCfg.doorName)}: <strong>${Math.round(state.doorHp)}%</strong>.${chainDesc}</p>
           <div class="rpg-btn-row">
-            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="start-vent">🌬 Hé cửa thông gió 6 giây</button>
-            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="start-repair">🔧 Gia cố chốt cửa (+18% HP)</button>
+            ${epCfg.allowVent ? '<button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="start-vent">🌬 Hé cửa thông gió 6 giây</button>' : ''}
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="start-repair">🔧 Gia cố ${esc(epCfg.doorName)} (+18% HP)</button>
             ${hasChain && !state.chainIntact ? '<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="start-chain-repair">⛓ Sửa Dây Xích An Toàn (1 câu)</button>' : ''}
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button>
           </div>
@@ -8166,13 +8714,14 @@
     }
 
     if (state.overlay === 'inkstone') {
-      const pips = [0, 1, 2].map((i) => `<span class="rpg-talisman-pip ${i < state.talismanCount ? 'lit' : ''}">🧧 Bùa ${i + 1}</span>`).join('');
+      const need = curBossSealCount();
+      const pips = Array.from({ length: need }, (_, i) => `<span class="rpg-talisman-pip ${i < state.talismanCount ? 'lit' : ''}">🧧 Bùa ${i + 1}</span>`).join('');
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-modal-danger">
-          <div class="rpg-modal-kicker">🖋 NGHIÊN MỰC CHU SA & BÚT LÔNG · ĐÊM CUỐI</div>
-          <h3 class="rpg-modal-title">Tiến độ đại trận trấn trạch: ${state.talismanCount}/3 lá bùa</h3>
+          <div class="rpg-modal-kicker">🖋 ${esc(epCfg.inkstoneName.toUpperCase())} · ${esc(epCfg.title.toUpperCase())}</div>
+          <h3 class="rpg-modal-title">Tiến độ đại trận phong ấn: ${state.talismanCount}/${need} lá bùa</h3>
           <div class="rpg-talisman-pips">${pips}</div>
-          <p class="rpg-modal-desc">Hoàn thành các hành động sau để tích tụ đủ <strong>3/3 lá bùa chu sa</strong>: đẩy lùi Zombie, dò sóng Đài Radio, đánh thức NPC Mê Mẩn, hoặc học nhanh cùng 3 bạn cùng phòng.<br>Khi đủ <strong>3/3</strong> (hoặc tới pha chốt cuối đêm), quay lại đây kích hoạt đại trận viết phong ấn Trăng Máu!</p>
+          <p class="rpg-modal-desc">Hoàn thành các sự kiện sinh tồn của ${esc(epCfg.shortName)} (đẩy lùi quái, giải cơ chế phòng, cứu/học nhanh cùng đồng đội) để tích đủ <strong>${need}/${need} lá bùa</strong>.<br>Khi đủ <strong>${need}/${need}</strong> (hoặc tới pha chốt cuối đêm), quay lại <strong>${esc(epCfg.inkstoneSpot)}</strong> kích hoạt đại trận viết phong ấn Boss!</p>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đã hiểu [Esc]</button></div>
         </div>`;
       if (!sameOverlayOpen) triggerOverlayEnter(layer);
@@ -8235,12 +8784,12 @@
                   : '<span class="rpg-inv-passive">Tự kích hoạt</span>'}
               </div>`;
           }).join('')
-        : '<div class="rpg-wc-empty">Kho đồ đang trống. Hãy lục Tủ sắt, Thùng mì hoặc Hộp đồ góc trái!</div>';
+        : '<div class="rpg-wc-empty">Kho đồ đang trống. Hãy lục tủ đồ / thùng tiếp tế hoặc đón người thật!</div>';
 
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-inv-card">
           <div class="rpg-phone-head" style="color:#fde68a;border-color:#443752;">
-            <span>🎒 Kho Đồ Phòng 404</span>
+            <span>🎒 Kho Đồ · ${esc(epCfg.shortName)}</span>
             <button type="button" class="rpg-hud-btn" data-rpg-action="close-overlay">✕ Đóng [E]</button>
           </div>
           <div class="rpg-inv-grid">${listHtml}</div>
@@ -8260,13 +8809,13 @@
           ${forecastHtml}
           <div class="rpg-peephole-wrap">
             <div class="rpg-peephole-ring">
-              <img src="${ASSET_URLS.peepShadow}" alt="Lỗ mắt thần" class="rpg-peephole-img" draggable="false">
+              <img src="${ASSET_URLS.peepShadow}" alt="Quan sát ngoài cửa" class="rpg-peephole-img" draggable="false">
             </div>
-            <span class="rpg-peephole-tag">👁 LỖ MẮT THẦN · Có người ngoài cửa</span>
+            <span class="rpg-peephole-tag">${esc(epCfg.doorInspectTag || '👁 LỖ MẮT THẦN · Có người ngoài cửa')}</span>
           </div>
           <div class="rpg-knock-box">
             <div class="rpg-knock-speaker">
-              <span>Tiếng nói vọng qua cánh cửa sắt:</span>
+              <span>Tiếng nói vọng qua ${esc(epCfg.doorName.toLowerCase())}:</span>
             </div>
             <div class="rpg-knock-zh">${esc(k.zh)}</div>
             <div class="rpg-knock-py tok-py">${esc(k.py)}</div>
@@ -8318,7 +8867,7 @@
       const q = ctxQuiz.queue[ctxQuiz.qIdx];
       const title = isScav
         ? `🔍 Lục ${ctxQuiz.spot.label} (${ctxQuiz.qIdx + 1}/${ctxQuiz.queue.length})`
-        : `🔧 Gia cố chốt cửa Phòng 404 (${ctxQuiz.qIdx + 1}/${ctxQuiz.queue.length})`;
+        : `🔧 Gia cố ${epCfg.doorName} (${ctxQuiz.qIdx + 1}/${ctxQuiz.queue.length})`;
       const fbHtml = ctxQuiz.feedback ? `<div class="rpg-feedback ${ctxQuiz.feedback.type || ''}">${esc(ctxQuiz.feedback.text)}</div>` : '';
       const opts = q.options.map((o) => `
         <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
@@ -9093,11 +9642,11 @@
     else if (act === 'ev-fuel50') { state.busFuel = Math.min(100, state.busFuel + 50); Sfx.fuelPour(); showToast(`⛽ [DEV] Nhiên liệu xe buýt: ${Math.round(state.busFuel)}%`, 'ok', 2800); }
     else if (act === 'ev-boss') {
       if (night && night.bossSeal) {
-        state.talismanCount = 3;
+        state.talismanCount = curBossSealCount();
         triggerBossRitual(true);
       } else {
         beginNight(epCfg.bossNightIdx, true);
-        state.talismanCount = 3;
+        state.talismanCount = curBossSealCount();
         triggerBossRitual(true);
       }
     } else if (act === 'stat-full') {
@@ -9111,8 +9660,8 @@
       state.fridgeStock = { noodle: 4, baozi: 4, water: 4, tea: 3 };
       state.chainIntact = true;
       state.serumCount = 1;
-      state.talismanCount = 3;
-      showToast('🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Huyết Thanh & 3/3 Chu Sa!', 'ok', 3000);
+      state.talismanCount = curBossSealCount();
+      showToast(`🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Huyết Thanh & ${state.talismanCount}/${state.talismanCount} Chu Sa!`, 'ok', 3000);
     }
     updateHudDom();
     renderDevPanel();
