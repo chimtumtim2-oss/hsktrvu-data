@@ -4,6 +4,11 @@
   const STORY_URL = './rpg/story.json?v=10';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
   const GUIDE_SEEN_KEY = 'moyun_rpg_guide_seen';
+  const DEV_SKIP_INTRO_KEY = 'moyun_rpg_dev_skip_intro';
+  let rawMouseX = 0;
+  let rawMouseY = 0;
+  let rawMouseDirty = false;
+  let lastCanvasCursor = '';
   const CW = 640;
   const CH = 360;
   const NIGHT_DURATION_SEC = 600; // 10 real minutes: 23:00 -> 05:00 (100s / in-game hour)
@@ -914,10 +919,8 @@
     const absSin = Math.abs(Math.sin(rot));
     const availX = Math.max(0, (CW * effZoom - CW) * 0.5 - (CH * 0.5) * absSin - 0.8);
     const availY = Math.max(0, (CH * effZoom - CH) * 0.5 - (CW * 0.5) * absSin - 0.8);
-    const rawTx = clamp(cam.x + cam.shakeX, -availX, availX);
-    const rawTy = clamp(cam.y + cam.shakeY, -availY, availY);
-    const tx = sh <= 0.0005 ? Math.round(rawTx) : rawTx;
-    const ty = sh <= 0.0005 ? Math.round(rawTy) : rawTy;
+    const tx = clamp(cam.x + cam.shakeX, -availX, availX);
+    const ty = clamp(cam.y + cam.shakeY, -availY, availY);
     return { zoom: effZoom, tx, ty, rot };
   }
 
@@ -1011,6 +1014,8 @@
     brightness: 'normal',
     guideOpen: false,
     guideTab: 'learn',
+    devPanelOpen: false,
+    devGodMode: false,
     // Event Mutex Breather (night-scaled calm window after ANY major event ends)
     eventBreatherSec: 0,
     // Clean punchy impact feedback (0.35s shake + 4-corner crimson vignette)
@@ -3296,18 +3301,16 @@
     }
 
     if (!state.bloodMoonSeq.active && state.phase !== 'cutscene') {
-      const mxN = mouse.active ? ((CW / 2 - mouse.x) / (CW / 2)) : 0;
-      const myN = mouse.active ? ((CH / 2 - mouse.y) / (CH / 2)) : 0;
       const pxN = (CW / 2 - state.player.x) / (CW / 2);
       const pyN = (CH / 2 - state.player.y) / (CH / 2);
-      cam.targetX = clamp(mxN * 3.0 + pxN * 1.4, -3.4, 3.4);
-      cam.targetY = clamp(myN * 2.0 + pyN * 1.2 + Math.sin(cam.breathT * 0.9) * 0.85, -2.8, 2.8);
+      cam.targetX = clamp(pxN * 1.8, -2.5, 2.5);
+      cam.targetY = clamp(pyN * 1.4 + Math.sin(cam.breathT * 0.9) * 0.75, -2.5, 2.5);
       cam.targetZoom = 1.0;
     }
 
-    cam.x = damp(cam.x, cam.targetX, 4.0, dt);
-    cam.y = damp(cam.y, cam.targetY, 4.0, dt);
-    cam.zoom = damp(cam.zoom, cam.targetZoom, 4.0, dt);
+    cam.x = damp(cam.x, cam.targetX, 3.5, dt);
+    cam.y = damp(cam.y, cam.targetY, 3.5, dt);
+    cam.zoom = damp(cam.zoom, cam.targetZoom, 3.6, dt);
   }
 
   function updateParticlePool(dt, isPreMoonLift) {
@@ -3766,7 +3769,8 @@
 
       state.nearTarget = findNearestTarget();
       if (mouse.active) state.hoverTarget = pickHoverTarget(mouse.x, mouse.y);
-      if (canvas) canvas.style.cursor = state.hoverTarget ? 'pointer' : 'default';
+      const nextCur = state.hoverTarget ? 'pointer' : 'default';
+      if (canvas && lastCanvasCursor !== nextCur) { lastCanvasCursor = nextCur; canvas.style.cursor = nextCur; }
     } else {
       state.autoWalk = null;
       state.hoverTarget = null;
@@ -3774,7 +3778,7 @@
       p.vy = damp(p.vy, 0, 21, dt);
       p.moving = false;
       state.nearTarget = null;
-      if (canvas) canvas.style.cursor = 'default';
+      if (canvas && lastCanvasCursor !== 'default') { lastCanvasCursor = 'default'; canvas.style.cursor = 'default'; }
     }
 
     p.scaleX = damp(p.scaleX, 1, 18, dt);
@@ -4290,6 +4294,15 @@
           return;
         }
       }
+    }
+
+    // DEV God Mode stat lock (strictly DEV accounts only)
+    if (state.devGodMode && isDevAccount()) {
+      state.doorHp = 100;
+      state.battery = 100;
+      state.hunger = 100;
+      state.air = 100;
+      state.batteryDeadTimer = 0;
     }
 
     // 14. Heartbeat
@@ -5369,6 +5382,22 @@
       }
     }
 
+    // Process high-frequency mouse coordinates ONCE per animation frame (500Hz-1000Hz safe!)
+    if (rawMouseDirty) {
+      rawMouseDirty = false;
+      if (state.phase === 'title') {
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 720;
+        titleBgState.tx = clamp((rawMouseX / vw - 0.5) * 2, -1, 1);
+        titleBgState.ty = clamp((rawMouseY / vh - 0.5) * 2, -1, 1);
+      } else if (canvas) {
+        const pt = clientToCanvas(rawMouseX, rawMouseY);
+        mouse.x = pt.x;
+        mouse.y = pt.y;
+        mouse.active = true;
+      }
+    }
+
     if (state.phase === 'title') {
       renderTitleBgCanvas(nowMs, dt);
     } else {
@@ -5384,8 +5413,6 @@
   // ============================================================
   let titleBgCanvas = null;
   let titleBgCtx = null;
-  let lastHoverMedallionEl = null;
-  let lastHoverSfxAt = 0;
   const titleBgState = {
     tx: 0, ty: 0, mx: 0, my: 0,
     w: 960, h: 540,
@@ -5426,17 +5453,17 @@
     titleBgCanvas = c;
     const vw = Math.max(320, Math.round(window.innerWidth || 1280));
     const vh = Math.max(240, Math.round(window.innerHeight || 720));
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const bw = Math.round(vw * dpr);
-    const bh = Math.round(vh * dpr);
+    // Proportional 1:1 square-pixel buffer capped at 1280px wide (NO DPR bloat, zero oval distortion!)
+    const scale = Math.min(1, 1280 / vw);
+    const bw = Math.max(320, Math.round(vw * scale));
+    const bh = Math.max(240, Math.round(vh * scale));
     if (c.width !== bw || c.height !== bh) {
       c.width = bw;
       c.height = bh;
     }
-    titleBgState.w = vw;
-    titleBgState.h = vh;
-    titleBgCtx = c.getContext('2d', { alpha: false });
-    if (titleBgCtx) titleBgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    titleBgState.w = bw;
+    titleBgState.h = bh;
+    titleBgCtx = c.getContext('2d');
   }
 
   function renderTitleBgCanvas(nowMs, dt) {
@@ -5599,26 +5626,9 @@
   }
 
   function handleRootMouseMove(e) {
-    if (state.phase !== 'title' || !rootEl) return;
-    const vw = window.innerWidth || 1280;
-    const vh = window.innerHeight || 720;
-    titleBgState.tx = clamp((e.clientX / vw - 0.5) * 2, -1, 1);
-    titleBgState.ty = clamp((e.clientY / vh - 0.5) * 2, -1, 1);
-  }
-
-  function handleRootMouseOver(e) {
-    if (state.phase !== 'title' || state.guideOpen) return;
-    const med = e.target && e.target.closest ? e.target.closest('.rpg-smap-medallion:not(.is-locked)') : null;
-    if (med && med !== lastHoverMedallionEl) {
-      lastHoverMedallionEl = med;
-      const now = performance.now();
-      if (now - lastHoverSfxAt > 95) {
-        lastHoverSfxAt = now;
-        Sfx.hoverTick();
-      }
-    } else if (!med) {
-      lastHoverMedallionEl = null;
-    }
+    rawMouseX = e.clientX;
+    rawMouseY = e.clientY;
+    rawMouseDirty = true;
   }
 
   function ensureRoot() {
@@ -5630,8 +5640,7 @@
     rootEl.setAttribute('aria-label', '血月宿舍 · Ký Túc Xá Trăng Máu');
     rootEl.addEventListener('click', handleClick);
     rootEl.addEventListener('input', handleInput);
-    rootEl.addEventListener('mousemove', handleRootMouseMove);
-    rootEl.addEventListener('mouseover', handleRootMouseOver);
+    rootEl.addEventListener('mousemove', handleRootMouseMove, { passive: true });
     document.body.appendChild(rootEl);
     return rootEl;
   }
@@ -5665,20 +5674,24 @@
     const vw = window.innerWidth || 1280;
     const vh = window.innerHeight || 720;
 
-    // 1. Persistent GPU-positioned Hover / Near Target Prompt (ZERO DOM rebuilds!)
+    // 1. Persistent GPU-positioned Hover / Near Target Prompt (writes DOM only when changed!)
     if (promptEl) {
       const labelTgt = state.battery > 0 ? (state.hoverTarget || state.nearTarget) : null;
       if (labelTgt) {
         const ax = state.hoverTarget ? labelTgt.anchorX : state.player.x;
         const ay = state.hoverTarget ? (labelTgt.anchorY - 8) : (state.player.y - 50);
         const pt = canvasToViewportPx(ax, ay);
-        const px = Math.max(120, Math.min(vw - 120, pt.x));
-        const py = Math.max(76, Math.min(vh - 64, pt.y));
+        const px = Math.round(Math.max(120, Math.min(vw - 120, pt.x)));
+        const py = Math.round(Math.max(76, Math.min(vh - 64, pt.y)));
         const prefix = state.hoverTarget ? '[Click]' : '[Space / Click]';
         const txt = `${prefix} ${labelTgt.label}`;
+        const posKey = `${px},${py}`;
         if (promptEl.dataset.vis !== '1') { promptEl.dataset.vis = '1'; promptEl.style.display = 'block'; }
         if (promptEl.dataset.txt !== txt) { promptEl.dataset.txt = txt; promptEl.textContent = txt; }
-        promptEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -100%)`;
+        if (promptEl.dataset.pos !== posKey) {
+          promptEl.dataset.pos = posKey;
+          promptEl.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -100%)`;
+        }
       } else if (promptEl.dataset.vis !== '0') {
         promptEl.dataset.vis = '0';
         promptEl.style.display = 'none';
@@ -5690,10 +5703,14 @@
       if (state.shadowLurker && state.battery > 0) {
         const sl = state.shadowLurker;
         const pt = canvasToViewportPx(sl.x, sl.y - 44);
-        const lx = Math.max(40, Math.min(vw - 40, pt.x));
-        const ly = Math.max(62, Math.min(vh - 60, pt.y));
+        const lx = Math.round(Math.max(40, Math.min(vw - 40, pt.x)));
+        const ly = Math.round(Math.max(62, Math.min(vh - 60, pt.y)));
+        const lPos = `${lx},${ly}`;
         if (lurkerEl.dataset.vis !== '1') { lurkerEl.dataset.vis = '1'; lurkerEl.classList.add('is-show'); }
-        lurkerEl.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translate(-50%, -100%)`;
+        if (lurkerEl.dataset.pos !== lPos) {
+          lurkerEl.dataset.pos = lPos;
+          lurkerEl.style.transform = `translate3d(${lx}px, ${ly}px, 0) translate(-50%, -100%)`;
+        }
       } else if (lurkerEl.dataset.vis !== '0') {
         lurkerEl.dataset.vis = '0';
         lurkerEl.classList.remove('is-show');
@@ -5719,6 +5736,7 @@
     const night = curNight();
     const totalNights = state.story.nights.length || 15;
     const isPlaying = state.phase === 'play';
+    const isDev = isDevAccount();
 
     rootEl.innerHTML = `
       <div class="rpg-viewport-full">
@@ -5766,18 +5784,20 @@
                 <button type="button" class="rpg-hud-btn" id="rpg-btn-py" data-rpg-action="toggle-py">PY: Bật</button>
                 <button type="button" class="rpg-hud-btn" data-rpg-action="open-pause">⏸</button>
               ` : ''}
+              ${isDev ? `<button type="button" class="rpg-dev-trigger ${state.devPanelOpen ? 'active' : ''}" data-rpg-dev-action="toggle-panel">[DEV]</button>` : ''}
               <button type="button" class="rpg-hud-btn" id="rpg-btn-mute" data-rpg-action="toggle-mute">🔊</button>
               <button type="button" class="rpg-hud-btn" data-rpg-action="close" title="Về trang chủ">✕</button>
             </div>
           </div>
         ` : ''}
 
-        <!-- CENTERED TOP MULTI-TOAST STACK (MAX 3 SIMULTANEOUS) -->
+        <!-- CENTERED TOP MULTI-TOAST STACK (MAX 2 SIMULTANEOUS, CLICK TO DISMISS) -->
         <div id="rpg-toast-stack" class="rpg-toast-stack" aria-live="polite"></div>
 
         <div id="rpg-bat-dead-banner" class="rpg-bat-dead-banner"></div>
         <div id="rpg-overlay-layer" class="rpg-overlay-layer"></div>
         <div id="rpg-guide-layer" class="rpg-overlay-layer rpg-guide-layer"></div>
+        ${isDev ? '<div id="rpg-dev-panel" class="rpg-dev-panel"></div>' : ''}
 
         ${isPlaying ? `
           <footer class="rpg-dock-bl">
@@ -5790,7 +5810,7 @@
       </div>`;
 
     canvas = document.getElementById('rpg-game-canvas');
-    ctx = canvas.getContext('2d', { alpha: false });
+    ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     if (!lightCanvas) {
       lightCanvas = document.createElement('canvas');
@@ -5800,24 +5820,31 @@
     refreshCanvasRect();
     bindCanvasEvents();
     lastHudStamp = '';
+    lastCanvasCursor = '';
     titleBgCanvas = null;
     titleBgCtx = null;
     updateHudDom();
     renderOverlayDom();
     if (state.guideOpen) renderGuideDom();
+    if (isDev && state.devPanelOpen) renderDevPanel();
   }
 
   function bindCanvasEvents() {
     if (!canvas) return;
     canvas.addEventListener('mousemove', (e) => {
-      const pt = clientToCanvas(e.clientX, e.clientY);
-      mouse.x = pt.x; mouse.y = pt.y; mouse.active = true;
-      state.hoverTarget = pickHoverTarget(pt.x, pt.y);
-      canvas.style.cursor = state.hoverTarget ? 'pointer' : 'default';
-    });
+      rawMouseX = e.clientX;
+      rawMouseY = e.clientY;
+      rawMouseDirty = true;
+      mouse.active = true;
+    }, { passive: true });
     canvas.addEventListener('mouseleave', () => {
+      mouse.active = false;
+      rawMouseDirty = false;
       state.hoverTarget = null;
-      canvas.style.cursor = 'default';
+      if (lastCanvasCursor !== 'default') {
+        lastCanvasCursor = 'default';
+        canvas.style.cursor = 'default';
+      }
     });
     canvas.addEventListener('click', (e) => {
       if (state.phase === 'cutscene') { showTitleScreen(); return; }
@@ -6453,6 +6480,7 @@
               ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
               <button type="button" class="rpg-guide-btn" data-rpg-action="open-guide">📖 Sổ Tay 404${unseenDot}</button>
               <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↺ Chơi mới</button>
+              ${isDevAccount() ? `<button type="button" class="rpg-dev-trigger ${state.devPanelOpen ? 'active' : ''}" data-rpg-dev-action="toggle-panel">[DEV]</button>` : ''}
               <button type="button" class="rpg-home-btn" data-rpg-action="exit-home">← Về trang chủ</button>
             </div>
           </header>
@@ -7029,6 +7057,8 @@
       if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
       saveProgress(state.nightIdx, state.nightIdx);
       updateHudDom();
+    } else if (e.target && e.target.id === 'rpg-dev-skip-intro' && isDevAccount()) {
+      try { localStorage.setItem(DEV_SKIP_INTRO_KEY, e.target.checked ? '1' : '0'); } catch (_) {}
     }
   }
 
@@ -7106,6 +7136,21 @@
     const startNightBtn = e.target.closest('[data-rpg-start-night]');
     if (startNightBtn) {
       continueSavedGame(Number(startNightBtn.dataset.rpgStartNight));
+      return;
+    }
+
+    const devJumpBtn = e.target.closest('[data-rpg-dev-jump]');
+    if (devJumpBtn && isDevAccount()) {
+      const nIdx = Number(devJumpBtn.dataset.rpgDevJump);
+      if (Number.isFinite(nIdx) && nIdx >= 0 && nIdx < state.story.nights.length) {
+        beginNight(nIdx, true);
+        renderDevPanel();
+      }
+      return;
+    }
+    const devActBtn = e.target.closest('[data-rpg-dev-action]');
+    if (devActBtn && isDevAccount()) {
+      handleDevAction(devActBtn.dataset.rpgDevAction);
       return;
     }
 
@@ -7189,6 +7234,7 @@
     } else if (act === 'toggle-speed') {
       state.timeScale = state.timeScale === 1 ? 2 : (state.timeScale === 2 ? 4 : 1);
       updateHudDom();
+      if (state.devPanelOpen) renderDevPanel();
     } else if (act === 'toggle-flash') {
       if (state.battery > 0 && !state.paused) { Sfx.switchClick(); state.flashlightOn = !state.flashlightOn; updateHudDom(); }
     } else if (act === 'toggle-py') {
@@ -7214,8 +7260,225 @@
     }
   }
 
+  // ============================================================
+  // 15. DEV TEST MENU (LOCKED STRICTLY TO DEV ACCOUNTS ONLY)
+  // ============================================================
+  function isDevAccount() {
+    return Boolean(window.__moyunBridge && typeof window.__moyunBridge.isDev === 'function' && window.__moyunBridge.isDev());
+  }
+
+  function isDevSkipIntro() {
+    if (!isDevAccount()) return false;
+    try { return localStorage.getItem(DEV_SKIP_INTRO_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function renderDevPanel() {
+    if (!isDevAccount()) return;
+    const panel = document.getElementById('rpg-dev-panel');
+    if (!panel) return;
+    panel.classList.toggle('is-open', Boolean(state.devPanelOpen));
+    document.querySelectorAll('.rpg-dev-trigger').forEach((b) => b.classList.toggle('active', Boolean(state.devPanelOpen)));
+    if (!state.devPanelOpen) { panel.innerHTML = ''; return; }
+
+    const nights = (state.story && state.story.nights) || [];
+    const inspectIdx = state.phase === 'title' && state.selectedMapNode
+      ? state.selectedMapNode.nightIdx
+      : state.nightIdx;
+    const nObj = nights[inspectIdx] || nights[0];
+    const lessonNums = (nObj && nObj.lessonNums) || [1];
+    const loadedWords = state.phase === 'play' && state.tonightWords.length
+      ? state.tonightWords
+      : getLessonWords((state.story && state.story.hskLevel) || 1, lessonNums);
+    const sample5 = loadedWords.slice(0, 5).map((w) => w.word).join(' · ') || '—';
+    const lessonLbl = lessonNums.length > 1
+      ? `Bài ${lessonNums[0]}–${lessonNums[lessonNums.length - 1]}`
+      : `Bài ${lessonNums[0]}`;
+
+    const nightBtns = nights.map((n, idx) => {
+      const isB = Boolean(n.bossSeal);
+      const isCur = idx === state.nightIdx && state.phase === 'play';
+      return `<button type="button" class="rpg-dev-btn ${isB ? 'is-boss' : ''} ${isCur ? 'is-cur' : ''}" data-rpg-dev-jump="${idx}">Đ${n.night}</button>`;
+    }).join('');
+
+    panel.innerHTML = `
+      <div class="rpg-dev-head">
+        <span class="rpg-dev-title">🛠 DEV TEST MENU [F9]</span>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="toggle-panel">✕</button>
+      </div>
+      <div class="rpg-dev-inspector">
+        <strong>Đêm ${nObj ? nObj.night : 1}/${nights.length || 15}</strong> · ${esc(lessonLbl)} · Nạp: <strong>${loadedWords.length} từ</strong><br>
+        Mẫu: <span class="tok-hz">${esc(sample5)}</span>
+      </div>
+      <div class="rpg-dev-sec">Nhảy nhanh 15 Đêm (viền đỏ = Boss)</div>
+      <div class="rpg-dev-nights">${nightBtns}</div>
+      <div class="rpg-dev-grid">
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="unlock-all">🔓 Mở full 15 Đêm</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="win-night">🌅 Qua đêm ngay</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="reset-save">🗑 Reset Save</button>
+      </div>
+      <label class="rpg-dev-chk">
+        <input type="checkbox" id="rpg-dev-skip-intro" ${isDevSkipIntro() ? 'checked' : ''}>
+        <span>Bỏ qua Intro 10s khi mở game</span>
+      </label>
+      <div class="rpg-dev-sec">Thời gian & Tốc độ</div>
+      <div class="rpg-dev-grid">
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="time-2357">23:57</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="time-0200">02:00</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="time-0456">04:56</button>
+        <button type="button" class="rpg-dev-btn ${state.timeScale === 10 ? 'is-on' : ''}" data-rpg-dev-action="toggle-x10">⏩ x10 ${state.timeScale === 10 ? 'ON' : 'OFF'}</button>
+      </div>
+      <div class="rpg-dev-sec">Gọi nóng Sự kiện (bỏ qua breather)</div>
+      <div class="rpg-dev-grid">
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-bloodmoon">🩸 Trăng Máu Nhập</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-knock-real">🚪 Gõ (Thật)</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-knock-fake">👹 Gõ (Quái/Bẫy)</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-linhao">🧑 Lâm Hạo</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-sweep">👁 Trăng quét</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-lurker">👤 Bóng Đen</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-blackout">⚡ Cúp điện</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-trance">🌀 NPC Mê Mẩn</button>
+        <button type="button" class="rpg-dev-btn is-boss" data-rpg-dev-action="ev-boss">🧧 Boss Đêm hiện tại</button>
+      </div>
+      <div class="rpg-dev-sec">Chỉ số & Kho đồ</div>
+      <div class="rpg-dev-grid">
+        <button type="button" class="rpg-dev-btn ${state.devGodMode ? 'is-on' : ''}" data-rpg-dev-action="toggle-god">🛡 Bất tử: ${state.devGodMode ? 'ON' : 'OFF'}</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="stat-full">Full 100%</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-bat2">Pin 2%</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-hun15">Đói 15%</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-hp20">Cửa 20%</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-air15">Khí 15%</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="full-inv">🎒 Full Kho & Bùa</button>
+      </div>`;
+  }
+
+  function handleDevAction(act) {
+    if (!isDevAccount()) return;
+    if (act === 'toggle-panel') {
+      state.devPanelOpen = !state.devPanelOpen;
+      renderDevPanel();
+      return;
+    }
+    if (act === 'unlock-all') {
+      const maxIdx = Math.max(0, ((state.story && state.story.nights && state.story.nights.length) || 15) - 1);
+      saveProgress(maxIdx, state.nightIdx);
+      showToast('🔓 [DEV] Đã mở khóa full 15 Đêm HSK 1!', 'ok', 2800);
+      if (state.phase === 'title') renderOverlayDom();
+      renderDevPanel();
+      return;
+    }
+    if (act === 'reset-save') {
+      try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+      showToast('🗑 [DEV] Đã xóa tiến trình lưu!', '', 2600);
+      showTitleScreen();
+      renderDevPanel();
+      return;
+    }
+    if (act === 'toggle-god') {
+      state.devGodMode = !state.devGodMode;
+      if (state.devGodMode) { state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.batteryDeadTimer = 0; }
+      updateHudDom();
+      renderDevPanel();
+      return;
+    }
+    if (act === 'toggle-x10') {
+      state.timeScale = state.timeScale === 10 ? 1 : 10;
+      updateHudDom();
+      renderDevPanel();
+      return;
+    }
+
+    // Gameplay-only DEV actions: auto-enter current night if currently on Title/Cutscene
+    if (state.phase !== 'play') beginNight(state.nightIdx, true);
+    state.eventBreatherSec = 0;
+    const night = curNight();
+
+    if (act === 'win-night') { finishNight(); }
+    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; }
+    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; }
+    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; }
+    else if (act === 'ev-bloodmoon') { state.timeSec = 100; startBloodMoonSequence(); }
+    else if (act === 'ev-knock-real' || act === 'ev-knock-fake') {
+      const wantZombie = act === 'ev-knock-fake';
+      const list = (night && night.knocks) || [];
+      const picked = list.find((k) => Boolean(k.isZombie) === wantZombie) || list[0];
+      if (picked) {
+        state.activeEvent = { type: 'knock', knock: picked, timer: 0 };
+        Sfx.knock();
+        showToast(wantZombie ? '🚪 [DEV] Gõ cửa (Quái/Bẫy)!' : '🚪 [DEV] Gõ cửa (Người thật)!', wantZombie ? 'err' : 'ok', 3200);
+      }
+    } else if (act === 'ev-linhao') {
+      state.activeEvent = {
+        type: 'knock',
+        knock: {
+          speaker: 'Lâm Hạo (Phòng 403)',
+          zh: '你好！我叫林浩，是403室的中国大学生，请问可以开门吗？',
+          py: 'Nǐ hǎo! Wǒ jiào Lín Hào, shì 403 shì de Zhōngguó dàxuéshēng, qǐngwèn kěyǐ kāimén ma?',
+          vi: 'Xin chào! Mình tên Lâm Hạo, là sinh viên đại học Trung Quốc phòng 403, xin hỏi mở cửa được không?',
+          isZombie: false, isHaoArrival: true,
+          reason: 'Xưng rõ tên 叫林浩 và danh tính 中国大学生 — chính là Lâm Hạo phòng 403!',
+        },
+        timer: 0,
+      };
+      Sfx.knock();
+      showToast('🚪 [DEV] Lâm Hạo (P.403) đang gõ cửa!', 'ok', 3200);
+    } else if (act === 'ev-sweep') {
+      state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true;
+      state.eyeSweep = { phase: 'warn', timer: 3.0, nextIn: 60, angle: -0.7, spotted: false };
+      Sfx.screech();
+      showToast('👁 [DEV] CẢNH BÁO: CON MẮT SẮP QUÉT PHÒNG!', 'err', 3800);
+    } else if (act === 'ev-lurker') {
+      state.shadowLurker = { x: 180 + Math.random() * 280, y: 155 + Math.random() * 110, alpha: 0.9, burn: 0 };
+      Sfx.breath();
+      showToast('👁 [DEV] BÓNG ĐEN XUẤT HIỆN! Bật Đèn pin [F] rọi chuột để đốt tan!', 'err', 4000);
+    } else if (act === 'ev-blackout') {
+      state.blackoutActive = true; state.roomLightOn = false; Sfx.zap(); addTrauma(0.45);
+      showToast('⚡ [DEV] CÚP ĐIỆN ĐỘT NGỘT! Gạt Cầu dao tường phải!', 'err', 4200);
+    } else if (act === 'ev-trance') {
+      const victim = state.npcs.find((n) => !n.exhausted) || state.npcs[0];
+      if (victim) {
+        state.tranceEvent = {
+          npcId: victim.id, timer: 20,
+          line: { zh: '月亮在叫我……我要去开门……', py: 'Yuèliang zài jiào wǒ… wǒ yào qù kāimén…', vi: 'Mặt trăng đang gọi mình… Mình phải ra mở cửa…' },
+        };
+        showToast(`🌀 [DEV] ${victim.name} BỊ TRĂNG MÁU MÊ MẨN (20s)!`, 'err', 4500);
+      }
+    } else if (act === 'ev-boss') {
+      if (night && night.bossSeal) {
+        state.talismanCount = 3;
+        triggerBossRitual(true);
+      } else {
+        const nextBossIdx = state.nightIdx < 5 ? 4 : (state.nightIdx < 10 ? 9 : 14);
+        beginNight(nextBossIdx, true);
+        state.talismanCount = 3;
+        triggerBossRitual(true);
+      }
+    } else if (act === 'stat-full') {
+      state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.batteryDeadTimer = 0;
+    } else if (act === 'stat-bat2') { state.battery = 2; }
+    else if (act === 'stat-hun15') { state.hunger = 15; }
+    else if (act === 'stat-hp20') { state.doorHp = 20; }
+    else if (act === 'stat-air15') { state.air = 15; }
+    else if (act === 'full-inv') {
+      state.inventory = ['lock', 'battery', 'battery', 'tea', 'talisman', 'talisman'];
+      state.fridgeStock = { noodle: 4, baozi: 4, water: 4, tea: 3 };
+      state.chainIntact = true;
+      state.talismanCount = 3;
+      showToast('🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Dây xích & 3/3 Chu Sa!', 'ok', 3000);
+    }
+    updateHudDom();
+    renderDevPanel();
+  }
+
   function onKeydown(e) {
     if (!state.open) return;
+
+    if (e.key === 'F9' && isDevAccount()) {
+      e.preventDefault();
+      state.devPanelOpen = !state.devPanelOpen;
+      renderDevPanel();
+      return;
+    }
+
     const k = e.key.toLowerCase();
 
     if (state.guideOpen) {
@@ -7313,8 +7576,13 @@
     state.story = storyCache.stories[0];
     state.open = true;
     state.guideOpen = false;
+    state.devPanelOpen = false;
+    state.devGodMode = false;
+    rawMouseDirty = false;
+    lastCanvasCursor = '';
     keys.w = keys.a = keys.s = keys.d = false;
-    startCutscene();
+    if (isDevSkipIntro()) showTitleScreen();
+    else startCutscene();
     requestAnimationFrame(() => {
       rootEl.classList.add('open');
       refreshCanvasRect();
@@ -7334,6 +7602,10 @@
     state.open = false;
     state.paused = false;
     state.guideOpen = false;
+    state.devPanelOpen = false;
+    state.devGodMode = false;
+    rawMouseDirty = false;
+    lastCanvasCursor = '';
     state.bossCtx = null;
     state.autoWalk = null;
     state.hoverTarget = null;

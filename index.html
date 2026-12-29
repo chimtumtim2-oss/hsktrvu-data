@@ -42847,6 +42847,7 @@ function handleWordCompleted(item, opts = {}) {
       window.__moyunBridge = {
         state,
         STORAGE_KEYS,
+        isDev: () => Boolean(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev()),
         getSupabaseClient: () => getSharedSupabaseClient(),
         getLocalSnapshot: () => ({
           version: 1,

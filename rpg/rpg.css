@@ -125,7 +125,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
 .rpg-tl-stats {
   padding: 4px 7px;
   background: rgba(8, 6, 14, 0.56);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 8px;
 }
@@ -143,7 +142,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   max-width: 100%;
   padding: 4px 10px;
   background: rgba(8, 6, 14, 0.54);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(251, 191, 36, 0.28);
   border-left: 3px solid #f59e0b;
   border-radius: 7px;
@@ -173,7 +171,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   gap: 6px;
   padding: 3px 9px;
   background: rgba(8, 6, 14, 0.62);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(248, 113, 113, 0.35);
   border-radius: 7px;
   font-size: 0.76rem;
@@ -191,7 +188,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
 .rpg-clock-pill {
   padding: 3px 9px;
   background: rgba(14, 18, 30, 0.68);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(250, 204, 21, 0.36);
   border-radius: 7px;
   color: #fde68a;
@@ -318,7 +314,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   gap: 5px;
   padding: 4px 6px;
   background: rgba(8, 6, 14, 0.56);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   pointer-events: auto;
@@ -360,7 +355,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   max-width: 100%;
   padding: 7px 12px 10px;
   background: rgba(10, 8, 16, 0.88);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(251, 191, 36, 0.55);
   border-right: 3px solid #f59e0b;
   border-radius: 8px;
@@ -424,7 +418,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   gap: 6px;
   padding: 4px 8px;
   background: rgba(8, 6, 14, 0.48);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 999px;
   opacity: 0.74;
@@ -483,7 +476,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   will-change: transform;
   padding: 4px 11px;
   background: rgba(10, 8, 16, 0.88);
-  backdrop-filter: blur(6px);
   border: 1px solid rgba(251, 191, 36, 0.82);
   border-radius: 999px;
   color: #fef3c7;
@@ -509,7 +501,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   transform: translate(-50%, -100%);
   padding: 4px 10px;
   background: rgba(24, 8, 14, 0.84);
-  backdrop-filter: blur(5px);
   border: 1px solid rgba(248, 113, 113, 0.72);
   border-radius: 8px;
   color: #fef2f2;
@@ -564,7 +555,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   max-width: min(82%, 740px);
   padding: 10px 20px;
   background: rgba(6, 5, 10, 0.82);
-  backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   color: #f3eadc;
@@ -687,10 +677,9 @@ body.moyun-rpg-open::-webkit-scrollbar {
   justify-content: center;
   padding: 16px;
   background: rgba(4, 3, 8, 0);
-  backdrop-filter: blur(0px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-fast) ease, background var(--dur-med) ease, backdrop-filter var(--dur-med) ease;
+  transition: opacity var(--dur-fast) ease, background var(--dur-med) ease;
   z-index: 35;
 }
 .rpg-overlay-layer.active,
@@ -699,13 +688,11 @@ body.moyun-rpg-open::-webkit-scrollbar {
   opacity: 1;
   pointer-events: auto;
   background: rgba(4, 3, 8, 0.68);
-  backdrop-filter: blur(4px);
 }
 .rpg-overlay-layer.is-closing {
   opacity: 0;
   pointer-events: none;
   background: rgba(4, 3, 8, 0);
-  backdrop-filter: blur(0px);
 }
 
 /* ---------- TITLE SCREEN & INK-HORROR S-CURVE ROADMAP (ĐÊM 1 TOP -> DOWN) ---------- */
@@ -723,7 +710,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   flex-direction: column;
   padding: 16px 20px 14px;
   background: linear-gradient(180deg, rgba(14, 9, 18, 0.9) 0%, rgba(9, 7, 14, 0.94) 100%);
-  backdrop-filter: blur(10px);
   border: 1px solid rgba(220, 38, 38, 0.46);
   border-radius: 14px;
   text-align: center;
@@ -1201,7 +1187,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   overflow-y: auto;
   scrollbar-width: none;
   background: rgba(16, 12, 22, 0.95);
-  backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
   padding: 18px 22px;
@@ -2086,8 +2071,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   display: block;
   z-index: 0;
   pointer-events: none;
-  transform: translateZ(0);
-}
+  }
 
 .rpg-title-topbar {
   position: relative;
@@ -2100,7 +2084,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   flex-wrap: wrap;
   padding: 11px 22px;
   background: linear-gradient(180deg, rgba(10, 5, 14, 0.86) 0%, rgba(10, 5, 14, 0.68) 100%);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(220, 38, 38, 0.30);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
 }
@@ -2326,7 +2309,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   scrollbar-width: none;
   border-radius: 14px;
   background: linear-gradient(165deg, rgba(20, 9, 18, 0.94) 0%, rgba(10, 6, 14, 0.97) 100%);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(239, 68, 68, 0.52);
   box-shadow: -14px 16px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(254, 215, 170, 0.14);
   transform: translateX(calc(100% + 36px));
@@ -2836,7 +2818,6 @@ body.moyun-rpg-open::-webkit-scrollbar {
   padding: 7px 32px 10px 14px;
   border-radius: 9px;
   background: rgba(12, 8, 18, 0.93);
-  backdrop-filter: blur(10px);
   border: 1px solid rgba(251, 191, 36, 0.58);
   border-left: 3.5px solid #f59e0b;
   color: #fef3c7;
@@ -2981,4 +2962,112 @@ body.moyun-rpg-open::-webkit-scrollbar {
   color: #fef3c7;
 }
 
+/* ============================================================
+   DEV TEST MENU (LOCKED STRICTLY TO DEV ACCOUNTS ONLY)
+   ============================================================ */
+.rpg-dev-trigger {
+  appearance: none;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(250, 204, 21, 0.72);
+  background: rgba(66, 32, 6, 0.88);
+  color: #fde047;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+.rpg-dev-trigger:hover { background: rgba(113, 63, 18, 0.94); }
+.rpg-dev-trigger.active { background: #b91c1c; border-color: #fca5a5; color: #fff; }
 
+.rpg-dev-panel {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  bottom: 14px;
+  width: min(330px, calc(100vw - 24px));
+  z-index: 95;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-radius: 12px;
+  background: rgba(10, 8, 16, 0.96);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  pointer-events: auto;
+}
+.rpg-dev-panel.is-open { display: flex; }
+.rpg-dev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed rgba(250, 204, 21, 0.32);
+}
+.rpg-dev-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #fde047;
+  letter-spacing: 0.05em;
+}
+.rpg-dev-inspector {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #fef3c7;
+}
+.rpg-dev-sec {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fca5a5;
+  margin-top: 2px;
+}
+.rpg-dev-nights {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.rpg-dev-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rpg-dev-btn {
+  appearance: none;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 27, 42, 0.92);
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rpg-dev-btn:hover { background: rgba(63, 46, 82, 0.95); border-color: rgba(251, 191, 36, 0.65); }
+.rpg-dev-btn.is-boss { border-color: rgba(239, 68, 68, 0.85); color: #fecaca; background: rgba(127, 29, 29, 0.45); }
+.rpg-dev-btn.is-cur { border-color: #fde047; background: rgba(180, 83, 9, 0.55); color: #fffbeb; }
+.rpg-dev-btn.is-on { border-color: #4ade80; background: rgba(22, 101, 52, 0.72); color: #dcfce7; }
+.rpg-dev-btn.is-warn { border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
+.rpg-dev-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.73rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+}
