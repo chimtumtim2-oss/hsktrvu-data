@@ -22185,22 +22185,19 @@
       align-items: center;
       gap: 11px;
       border-radius: 14px;
-      border: 1px solid #4e525c;
-      background: linear-gradient(135deg, #2a2c31 0%, #202227 55%, #181a1f 100%);
-      box-shadow:
-        0 10px 24px rgba(15, 17, 22, 0.30),
-        0 2px 6px rgba(0, 0, 0, 0.22),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      color: #d6d8de;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(135deg, #25272c 0%, #16181c 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      color: #e2e4e9;
       cursor: pointer;
       overflow: visible;
       text-align: left;
       outline: none;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 320ms ease;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 300ms ease,
+                  border-color 300ms ease;
     }
-    /* Inner clipped layer for blood flood & sheen so bottom blood drips remain visible */
+    /* Inner clipped face for ink flood so bottom meniscus drops stay unclipped */
     .bm-portal-bg-clip {
       position: absolute;
       inset: 0;
@@ -22212,23 +22209,14 @@
     .bm-portal-blood-flood {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 20% 50%, #8b0c18 0%, #5a060e 42%, #330408 76%, #220206 100%);
+      background: linear-gradient(135deg, #42050c 0%, #240206 55%, #160104 100%);
       clip-path: circle(0% at 18% 50%);
       opacity: 0;
-      transition: clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 280ms ease;
+      transition: clip-path 300ms ease-out,
+                  opacity 260ms ease;
       will-change: clip-path, opacity;
     }
-    .bm-portal-blood-flood::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(112deg, transparent 20%, rgba(255, 110, 120, 0.20) 47%, rgba(220, 38, 38, 0.28) 54%, transparent 78%);
-      transform: translateX(-135%);
-      transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    /* Step 1: Animated blood border tracing around the perimeter */
+    /* Beat 1: Ultra-fine 1.5px cinnabar ink perimeter seal */
     .bm-portal-border-svg {
       position: absolute;
       inset: -1px;
@@ -22241,19 +22229,19 @@
     .bm-portal-border-rect {
       fill: none;
       stroke: url(#bmPortalBloodGrad);
-      stroke-width: 2.2;
+      stroke-width: 1.5;
       stroke-linecap: round;
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
       opacity: 0;
-      transition: stroke-dashoffset 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      transition: stroke-dashoffset 300ms cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 260ms ease;
     }
-    /* Step 3: Living blood drips hanging beneath the bottom edge */
+    /* Beat 3: SVG Gooey liquid meniscus & 3 asymmetric drops (max 24px hang) */
     .bm-portal-drips-svg {
       position: absolute;
       left: 0;
-      top: calc(100% - 3px);
+      top: calc(100% - 2px);
       width: 100%;
       height: 28px;
       pointer-events: none;
@@ -22261,68 +22249,63 @@
       z-index: 2;
       opacity: 0;
       transform: translateY(-4px);
-      transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 280ms ease, transform 300ms ease;
     }
-    .bm-drip-stream {
+    .bm-goo-root {
       transform-box: fill-box;
       transform-origin: 50% 0%;
-      transform: scaleY(0.08);
-      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bm-drip-drop {
+    .bm-goo-drop,
+    .bm-goo-glint {
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
+      transform: translateY(0);
+      will-change: transform, opacity;
     }
 
     #moyun-bloodmoon-portal:hover,
     #moyun-bloodmoon-portal:focus-visible,
     #moyun-bloodmoon-portal.is-launching {
-      transform: translateY(-2px) scale(1.025);
-      border-color: rgba(217, 20, 36, 0.92);
-      box-shadow:
-        0 14px 32px rgba(42, 4, 10, 0.56),
-        0 0 24px rgba(217, 20, 36, 0.44),
-        inset 0 0 12px rgba(255, 42, 60, 0.22);
+      transform: translateY(-1.5px);
+      border-color: rgba(184, 17, 34, 0.45);
+      box-shadow: 0 8px 26px rgba(135, 10, 22, 0.38);
     }
     #moyun-bloodmoon-portal:hover .bm-portal-border-rect,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-border-rect,
     #moyun-bloodmoon-portal.is-launching .bm-portal-border-rect {
       stroke-dashoffset: 0;
       opacity: 1;
-      transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transition: stroke-dashoffset 340ms cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 140ms ease;
     }
     #moyun-bloodmoon-portal:hover .bm-portal-blood-flood,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-blood-flood,
     #moyun-bloodmoon-portal.is-launching .bm-portal-blood-flood {
-      clip-path: circle(155% at 18% 50%);
+      clip-path: circle(145% at 18% 50%);
       opacity: 1;
-      transition: clip-path 340ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
+      transition: clip-path 330ms ease-out 90ms,
                   opacity 220ms ease 90ms;
-    }
-    #moyun-bloodmoon-portal:hover .bm-portal-blood-flood::after,
-    #moyun-bloodmoon-portal:focus-visible .bm-portal-blood-flood::after,
-    #moyun-bloodmoon-portal.is-launching .bm-portal-blood-flood::after {
-      transform: translateX(135%);
     }
     #moyun-bloodmoon-portal:hover .bm-portal-drips-svg,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-drips-svg,
     #moyun-bloodmoon-portal.is-launching .bm-portal-drips-svg {
       opacity: 1;
       transform: translateY(0);
-      transition: opacity 240ms ease 180ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+      transition: opacity 260ms ease 200ms, transform 300ms ease-out 200ms;
     }
-    #moyun-bloodmoon-portal:hover .bm-drip-stream,
-    #moyun-bloodmoon-portal:focus-visible .bm-drip-stream,
-    #moyun-bloodmoon-portal.is-launching .bm-drip-stream {
-      transform: scaleY(1);
-      animation: bmDripStretch var(--d-dur, 2.6s) ease-in-out var(--d-delay, 0s) infinite;
+    #moyun-bloodmoon-portal:hover .bm-goo-root,
+    #moyun-bloodmoon-portal:focus-visible .bm-goo-root,
+    #moyun-bloodmoon-portal.is-launching .bm-goo-root {
+      animation: bmGooRootPulse var(--drop-dur, 2.8s) ease-in-out var(--drop-delay, 0s) infinite;
     }
-    #moyun-bloodmoon-portal:hover .bm-drip-drop,
-    #moyun-bloodmoon-portal:focus-visible .bm-drip-drop,
-    #moyun-bloodmoon-portal.is-launching .bm-drip-drop {
-      animation: bmDripFall var(--drop-dur, 2.3s) cubic-bezier(0.42, 0, 0.85, 0.72) var(--drop-delay, 0.4s) infinite;
+    #moyun-bloodmoon-portal:hover .bm-goo-drop,
+    #moyun-bloodmoon-portal:focus-visible .bm-goo-drop,
+    #moyun-bloodmoon-portal.is-launching .bm-goo-drop {
+      animation: bmGooDropFall var(--drop-dur, 2.8s) cubic-bezier(0.55, 0.05, 0.67, 0.19) var(--drop-delay, 0s) infinite;
+    }
+    #moyun-bloodmoon-portal:hover .bm-goo-glint,
+    #moyun-bloodmoon-portal:focus-visible .bm-goo-glint,
+    #moyun-bloodmoon-portal.is-launching .bm-goo-glint {
+      animation: bmGooGlintFall var(--drop-dur, 2.8s) cubic-bezier(0.55, 0.05, 0.67, 0.19) var(--drop-delay, 0s) infinite;
     }
     #moyun-bloodmoon-portal:active {
       transform: translateY(0) scale(0.985);
@@ -22351,28 +22334,43 @@
       position: absolute;
       inset: -4px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(168, 176, 190, 0.26) 0%, rgba(100, 108, 122, 0.08) 58%, transparent 74%);
-      animation: bmMoonBreathe 3.4s ease-in-out infinite;
-      transition: background 320ms ease, opacity 320ms ease;
+      background: radial-gradient(circle, rgba(160, 14, 28, 0.42) 0%, rgba(100, 8, 18, 0.12) 56%, transparent 74%);
+      opacity: 0;
+      transition: opacity 300ms ease, transform 300ms ease;
       pointer-events: none;
     }
     #moyun-bloodmoon-portal:hover .bm-portal-moon-halo,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-moon-halo,
     #moyun-bloodmoon-portal.is-launching .bm-portal-moon-halo {
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.62) 0%, rgba(153, 27, 27, 0.20) 58%, transparent 76%);
+      opacity: 1;
+      animation: bmMoonBreathe 3.4s ease-in-out infinite;
     }
     .bm-portal-moon {
       position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 36% 34%, #fca5a5 0%, #dc2626 42%, #7f1d1d 84%, #450a0a 100%);
-      filter: grayscale(1) brightness(0.88);
-      box-shadow: 0 0 10px rgba(180, 188, 202, 0.22), inset -4px -3px 8px rgba(12, 14, 18, 0.72);
+      background: radial-gradient(circle at 36% 34%, #d66a72 0%, #991420 44%, #520911 82%, #290307 100%);
+      filter: grayscale(1) contrast(1.05) brightness(0.9);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36), inset -4px -3px 8px rgba(10, 11, 14, 0.72);
       overflow: hidden;
       transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
                   filter 320ms ease,
                   box-shadow 320ms ease;
+    }
+    .bm-portal-moon::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 16px;
+      height: 2.2px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(255, 210, 212, 0.92) 0%, rgba(255, 77, 90, 0.78) 45%, transparent 100%);
+      transform: translate(-50%, -50%) scaleX(0.25);
+      opacity: 0;
+      transition: opacity 320ms ease 120ms, transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+      z-index: 2;
     }
     .bm-portal-moon::after {
       content: '';
@@ -22382,34 +22380,22 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(16, 17, 21, 0.74);
+      background: rgba(14, 15, 18, 0.70);
       filter: blur(1px);
     }
     #moyun-bloodmoon-portal:hover .bm-portal-moon,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-moon,
     #moyun-bloodmoon-portal.is-launching .bm-portal-moon {
-      transform: scale(1.06);
-      filter: grayscale(0) brightness(1.18);
-      box-shadow: 0 0 22px rgba(248, 113, 113, 0.92), inset -3px -2px 6px rgba(15, 3, 6, 0.5);
+      transform: scale(1.05);
+      filter: grayscale(0) contrast(1.06) brightness(1.04);
+      box-shadow: 0 0 14px rgba(168, 16, 30, 0.58), inset -3px -2px 7px rgba(14, 2, 4, 0.62);
     }
-    .bm-portal-ember {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: #fca5a5;
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
-      opacity: 0;
-      pointer-events: none;
+    #moyun-bloodmoon-portal:hover .bm-portal-moon::before,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-moon::before,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-moon::before {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scaleX(1);
     }
-    #moyun-bloodmoon-portal:hover .bm-portal-ember,
-    #moyun-bloodmoon-portal:focus-visible .bm-portal-ember,
-    #moyun-bloodmoon-portal.is-launching .bm-portal-ember {
-      animation: bmEmberRise 3.2s ease-out infinite;
-    }
-    .bm-portal-ember.e1 { left: 7px; bottom: 6px; animation-delay: 0s; }
-    .bm-portal-ember.e2 { right: 5px; bottom: 10px; width: 2.5px; height: 2.5px; animation-delay: 1.05s; }
-    .bm-portal-ember.e3 { left: 22px; bottom: 4px; width: 2px; height: 2px; background: #fde68a; animation-delay: 2.0s; }
 
     .bm-portal-text {
       position: relative;
@@ -22431,8 +22417,8 @@
       font-size: 1.24rem;
       line-height: 1.05;
       letter-spacing: 0.05em;
-      color: #d6d8de;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      color: #e2e4e9;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.40);
       white-space: nowrap;
       transition: color 300ms ease, text-shadow 300ms ease;
     }
@@ -22440,7 +22426,7 @@
       font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
       font-size: 0.76rem;
       font-weight: 700;
-      color: #b5bac4;
+      color: #8e94a0;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -22454,24 +22440,24 @@
       font-size: 0.62rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: #9aa0aa;
+      color: #8e94a0;
       transition: color 300ms ease;
     }
     #moyun-bloodmoon-portal:hover .bm-portal-zh,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-zh,
     #moyun-bloodmoon-portal.is-launching .bm-portal-zh {
-      color: #fff1f2;
-      text-shadow: 0 0 12px rgba(255, 42, 60, 0.85), 0 1px 3px rgba(60, 0, 8, 0.75);
+      color: #fff0f0;
+      text-shadow: 0 1px 8px rgba(135, 10, 22, 0.70);
     }
     #moyun-bloodmoon-portal:hover .bm-portal-vi,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-vi,
     #moyun-bloodmoon-portal.is-launching .bm-portal-vi {
-      color: #fecdd3;
+      color: #e8c7cb;
     }
     #moyun-bloodmoon-portal:hover .bm-portal-meta,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-meta,
     #moyun-bloodmoon-portal.is-launching .bm-portal-meta {
-      color: rgba(254, 202, 202, 0.88);
+      color: rgba(226, 184, 190, 0.80);
     }
     .bm-portal-pro-badge {
       display: inline-flex;
@@ -22482,17 +22468,16 @@
       font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #d6d8de;
-      background: rgba(78, 82, 92, 0.55);
-      border: 1px solid rgba(154, 160, 170, 0.48);
-      transition: color 280ms ease, background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+      color: #c8ccd4;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: color 280ms ease, background 280ms ease, border-color 280ms ease;
     }
     #moyun-bloodmoon-portal:hover .bm-portal-pro-badge,
     #moyun-bloodmoon-portal:focus-visible .bm-portal-pro-badge {
-      color: #fef08a;
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.94), rgba(180, 83, 9, 0.92));
-      border-color: rgba(253, 224, 71, 0.62);
-      box-shadow: 0 0 8px rgba(234, 179, 8, 0.34);
+      color: #fde68a;
+      background: rgba(138, 12, 24, 0.82);
+      border-color: rgba(253, 224, 71, 0.45);
     }
     #moyun-bloodmoon-portal.is-unlocked .bm-portal-pro-badge {
       display: none;
@@ -22502,25 +22487,27 @@
     }
 
     @keyframes bmMoonBreathe {
-      0%, 100% { transform: scale(0.95); opacity: 0.78; }
-      50% { transform: scale(1.12); opacity: 1; }
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.08); opacity: 1; }
     }
-    @keyframes bmEmberRise {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      20% { opacity: 0.9; }
-      100% { transform: translateY(-28px) translateX(5px) scale(0.4); opacity: 0; }
+    @keyframes bmGooRootPulse {
+      0%, 100% { transform: scale(0.92, 0.85); }
+      38% { transform: scale(1.08, 1.28); }
+      58% { transform: scale(0.96, 0.92); }
     }
-    @keyframes bmDripStretch {
-      0% { transform: scaleY(0.76); }
-      45% { transform: scaleY(1.12); }
-      70% { transform: scaleY(0.92); }
-      100% { transform: scaleY(0.76); }
+    @keyframes bmGooDropFall {
+      0% { transform: translateY(0) scale(0.72); opacity: 0.92; }
+      34% { transform: translateY(3.6px) scale(1.02); opacity: 1; }
+      58% { transform: translateY(9.5px) scale(0.95); opacity: 0.98; }
+      84% { transform: translateY(18.5px) scale(0.84); opacity: 0.72; }
+      100% { transform: translateY(21px) scale(0.55); opacity: 0; }
     }
-    @keyframes bmDripFall {
-      0% { transform: translateY(0) scale(0.65); opacity: 0; }
-      18% { transform: translateY(1px) scale(1); opacity: 0.95; }
-      75% { transform: translateY(14px) scale(0.82); opacity: 0.75; }
-      100% { transform: translateY(20px) scale(0.42); opacity: 0; }
+    @keyframes bmGooGlintFall {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { transform: translateY(3.2px); opacity: 0.55; }
+      65% { transform: translateY(12px); opacity: 0.48; }
+      86% { transform: translateY(18.5px); opacity: 0.18; }
+      100% { transform: translateY(21px); opacity: 0; }
     }
 
     /* Full-Screen Blood Moon Eclipse Portal Transition Layer */
@@ -62419,37 +62406,36 @@ function handleWordCompleted(item, opts = {}) {
     <svg class="bm-portal-border-svg" viewBox="0 0 214 68" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="bmPortalBloodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff2a3c"/>
-          <stop offset="50%" stop-color="#d91424"/>
-          <stop offset="100%" stop-color="#991b1b"/>
+          <stop offset="0%" stop-color="#ff4d5a"/>
+          <stop offset="48%" stop-color="#b81122"/>
+          <stop offset="100%" stop-color="#7c0a16"/>
         </linearGradient>
       </defs>
-      <rect class="bm-portal-border-rect" x="1.2" y="1.2" width="211.6" height="65.6" rx="13.5" ry="13.5" pathLength="100"/>
+      <rect class="bm-portal-border-rect" x="0.85" y="0.85" width="212.3" height="66.3" rx="13.8" ry="13.8" pathLength="100"/>
     </svg>
     <svg class="bm-portal-drips-svg" viewBox="0 0 214 28" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="bmPortalDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#8f0915"/>
-          <stop offset="55%" stop-color="#d91424"/>
-          <stop offset="100%" stop-color="#ff2a3c"/>
-        </linearGradient>
+        <filter id="rpg-blood-goo" x="-10%" y="-25%" width="120%" height="185%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+        </filter>
       </defs>
-      <path class="bm-drip-stream" style="--d-dur:2.5s;--d-delay:0.0s;" d="M22,0 C22,5 20.5,8.5 22,12 C23.5,15 26,14 26,11 C26,7.5 25,4.5 26.5,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <path class="bm-drip-stream" style="--d-dur:2.9s;--d-delay:0.35s;" d="M52,0 C52,7 50,12 52.5,17 C54.2,20.5 57.2,19 57,15.5 C56.8,10.5 55.8,6 57.5,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <path class="bm-drip-stream" style="--d-dur:2.3s;--d-delay:0.75s;" d="M90,0 C90,4 89,7 90.5,9.5 C91.8,11.6 93.8,10.8 93.8,8.5 C93.8,6 93,3.5 94.2,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <path class="bm-drip-stream" style="--d-dur:3.1s;--d-delay:0.18s;" d="M132,0 C132,8 130.5,14 133,19.5 C135,23 138,21.5 137.8,17.5 C137.6,12 136.5,6.5 138.2,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <path class="bm-drip-stream" style="--d-dur:2.6s;--d-delay:0.95s;" d="M167,0 C167,5 166,8.5 167.4,11.5 C168.8,14 171,13 171,10.2 C171,7 170.2,4 171.4,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <path class="bm-drip-stream" style="--d-dur:2.8s;--d-delay:0.55s;" d="M190,0 C190,6 188.6,11 190.8,15.2 C192.6,18.2 195.2,17 195,13.6 C194.8,9.5 194,5 195.4,0 Z" fill="url(#bmPortalDripGrad)"/>
-      <circle class="bm-drip-drop" style="--drop-dur:2.2s;--drop-delay:0.35s;" cx="54.6" cy="17.5" r="2.1" fill="#ff2a3c"/>
-      <circle class="bm-drip-drop" style="--drop-dur:2.6s;--drop-delay:1.05s;" cx="135.2" cy="19.8" r="2.4" fill="#e11d2f"/>
-      <circle class="bm-drip-drop" style="--drop-dur:2.4s;--drop-delay:1.65s;" cx="192.8" cy="15.8" r="1.9" fill="#ff2a3c"/>
+      <g filter="url(#rpg-blood-goo)" fill="#8c0a16">
+        <path d="M18,0.5 Q56,3.2 96,1.6 T196,0.5 L196,-2 L18,-2 Z"/>
+        <circle class="bm-goo-root" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="38" cy="2.0" r="2.7"/>
+        <circle class="bm-goo-drop" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="38" cy="2.4" r="2.5"/>
+        <circle class="bm-goo-root" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="133" cy="2.0" r="2.9"/>
+        <circle class="bm-goo-drop" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="133" cy="2.4" r="2.7"/>
+        <circle class="bm-goo-root" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="180" cy="1.9" r="2.3"/>
+        <circle class="bm-goo-drop" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="180" cy="2.3" r="2.2"/>
+      </g>
+      <circle class="bm-goo-glint" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="37.2" cy="1.9" r="0.72" fill="rgba(255, 190, 195, 0.45)"/>
+      <circle class="bm-goo-glint" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="132.1" cy="1.9" r="0.78" fill="rgba(255, 190, 195, 0.45)"/>
+      <circle class="bm-goo-glint" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="179.3" cy="1.8" r="0.65" fill="rgba(255, 190, 195, 0.45)"/>
     </svg>
     <span class="bm-portal-moon-wrap" aria-hidden="true">
       <span class="bm-portal-moon-halo"></span>
       <span class="bm-portal-moon"></span>
-      <span class="bm-portal-ember e1"></span>
-      <span class="bm-portal-ember e2"></span>
-      <span class="bm-portal-ember e3"></span>
     </span>
     <span class="bm-portal-text">
       <span class="bm-portal-head">
