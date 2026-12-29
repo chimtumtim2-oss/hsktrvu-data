@@ -14,11 +14,11 @@
           `https://cdn.jsdelivr.net/gh/drkameleon/complete-hsk-vocabulary@main/wordlists/exclusive/new/${lv}.min.json`,
         cdnFallback: (lv) =>
           `https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/new/${lv}.min.json`,
-        staticDataLocal: (lv) => `./hsk${lv}.json`,
+        staticDataLocal: (lv) => `./data/hsk${lv}.json`,
         staticDataPrimary: (lv) =>
-          `https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/hsk${lv}.json`,
+          `https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/data/hsk${lv}.json`,
         staticDataFallback: (lv) =>
-          `https://cdn.jsdelivr.net/gh/chimtumtim2-oss/hsktrvu-data@main/hsk${lv}.json?v=20261223-exs5-v81`,
+          `https://cdn.jsdelivr.net/gh/chimtumtim2-oss/hsktrvu-data@main/data/hsk${lv}.json?v=20261223-exs5-v81`,
       };
 
       const STORAGE_KEYS = {
@@ -10970,12 +10970,12 @@
 
       // ============================================================
       // 3C-3. SPOKEN CHINESE REFERENCE DICTIONARY (口语手册 · PURE LOOKUP)
-      // Fetches spoken_data.json from GitHub -> ./spoken_data.json -> 4 offline fallback pairs
+      // Fetches spoken_data.json from GitHub -> ./data/spoken_data.json -> 4 offline fallback pairs
       // Strictly NO writing, NO typing, NO progress, NO Social Credits / Rank
       // ============================================================
       const SpokenGuide = (() => {
-        const REMOTE_URL = 'https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/spoken_data.json';
-        const LOCAL_URL = './spoken_data.json';
+        const REMOTE_URL = 'https://raw.githubusercontent.com/chimtumtim2-oss/hsktrvu-data/main/data/spoken_data.json';
+        const LOCAL_URL = './data/spoken_data.json';
         const FALLBACK_DATA = window.__MOYUN_CATALOG__.SPOKEN_FALLBACK_DATA;
 
         let topics = [];
