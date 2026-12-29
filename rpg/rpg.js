@@ -1125,14 +1125,23 @@
   }
   function getEffectiveCam() {
     const sh = cam.trauma * cam.trauma;
-    const effZoom = (BASE_CAM_ZOOM + sh * 0.045) * cam.zoom;
-    const rot = cam.rot + cam.shakeRot;
+    const d = (state.phase === 'play' && state.dizzyIntensity > 0.005) ? state.dizzyIntensity : 0;
+    let swayAngle = 0, swayX = 0, swayY = 0, swayScale = 1;
+    if (d > 0) {
+      const dtSec = performance.now() * 0.001;
+      swayAngle = (Math.sin(dtSec * 1.45) * 0.65 + Math.sin(dtSec * 2.75) * 0.35) * (0.042 * d);
+      swayX = Math.sin(dtSec * 1.9) * (10 * d);
+      swayY = Math.cos(dtSec * 1.35) * (7 * d);
+      swayScale = 1 + 0.055 * d;
+    }
+    const effZoom = (BASE_CAM_ZOOM + sh * 0.045) * cam.zoom * swayScale;
+    const rot = cam.rot + cam.shakeRot + swayAngle;
     const absSin = Math.abs(Math.sin(rot));
     const availX = Math.max(0, (CW * effZoom - CW) * 0.5 - (CH * 0.5) * absSin - 0.8);
     const availY = Math.max(0, (CH * effZoom - CH) * 0.5 - (CW * 0.5) * absSin - 0.8);
-    const tx = clamp(cam.x + cam.shakeX, -availX, availX);
-    const ty = clamp(cam.y + cam.shakeY, -availY, availY);
-    return { zoom: effZoom, tx, ty, rot };
+    const tx = clamp(cam.x + cam.shakeX + swayX, -availX, availX);
+    const ty = clamp(cam.y + cam.shakeY + swayY, -availY, availY);
+    return { zoom: effZoom, tx, ty, rot, swayX, swayY, swayAngle, swayScale };
   }
 
   // Fixed-Cap Reusable Particle Pool (MAX_PARTICLES = 220, zero GC churn)
@@ -1278,10 +1287,18 @@
     darkDurationSec: 0,
     curtainClosed: false,
     curtainProgress: 0,
+    curtainCloseAnim: 0,
+    roomDarkness: 0,
     curtainClosedTime: 0,
     curtainSuffocation: 0,
     curtainScratchAcc: 0,
     curtainHintShown: false,
+    starveZeroTimer: 0,
+    starveToastShown: false,
+    dizzyIntensity: 0,
+    dizzyHallucCd: 3.6,
+    dizzyHallucTimer: 0,
+    dizzyHallucSide: 1,
     bossCinematic: null, // { epId, t, dur, done, onComplete, safeguardId, bannerShown }
     repairCooldown: 0,
     dispenserCooldown: 0,
@@ -1395,10 +1412,17 @@
     state.bossCinematic = null;
     const bossBn = document.getElementById('rpg-boss-banner');
     if (bossBn) bossBn.classList.remove('is-show', 'is-fade', 'is-whip');
+    state.curtainCloseAnim = 0;
+    state.roomDarkness = 0;
     state.curtainClosedTime = 0;
     state.curtainSuffocation = 0;
     state.curtainScratchAcc = 0;
     state.curtainHintShown = false;
+    state.starveZeroTimer = 0;
+    state.starveToastShown = false;
+    state.dizzyIntensity = 0;
+    state.dizzyHallucCd = 3.6;
+    state.dizzyHallucTimer = 0;
     state.eyePupilVx = 0;
     state.eyePupilVy = 0;
     state.eyeLidVel = 0;
@@ -1462,10 +1486,30 @@
     return a;
   }
   function renderRichText(raw) {
+    if (raw == null) return '';
+    if (typeof raw !== 'string') return formatRuleLine(raw);
     return esc(raw).replace(/\{\{([^|}]+)\|([^|}]+)\|([^}]+)\}\}/g, (_, zh, py, vi) => (
       `<span class="rpg-zh-tok" title="${vi} (${py})">` +
       `<span class="tok-hz">${zh}</span><span class="tok-py">${py}</span></span>`
     ));
+  }
+  function formatRuleLine(item) {
+    if (item == null) return '';
+    if (typeof item === 'string') return renderRichText(item.trim());
+    if (Array.isArray(item)) {
+      return item.map((sub) => formatRuleLine(sub)).filter(Boolean).join(' · ');
+    }
+    if (typeof item === 'object') {
+      const main = String(item.vi || item.text || item.rule || item.desc || item.content || item.title || '').trim();
+      const zh = String(item.zh || item.cn || item.hanzi || '').trim();
+      if (main && zh && !main.includes(zh)) {
+        return `${renderRichText(main)} <span class="zh-brush">${esc(zh)}</span>`;
+      }
+      if (main) return renderRichText(main);
+      if (zh) return `<span class="zh-brush">${esc(zh)}</span>`;
+      return '';
+    }
+    return esc(String(item));
   }
   function getLessonWords(lv, lessonNums) {
     const out = [];
@@ -2116,9 +2160,19 @@
     const sy = (clientY - m.rect.top - m.offY) / m.scale;
     if (state.phase === 'cutscene') return { x: sx, y: sy };
     const ec = getEffectiveCam();
+    const dx = sx - CW / 2 - ec.tx;
+    const dy = sy - CH / 2 - ec.ty;
+    if (ec.rot) {
+      const cos = Math.cos(-ec.rot);
+      const sin = Math.sin(-ec.rot);
+      return {
+        x: (dx * cos - dy * sin) / ec.zoom + CW / 2,
+        y: (dx * sin + dy * cos) / ec.zoom + CH / 2,
+      };
+    }
     return {
-      x: (sx - CW / 2 - ec.tx) / ec.zoom + CW / 2,
-      y: (sy - CH / 2 - ec.ty) / ec.zoom + CH / 2,
+      x: dx / ec.zoom + CW / 2,
+      y: dy / ec.zoom + CH / 2,
     };
   }
 
@@ -2128,8 +2182,18 @@
       return { x: cx * m.scale + m.offX, y: cy * m.scale + m.offY };
     }
     const ec = getEffectiveCam();
-    const sx = (cx - CW / 2) * ec.zoom + CW / 2 + ec.tx;
-    const sy = (cy - CH / 2) * ec.zoom + CH / 2 + ec.ty;
+    const dx = (cx - CW / 2) * ec.zoom;
+    const dy = (cy - CH / 2) * ec.zoom;
+    let sx, sy;
+    if (ec.rot) {
+      const cos = Math.cos(ec.rot);
+      const sin = Math.sin(ec.rot);
+      sx = dx * cos - dy * sin + CW / 2 + ec.tx;
+      sy = dx * sin + dy * cos + CH / 2 + ec.ty;
+    } else {
+      sx = dx + CW / 2 + ec.tx;
+      sy = dy + CH / 2 + ec.ty;
+    }
     return { x: sx * m.scale + m.offX, y: sy * m.scale + m.offY };
   }
 
@@ -2501,54 +2565,89 @@
   }
 
   let warpTimerIn = 0;
+  let warpTimerHold = 0;
   let warpTimerOut = 0;
   let warpSafeguard = 0;
 
   function clearWarpVisuals() {
     if (warpTimerIn) { clearTimeout(warpTimerIn); warpTimerIn = 0; }
+    if (warpTimerHold) { clearTimeout(warpTimerHold); warpTimerHold = 0; }
     if (warpTimerOut) { clearTimeout(warpTimerOut); warpTimerOut = 0; }
     if (warpSafeguard) { clearTimeout(warpSafeguard); warpSafeguard = 0; }
     const vp = rootEl && rootEl.querySelector('.rpg-viewport-full');
     const warpEl = document.getElementById('rpg-warp-transition');
     if (vp) {
-      vp.classList.remove('is-warp-in', 'is-warp-out');
+      vp.classList.remove('is-hud-reveal');
       vp.style.filter = 'none';
     }
     if (warpEl) {
-      warpEl.classList.remove('is-in', 'is-out');
+      warpEl.classList.remove('is-closing', 'is-hold', 'is-opening');
+      warpEl.style.display = 'none';
+      warpEl.style.pointerEvents = 'none';
     }
   }
 
-  function runNightWarpTransition(onMidpoint) {
+  function runNightWarpTransition(onMidpoint, targetNightIdx = null, fast = false) {
     clearWarpVisuals();
-    const vp = rootEl && rootEl.querySelector('.rpg-viewport-full');
     const warpEl = document.getElementById('rpg-warp-transition');
-    if (!vp || !warpEl) {
+    if (!warpEl) {
       if (typeof onMidpoint === 'function') onMidpoint();
       return;
     }
-    vp.style.filter = '';
-    vp.classList.add('is-warp-in');
-    warpEl.classList.add('is-in');
+    // Resolve crisp title for Phase 2 beat
+    const nights = (state.story && state.story.nights) || [];
+    const saved = loadProgress();
+    const resolvedIdx = targetNightIdx !== null && Number.isFinite(targetNightIdx)
+      ? clamp(targetNightIdx, 0, Math.max(0, nights.length - 1))
+      : (saved ? clamp(saved.currentNight || 0, 0, Math.max(0, nights.length - 1)) : 0);
+    const nObj = nights[resolvedIdx];
+    const cleanTitle = nObj
+      ? `ĐÊM ${nObj.night} · ${String(nObj.title || '').replace(/^Đêm\s*\d+\s*:\s*/i, '')}`
+      : `ĐÊM ${resolvedIdx + 1}`;
+
+    const setTitleText = (el) => {
+      const tEl = el && el.querySelector('.rpg-noir-title');
+      if (tEl) tEl.textContent = cleanTitle;
+    };
+
+    const holdMs = fast ? 110 : 300;
+    setTitleText(warpEl);
+    warpEl.style.display = 'block';
+    warpEl.style.pointerEvents = 'auto';
+    void warpEl.offsetWidth;
+    warpEl.classList.add('is-closing');
+
+    // Phase 1 (180ms): Shutters close smoothly -> render target room sharp behind closed eyelids
     warpTimerIn = setTimeout(() => {
       warpTimerIn = 0;
       if (typeof onMidpoint === 'function') onMidpoint();
-      const vp2 = rootEl && rootEl.querySelector('.rpg-viewport-full');
+      // Re-query because renderShell() replaces innerHTML!
       const warp2 = document.getElementById('rpg-warp-transition');
-      if (vp2) {
-        vp2.classList.remove('is-warp-in');
-        vp2.classList.add('is-warp-out');
-      }
-      if (warp2) {
-        warp2.classList.remove('is-in');
-        warp2.classList.add('is-out');
-      }
-      warpTimerOut = setTimeout(() => {
-        clearWarpVisuals();
-      }, 270);
-    }, 240);
-    // Hard safeguard: never leave blur stuck
-    warpSafeguard = setTimeout(() => clearWarpVisuals(), 720);
+      if (!warp2) { clearWarpVisuals(); return; }
+      setTitleText(warp2);
+      warp2.style.display = 'block';
+      warp2.style.pointerEvents = 'auto';
+      warp2.classList.add('is-hold');
+
+      // Phase 2 (300ms roadmap / 110ms F9): Sharp crimson hairline + night title beat
+      warpTimerHold = setTimeout(() => {
+        warpTimerHold = 0;
+        const warp3 = document.getElementById('rpg-warp-transition');
+        const vp3 = rootEl && rootEl.querySelector('.rpg-viewport-full');
+        if (vp3) vp3.classList.add('is-hud-reveal');
+        if (warp3) {
+          warp3.classList.remove('is-hold');
+          warp3.classList.add('is-opening');
+        }
+        // Phase 3 (320ms): Eyelids part cleanly revealing 100% razor-sharp room
+        warpTimerOut = setTimeout(() => {
+          clearWarpVisuals();
+        }, 330);
+      }, holdMs);
+    }, 180);
+
+    // Hard safeguard: never leave transition stuck (max 1200ms)
+    warpSafeguard = setTimeout(() => clearWarpVisuals(), 1200);
   }
 
   function spawnRoadmapNodeBurst(btnEl) {
@@ -2794,6 +2893,7 @@
   }
 
   function triggerGameOver(reason) {
+    if (state.devGodMode && isDevAccount()) return;
     if (state.phase === 'gameover' || state.phase === 'victory') return;
     teardownBossWriter();
     clearDawnTimers();
@@ -5276,7 +5376,43 @@
     state.fanAngle = (state.fanAngle + dt * (state.blackoutActive || state.battery <= 0 ? 0 : 7.5)) % (Math.PI * 2);
     const rainBoost = (state.bloodMoonSeq.active && state.bloodMoonSeq.t >= 3.2 && state.bloodMoonSeq.t <= 4.7) ? 1.85 : 1.0;
     state.rain.forEach((r) => { r.y = (r.y + r.spd * rainBoost * dt) % 1; });
-    state.curtainProgress = damp(state.curtainProgress, state.curtainClosed ? 1 : 0, 8.5, dt);
+    state.curtainCloseAnim = damp(state.curtainCloseAnim, state.curtainClosed ? 1 : 0, 10.5, dt);
+    if (Math.abs(state.curtainCloseAnim - (state.curtainClosed ? 1 : 0)) < 0.002) {
+      state.curtainCloseAnim = state.curtainClosed ? 1 : 0;
+    }
+    state.curtainProgress = state.curtainCloseAnim;
+    const epHasWinNow = curEpisodeConfig().hasWindow;
+    const roomLitNow = state.battery > 0 && !state.blackoutActive && state.roomLightOn;
+    const suffNorm = epHasWinNow ? clamp(state.curtainSuffocation / 100, 0, 1) : 0;
+    const targetRoomDarkness = state.battery <= 0
+      ? 1.0
+      : clamp(
+          (roomLitNow ? 0.0 : 0.62) +
+          (epHasWinNow ? state.curtainCloseAnim * (roomLitNow ? 0.16 : 0.20) : 0) +
+          suffNorm * 0.14,
+          0,
+          0.92
+        );
+    state.roomDarkness = damp(state.roomDarkness, targetRoomDarkness, 8, dt);
+
+    // Smooth Dizziness intensity when Sanity (air) < 35% — ALWAYS active visually even in DEV godMode!
+    const targetDizzy = (state.phase === 'play' && state.air < 35) ? clamp((35 - state.air) / 35, 0, 1) : 0;
+    state.dizzyIntensity = damp(state.dizzyIntensity, targetDizzy, 5.5, dt);
+    if (state.phase === 'play' && state.air < 20) {
+      if (state.dizzyHallucTimer > 0) {
+        state.dizzyHallucTimer = Math.max(0, state.dizzyHallucTimer - dt);
+      } else {
+        state.dizzyHallucCd -= dt;
+        if (state.dizzyHallucCd <= 0) {
+          state.dizzyHallucCd = 3.0 + Math.random() * 2.0;
+          state.dizzyHallucTimer = 0.12;
+          state.dizzyHallucSide = Math.random() < 0.5 ? -1 : 1;
+        }
+      }
+    } else {
+      state.dizzyHallucTimer = 0;
+    }
+
     state.fridgeLightAmt = damp(state.fridgeLightAmt, state.overlay === 'fridge' ? 1 : 0, 10.0, dt);
 
     // Subtle rising steam from the center table's cup noodle
@@ -5525,7 +5661,9 @@
       if (keys.s) my += 1;
       if (keys.a) mx -= 1;
       if (keys.d) mx += 1;
-      const speed = state.hunger < 40 ? 87 : 116;
+      const hungerSpeedMul = state.hunger <= 0 ? 0.65 : (state.hunger < 30 ? 0.82 : 1.0);
+      const coldSpeedMul = (curEpisodeId() === 4 && state.bodyTemp < 35) ? 0.78 : 1.0;
+      const speed = 116 * hungerSpeedMul * coldSpeedMul;
 
       let targetVx = 0, targetVy = 0;
       if (mx !== 0 || my !== 0) {
@@ -5850,12 +5988,23 @@
       }
     }
 
-    // 5. Hunger Drain (1.55x faster + +25% with Lâm Hạo) & Starvation (<15% drains Sanity -2.5%/s)
+    // 5. Hunger Drain & Real Starvation Consequences (<30%: -0.7%/s Sanity; <=0%: -2.5%/s Sanity + 18s Game Over timer)
     const hungerRate = state.npcs.length >= 3 ? 0.194 : 0.155;
     if (!isReading && !state.bloodMoonSeq.active) {
       state.hunger = Math.max(0, state.hunger - hungerRate * simDt);
-      if (state.hunger < 15) {
+      if (state.hunger <= 0) {
         state.air = Math.max(0, state.air - 2.5 * dt);
+        state.starveZeroTimer += dt;
+        if (!state.starveToastShown) {
+          state.starveToastShown = true;
+          showToast('🍽 KIỆT SỨC VÌ ĐÓI (0%)! Mở Kho [E] ăn đồ hoặc tìm thức ăn ngay kẻo gục ngã!', 'err', 5200);
+        }
+      } else {
+        state.starveZeroTimer = 0;
+        state.starveToastShown = false;
+        if (state.hunger < 30) {
+          state.air = Math.max(0, state.air - 0.7 * dt);
+        }
       }
     }
 
@@ -6222,21 +6371,38 @@
     updateEpisode4And5(dt, simDt, isReading);
     if (state.phase !== 'play') return;
 
-    // DEV God Mode stat lock (strictly DEV accounts only)
-    if (state.devGodMode && isDevAccount()) {
-      state.doorHp = 100;
-      state.battery = 100;
-      state.hunger = 100;
-      state.air = 100;
-      state.bodyTemp = 100;
+    // DEV God Mode: blocks death/Game Over ONLY (keeps hunger/air testable for visual Dizziness & Starvation!)
+    const isGodMode = Boolean(state.devGodMode && isDevAccount());
+    if (isGodMode) {
+      if (state.doorHp < 1) state.doorHp = 1;
+      if (state.battery < 1) state.battery = 1;
       state.batteryDeadTimer = 0;
     }
 
-    // 14. Heartbeat
-    if (state.doorHp < 40 || state.hunger < 25 || state.air < 25 || state.battery <= 0) {
+    // Unified Mandatory Game Over Check across ALL 5 Episodes (Ep1-Ep5)
+    if (state.phase === 'play' && !isGodMode) {
+      if (state.air <= 0) {
+        triggerGameOver('Tỉnh táo cạn kiệt — bạn gục ngã trong ảo giác Trăng Máu!');
+        return;
+      }
+      if (state.doorHp <= 0) {
+        triggerGameOver(`${curEpisodeConfig().doorName} đã bị phá vỡ!`);
+        return;
+      }
+      if (state.starveZeroTimer >= 18) {
+        triggerGameOver('Kiệt sức vì đói giữa đêm Trăng Máu!');
+        return;
+      }
+    }
+
+    // 14. Heartbeat (safe optional call)
+    if (state.doorHp < 40 || state.hunger < 30 || state.air < 35 || state.battery <= 0) {
       heartbeatAcc += dt;
-      const interval = state.battery <= 0 ? 0.55 : (state.doorHp < 20 ? 0.68 : 1.08);
-      if (heartbeatAcc >= interval) { heartbeatAcc = 0; Sfx.heartbeat(); }
+      const interval = state.battery <= 0 ? 0.52 : ((state.doorHp < 20 || state.air < 15) ? 0.65 : 1.02);
+      if (heartbeatAcc >= interval) {
+        heartbeatAcc = 0;
+        if (Sfx && typeof Sfx.heartbeat === 'function') Sfx.heartbeat();
+      }
     }
 
     // 15. Dawn Victory at 05:00
@@ -7078,18 +7244,20 @@
       ctx.stroke();
     }
 
-    if (nightNum >= 4 && state.curtainProgress < 0.85) {
-      const mPulse = 0.24 + Math.sin(t * 2.6) * 0.08;
+    if (nightNum >= 4 && state.curtainCloseAnim < 0.99) {
+      const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
+      const mPulse = (0.24 + Math.sin(t * 2.6) * 0.08) * openFactor;
       const mgMist = ctx.createLinearGradient(WIN.cx, WIN.y + WIN.h - 22, WIN.cx, WIN.y + WIN.h + 4);
       mgMist.addColorStop(0, 'rgba(185,28,28,0)');
-      mgMist.addColorStop(1, `rgba(220,38,38,${mPulse.toFixed(2)})`);
+      mgMist.addColorStop(1, `rgba(220,38,38,${mPulse.toFixed(3)})`);
       ctx.fillStyle = mgMist;
       ctx.fillRect(WIN.x, WIN.y + WIN.h - 22, WIN.w, 24);
     }
 
     // Dark iron bars & mullions layered ON TOP of Moon + Eye
     const bars = [266, 279, 294, 309, 323, 338, 353, 368];
-    const barRimA = preT > 0.05 ? (state.bloodTriggered ? 0.36 : preT * 0.55) : 0;
+    const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
+    const barRimA = preT > 0.05 ? (state.bloodTriggered ? 0.36 : preT * 0.55) * openFactor : 0;
     bars.forEach((bx) => {
       ctx.fillStyle = '#1b1419';
       ctx.fillRect(bx, WIN.y, 2, WIN.h);
@@ -7108,19 +7276,46 @@
       ctx.fillStyle = '#dc2626';
       state.bloodDrops.forEach((d) => ctx.fillRect(d.x, d.y, 2, 5));
     }
+  }
 
-    // Curtains hide eye cleanly when drawn shut
-    const billowMult = (seq.active && animT >= 0.56 && animT <= 0.92) ? 3.2 : 1.0;
-    const sway = (state.bloodTriggered ? Math.sin(t * 5.2 * (billowMult > 1 ? 1.5 : 1)) * 2.4 : Math.sin(t * 2.1) * 1.2) * billowMult;
-    const cw = 6 + state.curtainProgress * (WIN.w * 0.48);
+  function getCurtainMetrics(t) {
+    const seq = state.bloodMoonSeq;
+    const animT = state.bloodTriggered ? (seq.active ? state.bloodMoonAnimT : 1) : 0;
+    const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
+    const billowMult = (seq.active && animT >= 0.56 && animT <= 0.92) ? 3.0 : 1.0;
+    // Sway dampens to 0 as curtains seal shut so no gaps flash in the center
+    const sway = (state.bloodTriggered ? Math.sin(t * 5.2 * (billowMult > 1 ? 1.5 : 1)) * 2.2 : Math.sin(t * 2.1) * 1.1) * billowMult * openFactor;
+    const cw = 6 + state.curtainCloseAnim * (WIN.w * 0.5 - 5);
+    const leftW = Math.max(2, cw + sway);
+    const rightX = Math.min(WIN.x + WIN.w - 2, WIN.x + WIN.w - cw + sway);
+    const rightW = Math.max(2, (WIN.x + WIN.w) - rightX + 1);
+    const gapLeft = WIN.x + leftW;
+    const gapRight = rightX;
+    return { openFactor, cw, leftW, rightX, rightW, gapLeft, gapRight, gapW: Math.max(0, gapRight - gapLeft) };
+  }
+
+  function drawWindowCurtains(t) {
+    const cm = getCurtainMetrics(t);
     const drawDrape = (x0, w) => {
       const g = ctx.createLinearGradient(x0, WIN.y, x0 + w, WIN.y);
-      g.addColorStop(0, '#4a141c'); g.addColorStop(0.5, '#6b1d28'); g.addColorStop(1, '#3d1016');
+      g.addColorStop(0, '#361016');
+      g.addColorStop(0.5, '#521822');
+      g.addColorStop(1, '#2b0b11');
       ctx.fillStyle = g;
       ctx.fillRect(Math.round(x0), WIN.y, Math.max(2, Math.round(w)), WIN.h);
+      // Subtle vertical fabric folds
+      ctx.fillStyle = 'rgba(10, 3, 6, 0.24)';
+      for (let fx = Math.round(x0) + 6; fx < x0 + w - 3; fx += 9) {
+        ctx.fillRect(fx, WIN.y, 2, WIN.h);
+      }
     };
-    drawDrape(WIN.x, cw + sway);
-    drawDrape(WIN.x + WIN.w - cw + sway, cw - sway + 2);
+    drawDrape(WIN.x, cm.leftW);
+    drawDrape(cm.rightX, cm.rightW);
+    // Center overlap seam shadow when nearly/fully closed
+    if (state.curtainCloseAnim > 0.85) {
+      ctx.fillStyle = 'rgba(12, 3, 7, 0.65)';
+      ctx.fillRect(Math.round(WIN.cx - 1), WIN.y, 2, WIN.h);
+    }
   }
 
   function drawEp5NightClouds(t) {
@@ -7175,44 +7370,58 @@
       return;
     }
 
+    const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
     ctx.save();
     ctx.beginPath();
     ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
     ctx.clip();
 
-    const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
-    const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
-    const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
-    ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
-    ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+    // Layer 2 (UNDER Curtains): Sky, Clouds, Pre-00:00 Moon & Bars — all scaled by openFactor (skip when closed!)
+    if (openFactor >= 0.01) {
+      ctx.save();
+      ctx.globalAlpha = openFactor;
+      const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
+      const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
+      const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
+      ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
+      ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
 
-    if (epId === 4 && state.bloodTriggered) {
-      const boltCycle = (t * 0.34) % 1;
-      const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
-      if (ep4L > 0) {
-        ctx.fillStyle = `rgba(248, 113, 113, ${(ep4L * 0.42).toFixed(2)})`;
-        ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+      if (epId === 4 && state.bloodTriggered) {
+        const boltCycle = (t * 0.34) % 1;
+        const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
+        if (ep4L > 0) {
+          ctx.fillStyle = `rgba(248, 113, 113, ${(ep4L * 0.42).toFixed(2)})`;
+          ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+        }
       }
+
+      const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
+      ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
+      ctx.fillRect(clX, WIN.y + 8, 48, 7);
+      ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
+
+      if (!state.bloodTriggered) {
+        const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
+        const mR = Math.round(lerp(248, 232, preT));
+        const mG = Math.round(lerp(222, 130, preT));
+        const mB = Math.round(lerp(152, 56, preT));
+        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr * 1.65);
+        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.48)`); mg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 1.65, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgb(${mR},${mG},${mB})`;
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+      ctx.restore();
+    } else {
+      // Closed backing so zero light bleeds through behind curtains
+      ctx.fillStyle = '#14060a';
+      ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
     }
 
-    const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
-    ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
-    ctx.fillRect(clX, WIN.y + 8, 48, 7);
-    ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
-
-    if (!state.bloodTriggered) {
-      const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
-      const mR = Math.round(lerp(248, 232, preT));
-      const mG = Math.round(lerp(222, 130, preT));
-      const mB = Math.round(lerp(152, 56, preT));
-      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr * 1.65);
-      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.48)`); mg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 1.65, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgb(${mR},${mG},${mB})`;
-      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-    }
-
-    drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+    // Layer 3 (OVER Window Sky/Moon, BEFORE Multiply Room Darkness): Dark-Crimson Curtains!
+    drawWindowCurtains(t);
     ctx.restore();
   }
 
@@ -7239,14 +7448,14 @@
 
     ctx.save();
     ctx.globalCompositeOperation = 'source-over';
-    if (state.dawnBlend > 0.01) ctx.globalAlpha = clamp(1 - state.dawnBlend, 0, 1);
+    const dawnAlpha = state.dawnBlend > 0.01 ? clamp(1 - state.dawnBlend, 0, 1) : 1;
 
     if (!epCfg.hasWindow) {
       // Ep5: Giant 1:1 Triple-Eye Blood Moon naturally embedded behind gate arch (~85% visible)
+      ctx.globalAlpha = dawnAlpha;
       ctx.beginPath();
       ctx.rect(0, 0, CW, 124);
       ctx.clip();
-      // Multi-layer atmospheric night sky halo behind moon
       const skyHaze = ctx.createRadialGradient(320, 48, 22, 320, 56, 210);
       skyHaze.addColorStop(0, 'rgba(185, 28, 28, 0.36)');
       skyHaze.addColorStop(0.42, 'rgba(90, 12, 24, 0.24)');
@@ -7256,34 +7465,44 @@
       ctx.fillRect(0, 0, CW, 124);
       drawBloodMoonAndEye(ctx, 5, 320, 48, 36, moonSt);
       drawEp5NightClouds(t);
-      // Soft atmospheric mist & dark gate-arch rim shadow overlapping the lower edge so moon sits behind gate
       const archMist = ctx.createLinearGradient(0, 76, 0, 124);
       archMist.addColorStop(0, 'rgba(14, 6, 12, 0)');
       archMist.addColorStop(0.55, 'rgba(14, 6, 12, 0.42)');
       archMist.addColorStop(1, 'rgba(10, 4, 10, 0.86)');
       ctx.fillStyle = archMist;
       ctx.fillRect(0, 76, CW, 48);
-    } else if (state.curtainProgress < 0.98) {
-      // Ep1-4: Clipped cleanly to window glass, Blood Moon + Eye in source-over, then bars & curtains on top!
-      ctx.beginPath();
-      ctx.rect(WIN.x, WIN.y, WIN.w, WIN.h);
-      ctx.clip();
-      drawBloodMoonAndEye(ctx, epId, WIN.cx, WIN.cy - 2, 25, moonSt);
-      if (epId === 4) {
-        const boltCycle = (t * 0.34) % 1;
-        const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
-        if (ep4L > 0.3) {
-          ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4L * 0.9).toFixed(2)})`;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(WIN.x + 28, WIN.y + 2);
-          ctx.lineTo(WIN.x + 22, WIN.y + 22);
-          ctx.lineTo(WIN.x + 31, WIN.y + 34);
-          ctx.lineTo(WIN.x + 19, WIN.y + 56);
-          ctx.stroke();
+    } else {
+      const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
+      const cm = getCurtainMetrics(t);
+      if (openFactor >= 0.01 && cm.gapW > 1) {
+        // Ep1-4: Clip STRICTLY to the OPEN gap between the curtains and scale by openFactor -> ZERO bleed over closed curtains!
+        ctx.globalAlpha = dawnAlpha * openFactor;
+        ctx.beginPath();
+        ctx.rect(cm.gapLeft, WIN.y, cm.gapW, WIN.h);
+        ctx.clip();
+        drawBloodMoonAndEye(ctx, epId, WIN.cx, WIN.cy - 2, 25, moonSt);
+        if (epId === 4) {
+          const boltCycle = (t * 0.34) % 1;
+          const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
+          if (ep4L > 0.3) {
+            ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4L * 0.9).toFixed(2)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(WIN.x + 28, WIN.y + 2);
+            ctx.lineTo(WIN.x + 22, WIN.y + 22);
+            ctx.lineTo(WIN.x + 31, WIN.y + 34);
+            ctx.lineTo(WIN.x + 19, WIN.y + 56);
+            ctx.stroke();
+          }
         }
+        drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+      } else if (state.curtainCloseAnim > 0.85) {
+        // When curtains are sealed shut: ONLY a subtle <=2px crimson slit along the far outer left/right window edges
+        const edgeA = (0.20 + Math.sin(t * 2.4) * 0.05) * dawnAlpha * smoothstep(0.85, 1.0, state.curtainCloseAnim);
+        ctx.fillStyle = `rgba(220, 38, 38, ${edgeA.toFixed(3)})`;
+        ctx.fillRect(WIN.x, WIN.y + 1, 1.5, WIN.h - 2);
+        ctx.fillRect(WIN.x + WIN.w - 1.5, WIN.y + 1, 1.5, WIN.h - 2);
       }
-      drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
     }
     ctx.restore();
   }
@@ -8206,25 +8425,24 @@
     // LAYER 7: DYNAMIC LIGHTING (MULTIPLY), VOLUMETRIC SHAFTS, POOLED PARTICLES & SHOCKWAVES
     // ========================================================
     const brightMul = state.brightness === 'brighter' ? 1.46 : (state.brightness === 'bright' ? 1.24 : 1.0);
+    const openFactor = epCfg.hasWindow ? Math.max(0, 1 - state.curtainCloseAnim) : 1;
     lightCtx.globalCompositeOperation = 'source-over';
     if (lightsDead) {
       lightCtx.fillStyle = 'rgb(4,3,7)';
-    } else if (!roomLit) {
-      const hideStealth = (!state.flashlightOn && epCfg.hasWindow && state.curtainProgress > 0.25)
-        ? lerp(1.0, 0.66, state.curtainProgress)
-        : (epCfg.hasWindow ? lerp(1.0, 0.82, state.curtainProgress) : 0.92);
-      const dr = Math.min(198, Math.round(lerp(62, 78, bloodGrade) * hideStealth * brightMul));
-      const dg = Math.min(198, Math.round(lerp(70, 38, bloodGrade) * hideStealth * brightMul));
-      const db = Math.min(208, Math.round(lerp(94, 50, bloodGrade) * hideStealth * brightMul));
-      lightCtx.fillStyle = `rgb(${dr},${dg},${db})`;
     } else {
+      const darkT = clamp(state.roomDarkness, 0, 0.94);
       const litMul = Math.min(1.22, brightMul);
-      // Ep3 Neon tube shifts cold cyan-red uneasily at 00:00!
       const ep3NeonShift = (epId === 3 && state.bloodTriggered) ? (0.5 + 0.5 * Math.sin(t * 7.4)) : 0;
-      const lr = Math.min(238, Math.round(lerp(152, epId === 3 ? lerp(136, 174, ep3NeonShift) : 166, bloodGrade) * tubeStrength * litMul));
-      const lg = Math.min(238, Math.round(lerp(158, epId === 3 ? lerp(146, 98, ep3NeonShift) : 108, bloodGrade) * tubeStrength * litMul));
-      const lb = Math.min(242, Math.round(lerp(176, epId === 3 ? lerp(164, 108, ep3NeonShift) : 118, bloodGrade) * tubeStrength * litMul));
-      lightCtx.fillStyle = `rgb(${lr},${lg},${lb})`;
+      const litR = lerp(152, epId === 3 ? lerp(136, 174, ep3NeonShift) : 166, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
+      const litG = lerp(158, epId === 3 ? lerp(146, 98, ep3NeonShift) : 108, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
+      const litB = lerp(176, epId === 3 ? lerp(164, 108, ep3NeonShift) : 118, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
+      const darkR = lerp(52, 66, bloodGrade) * brightMul;
+      const darkG = lerp(58, 32, bloodGrade) * brightMul;
+      const darkB = lerp(78, 42, bloodGrade) * brightMul;
+      const curR = Math.min(238, Math.round(lerp(litR, darkR, darkT)));
+      const curG = Math.min(238, Math.round(lerp(litG, darkG, darkT)));
+      const curB = Math.min(242, Math.round(lerp(litB, darkB, darkT)));
+      lightCtx.fillStyle = `rgb(${curR},${curG},${curB})`;
     }
     lightCtx.fillRect(0, 0, CW, CH);
 
@@ -8243,10 +8461,11 @@
       };
 
       if (roomLit) {
-        const ts = tubeStrength;
-        addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.92)`, 'rgba(0,0,0,0)');
+        const ts = tubeStrength * lerp(1.0, 0.78, state.curtainCloseAnim * (epCfg.hasWindow ? 1 : 0));
+        addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.90)`, 'rgba(0,0,0,0)');
       } else {
-        const auraA = Math.min(0.42, ((!state.flashlightOn && epCfg.hasWindow && state.curtainProgress > 0.5) ? 0.22 : 0.30) * Math.min(1.28, brightMul));
+        const auraBase = lerp(0.22, 0.30, state.flashlightOn ? 1 : openFactor);
+        const auraA = Math.min(0.42, auraBase * Math.min(1.28, brightMul));
         addGlow(p.x, p.y - 18, 6, 58, `rgba(84,92,114,${auraA.toFixed(2)})`, 'rgba(0,0,0,0)');
       }
 
@@ -8293,13 +8512,14 @@
         addGlow(brObj.x + brObj.w * 0.5, brObj.y + brObj.h * 0.5, 1, 32, state.blackoutActive ? 'rgba(239,68,68,0.90)' : 'rgba(74,222,128,0.44)', 'rgba(0,0,0,0)');
       }
 
-      if (epCfg.hasWindow && state.curtainProgress < 0.92) {
-        const wVis = 1 - state.curtainProgress;
-        const wr = Math.round(lerp(215, 232, bloodGrade));
-        const wg = Math.round(lerp(190, 44, bloodGrade));
-        const wb = Math.round(lerp(128, 52, bloodGrade));
-        addGlow(WIN.cx, 128, 16, 178, `rgba(${wr},${wg},${wb},${(0.76 * wVis).toFixed(2)})`, 'rgba(0,0,0,0)');
-      } else if (!epCfg.hasWindow) {
+      if (epCfg.hasWindow) {
+        if (openFactor >= 0.01) {
+          const wr = Math.round(lerp(215, 232, bloodGrade));
+          const wg = Math.round(lerp(190, 44, bloodGrade));
+          const wb = Math.round(lerp(128, 52, bloodGrade));
+          addGlow(WIN.cx, 128, 16, 178, `rgba(${wr},${wg},${wb},${(0.76 * openFactor * openFactor).toFixed(3)})`, 'rgba(0,0,0,0)');
+        }
+      } else {
         const wr = Math.round(lerp(150, 215, bloodGrade));
         const wg = Math.round(lerp(168, 42, bloodGrade));
         const wb = Math.round(lerp(205, 52, bloodGrade));
@@ -8432,17 +8652,16 @@
       ctx.restore();
     }
 
-    // Volumetric God-Rays through Window Bars (Indoor Episodes 1–4 only)
-    if (epCfg.hasWindow && !lightsDead && state.curtainProgress < 0.88) {
+    // Volumetric God-Rays through Window Bars (Indoor Episodes 1–4 only, strictly scaled by openFactor!)
+    if (epCfg.hasWindow && !lightsDead && openFactor >= 0.01) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const wVis = 1 - state.curtainProgress;
       const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 0;
       const sr = Math.round(lerp(lerp(245, 220, Math.max(bloodGrade, preT * 0.5)), 255, state.dawnBlend));
       const sg = Math.round(lerp(lerp(214, 34, bloodGrade), 192, state.dawnBlend));
       const sb = Math.round(lerp(lerp(136, 40, bloodGrade), 112, state.dawnBlend));
       const phase4Boost = (seq.active && seq.t >= 3.2 && seq.t <= 4.7) ? 0.12 : 0;
-      const sAlpha = (0.14 + phase4Boost + state.dawnBlend * 0.18 + (state.bloodTriggered && !state.dawnActive ? Math.sin(t * 3.2) * 0.035 : 0)) * wVis;
+      const sAlpha = (0.14 + phase4Boost + state.dawnBlend * 0.18 + (state.bloodTriggered && !state.dawnActive ? Math.sin(t * 3.2) * 0.035 : 0)) * openFactor;
       const shaftG = ctx.createLinearGradient(WIN.cx, WIN.y + 10, WIN.cx, 232);
       shaftG.addColorStop(0, `rgba(${sr},${sg},${sb},${sAlpha.toFixed(3)})`);
       shaftG.addColorStop(1, 'rgba(0,0,0,0)');
@@ -8540,15 +8759,46 @@
       ctx.restore();
     }
 
-    const isStarving = state.phase === 'play' && state.hunger < 15;
+    const isStarveZero = state.phase === 'play' && state.hunger <= 0;
+    const isStarving = state.phase === 'play' && state.hunger < 30;
     const isLowSanity = state.phase === 'play' && state.air < 35;
-    const stressVig = isStarving
-      ? (0.76 + Math.sin(t * 4.2) * 0.06)
-      : ((state.phase === 'play' && (state.hunger < 40 || isLowSanity)) ? 0.56 : 0.36);
-    const vigInner = isStarving ? CW * 0.16 : CW * 0.28;
+    const stressVig = isStarveZero
+      ? (0.78 + Math.sin(t * 4.8) * 0.08)
+      : (isStarving ? (0.64 + Math.sin(t * 3.6) * 0.05) : (isLowSanity ? 0.54 : 0.34));
+    const vigInner = isStarveZero ? CW * 0.14 : (isStarving ? CW * 0.20 : CW * 0.28);
     const vg = ctx.createRadialGradient(CW / 2, CH / 2, vigInner, CW / 2, CH / 2, CW * 0.68);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(6,3,10,${(stressVig * (1 - state.dawnBlend * 0.65)).toFixed(2)})`);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, `rgba(6,3,10,${(stressVig * (1 - state.dawnBlend * 0.65)).toFixed(2)})`);
     ctx.fillStyle = vg; ctx.fillRect(0, 0, CW, CH);
+
+    // Dizziness Tunnel Vision Vignette (100% radialGradient, 0 ctx.filter, synced to accelerating heartbeat)
+    if (state.phase === 'play' && state.dizzyIntensity > 0.01) {
+      const d = state.dizzyIntensity;
+      const pulseFreq = 1.6 + 2.2 * d;
+      const hb = 0.80 + 0.20 * Math.pow(Math.max(0, Math.sin(t * pulseFreq * Math.PI)), 2);
+      const tunnelInner = lerp(CW * 0.34, CW * 0.11, d) * (0.94 + hb * 0.06);
+      const outerA = clamp(0.78 * d * hb, 0, 0.82);
+      const midA = clamp(0.32 * d * hb, 0, 0.38);
+      const tv = ctx.createRadialGradient(CW / 2, CH / 2, tunnelInner, CW / 2, CH / 2, CW * 0.64);
+      tv.addColorStop(0, 'rgba(18, 4, 24, 0)');
+      tv.addColorStop(0.62, `rgba(38, 6, 36, ${midA.toFixed(3)})`);
+      tv.addColorStop(1, `rgba(14, 3, 22, ${outerA.toFixed(3)})`);
+      ctx.fillStyle = tv;
+      ctx.fillRect(0, 0, CW, CH);
+
+      // Brief 120ms offset crimson-dark peripheral hallucination flash when Sanity < 20%
+      if (state.dizzyHallucTimer > 0 && state.air < 20) {
+        const fA = clamp(state.dizzyHallucTimer / 0.12, 0, 1);
+        const shiftPx = 6 * state.dizzyHallucSide;
+        const edgeX = state.dizzyHallucSide < 0 ? CW * 0.10 : CW * 0.90;
+        const dg = ctx.createRadialGradient(edgeX + shiftPx, CH * 0.5, 10, edgeX + shiftPx, CH * 0.5, 150);
+        dg.addColorStop(0, `rgba(153, 20, 48, ${(0.52 * fA).toFixed(3)})`);
+        dg.addColorStop(0.55, `rgba(18, 4, 26, ${(0.44 * fA).toFixed(3)})`);
+        dg.addColorStop(1, 'rgba(18, 4, 26, 0)');
+        ctx.fillStyle = dg;
+        ctx.fillRect(0, 0, CW, CH);
+      }
+    }
 
     if (state.hallucinationFlash > 0.01 && state.phase === 'play') {
       const hf = state.hallucinationFlash;
@@ -9092,9 +9342,14 @@
           <div class="rpg-boss-banner-zh" id="rpg-boss-banner-zh">血月封印</div>
           <div class="rpg-boss-banner-vi" id="rpg-boss-banner-vi">BOSS TRĂNG MÁU · PHONG ẤN 3 CHỮ</div>
         </div>
-        <div id="rpg-warp-transition" class="rpg-warp-transition" aria-hidden="true">
-          <div class="rpg-warp-streaks"></div>
-          <div class="rpg-warp-pupil"></div>
+        <div id="rpg-warp-transition" class="rpg-warp-transition" aria-hidden="true" style="display:none;pointer-events:none;">
+          <div class="rpg-noir-backdrop"></div>
+          <div class="rpg-noir-lid top"></div>
+          <div class="rpg-noir-lid bot"></div>
+          <div class="rpg-noir-beat">
+            <div class="rpg-noir-line"></div>
+            <div class="rpg-noir-title"></div>
+          </div>
         </div>
         <div id="rpg-cutscene-hud" class="rpg-cutscene-hud"></div>
         ${state.phase === 'cutscene' ? '<button type="button" class="rpg-skip-btn" data-rpg-action="skip-cutscene">Bỏ qua [Space / Click] →</button>' : ''}
@@ -9258,6 +9513,12 @@
       const sPct = Math.round(state.curtainSuffocation);
       pills.push(`<span class="rpg-ep-pill ${sPct >= 45 ? 'is-warn' : ''}">🌫 Ngột Khí: <strong>${sPct}%</strong></span>`);
     }
+    if (state.hunger < 30) {
+      pills.push(`<span class="rpg-ep-pill is-starve">${state.hunger <= 0 ? '🍽 Kiệt sức đói!' : '🍽 Đói lả'}</span>`);
+    }
+    if (state.air < 35) {
+      pills.push(`<span class="rpg-ep-pill is-dizzy">${state.air < 15 ? '🌀 Sắp ngất!' : '🌀 Chóng mặt'}</span>`);
+    }
     return pills.join('');
   }
 
@@ -9302,7 +9563,7 @@
     };
     setBar('rpg-stat-hp', 'rpg-bar-hp', 'rpg-ghost-hp', 'rpg-val-hp', hp, 40);
     setBar('rpg-stat-bat', 'rpg-bar-bat', 'rpg-ghost-bat', 'rpg-val-bat', bat, 30);
-    setBar('rpg-stat-hun', 'rpg-bar-hun', 'rpg-ghost-hun', 'rpg-val-hun', hun, 40);
+    setBar('rpg-stat-hun', 'rpg-bar-hun', 'rpg-ghost-hun', 'rpg-val-hun', hun, 30);
     setBar('rpg-stat-air', 'rpg-bar-air', 'rpg-ghost-air', 'rpg-val-air', air, 35);
 
     const elClk = document.getElementById('rpg-hud-clock');
@@ -10431,7 +10692,7 @@
         <div class="rpg-modal-card rpg-rules-paper">
           <div class="rpg-rules-head"><span>📜 QUY TẮC SINH TỒN · ĐÊM ${night.night}</span><span class="rpg-seal-stamp">禁</span></div>
           <div class="rpg-rules-sub">${esc(night.title)} (${esc(night.subtitle || '')})</div>
-          <ul class="rpg-rules-list">${(night.rules || []).map((r) => `<li>${renderRichText(r)}</li>`).join('')}</ul>
+          <ul class="rpg-rules-list">${(night.rules || []).map((r) => formatRuleLine(r)).filter(Boolean).map((line) => `<li>${line}</li>`).join('')}</ul>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Hạ tờ giấy [R / Esc]</button></div>
         </div>`;
       if (!sameOverlayOpen) triggerOverlayEnter(layer);
@@ -10937,7 +11198,7 @@
     if (startNightBtn) {
       const targetIdx = Number(startNightBtn.dataset.rpgStartNight);
       Sfx.switchClick();
-      runNightWarpTransition(() => continueSavedGame(targetIdx));
+      runNightWarpTransition(() => continueSavedGame(targetIdx), targetIdx, false);
       return;
     }
 
@@ -10948,7 +11209,7 @@
         runNightWarpTransition(() => {
           beginNight(nIdx, true);
           renderDevPanel();
-        });
+        }, nIdx, true);
       }
       return;
     }
@@ -10969,7 +11230,7 @@
     else if (act === 'skip-cutscene' || act === 'to-title') showTitleScreen();
     else if (act === 'skip-night-intro') enterPlayFromIntro();
     else if (act === 'close-map-preview') { state.selectedMapNode = null; Sfx.switchClick(); renderOverlayDom(); }
-    else if (act === 'continue-game') runNightWarpTransition(() => continueSavedGame(null));
+    else if (act === 'continue-game') runNightWarpTransition(() => continueSavedGame(null), null, false);
     else if (act === 'new-game') {
       const saved = loadProgress();
       if (saved && saved.maxUnlockedNight > 0 && !window.confirm('Bắt đầu chơi mới từ Đêm 1? (Các đêm đã mở khóa vẫn được giữ)')) return;
@@ -11081,7 +11342,7 @@
         closeOverlay(); updateHudDom();
       }
     }
-    else if (act === 'next-night') runNightWarpTransition(() => beginNight(state.nightIdx + 1));
+    else if (act === 'next-night') runNightWarpTransition(() => beginNight(state.nightIdx + 1), state.nightIdx + 1, false);
     else if (act === 'retry-night') beginNight(state.nightIdx);
     else if (act === 'boss-reset') {
       if (state.overlay === 'boss' && state.bossCtx && !state.bossCtx.advancing) {
@@ -11267,7 +11528,7 @@
     }
     if (act === 'toggle-god') {
       state.devGodMode = !state.devGodMode;
-      if (state.devGodMode) { state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.bodyTemp = 100; state.batteryDeadTimer = 0; }
+      if (state.devGodMode) { state.doorHp = Math.max(10, state.doorHp); state.battery = Math.max(10, state.battery); state.batteryDeadTimer = 0; }
       updateHudDom();
       renderDevPanel();
       return;

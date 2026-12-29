@@ -2664,18 +2664,9 @@
             "四"
           ],
           "rules": [
-            {
-              "id": "r6_1",
-              "zh": "零点之后，病房门前只问数字，答错楼层人数者切勿开门。",
-              "py": "Língdiǎn zhīhòu, bìngfáng mén qián zhǐ wèn shùzì, dácuò lóucéng rénshù zhě qièwù kāimén.",
-              "vi": "Sau 00:00, ai đọc sai số tầng 502 hoặc đếm sai số người (一/二/两/三) thì tuyệt đối không mở."
-            },
-            {
-              "id": "r6_2",
-              "zh": "药柜可提前配制一支血清，以防队友被咬伤。",
-              "py": "Yàoguì kě tíqián pèizhì yī zhī xuèqīng, yǐfáng duìyǒu bèi yǎoshāng.",
-              "vi": "Có thể pha dự trữ sẵn 1 ống Huyết Thanh tại Tủ Thuốc để cứu đồng đội khi cần."
-            }
+            "Quy tắc 1 (Cửa Sắt 502): Soi kỹ ô kính lưới trước khi mở — sau 00:00 ai đọc sai số tầng 502 hoặc đếm sai số người ({{一|yī|một}}, {{二|èr|hai}}, {{两|liǎng|hai}}, {{三|sān|ba}}) tuyệt đối không mở.",
+            "Quy tắc 2 (Huyết Thanh): Nên pha dự trữ sẵn 1 ống {{血清|xuèqīng|huyết thanh}} tại nửa trái Bàn Thuốc để kịp cứu đồng đội nếu bị cắn.",
+            "Quy tắc 3 (Rèm & Ngột Khí): Kéo rèm khi Mắt Nhật Thực quét phòng, nhưng mở rèm lại ngay khi an toàn để tránh tích Ngột Khí làm tụt Tỉnh táo & hao Pin."
           ],
           "wechat": [
             {
@@ -2760,18 +2751,9 @@
             "它"
           ],
           "rules": [
-            {
-              "id": "r7_1",
-              "zh": "注意门底通风口！若有东西爬入，立刻用强光手电照它或喷酒精。",
-              "py": "Zhùyì méndǐ tōngfēngkǒu! Ruò yǒu dōngxi párù, lìkè yòng qiángguāng shǒudiàn zhào tā huò pēn jiǔjīng.",
-              "vi": "Cảnh giác khe sát sàn cửa 502! Có thứ bò vào lập tức rọi Đèn pin [F] 2.2s hoặc bấm Bình Xịt Cồn."
-            },
-            {
-              "id": "r7_2",
-              "zh": "自称“妈妈”或“哥哥”半夜来宿舍探望的，一律是伪装体。",
-              "py": "Zìchēng “māma” huò “gēge” bànyè lái sùshè tànwàng de, yīlǜ shì wěizhuāngtǐ.",
-              "vi": "Kẻ tự xưng 妈妈 (mẹ) hoặc 哥哥 (anh trai) nửa đêm tới ký túc xá đều là giả dạng!"
-            }
+            "Quy tắc 1 (Crawler Khe Sàn): Cảnh giác khe sát sàn Cửa Sắt 502! Khi thấy thứ gì bò vào, lập tức rọi Đèn pin [F] 2.2s vào thân/dấu [!] hoặc bấm Bình Xịt Cồn.",
+            "Quy tắc 2 (Soi Kính Lưới): Kẻ nửa đêm tự xưng {{妈妈|māma|mẹ}} hoặc {{哥哥|gēge|anh trai}} tới phòng cách ly thăm bạn đều là quái giả dạng — chặn cửa ngay!",
+            "Quy tắc 3 (Huyết Thanh & Dự Phòng): Pha sẵn 1 ống {{血清|xuèqīng|huyết thanh}} ở Bàn Thuốc; nếu đồng đội bị cắn chỉ có 45 giây để tiêm cứu."
           ],
           "wechat": [
             {
@@ -2856,18 +2838,9 @@
             "学习"
           ],
           "rules": [
-            {
-              "id": "r8_1",
-              "zh": "窗外下起暗红血雨时，6秒后尸潮冲击铁门！立刻回门前连答三题击退！",
-              "py": "Chuāngwài xiàqǐ ànhóng xuèyǔ shí, 6 miǎo hòu shīcháo chōngjī tiěmén! Lìkè huí ménqián liándá sāntí jītuì!",
-              "vi": "Khi kính cửa sổ chảy Mưa Máu Đậm, 6s sau Zombie Rush ập tới — ra Cửa 502 trả lời liên tiếp 3 câu để đẩy lùi!"
-            },
-            {
-              "id": "r8_2",
-              "zh": "若队友被咬，必须在45秒内配制并注射血清，否则队友会失控撞门！",
-              "py": "Ruò duìyǒu bèi yǎo, bìxū zài 45 miǎo nèi pèizhì bìng zhùshè xuèqīng, fǒuzé duìyǒu huì shīkòng zhuàngmén!",
-              "vi": "Đồng đội bị cắn có 45s để pha & tiêm Huyết Thanh — nên pha sẵn 1 ống dự phòng tại Tủ Thuốc!"
-            }
+            "Quy tắc 1 (Mưa Máu & Zombie Rush): Khi mặt kính cửa sổ 502 chảy lệ máu đậm, 6 giây sau Zombie Rush sẽ tông Cửa Sắt — chạy ra Cửa trả lời liên tiếp 3 câu để đẩy lùi!",
+            "Quy tắc 2 (Cứu Đồng Đội Bị Cắn): Nếu đồng đội trúng độc, phải pha & tiêm {{血清|xuèqīng|huyết thanh}} trong 45 giây trước khi họ mất kiểm soát phá cửa.",
+            "Quy tắc 3 (Crawler & Rèm): Rọi [F] đốt tan Crawler trước khi nó áp sát, và chỉ đóng rèm lúc mắt quét để giữ Tỉnh táo ổn định."
           ],
           "wechat": [
             {
@@ -2966,12 +2939,9 @@
             ]
           },
           "rules": [
-            {
-              "id": "r9_1",
-              "zh": "最终防线！抵御尸潮与爬行者，并准备好三字无框朱砂封印！",
-              "py": "Zuìzhōng fángxiàn! Dǐyù shīcháo yǔ páxíngzhě, bìng zhǔnbèi hǎo sānzì wúkuàng zhūshā fēngyìn!",
-              "vi": "Phòng tuyến cuối Tập 2! Chặn Rush + Crawler và hoàn thành 3 ấn viết mù Bài 4–6 (chốt ấn 大)."
-            }
+            "Quy tắc 1 (Phòng Tuyến Cuối 502): Giữ vững Cửa Sắt 502 trước đợt Zombie Rush và xua tan Crawler bằng Đèn pin [F] hoặc Bình Xịt Cồn.",
+            "Quy tắc 2 (Pha Huyết Thanh & Tích Bùa): Dự trữ sẵn {{血清|xuèqīng|huyết thanh}} và hoàn thành đủ 3 bùa để kích hoạt Nghiên Mực Chu Sa trên Bàn Thuốc.",
+            "Quy tắc 3 (BOSS Tập 2): Chuẩn bị viết tay tự do không khuôn 3 ấn phong ấn tổng ôn Bài 4–6 (chốt ấn {{大|dà|to lớn}}) để phá vòng vây Trạm 502!"
           ],
           "wechat": [
             {
@@ -3056,18 +3026,9 @@
             ]
           },
           "rules": [
-            {
-              "id": "r10_1",
-              "zh": "牢记真实日期：今天是【九月十二号 · 星期四】。墙上挂历变错时，18秒内撕掉纠错！",
-              "py": "Láojì zhēnshí rìqī: jīntiān shì Jiǔyuè shíèr hào · Xīngqīsì. Qiángshàng guàlì biàncuò shí, 18 miǎo nèi sīdiào jiūcuò!",
-              "vi": "Nhớ kỹ ngày thật hôm nay: 【九月十二号 · 星期四】. Nếu Lịch Tường nhảy sai, chạy lại xé chỉnh đúng trong 18s!"
-            },
-            {
-              "id": "r10_2",
-              "zh": "食堂后厨煤气灶可煮热饭，大幅恢复饥饿与神智。",
-              "py": "Shítáng hòuchú méiqìzào kě zhǔ rèfàn, dàfú huīfù jīè yǔ shénzhì.",
-              "vi": "Bếp Ga Kho Lạnh góc trái nấu cơm nóng hồi cực mạnh (+45% Đói & +15% Tỉnh táo)."
-            }
+            "Quy tắc 1 (Lịch Máu — BẮT BUỘC NHỚ): Ngày thật hôm nay là {{九月十二号|Jiǔyuè shíèr hào|ngày 12 tháng 9}} · {{星期四|Xīngqīsì|Thứ Năm}}. Nếu Tờ Lịch trên tường rỉ máu nhảy sai ngày, chạy lại xé chỉnh ngay trong 18 giây!",
+            "Quy tắc 2 (Bếp Ga & Kho Lạnh): Nấu cơm nóng ở Bếp Ga góc trái để hồi mạnh Đói (+45%) và Tỉnh táo (+15%), tuyệt đối không để đói cạn 0%.",
+            "Quy tắc 3 (Cửa Cuốn 108 & Rèm): Kiểm tra kỹ khe Cửa Cuốn 108 trước khi mở và chỉ đóng rèm khi Mắt Mèo Trăng Máu quét phòng."
           ],
           "wechat": [
             {
@@ -3190,18 +3151,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r11_1",
-              "zh": "打饭窗口摇铃时，15秒内按鬼客说的菜品与金额出餐，答对可获补给！",
-              "py": "Dǎfàn chuāngkǒu yáolíng shí, 15 miǎo nèi àn guǐkè shuō de càipǐn yǔ jīn’é chūcān, dáduì kě huò bǔjǐ!",
-              "vi": "Khi chuông Quầy Ma reo, chạy tới chọn đúng Món + Số tiền trong 15s để nhận tiếp tế (sai mất -20% Cửa & -18% Tỉnh táo)!"
-            },
-            {
-              "id": "r11_2",
-              "zh": "今晚真实日期是【九月十三号 · 星期五】。",
-              "py": "Jīnwǎn zhēnshí rìqī shì Jiǔyuè shísān hào · Xīngqīwǔ.",
-              "vi": "Ngày thật tối nay là 【九月十三号 · 星期五】."
-            }
+            "Quy tắc 1 (Lịch Máu): Ngày thật tối nay là {{九月十三号|Jiǔyuè shísān hào|ngày 13 tháng 9}} · {{星期五|Xīngqīwǔ|Thứ Sáu}} — lệch ngày lập tức chạy lại xé lịch trong 18 giây!",
+            "Quy tắc 2 (Quầy Giao Dịch Ma): Khi chuông Quầy Ma reo, chạy tới chọn đúng tên món và số tiền {{块|kuài|tệ}} khách gọi trong 15 giây để nhận tiếp tế (sai mất -20% Cửa & -18% Tỉnh táo).",
+            "Quy tắc 3 (Bếp Ga & Cửa Cuốn): Tranh thủ nấu cơm nóng giữ Đói trên 30% và kiểm tra khe Cửa Cuốn 108 khi có tiếng gõ."
           ],
           "wechat": [
             {
@@ -3304,18 +3256,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r12_1",
-              "zh": "黑猫对着哪张铁桌哈气，说明桌子下面藏着东西！立刻开手电[F]照那个桌底2秒驱散！",
-              "py": "Hēimāo duìzhe nǎ zhāng tiězhuō hāqì, shuōmíng zhuōzi xiàmiàn cángzhe dōngxi! Lìkè kāi shǒudiàn zhào nàgè zhuōdǐ 2 miǎo qūsàn!",
-              "vi": "Mèo Đen chạy tới gầm bàn inox nào xù lông rít → rọi Đèn pin [F] thẳng vào gầm bàn đó 2.0s trong 14s!"
-            },
-            {
-              "id": "r12_2",
-              "zh": "今晚真实日期是【九月十四号 · 星期六】。",
-              "py": "Jīnwǎn zhēnshí rìqī shì Jiǔyuè shísì hào · Xīngqīliù.",
-              "vi": "Ngày thật tối nay là 【九月十四号 · 星期六】."
-            }
+            "Quy tắc 1 (Lịch Máu): Ngày thật tối nay là {{九月十四号|Jiǔyuè shísì hào|ngày 14 tháng 9}} · {{星期六|Xīngqīliù|Thứ Bảy}} — sai ngày lập tức xé lịch trong 18 giây!",
+            "Quy tắc 2 (Quái Gầm Bàn): Mèo Đen chạy tới bàn inox nào xù lông rít → bật Đèn pin [F] rọi thẳng vào gầm bàn / dấu [!] đủ 2 giây trước khi hết 14 giây (+5% Tỉnh táo; chậm mất -24% Tỉnh táo & -15% Pin)!",
+            "Quy tắc 3 (Quầy Ma & Bếp Ga): Giao đúng món tại Quầy Ma trong 15 giây và giữ thanh Đói ổn định bằng Bếp Ga."
           ],
           "wechat": [
             {
@@ -3422,12 +3365,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r13_1",
-              "zh": "今晚日期【九月十五号 · 星期日】。撑过午夜并写下三字封印，老王会把307门禁卡交给你！",
-              "py": "Jīnwǎn rìqī Jiǔyuè shíwǔ hào · Xīngqīrì. Chēngguò wǔyè bìng xiěxià sānzì fēngyìn, Lǎo Wáng huì bǎ 307 ménjìnkǎ jiāogěi nǐ!",
-              "vi": "Ngày thật 【九月十五号 · 星期日】. Hoàn thành 3 ấn viết mù Bài 7–9 để nhận Thẻ Từ Phòng Máy 307!"
-            }
+            "Quy tắc 1 (Lịch Máu Đêm Chốt): Ngày thật tối nay là {{九月十五号|Jiǔyuè shíwǔ hào|ngày 15 tháng 9}} · {{星期日|Xīngqīrì|Chủ Nhật}} — giữ đúng tờ lịch không để máu thấm!",
+            "Quy tắc 2 (Đa Mối Đe Dọa 108): Đồng thời xử lý Quầy Ma, rọi [F] đốt Quái Gầm Bàn dưới 3 bàn inox và bảo vệ Cửa Cuốn 108.",
+            "Quy tắc 3 (BOSS Tập 3): Tích đủ bùa ra Nghiên Mực bàn inox giữa viết mù 3 ấn Bài 7–9 để hạ Chủ Quầy Ma 108 và nhận Thẻ Từ Phòng Máy 307!"
           ],
           "wechat": [
             {
@@ -3501,18 +3441,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r14_1",
-              "zh": "按电脑打开CCTV三路监控！怪物靠近左门或右门时，关闭对应电磁门5秒弹开它。",
-              "py": "Àn diànnǎo dǎkāi CCTV sānlù jiānkòng! Guàiwu kàojìn zuǒmén huò yòumén shí, guānbì duìyìng diàncímén 5 miǎo tánkāi tā.",
-              "vi": "Bấm dàn CCTV soi 3 hành lang; thấy quái áp sát Cửa Trái/Phải → đóng Cửa Điện Từ tương ứng 5s (đóng cửa tốn -3.5%/s Điện — nhớ mở ra ngay khi xong!)."
-            },
-            {
-              "id": "r14_2",
-              "zh": "右下角蓄电池柜可紧急充电。",
-              "py": "Yòuxiàjiǎo xùdiànchíguì kě jǐnjí chōngdiàn.",
-              "vi": "Tủ Ắc Quy góc dưới phải giúp sạc nhanh điện khi Pin thấp."
-            }
+            "Quy tắc 1 (Hệ Thống CCTV 3 Góc): Bấm dàn màn hình CCTV ở bàn giữa để soi 3 hành lang ({{左边|zuǒbiān|bên trái}}, {{右边|yòubiān|bên phải}}, {{前边|qiánbiān|phía trước}}).",
+            "Quy tắc 2 (2 Cửa Điện Từ): Thấy bóng đen áp sát Trái hoặc Phải → khóa đúng Cửa Điện Từ bên đó 5 giây để đẩy lùi (khóa cửa tốn -3.5%/s Pin, nhớ mở ra ngay khi an toàn!).",
+            "Quy tắc 3 (Tủ Ắc Quy & Rèm): Dùng Tủ Ắc Quy góc dưới phải sạc khẩn cấp khi Pin thấp; chỉ kéo rèm khi Mắt Nhiễu Sóng quét qua cửa sổ."
           ],
           "wechat": [
             {
@@ -3607,12 +3538,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r15_1",
-              "zh": "主机报时钟失步时，14秒内到电脑选择正确中文时间，否则电磁锁自动弹开！",
-              "py": "Zhǔjī bàoshízhōng shībù shí, 14 miǎo nèi dào diànnǎo xuǎnzé zhèngquè Zhōngwén shíjiān, fǒuzé diàncísuǒ zìdòng tánkāi!",
-              "vi": "Khi Máy Chủ hú lỗi giờ, chạy lại 电脑 chọn đúng giờ tiếng Trung trong 14s để không bị bung 2 cửa điện từ!"
-            }
+            "Quy tắc 1 (Đồng Bộ Giờ Máy Chủ): Khi Máy Chủ 307 hú báo lệch pha ({{现在几点|xiànzài jǐ diǎn|bây giờ mấy giờ}}), chạy lại PC chọn đúng giờ tiếng Trung trong 14 giây để tránh bung cả 2 cửa điện từ!",
+            "Quy tắc 2 (CCTV & Cửa Điện Từ): Luân phiên kiểm tra 3 góc CCTV và khóa đúng Cửa Điện Từ Trái/Phải mỗi khi có bóng đen tiếp cận.",
+            "Quy tắc 3 (Quản Lý Pin & Đói): Mở khóa cửa ngay khi quái rút để tiết kiệm Pin, kết hợp sạc ở Tủ Ắc Quy và ăn đồ trong Kho [E]."
           ],
           "wechat": [
             {
@@ -3696,12 +3624,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r16_1",
-              "zh": "午夜寒潮来袭！体温低于35%会大幅减速并掉神智，请间歇开启取暖器(-1.8%/s电)！",
-              "py": "Wǔyè háncháo láixí! Tǐwēn dīyú 35% huì dàfú jiǎnsù bìng diào shénzhì, qǐng jiànxiē kāiqǐ qǔnuǎnqì!",
-              "vi": "Sau 00:00 bão lạnh làm tụt Thân Nhiệt (<35% chạy chậm & tụt Tỉnh táo). Bật Máy Sưởi (+8%/s Nhiệt, tốn -1.8%/s Điện) luân phiên với Cửa Điện Từ!"
-            }
+            "Quy tắc 1 (Bão Lạnh & Thân Nhiệt): Sau 00:00 bão mưa lạnh làm tụt Thân Nhiệt — dưới 35% sẽ chạy chậm & tụt Tỉnh táo nhanh. Bật Máy Sưởi (+8%/s Nhiệt, tốn -1.8%/s Pin) rồi tắt khi đủ ấm!",
+            "Quy tắc 2 (Cân Bằng Điện 307): Tránh bật Máy Sưởi cùng lúc với khóa 2 Cửa Điện Từ kẻo cạn Pin 0%; tranh thủ sạc tại Tủ Ắc Quy.",
+            "Quy tắc 3 (CCTV & Đồng Hồ): Vẫn phải theo dõi CCTV đẩy lùi quái hành lang và chỉnh giờ Máy Chủ kịp trong 14 giây."
           ],
           "wechat": [
             {
@@ -3789,12 +3714,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r17_1",
-              "zh": "总控最终防卫！同时守住左右电磁门、体温与时钟，完成三字封印解锁全楼出口！",
-              "py": "Zǒngkòng zuìzhōng fángwèi! Tóngshí shǒuzhù zuǒyòu diàncímén, tǐwēn yǔ shízhōng, wánchéng sānzì fēngyìn jiěsuǒ quánlóu chūkǒu!",
-              "vi": "Trận chốt Phòng Máy 307! Hoàn thành 3 ấn viết mù Bài 10–12 (chốt 电) để mở khóa cổng thoát ra Cổng Sau!"
-            }
+            "Quy tắc 1 (Tổng Lực Phòng Máy 307): Giữ vững 2 Cửa Điện Từ qua CCTV, đồng bộ giờ Máy Chủ kịp lúc và duy trì Thân Nhiệt ấm bằng Máy Sưởi.",
+            "Quy tắc 2 (Giữ Chỉ Số Sinh Tồn): Không để Đói cạn 0%, không để Tỉnh táo tụt 0%, và luôn dự phòng điện tại Tủ Ắc Quy.",
+            "Quy tắc 3 (BOSS Tập 4): Gom đủ 3 bùa ra Nghiên Mực trên bàn điều khiển viết mù 3 ấn Bài 10–12 (chốt ấn {{电|diàn|điện}}) để mở khóa lối thoát ra Cổng Sau!"
           ],
           "wechat": [
             {
@@ -3878,12 +3800,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r18_1",
-              "zh": "红色座机响铃时，11秒内接听判断真假！真队友点击确认，假声音诱导开栏杆立刻挂断！",
-              "py": "Hóngsè zuòjī xiǎnglíng shí, 11 miǎo nèi jiētīng pànduàn zhēnjiǎ! Zhēn duìyǒu diǎnjī quèrèn, jiǎ shēngyīn yòudǎo kāi lángān lìkè guàduàn!",
-              "vi": "Điện thoại đỏ trong bốt gác reo → nhấc máy trong 11s: đồng đội thật bấm Xác nhận (+15% Tỉnh táo), kẻ giả giọng dụ mở barie bấm Dập máy ngay!"
-            }
+            "Quy tắc 1 (Điện Thoại Bàn Đỏ): Khi chuông điện thoại trong ô kính Bốt Gác reo, nghe máy trong 11 giây — đồng đội thật bấm Xác nhận (+15% Tỉnh táo), giọng giả dụ mở barie lập tức Dập máy!",
+            "Quy tắc 2 (Sân Ngoài Trời): Ngoài sân Cổng Sau không có rèm che cửa sổ — khi Tam Nhãn Trăng Máu quét sân, lập tức tắt Đèn pin [F] để ẩn mình.",
+            "Quy tắc 3 (Cổng Rào Sắt & Tiếp Tế): Quan sát ngoài Cổng Rào Sắt khi có động tĩnh và giữ thanh Đói + Tỉnh táo luôn trên ngưỡng nguy hiểm."
           ],
           "wechat": [
             {
@@ -3968,18 +3887,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r19_1",
-              "zh": "从左侧油桶取油并到右侧大巴车头加油(每次+25%)，集满100%启动突破准备！",
-              "py": "Cóng zuǒcè yóutǒng qǔyóu bìng dào yòucè dàbā chētóu jiāyóu, jímǎn 100% qǐdòng tūpò zhǔnbèi!",
-              "vi": "Lấy xăng ở Thùng Nhiên Liệu (trái) → nạp vào Đầu Xe Buýt (phải) mỗi lần +25% đến 100%!"
-            },
-            {
-              "id": "r19_2",
-              "zh": "亭内开关：高灯(-18%电)4秒清空院内黑影；汽笛喇叭减半撞门压力！",
-              "py": "Tíngnèi kāiguān: gāodēng 4 miǎo qīngkōng yuànnèi hēiyǐng; qìdí lǎba jiǎnbàn zhuàngmén yālì!",
-              "vi": "Công tắc bốt gác: Đèn Pha (-18% Pin) thiêu rụi toàn bộ Bóng Đen ngoài sân 4s; Còi Hú giảm 50% áp lực đập Cổng Rào!"
-            }
+            "Quy tắc 1 (Nạp Xăng Xe Buýt): Chạy sang Thùng Xăng bên trái xách can rồi nạp vào Đầu Xe Buýt bên phải (+25% mỗi lượt) tới đủ 100% nhiên liệu!",
+            "Quy tắc 2 (Đèn Pha & Còi Hú Bốt Gác): Bấm Bảng Công Tắc ở ô kính Bốt Gác — Đèn Pha (-18% Pin) thiêu sạch toàn bộ Bóng Đen ngoài sân 4 giây; Còi Hú đẩy dạt quái khỏi Cổng Rào (+12% HP Cổng).",
+            "Quy tắc 3 (Điện Thoại Đỏ): Giữ tỉnh táo nghe máy phân biệt đồng đội thật / giọng giả mạo trong 11 giây."
           ],
           "wechat": [
             {
@@ -4055,12 +3965,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r20_1",
-              "zh": "最后冲刺！同时防住假电话、院内黑影与双路冲击，把大巴加满100%燃油！",
-              "py": "Zuìhòu chōngcì! Tóngshí fángzhù jiǎ diànhuà, yuànnèi hēiyǐng yǔ shuānglù chōngjī, bǎ dàbā jiāmǎn 100% rányóu!",
-              "vi": "Nước rút cuối! Vừa chống điện thoại giả + Rush cổng rào vừa nạp đủ 100% xăng cho xe buýt!"
-            }
+            "Quy tắc 1 (Nước Rút Nhiên Liệu): Nạp đủ 100% xăng cho Xe Buýt Đêm trong khi vẫn phòng thủ Cổng Rào Sắt và chống cuộc gọi giả từ Điện Thoại Đỏ.",
+            "Quy tắc 2 (Tam Nhãn Toàn Lực): Từ Đêm 20 cả 3 con mắt Trăng Máu đều mở toang — tắt Đèn pin [F] khi mắt quét và tận dụng Đèn Pha + Còi Hú đúng thời điểm!",
+            "Quy tắc 3 (Chống Kiệt Sức): Luôn ăn đồ từ Kho [E] trước khi Đói dưới 30% và giữ Tỉnh táo trên 35% để không bị chóng mặt hoa mắt."
           ],
           "wechat": [
             {
@@ -4175,12 +4082,9 @@
             }
           ],
           "rules": [
-            {
-              "id": "r21_1",
-              "zh": "最终决战！抵挡原主压迫，完成全HSK1四字无框封印，驾驶夜班大巴冲破黎明！",
-              "py": "Zuìzhōng juézhàn! Dǐdǎng yuánzhǔ yāpò, wánchéng quán HSK1 sìzì wúkuàng fēngyìn, jiàshǐ yèbān dàbā chōngpò límíng!",
-              "vi": "Trận chiến cuối cùng của HSK 1! Hoàn thành chuỗi 4 ấn viết mù không khuôn để xe buýt lao xuyên màn sương đón bình minh!"
-            }
+            "Quy tắc 1 (Đêm Chung Cục HSK 1): Phối hợp toàn bộ kỹ năng Cổng Sau — nghe Điện Thoại Đỏ chuẩn xác, bật Đèn Pha/Còi Hú đẩy lùi bầy quái và bảo vệ Cổng Rào Sắt.",
+            "Quy tắc 2 (Ấn Phong Ấn Cổng Sau): Tích đủ 4 bùa ra Ấn Phong Ấn trên bệ cửa sổ Bốt Gác để kích hoạt Đại Trận Chung Cục.",
+            "Quy tắc 3 (ĐẠI BOSS · Huyết Nguyệt Nguyên Chủ): Hoàn thành chuỗi 4 chữ viết mù không khuôn tổng ôn toàn bộ HSK 1 để lái Xe Buýt Đêm lao xuyên màn sương đón bình minh!"
           ],
           "wechat": [
             {
