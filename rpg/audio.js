@@ -965,6 +965,22 @@
       starChime(idx) { api.starDing(idx); },
       eyeWarn() { eyeWarnStart(); },
       hoverTick() { api.uiHover(); },
+      playBgm(track, fadeSec = 1.5) { startBgmTrack(track, fadeSec); },
+      sprayAlcohol() {
+        playNoise(0.26, 3600, 0.16, 0, 1.4, 'bandpass', 'sfx', 0.18);
+        playNoise(0.18, 5400, 0.11, 0.06, 2.0, 'highpass', 'sfx', 0.12);
+      },
+      getStatus() {
+        return {
+          ctxState: ac ? ac.state : 'idle',
+          bgmTrack: currentBgmKey,
+          episode: episodeId,
+          muted,
+          bgmVol,
+          sfxVol,
+          activeLoops: activeLoops.size,
+        };
+      },
     };
 
     return api;

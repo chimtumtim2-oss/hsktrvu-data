@@ -729,28 +729,29 @@
       bossNightIdx: 16,
       ambientPalette: { darkRgb: '34,48,70', bloodRgb: '86,36,56' },
       episodeHudGauges: ['temp'],
-      windowRect: { x: 254, y: 34, w: 132, h: 62, cx: 320, cy: 65 },
-      playerSpawn: { x: 320, y: 256 },
+      windowRect: { x: 256, y: 36, w: 128, h: 62, cx: 320, cy: 67 },
+      playerSpawn: { x: 320, y: 270 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'serverRackL', x: 88, y: 126, w: 104, h: 46 },
-        { id: 'serverRackR', x: 448, y: 126, w: 104, h: 46 },
-        { id: 'consoleDesk', x: 252, y: 174, w: 136, h: 54 },
-        { id: 'batteryRack', x: 542, y: 222, w: 46, h: 44 },
+        { id: 'serverRackL', x: 92, y: 124, w: 138, h: 42 },
+        { id: 'serverRackR', x: 408, y: 124, w: 138, h: 42 },
+        { id: 'consoleDesk', x: 214, y: 176, w: 208, h: 62 },
+        { id: 'fridge', x: 78, y: 158, w: 38, h: 44 },
+        { id: 'batteryRack', x: 564, y: 244, w: 46, h: 74 },
       ],
       interactables: [
-        { id: 'window', x: 244, y: 28, w: 152, h: 84, anchorX: 320, anchorY: 112, minNight: 14, standPoint: { x: 320, y: 148 }, hoverPoly: [[244, 28], [396, 28], [396, 112], [244, 112]] },
-        { id: 'cctvDesk', x: 254, y: 164, w: 80, h: 60, anchorX: 292, anchorY: 164, minNight: 14, standPoint: { x: 292, y: 244 }, hoverPoly: [[254, 164], [334, 164], [334, 224], [254, 224]] },
-        { id: 'serverPc', x: 336, y: 168, w: 50, h: 52, anchorX: 360, anchorY: 168, minNight: 14, standPoint: { x: 360, y: 244 }, hoverPoly: [[336, 168], [386, 168], [386, 220], [336, 220]] },
-        { id: 'emDoorLeftBtn', x: 40, y: 212, w: 44, h: 74, anchorX: 62, anchorY: 212, minNight: 14, standPoint: { x: 100, y: 252 }, hoverPoly: [[40, 212], [84, 212], [84, 286], [40, 286]] },
-        { id: 'emDoorRightBtn', x: 558, y: 212, w: 46, h: 74, anchorX: 580, anchorY: 212, minNight: 14, standPoint: { x: 536, y: 252 }, hoverPoly: [[558, 212], [604, 212], [604, 286], [558, 286]] },
-        { id: 'heater', x: 112, y: 282, w: 48, h: 48, anchorX: 136, anchorY: 280, minNight: 16, standPoint: { x: 168, y: 306 }, hoverPoly: [[112, 282], [160, 282], [160, 330], [112, 330]] },
-        { id: 'batteryRack', x: 472, y: 274, w: 56, h: 54, anchorX: 500, anchorY: 272, minNight: 14, standPoint: { x: 454, y: 302 }, hoverPoly: [[472, 274], [528, 274], [528, 328], [472, 328]] },
-        { id: 'fridge', x: 52, y: 152, w: 44, h: 52, anchorX: 74, anchorY: 152, minNight: 14, standPoint: { x: 112, y: 186 }, hoverPoly: [[52, 152], [96, 152], [96, 204], [52, 204]] },
-        { id: 'inkstone', x: 298, y: 176, w: 44, h: 34, anchorX: 320, anchorY: 174, minNight: 17, bossOnly: true, standPoint: { x: 320, y: 244 }, hoverPoly: [[298, 176], [342, 176], [342, 210], [298, 210]] },
-        { id: 'switch', x: 568, y: 168, w: 18, h: 24, anchorX: 578, anchorY: 168, minNight: 14, standPoint: { x: 540, y: 188 }, hoverPoly: [[568, 168], [586, 168], [586, 192], [568, 192]] },
-        { id: 'rules', x: 588, y: 164, w: 22, h: 40, anchorX: 598, anchorY: 164, minNight: 14, standPoint: { x: 548, y: 200 }, hoverPoly: [[588, 164], [610, 164], [610, 204], [588, 204]] },
-        { id: 'breaker', x: 594, y: 224, w: 26, h: 52, anchorX: 606, anchorY: 224, minNight: 14, standPoint: { x: 564, y: 274 }, hoverPoly: [[594, 224], [620, 224], [620, 276], [594, 276]] },
+        { id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 14, standPoint: { x: 320, y: 148 }, hoverPoly: [[242, 28], [398, 28], [398, 112], [242, 112]] },
+        { id: 'cctvDesk', x: 216, y: 152, w: 106, h: 74, anchorX: 268, anchorY: 152, minNight: 14, standPoint: { x: 268, y: 258 }, hoverPoly: [[216, 152], [322, 152], [322, 226], [216, 226]] },
+        { id: 'serverPc', x: 324, y: 154, w: 98, h: 72, anchorX: 372, anchorY: 154, minNight: 14, standPoint: { x: 372, y: 258 }, hoverPoly: [[324, 154], [422, 154], [422, 226], [324, 226]] },
+        { id: 'emDoorLeftBtn', x: 42, y: 122, w: 34, h: 128, anchorX: 60, anchorY: 162, minNight: 14, standPoint: { x: 96, y: 224 }, hoverPoly: [[42, 124], [76, 124], [76, 250], [42, 250]] },
+        { id: 'emDoorRightBtn', x: 562, y: 122, w: 34, h: 124, anchorX: 578, anchorY: 162, minNight: 14, standPoint: { x: 538, y: 224 }, hoverPoly: [[562, 124], [596, 124], [596, 246], [562, 246]] },
+        { id: 'heater', x: 36, y: 258, w: 36, h: 64, anchorX: 54, anchorY: 258, minNight: 16, standPoint: { x: 94, y: 294 }, hoverPoly: [[36, 258], [72, 258], [72, 322], [36, 322]] },
+        { id: 'batteryRack', x: 564, y: 238, w: 48, h: 92, anchorX: 586, anchorY: 238, minNight: 14, standPoint: { x: 534, y: 288 }, hoverPoly: [[564, 238], [612, 238], [612, 330], [564, 330]] },
+        { id: 'fridge', x: 78, y: 152, w: 40, h: 52, anchorX: 98, anchorY: 152, minNight: 14, standPoint: { x: 128, y: 196 }, hoverPoly: [[78, 152], [118, 152], [118, 204], [78, 204]] },
+        { id: 'inkstone', x: 298, y: 174, w: 44, h: 36, anchorX: 320, anchorY: 172, minNight: 17, bossOnly: true, standPoint: { x: 320, y: 258 }, hoverPoly: [[298, 174], [342, 174], [342, 210], [298, 210]] },
+        { id: 'switch', x: 584, y: 184, w: 16, h: 24, anchorX: 592, anchorY: 184, minNight: 14, standPoint: { x: 544, y: 214 }, hoverPoly: [[584, 184], [600, 184], [600, 208], [584, 208]] },
+        { id: 'rules', x: 596, y: 176, w: 24, h: 48, anchorX: 606, anchorY: 176, minNight: 14, standPoint: { x: 548, y: 222 }, hoverPoly: [[596, 176], [620, 176], [620, 224], [596, 224]] },
+        { id: 'breaker', x: 546, y: 112, w: 26, h: 52, anchorX: 558, anchorY: 112, minNight: 14, standPoint: { x: 534, y: 186 }, hoverPoly: [[546, 112], [572, 112], [572, 164], [546, 164]] },
         { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 14, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
       ],
     },
@@ -764,27 +765,25 @@
       bossNightIdx: 20,
       ambientPalette: { darkRgb: '42,46,60', bloodRgb: '104,34,38' },
       episodeHudGauges: ['fuel'],
-      windowRect: { x: 236, y: 28, w: 168, h: 68, cx: 320, cy: 62 },
-      playerSpawn: { x: 320, y: 256 },
+      windowRect: { x: 260, y: 42, w: 120, h: 82, cx: 320, cy: 82 },
+      playerSpawn: { x: 320, y: 254 },
       useTableDepthPatch: false,
       colliders: [
-        { id: 'guardBooth', x: 76, y: 132, w: 112, h: 58 },
-        { id: 'busBody', x: 432, y: 136, w: 148, h: 74 },
-        { id: 'fuelDrum', x: 46, y: 238, w: 46, h: 48 },
-        { id: 'centerBarrier', x: 274, y: 184, w: 92, h: 36 },
+        { id: 'guardBooth', x: 68, y: 124, w: 142, h: 98 },
+        { id: 'busBody', x: 424, y: 132, w: 140, h: 142 },
+        { id: 'fuelDrum', x: 36, y: 220, w: 64, h: 86 },
       ],
       interactables: [
-        { id: 'window', x: 234, y: 24, w: 172, h: 80, anchorX: 320, anchorY: 106, minNight: 18, standPoint: { x: 320, y: 148 }, hoverPoly: [[234, 24], [406, 24], [406, 104], [234, 104]] },
-        { id: 'redPhone', x: 96, y: 146, w: 42, h: 42, anchorX: 118, anchorY: 146, minNight: 18, standPoint: { x: 130, y: 206 }, hoverPoly: [[96, 146], [138, 146], [138, 188], [96, 188]] },
-        { id: 'guardBoard', x: 144, y: 146, w: 44, h: 44, anchorX: 166, anchorY: 146, minNight: 18, standPoint: { x: 174, y: 206 }, hoverPoly: [[144, 146], [188, 146], [188, 190], [144, 190]] },
-        { id: 'fuelCan', x: 44, y: 232, w: 54, h: 58, anchorX: 70, anchorY: 232, minNight: 19, standPoint: { x: 108, y: 266 }, hoverPoly: [[44, 232], [98, 232], [98, 290], [44, 290]] },
-        { id: 'busFront', x: 424, y: 146, w: 146, h: 76, anchorX: 492, anchorY: 152, minNight: 18, standPoint: { x: 448, y: 236 }, hoverPoly: [[424, 146], [570, 146], [570, 222], [424, 222]] },
-        { id: 'fridge', x: 46, y: 164, w: 34, h: 56, anchorX: 64, anchorY: 164, minNight: 18, standPoint: { x: 98, y: 206 }, hoverPoly: [[46, 164], [80, 164], [80, 220], [46, 220]] },
-        { id: 'inkstone', x: 296, y: 178, w: 48, h: 40, anchorX: 320, anchorY: 176, minNight: 21, bossOnly: true, standPoint: { x: 320, y: 242 }, hoverPoly: [[296, 178], [344, 178], [344, 218], [296, 218]] },
-        { id: 'switch', x: 570, y: 182, w: 18, h: 24, anchorX: 578, anchorY: 182, minNight: 18, standPoint: { x: 540, y: 222 }, hoverPoly: [[570, 182], [588, 182], [588, 206], [570, 206]] },
-        { id: 'rules', x: 588, y: 174, w: 22, h: 40, anchorX: 598, anchorY: 174, minNight: 18, standPoint: { x: 548, y: 228 }, hoverPoly: [[588, 174], [610, 174], [610, 214], [588, 214]] },
-        { id: 'breaker', x: 590, y: 224, w: 28, h: 52, anchorX: 604, anchorY: 224, minNight: 18, standPoint: { x: 562, y: 274 }, hoverPoly: [[590, 224], [618, 224], [618, 276], [590, 276]] },
-        { id: 'door', x: 282, y: 274, w: 76, h: 86, anchorX: 320, anchorY: 274, minNight: 18, standPoint: { x: 320, y: 316 }, hoverPoly: [[282, 274], [358, 274], [358, 360], [282, 360]] },
+        { id: 'window', x: 254, y: 28, w: 132, h: 114, anchorX: 320, anchorY: 122, minNight: 18, standPoint: { x: 320, y: 158 }, hoverPoly: [[254, 28], [386, 28], [386, 142], [254, 142]] },
+        { id: 'redPhone', x: 92, y: 132, w: 46, h: 44, anchorX: 116, anchorY: 132, minNight: 18, standPoint: { x: 146, y: 236 }, hoverPoly: [[92, 132], [138, 132], [138, 176], [92, 176]] },
+        { id: 'guardBoard', x: 138, y: 108, w: 44, h: 66, anchorX: 160, anchorY: 110, minNight: 18, standPoint: { x: 178, y: 236 }, hoverPoly: [[138, 108], [182, 108], [182, 174], [138, 174]] },
+        { id: 'fuelCan', x: 28, y: 216, w: 84, h: 104, anchorX: 68, anchorY: 224, minNight: 19, standPoint: { x: 124, y: 274 }, hoverPoly: [[28, 216], [112, 216], [112, 320], [28, 320]] },
+        { id: 'busFront', x: 422, y: 130, w: 144, h: 144, anchorX: 486, anchorY: 144, minNight: 18, standPoint: { x: 404, y: 248 }, hoverPoly: [[422, 130], [566, 130], [566, 274], [422, 274]] },
+        { id: 'inkstone', x: 296, y: 186, w: 48, h: 40, anchorX: 320, anchorY: 184, minNight: 21, bossOnly: true, standPoint: { x: 320, y: 246 }, hoverPoly: [[296, 186], [344, 186], [344, 226], [296, 226]] },
+        { id: 'switch', x: 552, y: 130, w: 16, h: 24, anchorX: 560, anchorY: 130, minNight: 18, standPoint: { x: 406, y: 222 }, hoverPoly: [[552, 130], [568, 130], [568, 154], [552, 154]] },
+        { id: 'rules', x: 566, y: 122, w: 30, h: 72, anchorX: 580, anchorY: 126, minNight: 18, standPoint: { x: 408, y: 236 }, hoverPoly: [[566, 122], [596, 122], [596, 194], [566, 194]] },
+        { id: 'breaker', x: 590, y: 212, w: 28, h: 56, anchorX: 604, anchorY: 212, minNight: 18, standPoint: { x: 562, y: 286 }, hoverPoly: [[590, 212], [618, 212], [618, 268], [590, 268]] },
+        { id: 'door', x: 284, y: 274, w: 72, h: 86, anchorX: 320, anchorY: 274, minNight: 18, standPoint: { x: 320, y: 316 }, hoverPoly: [[284, 274], [356, 274], [356, 360], [284, 360]] },
       ],
     },
   };
@@ -3203,6 +3202,104 @@
       updateHudDom();
       return;
     }
+    // ---- EPISODE 4 (SERVER 307) INTERACTIONS ----
+    if (tgt.id === 'cctvDesk') {
+      if (state.battery <= 0 || state.blackoutActive) { showToast('⚡ Không có điện để bật màn hình CCTV!', 'err', 2600); return; }
+      Sfx.cctvSwitch();
+      openOverlay('cctv');
+      return;
+    }
+    if (tgt.id === 'serverPc') {
+      if (!state.clockSyncPending) {
+        showToast('💻 Đồng hồ Máy Chủ 307 đang đồng bộ ổn định!', 'ok', 2400);
+        return;
+      }
+      Sfx.switchClick();
+      openOverlay('clockSync');
+      return;
+    }
+    if (tgt.id === 'emDoorLeftBtn' || tgt.id === 'emDoorRightBtn') {
+      if (state.battery <= 0 || state.blackoutActive) { showToast('⚡ Mất điện — không thể đóng Cửa Điện Từ!', 'err', 2600); return; }
+      if (tgt.id === 'emDoorLeftBtn') {
+        state.emDoorLeft = !state.emDoorLeft;
+        Sfx.emDoorToggle(state.emDoorLeft);
+      } else {
+        state.emDoorRight = !state.emDoorRight;
+        Sfx.emDoorToggle(state.emDoorRight);
+      }
+      updateHudDom();
+      return;
+    }
+    if (tgt.id === 'heater') {
+      if (state.battery <= 0 || state.blackoutActive) { showToast('⚡ Mất điện — không thể bật Máy Sưởi!', 'err', 2600); return; }
+      state.heaterOn = !state.heaterOn;
+      Sfx.switchClick();
+      if (state.heaterOn) Sfx.heaterHumStart(); else Sfx.heaterHumStop();
+      updateHudDom();
+      return;
+    }
+    if (tgt.id === 'batteryRack') {
+      if (state.batteryRackCd > 0) {
+        showToast(`🔋 Tủ Ắc Quy đang nạp lại (${Math.ceil(state.batteryRackCd)}s)…`, '', 2000);
+        return;
+      }
+      state.batteryRackCd = 45;
+      state.battery = Math.min(100, state.battery + 28);
+      Sfx.pickup();
+      spawnFloatText('🔋 +28% Pin UPS', '#fde047');
+      showToast('🔋 Đã kéo nguồn dự phòng từ Tủ Ắc Quy (+28% Pin)!', 'ok', 3200);
+      updateHudDom();
+      return;
+    }
+    // ---- EPISODE 5 (GATE & NIGHT BUS) INTERACTIONS ----
+    if (tgt.id === 'redPhone') {
+      if (!state.phoneCallActive || !state.phoneCallData) {
+        showToast('☎ Đường dây điện thoại đỏ đang tĩnh lặng — chờ cuộc gọi tới!', '', 2400);
+        return;
+      }
+      Sfx.phoneRingStop();
+      Sfx.phonePickup();
+      openOverlay('phoneCall');
+      return;
+    }
+    if (tgt.id === 'guardBoard') {
+      Sfx.switchClick();
+      openOverlay('guardBoard');
+      return;
+    }
+    if (tgt.id === 'fuelCan') {
+      if (state.busFuel >= 100) {
+        showToast('⛽ Bình xăng Xe Buýt Đêm đã đầy 100%!', 'ok', 2600);
+        return;
+      }
+      if (state.carryingFuel) {
+        showToast('⛽ Bạn đang xách can dầu rồi! Chạy qua Đầu Xe Buýt bên phải để đổ!', '', 2600);
+        return;
+      }
+      state.carryingFuel = true;
+      Sfx.pickup();
+      spawnFloatText('⛽ Đã xách Can Dầu', '#fde047');
+      showToast('⛽ Đã xách 1 Can Dầu Diesel! Chạy sang Đầu Xe Buýt bên phải để nạp xăng!', 'ok', 3400);
+      updateHudDom();
+      return;
+    }
+    if (tgt.id === 'busFront') {
+      if (state.busFuel >= 100) {
+        showToast('🚌 Xe Buýt Đêm đã đầy 100% nhiên liệu, động cơ sẵn sàng phá vòng vây!', 'ok', 3200);
+        return;
+      }
+      if (!state.carryingFuel) {
+        showToast(`🚌 Nhiên liệu xe: ${Math.round(state.busFuel)}%/100% — chạy sang góc dưới trái xách Can Dầu trước!`, '', 3200);
+        return;
+      }
+      const w = pickSpecificLessonWord([13, 14, 15], true);
+      if (w) {
+        state.fuelQuizCtx = { q: buildVocabQuestion(w), locked: false, feedback: null };
+        Sfx.switchClick();
+        openOverlay('fuelQuiz');
+      }
+      return;
+    }
     if (tgt.id === 'phone') { state.wechatUnread = 0; openOverlay('wechat'); return; }
     if (tgt.id === 'radio') { startRadioScan(); return; }
     if (tgt.id === 'coinCharm') { useCoinCharm(); return; }
@@ -4078,6 +4175,182 @@
     }
   }
 
+  // ============================================================
+  // 10C. EPISODE 4 (SERVER 307) & EPISODE 5 (GATE & NIGHT BUS)
+  // ============================================================
+  function triggerEp4Corridor() {
+    if (state.corridorThreat) return;
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+    state.corridorThreat = { side, dist: 0.1, speed: 0.052, repelSec: 0 };
+    Sfx.cctvSwitch();
+    showToast(`📹 CCTV CẢNH BÁO: Có bóng đen đang áp sát hành lang ${side === 'left' ? 'TRÁI (左边)' : 'PHẢI (右边)'}! Xem CCTV hoặc khóa Cửa Điện Từ!`, 'err', 4800);
+  }
+
+  function triggerEp4ClockSync() {
+    if (state.clockSyncPending) return;
+    const night = curNight();
+    const list = (night && night.clockSyncTasks && night.clockSyncTasks.length)
+      ? night.clockSyncTasks
+      : [{ time: '02:30', zh: '两点半', py: 'liǎng diǎn bàn', options: ['两点半', '十二点半', '两点十分', '三点半'] }];
+    const task = list[Math.floor(Math.random() * list.length)];
+    state.clockSyncPending = { timer: 14.0, task: { ...task, options: shuffle(task.options || [task.zh]) } };
+    Sfx.zap();
+    showToast(`💻 ĐỒNG HỒ MÁY CHỦ 307 LỆCH PHA (${task.time})! Tới Máy tính chọn đúng giờ tiếng Trung trong 14s!`, 'err', 4800);
+  }
+
+  function triggerEp4ColdRain() {
+    if (state.coldRainActive) return;
+    state.coldRainActive = true;
+    Sfx.coldWindStart();
+    showToast('❄️ BÃO MƯA LẠNH ĐỔ XUỐNG PHÒNG 307! Thân Nhiệt đang tụt — bật Máy Sưởi góc trái dưới khi cần!', 'err', 4800);
+  }
+
+  function triggerEp5PhoneCall(forceFake = null) {
+    if (state.phoneCallActive) return;
+    const night = curNight();
+    const list = (night && night.phoneCalls && night.phoneCalls.length)
+      ? night.phoneCalls
+      : [{ caller: 'Lâm Hạo (Tầng 3)', zh: '我现在正在下楼，两分钟后到后门！', py: 'Wǒ xiànzài zhèngzài xiàlóu, liǎng fēnzhōng hòu dào hòumén!', isFake: false, reason: 'Đồng đội thật báo lộ trình rõ ràng.' }];
+    let picked = null;
+    if (forceFake !== null) picked = list.find((c) => Boolean(c.isFake) === Boolean(forceFake));
+    if (!picked) picked = list[Math.floor(Math.random() * list.length)];
+    state.phoneCallActive = true;
+    state.phoneCallTimer = 11.0;
+    state.phoneCallData = picked;
+    Sfx.phoneRingStart();
+    showToast('☎ ĐIỆN THOẠI ĐỎ TRONG BỐT GÁC ĐANG REO (11s)! Chạy lại nhấc máy phân biệt đồng đội thật/giả!', 'err', 4800);
+  }
+
+  function updateEpisode4And5(dt, simDt, isReading) {
+    const ep = curEpisodeId();
+    const nightNum = state.nightIdx + 1;
+    const isBlood = state.bloodTriggered && !state.bloodMoonSeq.active && state.eclipseTimer >= 5.0;
+
+    if (state.batteryRackCd > 0) state.batteryRackCd = Math.max(0, state.batteryRackCd - dt);
+    if (state.headlightsCd > 0) state.headlightsCd = Math.max(0, state.headlightsCd - dt);
+    if (state.hornCd > 0) state.hornCd = Math.max(0, state.hornCd - dt);
+
+    // ---- EPISODE 4: SERVER 307 ----
+    if (ep === 4) {
+      // EM Doors & Heater drain Battery
+      if (state.battery > 0 && !state.blackoutActive) {
+        if (state.emDoorLeft) state.battery = Math.max(0, state.battery - 3.5 * dt);
+        if (state.emDoorRight) state.battery = Math.max(0, state.battery - 3.5 * dt);
+        if (state.heaterOn) {
+          state.battery = Math.max(0, state.battery - 1.8 * dt);
+          state.bodyTemp = Math.min(100, state.bodyTemp + 8.0 * dt);
+        }
+      } else {
+        if (state.emDoorLeft || state.emDoorRight) { state.emDoorLeft = false; state.emDoorRight = false; }
+        if (state.heaterOn) { state.heaterOn = false; Sfx.heaterHumStop(); }
+      }
+
+      // Cold Rain & Body Temp (Nights 16-17)
+      if (isBlood && nightNum >= 16) {
+        if (!state.coldRainActive && state.timeSec >= 135) triggerEp4ColdRain();
+        if (state.coldRainActive && !state.heaterOn) {
+          state.bodyTemp = Math.max(0, state.bodyTemp - 2.3 * dt);
+          if (state.bodyTemp < 35) state.air = Math.max(0, state.air - 1.6 * dt);
+        }
+      }
+
+      // Corridor Threat + EM Doors (Nights 14-17)
+      if (isBlood && state.timeSec < NIGHT_DURATION_SEC - 22) {
+        if (!state.corridorThreat) {
+          if (!isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
+            state.corridorThreatNextIn -= simDt;
+            if (state.corridorThreatNextIn <= 0) {
+              state.corridorThreatNextIn = 44 + Math.random() * 16;
+              triggerEp4Corridor();
+            }
+          }
+        } else {
+          const ct = state.corridorThreat;
+          const locked = ct.side === 'left' ? state.emDoorLeft : state.emDoorRight;
+          if (locked) {
+            ct.repelSec += dt;
+            if (ct.repelSec >= 5.0) {
+              state.corridorThreat = null;
+              Sfx.doorBang(0.8);
+              startEventBreather();
+              showToast(`✓ Cửa Điện Từ ${ct.side === 'left' ? 'TRÁI' : 'PHẢI'} đã chặn đứng bóng đen hành lang! Nhớ mở cửa tiết kiệm Pin!`, 'ok', 4200);
+            }
+          } else {
+            ct.dist += ct.speed * dt;
+            if (ct.dist >= 1.0) {
+              state.corridorThreat = null;
+              state.doorHp = Math.max(0, state.doorHp - 26);
+              state.air = Math.max(0, state.air - 20);
+              Sfx.doorBang(1.25); addTrauma(0.72);
+              startEventBreather();
+              showToast(`💀 Quái hành lang ${ct.side === 'left' ? 'TRÁI' : 'PHẢI'} đột nhập Phòng 307! (-26% Cửa, -20% Tỉnh táo)`, 'err', 4800);
+              if (state.doorHp <= 0) { triggerGameOver('Quái hành lang đột nhập Phòng Máy Chủ 307!'); return; }
+            }
+          }
+        }
+      }
+
+      // Server Clock Sync (Nights 15-17)
+      if (isBlood && nightNum >= 15 && state.timeSec < NIGHT_DURATION_SEC - 24) {
+        if (!state.clockSyncPending) {
+          if (!isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
+            state.clockSyncNextIn -= simDt;
+            if (state.clockSyncNextIn <= 0) {
+              state.clockSyncNextIn = 52 + Math.random() * 16;
+              triggerEp4ClockSync();
+            }
+          }
+        } else {
+          state.clockSyncPending.timer -= dt;
+          if (state.clockSyncPending.timer <= 0) {
+            state.clockSyncPending = null;
+            state.emDoorLeft = false;
+            state.emDoorRight = false;
+            state.battery = Math.max(0, state.battery - 14);
+            Sfx.zap(); addTrauma(0.5);
+            startEventBreather();
+            showToast('⚡ Quá hạn đồng bộ giờ máy chủ! Cả 2 Cửa Điện Từ bật mở & hao -14% Pin!', 'err', 4500);
+          }
+        }
+      }
+    }
+
+    // ---- EPISODE 5: GATE & NIGHT BUS ----
+    if (ep === 5) {
+      if (state.headlightsTimer > 0) {
+        state.headlightsTimer = Math.max(0, state.headlightsTimer - dt);
+        if (state.shadowLurker) {
+          state.shadowLurker = null;
+          Sfx.shadowBurn();
+          showToast('💡 Đèn Pha Cao Áp đã thiêu sạch Bóng Đen ngoài sân!', 'ok', 3000);
+        }
+      }
+      if (isBlood && state.timeSec < NIGHT_DURATION_SEC - 22) {
+        if (!state.phoneCallActive) {
+          if (!isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
+            state.phoneCallNextIn -= simDt;
+            if (state.phoneCallNextIn <= 0) {
+              state.phoneCallNextIn = 42 + Math.random() * 14;
+              triggerEp5PhoneCall();
+            }
+          }
+        } else if (state.overlay !== 'phoneCall') {
+          state.phoneCallTimer -= dt;
+          if (state.phoneCallTimer <= 0) {
+            state.phoneCallActive = false;
+            state.phoneCallData = null;
+            Sfx.phoneRingStop();
+            state.doorHp = Math.max(0, state.doorHp - 20);
+            Sfx.doorBang(1.1); addTrauma(0.55);
+            startEventBreather();
+            showToast('☎ Bỏ lỡ cuộc gọi Điện Thoại Đỏ! (-20% Cổng Sắt)', 'err', 4200);
+            if (state.doorHp <= 0) { triggerGameOver('Hàng rào Cổng Sau bị bầy quái tông sập!'); return; }
+          }
+        }
+      }
+    }
+  }
+
   function updateSimulation(dt) {
     if (state.paused || state.guideOpen) return;
 
@@ -4943,8 +5216,10 @@
       }
     }
 
-    // Episode 2-3 dedicated simulation tick
+    // Episode 2-5 dedicated simulation ticks
     updateEpisode2And3(dt, simDt, isReading);
+    if (state.phase !== 'play') return;
+    updateEpisode4And5(dt, simDt, isReading);
     if (state.phase !== 'play') return;
 
     // DEV God Mode stat lock (strictly DEV accounts only)
@@ -4953,6 +5228,7 @@
       state.battery = 100;
       state.hunger = 100;
       state.air = 100;
+      state.bodyTemp = 100;
       state.batteryDeadTimer = 0;
     }
 
@@ -5767,6 +6043,85 @@
         ctx.save();
         ctx.fillStyle = `rgba(220, 38, 38, ${(0.28 + Math.sin(t * 8) * 0.15).toFixed(2)})`;
         ctx.fillRect(406, 54, 36, 48);
+        ctx.restore();
+      }
+    }
+
+    // Episode 4: EM Door lock glows, Heater glow, Cold Rain icy streaks
+    if (curEpisodeId() === 4) {
+      if (state.emDoorLeft) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.34)';
+        ctx.fillRect(42, 124, 34, 126);
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.9)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(43, 125, 32, 124);
+        ctx.restore();
+      }
+      if (state.emDoorRight) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.34)';
+        ctx.fillRect(562, 124, 34, 122);
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.9)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(563, 125, 32, 120);
+        ctx.restore();
+      }
+      if (state.heaterOn) {
+        ctx.save();
+        const hg = ctx.createRadialGradient(54, 290, 4, 54, 290, 56);
+        hg.addColorStop(0, 'rgba(251, 146, 60, 0.48)');
+        hg.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(54, 290, 56, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      if (state.coldRainActive) {
+        const wr = curWindowRect();
+        ctx.save();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+        ctx.lineWidth = 1.4;
+        for (let ri = 0; ri < 16; ri++) {
+          const rx = wr.x + 8 + ((ri * 17 + Math.floor(t * 36)) % (wr.w - 16));
+          const ry = wr.y + ((t * 96 + ri * 19) % (wr.h - 10));
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 10); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Episode 5: Bus High-Beam Headlights, Red Phone ringing aura, Carrying Diesel Can
+    if (curEpisodeId() === 5) {
+      if (state.phoneCallActive) {
+        ctx.save();
+        const pr = 14 + Math.abs(Math.sin(t * 14)) * 12;
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.88)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(114, 152, pr, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      if (state.carryingFuel) {
+        ctx.save();
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(Math.round(state.player.x + 8), Math.round(state.player.y - 18), 8, 10);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(Math.round(state.player.x + 10), Math.round(state.player.y - 20), 4, 2);
+        ctx.restore();
+      }
+      if (state.headlightsTimer > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const beamAlpha = Math.min(0.68, state.headlightsTimer * 0.25);
+        const bg = ctx.createRadialGradient(472, 236, 12, 320, 260, 290);
+        bg.addColorStop(0, `rgba(254, 249, 195, ${beamAlpha.toFixed(2)})`);
+        bg.addColorStop(1, 'rgba(254, 249, 195, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(476, 224);
+        ctx.lineTo(140, 150);
+        ctx.lineTo(160, 340);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       }
     }
@@ -6814,7 +7169,7 @@
             <div style="font-size:0.79rem;color:#cbd5e1;line-height:1.5;">
               • <strong>Soi Lỗ Mắt Thần:</strong> Khách ngoài hành lang nói tiếng Trung <em>không có dịch tiếng Việt</em> — phải đọc hiểu & đối chiếu <strong>Quy Tắc [R]</strong>.<br>
               • <strong>Chặn Cửa & Công Cụ:</strong> Đẩy Zombie, dò Đài Radio, quay Máy Phát Điện hay đánh thức bạn bị Mê Mẩn đều giải nhanh HSK 1 theo đúng Bài của Đêm đó.<br>
-              • <strong>Boss Phong Ấn Viết Mù (Đêm 5 · 10 · 15):</strong> Viết tự do 3–4 chữ Hán bằng trí nhớ <em>không có khuôn mẫu</em>!
+              • <strong>Boss Phong Ấn Viết Mù (Đêm 5 · 9 · 13 · 17 · 21):</strong> Viết tự do 3–4 chữ Hán bằng trí nhớ <em>không có khuôn mẫu</em>!
             </div>
           </div>
         </div>
@@ -6830,24 +7185,24 @@
           <div style="font-weight:800;color:#fde68a;margin-bottom:8px;">1. Bốn Chỉ Số Sinh Tồn (23:00 → 05:00 · 10 phút thật)</div>
           <div class="rpg-g-bars">
             <div class="rpg-g-bar-item">
-              <div class="rpg-g-bar-lbl"><span>🚪 Độ bền Cửa 404</span><span style="color:#f87171;">0% → Thất thủ</span></div>
+              <div class="rpg-g-bar-lbl"><span>🚪 Độ bền Cửa</span><span style="color:#f87171;">0% → Thất thủ</span></div>
               <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill hp"></span></div>
               <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Gia cố ở Cửa hoặc dùng Khóa sắt [E] khi hành lang yên tĩnh.</div>
             </div>
             <div class="rpg-g-bar-item">
               <div class="rpg-g-bar-lbl"><span>🔋 Pin & Điện</span><span style="color:#f87171;">&lt;30% nguy · 0% Sập</span></div>
               <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill bat"></span></div>
-              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Pin 0% tối đen 100%. Sạc bằng Pin [E] hoặc Máy Phát Điện (Đêm 4+).</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Pin 0% tối đen 100%. Sạc bằng Pin [E], Máy Phát Điện hoặc Tủ Ắc Quy UPS.</div>
             </div>
             <div class="rpg-g-bar-item">
               <div class="rpg-g-bar-lbl"><span>🍜 Đói Bụng</span><span style="color:#fbbf24;">&lt;40% chậm · &lt;15% tụt Tỉnh</span></div>
               <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill hun"></span></div>
-              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Ăn đồ Tủ lạnh mini hoặc nấu Mì ly 方便面 trên Ấm siêu tốc.</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Ăn đồ Tủ lạnh / Kho lạnh, nấu Mì ly 方便面 hoặc nấu cơm Bếp Ga (Tập 3).</div>
             </div>
             <div class="rpg-g-bar-item">
               <div class="rpg-g-bar-lbl"><span>🧠 Tỉnh Táo</span><span style="color:#93c5fd;">&lt;35% ảo giác</span></div>
               <div class="rpg-g-bar-track"><span class="rpg-g-bar-fill san"></span></div>
-              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Trấn an NPC, uống nước lọc, ăn mì nóng hoặc hé cửa thông gió 6s.</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;margin-top:5px;">Trấn an đồng đội, uống nước lọc, giữ ấm Thân Nhiệt (Tập 4) hoặc hé cửa thông gió.</div>
             </div>
           </div>
         </div>
@@ -6860,7 +7215,7 @@
             <span class="rpg-g-key"><kbd>Q</kbd> WeChat</span>
             <span class="rpg-g-key"><kbd>E</kbd> Kho đồ</span>
             <span class="rpg-g-key"><kbd>R</kbd> Quy Tắc</span>
-            <span class="rpg-g-key"><kbd>Esc</kbd> Tạm dừng · Độ sáng</span>
+            <span class="rpg-g-key"><kbd>Esc</kbd> Tạm dừng · Âm thanh</span>
           </div>
         </div>`;
     }
@@ -6868,52 +7223,104 @@
     if (tab === 'chars') {
       return `
         <div class="rpg-g-card" style="--g-i:0;background:transparent;border:none;padding:0;">
+          <div style="font-weight:800;color:#fde68a;margin-bottom:6px;font-size:0.76rem;">TẬP 1 · PHÒNG 404 (ĐÊM 1–5 · BÀI 1–3)</div>
           <div class="rpg-g-npcs">
             <div class="rpg-g-npc-card">
               <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitMinh}" alt="Tiểu Minh" draggable="false">
               <div style="font-weight:800;color:#fef3c7;">Tiểu Minh <span class="tok-hz">小明</span></div>
-              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🪟 Canh & kéo rèm cửa sổ</div>
-              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Nhút nhát nhưng tinh mắt, phản ứng nhanh trước Bóng Đen & Trăng Máu.</div>
+              <div style="font-size:0.71rem;color:#fde68a;font-weight:700;">🪟 Canh & kéo rèm cửa sổ</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Tinh mắt, phản ứng nhanh trước Bóng Đen & Trăng Máu.</div>
             </div>
             <div class="rpg-g-npc-card">
               <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitKiet}" alt="A Kiệt" draggable="false">
               <div style="font-weight:800;color:#fef3c7;">A Kiệt <span class="tok-hz">阿杰</span></div>
-              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🛡 Giữ cửa sắt (-35% ST)</div>
-              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Bình tĩnh, khỏe mạnh, giảm mạnh sát thương mỗi khi Quái đập cửa 404.</div>
+              <div style="font-size:0.71rem;color:#fde68a;font-weight:700;">🛡 Giữ cửa (-35% ST · T1 & T5)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Vững vàng, tái hợp ở Bến Xe Đêm Tập 5 để chắn Cổng Sắt.</div>
             </div>
             <div class="rpg-g-npc-card">
               <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitHao}" alt="Lâm Hạo" draggable="false">
               <div style="font-weight:800;color:#fef3c7;">Lâm Hạo <span class="tok-hz">林浩</span></div>
-              <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">🔧 Sửa cửa & cầu dao (Đêm 2+)</div>
-              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.42;">Từ P.403 sang trú nhờ Đêm 2. Am hiểu Radio & sửa chốt cửa cực nhanh.</div>
+              <div style="font-size:0.71rem;color:#fde68a;font-weight:700;">🔧 Sửa cửa & Radio (Đêm 2+)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Từ P.403 sang trú nhờ Đêm 2, am hiểu Radio & cầu dao.</div>
             </div>
           </div>
-        </div>
-        <div class="rpg-g-card rpg-g-trance-warn" style="--g-i:1;">
-          ⚠ CẢNH BÁO MÊ MẨN (TỪ ĐÊM 3): Sau 00:00, Trăng Máu có thể thôi miên một người bạn lững thững ra mở chốt cửa 404 trong 20s! Chạy lại bấm vào bạn để giải chữ Hán đánh thức, hoặc dùng 🪙 Bùa Đồng Tiền cạnh cửa để giải trừ tức thì.
+
+          <div style="font-weight:800;color:#67e8f9;margin:10px 0 6px;font-size:0.76rem;">TẬP 2 · TRẠM CÁCH LY 502 (ĐÊM 6–9 · BÀI 4–6)</div>
+          <div class="rpg-g-npcs">
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitTinh}" alt="Trần Tĩnh" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Trần Tĩnh <span class="tok-hz">陈静</span></div>
+              <div style="font-size:0.71rem;color:#67e8f9;font-weight:700;">🧪 Y tá · Bàn Huyết Thanh</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Hướng dẫn pha ống Huyết Thanh 血清 cứu đồng đội bị cắn.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitNhien}" alt="Tô Nhiên" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Tô Nhiên <span class="tok-hz">苏然</span></div>
+              <div style="font-size:0.71rem;color:#67e8f9;font-weight:700;">🛡 Đàn chị gác cửa (T2 & T5)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Chặn sát thương Zombie Rush Đêm 7–9 & canh Điện Thoại Đỏ Tập 5.</div>
+            </div>
+          </div>
+
+          <div style="font-weight:800;color:#fbbf24;margin:10px 0 6px;font-size:0.76rem;">TẬP 3 · CĂN-TIN ĐÊM 108 (ĐÊM 10–13 · BÀI 7–9)</div>
+          <div class="rpg-g-npcs">
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitVuong}" alt="Lão Vương" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Lão Vương <span class="tok-hz">老王</span></div>
+              <div style="font-size:0.71rem;color:#fbbf24;font-weight:700;">🍳 Đầu bếp · Giữ Thẻ 307</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Nắm rõ Bếp Ga & giữ Thẻ Từ Phòng Máy Chủ 307.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitDao}" alt="Lục Dao" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Lục Dao & 🐱 Mèo Đen <span class="tok-hz">陆瑶</span></div>
+              <div style="font-size:0.71rem;color:#fbbf24;font-weight:700;">🐾 Báo động Quái Gầm Bàn</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Mèo Đen chạy tới đúng bàn inox có quái núp và xù lông rít!</div>
+            </div>
+          </div>
+
+          <div style="font-weight:800;color:#93c5fd;margin:10px 0 6px;font-size:0.76rem;">TẬP 4 & 5 · MÁY CHỦ 307 & BẾN XE ĐÊM (ĐÊM 14–21 · BÀI 10–15)</div>
+          <div class="rpg-g-npcs">
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitChuMinh}" alt="Chu Minh" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Chu Minh <span class="tok-hz">周明</span></div>
+              <div style="font-size:0.71rem;color:#93c5fd;font-weight:700;">💻 Học trưởng IT (Tập 4)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Vận hành CCTV 3 góc & đồng bộ giờ Máy Chủ 307.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitCoVuong}" alt="Cô Vương" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Cô Vương <span class="tok-hz">王老师</span></div>
+              <div style="font-size:0.71rem;color:#93c5fd;font-weight:700;">🔥 Chủ nhiệm KTX (Tập 4)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Giữ mật mã mở Cổng Sau & hỗ trợ giữ ấm qua Bão Lạnh.</div>
+            </div>
+            <div class="rpg-g-npc-card">
+              <img class="rpg-g-npc-pic" src="${ASSET_URLS.portraitTrieu}" alt="Lão Triệu" draggable="false">
+              <div style="font-weight:800;color:#fef3c7;">Lão Triệu <span class="tok-hz">老赵</span></div>
+              <div style="font-size:0.71rem;color:#fca5a5;font-weight:700;">🚌 Tài xế Xe Buýt Đêm (Tập 5)</div>
+              <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.4;">Cầm lái chuyến xe đêm phá vòng vây bình minh Đêm 21!</div>
+            </div>
+          </div>
         </div>`;
     }
 
     return `
       <div class="rpg-g-card rpg-g-threat" style="--g-i:0;">
         <span class="rpg-g-threat-ico">🩸</span>
-        <div><strong>00:00 Trăng Máu & Con Mắt Quét Phòng:</strong> Nghe cảnh báo quét → lập tức <em>tắt đèn trần</em>, <em>tắt đèn pin [F]</em> và <em>kéo kín rèm cửa sổ</em>.</div>
+        <div><strong>Tập 1 · Phòng 404 (Đ1–5):</strong> Tắt đèn + kéo rèm khi <em>Con Mắt Quét Stereo</em>; soi mắt thần không dịch Việt; dùng <strong>Bùa Đồng Tiền</strong> khi NPC Mê Mẩn & rọi <strong>[F]</strong> vào dấu <strong>[ ! ]</strong> đốt Bóng Đen.</div>
       </div>
       <div class="rpg-g-card rpg-g-threat" style="--g-i:1;">
-        <span class="rpg-g-threat-ico">🚪</span>
-        <div><strong>Tiếng Gõ Cửa Hành Lang (Bẫy 2 Lớp):</strong> Soi mắt thần trong &lt;12s, đọc kỹ Chữ Hán (không bị lừa bởi <em>请问 / 你好</em>), đối chiếu <strong>Quy Tắc [R]</strong> hoặc dò trước bằng <strong>Đài Radio</strong>.</div>
+        <span class="rpg-g-threat-ico">🧪</span>
+        <div><strong>Tập 2 · Trạm Cách Ly 502 (Đ6–9):</strong> Rọi <strong>[F] 2.2s</strong> hoặc bấm <strong>Bình Xịt Cồn</strong> đuổi <em>Crawler khe sàn</em>; pha sẵn 1 ống <strong>Huyết Thanh 血清</strong> tiêm cứu đồng đội bị cắn trong 45s; chặn <strong>Mưa Máu → Zombie Rush</strong> 3 câu ở Cửa 502.</div>
       </div>
       <div class="rpg-g-card rpg-g-threat" style="--g-i:2;">
-        <span class="rpg-g-threat-ico">👁</span>
-        <div><strong>Bóng Đen Góc Tối:</strong> Thấy dấu đỏ <strong>[ ! ]</strong> nhấp nháy trong bóng tối → bật <strong>Đèn pin [F]</strong> rọi thẳng chuột ~2.5s để đốt tan.</div>
+        <span class="rpg-g-threat-ico">🐱</span>
+        <div><strong>Tập 3 · Căn-tin Đêm 108 (Đ10–13):</strong> Chạy xé <strong>Lịch Máu</strong> nhảy sai ngày trong 18s; nghe chuông chạy tới <strong>Quầy Ma</strong> chọn đúng món + tiền <em>块</em>; theo chân <strong>Mèo Đen</strong> xù lông rọi <strong>[F] 2s</strong> xuống gầm bàn inox!</div>
       </div>
       <div class="rpg-g-card rpg-g-threat" style="--g-i:3;">
-        <span class="rpg-g-threat-ico">⚡</span>
-        <div><strong>Cúp Điện & Pin Chạm 0%:</strong> Bật [F] lần theo đèn LED đỏ sang tường phải gạt <strong>Cầu dao</strong>; giữ Pin &gt;30% bằng <strong>Máy Phát Điện</strong> góc trái dưới.</div>
+        <span class="rpg-g-threat-ico">📹</span>
+        <div><strong>Tập 4 · Phòng Máy Chủ 307 (Đ14–17):</strong> Soi <strong>CCTV 3 góc</strong> rồi khóa <strong>Cửa Điện Từ Trái/Phải</strong> đúng 5s (nhớ mở để tiết kiệm Pin); đồng bộ giờ PC (<em>现在几点</em>); bật <strong>Máy Sưởi</strong> giữ Thân Nhiệt ❄️ &gt;35%.</div>
       </div>
       <div class="rpg-g-card rpg-g-threat" style="--g-i:4;border-left-color:#f59e0b;">
-        <span class="rpg-g-threat-ico">🧧</span>
-        <div><strong>Boss Phong Ấn Viết Mù (Đêm 5 · 10 · 15):</strong> Tích 3/3 bùa tại <strong>Nghiên Mực Chu Sa</strong> hoặc trụ tới 04:24; viết tự do 3–4 chữ Hán theo nghĩa & Pinyin (bí nét bấm <strong>✨ Lóe Bùa 1s</strong>).</div>
+        <span class="rpg-g-threat-ico">🚌</span>
+        <div><strong>Tập 5 · Bến Xe Đêm & Đại Boss (Đ18–21):</strong> Nghe <strong>Điện Thoại Đỏ</strong> phân biệt đồng đội/giả (11s); xách <strong>Can Xăng → Đầu Xe Buýt</strong> nạp ⛽ 100%; dùng <strong>Đèn Pha & Còi Hú</strong> và hoàn thành <strong>4 Ấn Viết Mù Đêm 21</strong> để phá vòng vây (+300 SC)!</div>
       </div>`;
   }
 
@@ -7458,6 +7865,118 @@
               <span>${esc(opt)}</span>
             </button>`).join('')}</div>
           <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button></div>
+        </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    if (state.overlay === 'cctv') {
+      const camIdx = state.cctvCam || 0;
+      const cams = [
+        { id: 0, label: 'CAM 01 · Hành lang TRÁI (左边)', zh: '左边走廊' },
+        { id: 1, label: 'CAM 02 · Hành lang PHẢI (右边)', zh: '右边走廊' },
+        { id: 2, label: 'CAM 03 · Sảnh Trước (前边)', zh: '前边大厅' },
+      ];
+      const ct = state.corridorThreat;
+      const seenLeft = ct && ct.side === 'left';
+      const seenRight = ct && ct.side === 'right';
+      const hasAlert = (camIdx === 0 && seenLeft) || (camIdx === 1 && seenRight);
+      const pct = ct ? Math.min(100, Math.round(ct.dist * 100)) : 0;
+      const statusTxt = hasAlert
+        ? `⚠ PHÁT HIỆN BÓNG ĐEN TIẾN SÁT CỬA (${pct}%) — KHÓA NGAY CỬA ĐIỆN TỪ ${camIdx === 0 ? 'TRÁI' : 'PHẢI'} 5 GIÂY!`
+        : '✓ KHU VỰC YÊN TĨNH · KHÔNG CÓ CHUYỂN ĐỘNG BẤT THƯỜNG';
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker">📹 HỆ THỐNG GIÁM SÁT CCTV · PHÒNG MÁY CHỦ 307</div>
+          <div class="rpg-cctv-tabs">${cams.map((c) => `
+            <button type="button" class="rpg-btn ${camIdx === c.id ? 'rpg-btn-primary' : 'rpg-btn-ghost'}" data-rpg-cctv-cam="${c.id}">${esc(c.label)}</button>
+          `).join('')}</div>
+          <div class="rpg-cctv-screen ${hasAlert ? 'is-alert' : ''}">
+            <div>[REC ●] ${esc(cams[camIdx].label)} · <span class="tok-hz">${esc(cams[camIdx].zh)}</span></div>
+            <div style="font-size:0.9rem;font-weight:700;">${esc(statusTxt)}</div>
+            <div style="font-size:0.74rem;opacity:0.85;">Trạng thái Cửa Điện Từ: TRÁI [${state.emDoorLeft ? 'ĐANG KHÓA -3.5%/s Pin' : 'Mở'}] · PHẢI [${state.emDoorRight ? 'ĐANG KHÓA -3.5%/s Pin' : 'Mở'}]</div>
+          </div>
+          <div class="rpg-btn-row">
+            <button type="button" class="rpg-btn ${state.emDoorLeft ? 'rpg-btn-primary' : 'rpg-btn-safe'}" data-rpg-action="toggle-em-left">${state.emDoorLeft ? '🔓 Mở Cửa TRÁI' : '🔒 Khóa Cửa TRÁI'}</button>
+            <button type="button" class="rpg-btn ${state.emDoorRight ? 'rpg-btn-primary' : 'rpg-btn-safe'}" data-rpg-action="toggle-em-right">${state.emDoorRight ? '🔓 Mở Cửa PHẢI' : '🔒 Khóa Cửa PHẢI'}</button>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button>
+          </div>
+        </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    if (state.overlay === 'clockSync' && state.clockSyncPending) {
+      const task = state.clockSyncPending.task;
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker">💻 ĐỒNG BỘ GIỜ MÁY CHỦ 307 · 现在几点?</div>
+          <div class="rpg-feedback err">Đồng hồ hệ thống báo: <strong>${esc(task.time)}</strong> — Chọn đúng cách nói giờ tiếng Trung trước khi khóa từ bung!</div>
+          <div class="rpg-quiz-options">${task.options.map((opt) => `
+            <button type="button" class="rpg-opt-btn" data-rpg-clock-pick="${esc(opt)}">
+              <span class="tok-hz">${esc(opt)}</span>
+            </button>`).join('')}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
+        </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    if (state.overlay === 'phoneCall' && state.phoneCallData) {
+      const pc = state.phoneCallData;
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker">☎ ĐƯỜNG DÂY CỨU HỘ ĐỎ · BỐT GÁC CỔNG SAU</div>
+          <div class="rpg-knock-box">
+            <div class="rpg-knock-speaker"><span>Đầu dây bên kia: <strong>${esc(pc.caller)}</strong></span></div>
+            <div class="rpg-knock-zh">${esc(pc.zh)}</div>
+            <div class="rpg-knock-py tok-py">${esc(pc.py)}</div>
+          </div>
+          <div class="rpg-quiz-target" style="margin-top:10px;">Đọc kỹ nội dung tiếng Trung: đây là <strong>đồng đội thật</strong> hay <strong>giọng giả dụ mở cổng</strong>?</div>
+          <div class="rpg-btn-row">
+            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-phone-dec="confirm">✓ Xác nhận đồng đội (+15% Tỉnh táo)</button>
+            <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-phone-dec="hangup">☎ Dập máy ngay (Giọng giả!)</button>
+          </div>
+        </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    if (state.overlay === 'fuelQuiz' && state.fuelQuizCtx && state.fuelQuizCtx.q) {
+      const q = state.fuelQuizCtx.q;
+      const fbHtml = state.fuelQuizCtx.feedback ? `<div class="rpg-feedback ${state.fuelQuizCtx.feedback.type || ''}">${esc(state.fuelQuizCtx.feedback.text)}</div>` : '';
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          ${fbHtml}
+          <div class="rpg-modal-kicker">⛽ NẠP NHIÊN LIỆU XE BUÝT ĐÊM (${Math.round(state.busFuel)}% → ${Math.min(100, Math.round(state.busFuel) + 25)}%)</div>
+          <div class="rpg-quiz-target">Chọn chữ Hán mang nghĩa: <strong>"${esc(q.target.vi)}"</strong></div>
+          <div class="rpg-quiz-options">${q.options.map((o) => `
+            <button type="button" class="rpg-opt-btn" data-rpg-opt="${esc(o.word)}">
+              <span class="tok-hz">${esc(o.word)}</span>
+              <span class="rpg-opt-sub tok-py">${esc(o.pinyin)}</span>
+            </button>`).join('')}</div>
+          <div class="rpg-btn-row"><button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Để sau [Esc]</button></div>
+        </div>`;
+      if (!sameOverlayOpen) triggerOverlayEnter(layer);
+      return;
+    }
+
+    if (state.overlay === 'guardBoard') {
+      const hlReady = state.headlightsCd <= 0 && state.battery >= 18;
+      const hornReady = state.hornCd <= 0;
+      layer.innerHTML = `
+        <div class="rpg-modal-card">
+          <div class="rpg-modal-kicker">💡 BẢNG CÔNG TẮC BỐT GÁC CỔNG SAU</div>
+          <div class="rpg-modal-desc">Điều khiển hệ thống Đèn Pha Cao Áp & Còi Hú của Xe Buýt Đêm để bảo vệ sân và cổng sắt.</div>
+          <div class="rpg-btn-row" style="flex-direction:column;">
+            <button type="button" class="rpg-btn rpg-btn-amber" data-rpg-action="ep5-headlights" ${hlReady ? '' : 'disabled'}>
+              ${state.headlightsCd > 0 ? `💡 Đèn Pha Cao Áp (hồi ${Math.ceil(state.headlightsCd)}s)` : '💡 Bật Đèn Pha Cao Áp 4s (-18% Pin · Thiêu sạch Bóng Đen)'}
+            </button>
+            <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="ep5-horn" ${hornReady ? '' : 'disabled'}>
+              ${state.hornCd > 0 ? `📯 Còi Hú Xe Buýt (hồi ${Math.ceil(state.hornCd)}s)` : '📯 Bấm Còi Hú Xe Buýt (Giảm áp lực cổng · +12% HP Cổng)'}
+            </button>
+            <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close-overlay">Đóng [Esc]</button>
+          </div>
         </div>`;
       if (!sameOverlayOpen) triggerOverlayEnter(layer);
       return;
@@ -8018,6 +8537,64 @@
       updateHudDom();
       return;
     }
+    const camBtn = e.target.closest('[data-rpg-cctv-cam]');
+    if (camBtn) {
+      state.cctvCam = Number(camBtn.dataset.rpgCctvCam) || 0;
+      Sfx.cctvSwitch();
+      renderOverlayDom();
+      return;
+    }
+    const clkBtn = e.target.closest('[data-rpg-clock-pick]');
+    if (clkBtn && state.clockSyncPending) {
+      const picked = clkBtn.dataset.rpgClockPick;
+      const isOk = picked === state.clockSyncPending.task.zh;
+      state.clockSyncPending = null;
+      if (isOk) {
+        Sfx.ok();
+        state.air = Math.min(100, state.air + 10);
+        startEventBreather();
+        if (isBossNight()) addBossTalisman('đồng bộ đồng hồ Máy Chủ 307');
+        spawnFloatText('💻 Đồng bộ chuẩn!', '#86efac');
+        showToast('✓ Đồng bộ giờ Máy Chủ 307 thành công! Khóa Điện Từ giữ vững.', 'ok', 3400);
+      } else {
+        Sfx.wrong(); Sfx.zap();
+        state.emDoorLeft = false; state.emDoorRight = false;
+        state.battery = Math.max(0, state.battery - 14);
+        addTrauma(0.45);
+        showToast('⚡ Sai giờ hệ thống! Cả 2 Cửa Điện Từ bật mở & hao -14% Pin!', 'err', 4000);
+      }
+      closeOverlay();
+      updateHudDom();
+      return;
+    }
+    const phBtn = e.target.closest('[data-rpg-phone-dec]');
+    if (phBtn && state.phoneCallData) {
+      const dec = phBtn.dataset.rpgPhoneDec;
+      const isFake = Boolean(state.phoneCallData.isFake);
+      const isCorrect = (dec === 'confirm' && !isFake) || (dec === 'hangup' && isFake);
+      const reason = state.phoneCallData.reason || '';
+      state.phoneCallActive = false;
+      state.phoneCallData = null;
+      Sfx.phoneRingStop();
+      if (isCorrect) {
+        state.air = Math.min(100, state.air + 15);
+        Sfx.ok();
+        startEventBreather();
+        if (isBossNight()) addBossTalisman('xử lý chuẩn Điện Thoại Đỏ');
+        spawnFloatText('☎ Chuẩn xác! +15% Tỉnh táo', '#86efac');
+        showToast(`✓ Xử lý chuẩn xác! ${reason}`, 'ok', 4200);
+      } else {
+        state.doorHp = Math.max(0, state.doorHp - 25);
+        state.air = Math.max(0, state.air - 14);
+        Sfx.doorBang(1.2); addTrauma(0.62);
+        startEventBreather();
+        showToast(`💀 Xử lý sai cuộc gọi! (-25% Cổng Sắt) ${reason}`, 'err', 4800);
+        if (state.doorHp <= 0) { triggerGameOver('Mắc bẫy cuộc gọi giả — bầy quái tràn qua Cổng Sau!'); return; }
+      }
+      closeOverlay();
+      updateHudDom();
+      return;
+    }
     const invBtn = e.target.closest('[data-rpg-item]');
     if (invBtn) { useInventoryItem(invBtn.dataset.rpgItem); return; }
     const fTake = e.target.closest('[data-rpg-fridge-take]');
@@ -8193,6 +8770,40 @@
     } else if (act === 'toggle-mute') { Sfx.toggleMute(); updateHudDom(); }
     else if (act === 'door-open') handleDoorDecision('open');
     else if (act === 'door-repel') handleDoorDecision('repel');
+    else if (act === 'toggle-em-left') {
+      if (state.battery > 0 && !state.blackoutActive) {
+        state.emDoorLeft = !state.emDoorLeft;
+        Sfx.emDoorToggle(state.emDoorLeft);
+        renderOverlayDom(); updateHudDom();
+      }
+    } else if (act === 'toggle-em-right') {
+      if (state.battery > 0 && !state.blackoutActive) {
+        state.emDoorRight = !state.emDoorRight;
+        Sfx.emDoorToggle(state.emDoorRight);
+        renderOverlayDom(); updateHudDom();
+      }
+    } else if (act === 'ep5-headlights') {
+      if (state.headlightsCd <= 0 && state.battery >= 18) {
+        state.battery = Math.max(0, state.battery - 18);
+        state.headlightsTimer = 4.0;
+        state.headlightsCd = 20.0;
+        state.shadowLurker = null;
+        Sfx.headlightsFlash();
+        spawnFloatText('💡 Đèn Pha Cao Áp (4s)!', '#fef08a');
+        showToast('💡 Đã bật Đèn Pha Cao Áp Xe Buýt 4 giây — thiêu sạch mọi Bóng Đen ngoài sân!', 'ok', 3600);
+        closeOverlay(); updateHudDom();
+      }
+    } else if (act === 'ep5-horn') {
+      if (state.hornCd <= 0) {
+        state.hornCd = 25.0;
+        state.doorHp = Math.min(100, state.doorHp + 12);
+        Sfx.busHorn();
+        addTrauma(0.32);
+        spawnFloatText('📯 Còi Hú! +12% Cổng', '#86efac');
+        showToast('📯 Tiếng Còi Hú Xe Buýt làm bầy quái dạt ra khỏi Cổng Sắt (+12% HP Cổng)!', 'ok', 3600);
+        closeOverlay(); updateHudDom();
+      }
+    }
     else if (act === 'next-night') beginNight(state.nightIdx + 1);
     else if (act === 'retry-night') beginNight(state.nightIdx);
     else if (act === 'boss-reset') {
