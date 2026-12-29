@@ -182,7 +182,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
 }
 
 .rpg-title-badge .zh {
-  font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: 1.02rem;
   font-weight: 400;
   color: #f87171;
@@ -571,8 +571,9 @@ body.moyun-rpg-open::-webkit-scrollbar {
 
 .rpg-cs-title-splash {
   margin: auto;
-  font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: clamp(2.8rem, 6.5vw, 4.6rem);
+  font-weight: 400;
   color: #fecaca;
   text-shadow: 0 0 32px rgba(220, 38, 38, 0.95), 0 6px 20px rgba(0, 0, 0, 0.95);
   letter-spacing: 0.1em;
@@ -744,7 +745,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
 .rpg-title-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: #f87171; margin-bottom: 2px; }
 .rpg-title-calli {
   margin: 0;
-  font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: clamp(1.9rem, 3.8vw, 2.75rem);
   font-weight: 400;
   line-height: 1.05;
