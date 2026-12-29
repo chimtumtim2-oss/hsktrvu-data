@@ -22185,40 +22185,144 @@
       align-items: center;
       gap: 11px;
       border-radius: 14px;
-      border: 1px solid rgba(220, 68, 82, 0.58);
-      background: linear-gradient(135deg, #1a090d 0%, #2b0c14 55%, #12060a 100%);
+      border: 1px solid #4e525c;
+      background: linear-gradient(135deg, #2a2c31 0%, #202227 55%, #181a1f 100%);
       box-shadow:
-        0 10px 26px rgba(18, 4, 8, 0.36),
-        0 2px 6px rgba(153, 27, 27, 0.25),
-        inset 0 0 0 1px rgba(234, 179, 8, 0.22);
-      color: #f8ede3;
+        0 10px 24px rgba(15, 17, 22, 0.30),
+        0 2px 6px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      color: #d6d8de;
       cursor: pointer;
-      overflow: hidden;
+      overflow: visible;
       text-align: left;
       outline: none;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 220ms ease;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 320ms ease;
     }
-    #moyun-bloodmoon-portal::before {
+    /* Inner clipped layer for blood flood & sheen so bottom blood drips remain visible */
+    .bm-portal-bg-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bm-portal-blood-flood {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, #8b0c18 0%, #5a060e 42%, #330408 76%, #220206 100%);
+      clip-path: circle(0% at 18% 50%);
+      opacity: 0;
+      transition: clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 280ms ease;
+      will-change: clip-path, opacity;
+    }
+    .bm-portal-blood-flood::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(112deg, transparent 22%, rgba(251, 191, 36, 0.22) 46%, rgba(239, 68, 68, 0.28) 54%, transparent 76%);
+      background: linear-gradient(112deg, transparent 20%, rgba(255, 110, 120, 0.20) 47%, rgba(220, 38, 38, 0.28) 54%, transparent 78%);
       transform: translateX(-135%);
-      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Step 1: Animated blood border tracing around the perimeter */
+    .bm-portal-border-svg {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
       pointer-events: none;
+      overflow: visible;
+      z-index: 3;
     }
-    #moyun-bloodmoon-portal:hover {
-      transform: translateY(-2px) scale(1.03);
-      border-color: rgba(248, 113, 113, 0.88);
+    .bm-portal-border-rect {
+      fill: none;
+      stroke: url(#bmPortalBloodGrad);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      opacity: 0;
+      transition: stroke-dashoffset 340ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 260ms ease;
+    }
+    /* Step 3: Living blood drips hanging beneath the bottom edge */
+    .bm-portal-drips-svg {
+      position: absolute;
+      left: 0;
+      top: calc(100% - 3px);
+      width: 100%;
+      height: 28px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bm-drip-stream {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      transform: scaleY(0.08);
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bm-drip-drop {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+
+    #moyun-bloodmoon-portal:hover,
+    #moyun-bloodmoon-portal:focus-visible,
+    #moyun-bloodmoon-portal.is-launching {
+      transform: translateY(-2px) scale(1.025);
+      border-color: rgba(217, 20, 36, 0.92);
       box-shadow:
-        0 14px 32px rgba(28, 5, 10, 0.48),
-        0 0 22px rgba(220, 38, 38, 0.38),
-        inset 0 0 0 1px rgba(250, 204, 21, 0.42);
+        0 14px 32px rgba(42, 4, 10, 0.56),
+        0 0 24px rgba(217, 20, 36, 0.44),
+        inset 0 0 12px rgba(255, 42, 60, 0.22);
     }
-    #moyun-bloodmoon-portal:hover::before {
+    #moyun-bloodmoon-portal:hover .bm-portal-border-rect,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-border-rect,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-border-rect {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 140ms ease;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-blood-flood,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-blood-flood,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-blood-flood {
+      clip-path: circle(155% at 18% 50%);
+      opacity: 1;
+      transition: clip-path 340ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
+                  opacity 220ms ease 90ms;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-blood-flood::after,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-blood-flood::after,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-blood-flood::after {
       transform: translateX(135%);
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-drips-svg,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-drips-svg,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-drips-svg {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 240ms ease 180ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    }
+    #moyun-bloodmoon-portal:hover .bm-drip-stream,
+    #moyun-bloodmoon-portal:focus-visible .bm-drip-stream,
+    #moyun-bloodmoon-portal.is-launching .bm-drip-stream {
+      transform: scaleY(1);
+      animation: bmDripStretch var(--d-dur, 2.6s) ease-in-out var(--d-delay, 0s) infinite;
+    }
+    #moyun-bloodmoon-portal:hover .bm-drip-drop,
+    #moyun-bloodmoon-portal:focus-visible .bm-drip-drop,
+    #moyun-bloodmoon-portal.is-launching .bm-drip-drop {
+      animation: bmDripFall var(--drop-dur, 2.3s) cubic-bezier(0.42, 0, 0.85, 0.72) var(--drop-delay, 0.4s) infinite;
     }
     #moyun-bloodmoon-portal:active {
       transform: translateY(0) scale(0.985);
@@ -22235,6 +22339,7 @@
 
     .bm-portal-moon-wrap {
       position: relative;
+      z-index: 1;
       width: 44px;
       height: 44px;
       flex: 0 0 44px;
@@ -22246,9 +22351,15 @@
       position: absolute;
       inset: -4px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.52) 0%, rgba(153, 27, 27, 0.14) 58%, transparent 74%);
-      animation: bmMoonBreathe 3.2s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(168, 176, 190, 0.26) 0%, rgba(100, 108, 122, 0.08) 58%, transparent 74%);
+      animation: bmMoonBreathe 3.4s ease-in-out infinite;
+      transition: background 320ms ease, opacity 320ms ease;
       pointer-events: none;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-moon-halo,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-moon-halo,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-moon-halo {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.62) 0%, rgba(153, 27, 27, 0.20) 58%, transparent 76%);
     }
     .bm-portal-moon {
       position: relative;
@@ -22256,9 +22367,12 @@
       height: 34px;
       border-radius: 50%;
       background: radial-gradient(circle at 36% 34%, #fca5a5 0%, #dc2626 42%, #7f1d1d 84%, #450a0a 100%);
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.65), inset -4px -3px 8px rgba(15, 3, 6, 0.65);
+      filter: grayscale(1) brightness(0.88);
+      box-shadow: 0 0 10px rgba(180, 188, 202, 0.22), inset -4px -3px 8px rgba(12, 14, 18, 0.72);
       overflow: hidden;
-      transition: transform 260ms ease, filter 260ms ease, box-shadow 260ms ease;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 320ms ease,
+                  box-shadow 320ms ease;
     }
     .bm-portal-moon::after {
       content: '';
@@ -22268,13 +22382,14 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(16, 4, 8, 0.72);
+      background: rgba(16, 17, 21, 0.74);
       filter: blur(1px);
     }
     #moyun-bloodmoon-portal:hover .bm-portal-moon,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-moon,
     #moyun-bloodmoon-portal.is-launching .bm-portal-moon {
-      transform: scale(1.09);
-      filter: brightness(1.22);
+      transform: scale(1.06);
+      filter: grayscale(0) brightness(1.18);
       box-shadow: 0 0 22px rgba(248, 113, 113, 0.92), inset -3px -2px 6px rgba(15, 3, 6, 0.5);
     }
     .bm-portal-ember {
@@ -22286,13 +22401,19 @@
       box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
       opacity: 0;
       pointer-events: none;
-      animation: bmEmberRise 3.4s ease-out infinite;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-ember,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-ember,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-ember {
+      animation: bmEmberRise 3.2s ease-out infinite;
     }
     .bm-portal-ember.e1 { left: 7px; bottom: 6px; animation-delay: 0s; }
-    .bm-portal-ember.e2 { right: 5px; bottom: 10px; width: 2.5px; height: 2.5px; animation-delay: 1.15s; }
-    .bm-portal-ember.e3 { left: 22px; bottom: 4px; width: 2px; height: 2px; background: #fde68a; animation-delay: 2.2s; }
+    .bm-portal-ember.e2 { right: 5px; bottom: 10px; width: 2.5px; height: 2.5px; animation-delay: 1.05s; }
+    .bm-portal-ember.e3 { left: 22px; bottom: 4px; width: 2px; height: 2px; background: #fde68a; animation-delay: 2.0s; }
 
     .bm-portal-text {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -22310,19 +22431,21 @@
       font-size: 1.24rem;
       line-height: 1.05;
       letter-spacing: 0.05em;
-      color: #fde4cf;
-      text-shadow: 0 0 12px rgba(220, 38, 38, 0.58);
+      color: #d6d8de;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
+      transition: color 300ms ease, text-shadow 300ms ease;
     }
     .bm-portal-vi {
       font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
       font-size: 0.76rem;
       font-weight: 700;
-      color: #f4d3b8;
+      color: #b5bac4;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: color 300ms ease;
     }
     .bm-portal-meta {
       display: inline-flex;
@@ -22331,7 +22454,24 @@
       font-size: 0.62rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: rgba(254, 202, 202, 0.78);
+      color: #9aa0aa;
+      transition: color 300ms ease;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-zh,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-zh,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-zh {
+      color: #fff1f2;
+      text-shadow: 0 0 12px rgba(255, 42, 60, 0.85), 0 1px 3px rgba(60, 0, 8, 0.75);
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-vi,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-vi,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-vi {
+      color: #fecdd3;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-meta,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-meta,
+    #moyun-bloodmoon-portal.is-launching .bm-portal-meta {
+      color: rgba(254, 202, 202, 0.88);
     }
     .bm-portal-pro-badge {
       display: inline-flex;
@@ -22342,10 +22482,17 @@
       font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.08em;
+      color: #d6d8de;
+      background: rgba(78, 82, 92, 0.55);
+      border: 1px solid rgba(154, 160, 170, 0.48);
+      transition: color 280ms ease, background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+    }
+    #moyun-bloodmoon-portal:hover .bm-portal-pro-badge,
+    #moyun-bloodmoon-portal:focus-visible .bm-portal-pro-badge {
       color: #fef08a;
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(180, 83, 9, 0.92));
-      border: 1px solid rgba(253, 224, 71, 0.58);
-      box-shadow: 0 0 8px rgba(234, 179, 8, 0.28);
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.94), rgba(180, 83, 9, 0.92));
+      border-color: rgba(253, 224, 71, 0.62);
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.34);
     }
     #moyun-bloodmoon-portal.is-unlocked .bm-portal-pro-badge {
       display: none;
@@ -22362,6 +22509,18 @@
       0% { transform: translateY(0) scale(0.8); opacity: 0; }
       20% { opacity: 0.9; }
       100% { transform: translateY(-28px) translateX(5px) scale(0.4); opacity: 0; }
+    }
+    @keyframes bmDripStretch {
+      0% { transform: scaleY(0.76); }
+      45% { transform: scaleY(1.12); }
+      70% { transform: scaleY(0.92); }
+      100% { transform: scaleY(0.76); }
+    }
+    @keyframes bmDripFall {
+      0% { transform: translateY(0) scale(0.65); opacity: 0; }
+      18% { transform: translateY(1px) scale(1); opacity: 0.95; }
+      75% { transform: translateY(14px) scale(0.82); opacity: 0.75; }
+      100% { transform: translateY(20px) scale(0.42); opacity: 0; }
     }
 
     /* Full-Screen Blood Moon Eclipse Portal Transition Layer */
@@ -42880,6 +43039,66 @@ function handleWordCompleted(item, opts = {}) {
         getAudioElement: () => dom.songAudio,
         setMode: (m) => setMode(m, false),
         awardCredits: (delta) => UserProfile.awardCredits && UserProfile.awardCredits(delta),
+        grantRpgReward: ({ sc = 0, inkCoins = 0, reason = '' } = {}) => {
+          const addSc = Math.max(0, Math.floor(Number(sc) || 0));
+          const addCoins = Math.max(0, Math.floor(Number(inkCoins) || 0));
+          let totalSc = Math.max(0, Math.floor(Number(state.userProfile && state.userProfile.socialCredits) || 0));
+          let totalCoins = 0;
+
+          if (addSc > 0 && state.userProfile) {
+            const oldRank = typeof ValorantRanks !== 'undefined' && ValorantRanks.getRankForCredits
+              ? ValorantRanks.getRankForCredits(totalSc) : null;
+            totalSc += addSc;
+            state.userProfile.socialCredits = totalSc;
+            if (reason && typeof UserProfile.recordRecent === 'function') {
+              state.userProfile.recent = { text: String(reason).slice(0, 90), at: new Date().toISOString() };
+            }
+            if (UserProfile && UserProfile.save) UserProfile.save();
+            if (UserProfile && UserProfile.render) UserProfile.render();
+            const newRank = typeof ValorantRanks !== 'undefined' && ValorantRanks.getRankForCredits
+              ? ValorantRanks.getRankForCredits(totalSc) : null;
+            if (oldRank && newRank && newRank.tier > oldRank.tier && window.MoyunV51 && window.MoyunV51.recordRankMoment) {
+              window.MoyunV51.recordRankMoment(newRank);
+            }
+            if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+              LiveLeaderboard.syncProfile();
+            }
+          }
+
+          if (addCoins > 0) {
+            const SHOP_KEY = 'moyun_shop_v1';
+            const defOwned = ['ink_default', 'brush_normal', 'burst_default', 'paper_default', 'stamp_default', 'sound_default', 'name_default'];
+            const defEq = { ink: 'ink_default', brush: 'brush_normal', burst: 'burst_default', paper: 'paper_default', stamp: 'stamp_default', sound: 'sound_default', namecolor: 'name_default', frame: null };
+            let sh = null;
+            try {
+              const raw = localStorage.getItem(SHOP_KEY);
+              sh = raw ? JSON.parse(raw) : null;
+            } catch (_) { sh = null; }
+            if (!sh || typeof sh !== 'object') {
+              sh = { coins: 0, owned: defOwned.slice(), equipped: Object.assign({}, defEq), doubleCoinsUntil: 0, freePeeks: 0, updatedAt: 0 };
+            }
+            sh.coins = Math.max(0, Math.floor(Number(sh.coins) || 0)) + addCoins;
+            sh.updatedAt = Date.now();
+            totalCoins = sh.coins;
+            try { localStorage.setItem(SHOP_KEY, JSON.stringify(sh)); } catch (_) {}
+            const hdrCoins = document.getElementById('header-shop-coins');
+            if (hdrCoins) hdrCoins.textContent = `${sh.coins} xu`;
+            const shopBal = document.getElementById('shop-balance-val');
+            if (shopBal) shopBal.textContent = `🏮 ${sh.coins} 墨币 (Mực Xu)`;
+            if (window.MoyunBatch2 && typeof window.MoyunBatch2.syncAllUi === 'function') {
+              window.MoyunBatch2.syncAllUi();
+            }
+            if (window.MoyunAccount && typeof window.MoyunAccount.scheduleCloudSync === 'function') {
+              window.MoyunAccount.scheduleCloudSync();
+            }
+          }
+          return { ok: true, scAdded: addSc, inkCoinsAdded: addCoins, totalSc, totalCoins };
+        },
+        getBreakTimerState: () => (window.__moyunRestTimer ? window.__moyunRestTimer.getState() : { enabled: false, remainingSec: 0, isBreakDue: false, durationMin: 0, lockRemainingSec: 0 }),
+        confirmBreakAndRestart: () => (window.__moyunRestTimer ? window.__moyunRestTimer.confirmBreakAndRestart() : null),
+        snoozeBreak: (minutes = 5) => (window.__moyunRestTimer ? window.__moyunRestTimer.snoozeBreak(minutes) : null),
+        dismissBreakForHome: () => (window.__moyunRestTimer ? window.__moyunRestTimer.dismissBreakForHome() : null),
+        subscribeBreakTimer: (fn) => (window.__moyunRestTimer ? window.__moyunRestTimer.subscribe(fn) : (() => {})),
         getStagesForLevel: (lv) => (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.getStagesForLevel ? RoadmapEngine.getStagesForLevel(lv) : []),
         setWriterInkColor: (hex, bleedRgba) => {
           if (!hex) return;
@@ -61874,6 +62093,36 @@ function handleWordCompleted(item, opts = {}) {
         btnOpen.setAttribute('aria-expanded', 'true');
       }
 
+      const breakListeners = new Set();
+
+      function isRpgOpen() {
+        return document.documentElement.classList.contains('moyun-rpg-open')
+          || document.body.classList.contains('moyun-rpg-open');
+      }
+
+      function getRestTimerState() {
+        const enabled = activeIntervalMin > 0;
+        const remainingSec = !enabled || alertOpen
+          ? 0
+          : (targetEndMs > 0 ? Math.max(0, Math.ceil((targetEndMs - Date.now()) / 1000)) : 0);
+        return {
+          enabled,
+          remainingSec,
+          isBreakDue: Boolean(alertOpen),
+          durationMin: activeIntervalMin,
+          lockSec: activeLockSec,
+          lockRemainingSec: Math.max(0, Math.floor(Number(lockRemaining) || 0)),
+        };
+      }
+
+      function notifyBreakListeners(justTriggered = false) {
+        if (!breakListeners.size) return;
+        const snap = getRestTimerState();
+        breakListeners.forEach((fn) => {
+          try { fn(snap, justTriggered); } catch (_) {}
+        });
+      }
+
       function openRestAlert() {
         if (alertOpen) return;
         pendingAlert = false;
@@ -61891,23 +62140,31 @@ function handleWordCompleted(item, opts = {}) {
 
         lockRemaining = activeLockSec;
         renderAlertCloseBtn();
-        alertOverlay.classList.remove('hidden');
-        alertOverlay.setAttribute('aria-hidden', 'false');
+        if (!isRpgOpen()) {
+          alertOverlay.classList.remove('hidden');
+          alertOverlay.setAttribute('aria-hidden', 'false');
+        } else {
+          alertOverlay.classList.add('hidden');
+          alertOverlay.setAttribute('aria-hidden', 'true');
+        }
         renderStatusAndBadge();
+        notifyBreakListeners(true);
 
         clearLockTimer();
         lockTimer = setInterval(() => {
           lockRemaining = Math.max(0, lockRemaining - 1);
           renderAlertCloseBtn();
+          notifyBreakListeners(false);
           if (lockRemaining <= 0) {
             clearLockTimer();
           }
         }, 1000);
       }
 
-      function closeRestAlertAndRestart() {
-        if (lockRemaining > 0) return;
+      function closeRestAlertAndRestart(forceFromRpg = false) {
+        if (!forceFromRpg && lockRemaining > 0) return;
         clearLockTimer();
+        lockRemaining = 0;
         alertOpen = false;
         awaitingChange = false;
         alertOverlay.classList.add('hidden');
@@ -61920,6 +62177,28 @@ function handleWordCompleted(item, opts = {}) {
           saveConfig();
           renderStatusAndBadge();
         }
+        notifyBreakListeners(false);
+        return getRestTimerState();
+      }
+
+      function snoozeBreakFromRpg(minutes = 5) {
+        const mins = Math.max(1, Math.min(30, Number(minutes) || 5));
+        clearLockTimer();
+        clearTickTimer();
+        lockRemaining = 0;
+        alertOpen = false;
+        awaitingChange = false;
+        alertOverlay.classList.add('hidden');
+        alertOverlay.setAttribute('aria-hidden', 'true');
+        if (activeIntervalMin <= 0) activeIntervalMin = 15;
+        cycleLocked = true;
+        startCycle(Date.now() + mins * 60 * 1000);
+        notifyBreakListeners(false);
+        return getRestTimerState();
+      }
+
+      function dismissBreakForHome() {
+        return closeRestAlertAndRestart(true);
       }
 
       function openChangeFromAlert(e) {
@@ -61935,6 +62214,7 @@ function handleWordCompleted(item, opts = {}) {
         alertOverlay.setAttribute('aria-hidden', 'true');
         saveConfig();
         openPopover();
+        notifyBreakListeners(false);
       }
 
       function startCycle(resumeEndMs = 0) {
@@ -61946,6 +62226,7 @@ function handleWordCompleted(item, opts = {}) {
           saveConfig();
           renderDraftButtons();
           renderStatusAndBadge();
+          notifyBreakListeners(false);
           return;
         }
         targetEndMs = resumeEndMs > Date.now()
@@ -61954,10 +62235,12 @@ function handleWordCompleted(item, opts = {}) {
         saveConfig();
         renderDraftButtons();
         renderStatusAndBadge();
+        notifyBreakListeners(false);
         tickTimer = setInterval(() => {
           if (activeIntervalMin <= 0) {
             clearTickTimer();
             renderStatusAndBadge();
+            notifyBreakListeners(false);
             return;
           }
           if (alertOpen) return;
@@ -61967,6 +62250,7 @@ function handleWordCompleted(item, opts = {}) {
               openRestAlert();
             } else {
               renderStatusAndBadge();
+              notifyBreakListeners(false);
             }
             return;
           }
@@ -61974,6 +62258,7 @@ function handleWordCompleted(item, opts = {}) {
             if (isBusyInMatchOrGame()) {
               pendingAlert = true;
               renderStatusAndBadge();
+              notifyBreakListeners(false);
             } else {
               clearTickTimer();
               openRestAlert();
@@ -61981,6 +62266,7 @@ function handleWordCompleted(item, opts = {}) {
             return;
           }
           renderStatusAndBadge();
+          notifyBreakListeners(false);
         }, 1000);
       }
 
@@ -62029,11 +62315,12 @@ function handleWordCompleted(item, opts = {}) {
           } else {
             saveConfig();
             renderStatusAndBadge();
+            notifyBreakListeners(false);
           }
         });
       }
 
-      btnAlertClose.addEventListener('click', closeRestAlertAndRestart);
+      btnAlertClose.addEventListener('click', () => closeRestAlertAndRestart(false));
       if (btnAlertChange) {
         btnAlertChange.addEventListener('click', openChangeFromAlert);
       }
@@ -62053,14 +62340,14 @@ function handleWordCompleted(item, opts = {}) {
         }
       });
 
-      // Capture-phase Escape guard: block Esc while mandatory rest alert is locked
+      // Capture-phase Escape guard: block Esc while mandatory rest alert is locked on homepage
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        if (alertOpen) {
+        if (alertOpen && !isRpgOpen()) {
           e.preventDefault();
           e.stopImmediatePropagation();
           if (lockRemaining <= 0) {
-            closeRestAlertAndRestart();
+            closeRestAlertAndRestart(false);
           }
           return;
         }
@@ -62093,6 +62380,18 @@ function handleWordCompleted(item, opts = {}) {
         clearLockTimer();
       });
 
+      window.__moyunRestTimer = {
+        getState: getRestTimerState,
+        confirmBreakAndRestart: () => closeRestAlertAndRestart(true),
+        snoozeBreak: (minutes = 5) => snoozeBreakFromRpg(minutes),
+        dismissBreakForHome,
+        subscribe: (fn) => {
+          if (typeof fn !== 'function') return () => {};
+          breakListeners.add(fn);
+          return () => { breakListeners.delete(fn); };
+        },
+      };
+
       loadConfig();
       draftIntervalMin = activeIntervalMin;
       draftLockSec = activeLockSec;
@@ -62114,6 +62413,37 @@ function handleWordCompleted(item, opts = {}) {
   </script>
   <!-- BLOOD MOON FLOATING PORTAL (DESKTOP-ONLY, PRO+) -->
   <button type="button" id="moyun-bloodmoon-portal" aria-label="Vào Ký Túc Xá Trăng Máu (血月宿舍 · 404)" title="血月宿舍 · Ký Túc Xá Trăng Máu (PC · Pro+)">
+    <span class="bm-portal-bg-clip" aria-hidden="true">
+      <span class="bm-portal-blood-flood"></span>
+    </span>
+    <svg class="bm-portal-border-svg" viewBox="0 0 214 68" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bmPortalBloodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff2a3c"/>
+          <stop offset="50%" stop-color="#d91424"/>
+          <stop offset="100%" stop-color="#991b1b"/>
+        </linearGradient>
+      </defs>
+      <rect class="bm-portal-border-rect" x="1.2" y="1.2" width="211.6" height="65.6" rx="13.5" ry="13.5" pathLength="100"/>
+    </svg>
+    <svg class="bm-portal-drips-svg" viewBox="0 0 214 28" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bmPortalDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8f0915"/>
+          <stop offset="55%" stop-color="#d91424"/>
+          <stop offset="100%" stop-color="#ff2a3c"/>
+        </linearGradient>
+      </defs>
+      <path class="bm-drip-stream" style="--d-dur:2.5s;--d-delay:0.0s;" d="M22,0 C22,5 20.5,8.5 22,12 C23.5,15 26,14 26,11 C26,7.5 25,4.5 26.5,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <path class="bm-drip-stream" style="--d-dur:2.9s;--d-delay:0.35s;" d="M52,0 C52,7 50,12 52.5,17 C54.2,20.5 57.2,19 57,15.5 C56.8,10.5 55.8,6 57.5,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <path class="bm-drip-stream" style="--d-dur:2.3s;--d-delay:0.75s;" d="M90,0 C90,4 89,7 90.5,9.5 C91.8,11.6 93.8,10.8 93.8,8.5 C93.8,6 93,3.5 94.2,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <path class="bm-drip-stream" style="--d-dur:3.1s;--d-delay:0.18s;" d="M132,0 C132,8 130.5,14 133,19.5 C135,23 138,21.5 137.8,17.5 C137.6,12 136.5,6.5 138.2,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <path class="bm-drip-stream" style="--d-dur:2.6s;--d-delay:0.95s;" d="M167,0 C167,5 166,8.5 167.4,11.5 C168.8,14 171,13 171,10.2 C171,7 170.2,4 171.4,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <path class="bm-drip-stream" style="--d-dur:2.8s;--d-delay:0.55s;" d="M190,0 C190,6 188.6,11 190.8,15.2 C192.6,18.2 195.2,17 195,13.6 C194.8,9.5 194,5 195.4,0 Z" fill="url(#bmPortalDripGrad)"/>
+      <circle class="bm-drip-drop" style="--drop-dur:2.2s;--drop-delay:0.35s;" cx="54.6" cy="17.5" r="2.1" fill="#ff2a3c"/>
+      <circle class="bm-drip-drop" style="--drop-dur:2.6s;--drop-delay:1.05s;" cx="135.2" cy="19.8" r="2.4" fill="#e11d2f"/>
+      <circle class="bm-drip-drop" style="--drop-dur:2.4s;--drop-delay:1.65s;" cx="192.8" cy="15.8" r="1.9" fill="#ff2a3c"/>
+    </svg>
     <span class="bm-portal-moon-wrap" aria-hidden="true">
       <span class="bm-portal-moon-halo"></span>
       <span class="bm-portal-moon"></span>

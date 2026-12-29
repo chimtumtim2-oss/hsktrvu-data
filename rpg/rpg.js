@@ -193,6 +193,17 @@
   // ============================================================
   // 2. SAVE / LOAD (21-NIGHT SAFE MIGRATION) & PRELOAD ASSETS
   // ============================================================
+  const BOSS_NIGHT_NUMS = new Set([5, 9, 13, 17, 21]);
+  const EPISODE_NIGHT_RANGES = {
+    1: [1, 2, 3, 4, 5],
+    2: [6, 7, 8, 9],
+    3: [10, 11, 12, 13],
+    4: [14, 15, 16, 17],
+    5: [18, 19, 20, 21],
+  };
+  let breakUnsubscribe = null;
+  let breakPollTimer = 0;
+
   function loadProgress() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -205,6 +216,11 @@
         const v = Number(rawStars[k]);
         if (v >= 1 && v <= 3) starsByNight[k] = Math.round(v);
       });
+      const rawClaimedEp = (d.claimedEpisodeBonuses && typeof d.claimedEpisodeBonuses === 'object') ? d.claimedEpisodeBonuses : {};
+      const claimedEpisodeBonuses = {};
+      Object.keys(rawClaimedEp).forEach((k) => {
+        if (rawClaimedEp[k]) claimedEpisodeBonuses[String(k)] = true;
+      });
       const br = (d.brightness === 'bright' || d.brightness === 'brighter') ? d.brightness : 'normal';
       const legacyVol = typeof d.volume === 'number' ? Math.max(0, Math.min(1, d.volume)) : 0.75;
       const bgmVolume = typeof d.bgmVolume === 'number' ? Math.max(0, Math.min(1, d.bgmVolume)) : Math.min(1, legacyVol * 0.8);
@@ -213,6 +229,7 @@
         maxUnlockedNight: Math.max(0, Math.min(20, Number(d.maxUnlockedNight) || 0)),
         currentNight: Math.max(0, Math.min(20, Number(d.currentNight) || 0)),
         starsByNight,
+        claimedEpisodeBonuses,
         inventory: Array.isArray(d.inventory) ? d.inventory.slice(0, 12) : ['battery'],
         missedWords: Array.isArray(d.missedWords) ? d.missedWords : [],
         volume: legacyVol,
@@ -227,7 +244,7 @@
     }
   }
 
-  function saveProgress(maxUnlocked, curNightIdx, earnedNightNum = null, earnedStars = 0) {
+  function saveProgress(maxUnlocked, curNightIdx, earnedNightNum = null, earnedStars = 0, extraClaimedEp = null) {
     try {
       const prev = loadProgress();
       const nextMax = Math.max(prev ? prev.maxUnlockedNight : 0, maxUnlocked);
@@ -236,10 +253,15 @@
         const key = String(earnedNightNum);
         starsByNight[key] = Math.max(starsByNight[key] || 0, Math.min(3, Math.round(earnedStars)));
       }
+      const claimedEpisodeBonuses = Object.assign({}, prev && prev.claimedEpisodeBonuses ? prev.claimedEpisodeBonuses : {});
+      if (extraClaimedEp !== null && extraClaimedEp !== undefined) {
+        claimedEpisodeBonuses[String(extraClaimedEp)] = true;
+      }
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         maxUnlockedNight: Math.max(0, Math.min(20, nextMax)),
         currentNight: Math.max(0, Math.min(20, curNightIdx)),
         starsByNight,
+        claimedEpisodeBonuses,
         inventory: state.inventory.slice(0, 12),
         missedWords: Array.from(state.missedWords),
         volume: Sfx.getVolume(),
@@ -1227,6 +1249,10 @@
     anyNpcExhausted: false,
     lastNightStars: 0,
     lastNightAcc: 100,
+    lastNightReward: null,
+    breakModalOpen: false,
+    breakBgmSavedVol: null,
+    breakState: { enabled: false, remainingSec: 0, isBreakDue: false, durationMin: 0, lockSec: 30, lockRemainingSec: 0 },
     timeSec: 0,
     timeScale: 1,
     showPinyin: true,
@@ -2950,8 +2976,51 @@
     dawnCountRaf = requestAnimationFrame(step);
   }
 
-  function finishNight() {
+  function getEpisodeIdForNightNum(nightNum) {
+    const n = Number(nightNum) || 1;
+    if (n <= 5) return 1;
+    if (n <= 9) return 2;
+    if (n <= 13) return 3;
+    if (n <= 17) return 4;
+    return 5;
+  }
+
+  function computeNightReward(nightNum, prevSaved, isDevSkip = false) {
+    const epId = getEpisodeIdForNightNum(nightNum);
+    const isBoss = BOSS_NIGHT_NUMS.has(Number(nightNum));
+    if (isDevSkip) {
+      return {
+        sc: 0,
+        inkCoins: 0,
+        episodeBonusSc: 0,
+        totalSc: 0,
+        isBoss,
+        episodeId: epId,
+        skippedByDev: true,
+      };
+    }
+    const baseSc = isBoss ? 200 : 100;
+    const inkCoins = 150;
+    const prevStars = Object.assign({}, (prevSaved && prevSaved.starsByNight) || {});
+    prevStars[String(nightNum)] = Math.max(Number(prevStars[String(nightNum)]) || 0, 1);
+    const prevClaimed = (prevSaved && prevSaved.claimedEpisodeBonuses) || {};
+    const epNights = EPISODE_NIGHT_RANGES[epId] || [];
+    const epCompletedAll = epNights.length > 0 && epNights.every((num) => Number(prevStars[String(num)]) >= 1);
+    const episodeBonusSc = (epCompletedAll && !prevClaimed[String(epId)]) ? 50 : 0;
+    return {
+      sc: baseSc,
+      inkCoins,
+      episodeBonusSc,
+      totalSc: baseSc + episodeBonusSc,
+      isBoss,
+      episodeId: epId,
+      skippedByDev: false,
+    };
+  }
+
+  function finishNight(opts = {}) {
     if (state.phase === 'nightDone' || state.phase === 'victory' || state.dawnActive) return;
+    const isDevSkip = Boolean(opts && opts.isDevSkip);
     teardownBossWriter();
     clearDawnTimers();
     clearModalTimers();
@@ -2992,15 +3061,33 @@
       );
     }
 
+    const prevSaved = loadProgress();
+    const reward = computeNightReward(nightNum, prevSaved, isDevSkip);
+    state.lastNightReward = reward;
+    const claimedEpToSave = (!isDevSkip && reward.episodeBonusSc > 0) ? reward.episodeId : null;
+
     if (isLast) {
-      saveProgress(state.story.nights.length - 1, state.story.nights.length - 1, nightNum, stars);
-      if (!state.rewardClaimed && window.__moyunBridge && window.__moyunBridge.awardCredits) {
-        state.rewardClaimed = true;
-        window.__moyunBridge.awardCredits(state.story.rewardSc || 50);
-      }
+      saveProgress(state.story.nights.length - 1, state.story.nights.length - 1, nightNum, stars, claimedEpToSave);
     } else {
-      saveProgress(state.nightIdx + 1, state.nightIdx + 1, nightNum, stars);
+      saveProgress(state.nightIdx + 1, state.nightIdx + 1, nightNum, stars, claimedEpToSave);
     }
+
+    if (!isDevSkip && (reward.totalSc > 0 || reward.inkCoins > 0)) {
+      const epCfgNow = curEpisodeConfig();
+      const reasonTxt = reward.isBoss
+        ? `血月宿舍 · Đêm Boss ${nightNum} (${epCfgNow.shortName})`
+        : `血月宿舍 · Sống sót Đêm ${nightNum}`;
+      if (window.__moyunBridge && typeof window.__moyunBridge.grantRpgReward === 'function') {
+        window.__moyunBridge.grantRpgReward({
+          sc: reward.totalSc,
+          inkCoins: reward.inkCoins,
+          reason: reasonTxt,
+        });
+      } else if (window.__moyunBridge && typeof window.__moyunBridge.awardCredits === 'function') {
+        window.__moyunBridge.awardCredits(reward.totalSc);
+      }
+    }
+
     renderOverlayDom();
     updateHudDom();
 
@@ -5337,6 +5424,12 @@
   }
 
   function updateSimulation(dt) {
+    if (state.breakModalOpen) {
+      state.player.moving = false;
+      state.player.vx = 0; state.player.vy = 0;
+      keys.w = keys.a = keys.s = keys.d = false;
+      return;
+    }
     if (state.paused || state.guideOpen) return;
 
     // Camera & trauma always advance smoothly even during Hit-Stop
@@ -9377,6 +9470,7 @@
           <!-- SPLIT TOP-RIGHT CONTROLS -->
           <div class="rpg-corner-tr">
             <div class="rpg-tr-controls">
+              <span class="rpg-break-pill" id="rpg-hud-break-pill" title="Hẹn giờ nghỉ (đồng bộ từ trang chủ)" style="display:none;">⏳ 00:00</span>
               ${isPlaying ? `
                 <button type="button" class="rpg-hud-btn" id="rpg-btn-speed" data-rpg-action="toggle-speed">⏩ x1</button>
                 <button type="button" class="rpg-hud-btn" id="rpg-btn-flash" data-rpg-action="toggle-flash">🔦 Tắt</button>
@@ -9397,6 +9491,7 @@
         <div id="rpg-overlay-layer" class="rpg-overlay-layer"></div>
         <div id="rpg-guide-layer" class="rpg-overlay-layer rpg-guide-layer"></div>
         ${isDev ? '<div id="rpg-dev-panel" class="rpg-dev-panel"></div>' : ''}
+        <div id="rpg-break-modal" class="rpg-break-modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
 
         ${isPlaying ? `
           <footer class="rpg-dock-bl">
@@ -9426,6 +9521,8 @@
     renderOverlayDom();
     if (state.guideOpen) renderGuideDom();
     if (isDev && state.devPanelOpen) renderDevPanel();
+    syncBreakPillDom();
+    if (state.breakModalOpen) renderRpgBreakModal();
   }
 
   function bindCanvasEvents() {
@@ -9594,6 +9691,166 @@
 
     const batDead = document.getElementById('rpg-bat-dead-banner');
     if (batDead) { batDead.textContent = batDeadTxt; batDead.classList.toggle('show', Boolean(batDeadTxt)); }
+    syncBreakPillDom();
+  }
+
+  function formatBreakMmSs(totalSec) {
+    const s = Math.max(0, Math.ceil(Number(totalSec) || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function syncBreakPillDom() {
+    const bs = state.breakState || { enabled: false, remainingSec: 0, isBreakDue: false };
+    const ids = ['rpg-hud-break-pill', 'rpg-title-break-pill'];
+    for (let i = 0; i < ids.length; i++) {
+      const el = document.getElementById(ids[i]);
+      if (!el) continue;
+      if (!bs.enabled) {
+        if (el.style.display !== 'none') el.style.display = 'none';
+        continue;
+      }
+      if (el.style.display !== '') el.style.display = '';
+      const txt = `⏳ ${formatBreakMmSs(bs.isBreakDue ? 0 : bs.remainingSec)}`;
+      if (el.textContent !== txt) el.textContent = txt;
+      el.classList.toggle('is-soon', !bs.isBreakDue && bs.remainingSec > 0 && bs.remainingSec < 60);
+      el.classList.toggle('is-due', Boolean(bs.isBreakDue));
+    }
+  }
+
+  function renderRpgBreakModal() {
+    const modal = document.getElementById('rpg-break-modal');
+    if (!modal) return;
+    if (!state.breakModalOpen) {
+      modal.classList.remove('active', 'is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.innerHTML = '';
+      return;
+    }
+    const bs = state.breakState || {};
+    const durMin = Number(bs.durationMin) || 15;
+    const lockRem = Math.max(0, Math.floor(Number(bs.lockRemainingSec) || 0));
+    const restNote = lockRem > 0
+      ? `Gợi ý thả lỏng mắt: <strong>${lockRem}s</strong> · Chu kỳ ${durMin} phút`
+      : `Chu kỳ ${durMin} phút đã hoàn tất · Đã sẵn sàng tiếp tục`;
+
+    const existingNote = modal.querySelector('#rpg-break-rest-note');
+    if (modal.classList.contains('active') && existingNote) {
+      existingNote.innerHTML = restNote;
+      return;
+    }
+
+    modal.innerHTML = `
+      <div class="rpg-break-card">
+        <span class="rpg-break-corner tl" aria-hidden="true"></span>
+        <span class="rpg-break-corner tr" aria-hidden="true"></span>
+        <span class="rpg-break-corner bl" aria-hidden="true"></span>
+        <span class="rpg-break-corner br" aria-hidden="true"></span>
+        <div class="rpg-break-eye-wrap" aria-hidden="true">
+          <svg class="rpg-break-eye-svg" viewBox="0 0 120 76">
+            <defs>
+              <radialGradient id="rpgBreakMoonGrad" cx="50%" cy="46%" r="48%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.92"/>
+                <stop offset="65%" stop-color="#7f1d1d" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#2a070b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="rpg-break-moon-glow" cx="60" cy="38" r="34" fill="url(#rpgBreakMoonGrad)"/>
+            <circle cx="60" cy="38" r="24" fill="#4c0810" stroke="rgba(248,113,113,0.45)" stroke-width="1.2"/>
+            <path d="M35,38 Q60,50 85,38" fill="none" stroke="#fecaca" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M40,42 L37,47 M50,45 L49,51 M60,46 L60,52 M70,45 L71,51 M80,42 L83,47" stroke="#fca5a5" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+          </svg>
+        </div>
+        <div class="rpg-break-kicker">HẸN GIỜ NGHỈ · KÝ TÚC XÁ 404 ĐÃ ĐÓNG BĂNG</div>
+        <h3 class="rpg-break-title"><span class="zh-brush">暂歇</span> · ĐẾN GIỜ NGHỈ NGƠI</h3>
+        <p class="rpg-break-desc">Trăng Máu tạm khép mắt — thời gian trong Ký Túc Xá đã được đóng băng an toàn. Rời mắt khỏi màn hình vài phút, uống ngụm nước và thư giãn mắt trước khi tiếp tục sinh tồn nhé.</p>
+        <div id="rpg-break-rest-note" class="rpg-break-note">${restNote}</div>
+        <div class="rpg-break-actions">
+          <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-break-action="restart">✓ Đã nghỉ xong · Tiếp tục sinh tồn</button>
+          <button type="button" class="rpg-btn rpg-btn-primary" data-rpg-break-action="snooze">⏳ Xin thêm 5 phút</button>
+          <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-break-action="home">← Về trang chủ nghỉ ngơi</button>
+        </div>
+      </div>`;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => {
+      if (state.breakModalOpen) modal.classList.add('is-open');
+    });
+  }
+
+  function openRpgBreakModal() {
+    if (!state.open || state.breakModalOpen) return;
+    state.breakModalOpen = true;
+    keys.w = keys.a = keys.s = keys.d = false;
+    state.player.moving = false;
+    state.player.vx = 0; state.player.vy = 0;
+    if (state.breakBgmSavedVol === null) {
+      state.breakBgmSavedVol = Sfx.getBgmVolume();
+      Sfx.setBgmVolume(Math.min(state.breakBgmSavedVol, 0.12));
+    }
+    renderRpgBreakModal();
+    syncBreakPillDom();
+  }
+
+  function closeRpgBreakModal() {
+    if (!state.breakModalOpen && state.breakBgmSavedVol === null) return;
+    state.breakModalOpen = false;
+    if (state.breakBgmSavedVol !== null) {
+      Sfx.setBgmVolume(state.breakBgmSavedVol);
+      state.breakBgmSavedVol = null;
+    }
+    renderRpgBreakModal();
+    syncBreakPillDom();
+  }
+
+  function handleBreakTimerUpdate(nextSnap, justTriggered = false) {
+    if (!nextSnap || typeof nextSnap !== 'object') return;
+    state.breakState = {
+      enabled: Boolean(nextSnap.enabled),
+      remainingSec: Math.max(0, Math.floor(Number(nextSnap.remainingSec) || 0)),
+      isBreakDue: Boolean(nextSnap.isBreakDue),
+      durationMin: Number(nextSnap.durationMin) || 0,
+      lockSec: Number(nextSnap.lockSec) || 30,
+      lockRemainingSec: Math.max(0, Math.floor(Number(nextSnap.lockRemainingSec) || 0)),
+    };
+    if (!state.open) return;
+    syncBreakPillDom();
+    if (state.breakState.isBreakDue && (justTriggered || !state.breakModalOpen)) {
+      openRpgBreakModal();
+    } else if (state.breakModalOpen) {
+      if (!state.breakState.isBreakDue) closeRpgBreakModal();
+      else renderRpgBreakModal();
+    }
+  }
+
+  function handleRpgBreakAction(act) {
+    const br = window.__moyunBridge;
+    if (act === 'restart') {
+      Sfx.ok();
+      const next = (br && typeof br.confirmBreakAndRestart === 'function') ? br.confirmBreakAndRestart() : null;
+      if (next) state.breakState = Object.assign({}, state.breakState, next, { isBreakDue: false });
+      else state.breakState.isBreakDue = false;
+      closeRpgBreakModal();
+      return;
+    }
+    if (act === 'snooze') {
+      Sfx.switchClick();
+      const next = (br && typeof br.snoozeBreak === 'function') ? br.snoozeBreak(5) : null;
+      if (next) state.breakState = Object.assign({}, state.breakState, next, { isBreakDue: false });
+      else { state.breakState.isBreakDue = false; state.breakState.remainingSec = 300; }
+      closeRpgBreakModal();
+      return;
+    }
+    if (act === 'home') {
+      saveProgress(state.nightIdx, state.nightIdx);
+      if (br && typeof br.dismissBreakForHome === 'function') {
+        br.dismissBreakForHome();
+      }
+      state.breakState.isBreakDue = false;
+      closeRpgBreakModal();
+      requestExitToHome();
+    }
   }
 
   function isGuideSeen() {
@@ -10219,6 +10476,7 @@
             </div>
 
             <div class="rpg-topbar-actions">
+              <span class="rpg-break-pill" id="rpg-title-break-pill" title="Hẹn giờ nghỉ (đồng bộ từ trang chủ)" style="display:none;">⏳ 00:00</span>
               ${saved ? `<button type="button" class="rpg-btn rpg-btn-primary" data-rpg-action="continue-game">▶ Tiếp tục (Đêm ${saved.currentNight + 1})</button>` : ''}
               <button type="button" class="rpg-guide-btn" data-rpg-action="open-guide">📖 Sổ Tay 404${unseenDot}</button>
               <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="new-game">↺ Chơi mới</button>
@@ -10244,9 +10502,30 @@
           </div>
         </div>`;
       resizeTitleBgCanvas();
+      syncBreakPillDom();
       triggerOverlayEnter(layer);
       return;
     }
+
+    const renderNightRewardBox = () => {
+      const rw = state.lastNightReward;
+      if (!rw) return '';
+      if (rw.skippedByDev) {
+        return `<div class="rpg-reward-box is-dev-skip"><span class="rpg-reward-main">⚙ Đã bỏ qua thưởng SC &amp; Mực xu (dùng nút Qua đêm ngay [DEV])</span></div>`;
+      }
+      const mainLabel = rw.isBoss
+        ? `+${rw.sc} SC · +${rw.inkCoins} Mực xu · Thưởng Phòng Boss`
+        : `+${rw.sc} SC · +${rw.inkCoins} Mực xu`;
+      const epBadge = rw.episodeBonusSc > 0
+        ? `<div class="rpg-reward-ep-badge">🏆 +${rw.episodeBonusSc} SC · Hoàn thành trọn vẹn Tập ${rw.episodeId}!</div>`
+        : '';
+      return `
+        <div class="rpg-reward-box">
+          <div class="rpg-reward-kicker">PHẦN THƯỞNG ĐỒNG BỘ VỀ TÀI KHOẢN</div>
+          <div class="rpg-reward-main"><span class="rpg-reward-sc">✦ ${esc(mainLabel)}</span></div>
+          ${epBadge}
+        </div>`;
+    };
 
     if (state.phase === 'nightDone') {
       const unlocks = (night && Array.isArray(night.nextUnlocks) && night.nextUnlocks.length)
@@ -10266,6 +10545,7 @@
             <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
           </div>
           <p id="rpg-dawn-stats" class="rpg-modal-desc">Cửa ${Math.round(state.doorHp)}% · Chính xác ${state.lastNightAcc}% · Pin ${Math.round(state.battery)}% · Đói ${Math.round(state.hunger)}%.</p>
+          ${renderNightRewardBox()}
           ${unlocks}
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="next-night">Sang Đêm ${night.night + 1} →</button>
@@ -10287,7 +10567,8 @@
             <span id="rpg-dawn-star-2" class="rpg-dawn-star">★</span>
             <span id="rpg-dawn-star-3" class="rpg-dawn-star">★</span>
           </div>
-          <p class="rpg-modal-desc">Bạn cùng các đồng đội đã sống sót trọn vẹn <strong>${totalNights} Đêm · 5 Tập (300 từ vựng HSK 1 Bài 1–15)</strong> và hoàn thành Đại Trận Phong Ấn 4 Ấn cuối cùng tại Cổng Sau!<br>Thưởng: <strong style="color:#fde047;">+${state.story.rewardSc || 200} Social Credits</strong>.</p>
+          <p class="rpg-modal-desc">Bạn cùng các đồng đội đã sống sót trọn vẹn <strong>${totalNights} Đêm · 5 Tập (300 từ vựng HSK 1 Bài 1–15)</strong> và hoàn thành Đại Trận Phong Ấn 4 Ấn cuối cùng tại Cổng Sau!</p>
+          ${renderNightRewardBox()}
           <div class="rpg-btn-row">
             <button type="button" class="rpg-btn rpg-btn-safe" data-rpg-action="to-title">🗺 Về Bản Đồ</button>
             <button type="button" class="rpg-btn rpg-btn-ghost" data-rpg-action="close">← Quay về học</button>
@@ -11017,6 +11298,13 @@
   }
 
   function handleClick(e) {
+    const breakBtn = e.target.closest('[data-rpg-break-action]');
+    if (breakBtn) {
+      handleRpgBreakAction(breakBtn.dataset.rpgBreakAction);
+      return;
+    }
+    if (state.breakModalOpen) return;
+
     // 1st click inside NPC dialog card while typewriter is still running -> finish full sentence immediately!
     if (state.overlay === 'npc' && state.npcCtx && !state.npcCtx.typedDone && e.target.closest('[data-rpg-npc-card]')) {
       completeNpcTypewriterNow();
@@ -11571,7 +11859,7 @@
     const night = curNight();
     const epCfg = curEpisodeConfig();
 
-    if (act === 'win-night') { finishNight(); }
+    if (act === 'win-night') { finishNight({ isDevSkip: true }); }
     else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; }
     else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
     else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
@@ -11663,6 +11951,12 @@
   function onKeydown(e) {
     if (!state.open) return;
     Sfx.unlock();
+
+    if (state.breakModalOpen) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
 
     if (e.key === 'F9' && isDevAccount()) {
       e.preventDefault();
@@ -11816,12 +12110,29 @@
     window.addEventListener('keydown', onKeydown, true);
     window.addEventListener('keyup', onKeyup, true);
     window.addEventListener('resize', onWindowResize);
+    if (breakUnsubscribe) { try { breakUnsubscribe(); } catch (_) {} breakUnsubscribe = null; }
+    if (breakPollTimer) { clearInterval(breakPollTimer); breakPollTimer = 0; }
+    if (window.__moyunBridge) {
+      if (typeof window.__moyunBridge.subscribeBreakTimer === 'function') {
+        breakUnsubscribe = window.__moyunBridge.subscribeBreakTimer(handleBreakTimerUpdate);
+      }
+      if (typeof window.__moyunBridge.getBreakTimerState === 'function') {
+        handleBreakTimerUpdate(window.__moyunBridge.getBreakTimerState(), false);
+        breakPollTimer = setInterval(() => {
+          if (!state.open || !window.__moyunBridge || typeof window.__moyunBridge.getBreakTimerState !== 'function') return;
+          handleBreakTimerUpdate(window.__moyunBridge.getBreakTimerState(), false);
+        }, 1000);
+      }
+    }
     lastFrameTs = 0;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(gameLoop);
   }
 
   function close() {
+    if (breakUnsubscribe) { try { breakUnsubscribe(); } catch (_) {} breakUnsubscribe = null; }
+    if (breakPollTimer) { clearInterval(breakPollTimer); breakPollTimer = 0; }
+    closeRpgBreakModal();
     state.open = false;
     state.paused = false;
     state.guideOpen = false;

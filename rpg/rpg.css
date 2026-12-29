@@ -3498,5 +3498,219 @@ body.moyun-rpg-open::-webkit-scrollbar {
   text-transform: uppercase;
 }
 
+/* ============================================================
+   SC & MỰC XU NIGHT VICTORY REWARD CARD
+   ============================================================ */
+.rpg-reward-box {
+  margin: 12px 0 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(46, 16, 18, 0.92), rgba(22, 10, 14, 0.96));
+  border: 1px solid rgba(250, 204, 21, 0.44);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(248, 113, 113, 0.18);
+  text-align: center;
+  font-family: var(--font-ui, 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', system-ui, sans-serif);
+}
+.rpg-reward-box.is-dev-skip {
+  background: rgba(24, 24, 30, 0.88);
+  border-color: rgba(148, 163, 184, 0.32);
+  box-shadow: none;
+  padding: 8px 12px;
+}
+.rpg-reward-box.is-dev-skip .rpg-reward-main {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.rpg-reward-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(254, 202, 202, 0.78);
+  margin-bottom: 5px;
+}
+.rpg-reward-main {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fef08a;
+  line-height: 1.35;
+}
+.rpg-reward-sc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rpg-reward-ep-badge {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff7ed;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(180, 83, 9, 0.92));
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.28);
+}
+
+/* ============================================================
+   SYNCED BREAK TIMER HUD PILL & DORM 404 REST MODAL
+   ============================================================ */
+.rpg-break-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-ui, 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', system-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: #e2d8d5;
+  background: rgba(20, 10, 14, 0.88);
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  transition: border-color 220ms ease, color 220ms ease, background 220ms ease;
+}
+.rpg-break-pill.is-soon {
+  color: #fed7aa;
+  background: rgba(48, 22, 10, 0.92);
+  border-color: rgba(251, 146, 60, 0.82);
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.30);
+}
+.rpg-break-pill.is-due {
+  color: #fecaca;
+  background: rgba(68, 10, 16, 0.95);
+  border-color: rgba(248, 113, 113, 0.88);
+}
+
+.rpg-break-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 3, 6, 0.88);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  font-family: var(--font-ui, 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', system-ui, sans-serif);
+}
+.rpg-break-modal.active {
+  display: flex;
+  pointer-events: auto;
+}
+.rpg-break-modal.is-open {
+  opacity: 1;
+}
+.rpg-break-card {
+  position: relative;
+  width: min(490px, 94vw);
+  padding: 26px 26px 22px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(24, 9, 14, 0.98) 0%, rgba(12, 5, 9, 0.99) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.56);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.78),
+    0 0 36px rgba(153, 27, 27, 0.28),
+    inset 0 0 0 1px rgba(253, 224, 71, 0.14);
+  text-align: center;
+  color: #f4ebe8;
+  transform: translateY(10px) scale(0.97);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rpg-break-modal.is-open .rpg-break-card {
+  transform: translateY(0) scale(1);
+}
+.rpg-break-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(250, 204, 21, 0.55);
+  border-style: solid;
+  pointer-events: none;
+}
+.rpg-break-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.rpg-break-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.rpg-break-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.rpg-break-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.rpg-break-eye-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.rpg-break-eye-svg {
+  width: 112px;
+  height: 70px;
+  overflow: visible;
+}
+.rpg-break-moon-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rpgBreakMoonBreathe 3.6s ease-in-out infinite;
+}
+@keyframes rpgBreakMoonBreathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.rpg-break-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(252, 165, 165, 0.85);
+  margin-bottom: 6px;
+}
+.rpg-break-title {
+  margin: 0 0 10px;
+  font-family: var(--font-ui, 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', system-ui, sans-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fef2f2;
+  letter-spacing: 0.03em;
+}
+.rpg-break-title .zh-brush {
+  font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+  font-size: 1.58rem;
+  font-weight: 400;
+  color: #fca5a5;
+  margin-right: 4px;
+}
+.rpg-break-desc {
+  margin: 0 auto 12px;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #dfd2ce;
+  max-width: 420px;
+}
+.rpg-break-note {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: #fde68a;
+  background: rgba(127, 29, 29, 0.32);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+.rpg-break-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rpg-break-actions .rpg-btn {
+  width: 100%;
+  justify-content: center;
+}
+
 
 
