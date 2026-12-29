@@ -22237,30 +22237,6 @@
       transition: stroke-dashoffset 300ms cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 260ms ease;
     }
-    /* Beat 3: SVG Gooey liquid meniscus & 3 asymmetric drops (max 24px hang) */
-    .bm-portal-drips-svg {
-      position: absolute;
-      left: 0;
-      top: calc(100% - 2px);
-      width: 100%;
-      height: 28px;
-      pointer-events: none;
-      overflow: visible;
-      z-index: 2;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 280ms ease, transform 300ms ease;
-    }
-    .bm-goo-root {
-      transform-box: fill-box;
-      transform-origin: 50% 0%;
-    }
-    .bm-goo-drop,
-    .bm-goo-glint {
-      opacity: 0;
-      transform: translateY(0);
-      will-change: transform, opacity;
-    }
 
     #moyun-bloodmoon-portal:hover,
     #moyun-bloodmoon-portal:focus-visible,
@@ -22284,28 +22260,6 @@
       opacity: 1;
       transition: clip-path 330ms ease-out 90ms,
                   opacity 220ms ease 90ms;
-    }
-    #moyun-bloodmoon-portal:hover .bm-portal-drips-svg,
-    #moyun-bloodmoon-portal:focus-visible .bm-portal-drips-svg,
-    #moyun-bloodmoon-portal.is-launching .bm-portal-drips-svg {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 260ms ease 200ms, transform 300ms ease-out 200ms;
-    }
-    #moyun-bloodmoon-portal:hover .bm-goo-root,
-    #moyun-bloodmoon-portal:focus-visible .bm-goo-root,
-    #moyun-bloodmoon-portal.is-launching .bm-goo-root {
-      animation: bmGooRootPulse var(--drop-dur, 2.8s) ease-in-out var(--drop-delay, 0s) infinite;
-    }
-    #moyun-bloodmoon-portal:hover .bm-goo-drop,
-    #moyun-bloodmoon-portal:focus-visible .bm-goo-drop,
-    #moyun-bloodmoon-portal.is-launching .bm-goo-drop {
-      animation: bmGooDropFall var(--drop-dur, 2.8s) cubic-bezier(0.55, 0.05, 0.67, 0.19) var(--drop-delay, 0s) infinite;
-    }
-    #moyun-bloodmoon-portal:hover .bm-goo-glint,
-    #moyun-bloodmoon-portal:focus-visible .bm-goo-glint,
-    #moyun-bloodmoon-portal.is-launching .bm-goo-glint {
-      animation: bmGooGlintFall var(--drop-dur, 2.8s) cubic-bezier(0.55, 0.05, 0.67, 0.19) var(--drop-delay, 0s) infinite;
     }
     #moyun-bloodmoon-portal:active {
       transform: translateY(0) scale(0.985);
@@ -22489,25 +22443,6 @@
     @keyframes bmMoonBreathe {
       0%, 100% { transform: scale(0.95); opacity: 0.72; }
       50% { transform: scale(1.08); opacity: 1; }
-    }
-    @keyframes bmGooRootPulse {
-      0%, 100% { transform: scale(0.92, 0.85); }
-      38% { transform: scale(1.08, 1.28); }
-      58% { transform: scale(0.96, 0.92); }
-    }
-    @keyframes bmGooDropFall {
-      0% { transform: translateY(0) scale(0.72); opacity: 0.92; }
-      34% { transform: translateY(3.6px) scale(1.02); opacity: 1; }
-      58% { transform: translateY(9.5px) scale(0.95); opacity: 0.98; }
-      84% { transform: translateY(18.5px) scale(0.84); opacity: 0.72; }
-      100% { transform: translateY(21px) scale(0.55); opacity: 0; }
-    }
-    @keyframes bmGooGlintFall {
-      0% { transform: translateY(0); opacity: 0; }
-      30% { transform: translateY(3.2px); opacity: 0.55; }
-      65% { transform: translateY(12px); opacity: 0.48; }
-      86% { transform: translateY(18.5px); opacity: 0.18; }
-      100% { transform: translateY(21px); opacity: 0; }
     }
 
     /* Full-Screen Blood Moon Eclipse Portal Transition Layer */
@@ -62412,26 +62347,6 @@ function handleWordCompleted(item, opts = {}) {
         </linearGradient>
       </defs>
       <rect class="bm-portal-border-rect" x="0.85" y="0.85" width="212.3" height="66.3" rx="13.8" ry="13.8" pathLength="100"/>
-    </svg>
-    <svg class="bm-portal-drips-svg" viewBox="0 0 214 28" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <filter id="rpg-blood-goo" x="-10%" y="-25%" width="120%" height="185%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
-        </filter>
-      </defs>
-      <g filter="url(#rpg-blood-goo)" fill="#8c0a16">
-        <path d="M18,0.5 Q56,3.2 96,1.6 T196,0.5 L196,-2 L18,-2 Z"/>
-        <circle class="bm-goo-root" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="38" cy="2.0" r="2.7"/>
-        <circle class="bm-goo-drop" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="38" cy="2.4" r="2.5"/>
-        <circle class="bm-goo-root" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="133" cy="2.0" r="2.9"/>
-        <circle class="bm-goo-drop" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="133" cy="2.4" r="2.7"/>
-        <circle class="bm-goo-root" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="180" cy="1.9" r="2.3"/>
-        <circle class="bm-goo-drop" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="180" cy="2.3" r="2.2"/>
-      </g>
-      <circle class="bm-goo-glint" style="--drop-dur:2.4s;--drop-delay:0.15s;" cx="37.2" cy="1.9" r="0.72" fill="rgba(255, 190, 195, 0.45)"/>
-      <circle class="bm-goo-glint" style="--drop-dur:3.2s;--drop-delay:1.05s;" cx="132.1" cy="1.9" r="0.78" fill="rgba(255, 190, 195, 0.45)"/>
-      <circle class="bm-goo-glint" style="--drop-dur:2.7s;--drop-delay:1.85s;" cx="179.3" cy="1.8" r="0.65" fill="rgba(255, 190, 195, 0.45)"/>
     </svg>
     <span class="bm-portal-moon-wrap" aria-hidden="true">
       <span class="bm-portal-moon-halo"></span>
