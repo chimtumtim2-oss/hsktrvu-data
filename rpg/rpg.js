@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const STORY_URL = './rpg/story.json?v=10';
+  const STORY_URL = './rpg/story.json?v=11';
+  const AUDIO_URL = './rpg/audio.js?v=1';
   const SAVE_KEY = 'moyun_rpg_progress_v1';
   const GUIDE_SEEN_KEY = 'moyun_rpg_guide_seen';
   const DEV_SKIP_INTRO_KEY = 'moyun_rpg_dev_skip_intro';
@@ -52,11 +53,22 @@
     note: './rpg/assets/intro-note.webp',
     eye: './rpg/assets/intro-eye.webp',
     room: './rpg/assets/room-dorm404.webp',
+    roomWard502: './rpg/assets/room-ward502.webp',
+    roomCanteen108: './rpg/assets/room-canteen108.webp',
+    roomServer307: './rpg/assets/room-server307.webp',
+    roomGateBus: './rpg/assets/room-gatebus.webp',
     bloodEye: './rpg/assets/blood-eye-window.webp',
     peepShadow: './rpg/assets/peephole-shadow.webp',
     portraitMinh: './rpg/assets/portrait-minh.webp',
     portraitKiet: './rpg/assets/portrait-kiet.webp',
     portraitHao: './rpg/assets/portrait-hao.webp',
+    portraitTinh: './rpg/assets/portrait-tinh.webp',
+    portraitNhien: './rpg/assets/portrait-nhien.webp',
+    portraitVuong: './rpg/assets/portrait-vuong.webp',
+    portraitDao: './rpg/assets/portrait-dao.webp',
+    portraitChuMinh: './rpg/assets/portrait-chuminh.webp',
+    portraitCoVuong: './rpg/assets/portrait-covuong.webp',
+    portraitTrieu: './rpg/assets/portrait-trieu.webp',
   };
 
   // Exact Window Glass Opening measured from room-dorm404.webp (640x360 space)
@@ -66,6 +78,7 @@
   const FULL_FREEZE_OVERLAYS = new Set([
     'scavenge', 'repair', 'npc', 'peephole', 'fridge', 'inventory', 'doorAction', 'pause', 'guide',
     'radio', 'coinCharm', 'generator', 'tranceWake', 'chainRepair', 'inkstone',
+    'serumBench', 'calendarFix', 'ghostCounter', 'cctv', 'clockSync', 'phoneCall', 'fuelQuiz', 'guardBoard',
   ]);
   const READING_OVERLAYS = new Set(['wechat', 'rules']);
 
@@ -121,356 +134,64 @@
   let savedScrollY = 0;
 
   // ============================================================
-  // 1. WEB AUDIO API HORROR SYNTHESIZER (SMOOTH CROSSFADE + DUCKING + IMPACT)
+  // 1. DYNAMIC AUDIO ENGINE LOADER & PROXY (./rpg/audio.js)
   // ============================================================
-  const Sfx = (() => {
-    let ac = null;
-    let masterGain = null;
-    let ambFilter = null;
-    let ambDipGain = null;
-    let muted = false;
-    let volume = 0.75;
-    let ambNodes = [];
-    let ambGain = null;
-    let ambMode = 'off';
-    const fadeTimers = new Set();
+  let audioModulePromise = null;
+  let audioEngineInst = null;
 
-    function ensure() {
-      if (!ac) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return null;
-        ac = new AC();
-        masterGain = ac.createGain();
-        masterGain.gain.value = muted ? 0 : volume;
-        masterGain.connect(ac.destination);
-
-        ambFilter = ac.createBiquadFilter();
-        ambFilter.type = 'lowpass';
-        ambFilter.frequency.value = 18000;
-        ambFilter.Q.value = 0.7;
-
-        ambDipGain = ac.createGain();
-        ambDipGain.gain.value = 1.0;
-
-        ambFilter.connect(ambDipGain);
-        ambDipGain.connect(masterGain);
+  function loadAudioModule() {
+    if (audioEngineInst) return Promise.resolve(audioEngineInst);
+    if (typeof window.__moyunRpgAudioFactory === 'function') {
+      audioEngineInst = window.__moyunRpgAudioFactory();
+      return Promise.resolve(audioEngineInst);
+    }
+    if (audioModulePromise) return audioModulePromise;
+    audioModulePromise = new Promise((resolve) => {
+      const existing = document.querySelector('script[data-moyun-rpg-audio="1"]');
+      if (existing && typeof window.__moyunRpgAudioFactory === 'function') {
+        audioEngineInst = window.__moyunRpgAudioFactory();
+        resolve(audioEngineInst);
+        return;
       }
-      if (ac.state === 'suspended') {
-        try { ac.resume(); } catch (_) {}
-      }
-      return ac;
-    }
-
-    function updateMaster() {
-      if (masterGain && ac) {
-        masterGain.gain.setTargetAtTime(muted ? 0 : volume, ac.currentTime, 0.02);
-      }
-    }
-
-    function noiseBuffer(a, dur) {
-      const len = Math.max(1, Math.floor(a.sampleRate * dur));
-      const buf = a.createBuffer(1, len, a.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      return buf;
-    }
-
-    function tone(freq, dur, type = 'square', vol = 0.09, delay = 0, freqEnd = null) {
-      if (muted) return;
-      const a = ensure();
-      if (!a || !masterGain) return;
-      const t0 = a.currentTime + delay;
-      const osc = a.createOscillator();
-      const g = a.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0);
-      if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + dur);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(g);
-      g.connect(masterGain);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.03);
-    }
-
-    function noise(dur, filterFreq, vol = 0.1, delay = 0, q = 1.2) {
-      if (muted) return;
-      const a = ensure();
-      if (!a || !masterGain) return;
-      const t0 = a.currentTime + delay;
-      const src = a.createBufferSource();
-      src.buffer = noiseBuffer(a, dur);
-      const flt = a.createBiquadFilter();
-      flt.type = 'bandpass';
-      flt.frequency.setValueAtTime(filterFreq, t0);
-      flt.Q.setValueAtTime(q, t0);
-      const g = a.createGain();
-      g.gain.setValueAtTime(vol, t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      src.connect(flt);
-      flt.connect(g);
-      g.connect(masterGain);
-      src.start(t0);
-      src.stop(t0 + dur + 0.03);
-    }
-
-    function setBgmCutoff(hz, tau = 0.25) {
-      const a = ensure();
-      if (!a || !ambFilter) return;
-      try {
-        ambFilter.frequency.setTargetAtTime(Math.max(120, Math.min(18000, hz)), a.currentTime, Math.max(0.02, tau));
-      } catch (_) {}
-    }
-
-    function dipBgm(db = -24, durSec = 0.25) {
-      const a = ensure();
-      if (!a || !ambDipGain) return;
-      try {
-        const now = a.currentTime;
-        const lin = Math.max(0.02, Math.pow(10, db / 20));
-        ambDipGain.gain.cancelScheduledValues(now);
-        ambDipGain.gain.setValueAtTime(ambDipGain.gain.value, now);
-        ambDipGain.gain.linearRampToValueAtTime(lin, now + 0.035);
-        ambDipGain.gain.setValueAtTime(lin, now + Math.max(0.05, durSec - 0.03));
-        ambDipGain.gain.linearRampToValueAtTime(1.0, now + durSec + 0.16);
-      } catch (_) {}
-    }
-
-    function releaseAmbient(fadeSec = 0.45) {
-      const oldNodes = ambNodes.slice();
-      const oldGain = ambGain;
-      ambNodes = [];
-      ambGain = null;
-      if (!oldGain && !oldNodes.length) return;
-      if (ac && oldGain && fadeSec > 0.02) {
-        try {
-          oldGain.gain.cancelScheduledValues(ac.currentTime);
-          oldGain.gain.setTargetAtTime(0.0001, ac.currentTime, fadeSec * 0.3);
-        } catch (_) {}
-        const tid = setTimeout(() => {
-          fadeTimers.delete(tid);
-          oldNodes.forEach((n) => { try { n.stop(); n.disconnect(); } catch (_) {} });
-          try { oldGain.disconnect(); } catch (_) {}
-        }, Math.round(fadeSec * 1000 + 120));
-        fadeTimers.add(tid);
-      } else {
-        oldNodes.forEach((n) => { try { n.stop(); n.disconnect(); } catch (_) {} });
-        if (oldGain) { try { oldGain.disconnect(); } catch (_) {} }
-      }
-    }
-
-    function setAmbient(mode, fadeSec = 0.9) {
-      if (ambMode === mode) return;
-      releaseAmbient(Math.min(1.2, fadeSec));
-      ambMode = mode;
-      if (mode === 'off') return;
-      const a = ensure();
-      if (!a || !ambFilter) return;
-      try {
-        if (mode !== 'hush') setBgmCutoff(18000, 0.35);
-        ambGain = a.createGain();
-        ambGain.gain.value = 0.0001;
-        ambGain.connect(ambFilter);
-        const tau = Math.max(0.18, fadeSec * 0.38);
-        if (mode === 'dusk') {
-          const src = a.createBufferSource();
-          src.buffer = noiseBuffer(a, 2.5);
-          src.loop = true;
-          const flt = a.createBiquadFilter();
-          flt.type = 'lowpass';
-          flt.frequency.value = 260;
-          src.connect(flt);
-          flt.connect(ambGain);
-          src.start();
-          ambNodes = [src];
-          ambGain.gain.setTargetAtTime(0.04, a.currentTime, tau);
-        } else if (mode === 'hush') {
-          const osc = a.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.value = 58;
-          osc.connect(ambGain);
-          osc.start();
-          ambNodes = [osc];
-          setBgmCutoff(650, 0.6);
-          ambGain.gain.setTargetAtTime(0.03, a.currentTime, tau);
-        } else if (mode === 'blood') {
-          // Layered Dark Drone: 42Hz + detuned 42.65Hz sawtooth through warm crimson lowpass
-          const osc1 = a.createOscillator();
-          osc1.type = 'sawtooth';
-          osc1.frequency.value = 42;
-          const osc2 = a.createOscillator();
-          osc2.type = 'triangle';
-          osc2.frequency.value = 42.65;
-          const flt = a.createBiquadFilter();
-          flt.type = 'lowpass';
-          flt.frequency.value = 118;
-          osc1.connect(flt);
-          osc2.connect(flt);
-          flt.connect(ambGain);
-          osc1.start();
-          osc2.start();
-          ambNodes = [osc1, osc2];
-          ambGain.gain.setTargetAtTime(0.056, a.currentTime, Math.max(0.55, fadeSec * 0.42));
+      const sc = document.createElement('script');
+      sc.src = AUDIO_URL;
+      sc.async = true;
+      sc.dataset.moyunRpgAudio = '1';
+      sc.onload = () => {
+        if (typeof window.__moyunRpgAudioFactory === 'function') {
+          audioEngineInst = window.__moyunRpgAudioFactory();
         }
-      } catch (_) {}
-    }
+        resolve(audioEngineInst);
+      };
+      sc.onerror = () => resolve(null);
+      document.head.appendChild(sc);
+    });
+    return audioModulePromise;
+  }
 
-    function stopAmbient() {
-      ambMode = 'off';
-      releaseAmbient(0);
+  function ensureAudioInst() {
+    if (!audioEngineInst && typeof window.__moyunRpgAudioFactory === 'function') {
+      audioEngineInst = window.__moyunRpgAudioFactory();
     }
+    return audioEngineInst;
+  }
 
-    let stepAlt = false;
-    return {
-      isMuted: () => muted,
-      getVolume: () => volume,
-      setVolume(v) {
-        volume = Math.max(0, Math.min(1, Number(v) || 0));
-        if (volume > 0 && muted) muted = false;
-        updateMaster();
-      },
-      toggleMute() { muted = !muted; updateMaster(); return muted; },
-      setAmbient,
-      setBgmCutoff,
-      dipBgm,
-      stopAmbient,
-      shutdown() {
-        fadeTimers.forEach((id) => clearTimeout(id));
-        fadeTimers.clear();
-        stopAmbient();
-        if (ac) { try { ac.close(); } catch (_) {} ac = null; masterGain = null; ambFilter = null; ambDipGain = null; }
-      },
-      step() {
-        stepAlt = !stepAlt;
-        noise(0.045, stepAlt ? 340 : 270, 0.046, 0, 2.2);
-        tone(stepAlt ? 92 : 76, 0.04, 'triangle', 0.036);
-      },
-      knock() {
-        for (let i = 0; i < 3; i++) {
-          const d = i * 0.22;
-          tone(148 - i * 9, 0.085, 'triangle', 0.16, d, 68);
-          noise(0.065, 500, 0.1, d, 2.0);
-        }
-      },
-      slam(heavy = false) {
-        const m = heavy ? 1.45 : 1.0;
-        tone(112, 0.34, 'sawtooth', 0.19 * m, 0, 26);
-        tone(56, 0.4, 'triangle', 0.24 * m, 0, 20);
-        noise(0.3, 210, 0.22 * m, 0, 0.8);
-      },
-      stampThud() {
-        tone(145, 0.18, 'triangle', 0.22, 0, 38);
-        tone(72, 0.24, 'sine', 0.24, 0.01, 28);
-        noise(0.09, 1450, 0.16, 0, 1.4);
-      },
-      bloodMoonImpact() {
-        // Sub-bass boom + ancient bronze gong harmonics + crimson wind howl
-        tone(62, 1.75, 'sine', 0.28, 0, 24);
-        tone(104, 1.3, 'sawtooth', 0.14, 0, 36);
-        tone(186, 1.9, 'triangle', 0.11, 0.02, 178);
-        tone(292, 1.65, 'sine', 0.075, 0.03, 282);
-        tone(418, 1.25, 'sine', 0.05, 0.04, 404);
-        noise(1.15, 260, 0.18, 0.05, 0.75);
-        noise(0.85, 680, 0.08, 0.18, 2.2);
-      },
-      lockClick() {
-        noise(0.04, 1900, 0.14, 0, 3.2);
-        tone(720, 0.045, 'square', 0.08, 0, 320);
-        tone(520, 0.05, 'square', 0.07, 0.06, 260);
-      },
-      fridgeOpen() {
-        noise(0.14, 700, 0.09, 0, 1.8);
-        tone(180, 0.12, 'sine', 0.06, 0, 120);
-      },
-      boilBubble() {
-        tone(280 + Math.random() * 190, 0.06, 'sine', 0.045, 0, 480);
-        noise(0.08, 1200, 0.03, 0, 3.0);
-      },
-      kettleDone() {
-        tone(1046, 0.1, 'sine', 0.08, 0);
-        tone(1318, 0.16, 'sine', 0.08, 0.11);
-      },
-      eyeWarn() {
-        tone(820, 0.55, 'sawtooth', 0.11, 0, 1280);
-        tone(410, 0.65, 'triangle', 0.09, 0.05, 620);
-      },
-      shadowBurn() {
-        noise(0.28, 2200, 0.13, 0, 1.4);
-        tone(520, 0.26, 'sawtooth', 0.08, 0, 140);
-      },
-      breath() { noise(0.36, 480, 0.055, 0, 2.2); },
-      curtain() { noise(0.24, 920, 0.09, 0, 1.4); },
-      switchClick() {
-        noise(0.03, 2500, 0.12, 0, 3.0);
-        tone(980, 0.025, 'square', 0.06, 0, 440);
-      },
-      zap() {
-        noise(0.18, 2800, 0.16, 0, 0.7);
-        tone(180, 0.18, 'sawtooth', 0.12, 0, 58);
-      },
-      wechat() {
-        tone(880, 0.08, 'sine', 0.075, 0);
-        tone(1175, 0.12, 'sine', 0.075, 0.09);
-      },
-      tick(urgent = false) {
-        tone(urgent ? 1320 : 880, 0.03, 'square', urgent ? 0.085 : 0.048, 0, urgent ? 940 : 620);
-      },
-      heartbeat() {
-        tone(56, 0.12, 'sine', 0.2, 0, 34);
-        tone(50, 0.15, 'sine', 0.15, 0.17, 28);
-      },
-      pickup() {
-        tone(523, 0.07, 'triangle', 0.08, 0);
-        tone(659, 0.07, 'triangle', 0.08, 0.07);
-        tone(784, 0.13, 'triangle', 0.08, 0.14);
-      },
-      ok() {
-        tone(587, 0.07, 'triangle', 0.08, 0);
-        tone(880, 0.13, 'triangle', 0.08, 0.07);
-      },
-      wrong() {
-        tone(210, 0.14, 'sawtooth', 0.11, 0, 125);
-        tone(140, 0.18, 'sawtooth', 0.11, 0.12, 82);
-      },
-      screech() {
-        tone(720, 0.56, 'sawtooth', 0.19, 0, 130);
-        tone(460, 0.62, 'square', 0.15, 0.04, 62);
-        noise(0.52, 980, 0.21, 0, 0.7);
-      },
-      bloodMoon() {
-        tone(96, 1.35, 'sawtooth', 0.15, 0, 42);
-        tone(54, 1.5, 'sine', 0.22, 0.05, 32);
-        noise(0.75, 220, 0.14, 0.08, 0.8);
-      },
-      dawn() {
-        tone(392, 0.14, 'triangle', 0.08, 0);
-        tone(494, 0.14, 'triangle', 0.08, 0.14);
-        tone(587, 0.16, 'triangle', 0.08, 0.28);
-        tone(784, 0.36, 'triangle', 0.09, 0.44);
-      },
-      phoneOpen() {
-        tone(110, 0.055, 'sine', 0.09, 0, 82);
-        tone(680, 0.05, 'sine', 0.05, 0.04, 960);
-      },
-      paperRustle() {
-        noise(0.18, 1750, 0.085, 0, 1.3);
-        noise(0.12, 2600, 0.05, 0.08, 1.8);
-      },
-      starChime(idx = 1) {
-        const freqs = [587, 740, 880];
-        const f = freqs[Math.max(0, Math.min(2, idx - 1))];
-        tone(f, 0.14, 'triangle', 0.1, 0);
-        tone(f * 1.5, 0.2, 'sine', 0.06, 0.06);
-      },
-      hoverTick() {
-        tone(640, 0.028, 'sine', 0.026, 0, 780);
-      },
-    };
-  })();
+  const Sfx = new Proxy({}, {
+    get(_, prop) {
+      return (...args) => {
+        const eng = ensureAudioInst();
+        if (eng && typeof eng[prop] === 'function') return eng[prop](...args);
+        if (prop === 'isMuted') return false;
+        if (prop === 'getVolume' || prop === 'getSfxVolume') return 0.90;
+        if (prop === 'getBgmVolume') return 0.60;
+        if (prop === 'getStatus') return { ctxState: 'loading', bgmTrack: 'off', episode: 1, muted: false, bgmVol: 0.6, sfxVol: 0.9, activeLoops: 0 };
+        return undefined;
+      };
+    },
+  });
 
   // ============================================================
-  // 2. SAVE / LOAD & PRELOAD WEBP ASSETS
+  // 2. SAVE / LOAD (21-NIGHT SAFE MIGRATION) & PRELOAD ASSETS
   // ============================================================
   function loadProgress() {
     try {
@@ -485,13 +206,18 @@
         if (v >= 1 && v <= 3) starsByNight[k] = Math.round(v);
       });
       const br = (d.brightness === 'bright' || d.brightness === 'brighter') ? d.brightness : 'normal';
+      const legacyVol = typeof d.volume === 'number' ? Math.max(0, Math.min(1, d.volume)) : 0.75;
+      const bgmVolume = typeof d.bgmVolume === 'number' ? Math.max(0, Math.min(1, d.bgmVolume)) : Math.min(1, legacyVol * 0.8);
+      const sfxVolume = typeof d.sfxVolume === 'number' ? Math.max(0, Math.min(1, d.sfxVolume)) : Math.min(1, Math.max(0.15, legacyVol));
       return {
-        maxUnlockedNight: Math.max(0, Math.min(14, Number(d.maxUnlockedNight) || 0)),
-        currentNight: Math.max(0, Math.min(14, Number(d.currentNight) || 0)),
+        maxUnlockedNight: Math.max(0, Math.min(20, Number(d.maxUnlockedNight) || 0)),
+        currentNight: Math.max(0, Math.min(20, Number(d.currentNight) || 0)),
         starsByNight,
-        inventory: Array.isArray(d.inventory) ? d.inventory.slice(0, 10) : ['battery'],
+        inventory: Array.isArray(d.inventory) ? d.inventory.slice(0, 12) : ['battery'],
         missedWords: Array.isArray(d.missedWords) ? d.missedWords : [],
-        volume: typeof d.volume === 'number' ? Math.max(0, Math.min(1, d.volume)) : 0.75,
+        volume: legacyVol,
+        bgmVolume,
+        sfxVolume,
         showPinyin: d.showPinyin !== false,
         showFps: Boolean(d.showFps),
         brightness: br,
@@ -511,12 +237,14 @@
         starsByNight[key] = Math.max(starsByNight[key] || 0, Math.min(3, Math.round(earnedStars)));
       }
       localStorage.setItem(SAVE_KEY, JSON.stringify({
-        maxUnlockedNight: Math.max(0, Math.min(14, nextMax)),
-        currentNight: Math.max(0, Math.min(14, curNightIdx)),
+        maxUnlockedNight: Math.max(0, Math.min(20, nextMax)),
+        currentNight: Math.max(0, Math.min(20, curNightIdx)),
         starsByNight,
-        inventory: state.inventory.slice(0, 10),
+        inventory: state.inventory.slice(0, 12),
         missedWords: Array.from(state.missedWords),
         volume: Sfx.getVolume(),
+        bgmVolume: Sfx.getBgmVolume(),
+        sfxVolume: Sfx.getSfxVolume(),
         showPinyin: state.showPinyin,
         showFps: state.showFps,
         brightness: state.brightness || 'normal',
@@ -866,6 +594,198 @@
   ];
 
   // ============================================================
+  // 4B. ISOLATED EPISODE_CONFIGS[1..5] (5 ROOMS · 21 NIGHTS · ZERO LEAK)
+  // ============================================================
+  const EPISODE_CONFIGS = {
+    1: {
+      id: 1,
+      title: 'Phòng 404',
+      shortName: 'P.404',
+      roomKey: 'room',
+      floorSurface: 'wood',
+      nightIndices: [0, 1, 2, 3, 4],
+      bossNightIdx: 4,
+      ambientPalette: { darkRgb: '48,54,74', bloodRgb: '92,42,46' },
+      episodeHudGauges: [],
+      windowRect: WIN,
+      playerSpawn: { x: 320, y: 266 },
+      useTableDepthPatch: true,
+      colliders: COLLIDERS,
+      interactables: INTERACTABLES,
+    },
+    2: {
+      id: 2,
+      title: 'Trạm Cách Ly 502',
+      shortName: 'Trạm 502',
+      roomKey: 'roomWard502',
+      floorSurface: 'tile',
+      nightIndices: [5, 6, 7, 8],
+      bossNightIdx: 8,
+      ambientPalette: { darkRgb: '40,62,68', bloodRgb: '94,38,44' },
+      episodeHudGauges: ['serum'],
+      windowRect: { x: 252, y: 34, w: 136, h: 64, cx: 320, cy: 66 },
+      playerSpawn: { x: 320, y: 262 },
+      useTableDepthPatch: false,
+      colliders: [
+        { id: 'medBed1', x: 86, y: 128, w: 110, h: 46 },
+        { id: 'medBed2', x: 444, y: 128, w: 110, h: 46 },
+        { id: 'medCabinet', x: 46, y: 176, w: 50, h: 62 },
+        { id: 'fridge', x: 40, y: 242, w: 42, h: 52 },
+        { id: 'serumTable', x: 256, y: 178, w: 128, h: 52 },
+        { id: 'supplyBox', x: 548, y: 222, w: 42, h: 40 },
+      ],
+      interactables: [
+        { id: 'window', x: 242, y: 28, w: 156, h: 84, anchorX: 320, anchorY: 112, minNight: 6, standPoint: { x: 320, y: 148 }, hoverPoly: [[242, 28], [398, 28], [398, 112], [242, 112]] },
+        { id: 'serumBench', x: 264, y: 162, w: 112, h: 62, anchorX: 320, anchorY: 160, minNight: 6, standPoint: { x: 320, y: 242 }, hoverPoly: [[262, 168], [378, 168], [378, 224], [262, 224]] },
+        { id: 'fridge', x: 40, y: 236, w: 46, h: 62, anchorX: 64, anchorY: 236, minNight: 6, standPoint: { x: 98, y: 268 }, hoverPoly: [[40, 236], [84, 236], [84, 298], [40, 298]] },
+        { id: 'locker', x: 48, y: 168, w: 50, h: 66, anchorX: 74, anchorY: 168, minNight: 6, standPoint: { x: 110, y: 204 }, hoverPoly: [[48, 168], [98, 168], [98, 234], [48, 234]] },
+        { id: 'sprayBottle', x: 356, y: 282, w: 30, h: 42, anchorX: 372, anchorY: 280, minNight: 7, standPoint: { x: 374, y: 312 }, hoverPoly: [[356, 282], [386, 282], [386, 324], [356, 324]] },
+        { id: 'inkstone', x: 296, y: 174, w: 48, h: 32, anchorX: 320, anchorY: 172, minNight: 9, bossOnly: true, standPoint: { x: 320, y: 244 }, hoverPoly: [[296, 174], [344, 174], [344, 206], [296, 206]] },
+        { id: 'phone', x: 354, y: 186, w: 26, h: 22, anchorX: 366, anchorY: 186, minNight: 6, standPoint: { x: 372, y: 244 }, hoverPoly: [[354, 186], [380, 186], [380, 208], [354, 208]] },
+        { id: 'switch', x: 568, y: 176, w: 18, h: 24, anchorX: 578, anchorY: 176, minNight: 6, standPoint: { x: 540, y: 196 }, hoverPoly: [[568, 176], [586, 176], [586, 200], [568, 200]] },
+        { id: 'rules', x: 586, y: 170, w: 22, h: 40, anchorX: 596, anchorY: 170, minNight: 6, standPoint: { x: 548, y: 208 }, hoverPoly: [[586, 170], [608, 170], [608, 210], [586, 210]] },
+        { id: 'supplyBox', x: 546, y: 214, w: 46, h: 52, anchorX: 568, anchorY: 214, minNight: 6, standPoint: { x: 526, y: 246 }, hoverPoly: [[546, 214], [592, 214], [592, 266], [546, 266]] },
+        { id: 'breaker', x: 590, y: 218, w: 28, h: 54, anchorX: 604, anchorY: 218, minNight: 6, standPoint: { x: 568, y: 274 }, hoverPoly: [[590, 218], [618, 218], [618, 272], [590, 272]] },
+        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 6, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+      ],
+    },
+    3: {
+      id: 3,
+      title: 'Căn-tin Đêm 108',
+      shortName: 'Căn-tin 108',
+      roomKey: 'roomCanteen108',
+      floorSurface: 'tile',
+      nightIndices: [9, 10, 11, 12],
+      bossNightIdx: 12,
+      ambientPalette: { darkRgb: '52,48,44', bloodRgb: '98,40,36' },
+      episodeHudGauges: ['calendar'],
+      windowRect: { x: 244, y: 34, w: 152, h: 64, cx: 320, cy: 66 },
+      playerSpawn: { x: 320, y: 266 },
+      useTableDepthPatch: false,
+      colliders: [
+        { id: 'coldFridge', x: 44, y: 164, w: 54, h: 68 },
+        { id: 'stove', x: 36, y: 242, w: 52, h: 54 },
+        { id: 'steelTable1', x: 170, y: 184, w: 72, h: 42 },
+        { id: 'steelTable2', x: 284, y: 184, w: 72, h: 42 },
+        { id: 'steelTable3', x: 398, y: 184, w: 72, h: 42 },
+        { id: 'supplyBox', x: 546, y: 224, w: 42, h: 38 },
+      ],
+      interactables: [
+        { id: 'window', x: 240, y: 28, w: 160, h: 84, anchorX: 320, anchorY: 112, minNight: 10, standPoint: { x: 320, y: 148 }, hoverPoly: [[240, 28], [400, 28], [400, 112], [240, 112]] },
+        { id: 'wallCalendar', x: 432, y: 68, w: 42, h: 52, anchorX: 452, anchorY: 72, minNight: 10, standPoint: { x: 448, y: 148 }, hoverPoly: [[432, 68], [474, 68], [474, 120], [432, 120]] },
+        { id: 'ghostCounter', x: 132, y: 82, w: 94, h: 56, anchorX: 178, anchorY: 84, minNight: 11, standPoint: { x: 178, y: 152 }, hoverPoly: [[132, 82], [226, 82], [226, 138], [132, 138]] },
+        { id: 'fridge', x: 44, y: 162, w: 54, h: 72, anchorX: 70, anchorY: 164, minNight: 10, standPoint: { x: 110, y: 204 }, hoverPoly: [[44, 162], [98, 162], [98, 234], [44, 234]] },
+        { id: 'gasStove', x: 36, y: 240, w: 54, h: 58, anchorX: 64, anchorY: 240, minNight: 10, standPoint: { x: 104, y: 274 }, hoverPoly: [[36, 240], [90, 240], [90, 298], [36, 298]] },
+        { id: 'inkstone', x: 298, y: 184, w: 44, h: 36, anchorX: 320, anchorY: 182, minNight: 13, bossOnly: true, standPoint: { x: 320, y: 244 }, hoverPoly: [[298, 184], [342, 184], [342, 220], [298, 220]] },
+        { id: 'phone', x: 420, y: 192, w: 26, h: 22, anchorX: 432, anchorY: 192, minNight: 10, standPoint: { x: 432, y: 244 }, hoverPoly: [[420, 192], [446, 192], [446, 214], [420, 214]] },
+        { id: 'switch', x: 568, y: 176, w: 18, h: 24, anchorX: 578, anchorY: 176, minNight: 10, standPoint: { x: 540, y: 196 }, hoverPoly: [[568, 176], [586, 176], [586, 200], [568, 200]] },
+        { id: 'rules', x: 586, y: 170, w: 22, h: 40, anchorX: 596, anchorY: 170, minNight: 10, standPoint: { x: 548, y: 208 }, hoverPoly: [[586, 170], [608, 170], [608, 210], [586, 210]] },
+        { id: 'supplyBox', x: 546, y: 214, w: 46, h: 52, anchorX: 568, anchorY: 214, minNight: 10, standPoint: { x: 526, y: 246 }, hoverPoly: [[546, 214], [592, 214], [592, 266], [546, 266]] },
+        { id: 'breaker', x: 590, y: 218, w: 28, h: 54, anchorX: 604, anchorY: 218, minNight: 10, standPoint: { x: 568, y: 274 }, hoverPoly: [[590, 218], [618, 218], [618, 272], [590, 272]] },
+        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 10, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+      ],
+    },
+    4: {
+      id: 4,
+      title: 'Phòng Máy Chủ 307',
+      shortName: 'Máy Chủ 307',
+      roomKey: 'roomServer307',
+      floorSurface: 'metal',
+      nightIndices: [13, 14, 15, 16],
+      bossNightIdx: 16,
+      ambientPalette: { darkRgb: '34,48,70', bloodRgb: '86,36,56' },
+      episodeHudGauges: ['temp'],
+      windowRect: { x: 254, y: 34, w: 132, h: 62, cx: 320, cy: 65 },
+      playerSpawn: { x: 320, y: 256 },
+      useTableDepthPatch: false,
+      colliders: [
+        { id: 'serverRackL', x: 88, y: 126, w: 104, h: 46 },
+        { id: 'serverRackR', x: 448, y: 126, w: 104, h: 46 },
+        { id: 'consoleDesk', x: 252, y: 174, w: 136, h: 54 },
+        { id: 'batteryRack', x: 542, y: 222, w: 46, h: 44 },
+      ],
+      interactables: [
+        { id: 'window', x: 244, y: 28, w: 152, h: 84, anchorX: 320, anchorY: 112, minNight: 14, standPoint: { x: 320, y: 148 }, hoverPoly: [[244, 28], [396, 28], [396, 112], [244, 112]] },
+        { id: 'cctvDesk', x: 254, y: 164, w: 80, h: 60, anchorX: 292, anchorY: 164, minNight: 14, standPoint: { x: 292, y: 244 }, hoverPoly: [[254, 164], [334, 164], [334, 224], [254, 224]] },
+        { id: 'serverPc', x: 336, y: 168, w: 50, h: 52, anchorX: 360, anchorY: 168, minNight: 14, standPoint: { x: 360, y: 244 }, hoverPoly: [[336, 168], [386, 168], [386, 220], [336, 220]] },
+        { id: 'emDoorLeftBtn', x: 40, y: 212, w: 44, h: 74, anchorX: 62, anchorY: 212, minNight: 14, standPoint: { x: 100, y: 252 }, hoverPoly: [[40, 212], [84, 212], [84, 286], [40, 286]] },
+        { id: 'emDoorRightBtn', x: 558, y: 212, w: 46, h: 74, anchorX: 580, anchorY: 212, minNight: 14, standPoint: { x: 536, y: 252 }, hoverPoly: [[558, 212], [604, 212], [604, 286], [558, 286]] },
+        { id: 'heater', x: 112, y: 282, w: 48, h: 48, anchorX: 136, anchorY: 280, minNight: 16, standPoint: { x: 168, y: 306 }, hoverPoly: [[112, 282], [160, 282], [160, 330], [112, 330]] },
+        { id: 'batteryRack', x: 472, y: 274, w: 56, h: 54, anchorX: 500, anchorY: 272, minNight: 14, standPoint: { x: 454, y: 302 }, hoverPoly: [[472, 274], [528, 274], [528, 328], [472, 328]] },
+        { id: 'fridge', x: 52, y: 152, w: 44, h: 52, anchorX: 74, anchorY: 152, minNight: 14, standPoint: { x: 112, y: 186 }, hoverPoly: [[52, 152], [96, 152], [96, 204], [52, 204]] },
+        { id: 'inkstone', x: 298, y: 176, w: 44, h: 34, anchorX: 320, anchorY: 174, minNight: 17, bossOnly: true, standPoint: { x: 320, y: 244 }, hoverPoly: [[298, 176], [342, 176], [342, 210], [298, 210]] },
+        { id: 'switch', x: 568, y: 168, w: 18, h: 24, anchorX: 578, anchorY: 168, minNight: 14, standPoint: { x: 540, y: 188 }, hoverPoly: [[568, 168], [586, 168], [586, 192], [568, 192]] },
+        { id: 'rules', x: 588, y: 164, w: 22, h: 40, anchorX: 598, anchorY: 164, minNight: 14, standPoint: { x: 548, y: 200 }, hoverPoly: [[588, 164], [610, 164], [610, 204], [588, 204]] },
+        { id: 'breaker', x: 594, y: 224, w: 26, h: 52, anchorX: 606, anchorY: 224, minNight: 14, standPoint: { x: 564, y: 274 }, hoverPoly: [[594, 224], [620, 224], [620, 276], [594, 276]] },
+        { id: 'door', x: 286, y: 274, w: 68, h: 86, anchorX: 320, anchorY: 274, minNight: 14, standPoint: { x: 320, y: 316 }, hoverPoly: [[286, 274], [354, 274], [354, 360], [286, 360]] },
+      ],
+    },
+    5: {
+      id: 5,
+      title: 'Cổng Sau & Bến Xe Đêm',
+      shortName: 'Bến Xe Đêm',
+      roomKey: 'roomGateBus',
+      floorSurface: 'concrete',
+      nightIndices: [17, 18, 19, 20],
+      bossNightIdx: 20,
+      ambientPalette: { darkRgb: '42,46,60', bloodRgb: '104,34,38' },
+      episodeHudGauges: ['fuel'],
+      windowRect: { x: 236, y: 28, w: 168, h: 68, cx: 320, cy: 62 },
+      playerSpawn: { x: 320, y: 256 },
+      useTableDepthPatch: false,
+      colliders: [
+        { id: 'guardBooth', x: 76, y: 132, w: 112, h: 58 },
+        { id: 'busBody', x: 432, y: 136, w: 148, h: 74 },
+        { id: 'fuelDrum', x: 46, y: 238, w: 46, h: 48 },
+        { id: 'centerBarrier', x: 274, y: 184, w: 92, h: 36 },
+      ],
+      interactables: [
+        { id: 'window', x: 234, y: 24, w: 172, h: 80, anchorX: 320, anchorY: 106, minNight: 18, standPoint: { x: 320, y: 148 }, hoverPoly: [[234, 24], [406, 24], [406, 104], [234, 104]] },
+        { id: 'redPhone', x: 96, y: 146, w: 42, h: 42, anchorX: 118, anchorY: 146, minNight: 18, standPoint: { x: 130, y: 206 }, hoverPoly: [[96, 146], [138, 146], [138, 188], [96, 188]] },
+        { id: 'guardBoard', x: 144, y: 146, w: 44, h: 44, anchorX: 166, anchorY: 146, minNight: 18, standPoint: { x: 174, y: 206 }, hoverPoly: [[144, 146], [188, 146], [188, 190], [144, 190]] },
+        { id: 'fuelCan', x: 44, y: 232, w: 54, h: 58, anchorX: 70, anchorY: 232, minNight: 19, standPoint: { x: 108, y: 266 }, hoverPoly: [[44, 232], [98, 232], [98, 290], [44, 290]] },
+        { id: 'busFront', x: 424, y: 146, w: 146, h: 76, anchorX: 492, anchorY: 152, minNight: 18, standPoint: { x: 448, y: 236 }, hoverPoly: [[424, 146], [570, 146], [570, 222], [424, 222]] },
+        { id: 'fridge', x: 46, y: 164, w: 34, h: 56, anchorX: 64, anchorY: 164, minNight: 18, standPoint: { x: 98, y: 206 }, hoverPoly: [[46, 164], [80, 164], [80, 220], [46, 220]] },
+        { id: 'inkstone', x: 296, y: 178, w: 48, h: 40, anchorX: 320, anchorY: 176, minNight: 21, bossOnly: true, standPoint: { x: 320, y: 242 }, hoverPoly: [[296, 178], [344, 178], [344, 218], [296, 218]] },
+        { id: 'switch', x: 570, y: 182, w: 18, h: 24, anchorX: 578, anchorY: 182, minNight: 18, standPoint: { x: 540, y: 222 }, hoverPoly: [[570, 182], [588, 182], [588, 206], [570, 206]] },
+        { id: 'rules', x: 588, y: 174, w: 22, h: 40, anchorX: 598, anchorY: 174, minNight: 18, standPoint: { x: 548, y: 228 }, hoverPoly: [[588, 174], [610, 174], [610, 214], [588, 214]] },
+        { id: 'breaker', x: 590, y: 224, w: 28, h: 52, anchorX: 604, anchorY: 224, minNight: 18, standPoint: { x: 562, y: 274 }, hoverPoly: [[590, 224], [618, 224], [618, 276], [590, 276]] },
+        { id: 'door', x: 282, y: 274, w: 76, h: 86, anchorX: 320, anchorY: 274, minNight: 18, standPoint: { x: 320, y: 316 }, hoverPoly: [[282, 274], [358, 274], [358, 360], [282, 360]] },
+      ],
+    },
+  };
+
+  function getEpisodeIdForNightIdx(idx) {
+    if (idx <= 4) return 1;
+    if (idx <= 8) return 2;
+    if (idx <= 12) return 3;
+    if (idx <= 16) return 4;
+    return 5;
+  }
+  function curEpisodeId() {
+    const n = curNight();
+    return (n && n.episode) ? n.episode : getEpisodeIdForNightIdx(state.nightIdx);
+  }
+  function curEpisodeConfig() {
+    return EPISODE_CONFIGS[curEpisodeId()] || EPISODE_CONFIGS[1];
+  }
+  function curColliders() {
+    return curEpisodeConfig().colliders || COLLIDERS;
+  }
+  function curInteractables() {
+    return curEpisodeConfig().interactables || INTERACTABLES;
+  }
+  function curWindowRect() {
+    return curEpisodeConfig().windowRect || WIN;
+  }
+  function curRoomImg() {
+    const key = curEpisodeConfig().roomKey || 'room';
+    const img = assets[key];
+    if (img && img.complete && img.naturalWidth > 0) return img;
+    return assets.room;
+  }
+
+  // ============================================================
   // 5. MOTION ENGINE, CAMERA RIG, PARTICLE POOL & GAME STATE
   // ============================================================
   const keys = { w: false, a: false, s: false, d: false };
@@ -1116,7 +1036,95 @@
     toast: null,
     rewardClaimed: false,
     gameOverReason: '',
+    // Episode 2: Ward 502 (Crawler, Blood Rain / Zombie Rush, Bitten NPC & Serum)
+    crawler: null,
+    crawlerNextIn: 48,
+    sprayCd: 0,
+    bloodRainActive: false,
+    zombieRush: null, // { phase: 'warn'|'rush', timer, nextIn }
+    infectedNpcId: null,
+    biteCountdown: 0,
+    serumCount: 0,
+    serumCtx: null,
+    // Episode 3: Canteen 108 (Calendar Anomaly, Ghost Counter, Under-Table Lurker & Black Cat)
+    calendarAnomaly: null, // { timer, fakeText, realText }
+    calendarNextIn: 42,
+    ghostOrder: null, // { timer, order }
+    ghostOrderNextIn: 52,
+    underTableLurker: null, // { tableIdx, x, y, timer, burn }
+    lurkerTableNextIn: 56,
+    blackCat: { x: 256, y: 248, targetX: 256, targetY: 248, dir: 'right', hissing: false, tableIdx: -1, walkFrame: 0, wanderTimer: 3 },
+    stoveCooldown: 0,
+    // Episode 4: Server 307 (3-Cam CCTV, Left/Right EM Doors, Clock Sync, Cold Rain & Heater)
+    cctvCam: 0,
+    corridorThreat: null, // { side: 'left'|'right', dist: 0..1, speed, repelSec }
+    corridorThreatNextIn: 46,
+    emDoorLeft: false,
+    emDoorRight: false,
+    clockSyncPending: null, // { timer, task }
+    clockSyncNextIn: 54,
+    coldRainActive: false,
+    bodyTemp: 100,
+    heaterOn: false,
+    batteryRackCd: 0,
+    // Episode 5: Gate & Night Bus (Red Phone, Bus Refueling, Headlights & Horn)
+    phoneCallActive: false,
+    phoneCallTimer: 0,
+    phoneCallData: null,
+    phoneCallNextIn: 42,
+    busFuel: 0,
+    carryingFuel: false,
+    fuelQuizCtx: null,
+    headlightsTimer: 0,
+    headlightsCd: 0,
+    hornCd: 0,
   };
+
+  function resetEpisodeRuntimeState() {
+    Sfx.stopAllLoops();
+    // Ep 2
+    state.crawler = null;
+    state.crawlerNextIn = 46 + Math.random() * 14;
+    state.sprayCd = 0;
+    state.bloodRainActive = false;
+    state.zombieRush = null;
+    state.infectedNpcId = null;
+    state.biteCountdown = 0;
+    state.serumCount = 0;
+    state.serumCtx = null;
+    // Ep 3
+    state.calendarAnomaly = null;
+    state.calendarNextIn = 38 + Math.random() * 14;
+    state.ghostOrder = null;
+    state.ghostOrderNextIn = 48 + Math.random() * 16;
+    state.underTableLurker = null;
+    state.lurkerTableNextIn = 52 + Math.random() * 16;
+    state.blackCat = { x: 256, y: 248, targetX: 256, targetY: 248, dir: 'right', hissing: false, tableIdx: -1, walkFrame: 0, wanderTimer: 3 };
+    state.stoveCooldown = 0;
+    // Ep 4
+    state.cctvCam = 0;
+    state.corridorThreat = null;
+    state.corridorThreatNextIn = 44 + Math.random() * 14;
+    state.emDoorLeft = false;
+    state.emDoorRight = false;
+    state.clockSyncPending = null;
+    state.clockSyncNextIn = 50 + Math.random() * 14;
+    state.coldRainActive = false;
+    state.bodyTemp = 100;
+    state.heaterOn = false;
+    state.batteryRackCd = 0;
+    // Ep 5
+    state.phoneCallActive = false;
+    state.phoneCallTimer = 0;
+    state.phoneCallData = null;
+    state.phoneCallNextIn = 40 + Math.random() * 14;
+    state.busFuel = 0;
+    state.carryingFuel = false;
+    state.fuelQuizCtx = null;
+    state.headlightsTimer = 0;
+    state.headlightsCd = 0;
+    state.hornCd = 0;
+  }
 
   // ============================================================
   // 6. HELPERS, MUTEX, BLOOD MOON SEQUENCE & OBJECTIVE HINT
@@ -1238,7 +1246,15 @@
       state.eyeSweep.phase !== 'idle' ||
       state.blackoutActive ||
       state.windowShadow.active ||
-      state.tranceEvent
+      state.tranceEvent ||
+      state.crawler ||
+      state.zombieRush ||
+      state.calendarAnomaly ||
+      state.ghostOrder ||
+      state.underTableLurker ||
+      state.corridorThreat ||
+      state.clockSyncPending ||
+      state.phoneCallActive
     );
   }
 
@@ -1520,6 +1536,7 @@
     };
     return {
       id: 'linhao', name: lhDef.name, zhName: lhDef.zhName || '林浩', def: lhDef, spriteKey: 'linhao',
+      voiceProfile: 'hao',
       portraitUrl: ASSET_URLS.portraitHao,
       x: startAtDoor ? 320 : 210, y: startAtDoor ? 316 : 162,
       homeX: 210, homeY: 162, patrolX: 468, patrolY: 256,
@@ -1535,13 +1552,112 @@
     npcSay('linhao', '谢谢你们开门！我叫林浩，403室撑不住了！(Cảm ơn đã cho vào!)', 5200);
   }
 
+  function makeEpisodeNpc(opts) {
+    return {
+      id: opts.id,
+      name: opts.name,
+      zhName: opts.zhName,
+      def: { id: opts.id, name: opts.name, zhName: opts.zhName, zh: opts.zh || '你好！', py: opts.py || 'Nǐ hǎo!', vi: opts.vi || 'Chào cậu!', hint: opts.hint || '', orderLabel: opts.orderLabel || '🛡 Hỗ trợ phòng thủ' },
+      spriteKey: opts.spriteKey || 'xiaoming',
+      voiceProfile: opts.voiceProfile || 'minh',
+      portraitUrl: opts.portraitUrl || ASSET_URLS.portraitMinh,
+      x: opts.x, y: opts.y,
+      homeX: opts.x, homeY: opts.y,
+      patrolX: opts.patrolX || opts.x, patrolY: opts.patrolY || opts.y,
+      targetX: opts.x, targetY: opts.y,
+      breathPhase: opts.breathPhase || 0.7, scaleX: 1, scaleY: 1, startleTimer: 0, exclTimer: 0,
+      wanderTimer: 4.5, dir: opts.dir || 'down', walkFrame: 0, hunger: 100, exhausted: false, order: 'none', helpCd: 0, comfortCd: 0, bubble: '', bubbleUntil: 0,
+    };
+  }
+
   function createBuiltInRoommates(nightIdx = 0) {
+    const ep = getEpisodeIdForNightIdx(nightIdx);
+    const nightNum = nightIdx + 1;
+    if (ep === 2) {
+      const list = [
+        makeEpisodeNpc({
+          id: 'tinh', name: 'Trần Tĩnh', zhName: '陈静', spriteKey: 'tinh', voiceProfile: 'tinh',
+          portraitUrl: ASSET_URLS.portraitTinh, x: 422, y: 162, patrolX: 392, patrolY: 166, dir: 'left', breathPhase: 0.4,
+          hint: 'Có thể pha dự trữ tối đa 1 ống Huyết Thanh tại bàn giữa để cứu đồng đội bị cắn!',
+          orderLabel: '🧪 Canh bàn pha Huyết Thanh & giữ tỉnh táo',
+        }),
+      ];
+      if (nightNum >= 7) {
+        list.push(makeEpisodeNpc({
+          id: 'nhien', name: 'Tô Nhiên', zhName: '苏然', spriteKey: 'nhien', voiceProfile: 'nhien',
+          portraitUrl: ASSET_URLS.portraitNhien, x: 164, y: 248, patrolX: 224, patrolY: 274, dir: 'right', breathPhase: 1.4,
+          hint: 'Khi Crawler bò qua khe sát sàn, rọi Đèn pin [F] 2.2s hoặc bấm Bình Xịt Cồn sát cửa!',
+          orderLabel: '🛡 Gác cửa 502 (-35% sát thương Rush)',
+        }));
+      }
+      return list;
+    }
+    if (ep === 3) {
+      const list = [
+        makeEpisodeNpc({
+          id: 'vuong', name: 'Lão Vương', zhName: '老王', spriteKey: 'vuong', voiceProfile: 'vuong',
+          portraitUrl: ASSET_URLS.portraitVuong, x: 146, y: 246, patrolX: 214, patrolY: 256, dir: 'right', breathPhase: 0.6,
+          hint: 'Nhớ ngày thật trong Quy Tắc [R] — khi Lịch Tường nhảy sai lập tức chạy lại xé!',
+          orderLabel: '🍳 Canh bếp & giữ cửa cuốn (-35% sát thương)',
+        }),
+      ];
+      if (nightNum >= 11) {
+        list.push(makeEpisodeNpc({
+          id: 'dao', name: 'Lục Dao', zhName: '陆瑶', spriteKey: 'dao', voiceProfile: 'dao',
+          portraitUrl: ASSET_URLS.portraitDao, x: 468, y: 168, patrolX: 432, patrolY: 238, dir: 'left', breathPhase: 1.8,
+          hint: 'Mèo Đen chạy tới gầm bàn inox nào xù lông rít thì lập tức rọi Đèn pin [F] xuống đó 2 giây!',
+          orderLabel: '🐱 Quan sát Mèo Đen & cảnh báo gầm bàn',
+        }));
+      }
+      return list;
+    }
+    if (ep === 4) {
+      return [
+        makeEpisodeNpc({
+          id: 'chuminh', name: 'Chu Minh', zhName: '周明', spriteKey: 'chuminh', voiceProfile: 'chuminh',
+          portraitUrl: ASSET_URLS.portraitChuMinh, x: 218, y: 164, patrolX: 246, patrolY: 234, dir: 'down', breathPhase: 0.5,
+          hint: 'Mở CCTV kiểm tra quái hành lang Trái/Phải rồi khóa đúng Cửa Điện Từ 5 giây!',
+          orderLabel: '💻 Hỗ trợ máy chủ & tiết kiệm pin CCTV',
+        }),
+        makeEpisodeNpc({
+          id: 'covuong', name: 'Cô Vương', zhName: '王老师', spriteKey: 'covuong', voiceProfile: 'covuong',
+          portraitUrl: ASSET_URLS.portraitCoVuong, x: 436, y: 166, patrolX: 416, patrolY: 244, dir: 'left', breathPhase: 1.9,
+          hint: 'Khi Mưa Lạnh ập xuống, bật Máy Sưởi giữ Thân Nhiệt > 35% và nhớ tắt để tiết kiệm Pin!',
+          orderLabel: '🔥 Canh Máy Sưởi & giữ vững tinh thần',
+        }),
+      ];
+    }
+    if (ep === 5) {
+      return [
+        makeEpisodeNpc({
+          id: 'trieu', name: 'Lão Triệu', zhName: '老赵', spriteKey: 'trieu', voiceProfile: 'trieu',
+          portraitUrl: ASSET_URLS.portraitTrieu, x: 408, y: 236, patrolX: 440, patrolY: 252, dir: 'left', breathPhase: 0.3,
+          hint: 'Xách Can Xăng bên trái chạy sang Đầu Xe Buýt trả lời 1 câu để nạp +25% Nhiên Liệu!',
+          orderLabel: '🚌 Kiểm tra động cơ & hộ tống nạp xăng',
+        }),
+        makeEpisodeNpc({
+          id: 'ajie', name: 'A Kiệt', zhName: '阿杰', spriteKey: 'ajie', voiceProfile: 'kiet',
+          portraitUrl: ASSET_URLS.portraitKiet, x: 216, y: 274, patrolX: 256, patrolY: 288, dir: 'right', breathPhase: 1.3,
+          hint: 'Bấm Bảng Công Tắc trong bốt để bật Đèn Pha quét sạch Bóng Đen hoặc bấm Còi Hú giảm áp lực cổng!',
+          orderLabel: '🛡 Gác Cổng Sắt (-35% sát thương)',
+        }),
+        makeEpisodeNpc({
+          id: 'nhien', name: 'Tô Nhiên', zhName: '苏然', spriteKey: 'nhien', voiceProfile: 'nhien',
+          portraitUrl: ASSET_URLS.portraitNhien, x: 164, y: 216, patrolX: 204, patrolY: 222, dir: 'right', breathPhase: 2.1,
+          hint: 'Nghe kỹ Điện Thoại Đỏ: đúng đồng đội thì Xác nhận (+15% Tỉnh táo), giọng giả lập tức Dập máy!',
+          orderLabel: '☎ Canh Điện Thoại Đỏ & cảnh báo sương mù',
+        }),
+      ];
+    }
+
+    // Episode 1 (Dorm 404 — preserved 100%)
     const defs = (state.story && state.story.roommates) || [];
     const xmDef = defs[0] || { id: 'xiaoming', name: 'Tiểu Minh', zhName: '小明', zh: '你好！', py: 'Nǐ hǎo!', vi: 'Chào bạn!', hint: 'Tắt đèn khi Con Mắt quét!', orderLabel: '🪟 Canh & kéo rèm cửa sổ' };
     const ajDef = defs[1] || { id: 'ajie', name: 'A Kiệt', zhName: '阿杰', zh: '没关系！', py: 'Méi guānxi!', vi: 'Không sao đâu!', hint: 'Nhớ ăn đồ trong tủ lạnh!', orderLabel: '🛡 Ra giữ cửa (-35% sát thương)' };
     const list = [
       {
         id: 'xiaoming', name: xmDef.name, zhName: xmDef.zhName || '小明', def: xmDef, spriteKey: 'xiaoming',
+        voiceProfile: 'minh',
         portraitUrl: ASSET_URLS.portraitMinh,
         x: 426, y: 158, homeX: 426, homeY: 158, patrolX: 396, patrolY: 148, targetX: 426, targetY: 158,
         breathPhase: 0.4, scaleX: 1, scaleY: 1, startleTimer: 0, exclTimer: 0,
@@ -1549,6 +1665,7 @@
       },
       {
         id: 'ajie', name: ajDef.name, zhName: ajDef.zhName || '阿杰', def: ajDef, spriteKey: 'ajie',
+        voiceProfile: 'kiet',
         portraitUrl: ASSET_URLS.portraitKiet,
         x: 142, y: 244, homeX: 142, homeY: 244, patrolX: 212, patrolY: 256, targetX: 142, targetY: 244,
         breathPhase: 1.5, scaleX: 1, scaleY: 1, startleTimer: 0, exclTimer: 0,
@@ -1652,6 +1769,7 @@
     clearDawnTimers();
     clearModalTimers();
     hideBloodMoonBanner();
+    resetEpisodeRuntimeState();
     resetCam();
     clearParticles();
     seedAmbientDust();
@@ -1679,7 +1797,8 @@
     const saved = loadProgress();
     const previewIdx = saved ? saved.maxUnlockedNight : 0;
     state.npcs = createBuiltInRoommates(previewIdx);
-    Sfx.setAmbient('blood', 1.0);
+    Sfx.setEpisode(1);
+    Sfx.playBgm('title', 1.4);
     renderShell();
     renderOverlayDom();
     requestAnimationFrame(() => {
@@ -1861,8 +1980,11 @@
     state.gameOverReason = '';
     state.autoWalk = null;
     state.hoverTarget = null;
+    resetEpisodeRuntimeState();
+    const epCfg = curEpisodeConfig();
+    const sp = epCfg.playerSpawn || { x: 320, y: 266 };
     state.player = {
-      x: 320, y: 266, vx: 0, vy: 0,
+      x: sp.x, y: sp.y, vx: 0, vy: 0,
       scaleX: 1, scaleY: 1,
       dir: 'up', walkFrame: 0, moving: false,
       beamAngle: -Math.PI / 2,
@@ -1875,7 +1997,8 @@
     state.tonightWords = [...missed, ...rest];
     state.eventQueue = buildNightEvents(night);
 
-    Sfx.setAmbient('dusk', 0.8);
+    Sfx.setEpisode(curEpisodeId());
+    Sfx.playBgm('calm', 1.2);
     saveProgress(state.nightIdx, state.nightIdx);
     renderShell();
     if (skipCurtain) {
@@ -1966,7 +2089,8 @@
     state.lastNightStars = stars;
     state.lastNightAcc = Math.round(acc * 100);
 
-    Sfx.setAmbient('off', 0.9);
+    Sfx.stopAllLoops();
+    Sfx.playBgm('dawn', 1.4);
     Sfx.dawn();
     state.dawnActive = true;
     state.dawnBlend = 0;
@@ -3042,7 +3166,9 @@
     const minX = leftWallX(y) + hw + 2;
     const maxX = rightWallX(y) - hw - 2;
     if (x < minX || x > maxX) return false;
-    for (const c of COLLIDERS) {
+    const cols = curColliders();
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i];
       if (rectOverlap(x - hw, y - hh, hw * 2, hh * 2, c.x, c.y, c.w, c.h)) return false;
     }
     return true;
@@ -3170,10 +3296,13 @@
     let minX = leftWallX(ny) + hw + 2;
     let maxX = rightWallX(ny) - hw - 2;
     let nx = Math.max(minX, Math.min(maxX, p.x + dx));
-    for (const c of COLLIDERS) {
+    const cols = curColliders();
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i];
       if (rectOverlap(nx - hw, p.y - hh, hw * 2, hh * 2, c.x, c.y, c.w, c.h)) nx = p.x;
     }
-    for (const c of COLLIDERS) {
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i];
       if (rectOverlap(nx - hw, ny - hh, hw * 2, hh * 2, c.x, c.y, c.w, c.h)) ny = p.y;
     }
     minX = leftWallX(ny) + hw + 2;
@@ -3184,8 +3313,9 @@
 
   function getInteractableLabel(obj) {
     const nightNum = state.nightIdx + 1;
+    const ep = curEpisodeId();
     if (obj.id === 'window') return state.curtainClosed ? 'Mở rèm cửa sổ' : (state.windowShadow.active || state.eyeSweep.phase !== 'idle' ? '⚠ KÉO RÈM NGAY!' : 'Kéo rèm cửa sổ');
-    if (obj.id === 'fridge') return 'Mở Tủ lạnh mini';
+    if (obj.id === 'fridge') return ep === 3 ? '🧊 Kho Lạnh thực phẩm' : 'Mở Tủ lạnh mini';
     if (obj.id === 'dispenser') return state.dispenserCooldown > 0 ? `💧 Bình lọc nước (chờ ${Math.ceil(state.dispenserCooldown)}s)` : '💧 Uống nước lọc (+10% Không khí)';
     if (obj.id === 'bins') return state.spotsDone.has('bins') ? 'Hộp đồ góc trái (Đã lục)' : 'Lục Hộp đồ góc trái';
     if (obj.id === 'kettle') return state.kettle.ready ? '🍜 Ăn Mì ly nóng (+38% Đói · +15% Tỉnh!)' : (state.kettle.active ? `🫖 Đang nấu mì (${Math.ceil(state.kettle.timeLeft)}s)` : '🫖 Ấm siêu tốc (Nấu 方便面)');
@@ -3196,20 +3326,42 @@
       const fc = (curNight() && curNight().bossSeal && curNight().bossSeal.finalChar) || '门';
       return state.talismanCount >= 3 ? `🖋 KÍCH HOẠT ĐẠI TRẬN PHONG ẤN ${fc}!` : `🖋 Nghiên Mực Chu Sa (${state.talismanCount}/3 bùa)`;
     }
+    // Episode 2 interactables
+    if (obj.id === 'serumBench') return state.serumCount >= 1 ? '🧪 Bàn Huyết Thanh (Đã có 1/1 ống)' : '🧪 Pha Huyết Thanh 血清 (0/1)';
+    if (obj.id === 'sprayBottle') return state.sprayCd > 0 ? `🧴 Bình Xịt Cồn (chờ ${Math.ceil(state.sprayCd)}s)` : (state.crawler ? '🧴 XỊT CỒN ĐUỔI CRAWLER NGAY!' : '🧴 Bình Xịt Cồn sát khuẩn');
+    // Episode 3 interactables
+    if (obj.id === 'wallCalendar') return state.calendarAnomaly ? `📅 XÉ LỊCH MÁU SAI (${Math.ceil(state.calendarAnomaly.timer)}s)!` : '📅 Tờ Lịch Treo Tường';
+    if (obj.id === 'ghostCounter') return state.ghostOrder ? `🛎 QUẦY MA GỌI MÓN (${Math.ceil(state.ghostOrder.timer)}s)!` : '🛎 Ô Quầy Chia Cơm';
+    if (obj.id === 'gasStove') return state.stoveCooldown > 0 ? `🍳 Bếp Ga (chờ ${Math.ceil(state.stoveCooldown)}s)` : '🍳 Nấu Cơm Nóng (+45% Đói · +15% Tỉnh táo)';
+    // Episode 4 interactables
+    if (obj.id === 'cctvDesk') return '📹 Màn Hình CCTV 3 Góc (Trái / Phải / Sảnh)';
+    if (obj.id === 'serverPc') return state.clockSyncPending ? `💻 ĐỒNG BỘ GIỜ MÁY CHỦ (${Math.ceil(state.clockSyncPending.timer)}s)!` : '💻 Máy Chủ 307 (Đồng bộ thời gian)';
+    if (obj.id === 'emDoorLeftBtn') return state.emDoorLeft ? '🔒 Cửa Điện Từ TRÁI (Đang khóa · -Pin)' : '🔓 Khóa Cửa Điện Từ TRÁI';
+    if (obj.id === 'emDoorRightBtn') return state.emDoorRight ? '🔒 Cửa Điện Từ PHẢI (Đang khóa · -Pin)' : '🔓 Khóa Cửa Điện Từ PHẢI';
+    if (obj.id === 'heater') return state.heaterOn ? '🔥 Tắt Máy Sưởi (Đang chạy)' : '❄️ Bật Máy Sưởi (+Thân Nhiệt)';
+    if (obj.id === 'batteryRack') return state.batteryRackCd > 0 ? `🔋 Tủ Ắc Quy (chờ ${Math.ceil(state.batteryRackCd)}s)` : '🔋 Nạp Khẩn Cấp Tủ Ắc Quy (+28% Pin)';
+    // Episode 5 interactables
+    if (obj.id === 'redPhone') return state.phoneCallActive ? `☎ NGHE ĐIỆN THOẠI ĐỎ (${Math.ceil(state.phoneCallTimer)}s)!` : '☎ Điện Thoại Bàn (Đường dây cứu hộ)';
+    if (obj.id === 'guardBoard') return '💡 Bảng Công Tắc Bốt Gác (Đèn Pha & Còi Hú)';
+    if (obj.id === 'fuelCan') return state.carryingFuel ? '⛽ Đang xách Can Xăng (Ra Đầu Xe Buýt!)' : `⛽ Xách Can Dầu Diesel (Xe: ${Math.round(state.busFuel)}%)`;
+    if (obj.id === 'busFront') return state.carryingFuel ? `🚌 ĐỔ XĂNG VÀO XE BUÝT (+25% · Hiện ${Math.round(state.busFuel)}%)` : `🚌 Xe Buýt Đêm (Nhiên liệu: ${Math.round(state.busFuel)}%)`;
+
     if (obj.id === 'phone') return state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
-    if (obj.id === 'locker') return state.spotsDone.has('locker') ? 'Tủ sắt (Đã mở)' : 'Lục Tủ sắt';
-    if (obj.id === 'supplyBox') return state.spotsDone.has('supplyBox') ? 'Thùng mì (Đã lục)' : 'Lục Thùng mì dự trữ';
+    if (obj.id === 'locker') return state.spotsDone.has('locker') ? 'Tủ đồ (Đã mở)' : 'Lục Tủ đồ';
+    if (obj.id === 'supplyBox') return state.spotsDone.has('supplyBox') ? 'Thùng tiếp tế (Đã lục)' : 'Lục Thùng tiếp tế';
     if (obj.id === 'switch') return state.roomLightOn ? 'Tắt đèn trần' : 'Bật đèn trần';
     if (obj.id === 'breaker') return state.blackoutActive ? '⚡ ĐÓNG LẠI CẦU DAO!' : 'Hộp cầu dao điện';
     if (obj.id === 'rules') return 'Đọc Quy Tắc Sinh Tồn [R]';
     if (obj.id === 'door') {
       if (state.ventTimer > 0) return `🌬 Đang hé cửa (${Math.ceil(state.ventTimer)}s) — Đóng ngay`;
+      if (state.zombieRush && state.zombieRush.phase === 'rush') return '⚔ CHẶN ĐỢT ZOMBIE RUSH (3 CÂU)!';
       if (state.activeEvent) {
         if (state.activeEvent.type === 'knock') return '👁 Soi mắt thần (Có người gõ!)';
         if (state.activeEvent.type === 'slam') return '⚔ Kích hoạt Hệ Thống chặn Zombie!';
         return '🧧 Vẽ bùa phong ấn Boss!';
       }
-      return nightNum >= 4 && !state.chainIntact ? '🚪 Cửa 404 (Thông gió / Gia cố / Sửa Xích)' : '🚪 Cửa 404 (Thông gió / Gia cố)';
+      const dName = ep === 1 ? 'Cửa 404' : (ep === 2 ? 'Cửa 502' : (ep === 3 ? 'Cửa Cuốn 108' : (ep === 4 ? 'Cửa Chính 307' : 'Cổng Rào Sắt')));
+      return ep === 1 && nightNum >= 4 && !state.chainIntact ? `🚪 ${dName} (Thông gió / Gia cố / Sửa Xích)` : `🚪 ${dName} (Thông gió / Gia cố)`;
     }
     return obj.id;
   }
@@ -3220,16 +3372,19 @@
       const npc = state.npcs[i];
       if (mx >= npc.x - 16 && mx <= npc.x + 16 && my >= npc.y - 44 && my <= npc.y + 4) {
         const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
-        const tag = isTranced
-          ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
-          : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
+        const isBitten = state.infectedNpcId === npc.id;
+        const tag = isBitten
+          ? `💉 TIÊM HUYẾT THANH CHO ${npc.name} (${Math.ceil(state.biteCountdown)}s)!`
+          : isTranced
+            ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
+            : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
         return { id: 'npc', npcIdx: i, label: tag, anchorX: npc.x, anchorY: npc.y - 48 };
       }
     }
     const nightNum = state.nightIdx + 1;
-    // Check smaller items (phone, kettle, radio, inkstone, switch, rules, coinCharm) before larger backdrops
-    for (let i = INTERACTABLES.length - 1; i >= 0; i--) {
-      const obj = INTERACTABLES[i];
+    const list = curInteractables();
+    for (let i = list.length - 1; i >= 0; i--) {
+      const obj = list[i];
       if (obj.bossOnly && !isBossNight()) continue;
       if ((obj.minNight || 1) > nightNum) continue;
       const pad = (obj.w <= 34 || obj.h <= 34) ? 5 : 2;
@@ -3251,14 +3406,19 @@
       if (d < bestD) {
         bestD = d;
         const isTranced = Boolean(state.tranceEvent && state.tranceEvent.npcId === npc.id);
-        const tag = isTranced
-          ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
-          : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
+        const isBitten = state.infectedNpcId === npc.id;
+        const tag = isBitten
+          ? `💉 TIÊM HUYẾT THANH CHO ${npc.name} (${Math.ceil(state.biteCountdown)}s)!`
+          : isTranced
+            ? `🌀 ĐÁNH THỨC ${npc.name} (${Math.ceil(state.tranceEvent.timer)}s)!`
+            : `${npc.name} (${npc.zhName})${npc.exhausted ? ' · Đói kiệt sức!' : ''}`;
         best = { id: 'npc', npcIdx: idx, label: tag, anchorX: npc.x, anchorY: npc.y - 46 };
       }
     });
 
-    for (const obj of INTERACTABLES) {
+    const list = curInteractables();
+    for (let i = 0; i < list.length; i++) {
+      const obj = list[i];
       if (obj.bossOnly && !isBossNight()) continue;
       if ((obj.minNight || 1) > nightNum) continue;
       const sp = obj.standPoint || { x: obj.x + obj.w * 0.5, y: obj.y + obj.h * 0.5 };
@@ -3749,7 +3909,7 @@
         if (!prevMoving) { p.scaleX = 0.92; p.scaleY = 1.09; }
         p.walkFrame += dt * (state.hunger < 40 ? 7.2 : 9.6);
         stepAcc += dt;
-        if (stepAcc >= 0.28) { stepAcc = 0; Sfx.step(); }
+        if (stepAcc >= 0.28) { stepAcc = 0; Sfx.footstep(curEpisodeConfig().floorSurface); }
         footDustAcc += dt;
         if (footDustAcc >= 0.22) {
           footDustAcc = 0;
@@ -3799,8 +3959,9 @@
     const activeFocusId = (!state.overlay && !state.bloodMoonSeq.active && state.battery > 0)
       ? ((state.hoverTarget && state.hoverTarget.id) || (state.nearTarget && state.nearTarget.id) || '')
       : '';
-    for (let i = 0; i < INTERACTABLES.length; i++) {
-      const id = INTERACTABLES[i].id;
+    const epObjs = curInteractables();
+    for (let i = 0; i < epObjs.length; i++) {
+      const id = epObjs[i].id;
       hoverAlphas[id] = damp(hoverAlphas[id] || 0, id === activeFocusId ? 1 : 0, 14, dt);
     }
 
@@ -4032,7 +4193,7 @@
           if (sw.nextIn <= 0) {
             const warnDur = state.nightIdx >= 2 ? 2.8 : 3.5;
             sw.phase = 'warn'; sw.timer = warnDur; sw.spotted = false;
-            Sfx.eyeWarn();
+            Sfx.eyeWarnStart();
             const xm = state.npcs.find((n) => n.id === 'xiaoming');
             if (xm && !xm.exhausted) {
               npcSay('xiaoming', '红眼要扫过来了！快关灯拉窗帘！(Tắt đèn kéo rèm!)', 4500);
@@ -4043,20 +4204,25 @@
         }
       } else if (sw.phase === 'warn') {
         sw.timer -= dt;
-        if (sw.timer <= 0) { sw.phase = 'sweep'; sw.timer = 6.0; sw.angle = -0.8; }
+        if (sw.timer <= 0) {
+          sw.phase = 'sweep'; sw.timer = 6.0; sw.angle = -0.8;
+          Sfx.eyeSweepStart();
+        }
       } else if (sw.phase === 'sweep') {
         sw.timer -= dt;
         sw.angle = -0.8 + ((6.0 - sw.timer) / 6.0) * 1.6;
+        Sfx.eyeSweepPan(clamp(sw.angle / 0.8, -1, 1));
         const anyLightOn = (state.roomLightOn && !state.blackoutActive) || state.flashlightOn;
         if (!sw.spotted && !state.curtainClosed && anyLightOn) {
           sw.spotted = true;
           sw.phase = 'idle';
+          Sfx.eyeSpotted();
           sw.nextIn = state.nightIdx >= 2 ? (54 + Math.random() * 20) : (66 + Math.random() * 24);
           state.doorHp = Math.max(0, state.doorHp - 25);
           state.air = Math.max(0, state.air - 22);
           state.screenFlash = 0.8; state.flashColor = '220,38,38';
           addTrauma(0.84); triggerHitStop(0.055);
-          Sfx.screech(); Sfx.slam(true); spawnDoorDust(22);
+          Sfx.doorBang(1.25); spawnDoorDust(22);
           if (!state.shadowLurker) {
             const corners = [{ x: 138, y: 196 }, { x: 486, y: 204 }, { x: 146, y: 298 }, { x: 492, y: 292 }];
             const c = corners[Math.floor(Math.random() * corners.length)];
@@ -4064,12 +4230,14 @@
           }
           if (state.doorHp <= 0) { triggerGameOver('Con Mắt Trăng Máu phát hiện ánh đèn và gọi Zombie phá cửa!'); return; }
           state.activeEvent = { type: 'slam', timer: 0 };
+          Sfx.playBgm('tension', 0.9);
           showToast('👁 BỊ CON MẮT PHÁT HIỆN! (-25% Cửa, -22% Tỉnh táo & Bóng Đen xuất hiện!)', 'err', 4800);
           startSystemLockDefense(state.nightIdx >= 2 ? 3 : 2);
           return;
         }
         if (sw.timer <= 0) {
           sw.phase = 'idle';
+          Sfx.eyeSweepStop();
           sw.nextIn = state.nightIdx >= 2 ? (54 + Math.random() * 20) : (66 + Math.random() * 24);
           startEventBreather();
           if (!sw.spotted) showToast('✓ Đã ẩn nấp an toàn qua đợt quét Trăng Máu!', 'ok', 2800);
@@ -4648,11 +4816,12 @@
     ctx.translate(-CW / 2, -CH / 2);
 
     // ========================================================
-    // LAYER 2: PAINTED ROOM 404 BASE + WALL EVOLUTION PROPS
+    // LAYER 2: PAINTED EPISODE ROOM BASE + WALL EVOLUTION PROPS
     // ========================================================
     ctx.imageSmoothingEnabled = false;
-    if (assets.room && assets.room.complete && assets.room.naturalWidth) {
-      ctx.drawImage(assets.room, 0, 0, CW, CH);
+    const roomImg = curRoomImg();
+    if (roomImg && roomImg.complete && roomImg.naturalWidth) {
+      ctx.drawImage(roomImg, 0, 0, CW, CH);
     } else {
       ctx.fillStyle = '#18141f'; ctx.fillRect(0, 0, CW, CH);
     }
@@ -4664,8 +4833,8 @@
     const lookY = state.phase === 'title' ? mouse.y : state.player.y;
     renderWindowDynamic(t, bloodGrade, lookX, lookY);
 
-    // Wall Evolution Props
-    if (nightNum >= 2) {
+    // Wall Evolution Props (Episode 1 Dorm 404)
+    if (curEpisodeId() === 1 && nightNum >= 2) {
       ctx.save();
       ctx.translate(226, 72);
       ctx.rotate(-0.08);
@@ -4854,7 +5023,7 @@
     };
 
     const renderables = [];
-    if (tableOverlayCanvas) {
+    if (tableOverlayCanvas && curEpisodeConfig().useTableDepthPatch) {
       renderables.push({
         bottomY: 204,
         draw: () => {
@@ -5044,8 +5213,9 @@
       ctx.restore();
     };
 
-    for (let i = 0; i < INTERACTABLES.length; i++) {
-      const obj = INTERACTABLES[i];
+    const epInter = curInteractables();
+    for (let i = 0; i < epInter.length; i++) {
+      const obj = epInter[i];
       const ha = hoverAlphas[obj.id] || 0;
       if (ha > 0.02 && obj.hoverPoly) {
         const pulse = (0.82 + Math.sin(t * 5.2) * 0.18) * ha;
@@ -5056,7 +5226,7 @@
     if (state.unlockSpotlight && state.phase === 'play' && !state.overlay) {
       const spPulse = 0.6 + Math.abs(Math.sin(t * 6.5)) * 0.4;
       state.unlockSpotlight.ids.forEach((uid) => {
-        const obj = INTERACTABLES.find((o) => o.id === uid);
+        const obj = epInter.find((o) => o.id === uid);
         if (!obj) return;
         if (obj.hoverPoly) drawHoverPoly(obj.hoverPoly, spPulse, true);
         const rad = 16 + ((t * 28) % 20);
@@ -5638,6 +5808,7 @@
     rootEl.setAttribute('role', 'dialog');
     rootEl.setAttribute('aria-modal', 'true');
     rootEl.setAttribute('aria-label', '血月宿舍 · Ký Túc Xá Trăng Máu');
+    rootEl.addEventListener('pointerdown', () => { Sfx.unlock(); }, { passive: true });
     rootEl.addEventListener('click', handleClick);
     rootEl.addEventListener('input', handleInput);
     rootEl.addEventListener('mousemove', handleRootMouseMove, { passive: true });
@@ -5867,7 +6038,7 @@
           }
           return;
         }
-        const obj = INTERACTABLES.find((o) => o.id === hit.id);
+        const obj = curInteractables().find((o) => o.id === hit.id);
         if (obj) {
           const sp = obj.standPoint || { x: obj.x + obj.w * 0.5, y: obj.y + obj.h * 0.5 };
           const nearX = Math.max(obj.x, Math.min(state.player.x, obj.x + obj.w));
@@ -6368,10 +6539,23 @@
       return;
     }
     el.textContent = '';
+    const npc = state.npcCtx.npc;
+    const voiceProfile = (npc && npc.voiceProfile) || 'minh';
+    const isDistorted = Boolean(
+      npc && (
+        npc.exhausted ||
+        state.infectedNpcId === npc.id ||
+        (state.tranceEvent && state.tranceEvent.npcId === npc.id)
+      )
+    );
     let pos = 0;
     npcTypeInterval = setInterval(() => {
       if (!state.open || state.overlay !== 'npc' || !state.npcCtx) { clearNpcTypewriter(); return; }
       pos += 1;
+      const ch = fullText.charAt(pos - 1);
+      if (pos % 2 === 1 && ch && !/\s|[.,!?…·()「」]/.test(ch)) {
+        Sfx.playVoiceBlip(voiceProfile, isDistorted);
+      }
       const node = document.getElementById('rpg-npc-vi-line');
       if (node) node.textContent = fullText.slice(0, pos);
       if (pos >= fullText.length) {
@@ -6578,15 +6762,21 @@
     layer.className = `rpg-overlay-layer active${sameOverlayOpen ? ' is-mounted is-open' : ''}`;
 
     if (state.overlay === 'pause') {
-      const volPct = Math.round(Sfx.getVolume() * 100);
+      const bgmPct = Math.round(Sfx.getBgmVolume() * 100);
+      const sfxPct = Math.round(Sfx.getSfxVolume() * 100);
       const br = state.brightness || 'normal';
+      const epCfg = curEpisodeConfig();
       layer.innerHTML = `
         <div class="rpg-modal-card rpg-pause-card">
-          <div class="rpg-modal-kicker">⏸ TẠM DỪNG · ĐÓNG BĂNG THỜI GIAN</div>
+          <div class="rpg-modal-kicker">⏸ TẠM DỪNG · TẬP ${epCfg.id} (${esc(epCfg.title)})</div>
           <h3 class="rpg-modal-title">Đêm ${night.night}/${totalNights} · ${esc(formatGameClock(state.timeSec))}</h3>
           <label class="rpg-vol-row">
-            <span>🔊 Âm lượng SFX & BGM: <strong id="rpg-vol-val">${volPct}%</strong></span>
-            <input type="range" id="rpg-vol-slider" min="0" max="100" value="${volPct}">
+            <span>🎵 Nhạc nền (BGM): <strong id="rpg-bgm-val">${bgmPct}%</strong></span>
+            <input type="range" id="rpg-bgm-slider" min="0" max="100" value="${bgmPct}">
+          </label>
+          <label class="rpg-vol-row">
+            <span>🔊 Hiệu ứng (SFX): <strong id="rpg-sfx-val">${sfxPct}%</strong></span>
+            <input type="range" id="rpg-sfx-slider" min="0" max="100" value="${sfxPct}">
           </label>
           <div class="rpg-vol-row">
             <span>💡 Độ sáng phòng</span>
@@ -7050,10 +7240,17 @@
   }
 
   function handleInput(e) {
-    if (e.target && e.target.id === 'rpg-vol-slider') {
+    if (e.target && e.target.id === 'rpg-bgm-slider') {
       const val = Number(e.target.value) / 100;
-      Sfx.setVolume(val);
-      const lbl = document.getElementById('rpg-vol-val');
+      Sfx.setBgmVolume(val);
+      const lbl = document.getElementById('rpg-bgm-val');
+      if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
+      saveProgress(state.nightIdx, state.nightIdx);
+      updateHudDom();
+    } else if (e.target && e.target.id === 'rpg-sfx-slider') {
+      const val = Number(e.target.value) / 100;
+      Sfx.setSfxVolume(val);
+      const lbl = document.getElementById('rpg-sfx-val');
       if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
       saveProgress(state.nightIdx, state.nightIdx);
       updateHudDom();
@@ -7285,6 +7482,8 @@
       ? state.selectedMapNode.nightIdx
       : state.nightIdx;
     const nObj = nights[inspectIdx] || nights[0];
+    const epId = getEpisodeIdForNightIdx(inspectIdx);
+    const epCfg = EPISODE_CONFIGS[epId] || EPISODE_CONFIGS[1];
     const lessonNums = (nObj && nObj.lessonNums) || [1];
     const loadedWords = state.phase === 'play' && state.tonightWords.length
       ? state.tonightWords
@@ -7293,26 +7492,66 @@
     const lessonLbl = lessonNums.length > 1
       ? `Bài ${lessonNums[0]}–${lessonNums[lessonNums.length - 1]}`
       : `Bài ${lessonNums[0]}`;
+    const ast = Sfx.getStatus();
+    const gaugeTxt = epId === 2
+      ? `🧪${state.serumCount}/1`
+      : (epId === 3 ? `📅${state.calendarAnomaly ? 'SAI' : 'OK'}` : (epId === 4 ? `❄️${Math.round(state.bodyTemp)}%` : (epId === 5 ? `⛽${Math.round(state.busFuel)}%` : `⛓${state.chainIntact ? 'OK' : '—'}`)));
 
-    const nightBtns = nights.map((n, idx) => {
-      const isB = Boolean(n.bossSeal);
-      const isCur = idx === state.nightIdx && state.phase === 'play';
-      return `<button type="button" class="rpg-dev-btn ${isB ? 'is-boss' : ''} ${isCur ? 'is-cur' : ''}" data-rpg-dev-jump="${idx}">Đ${n.night}</button>`;
+    // 5-row x 21-night quick-jump grid (1 row per Episode)
+    const epRows = [1, 2, 3, 4, 5].map((eid) => {
+      const cfg = EPISODE_CONFIGS[eid];
+      const btns = cfg.nightIndices.map((idx) => {
+        const n = nights[idx];
+        if (!n) return '';
+        const isB = Boolean(n.bossSeal);
+        const isCur = idx === state.nightIdx && state.phase === 'play';
+        return `<button type="button" class="rpg-dev-btn ${isB ? 'is-boss' : ''} ${isCur ? 'is-cur' : ''}" data-rpg-dev-jump="${idx}">Đ${n.night}</button>`;
+      }).join('');
+      return `<div class="rpg-dev-ep-row"><span class="rpg-dev-ep-lbl">T${eid}</span><div class="rpg-dev-ep-btns">${btns}</div></div>`;
     }).join('');
+
+    // Episode-adaptive Hot Events
+    let epEventsHtml = '';
+    if (epId === 1) {
+      epEventsHtml = `
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-linhao">🧑 Lâm Hạo</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-sweep">👁 Trăng quét</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-trance">🌀 Mê Mẩn</button>`;
+    } else if (epId === 2) {
+      epEventsHtml = `
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-crawler">🪳 Crawler Khe</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-rush">🩸 Mưa/Rush</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-bite">💉 NPC Bị Cắn</button>`;
+    } else if (epId === 3) {
+      epEventsHtml = `
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-calendar">📅 Lịch Máu</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-counter">🛎 Quầy Ma</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-table-lurker">🐾 Quái Gầm Bàn</button>`;
+    } else if (epId === 4) {
+      epEventsHtml = `
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-corridor">📹 Quái CCTV</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-clocksync">💻 Lệch Giờ PC</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-coldrain">❄️ Mưa Lạnh</button>`;
+    } else {
+      epEventsHtml = `
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-phone-real">☎ ĐT Đồng Đội</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-phone-fake">☎ ĐT Giả</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-fuel50">⛽ +50% Xăng</button>`;
+    }
 
     panel.innerHTML = `
       <div class="rpg-dev-head">
-        <span class="rpg-dev-title">🛠 DEV TEST MENU [F9]</span>
+        <span class="rpg-dev-title">🛠 DEV MENU [F9] · TẬP ${epId}</span>
         <button type="button" class="rpg-dev-btn" data-rpg-dev-action="toggle-panel">✕</button>
       </div>
       <div class="rpg-dev-inspector">
-        <strong>Đêm ${nObj ? nObj.night : 1}/${nights.length || 15}</strong> · ${esc(lessonLbl)} · Nạp: <strong>${loadedWords.length} từ</strong><br>
-        Mẫu: <span class="tok-hz">${esc(sample5)}</span>
+        <strong>Tập ${epId} (${esc(epCfg.shortName)}) · Đêm ${nObj ? nObj.night : 1}/${nights.length || 21}</strong> · ${esc(lessonLbl)} · <strong>${loadedWords.length} từ</strong> (<span class="tok-hz">${esc(sample5)}</span>)<br>
+        Audio: <strong>${esc(ast.ctxState)}</strong> · BGM: <strong>${esc(ast.bgmTrack)}</strong> · Mutex: <strong>${isMajorEventActive() ? 'BUSY' : 'FREE'}</strong> · ${gaugeTxt}
       </div>
-      <div class="rpg-dev-sec">Nhảy nhanh 15 Đêm (viền đỏ = Boss)</div>
-      <div class="rpg-dev-nights">${nightBtns}</div>
+      <div class="rpg-dev-sec">Nhảy nhanh 5 Tập · 21 Đêm (viền đỏ = Boss)</div>
+      <div class="rpg-dev-ep-list">${epRows}</div>
       <div class="rpg-dev-grid">
-        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="unlock-all">🔓 Mở full 15 Đêm</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="unlock-all">🔓 Mở full 21 Đêm</button>
         <button type="button" class="rpg-dev-btn" data-rpg-dev-action="win-night">🌅 Qua đêm ngay</button>
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="reset-save">🗑 Reset Save</button>
       </div>
@@ -7327,17 +7566,27 @@
         <button type="button" class="rpg-dev-btn" data-rpg-dev-action="time-0456">04:56</button>
         <button type="button" class="rpg-dev-btn ${state.timeScale === 10 ? 'is-on' : ''}" data-rpg-dev-action="toggle-x10">⏩ x10 ${state.timeScale === 10 ? 'ON' : 'OFF'}</button>
       </div>
-      <div class="rpg-dev-sec">Gọi nóng Sự kiện (bỏ qua breather)</div>
+      <div class="rpg-dev-sec">Gọi nóng Sự kiện · Tập ${epId}</div>
       <div class="rpg-dev-grid">
-        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-bloodmoon">🩸 Trăng Máu Nhập</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-bloodmoon">🩸 Trăng Máu</button>
         <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-knock-real">🚪 Gõ (Thật)</button>
-        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-knock-fake">👹 Gõ (Quái/Bẫy)</button>
-        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="ev-linhao">🧑 Lâm Hạo</button>
-        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-sweep">👁 Trăng quét</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-knock-fake">👹 Gõ (Quái)</button>
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-lurker">👤 Bóng Đen</button>
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-blackout">⚡ Cúp điện</button>
-        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="ev-trance">🌀 NPC Mê Mẩn</button>
-        <button type="button" class="rpg-dev-btn is-boss" data-rpg-dev-action="ev-boss">🧧 Boss Đêm hiện tại</button>
+        ${epEventsHtml}
+        <button type="button" class="rpg-dev-btn is-boss" data-rpg-dev-action="ev-boss">🧧 Boss Tập ${epId}</button>
+      </div>
+      <div class="rpg-dev-sec">Test Âm Thanh 1-Click</div>
+      <div class="rpg-dev-grid">
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-title">🎵 Title</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-calm">🎵 Calm</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-blood">🎵 Blood</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-tension">🎵 Rush</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-knock">🚪 Gõ</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="aud-bang">💥 Đập Cửa</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="aud-eye">👁 Stereo</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="aud-voice">🗣 Thoại</button>
+        <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="aud-voice-dist">👻 Méo</button>
       </div>
       <div class="rpg-dev-sec">Chỉ số & Kho đồ</div>
       <div class="rpg-dev-grid">
@@ -7347,21 +7596,22 @@
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-hun15">Đói 15%</button>
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-hp20">Cửa 20%</button>
         <button type="button" class="rpg-dev-btn is-warn" data-rpg-dev-action="stat-air15">Khí 15%</button>
-        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="full-inv">🎒 Full Kho & Bùa</button>
+        <button type="button" class="rpg-dev-btn" data-rpg-dev-action="full-inv">🎒 Full Kho</button>
       </div>`;
   }
 
   function handleDevAction(act) {
     if (!isDevAccount()) return;
+    Sfx.unlock();
     if (act === 'toggle-panel') {
       state.devPanelOpen = !state.devPanelOpen;
       renderDevPanel();
       return;
     }
     if (act === 'unlock-all') {
-      const maxIdx = Math.max(0, ((state.story && state.story.nights && state.story.nights.length) || 15) - 1);
+      const maxIdx = Math.max(0, ((state.story && state.story.nights && state.story.nights.length) || 21) - 1);
       saveProgress(maxIdx, state.nightIdx);
-      showToast('🔓 [DEV] Đã mở khóa full 15 Đêm HSK 1!', 'ok', 2800);
+      showToast('🔓 [DEV] Đã mở khóa full 21 Đêm (5 Tập HSK 1)!', 'ok', 2800);
       if (state.phase === 'title') renderOverlayDom();
       renderDevPanel();
       return;
@@ -7375,7 +7625,7 @@
     }
     if (act === 'toggle-god') {
       state.devGodMode = !state.devGodMode;
-      if (state.devGodMode) { state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.batteryDeadTimer = 0; }
+      if (state.devGodMode) { state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.bodyTemp = 100; state.batteryDeadTimer = 0; }
       updateHudDom();
       renderDevPanel();
       return;
@@ -7386,15 +7636,41 @@
       renderDevPanel();
       return;
     }
+    // 1-Click Audio Test actions (work from ANY screen!)
+    if (act === 'aud-title') { Sfx.playBgm('title', 0.8); renderDevPanel(); return; }
+    if (act === 'aud-calm') { Sfx.playBgm('calm', 0.8); renderDevPanel(); return; }
+    if (act === 'aud-blood') { Sfx.playBgm('bloodmoon', 0.8); renderDevPanel(); return; }
+    if (act === 'aud-tension') { Sfx.playBgm('tension', 0.8); renderDevPanel(); return; }
+    if (act === 'aud-knock') { Sfx.doorKnock(false); return; }
+    if (act === 'aud-bang') { Sfx.doorBang(1.2); return; }
+    if (act === 'aud-eye') {
+      Sfx.eyeSweepStart();
+      let step = 0;
+      const tid = setInterval(() => {
+        step += 1;
+        Sfx.eyeSweepPan(-1 + (step / 20) * 2);
+        if (step >= 20) { clearInterval(tid); Sfx.eyeSweepStop(); }
+      }, 90);
+      return;
+    }
+    if (act === 'aud-voice' || act === 'aud-voice-dist') {
+      const npc = state.npcs[0];
+      const prof = (npc && npc.voiceProfile) || 'minh';
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => Sfx.playVoiceBlip(prof, act === 'aud-voice-dist'), i * 75);
+      }
+      return;
+    }
 
     // Gameplay-only DEV actions: auto-enter current night if currently on Title/Cutscene
     if (state.phase !== 'play') beginNight(state.nightIdx, true);
     state.eventBreatherSec = 0;
     const night = curNight();
+    const epCfg = curEpisodeConfig();
 
     if (act === 'win-night') { finishNight(); }
     else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; }
-    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; }
+    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
     else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true; }
     else if (act === 'ev-bloodmoon') { state.timeSec = 100; startBloodMoonSequence(); }
     else if (act === 'ev-knock-real' || act === 'ev-knock-fake') {
@@ -7403,7 +7679,7 @@
       const picked = list.find((k) => Boolean(k.isZombie) === wantZombie) || list[0];
       if (picked) {
         state.activeEvent = { type: 'knock', knock: picked, timer: 0 };
-        Sfx.knock();
+        Sfx.doorKnock(wantZombie);
         showToast(wantZombie ? '🚪 [DEV] Gõ cửa (Quái/Bẫy)!' : '🚪 [DEV] Gõ cửa (Người thật)!', wantZombie ? 'err' : 'ok', 3200);
       }
     } else if (act === 'ev-linhao') {
@@ -7419,12 +7695,12 @@
         },
         timer: 0,
       };
-      Sfx.knock();
+      Sfx.doorKnock(false);
       showToast('🚪 [DEV] Lâm Hạo (P.403) đang gõ cửa!', 'ok', 3200);
     } else if (act === 'ev-sweep') {
       state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true;
       state.eyeSweep = { phase: 'warn', timer: 3.0, nextIn: 60, angle: -0.7, spotted: false };
-      Sfx.screech();
+      Sfx.eyeWarnStart();
       showToast('👁 [DEV] CẢNH BÁO: CON MẮT SẮP QUÉT PHÒNG!', 'err', 3800);
     } else if (act === 'ev-lurker') {
       state.shadowLurker = { x: 180 + Math.random() * 280, y: 155 + Math.random() * 110, alpha: 0.9, burn: 0 };
@@ -7442,18 +7718,29 @@
         };
         showToast(`🌀 [DEV] ${victim.name} BỊ TRĂNG MÁU MÊ MẨN (20s)!`, 'err', 4500);
       }
-    } else if (act === 'ev-boss') {
+    } else if (act === 'ev-crawler' && typeof triggerEp2Crawler === 'function') { triggerEp2Crawler(); }
+    else if (act === 'ev-rush' && typeof triggerEp2Rush === 'function') { triggerEp2Rush(); }
+    else if (act === 'ev-bite' && typeof triggerEp2NpcBite === 'function') { triggerEp2NpcBite(); }
+    else if (act === 'ev-calendar' && typeof triggerEp3Calendar === 'function') { triggerEp3Calendar(); }
+    else if (act === 'ev-counter' && typeof triggerEp3Counter === 'function') { triggerEp3Counter(); }
+    else if (act === 'ev-table-lurker' && typeof triggerEp3TableLurker === 'function') { triggerEp3TableLurker(); }
+    else if (act === 'ev-corridor' && typeof triggerEp4Corridor === 'function') { triggerEp4Corridor(); }
+    else if (act === 'ev-clocksync' && typeof triggerEp4ClockSync === 'function') { triggerEp4ClockSync(); }
+    else if (act === 'ev-coldrain' && typeof triggerEp4ColdRain === 'function') { triggerEp4ColdRain(); }
+    else if (act === 'ev-phone-real' && typeof triggerEp5PhoneCall === 'function') { triggerEp5PhoneCall(false); }
+    else if (act === 'ev-phone-fake' && typeof triggerEp5PhoneCall === 'function') { triggerEp5PhoneCall(true); }
+    else if (act === 'ev-fuel50') { state.busFuel = Math.min(100, state.busFuel + 50); Sfx.fuelPour(); showToast(`⛽ [DEV] Nhiên liệu xe buýt: ${Math.round(state.busFuel)}%`, 'ok', 2800); }
+    else if (act === 'ev-boss') {
       if (night && night.bossSeal) {
         state.talismanCount = 3;
         triggerBossRitual(true);
       } else {
-        const nextBossIdx = state.nightIdx < 5 ? 4 : (state.nightIdx < 10 ? 9 : 14);
-        beginNight(nextBossIdx, true);
+        beginNight(epCfg.bossNightIdx, true);
         state.talismanCount = 3;
         triggerBossRitual(true);
       }
     } else if (act === 'stat-full') {
-      state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.batteryDeadTimer = 0;
+      state.doorHp = 100; state.battery = 100; state.hunger = 100; state.air = 100; state.bodyTemp = 100; state.batteryDeadTimer = 0;
     } else if (act === 'stat-bat2') { state.battery = 2; }
     else if (act === 'stat-hun15') { state.hunger = 15; }
     else if (act === 'stat-hp20') { state.doorHp = 20; }
@@ -7462,8 +7749,9 @@
       state.inventory = ['lock', 'battery', 'battery', 'tea', 'talisman', 'talisman'];
       state.fridgeStock = { noodle: 4, baozi: 4, water: 4, tea: 3 };
       state.chainIntact = true;
+      state.serumCount = 1;
       state.talismanCount = 3;
-      showToast('🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Dây xích & 3/3 Chu Sa!', 'ok', 3000);
+      showToast('🎒 [DEV] Đã nạp Full Kho, Tủ lạnh, Huyết Thanh & 3/3 Chu Sa!', 'ok', 3000);
     }
     updateHudDom();
     renderDevPanel();
@@ -7471,6 +7759,7 @@
 
   function onKeydown(e) {
     if (!state.open) return;
+    Sfx.unlock();
 
     if (e.key === 'F9' && isDevAccount()) {
       e.preventDefault();
@@ -7561,14 +7850,18 @@
     bakeSprites();
     bakeGrainTile();
     preloadAssets();
+    const audioTask = loadAudioModule();
     if (!storyCache) {
       const res = await fetch(STORY_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error('Không tải được ./rpg/story.json');
       storyCache = await res.json();
     }
+    await audioTask;
+    Sfx.unlock();
     const saved = loadProgress();
     if (saved) {
-      Sfx.setVolume(saved.volume);
+      Sfx.setBgmVolume(saved.bgmVolume);
+      Sfx.setSfxVolume(saved.sfxVolume);
       state.showPinyin = saved.showPinyin;
       state.showFps = saved.showFps;
       state.brightness = saved.brightness || 'normal';
@@ -7617,6 +7910,7 @@
     state.bloodMoonSeq.active = false;
     state.shockwaves = [];
     hideBloodMoonBanner();
+    resetEpisodeRuntimeState();
     resetCam();
     clearParticles();
     clearAllToasts();
