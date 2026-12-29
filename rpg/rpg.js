@@ -1094,6 +1094,7 @@
   function easeOutExpo(t) { const x = clamp(t, 0, 1); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
   function easeOutCubic(t) { const x = clamp(t, 0, 1); return 1 - Math.pow(1 - x, 3); }
   function easeOutBack(t) { const x = clamp(t, 0, 1); const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  function easeOutQuint(t) { const x = clamp(t, 0, 1); return 1 - Math.pow(1 - x, 5); }
   function easeInOutQuint(t) { const x = clamp(t, 0, 1); return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2; }
   function smoothstep(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
 
@@ -1258,6 +1259,10 @@
     eyeTrail: [],
     eyeGazeX: 0,
     eyeGazeY: 0,
+    eyePupilVx: 0,
+    eyePupilVy: 0,
+    eyeLidVel: 0,
+    eyePrevLid: 0,
     fanAngle: 0,
     // 4 Core Survival Stats
     doorHp: 100,
@@ -1273,6 +1278,11 @@
     darkDurationSec: 0,
     curtainClosed: false,
     curtainProgress: 0,
+    curtainClosedTime: 0,
+    curtainSuffocation: 0,
+    curtainScratchAcc: 0,
+    curtainHintShown: false,
+    bossCinematic: null, // { epId, t, dur, done, onComplete, safeguardId, bannerShown }
     repairCooldown: 0,
     dispenserCooldown: 0,
     // 5-Night Evolution Mechanics
@@ -1379,6 +1389,20 @@
 
   function resetEpisodeRuntimeState() {
     Sfx.stopAllLoops();
+    if (state.bossCinematic && state.bossCinematic.safeguardId) {
+      clearTimeout(state.bossCinematic.safeguardId);
+    }
+    state.bossCinematic = null;
+    const bossBn = document.getElementById('rpg-boss-banner');
+    if (bossBn) bossBn.classList.remove('is-show', 'is-fade', 'is-whip');
+    state.curtainClosedTime = 0;
+    state.curtainSuffocation = 0;
+    state.curtainScratchAcc = 0;
+    state.curtainHintShown = false;
+    state.eyePupilVx = 0;
+    state.eyePupilVy = 0;
+    state.eyeLidVel = 0;
+    state.eyePrevLid = 0;
     // Ep 2
     state.crawler = null;
     state.crawlerNextIn = 46 + Math.random() * 14;
@@ -1539,6 +1563,7 @@
   function isMajorEventActive() {
     return Boolean(
       state.bloodMoonSeq.active ||
+      state.bossCinematic ||
       state.activeEvent ||
       state.eyeSweep.phase !== 'idle' ||
       state.blackoutActive ||
@@ -1578,9 +1603,14 @@
     state.eyeTrail = [];
     state.eyeGazeX = 0;
     state.eyeGazeY = 0;
+    state.eyePupilVx = 0;
+    state.eyePupilVy = 0;
+    state.eyeLidVel = 0;
+    state.eyePrevLid = 0;
     state.eclipseEyeFired = false;
     state.bloodMoonSeq = {
       active: true, t: 0,
+      wallStartMs: performance.now(),
       hitDone: false, npcStartled: false,
       silenceDipped: false, bgmSwitched: false,
       bannerShown: false, bannerHidden: false,
@@ -1592,7 +1622,6 @@
     hideBloodMoonBanner();
     Sfx.setAmbient('hush', 0.45);
     Sfx.heartbeat();
-    updateHudDom();
   }
 
   function addBossTalisman(sourceLabel) {
@@ -1609,6 +1638,275 @@
     }
   }
 
+  const BOSS_CINEMATIC_META = {
+    1: { zh: '四〇四门灵', vi: 'Oán Linh Cửa 404 · Phong Ấn 3 Chữ' },
+    2: { zh: '五〇二疫尸潮', vi: 'Triều Xác Cách Ly 502 · Phong Ấn 3 Chữ' },
+    3: { zh: '一〇八鬼掌柜', vi: 'Chủ Quầy Ma 108 · Phong Ấn 3 Chữ' },
+    4: { zh: '三〇七幽影核', vi: 'Thực Thể Nhiễu Sóng 307 · Phong Ấn 3 Chữ' },
+    5: { zh: '血月原主', vi: 'ĐẠI BOSS · HUYẾT NGUYỆT NGUYÊN CHỦ · 4 CHỮ' },
+  };
+
+  function finishBossCinematic() {
+    const bc = state.bossCinematic;
+    if (!bc || bc.done) return;
+    bc.done = true;
+    if (bc.safeguardId) { clearTimeout(bc.safeguardId); bc.safeguardId = 0; }
+    state.bossCinematic = null;
+    cam.targetZoom = 1.0;
+    cam.targetX = 0;
+    cam.targetY = 0;
+    const bn = document.getElementById('rpg-boss-banner');
+    if (bn) {
+      bn.classList.remove('is-show', 'is-whip', 'is-fade');
+      bn.style.filter = 'none';
+    }
+    const cb = bc.onComplete;
+    if (typeof cb === 'function') cb();
+  }
+
+  function playBossEntranceCinematic(epId, onComplete) {
+    if (state.bossCinematic && state.bossCinematic.safeguardId) {
+      clearTimeout(state.bossCinematic.safeguardId);
+    }
+    const meta = BOSS_CINEMATIC_META[epId] || BOSS_CINEMATIC_META[1];
+    state.autoWalk = null;
+    state.bossCinematic = {
+      epId: epId || curEpisodeId(),
+      t: 0,
+      dur: 3.4,
+      done: false,
+      bangDone: false,
+      bannerShown: false,
+      bannerBlurCleared: false,
+      onComplete,
+      safeguardId: setTimeout(() => finishBossCinematic(), 4000),
+      meta,
+    };
+    try {
+      if (Sfx && typeof Sfx.playBgm === 'function') Sfx.playBgm('tension', 0.5);
+      if (Sfx && typeof Sfx.doorBang === 'function') Sfx.doorBang(1.3);
+      else if (Sfx && typeof Sfx.slam === 'function') Sfx.slam(true);
+    } catch (_) {}
+    addTrauma(0.65);
+    state.doorShake = 14;
+    spawnDoorDust(20);
+  }
+
+  function updateBossCinematic(rawDt) {
+    const bc = state.bossCinematic;
+    if (!bc || bc.done) return;
+    const dt = Math.min(rawDt, 0.025);
+    bc.t += dt;
+    const t = bc.t;
+
+    // Phase 1 (0.0 -> 0.9s): Alarm flicker & heavy camera pull-in
+    if (t < 0.9) {
+      cam.targetZoom = lerp(1.0, 1.09, smoothstep(0, 0.9, t));
+      cam.targetY = lerp(0, 12, smoothstep(0, 0.9, t));
+      if (t >= 0.45 && !bc.bangDone) {
+        bc.bangDone = true;
+        addTrauma(0.75);
+        try { if (Sfx && typeof Sfx.doorBang === 'function') Sfx.doorBang(1.35); } catch (_) {}
+      }
+    }
+    // Phase 2 (0.9 -> 2.3s): Towering entity emerges outside door/gate
+    else if (t < 2.3) {
+      cam.targetZoom = lerp(1.09, 1.14, smoothstep(0.9, 2.3, t));
+      cam.targetY = lerp(12, 20, smoothstep(0.9, 2.3, t));
+      if (Math.random() < dt * 4) addTrauma(0.22);
+    }
+    // Phase 3 (2.3 -> 3.4s): Whip-In Boss Banner + clean filter:none + transition to HanziWriter
+    else {
+      if (!bc.bannerShown) {
+        bc.bannerShown = true;
+        const bn = document.getElementById('rpg-boss-banner');
+        const zhEl = document.getElementById('rpg-boss-banner-zh');
+        const viEl = document.getElementById('rpg-boss-banner-vi');
+        if (zhEl) zhEl.textContent = bc.meta.zh;
+        if (viEl) viEl.textContent = bc.meta.vi;
+        if (bn) {
+          bn.style.filter = '';
+          bn.classList.remove('is-fade', 'is-whip');
+          bn.classList.add('is-show', 'is-whip');
+        }
+        try { if (Sfx && typeof Sfx.screech === 'function') Sfx.screech(); } catch (_) {}
+        addTrauma(0.70);
+      }
+      if (t >= 2.60 && !bc.bannerBlurCleared) {
+        bc.bannerBlurCleared = true;
+        const bn = document.getElementById('rpg-boss-banner');
+        if (bn) {
+          bn.classList.remove('is-whip');
+          bn.style.filter = 'none';
+        }
+      }
+      if (t >= 3.15) {
+        const bn = document.getElementById('rpg-boss-banner');
+        if (bn) bn.classList.add('is-fade');
+      }
+    }
+
+    if (t >= bc.dur) {
+      finishBossCinematic();
+    }
+  }
+
+  function renderBossEntranceCanvas(nowT) {
+    const bc = state.bossCinematic;
+    if (!bc || bc.done) return;
+    const t = bc.t;
+    const epId = bc.epId;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+
+    // Phase 1-3: Pulsing Red Alarm Vignette synced to heartbeat + dim flicker
+    const flicker = t < 0.9 ? (0.28 + Math.abs(Math.sin(t * 24)) * 0.24) : 0.34;
+    ctx.fillStyle = `rgba(6, 2, 6, ${flicker.toFixed(2)})`;
+    ctx.fillRect(0, 0, CW, CH);
+
+    const alarmPulse = 0.35 + Math.pow(Math.max(0, Math.sin(t * 8.2)), 2) * 0.42;
+    const vg = ctx.createRadialGradient(CW * 0.5, CH * 0.5, CW * 0.20, CW * 0.5, CH * 0.5, CW * 0.68);
+    vg.addColorStop(0, 'rgba(185, 28, 28, 0)');
+    vg.addColorStop(0.72, `rgba(185, 28, 28, ${(alarmPulse * 0.36).toFixed(2)})`);
+    vg.addColorStop(1, `rgba(220, 38, 38, ${(alarmPulse * 0.72).toFixed(2)})`);
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, CW, CH);
+
+    // Phase 2+ (0.85s -> 3.4s): Episode-specific Boss Entity + 8-Layer Radial Zoom Motion Blur
+    if (t >= 0.85) {
+      const p = easeOutQuint(smoothstep(0.85, 2.30, t));
+      const cx = 320;
+      const cy = epId === 5 ? 116 : 168;
+      const zoomVel = t < 2.2 ? (1 - Math.abs((t - 1.45) / 0.65)) : 0.2;
+
+      // 8-layer radial zoom motion blur behind Boss entity
+      if (zoomVel > 0.04) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let zi = 0; zi < 8; zi++) {
+          const f = zi / 7;
+          const rr = 34 + f * (150 + p * 85);
+          const a = clamp(zoomVel, 0, 1) * lerp(0.24, 0.03, f);
+          ctx.strokeStyle = `rgba(239, 68, 68, ${a.toFixed(3)})`;
+          ctx.lineWidth = Math.max(1.0, 4.2 - f * 2.8);
+          ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Crimson mist behind entity
+      const mg = ctx.createRadialGradient(cx, cy, 12, cx, cy, 145 * p + 35);
+      mg.addColorStop(0, `rgba(185, 28, 28, ${(0.58 * p).toFixed(2)})`);
+      mg.addColorStop(0.55, `rgba(90, 10, 18, ${(0.36 * p).toFixed(2)})`);
+      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(cx, cy, 145 * p + 35, 0, Math.PI * 2); ctx.fill();
+
+      // Draw Episode-Specific Towering Boss Silhouette (ZERO shadowBlur, ZERO cheap zombie jumpscare)
+      ctx.save();
+      ctx.translate(cx, cy);
+      const sc = 0.55 + p * 0.52;
+      ctx.scale(sc, sc);
+      ctx.globalAlpha = clamp(p * 1.15, 0, 0.96);
+
+      if (epId === 1) {
+        // Ep1 (404): Tall gaunt entity looming behind glass + crimson sliding handprint + 3 rotating seal rings
+        ctx.fillStyle = '#0c0308';
+        ctx.beginPath();
+        ctx.ellipse(0, -48, 22, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-34, -22, 68, 118);
+        // Crimson sliding handprint streak
+        const handY = lerp(-34, 18, smoothstep(1.1, 2.2, t));
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.78)';
+        ctx.beginPath(); ctx.ellipse(24, handY, 9, 12, 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(20, handY - 20, 3, 18); ctx.fillRect(25, handY - 22, 3, 20); ctx.fillRect(30, handY - 18, 3, 16);
+        // 3 rotating crimson seal rings
+        for (let ri = 0; ri < 3; ri++) {
+          ctx.save();
+          ctx.rotate(nowT * (ri % 2 === 0 ? 1.1 : -1.4) + ri);
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.72)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, -10, 56 + ri * 18, 0, Math.PI * 1.55); ctx.stroke();
+          ctx.restore();
+        }
+      } else if (epId === 2) {
+        // Ep2 (502): Swarm of dark silhouettes slamming iron door + spinning red emergency beacon
+        for (let si = -2; si <= 2; si++) {
+          const sx = si * 34 + Math.sin(nowT * 12 + si * 2) * 3;
+          const sy = Math.abs(si) * 10 - 18 + Math.cos(nowT * 14 + si) * 2;
+          ctx.fillStyle = si === 0 ? '#0b0206' : 'rgba(18, 5, 10, 0.88)';
+          ctx.beginPath(); ctx.arc(sx, sy - 24, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(sx - 22, sy - 8, 44, 88);
+          ctx.fillStyle = '#fb923c';
+          ctx.fillRect(sx - 7, sy - 27, 4, 2); ctx.fillRect(sx + 3, sy - 27, 4, 2);
+        }
+        // Spinning red emergency beacon beam
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.rotate(nowT * 4.8);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+        ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(-120, -90); ctx.lineTo(-120, 10); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(120, 10); ctx.lineTo(120, -90); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (epId === 3) {
+        // Ep3 (108): Towering Ghost Canteen Owner with glowing amber vertical-slit cat eyes
+        ctx.fillStyle = '#0a0308';
+        ctx.beginPath(); ctx.ellipse(0, -46, 30, 32, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-52, -16, 104, 114);
+        // Glowing amber cat eyes with vertical slit pupils
+        for (let side = -1; side <= 1; side += 2) {
+          const ex = side * 14, ey = -48;
+          ctx.fillStyle = '#ffb833';
+          ctx.beginPath(); ctx.ellipse(ex, ey, 9, 4.5, side * -0.18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#080204';
+          ctx.beginPath(); ctx.ellipse(ex, ey, 1.8, 4.3, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (epId === 4) {
+        // Ep4 (307): Towering cybernetic shadow entity + Cyan/Red RGB glitch slices
+        ctx.fillStyle = '#07030e';
+        ctx.beginPath(); ctx.arc(0, -44, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-46, -18, 92, 116);
+        for (let gi = 0; gi < 6; gi++) {
+          const gy = -68 + gi * 26 + Math.sin(nowT * 42 + gi * 3) * 4;
+          const gw = 110 + (gi % 3) * 28;
+          ctx.fillStyle = 'rgba(56, 242, 255, 0.45)';
+          ctx.fillRect(-gw * 0.5 - 6, gy, gw, 3);
+          ctx.fillStyle = 'rgba(255, 34, 68, 0.48)';
+          ctx.fillRect(-gw * 0.5 + 6, gy + 1, gw, 3);
+        }
+        ctx.strokeStyle = '#ff2244';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, -44, 12, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        // Ep5 (Back Gate): Blood Moon Sovereign silhouette towering above bus + 4 counter-rotating crimson seal rings
+        ctx.fillStyle = '#0a0207';
+        ctx.beginPath(); ctx.ellipse(0, -34, 34, 38, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-82, 92); ctx.lineTo(-42, -6); ctx.lineTo(42, -6); ctx.lineTo(82, 92); ctx.closePath(); ctx.fill();
+        // 3 glowing eyes on Sovereign brow
+        ctx.fillStyle = '#fff0ec';
+        ctx.beginPath(); ctx.ellipse(0, -38, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(0, -38, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f87171';
+        ctx.beginPath(); ctx.ellipse(-18, -32, 6, 2.5, 0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(18, -32, 6, 2.5, -0.25, 0, Math.PI * 2); ctx.fill();
+        // 4 counter-rotating crimson seal rings
+        for (let ri = 0; ri < 4; ri++) {
+          ctx.save();
+          ctx.rotate(nowT * (ri % 2 === 0 ? 0.95 : -1.25) + ri * 0.7);
+          ctx.strokeStyle = ri % 2 === 0 ? 'rgba(248, 113, 113, 0.78)' : 'rgba(254, 202, 202, 0.56)';
+          ctx.lineWidth = ri === 0 ? 2.2 : 1.4;
+          ctx.beginPath(); ctx.arc(0, -14, 52 + ri * 19, 0, Math.PI * 1.65); ctx.stroke();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function triggerBossRitual(fromInkstone = false) {
     const night = curNight();
     if (!night || !night.bossSeal) return;
@@ -1618,9 +1916,6 @@
     state.activeEvent = { type: 'boss', timer: 0 };
     state.doorShake = 14;
     addTrauma(0.68);
-    triggerHitStop(0.05);
-    Sfx.slam(true);
-    Sfx.screech();
     spawnDoorDust(22);
     if (curEpisodeId() === 1) {
       npcSay('xiaoming', '我来封住窗户！加油！(Mình canh cửa sổ, cố lên!)', 6000);
@@ -1637,9 +1932,12 @@
       });
     }
     if (fromInkstone) {
-      showToast(`🖋 ${epCfg.inkstoneName} đã mở! Viết tự do ${sc} ấn phong ấn bằng trí nhớ!`, 'ok', 5200);
-      startBossSealBattle();
+      playBossEntranceCinematic(curEpisodeId(), () => {
+        showToast(`🖋 ${epCfg.inkstoneName} đã mở! Viết tự do ${sc} ấn phong ấn bằng trí nhớ!`, 'ok', 4800);
+        startBossSealBattle();
+      });
     } else {
+      try { Sfx.slam(true); Sfx.screech(); } catch (_) {}
       showToast(`🩸 BOSS TRĂNG MÁU TÔNG ${epCfg.doorName.toUpperCase()}!! Chạy ra ${epCfg.doorName} hoặc ${epCfg.inkstoneName} viết ${sc} ấn phong ấn!`, 'err', 6000);
     }
   }
@@ -2199,6 +2497,85 @@
       beginNight(forcedNightIdx !== null ? forcedNightIdx : saved.currentNight);
     } else {
       startNewGame();
+    }
+  }
+
+  let warpTimerIn = 0;
+  let warpTimerOut = 0;
+  let warpSafeguard = 0;
+
+  function clearWarpVisuals() {
+    if (warpTimerIn) { clearTimeout(warpTimerIn); warpTimerIn = 0; }
+    if (warpTimerOut) { clearTimeout(warpTimerOut); warpTimerOut = 0; }
+    if (warpSafeguard) { clearTimeout(warpSafeguard); warpSafeguard = 0; }
+    const vp = rootEl && rootEl.querySelector('.rpg-viewport-full');
+    const warpEl = document.getElementById('rpg-warp-transition');
+    if (vp) {
+      vp.classList.remove('is-warp-in', 'is-warp-out');
+      vp.style.filter = 'none';
+    }
+    if (warpEl) {
+      warpEl.classList.remove('is-in', 'is-out');
+    }
+  }
+
+  function runNightWarpTransition(onMidpoint) {
+    clearWarpVisuals();
+    const vp = rootEl && rootEl.querySelector('.rpg-viewport-full');
+    const warpEl = document.getElementById('rpg-warp-transition');
+    if (!vp || !warpEl) {
+      if (typeof onMidpoint === 'function') onMidpoint();
+      return;
+    }
+    vp.style.filter = '';
+    vp.classList.add('is-warp-in');
+    warpEl.classList.add('is-in');
+    warpTimerIn = setTimeout(() => {
+      warpTimerIn = 0;
+      if (typeof onMidpoint === 'function') onMidpoint();
+      const vp2 = rootEl && rootEl.querySelector('.rpg-viewport-full');
+      const warp2 = document.getElementById('rpg-warp-transition');
+      if (vp2) {
+        vp2.classList.remove('is-warp-in');
+        vp2.classList.add('is-warp-out');
+      }
+      if (warp2) {
+        warp2.classList.remove('is-in');
+        warp2.classList.add('is-out');
+      }
+      warpTimerOut = setTimeout(() => {
+        clearWarpVisuals();
+      }, 270);
+    }, 240);
+    // Hard safeguard: never leave blur stuck
+    warpSafeguard = setTimeout(() => clearWarpVisuals(), 720);
+  }
+
+  function spawnRoadmapNodeBurst(btnEl) {
+    if (!btnEl) return;
+    const host = btnEl.closest('.rpg-smap-node-wrap') || btnEl;
+    const burst = document.createElement('div');
+    burst.className = 'rpg-node-burst';
+    let sparks = '<span class="rpg-node-ring r1"></span><span class="rpg-node-ring r2"></span>';
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+      const dist = 28 + Math.random() * 28;
+      const dx = (Math.cos(ang) * dist).toFixed(1);
+      const dy = (Math.sin(ang) * dist).toFixed(1);
+      const col = i % 3 === 0 ? '#fde047' : '#f87171';
+      sparks += `<span class="rpg-node-spark" style="--dx:${dx}px;--dy:${dy}px;--sc:${col};"></span>`;
+    }
+    burst.innerHTML = sparks;
+    host.appendChild(burst);
+    setTimeout(() => { if (burst.isConnected) burst.remove(); }, 580);
+
+    // Pulse S-curve path highlight
+    const svgPath = rootEl && rootEl.querySelector('.rpg-smap-svg .rpg-smap-glow-path');
+    if (svgPath) {
+      svgPath.classList.remove('is-pulse-surge');
+      void svgPath.getBoundingClientRect();
+      svgPath.classList.add('is-pulse-surge');
+      setTimeout(() => svgPath.classList.remove('is-pulse-surge'), 520);
     }
   }
 
@@ -4229,53 +4606,55 @@
     }
   }
 
-  function updateBloodMoonSequence(dt) {
+  function updateBloodMoonSequence(rawDt) {
     const seq = state.bloodMoonSeq;
     if (!seq.active) return;
-    seq.t += dt;
+    // Clamp cinematic step so a single slow frame NEVER makes eyelid opening jump
+    const animDt = Math.min(rawDt, 0.025);
+    seq.t += animDt;
     const animT = clamp(seq.t / 3.2, 0, 1);
     state.bloodMoonAnimT = animT;
     state.eclipseTimer = animT * 5.5;
 
-    // Continuous eyelid opening curve across all 5 episodes (0.42 -> 0.78 of 3.2s)
-    state.eyelidOpen = animT < 0.42 ? 0 : easeOutExpo(clamp((animT - 0.42) / 0.36, 0, 1));
+    // Continuous smoothstep + easeOutQuint eyelid curve with 1 natural quick squint micro-dip before snapping wide
+    const prevLid = state.eyelidOpen;
+    const baseOpen = easeOutQuint(smoothstep(0.28, 0.78, animT));
+    const squintDip = Math.sin(smoothstep(0.52, 0.66, animT) * Math.PI) * 0.14;
+    state.eyelidOpen = clamp(baseOpen - squintDip, 0, 1);
+    state.eyeLidVel = (state.eyelidOpen - prevLid) / Math.max(0.004, animDt);
+    state.eyePrevLid = state.eyelidOpen;
 
-    // Camera push-in toward moon/window, then ease back smoothly at the end
-    if (animT < 0.84) {
-      cam.targetZoom = 1.11;
-      cam.targetX = 0;
-      cam.targetY = 24;
-    } else {
-      cam.targetZoom = 1.0;
-      cam.targetX = 0;
-      cam.targetY = 0;
-      if (!seq.bgmSwitched) {
-        seq.bgmSwitched = true;
-        Sfx.setAmbient('blood', 1.6);
-      }
+    // Smooth camera push-in toward moon/window, then ease back seamlessly
+    const zoomBlend = smoothstep(0.04, 0.28, animT) * (1 - smoothstep(0.80, 0.98, animT));
+    cam.targetZoom = lerp(1.0, 1.11, zoomBlend);
+    cam.targetX = 0;
+    cam.targetY = lerp(0, 24, zoomBlend);
+
+    if (animT >= 0.84 && !seq.bgmSwitched) {
+      seq.bgmSwitched = true;
+      Sfx.setAmbient('blood', 1.6);
     }
 
-    // 250ms -24dB silence vacuum right before compress/bounce burst (animT >= 0.34)
-    if (animT >= 0.34 && !seq.silenceDipped) {
+    // 250ms -24dB silence vacuum right before compress/bounce burst (animT >= 0.30)
+    if (animT >= 0.30 && !seq.silenceDipped) {
       seq.silenceDipped = true;
       Sfx.dipBgm(-24, 0.25);
     }
 
-    // Impact burst + hit-stop + 2 concentric crimson shockwaves + chroma split + banner (animT >= 0.48)
-    if (animT >= 0.48 && !seq.hitDone) {
+    // Impact burst + trauma + shockwaves (ZERO DOM writes during active eyelid split!)
+    if (animT >= 0.46 && !seq.hitDone) {
       seq.hitDone = true;
       state.eclipseEyeFired = true;
-      triggerHitStop(0.05);
-      addTrauma(0.85);
+      addTrauma(0.82);
       Sfx.bloodMoonImpact();
       state.shockwaves.push({ r: 24, maxR: 1450, alpha: 0.92, width: 6, col: '239,68,68', spd: 1820 });
       state.shockwaves.push({ r: 10, maxR: 1200, alpha: 0.68, width: 3.5, col: '248,113,113', spd: 1460 });
       state.chromaTimer = 0.42;
-      state.chromaAmp = 5.0;
-      state.screenFlash = 0.40;
+      state.chromaAmp = 5.2;
+      state.screenFlash = 0.38;
       state.flashColor = '220,38,38';
       const wRect = curEpisodeConfig().hasWindow ? WIN : { cx: 320, cy: 48, w: 140, h: 72 };
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 24; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 28 + Math.random() * 95;
         spawnParticle(
@@ -4289,16 +4668,20 @@
           248, 86, 86, 0.85, 16
         );
       }
+    }
+
+    // Defer HTML banner to animT >= 0.74 (after eyelid split is mostly complete -> zero mid-open stutter!)
+    if (animT >= 0.74 && !seq.bannerShown) {
+      seq.bannerShown = true;
       const bn = document.getElementById('rpg-bm-banner');
-      if (bn && !seq.bannerShown) {
-        seq.bannerShown = true;
+      if (bn) {
         bn.classList.remove('is-fade');
         bn.classList.add('is-show');
       }
     }
 
-    // NPCs startle squash/rebound + exclamation mark + face moon (animT >= 0.62)
-    if (animT >= 0.62 && !seq.npcStartled) {
+    // NPCs startle squash/rebound + face moon
+    if (animT >= 0.64 && !seq.npcStartled) {
       seq.npcStartled = true;
       state.npcs.forEach((npc) => {
         npc.startleTimer = 0.42;
@@ -4309,19 +4692,21 @@
       });
     }
 
-    // Fade HTML banner smoothly near sequence end (animT >= 0.88)
-    if (animT >= 0.88 && !seq.bannerHidden) {
+    // Fade HTML banner smoothly near sequence end (animT >= 0.90)
+    if (animT >= 0.90 && !seq.bannerHidden) {
       seq.bannerHidden = true;
       const bn = document.getElementById('rpg-bm-banner');
       if (bn) bn.classList.add('is-fade');
     }
 
-    // Complete at 3.20s — MANDATORY: release Mutex to FREE (seq.active = false)
-    if (seq.t >= 3.20) {
+    // Complete at 3.20s (or 4.2s wall-clock safeguard) — MANDATORY: release Mutex to FREE
+    const wallElapsed = seq.wallStartMs ? (performance.now() - seq.wallStartMs) : 0;
+    if (seq.t >= 3.20 || wallElapsed >= 4200) {
       seq.active = false;
       state.bloodMoonAnimT = 1;
       state.eclipseTimer = 5.5;
       state.eyelidOpen = 0.96;
+      state.eyeLidVel = 0;
       if (!seq.bgmSwitched) {
         seq.bgmSwitched = true;
         Sfx.setAmbient('blood', 1.6);
@@ -4413,6 +4798,21 @@
     showToast(`🐱 MÈO ĐEN RÍT DỮ DỘI Ở BÀN INOX SỐ ${tableIdx + 1}! Bật Đèn pin [F] rọi gầm bàn đó 2s!`, 'err', 4800);
   }
 
+  function isPointInFlashlightCone(tx, ty, maxRange = 310) {
+    if (!state.flashlightOn || state.battery <= 0 || state.overlay) return false;
+    const ox = state.player.x;
+    const oy = state.player.y - 18;
+    const dx = tx - ox;
+    const dy = ty - oy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxRange) return false;
+    if (dist < 42) return true;
+    const angTo = Math.atan2(dy, dx);
+    let diff = Math.abs(angTo - state.player.beamAngle) % (Math.PI * 2);
+    if (diff > Math.PI) diff = Math.PI * 2 - diff;
+    return diff < 0.54;
+  }
+
   function updateEpisode2And3(dt, simDt, isReading) {
     const ep = curEpisodeId();
     const nightNum = state.nightIdx + 1;
@@ -4440,61 +4840,61 @@
         }
       }
 
-      // 2. Floor Crawler (Nights 7-9 after 00:00)
-      if (isBlood && nightNum >= 7 && state.timeSec < NIGHT_DURATION_SEC - 22) {
-        if (!state.crawler) {
-          if (!isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
-            state.crawlerNextIn -= simDt;
-            if (state.crawlerNextIn <= 0) {
-              state.crawlerNextIn = 52 + Math.random() * 18;
-              triggerEp2Crawler();
-            }
+      // 2. Floor Crawler — auto-spawn ONLY after 00:00 (Nights 7-9); active update ALWAYS runs!
+      if (!state.crawler) {
+        if (isBlood && nightNum >= 7 && state.timeSec < NIGHT_DURATION_SEC - 22 && !isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
+          state.crawlerNextIn -= simDt;
+          if (state.crawlerNextIn <= 0) {
+            state.crawlerNextIn = 52 + Math.random() * 18;
+            triggerEp2Crawler();
+          }
+        }
+      } else {
+        const cr = state.crawler;
+        cr.timer = Math.max(0, cr.timer - dt);
+        cr.scratchAcc += dt;
+        if (cr.scratchAcc >= 1.8) { cr.scratchAcc = 0; Sfx.crawlerScratch(); }
+        const targetNpc = state.npcs.find((n) => n.id === 'nhien' && !n.exhausted);
+        const tx = targetNpc ? targetNpc.x : state.player.x;
+        const ty = targetNpc ? targetNpc.y : state.player.y;
+        const dx = tx - cr.x, dy = ty - cr.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        cr.x += (dx / dist) * 24 * dt;
+        cr.y += (dy / dist) * 24 * dt;
+
+        // Unified flashlight hit-test (checks both crawler body and [!] marker!)
+        const lit = isPointInFlashlightCone(cr.x, cr.y - 6, 300) || isPointInFlashlightCone(cr.x, cr.y - 24, 300);
+        cr.lit = lit;
+        if (lit) {
+          cr.burn = Math.min(2.2, cr.burn + dt);
+          cr.burnProgress = clamp(cr.burn / 2.2, 0, 1);
+          if (Math.random() < dt * 10) {
+            spawnParticle('steam', cr.x + (Math.random() - 0.5) * 14, cr.y - 8, (Math.random() - 0.5) * 18, -22, 0.45, 2.2, 254, 240, 138, 0.72, 0);
+          }
+          if (Math.random() < dt * 4.5) Sfx.shadowBurn();
+          if (cr.burn >= 2.2) {
+            state.crawler = null;
+            state.air = Math.min(100, state.air + 5);
+            startEventBreather();
+            spawnFloatText('✓ Thiêu rụi Crawler! +5% Tỉnh táo', '#fde047');
+            showToast('🔦 Đã rọi Đèn pin xua tan Zombie Bò Khe Sàn (+5% Tỉnh táo)!', 'ok', 3400);
           }
         } else {
-          const cr = state.crawler;
-          cr.timer -= dt;
-          cr.scratchAcc += dt;
-          if (cr.scratchAcc >= 1.8) { cr.scratchAcc = 0; Sfx.crawlerScratch(); }
-          const targetNpc = state.npcs.find((n) => n.id === 'nhien' && !n.exhausted);
-          const tx = targetNpc ? targetNpc.x : state.player.x;
-          const ty = targetNpc ? targetNpc.y : state.player.y;
-          const dx = tx - cr.x, dy = ty - cr.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          cr.x += (dx / dist) * 24 * dt;
-          cr.y += (dy / dist) * 24 * dt;
+          cr.burn = Math.max(0, cr.burn - dt * 0.32);
+          cr.burnProgress = clamp(cr.burn / 2.2, 0, 1);
+        }
 
-          // Check flashlight beam burn (2.2s)
-          let lit = false;
-          if (state.flashlightOn && state.battery > 0) {
-            const angTo = Math.atan2(cr.y - (state.player.y - 16), cr.x - state.player.x);
-            let diff = Math.abs(angTo - state.player.beamAngle);
-            if (diff > Math.PI) diff = Math.PI * 2 - diff;
-            if (diff < 0.44 && Math.hypot(cr.x - state.player.x, cr.y - state.player.y) < 260) lit = true;
-          }
-          if (lit) {
-            cr.burn += dt;
-            if (Math.random() < 0.25) Sfx.shadowBurn();
-            if (cr.burn >= 2.2) {
-              state.crawler = null;
-              startEventBreather();
-              spawnFloatText('✓ Thiêu rụi Crawler!', '#fde047');
-              showToast('🔦 Đã rọi Đèn pin xua tan Zombie Bò Khe Sàn!', 'ok', 3400);
-            }
+        if (state.crawler && (cr.timer <= 0 || dist < 18)) {
+          state.crawler = null;
+          startEventBreather();
+          state.impactVignette = 0.82;
+          if (targetNpc && !state.infectedNpcId) {
+            triggerEp2NpcBite();
           } else {
-            cr.burn = Math.max(0, cr.burn - dt * 0.4);
-          }
-
-          if (state.crawler && (cr.timer <= 0 || dist < 18)) {
-            state.crawler = null;
-            startEventBreather();
-            if (targetNpc && !state.infectedNpcId) {
-              triggerEp2NpcBite();
-            } else {
-              state.air = Math.max(0, state.air - 22);
-              state.doorHp = Math.max(0, state.doorHp - 15);
-              Sfx.screech(); addTrauma(0.6);
-              showToast('🪳 Crawler cào trúng bạn! (-22% Tỉnh táo, -15% Cửa)', 'err', 4200);
-            }
+            state.air = Math.max(0, state.air - 22);
+            state.doorHp = Math.max(0, state.doorHp - 15);
+            Sfx.screech(); addTrauma(0.68);
+            showToast('🪳 Crawler cào trúng bạn! (-22% Tỉnh táo, -15% Cửa)', 'err', 4200);
           }
         }
       }
@@ -4606,48 +5006,55 @@
         }
       }
 
-      // 3. Under-Table Lurker (Nights 12-13 after 00:00)
-      if (isBlood && nightNum >= 12 && state.timeSec < NIGHT_DURATION_SEC - 20) {
-        if (!state.underTableLurker) {
-          if (!isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
-            state.lurkerTableNextIn -= simDt;
-            if (state.lurkerTableNextIn <= 0) {
-              state.lurkerTableNextIn = 50 + Math.random() * 16;
-              triggerEp3TableLurker();
+      // 3. Under-Table Lurker — auto-spawn ONLY after 00:00 (Nights 12-13); active update ALWAYS runs!
+      if (!state.underTableLurker) {
+        if (isBlood && nightNum >= 12 && state.timeSec < NIGHT_DURATION_SEC - 20 && !isReading && !isMajorEventActive() && state.eventBreatherSec <= 0) {
+          state.lurkerTableNextIn -= simDt;
+          if (state.lurkerTableNextIn <= 0) {
+            state.lurkerTableNextIn = 50 + Math.random() * 16;
+            triggerEp3TableLurker();
+          }
+        }
+      } else {
+        const ul = state.underTableLurker;
+        ul.timer = Math.max(0, ul.timer - dt);
+        // Unified bgDrawRect-aligned flashlight cone hit-test on BOTH under-table shadow AND [!] marker!
+        const lit = isPointInFlashlightCone(ul.x, ul.y + 14, 320) || isPointInFlashlightCone(ul.x, ul.y - 22, 320);
+        ul.lit = lit;
+        if (lit) {
+          ul.burn = Math.min(2.0, ul.burn + dt);
+          ul.burnProgress = clamp(ul.burn / 2.0, 0, 1);
+          if (Math.random() < dt * 12) {
+            spawnParticle('steam', ul.x + (Math.random() - 0.5) * 20, ul.y + 12, (Math.random() - 0.5) * 22, -26, 0.5, 2.5, 254, 240, 138, 0.78, 0);
+          }
+          if (Math.random() < dt * 4.5) Sfx.shadowBurn();
+          if (ul.burn >= 2.0) {
+            for (let pi = 0; pi < 12; pi++) {
+              spawnParticle('steam', ul.x + (Math.random() - 0.5) * 24, ul.y + 14, (Math.random() - 0.5) * 44, -20 - Math.random() * 28, 0.7, 3.2, 180, 190, 210, 0.65, 0);
             }
-          }
-        } else {
-          const ul = state.underTableLurker;
-          ul.timer -= dt;
-          let lit = false;
-          if (state.flashlightOn && state.battery > 0) {
-            const angTo = Math.atan2(ul.y - (state.player.y - 16), ul.x - state.player.x);
-            let diff = Math.abs(angTo - state.player.beamAngle);
-            if (diff > Math.PI) diff = Math.PI * 2 - diff;
-            if (diff < 0.44 && Math.hypot(ul.x - state.player.x, ul.y - state.player.y) < 280) lit = true;
-          }
-          if (lit) {
-            ul.burn += dt;
-            if (Math.random() < 0.25) Sfx.shadowBurn();
-            if (ul.burn >= 2.0) {
-              state.underTableLurker = null;
-              state.blackCat.hissing = false;
-              startEventBreather();
-              spawnFloatText('✓ Xua Quái Gầm Bàn!', '#fde047');
-              showToast('🔦 Đã rọi Đèn pin đốt tan Quái Gầm Bàn! Mèo Đen đã dịu lại.', 'ok', 3600);
-            }
-          } else {
-            ul.burn = Math.max(0, ul.burn - dt * 0.4);
-          }
-          if (state.underTableLurker && ul.timer <= 0) {
             state.underTableLurker = null;
             state.blackCat.hissing = false;
-            state.air = Math.max(0, state.air - 24);
-            state.battery = Math.max(0, state.battery - 15);
-            Sfx.screech(); addTrauma(0.65);
+            state.air = Math.min(100, state.air + 5);
             startEventBreather();
-            showToast('🐾 Quái Gầm Bàn lao ra tấn công! (-24% Tỉnh táo, -15% Pin)', 'err', 4500);
+            Sfx.shadowBurn();
+            spawnFloatText('✓ Xua Quái Gầm Bàn! +5% Tỉnh táo', '#fde047');
+            showToast('🔦 Đã rọi Đèn pin đốt tan Quái Gầm Bàn (+5% Tỉnh táo)! Mèo Đen đã dịu lại.', 'ok', 3600);
           }
+        } else {
+          ul.burn = Math.max(0, ul.burn - dt * 0.30);
+          ul.burnProgress = clamp(ul.burn / 2.0, 0, 1);
+        }
+        if (state.underTableLurker && ul.timer <= 0) {
+          state.underTableLurker = null;
+          state.blackCat.hissing = false;
+          state.air = Math.max(0, state.air - 24);
+          state.battery = Math.max(0, state.battery - 15);
+          state.impactVignette = 0.88;
+          state.screenFlash = 0.36;
+          state.flashColor = '220,38,38';
+          Sfx.screech(); addTrauma(0.75);
+          startEventBreather();
+          showToast('🐾 Hết 14s! Quái Gầm Bàn lao ra vồ bạn (-24% Tỉnh táo, -15% Pin)!', 'err', 4800);
         }
       }
     }
@@ -5045,6 +5452,12 @@
       updateBloodMoonSequence(dt);
     }
 
+    // ---- 3.4s 5-Episode Boss Entrance Cinematic ----
+    if (state.bossCinematic) {
+      updateBossCinematic(dt);
+      return;
+    }
+
     if (state.bloodTriggered) {
       if (!state.bloodMoonSeq.active) {
         state.bloodMoonAnimT = 1;
@@ -5373,6 +5786,50 @@
         if (state.lockedDoorSec > 150) {
           sanityDrain += 0.38;
         }
+
+        // Curtain Risk-Reward Balance (Episodes 1-4 ONLY; skip Ep5 outdoor)
+        const epHasWin = curEpisodeConfig().hasWindow;
+        if (epHasWin) {
+          if (state.curtainClosed) {
+            state.curtainClosedTime += dt;
+            if (state.curtainClosedTime > 5) {
+              state.curtainSuffocation = clamp(((state.curtainClosedTime - 5) / 23) * 100, 0, 100);
+              const suffSanity = state.curtainClosedTime > 20 ? 2.6 : lerp(1.2, 2.2, clamp((state.curtainClosedTime - 5) / 15, 0, 1));
+              sanityDrain += suffSanity;
+              // +35% extra battery drain while sealed behind closed curtains
+              if ((state.flashlightOn || state.roomLightOn) && state.battery > 0) {
+                state.battery = Math.max(0, state.battery - (state.flashlightOn ? 0.84 : 0.14) * dt);
+              }
+              if (state.curtainSuffocation >= 25 && !state.curtainHintShown) {
+                state.curtainHintShown = true;
+                showToast('🌫 Đóng rèm lâu tích Ngột Khí — tụt Tỉnh táo & hao Pin nhanh hơn! Hãy mở rèm khi mắt không quét.', 'err', 4600);
+              }
+            }
+            if (state.curtainClosedTime >= 28) {
+              state.curtainScratchAcc += dt;
+              if (state.curtainScratchAcc >= 6.0) {
+                state.curtainScratchAcc = 0;
+                state.air = Math.max(0, state.air - 8);
+                addTrauma(0.38);
+                Sfx.crawlerScratch();
+                showToast('🪟 Thứ bên ngoài cào kính rèm dữ dội! (-8% Tỉnh táo · Mở rèm giải ngột!)', 'err', 3600);
+              }
+            }
+          } else {
+            state.curtainClosedTime = Math.max(0, state.curtainClosedTime - dt * 6);
+            state.curtainSuffocation = Math.max(0, state.curtainSuffocation - dt * 28);
+            state.curtainScratchAcc = 0;
+            // Gentle +0.8%/s Sanity recovery when curtains are OPEN and no active window threat
+            if (state.eyeSweep.phase === 'idle' && !state.windowShadow.active && !state.shadowLurker && state.air < 100) {
+              state.air = Math.min(100, state.air + 0.8 * dt);
+            }
+          }
+        } else {
+          state.curtainClosedTime = 0;
+          state.curtainSuffocation = 0;
+          state.curtainScratchAcc = 0;
+        }
+
         if (sanityDrain > 0) {
           state.air = Math.max(0, state.air - sanityDrain * simDt);
         }
@@ -6066,11 +6523,21 @@
       g.restore();
     };
 
-    // Draw 4-5 motion-blur ghost trails behind current pupil
-    for (let ti = 0; ti < trail.length; ti++) {
-      const tp = trail[ti];
-      const frac = (ti + 1) / (trail.length + 1);
-      drawPupilCore(tp.x * opts.trailScaleX, tp.y * opts.trailScaleY, 0.08 + frac * 0.20, true);
+    // 7-Copy Velocity-Based Directional Pupil Motion Blur (visible at 144Hz-240Hz!)
+    const vxPx = (state.eyePupilVx || 0) * (opts.trailScaleX || 8);
+    const vyPx = (state.eyePupilVy || 0) * (opts.trailScaleY || 5);
+    const speedPx = Math.hypot(vxPx, vyPx);
+    if (speedPx > 1.2 || trail.length > 0) {
+      const smearLen = clamp(speedPx * 0.24, 6, 22);
+      const dirX = speedPx > 0.5 ? (vxPx / speedPx) : (trail.length ? (gx - trail[0].x * opts.trailScaleX) : 0);
+      const dirY = speedPx > 0.5 ? (vyPx / speedPx) : (trail.length ? (gy - trail[0].y * opts.trailScaleY) : 0);
+      const normD = Math.hypot(dirX, dirY) || 1;
+      const ux = dirX / normD, uy = dirY / normD;
+      for (let si = 7; si >= 1; si--) {
+        const f = si / 7;
+        const off = f * smearLen;
+        drawPupilCore(gx - ux * off, gy - uy * off, 0.24 * (1 - f * 0.82), true);
+      }
     }
     drawPupilCore(gx, gy, 1.0, false);
 
@@ -6082,6 +6549,27 @@
     g.fillRect(-rx, -openH * 1.1, rx * 2, openH * 0.9);
 
     g.restore(); // end eyelid clip
+
+    // Directional Eyelid Motion Blur when opening/blinking rapidly
+    const lidSpeed = Math.abs(state.eyeLidVel || 0);
+    if (lidSpeed > 0.35) {
+      const lidDir = Math.sign(state.eyeLidVel || 1);
+      const blurSpan = clamp(lidSpeed * 4.5, 4, 14);
+      g.save();
+      for (let li = 1; li <= 4; li++) {
+        const lf = li / 4;
+        const ghostH = clamp(openH - lidDir * lf * blurSpan, 1, ry * 1.15);
+        g.strokeStyle = `rgba(220, 38, 38, ${(0.24 * (1 - lf * 0.75)).toFixed(3)})`;
+        g.lineWidth = Math.max(1.2, rx * 0.08 * (1 - lf * 0.3));
+        g.beginPath();
+        g.moveTo(-rx, 0);
+        g.quadraticCurveTo(0, -ghostH * 1.48, rx, 0);
+        g.quadraticCurveTo(0, ghostH * 1.48, -rx, 0);
+        g.closePath();
+        g.stroke();
+      }
+      g.restore();
+    }
 
     // Thick black upper & lower eyelid rims (almond frame)
     g.strokeStyle = '#070204';
@@ -6118,43 +6606,38 @@
     g.globalCompositeOperation = 'source-over';
 
     // ========================================================
-    // PHASE A (animT < 0.38): ECLIPSE SHADOW SLIDING OVER GOLDEN MOON + CORONA FLARE
+    // PHASE A (animT < 0.28): ECLIPSE SHADOW SLIDE + CRIMSON SLIT GLOW (NO BLACKOUT DESYNC!)
     // ========================================================
-    if (isSeq && animT < 0.38) {
-      const mR = Math.round(lerp(248, 232, preT));
-      const mG = Math.round(lerp(222, 128, preT));
-      const mB = Math.round(lerp(154, 56, preT));
-      const mg = g.createRadialGradient(cx, cy, 4, cx, cy, r * 1.8);
-      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.52)`);
+    if (isSeq && animT < 0.28) {
+      const mR = Math.round(lerp(248, 224, preT));
+      const mG = Math.round(lerp(222, 92, preT));
+      const mB = Math.round(lerp(154, 48, preT));
+      const mg = g.createRadialGradient(cx, cy, 4, cx, cy, r * 2.1);
+      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.50)`);
+      mg.addColorStop(0.55, `rgba(185,28,28,${(0.24 * smoothstep(0.10, 0.28, animT)).toFixed(3)})`);
       mg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = mg;
-      g.beginPath(); g.arc(cx, cy, r * 1.8, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx, cy, r * 2.1, 0, Math.PI * 2); g.fill();
 
       g.fillStyle = `rgb(${mR},${mG},${mB})`;
       g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
 
-      const ep = easeInOutQuint(clamp(animT / 0.36, 0, 1));
-      const shX = cx + (1 - ep) * (r * 2.15);
-      g.fillStyle = '#120408';
-      g.beginPath(); g.arc(shX, cy, r + 1.2, 0, Math.PI * 2); g.fill();
+      const ep = easeInOutQuint(clamp(animT / 0.28, 0, 1));
+      const shX = cx + (1 - ep) * (r * 2.1);
+      g.fillStyle = 'rgba(24, 5, 10, 0.92)';
+      g.beginPath(); g.arc(shX, cy, r + 0.8, 0, Math.PI * 2); g.fill();
 
-      if (animT >= 0.26) {
-        const flareP = smoothstep(0.26, 0.38, animT);
+      // Piercing crimson eye-slit glow bleeding through eclipse shadow from animT >= 0.16
+      if (animT >= 0.16) {
+        const slitP = smoothstep(0.16, 0.28, animT);
         g.save();
         g.globalCompositeOperation = 'lighter';
-        g.translate(cx, cy);
-        g.rotate(t * 0.65);
-        for (let ray = 0; ray < 8; ray++) {
-          const ra = (ray * Math.PI) / 4;
-          const len = r * (1.2 + flareP * 1.45 + (ray % 2) * 0.35);
-          const rg = g.createLinearGradient(0, 0, Math.cos(ra) * len, Math.sin(ra) * len);
-          rg.addColorStop(0, `rgba(255,140,80,${(0.80 * flareP).toFixed(2)})`);
-          rg.addColorStop(0.55, `rgba(239,68,68,${(0.45 * flareP).toFixed(2)})`);
-          rg.addColorStop(1, 'rgba(239,68,68,0)');
-          g.strokeStyle = rg;
-          g.lineWidth = ray % 2 === 0 ? 3.0 : 1.6;
-          g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(ra) * len, Math.sin(ra) * len); g.stroke();
-        }
+        g.strokeStyle = `rgba(248, 86, 86, ${(0.82 * slitP).toFixed(2)})`;
+        g.lineWidth = 1.4 + slitP * 2.0;
+        g.beginPath();
+        g.moveTo(cx - r * 0.78 * slitP, cy);
+        g.lineTo(cx + r * 0.78 * slitP, cy);
+        g.stroke();
         g.restore();
       }
       g.restore();
@@ -6162,58 +6645,81 @@
     }
 
     // ========================================================
-    // PHASE B (0.36 -> 0.56): COMPRESS -> BOUNCE + 5-LAYER RADIAL ZOOM MOTION BLUR
+    // PHASE B (0.28 -> 0.62 & RUSH): COMPRESS/BOUNCE + 8-LAYER RADIAL ZOOM MOTION BLUR + CHROMA SPLIT
     // ========================================================
     let bounceScale = 1.0;
-    if (isSeq && animT < 0.58) {
-      if (animT < 0.44) {
-        bounceScale = lerp(1.0, 0.84, smoothstep(0.36, 0.44, animT));
+    let zoomBlurStrength = 0;
+    if (isSeq && animT < 0.62) {
+      if (animT < 0.40) {
+        bounceScale = lerp(1.0, 0.86, smoothstep(0.28, 0.40, animT));
+        zoomBlurStrength = smoothstep(0.32, 0.40, animT) * 0.45;
       } else {
-        const bp = smoothstep(0.44, 0.58, animT);
-        bounceScale = bp < 0.42
-          ? lerp(0.84, 1.24, bp / 0.42)
-          : lerp(1.24, 1.0, (bp - 0.42) / 0.58);
+        const bp = smoothstep(0.40, 0.62, animT);
+        bounceScale = bp < 0.36
+          ? lerp(0.86, 1.24, easeOutQuint(bp / 0.36))
+          : lerp(1.24, 1.0, smoothstep(0.36, 1.0, bp));
+        zoomBlurStrength = 1 - Math.abs((animT - 0.48) / 0.14);
       }
-      // 5-layer radial zoom motion blur rings during burst
-      if (animT >= 0.42) {
-        const zBurst = 1 - Math.abs((animT - 0.50) / 0.08);
-        const zAlpha = clamp(zBurst, 0, 1);
-        if (zAlpha > 0.02) {
-          g.save();
-          g.globalCompositeOperation = 'lighter';
-          for (let zi = 1; zi <= 5; zi++) {
-            const zr = r * (1.0 + zi * 0.17 * (0.6 + zAlpha * 0.7));
-            g.strokeStyle = `rgba(248, 86, 86, ${(zAlpha * (0.36 - zi * 0.055)).toFixed(3)})`;
-            g.lineWidth = Math.max(1.2, 4.2 - zi * 0.55);
-            g.beginPath(); g.arc(cx, cy, zr, 0, Math.PI * 2); g.stroke();
-          }
-          g.restore();
-        }
+    } else if (rushActive) {
+      zoomBlurStrength = Math.max(0, Math.sin(t * 7.2)) * 0.55;
+    }
+
+    zoomBlurStrength = clamp(zoomBlurStrength, 0, 1);
+    if (zoomBlurStrength > 0.03) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      // 8 concentric expanding rings sliding alpha 0.26 -> 0.03
+      for (let zi = 0; zi < 8; zi++) {
+        const frac = zi / 7;
+        const zr = r * (1.02 + frac * (0.95 + zoomBlurStrength * 0.65));
+        const zA = zoomBlurStrength * lerp(0.26, 0.03, frac);
+        g.strokeStyle = `rgba(248, 72, 72, ${zA.toFixed(3)})`;
+        g.lineWidth = Math.max(1.0, 4.4 - frac * 3.0);
+        g.beginPath(); g.arc(cx, cy, zr, 0, Math.PI * 2); g.stroke();
       }
+      // Chromatic separation (±5px Red / Cyan offset rings)
+      const chOff = 5 * zoomBlurStrength;
+      g.strokeStyle = `rgba(56, 242, 255, ${(0.24 * zoomBlurStrength).toFixed(3)})`;
+      g.lineWidth = 2.0;
+      g.beginPath(); g.arc(cx - chOff, cy, r * 1.12, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = `rgba(255, 34, 68, ${(0.28 * zoomBlurStrength).toFixed(3)})`;
+      g.beginPath(); g.arc(cx + chOff, cy, r * 1.12, 0, Math.PI * 2); g.stroke();
+
+      // 12 radial speed streaks around moon disc
+      for (let sr = 0; sr < 12; sr++) {
+        const sa = (sr * Math.PI * 2) / 12 + t * 0.35;
+        const r0 = r * (1.05 + (sr % 2) * 0.14);
+        const r1 = r * (1.45 + zoomBlurStrength * 0.85 + (sr % 3) * 0.18);
+        g.strokeStyle = `rgba(254, 165, 165, ${(0.28 * zoomBlurStrength).toFixed(3)})`;
+        g.lineWidth = sr % 2 === 0 ? 1.8 : 1.1;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(sa) * r0, cy + Math.sin(sa) * r0);
+        g.lineTo(cx + Math.cos(sa) * r1, cy + Math.sin(sa) * r1);
+        g.stroke();
+      }
+      g.restore();
     }
 
     const pulse = (1 + Math.sin(t * (sweepActive ? 8.5 : (rushActive ? 6.5 : 2.9))) * (sweepActive ? 0.055 : 0.032)) * bounceScale;
     const discR = r * pulse;
 
-    // Lock eyelidOpen: during 00:00 opens 0 -> 1; after 00:00 always 0.92 -> 1.0 with 0.18s blink every 5-8s
+    // Lock eyelidOpen: smooth continuous curve during 00:00; 0.92 -> 1.0 post-00:00 with 0.18s blink
     const blinkClose = (isSeq || sweepActive) ? 0 : Math.sin(st.eyeBlink);
     const baseOpen = isSeq ? st.eyelidOpen : clamp(st.eyelidOpen || 0.96, 0.92, 1.0);
-    const lidAmt = Math.max(0.04, baseOpen * (1 - blinkClose * 0.92));
+    const lidAmt = Math.max(0.03, baseOpen * (1 - blinkClose * 0.92));
 
-    // Compute gaze target (during animT 0.72->1.0 performs a full menacing glance sweep!)
+    // Compute gaze target (during animT 0.70->1.0 performs a full menacing glance sweep!)
     let targetNx = 0, targetNy = 0;
-    if (isSeq && animT >= 0.70 && animT < 1.0) {
-      const gp = (animT - 0.70) / 0.30;
+    if (isSeq && animT >= 0.68 && animT < 1.0) {
+      const gp = (animT - 0.68) / 0.32;
       const gAng = gp * Math.PI * 2.2 - Math.PI * 0.5;
-      targetNx = Math.cos(gAng) * 0.92;
-      targetNy = Math.sin(gAng) * 0.45;
+      targetNx = Math.cos(gAng) * 0.94;
+      targetNy = Math.sin(gAng) * 0.48;
     } else if (epId === 3) {
-      // Ep3 predator eye darts rapidly horizontally
-      const dart = Math.sin(t * (sweepActive ? 7.5 : 3.4)) * 0.85 + Math.sin(t * 9.2) * 0.15;
+      const dart = Math.sin(t * (sweepActive ? 7.8 : 3.6)) * 0.88 + Math.sin(t * 9.5) * 0.14;
       targetNx = clamp(dart, -1, 1);
       targetNy = clamp((st.lookY - cy) / 260, -0.35, 0.35);
     } else if (epId === 2) {
-      // Ep2 staring constricted eye with nervous micro-jitter
       const ang = Math.atan2(st.lookY - cy, st.lookX - cx);
       const d = Math.min(0.75, Math.hypot(st.lookX - cx, st.lookY - cy) / 220);
       targetNx = Math.cos(ang) * d + Math.sin(t * 37) * 0.12;
@@ -6225,14 +6731,18 @@
       targetNy = Math.sin(ang) * d * 0.52;
     }
 
-    // Update smooth gaze & 5-sample motion-blur trail
-    state.eyeGazeX = lerp(state.eyeGazeX, targetNx, 0.32);
-    state.eyeGazeY = lerp(state.eyeGazeY, targetNy, 0.32);
-    const moveDelta = Math.hypot(targetNx - state.eyeGazeX, targetNy - state.eyeGazeY);
-    if (moveDelta > 0.035 || isSeq || epId === 3 || sweepActive) {
-      state.eyeTrail.push({ x: state.eyeGazeX, y: state.eyeGazeY });
-      if (state.eyeTrail.length > 5) state.eyeTrail.shift();
-    } else if (state.eyeTrail.length > 0) {
+    // Update velocity-tracked gaze & 165ms time-windowed ring-buffer (144Hz-240Hz invariant!)
+    const nowMs = performance.now();
+    const prevGx = state.eyeGazeX;
+    const prevGy = state.eyeGazeY;
+    state.eyeGazeX = lerp(state.eyeGazeX, targetNx, 0.28);
+    state.eyeGazeY = lerp(state.eyeGazeY, targetNy, 0.28);
+    const instVx = (state.eyeGazeX - prevGx) * 60;
+    const instVy = (state.eyeGazeY - prevGy) * 60;
+    state.eyePupilVx = lerp(state.eyePupilVx || 0, instVx, 0.35);
+    state.eyePupilVy = lerp(state.eyePupilVy || 0, instVy, 0.35);
+    state.eyeTrail.push({ x: state.eyeGazeX, y: state.eyeGazeY, ts: nowMs });
+    while (state.eyeTrail.length > 0 && (nowMs - state.eyeTrail[0].ts > 165 || state.eyeTrail.length > 18)) {
       state.eyeTrail.shift();
     }
 
@@ -6732,12 +7242,27 @@
     if (state.dawnBlend > 0.01) ctx.globalAlpha = clamp(1 - state.dawnBlend, 0, 1);
 
     if (!epCfg.hasWindow) {
-      // Ep5: Giant 1:1 Triple-Eye Blood Moon cleanly above gate arch (~85% full disc visible)
+      // Ep5: Giant 1:1 Triple-Eye Blood Moon naturally embedded behind gate arch (~85% visible)
       ctx.beginPath();
       ctx.rect(0, 0, CW, 124);
       ctx.clip();
+      // Multi-layer atmospheric night sky halo behind moon
+      const skyHaze = ctx.createRadialGradient(320, 48, 22, 320, 56, 210);
+      skyHaze.addColorStop(0, 'rgba(185, 28, 28, 0.36)');
+      skyHaze.addColorStop(0.42, 'rgba(90, 12, 24, 0.24)');
+      skyHaze.addColorStop(0.78, 'rgba(22, 6, 16, 0.12)');
+      skyHaze.addColorStop(1, 'rgba(8, 4, 12, 0)');
+      ctx.fillStyle = skyHaze;
+      ctx.fillRect(0, 0, CW, 124);
       drawBloodMoonAndEye(ctx, 5, 320, 48, 36, moonSt);
       drawEp5NightClouds(t);
+      // Soft atmospheric mist & dark gate-arch rim shadow overlapping the lower edge so moon sits behind gate
+      const archMist = ctx.createLinearGradient(0, 76, 0, 124);
+      archMist.addColorStop(0, 'rgba(14, 6, 12, 0)');
+      archMist.addColorStop(0.55, 'rgba(14, 6, 12, 0.42)');
+      archMist.addColorStop(1, 'rgba(10, 4, 10, 0.86)');
+      ctx.fillStyle = archMist;
+      ctx.fillRect(0, 76, CW, 48);
     } else if (state.curtainProgress < 0.98) {
       // Ep1-4: Clipped cleanly to window glass, Blood Moon + Eye in source-over, then bars & curtains on top!
       ctx.beginPath();
@@ -7481,14 +8006,19 @@
     // Episode 5: Rippling Courtyard Puddle Blood-Moon Reflection, Night 21 Red Fog/Embers & Twin Crisp Bus Headlights
     if (epId === 5) {
       if (state.bloodTriggered && !state.dawnActive) {
-        // Shimmering wave-rippled crimson moon reflection inside courtyard concrete puddle
+        // Shimmering wave-rippled reflection synced 100% with sky moon (bloodMoonAnimT, eyelidOpen, eyeGazeX/Y)
+        const pAnimT = state.bloodMoonSeq.active ? state.bloodMoonAnimT : 1;
+        const pLid = state.bloodMoonSeq.active ? state.eyelidOpen : clamp(state.eyelidOpen || 0.96, 0.92, 1.0);
+        const pBlink = (state.bloodMoonSeq.active || state.eyeSweep.phase !== 'idle') ? 0 : Math.sin(state.eyeBlink);
+        const pOpen = Math.max(0, pLid * (1 - pBlink * 0.92));
+        const pCrimson = smoothstep(0.18, 0.45, pAnimT);
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(326, 184, 54, 15, 0, 0, Math.PI * 2);
         ctx.clip();
         const pg = ctx.createRadialGradient(326, 184, 3, 326, 184, 48);
-        pg.addColorStop(0, 'rgba(239, 68, 68, 0.46)');
-        pg.addColorStop(0.55, 'rgba(185, 28, 28, 0.24)');
+        pg.addColorStop(0, `rgba(${Math.round(lerp(240, 239, pCrimson))}, ${Math.round(lerp(180, 68, pCrimson))}, ${Math.round(lerp(110, 68, pCrimson))}, ${(0.22 + 0.26 * pCrimson).toFixed(2)})`);
+        pg.addColorStop(0.55, `rgba(185, 28, 28, ${(0.24 * pCrimson).toFixed(2)})`);
         pg.addColorStop(1, 'rgba(127, 29, 29, 0)');
         ctx.fillStyle = pg;
         ctx.fillRect(270, 168, 112, 34);
@@ -7496,22 +8026,29 @@
           const wy = 172 + wi * 3.6;
           const waveX = Math.sin(t * 2.8 + wi * 1.1) * 5.5;
           const waveW = 36 - Math.abs(wi - 3) * 7;
-          ctx.fillStyle = wi === 3 ? 'rgba(254, 202, 202, 0.34)' : 'rgba(248, 113, 113, 0.26)';
+          ctx.fillStyle = wi === 3
+            ? `rgba(254, 202, 202, ${(0.12 + 0.24 * pCrimson).toFixed(2)})`
+            : `rgba(248, 113, 113, ${(0.10 + 0.18 * pCrimson).toFixed(2)})`;
           ctx.fillRect(Math.round(326 - waveW * 0.5 + waveX), Math.round(wy), Math.round(waveW), 1.6);
         }
-        // Faint crimson Triple-Eye reflection shimmering in the courtyard puddle
-        const refSway = Math.sin(t * 2.4) * 2.2;
-        ctx.fillStyle = 'rgba(255, 224, 220, 0.22)';
-        ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 15, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(220, 38, 38, 0.42)';
-        ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 7.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(12, 2, 5, 0.55)';
-        ctx.beginPath(); ctx.arc(326 + refSway, 184, 2.4, 0, Math.PI * 2); ctx.fill();
-        if (nightNum >= 18) {
-          const sA = nightNum >= 20 ? 0.34 : 0.18;
-          ctx.fillStyle = `rgba(248, 113, 113, ${sA})`;
-          ctx.beginPath(); ctx.ellipse(307 + refSway * 0.8, 186, 6.5, 2.2, 0.18, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(345 + refSway * 0.8, 186, 6.5, 2.2, -0.18, 0, Math.PI * 2); ctx.fill();
+        // Synced Triple-Eye reflection — only opens & gazes in lockstep with sky moon eyelidOpen & eyeGazeX/Y!
+        if (pOpen > 0.04) {
+          const refSway = Math.sin(t * 2.4) * 2.0;
+          const rGazeX = (state.eyeGazeX || 0) * 5.2;
+          const rGazeY = (state.eyeGazeY || 0) * 1.4;
+          const eyeH = Math.max(0.8, 4.6 * pOpen);
+          ctx.fillStyle = `rgba(255, 224, 220, ${(0.24 * pOpen).toFixed(2)})`;
+          ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 15, eyeH, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(220, 38, 38, ${(0.44 * pOpen).toFixed(2)})`;
+          ctx.beginPath(); ctx.ellipse(326 + refSway + rGazeX, 184 + rGazeY, 7.2, Math.min(3.3, eyeH * 0.85), 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(12, 2, 5, ${(0.58 * pOpen).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(326 + refSway + rGazeX, 184 + rGazeY, Math.min(2.4, eyeH * 0.6), 0, Math.PI * 2); ctx.fill();
+          const sideVis = (nightNum >= 20 || state.eyeSweep.phase !== 'idle') ? pOpen : pOpen * 0.48;
+          if (sideVis > 0.06) {
+            ctx.fillStyle = `rgba(248, 113, 113, ${(0.34 * sideVis).toFixed(2)})`;
+            ctx.beginPath(); ctx.ellipse(307 + refSway * 0.8 + rGazeX * 0.5, 186, 6.2, Math.max(0.7, 2.2 * sideVis), 0.18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(345 + refSway * 0.8 + rGazeX * 0.5, 186, 6.2, Math.max(0.7, 2.2 * sideVis), -0.18, 0, Math.PI * 2); ctx.fill();
+          }
         }
         ctx.restore();
 
@@ -7795,6 +8332,60 @@
 
     // Post-Multiply Blood Moon & Episode-Exclusive Eye in source-over (NEVER darkened by multiply!)
     renderPostMultiplyBloodMoon(t, bloodGrade, lookX, lookY);
+
+    // Post-Multiply Burn Progress Ring & White Shudder Flash for Under-Table Lurker & Floor Crawler
+    if (state.underTableLurker && !lightsDead) {
+      const ul = state.underTableLurker;
+      const bFrac = clamp(ul.burn / 2.0, 0, 1);
+      const jitterX = ul.lit ? Math.sin(t * 52) * 2.2 : 0;
+      const ux = ul.x + jitterX;
+      const uy = ul.y + 14;
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (ul.lit) {
+        ctx.fillStyle = `rgba(255, 250, 220, ${(0.45 + Math.sin(t * 36) * 0.25).toFixed(2)})`;
+        ctx.beginPath(); ctx.ellipse(ux, uy, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      if (bFrac > 0.02) {
+        // Golden-white circular burn ring around [!] marker + crisp bar
+        const rx = ul.x, ry = ul.y - 22;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.lineWidth = 4.0;
+        ctx.beginPath(); ctx.arc(rx, ry, 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(rx, ry, 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * bFrac); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(ux - 16), Math.round(uy - 15), 32, 5);
+        ctx.fillStyle = '#fde047'; ctx.fillRect(Math.round(ux - 15), Math.round(uy - 14), Math.round(30 * bFrac), 3);
+      }
+      ctx.restore();
+    }
+    if (state.crawler && !lightsDead) {
+      const cr = state.crawler;
+      const bFrac = clamp(cr.burn / 2.2, 0, 1);
+      const jitterX = cr.lit ? Math.sin(t * 50) * 2.0 : 0;
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (cr.lit) {
+        ctx.fillStyle = `rgba(255, 250, 220, ${(0.42 + Math.sin(t * 34) * 0.22).toFixed(2)})`;
+        ctx.fillRect(Math.round(cr.x - 10 + jitterX), Math.round(cr.y - 11), 20, 10);
+      }
+      if (bFrac > 0.02) {
+        const rx = cr.x, ry = cr.y - 22;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.lineWidth = 4.0;
+        ctx.beginPath(); ctx.arc(rx, ry, 13, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(rx, ry, 13, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * bFrac); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Post-Multiply Boss Entrance Cinematic (5 Episode-Specific Entities + 8-Layer Radial Zoom Motion Blur)
+    if (state.bossCinematic) {
+      renderBossEntranceCanvas(t);
+    }
 
     // Post-Darkness Shadow Lurker Eerie Rim, Glowing Eyes & Burn Ring (NEVER swallowed by darkness!)
     if (state.shadowLurker && !lightsDead) {
@@ -8233,18 +8824,57 @@
     g.fillRect(0, Math.round(h * 0.78 - py * 6), Math.round(w * 0.21 + barShiftX), 7);
     g.fillRect(Math.round(w * 0.79 + barShiftX), Math.round(h * 0.78 - py * 6), Math.round(w * 0.25), 7);
 
+    // 4.5. Roadmap Scroll Velocity Physics (inertial skewY on track + episode atmosphere palette)
+    const smapScrollEl = rootEl && rootEl.querySelector('.rpg-smap-scroll');
+    let scrollRatio = 0;
+    if (smapScrollEl) {
+      const curTop = smapScrollEl.scrollTop;
+      const maxTop = Math.max(1, smapScrollEl.scrollHeight - smapScrollEl.clientHeight);
+      scrollRatio = clamp(curTop / maxTop, 0, 1);
+      const rawVel = (curTop - (titleBgState.lastScrollTop || 0)) / Math.max(0.008, dt);
+      titleBgState.lastScrollTop = curTop;
+      titleBgState.scrollVel = damp(titleBgState.scrollVel || 0, clamp(rawVel, -1800, 1800), 11, dt);
+      const trackEl = smapScrollEl.querySelector('.rpg-smap-track');
+      if (trackEl) {
+        const skewDeg = clamp((titleBgState.scrollVel || 0) * 0.0022, -2.8, 2.8);
+        const nextTf = Math.abs(skewDeg) < 0.04 ? 'none' : `skewY(${skewDeg.toFixed(2)}deg)`;
+        if (trackEl.dataset.skew !== nextTf) {
+          trackEl.dataset.skew = nextTf;
+          trackEl.style.transform = nextTf;
+        }
+      }
+    } else {
+      titleBgState.scrollVel = damp(titleBgState.scrollVel || 0, 0, 12, dt);
+    }
+
+    // Smooth 5-Episode fog RGB palette morphing by scroll region (T1 Dorm -> T2 Ward -> T3 Canteen -> T4 Server -> T5 Gate)
+    const epFogPal = [
+      [185, 28, 28],   // T1 Đỏ Ký Túc
+      [162, 34, 62],   // T2 Đỏ Bệnh Viện Lạnh
+      [196, 74, 24],   // T3 Đỏ Hổ Phách Căn-tin
+      [126, 34, 118],  // T4 Đỏ Tím-Lam Phòng Máy
+      [148, 16, 32],   // T5 Huyết Nguyệt Nhật Thực Sâu
+    ];
+    const palPos = scrollRatio * 4;
+    const pIdx0 = Math.min(4, Math.floor(palPos));
+    const pIdx1 = Math.min(4, pIdx0 + 1);
+    const pFrac = palPos - pIdx0;
+    const fR = Math.round(lerp(epFogPal[pIdx0][0], epFogPal[pIdx1][0], pFrac));
+    const fG = Math.round(lerp(epFogPal[pIdx0][1], epFogPal[pIdx1][1], pFrac));
+    const fB = Math.round(lerp(epFogPal[pIdx0][2], epFogPal[pIdx1][2], pFrac));
+
     // 5. Seamless Continuous Drifting Crimson Fog & Ink Mist (ZERO horizontal cutoff!)
     for (let band = 0; band < 3; band++) {
       const drift = ((t * (14 + band * 8) * (band % 2 === 0 ? 1 : -1)) % w + w) % w;
       const baseY = h * (0.48 + band * 0.18) - py * (14 + band * 6);
       const rad = w * (0.34 + band * 0.06);
-      const mistA = band === 1 ? 0.16 : 0.11;
+      const mistA = band === 1 ? 0.18 : 0.12;
       for (let k = -1; k <= 2; k++) {
         const mx = drift + k * (w * 0.55) - px * (18 + band * 6);
         const my = baseY + Math.sin(t * 0.45 + k * 1.6 + band) * 14;
         const mg = g.createRadialGradient(mx, my, rad * 0.08, mx, my, rad);
-        mg.addColorStop(0, band === 2 ? `rgba(127, 29, 29, ${mistA})` : `rgba(185, 28, 28, ${mistA})`);
-        mg.addColorStop(0.55, `rgba(42, 8, 18, ${(mistA * 0.45).toFixed(3)})`);
+        mg.addColorStop(0, band === 2 ? `rgba(${Math.round(fR * 0.72)}, ${Math.round(fG * 0.85)}, ${Math.round(fB * 1.1)}, ${mistA})` : `rgba(${fR}, ${fG}, ${fB}, ${mistA})`);
+        mg.addColorStop(0.55, `rgba(${Math.round(fR * 0.28)}, ${Math.round(fG * 0.32)}, ${Math.round(fB * 0.52)}, ${(mistA * 0.45).toFixed(3)})`);
         mg.addColorStop(1, 'rgba(10, 4, 12, 0)');
         g.fillStyle = mg;
         g.beginPath();
@@ -8253,12 +8883,14 @@
       }
     }
 
-    // 6. 2 Parallax Layers of Rising Red Embers
+    // 6. 2 Parallax Layers of Rising Red Embers (stretch vertically into motion-blur streaks when scrolling fast!)
+    const scrollStretch = clamp(Math.abs(titleBgState.scrollVel || 0) * 0.018, 0, 26);
     for (let i = 0; i < titleBgState.embers.length; i++) {
       const em = titleBgState.embers[i];
-      em.y += em.vy * dt;
+      em.y += (em.vy - (titleBgState.scrollVel || 0) * 0.00018 * (em.front ? 1.5 : 0.7)) * dt;
       em.x += (em.vx + Math.sin(t * 1.6 + em.phase) * 0.005) * dt;
-      if (em.y < -0.04) { em.y = 1.04; em.x = Math.random(); }
+      if (em.y < -0.06) { em.y = 1.05; em.x = Math.random(); }
+      if (em.y > 1.06) { em.y = -0.05; em.x = Math.random(); }
       if (em.x < -0.04) em.x = 1.04;
       if (em.x > 1.04) em.x = -0.04;
       const mul = em.front ? 28 : 12;
@@ -8266,10 +8898,11 @@
       const ey = em.y * h - py * (mul * 0.6);
       const flicker = 0.72 + Math.sin(t * 5.2 + em.phase) * 0.28;
       const a = em.alpha * flicker;
+      const streakH = em.size + scrollStretch * (em.front ? 1.15 : 0.55);
       g.fillStyle = em.front
         ? `rgba(251, 146, 60, ${a.toFixed(2)})`
         : `rgba(239, 68, 68, ${a.toFixed(2)})`;
-      g.fillRect(Math.round(ex), Math.round(ey), em.size, em.size);
+      g.fillRect(Math.round(ex), Math.round(ey - streakH * 0.5), em.size, Math.max(em.size, Math.round(streakH)));
     }
 
     // 7. Subtle Film Grain + Deep 4-Corner Vignette
@@ -8455,6 +9088,14 @@
           <div class="rpg-bm-zh">血月降临</div>
           <div class="rpg-bm-vi">Trăng Máu Đã Thức Giấc</div>
         </div>
+        <div id="rpg-boss-banner" class="rpg-boss-banner" aria-hidden="true">
+          <div class="rpg-boss-banner-zh" id="rpg-boss-banner-zh">血月封印</div>
+          <div class="rpg-boss-banner-vi" id="rpg-boss-banner-vi">BOSS TRĂNG MÁU · PHONG ẤN 3 CHỮ</div>
+        </div>
+        <div id="rpg-warp-transition" class="rpg-warp-transition" aria-hidden="true">
+          <div class="rpg-warp-streaks"></div>
+          <div class="rpg-warp-pupil"></div>
+        </div>
         <div id="rpg-cutscene-hud" class="rpg-cutscene-hud"></div>
         ${state.phase === 'cutscene' ? '<button type="button" class="rpg-skip-btn" data-rpg-action="skip-cutscene">Bỏ qua [Space / Click] →</button>' : ''}
 
@@ -8612,6 +9253,10 @@
       pills.push(`<span class="rpg-ep-pill">⛽ Xăng Xe Buýt: <strong>${Math.round(state.busFuel)}%</strong>${state.carryingFuel ? ' (Đang xách can!)' : ''}</span>`);
       if (state.phoneCallActive) pills.push(`<span class="rpg-ep-pill is-warn">☎ ĐT Đỏ reo (${Math.ceil(state.phoneCallTimer)}s)</span>`);
       if (state.headlightsTimer > 0) pills.push(`<span class="rpg-ep-pill">💡 Đèn Pha (${Math.ceil(state.headlightsTimer)}s)</span>`);
+    }
+    if (curEpisodeConfig().hasWindow && state.curtainSuffocation >= 8) {
+      const sPct = Math.round(state.curtainSuffocation);
+      pills.push(`<span class="rpg-ep-pill ${sPct >= 45 ? 'is-warn' : ''}">🌫 Ngột Khí: <strong>${sPct}%</strong></span>`);
     }
     return pills.join('');
   }
@@ -8872,6 +9517,7 @@
       <div class="rpg-g-card rpg-g-threat" style="--g-i:0;">
         <span class="rpg-g-threat-ico">🩸</span>
         <div><strong>Tập 1 · Phòng 404 (Đ1–5):</strong> Tắt đèn + kéo rèm khi <em>Con Mắt Quét Stereo</em>; soi mắt thần không dịch Việt; dùng <strong>Bùa Đồng Tiền</strong> khi NPC Mê Mẩn & rọi <strong>[F]</strong> vào dấu <strong>[ ! ]</strong> đốt Bóng Đen.</div>
+        <div><strong>🌫 Ngột Khí Rèm (Tập 1–4):</strong> Đóng rèm quá 5s sẽ tích Ngột Khí làm tụt Tỉnh táo & hao Pin nhanh (quá 28s bị cào kính). Hãy <strong>mở rèm</strong> lúc Mắt không quét để hồi nhẹ Tỉnh táo!</div>
       </div>
       <div class="rpg-g-card rpg-g-threat" style="--g-i:1;">
         <span class="rpg-g-threat-ico">🧪</span>
@@ -9274,8 +9920,22 @@
           if (parts.previewNode) {
             drawer.innerHTML = renderDossierInnerHtml(parts.previewNode);
             drawer.classList.add('is-open');
+            drawer.classList.remove('is-whip-in');
+            drawer.style.filter = '';
+            void drawer.offsetWidth;
+            drawer.classList.add('is-whip-in');
+            if (drawer._whipTimer) clearTimeout(drawer._whipTimer);
+            drawer._whipTimer = setTimeout(() => {
+              drawer.classList.remove('is-whip-in');
+              drawer.style.filter = 'none';
+              drawer._whipTimer = null;
+            }, 310);
+            drawer.querySelectorAll('.rpg-dossier-chip, .rpg-dossier-word').forEach((chip, ci) => {
+              chip.style.setProperty('--chip-i', String(Math.min(ci, 10)));
+            });
           } else {
-            drawer.classList.remove('is-open');
+            drawer.classList.remove('is-open', 'is-whip-in');
+            drawer.style.filter = 'none';
           }
         }
         return;
@@ -9459,9 +10119,9 @@
     if (state.overlay === 'cctv') {
       const camIdx = state.cctvCam || 0;
       const cams = [
-        { id: 0, label: 'CAM 01 · Hành lang TRÁI (左边)', zh: '左边走廊' },
-        { id: 1, label: 'CAM 02 · Hành lang PHẢI (右边)', zh: '右边走廊' },
-        { id: 2, label: 'CAM 03 · Sảnh Trước (前边)', zh: '前边大厅' },
+        { id: 0, vi: 'CAM 01 · Hành lang TRÁI', tagZh: '左边', zh: '左边走廊' },
+        { id: 1, vi: 'CAM 02 · Hành lang PHẢI', tagZh: '右边', zh: '右边走廊' },
+        { id: 2, vi: 'CAM 03 · Sảnh Trước', tagZh: '前边', zh: '前边大厅' },
       ];
       const ct = state.corridorThreat;
       const seenLeft = ct && ct.side === 'left';
@@ -9475,10 +10135,10 @@
         <div class="rpg-modal-card">
           <div class="rpg-modal-kicker">📹 HỆ THỐNG GIÁM SÁT CCTV · PHÒNG MÁY CHỦ 307</div>
           <div class="rpg-cctv-tabs">${cams.map((c) => `
-            <button type="button" class="rpg-btn ${camIdx === c.id ? 'rpg-btn-primary' : 'rpg-btn-ghost'}" data-rpg-cctv-cam="${c.id}">${esc(c.label)}</button>
+            <button type="button" class="rpg-btn ${camIdx === c.id ? 'rpg-btn-primary' : 'rpg-btn-ghost'}" data-rpg-cctv-cam="${c.id}">${esc(c.vi)} (<span class="tok-hz">${esc(c.tagZh)}</span>)</button>
           `).join('')}</div>
           <div class="rpg-cctv-screen ${hasAlert ? 'is-alert' : ''}">
-            <div>[REC ●] ${esc(cams[camIdx].label)} · <span class="tok-hz">${esc(cams[camIdx].zh)}</span></div>
+            <div>[REC ●] ${esc(cams[camIdx].vi)} (<span class="tok-hz">${esc(cams[camIdx].tagZh)}</span>) · <span class="tok-hz">${esc(cams[camIdx].zh)}</span></div>
             <div style="font-size:0.9rem;font-weight:700;">${esc(statusTxt)}</div>
             <div style="font-size:0.74rem;opacity:0.85;">Trạng thái Cửa Điện Từ: TRÁI [${state.emDoorLeft ? 'ĐANG KHÓA -3.5%/s Pin' : 'Mở'}] · PHẢI [${state.emDoorRight ? 'ĐANG KHÓA -3.5%/s Pin' : 'Mở'}]</div>
           </div>
@@ -10268,13 +10928,16 @@
       const nodeId = mapNodeBtn.dataset.rpgMapSelect;
       const nightIdx = Number(mapNodeBtn.dataset.rpgNightIdx);
       Sfx.paperRustle();
+      spawnRoadmapNodeBurst(mapNodeBtn);
       state.selectedMapNode = { id: nodeId, nightIdx };
       renderOverlayDom();
       return;
     }
     const startNightBtn = e.target.closest('[data-rpg-start-night]');
     if (startNightBtn) {
-      continueSavedGame(Number(startNightBtn.dataset.rpgStartNight));
+      const targetIdx = Number(startNightBtn.dataset.rpgStartNight);
+      Sfx.switchClick();
+      runNightWarpTransition(() => continueSavedGame(targetIdx));
       return;
     }
 
@@ -10282,8 +10945,10 @@
     if (devJumpBtn && isDevAccount()) {
       const nIdx = Number(devJumpBtn.dataset.rpgDevJump);
       if (Number.isFinite(nIdx) && nIdx >= 0 && nIdx < state.story.nights.length) {
-        beginNight(nIdx, true);
-        renderDevPanel();
+        runNightWarpTransition(() => {
+          beginNight(nIdx, true);
+          renderDevPanel();
+        });
       }
       return;
     }
@@ -10304,7 +10969,7 @@
     else if (act === 'skip-cutscene' || act === 'to-title') showTitleScreen();
     else if (act === 'skip-night-intro') enterPlayFromIntro();
     else if (act === 'close-map-preview') { state.selectedMapNode = null; Sfx.switchClick(); renderOverlayDom(); }
-    else if (act === 'continue-game') continueSavedGame(null);
+    else if (act === 'continue-game') runNightWarpTransition(() => continueSavedGame(null));
     else if (act === 'new-game') {
       const saved = loadProgress();
       if (saved && saved.maxUnlockedNight > 0 && !window.confirm('Bắt đầu chơi mới từ Đêm 1? (Các đêm đã mở khóa vẫn được giữ)')) return;
@@ -10416,7 +11081,7 @@
         closeOverlay(); updateHudDom();
       }
     }
-    else if (act === 'next-night') beginNight(state.nightIdx + 1);
+    else if (act === 'next-night') runNightWarpTransition(() => beginNight(state.nightIdx + 1));
     else if (act === 'retry-night') beginNight(state.nightIdx);
     else if (act === 'boss-reset') {
       if (state.overlay === 'boss' && state.bossCtx && !state.bossCtx.advancing) {
