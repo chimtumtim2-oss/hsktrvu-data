@@ -41,6 +41,7 @@
         autoStar: 'moyun_autostar_v1',
         inputMode: 'moyun_input_mode_v1',
         accountSession: 'moyun_account_session_v1',
+        hskExam: 'moyun_hsk_exam_v1',
       };
 
       const LEGACY_PROFILE_KEY = 'moyun_user_profile_v1';
@@ -7716,17 +7717,54 @@
         }
 
         function checkFullLevelMilestone(lv, ms) {
-          const lvReward = HSK_LEVEL_REWARDS[lv];
-          if (!lvReward) return false;
-          const levelWords = getLevelWords(lv);
-          const levelKey = String(lv);
-          if (!levelWords.length || ms.levels[levelKey]) return false;
-          if (!levelWords.every((w) => getWordPracticeCount(w.word) >= 1)) return false;
+          // Full-level SC rewards (9999 / 6666 / 13579) now require passing the HSK Final Exam (>= 80%).
+          // Legacy claimed rewards stored in ms.levels are preserved untouched.
+          return false;
+        }
+
+        function claimLevelReward(lv) {
+          const lvNum = Number(lv);
+          const lvReward = HSK_LEVEL_REWARDS[lvNum];
+          if (!lvReward) return { ok: false, reason: 'invalid_level' };
+          if (!canAwardMilestonesNow()) {
+            showToast('Không thể nhận thưởng khi đang dùng tài khoản test hoặc đang đấu 1v1.');
+            return { ok: false, reason: 'blocked' };
+          }
+          const ms = getMilestones();
+          const levelKey = String(lvNum);
+          if (ms.levels[levelKey]) return { ok: false, reason: 'already_claimed' };
+          const passed = Boolean(window.MoyunHskExam && typeof window.MoyunHskExam.isPassed === 'function' && window.MoyunHskExam.isPassed(lvNum));
+          if (!passed) {
+            showToast(`Cần vượt qua Kỳ Thi Tổng Kết HSK ${lvNum} (≥ 80%) để mở khóa thưởng.`);
+            return { ok: false, reason: 'exam_not_passed' };
+          }
           ms.levels[levelKey] = Date.now();
+          safeSetJson(STORAGE_KEYS.roadmapMilestones, ms);
           if (typeof UserProfile !== 'undefined' && UserProfile.awardCredits) {
             UserProfile.awardCredits(lvReward, { skipGolden: true });
           }
-          showToast(`Hoàn thành toàn bộ HSK ${lv} · Thưởng +${lvReward.toLocaleString('vi-VN')} SC!`);
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+            LiveLeaderboard.syncProfile();
+          }
+          showToast(`Hoàn thành Kỳ Thi HSK ${lvNum} · Nhận thưởng +${lvReward.toLocaleString('vi-VN')} SC!`);
+          overviewDirty = true;
+          refresh(false);
+          return { ok: true, reward: lvReward };
+        }
+
+        function resetLevelMilestonesForDev() {
+          if (!(window.MoyunAccount && window.MoyunAccount.isDev && window.MoyunAccount.isDev())) return false;
+          const ms = getMilestones();
+          ms.levels = {};
+          safeSetJson(STORAGE_KEYS.roadmapMilestones, ms);
+          if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) {
+            window.MoyunAccount.scheduleCloudSync();
+          }
+          overviewDirty = true;
+          refresh(false);
           return true;
         }
 
@@ -8185,13 +8223,20 @@
           });
 
           const msNow = getMilestones();
-          if (canAwardMilestonesNow() && checkFullLevelMilestone(state.roadmapLevel, msNow)) {
-            safeSetJson(STORAGE_KEYS.roadmapMilestones, msNow);
-            if (window.MoyunAccount && window.MoyunAccount.scheduleCloudSync) window.MoyunAccount.scheduleCloudSync();
-          }
           const lvRew = HSK_LEVEL_REWARDS[state.roadmapLevel];
+          const examPassedNow = Boolean(
+            window.MoyunHskExam &&
+              typeof window.MoyunHskExam.isPassed === 'function' &&
+              window.MoyunHskExam.isPassed(state.roadmapLevel)
+          );
           const lvRewHtml = lvRew
-            ? ` · ${msNow.levels[String(state.roadmapLevel)] ? '✓ Đã nhận' : 'Full:'} <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
+            ? msNow.levels[String(state.roadmapLevel)]
+              ? ` · ✓ Đã nhận <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
+              : examPassedNow
+              ? ` · 🏆 Đã đạt thi · Chờ nhận <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
+              : words.length > 0 && practicedTotal >= words.length
+              ? ` · 📜 Đạt thi HSK ${state.roadmapLevel} (≥ 80%) để mở <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
+              : ` · Thi đậu (≥ 80%): <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
             : '';
           dom.roadmapProgText.innerHTML = `<strong>HSK ${state.roadmapLevel}</strong> · Đã luyện <strong>${practicedTotal} / ${words.length}</strong> từ (${pct}%)${lvRewHtml}`;
           dom.roadmapClearedPill.textContent = `${clearedStagesTotal} / ${stages.length} ải thông quan`;
@@ -8204,6 +8249,9 @@
           overviewDirty = false;
           lastOverviewKey = `${state.roadmapLevel}|${state.dictReady ? 1 : 0}|${words.length}`;
           renderSearchResults();
+          if (window.MoyunHskExam && typeof window.MoyunHskExam.renderRoadmapPortal === 'function') {
+            window.MoyunHskExam.renderRoadmapPortal(state.roadmapLevel);
+          }
           MotionSystem.observeRevealBoxes(dom.roadmapTopicsList);
 
           if (animate) {
@@ -8651,6 +8699,10 @@
           setPracticeMode,
           launchPracticeFromRoadmap,
           getStagesForLevel,
+          getLevelWords,
+          getLevelRewardAmount: (lv) => HSK_LEVEL_REWARDS[Number(lv)] || 0,
+          claimLevelReward,
+          resetLevelMilestonesForDev,
           checkAndAwardMilestones,
         };
       })();
@@ -11864,6 +11916,9 @@
           const tabVocabCnt = document.getElementById('starred-tab-vocab-cnt');
           if (tabVocabCnt) tabVocabCnt.textContent = String(totalCount);
           if (typeof LessonTheory !== 'undefined' && LessonTheory.renderStarredTheory) LessonTheory.renderStarredTheory();
+          if (window.MoyunHskExam && typeof window.MoyunHskExam.renderReviewShelf === 'function') {
+            window.MoyunHskExam.renderReviewShelf();
+          }
           if (dom.starredTotalMistakes) dom.starredTotalMistakes.textContent = String(totalMistakes);
           if (dom.chkAutostarToggle) dom.chkAutostarToggle.checked = autoStarEnabled;
 
@@ -11937,6 +11992,9 @@
         }
 
         function onEnterMode() {
+          if (window.MoyunHskExam && typeof window.MoyunHskExam.renderReviewShelf === 'function') {
+            window.MoyunHskExam.renderReviewShelf();
+          }
           if (!hasRendered || starredDirty || lastRenderKey !== activeFilter) {
             render();
           }
@@ -15796,6 +15854,7 @@ function handleWordCompleted(item, opts = {}) {
           words: state.practiceMap,
           srsMap: safeGetJson('moyun_srs_v1', {}),
           roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {}, levels: {} }),
+          hskExam: safeGetJson(STORAGE_KEYS.hskExam, null),
         });
       }
 
@@ -15847,6 +15906,13 @@ function handleWordCompleted(item, opts = {}) {
         }
         if (parsed.roadmapMilestones && typeof parsed.roadmapMilestones === 'object') {
           window.__moyunBridge && window.__moyunBridge.mergeRoadmapMilestones && window.__moyunBridge.mergeRoadmapMilestones(parsed.roadmapMilestones);
+        }
+        if (parsed.hskExam && typeof parsed.hskExam === 'object') {
+          if (window.MoyunHskExam && typeof window.MoyunHskExam.mergeCloudData === 'function') {
+            window.MoyunHskExam.mergeCloudData(parsed.hskExam);
+          } else {
+            safeSetJson(STORAGE_KEYS.hskExam, parsed.hskExam);
+          }
         }
         if (!dom.screenMap.classList.contains('hidden')) syncMapTokenStyles();
 
@@ -17081,6 +17147,7 @@ function handleWordCompleted(item, opts = {}) {
           practiceMap: state.practiceMap || {},
           lessonTheoryDone: safeGetJson(STORAGE_KEYS.lessonTheoryDone, {}),
           roadmapMilestones: safeGetJson(STORAGE_KEYS.roadmapMilestones, { stages: {}, lessons: {}, levels: {} }),
+          hskExam: safeGetJson(STORAGE_KEYS.hskExam, null),
           starredTheory: safeGetJson(STORAGE_KEYS.starredTheory, {}),
           radicals: safeGetJson(STORAGE_KEYS.radicals, {}),
           starredWords: safeGetJson(STORAGE_KEYS.starredWords, []),
@@ -17157,6 +17224,77 @@ function handleWordCompleted(item, opts = {}) {
         dismissBreakForHome: () => (window.__moyunRestTimer ? window.__moyunRestTimer.dismissBreakForHome() : null),
         subscribeBreakTimer: (fn) => (window.__moyunRestTimer ? window.__moyunRestTimer.subscribe(fn) : (() => {})),
         getStagesForLevel: (lv) => (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.getStagesForLevel ? RoadmapEngine.getStagesForLevel(lv) : []),
+        getLevelWords: (lv) => {
+          const n = Number(lv);
+          if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.getLevelWords) {
+            return RoadmapEngine.getLevelWords(n);
+          }
+          return (state.roadmapWordsByLevel && state.roadmapWordsByLevel[n]) || [];
+        },
+        getWordInfo: (word) => {
+          const ch = String(word || '').trim();
+          if (!ch) return null;
+          const dictRec = state.dictMap ? state.dictMap.get(ch) : null;
+          const staticRec = state.staticDataMap ? state.staticDataMap.get(ch) : null;
+          if (!dictRec && !staticRec) return null;
+          return {
+            word: ch,
+            level: (dictRec && dictRec.level) || (staticRec && staticRec.level) || 1,
+            pinyin: ((dictRec && dictRec.pinyin) || (staticRec && staticRec.py) || getFallbackPinyin(ch) || '').normalize('NFC'),
+            vi: (staticRec && staticRec.vi) || (typeof getWordViMeaning === 'function' ? getWordViMeaning(ch) : '') || (dictRec && dictRec.vi) || '',
+            en: (dictRec && dictRec.en) || '',
+            ex: (staticRec && staticRec.ex) || '',
+            exVi: (staticRec && staticRec.exVi) || '',
+          };
+        },
+        claimLevelReward: (lv) => (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.claimLevelReward ? RoadmapEngine.claimLevelReward(lv) : { ok: false, reason: 'unavailable' }),
+        resetLevelMilestonesForDev: () => (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.resetLevelMilestonesForDev ? RoadmapEngine.resetLevelMilestonesForDev() : false),
+        refreshRoadmap: () => {
+          if (typeof RoadmapEngine !== 'undefined' && RoadmapEngine.refresh) {
+            try { RoadmapEngine.refresh(false); } catch (_) {}
+          }
+        },
+        refreshStarred: () => {
+          if (typeof StarredEngine !== 'undefined' && StarredEngine.reload) {
+            try { StarredEngine.reload(); } catch (_) {}
+          }
+        },
+        syncLeaderboardProfile: () => {
+          if (typeof LiveLeaderboard !== 'undefined' && LiveLeaderboard.syncProfile) {
+            try { LiveLeaderboard.syncProfile(); } catch (_) {}
+          }
+        },
+        startExamWrongPractice: (words, title) => {
+          const list = Array.isArray(words) ? words : [];
+          const queue = list
+            .map((raw) => {
+              const ch = String(typeof raw === 'string' ? raw : (raw && raw.word) || '').trim();
+              if (!ch) return null;
+              const dictRec = state.dictMap ? state.dictMap.get(ch) : null;
+              const staticRec = state.staticDataMap ? state.staticDataMap.get(ch) : null;
+              return {
+                word: ch,
+                level: (dictRec && dictRec.level) || (staticRec && staticRec.level) || 1,
+                pinyin: ((dictRec && dictRec.pinyin) || (staticRec && staticRec.py) || getFallbackPinyin(ch) || '').normalize('NFC'),
+                vi: (staticRec && staticRec.vi) || (typeof getWordViMeaning === 'function' ? getWordViMeaning(ch) : '') || (dictRec && dictRec.vi) || '',
+                en: (dictRec && dictRec.en) || '',
+                ex: (staticRec && staticRec.ex) || '',
+                exVi: (staticRec && staticRec.exVi) || '',
+                context: (staticRec && staticRec.ex) || '',
+              };
+            })
+            .filter(Boolean);
+          if (!queue.length) return false;
+          startWritingWithQueue(queue, {
+            fromEl: dom.screenSetup,
+            title: title || `Từ sai Kỳ Thi (${queue.length} từ)`,
+            sealChar: '考',
+            sourceMode: 'starred',
+            roadmapStageIdx: null,
+            wasStageClearedBefore: false,
+          });
+          return true;
+        },
         setWriterInkColor: (hex, bleedRgba) => {
           if (!hex) return;
           WRITER_PALETTE.strokeColor = hex;
@@ -17183,14 +17321,32 @@ function handleWordCompleted(item, opts = {}) {
         getRemainingLockMs: () => (UserProfile.getRemainingLockMs ? UserProfile.getRemainingLockMs() : 0),
         getHskCompletionStatus: () => {
           const out = { 1: false, 2: false, 3: false, stats: {} };
+          const msRaw = safeGetJson(STORAGE_KEYS.roadmapMilestones, null);
+          const msLevels = msRaw && msRaw.levels && typeof msRaw.levels === 'object' ? msRaw.levels : {};
           [1, 2, 3].forEach((lv) => {
             const words = (state.roadmapWordsByLevel && state.roadmapWordsByLevel[lv]) || [];
             let done = 0;
             for (let i = 0; i < words.length; i++) {
               if (getWordPracticeCount(words[i].word) >= 1) done++;
             }
-            out[lv] = words.length > 0 && done >= words.length;
-            out.stats[lv] = { done, total: words.length };
+            const roadmapDone = words.length > 0 && done >= words.length;
+            const legacyClaimed = Boolean(msLevels[String(lv)]);
+            const examPassed = Boolean(
+              window.MoyunHskExam && typeof window.MoyunHskExam.isPassed === 'function' && window.MoyunHskExam.isPassed(lv)
+            );
+            const rewardAmount =
+              typeof RoadmapEngine !== 'undefined' && RoadmapEngine.getLevelRewardAmount
+                ? RoadmapEngine.getLevelRewardAmount(lv)
+                : ({ 1: 9999, 2: 6666, 3: 13579 }[lv] || 0);
+            out[lv] = Boolean(legacyClaimed || examPassed);
+            out.stats[lv] = {
+              done,
+              total: words.length,
+              roadmapDone,
+              examPassed,
+              rewardClaimed: legacyClaimed,
+              rewardAmount,
+            };
           });
           return out;
         },
@@ -17443,6 +17599,13 @@ function handleWordCompleted(item, opts = {}) {
           if (snap.roadmapMilestones && typeof snap.roadmapMilestones === 'object') {
             window.__moyunBridge.mergeRoadmapMilestones(snap.roadmapMilestones);
           }
+          if (snap.hskExam && typeof snap.hskExam === 'object') {
+            if (window.MoyunHskExam && typeof window.MoyunHskExam.mergeCloudData === 'function') {
+              try { window.MoyunHskExam.mergeCloudData(snap.hskExam); } catch (_) {}
+            } else {
+              safeSetJson(STORAGE_KEYS.hskExam, snap.hskExam);
+            }
+          }
           if (snap.starredTheory && typeof snap.starredTheory === 'object') {
             const curSt = safeGetJson(STORAGE_KEYS.starredTheory, {}) || {};
             const mergedSt = Object.assign({}, curSt);
@@ -17592,6 +17755,13 @@ function handleWordCompleted(item, opts = {}) {
           safeRemoveKey(STORAGE_KEYS.mastered);
           safeRemoveKey(STORAGE_KEYS.lessonTheoryDone);
           safeRemoveKey(STORAGE_KEYS.roadmapMilestones);
+          safeRemoveKey(STORAGE_KEYS.hskExam);
+          if (window.MoyunHskExam) {
+            try {
+              if (window.MoyunHskExam.renderRoadmapPortal) window.MoyunHskExam.renderRoadmapPortal(state.roadmapLevel || 1);
+              if (window.MoyunHskExam.renderReviewShelf) window.MoyunHskExam.renderReviewShelf();
+            } catch (_) {}
+          }
           safeRemoveKey(STORAGE_KEYS.starredTheory);
           if (typeof LessonTheory !== 'undefined' && LessonTheory.renderStarredTheory) {
             try { LessonTheory.renderStarredTheory(); } catch (_) {}

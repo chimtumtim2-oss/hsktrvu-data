@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="./css/modes.css" />
   <link rel="stylesheet" href="./css/features.css" />
   <link rel="stylesheet" href="./css/polish.css" />
+  <link rel="stylesheet" href="./css/hsk-exam.css" />
 </head>
 <body data-mode="song">
   <!-- Zero-footprint SVG Horizontal-Only Motion Blur Filter for Mode Pill (stdDeviation="X 0", 0 Vertical Blur) -->
@@ -1241,6 +1242,8 @@
                 </div>
               </div>
 
+              <div id="hsk-exam-portal-slot" class="hsk-exam-portal-slot"></div>
+
               <div class="roadmap-search-bar">
                 <div class="roadmap-search-wrap">
                   <svg class="svg-icon roadmap-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1489,6 +1492,9 @@
           <!-- Shared Persistent Music Box Slot (mounted here when in Starred Mode) -->
           <div id="music-slot-starred" class="radicals-music-slot"></div>
 
+          <!-- HSK Final Exam Wrong-Words Shelf -->
+          <div id="hsk-exam-review-slot" class="hsk-exam-review-slot hidden"></div>
+
           <!-- Starred Word Cards Grid -->
           <div id="starred-fg-pickbar" class="starred-fg-pickbar">
             <span id="starred-fg-pick-count" class="starred-fg-pick-count">Chạm vào thẻ từ để chọn chơi Game rơi chữ (cần chọn &gt; 10 từ · đã chọn <strong>0</strong>)</span>
@@ -1535,6 +1541,23 @@
               <button type="button" id="btn-dev-clear-cache" class="dev-btn">🧹 Dọn cache tạm</button>
             </div>
             <p id="dev-global-feedback" class="dev-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="dev-card" id="dev-hsk-exam-card">
+            <div class="dev-card-head">
+              <h3 class="dev-card-title">
+                <span class="dev-mono-tag">EXAM // TEST</span>
+                <span>Kiểm thử Kỳ Thi HSK 1 / 2 / 3</span>
+              </h3>
+            </div>
+            <div class="dev-actions-row">
+              <button type="button" id="btn-dev-exam-1" class="dev-btn">HSK 1 (5 câu)</button>
+              <button type="button" id="btn-dev-exam-2" class="dev-btn">HSK 2 (5 câu)</button>
+              <button type="button" id="btn-dev-exam-3" class="dev-btn">HSK 3 (5 câu)</button>
+              <button type="button" id="btn-dev-exam-unlock" class="dev-btn">🔒 Mở khóa tạm thời cổng thi 200 câu</button>
+              <button type="button" id="btn-dev-exam-reset" class="dev-btn">Reset kết quả thi &amp; từ sai HSK 1/2/3</button>
+            </div>
+            <p id="dev-exam-feedback" class="dev-feedback" aria-live="polite"></p>
           </div>
 
           <div class="dev-card">
@@ -3514,6 +3537,7 @@
   <script src="./js/profile-and-arcade.js"></script>
   <script src="./js/study-and-shop.js"></script>
   <script src="./js/rpg-bridge.js"></script>
+  <script src="./js/hsk-exam.js"></script>
   <script id="pwa-sw-register">
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', function () {

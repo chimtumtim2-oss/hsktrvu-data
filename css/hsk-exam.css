@@ -1,0 +1,1410 @@
+/* ============================================================
+   HSK 1 / 2 / 3 FINAL EXAM SYSTEM (200 QUESTIONS · 30 MIN · 70/30)
+   Style: Thủy Mặc Giấy Tuyên (墨韵练字) — GPU-only transitions
+============================================================ */
+
+body.hsk-exam-open {
+  overflow: hidden !important;
+}
+
+/* ---------- 1. Roadmap Portal Card ---------- */
+.hsk-exam-portal-slot {
+  margin-top: 14px;
+}
+
+.hsk-exam-portal-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(252, 248, 238, 0.96), rgba(242, 234, 214, 0.92));
+  border: 1px solid rgba(118, 95, 62, 0.24);
+  box-shadow: 0 4px 14px rgba(58, 42, 22, 0.06);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.hsk-exam-portal-card.is-unlocked {
+  border-color: rgba(168, 50, 40, 0.34);
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.98), rgba(249, 236, 222, 0.94));
+}
+
+.hsk-exam-portal-card.is-passed {
+  border-color: rgba(31, 122, 83, 0.38);
+  background: linear-gradient(135deg, rgba(244, 251, 246, 0.97), rgba(232, 246, 238, 0.92));
+}
+
+.hsk-exam-portal-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.hsk-exam-seal-mini {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #b53a2d, #8d251b);
+  color: #fcf7ec;
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px rgba(141, 37, 27, 0.22), inset 0 0 0 1px rgba(255, 238, 214, 0.26);
+}
+
+.hsk-exam-portal-card.is-locked .hsk-exam-seal-mini {
+  background: linear-gradient(145deg, #6e685f, #4c463f);
+  box-shadow: 0 3px 8px rgba(45, 38, 30, 0.16);
+}
+
+.hsk-exam-portal-card.is-passed .hsk-exam-seal-mini {
+  background: linear-gradient(145deg, #25875c, #1a6644);
+  box-shadow: 0 4px 10px rgba(26, 102, 68, 0.22);
+}
+
+.hsk-exam-portal-info {
+  min-width: 0;
+}
+
+.hsk-exam-portal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #2b241d;
+  line-height: 1.35;
+}
+
+.hsk-exam-portal-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(168, 50, 40, 0.1);
+  color: #992a20;
+  border: 1px solid rgba(168, 50, 40, 0.24);
+}
+
+.hsk-exam-portal-badge.is-pass {
+  background: rgba(31, 122, 83, 0.12);
+  color: #1a6946;
+  border-color: rgba(31, 122, 83, 0.28);
+}
+
+.hsk-exam-portal-badge.is-lock {
+  background: rgba(92, 84, 72, 0.1);
+  color: #5c5448;
+  border-color: rgba(92, 84, 72, 0.22);
+}
+
+.hsk-exam-portal-sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: #5f5345;
+  line-height: 1.4;
+}
+
+.hsk-exam-portal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hsk-exam-btn {
+  appearance: none;
+  border: 1px solid rgba(68, 54, 38, 0.2);
+  background: rgba(255, 252, 245, 0.92);
+  color: #2c251e;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hsk-exam-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(68, 54, 38, 0.38);
+  box-shadow: 0 5px 14px rgba(48, 36, 20, 0.12);
+}
+
+.hsk-exam-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.hsk-exam-btn:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.hsk-exam-btn-primary {
+  background: linear-gradient(135deg, #2d2620, #191512);
+  color: #fbf5e8;
+  border-color: #241e19;
+  box-shadow: 0 4px 12px rgba(32, 25, 18, 0.2);
+}
+
+.hsk-exam-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 240, 206, 0.22) 50%, transparent 78%);
+  transform: translateX(-110%);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hsk-exam-btn-primary:hover:not(:disabled)::after {
+  transform: translateX(110%);
+}
+
+.hsk-exam-btn-crimson {
+  background: linear-gradient(135deg, #b53a2d, #8d251b);
+  color: #fff8ee;
+  border-color: #842118;
+  box-shadow: 0 4px 14px rgba(168, 50, 40, 0.25);
+}
+
+.hsk-exam-btn-gold {
+  background: linear-gradient(135deg, #c98c24, #9c650e);
+  color: #fffaf0;
+  border-color: #935f0d;
+  box-shadow: 0 4px 14px rgba(182, 122, 22, 0.28);
+}
+
+.hsk-exam-btn-jade {
+  background: linear-gradient(135deg, #247d56, #1a6142);
+  color: #f4fdf7;
+  border-color: #17573b;
+}
+
+.hsk-exam-btn-wrong {
+  background: rgba(168, 50, 40, 0.08);
+  color: #8d251b;
+  border-color: rgba(168, 50, 40, 0.28);
+}
+
+.hsk-exam-btn-reward-wait {
+  background: rgba(201, 140, 36, 0.11);
+  color: #7c4f0a;
+  border-color: rgba(201, 140, 36, 0.34);
+}
+
+.hsk-exam-claimed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(31, 122, 83, 0.12);
+  color: #196543;
+  border: 1px solid rgba(31, 122, 83, 0.28);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ---------- 2. Review (Starred) Wrong-Words Shelf ---------- */
+.hsk-exam-review-slot {
+  margin: 0 0 12px;
+}
+
+.hsk-exam-review-shelf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(254, 246, 238, 0.96), rgba(246, 232, 222, 0.9));
+  border: 1px solid rgba(168, 50, 40, 0.24);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.hsk-exam-review-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6b2019;
+}
+
+.hsk-exam-review-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hsk-exam-review-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.92);
+  border: 1px solid rgba(168, 50, 40, 0.22);
+  font-size: 0.76rem;
+  color: #3a2621;
+}
+
+.hsk-exam-review-chip strong {
+  color: #9e2a20;
+}
+
+.hsk-exam-chip-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(45, 38, 32, 0.08);
+  color: #2b241d;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.hsk-exam-chip-btn:hover {
+  background: rgba(45, 38, 32, 0.16);
+  transform: translateY(-1px);
+}
+
+.hsk-exam-chip-btn.is-prac {
+  background: rgba(168, 50, 40, 0.14);
+  color: #8b2218;
+}
+
+.hsk-exam-chip-btn.is-prac:hover {
+  background: rgba(168, 50, 40, 0.24);
+}
+
+/* ---------- 3. Briefing Modal & Wrong-Words Modal ---------- */
+.hsk-exam-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2550;
+  background: rgba(22, 18, 14, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.hsk-exam-briefing-card,
+.hsk-exam-wrong-modal-card {
+  width: min(620px, 100%);
+  max-height: min(88vh, 780px);
+  overflow-y: auto;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbf7ee 0%, #f3ebda 100%);
+  border: 1px solid rgba(112, 88, 56, 0.28);
+  box-shadow: 0 24px 60px rgba(24, 18, 12, 0.34);
+  padding: 24px 26px 22px;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: #261f18;
+  transform: scale(0.96) translateY(10px);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-wrong-modal-card {
+  width: min(860px, 100%);
+}
+
+.hsk-exam-modal-backdrop.is-open .hsk-exam-briefing-card,
+.hsk-exam-modal-backdrop.is-open .hsk-exam-wrong-modal-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.hsk-exam-brief-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.hsk-exam-brief-seal {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #b53a2d, #822017);
+  color: #fff6e6;
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: 1.48rem;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(130, 32, 23, 0.28), inset 0 0 0 1px rgba(255, 236, 210, 0.28);
+}
+
+.hsk-exam-brief-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #9b3026;
+}
+
+.hsk-exam-brief-title {
+  margin: 2px 0 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #241d16;
+}
+
+.hsk-exam-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.hsk-exam-stat-pill {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 252, 245, 0.85);
+  border: 1px solid rgba(112, 88, 56, 0.16);
+}
+
+.hsk-exam-stat-pill span {
+  display: block;
+  font-size: 0.71rem;
+  color: #6b5f50;
+}
+
+.hsk-exam-stat-pill strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: #261f18;
+}
+
+.hsk-exam-warn-box {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: rgba(168, 50, 40, 0.08);
+  border: 1px solid rgba(168, 50, 40, 0.28);
+  color: #7c2017;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  margin-bottom: 12px;
+}
+
+.hsk-exam-record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(31, 122, 83, 0.07);
+  border: 1px solid rgba(31, 122, 83, 0.2);
+  font-size: 0.8rem;
+  color: #1c573c;
+  margin-bottom: 14px;
+}
+
+.hsk-exam-brief-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* ---------- 4. Full-Screen 2-Box Exam Room ---------- */
+.hsk-exam-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(206, 184, 146, 0.22), transparent 46%),
+    radial-gradient(circle at 88% 92%, rgba(168, 50, 40, 0.08), transparent 48%),
+    linear-gradient(180deg, #f8f3e7 0%, #f1e8d6 100%);
+  color: #241d17;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.99);
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-overlay.is-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Top Bar */
+.hsk-exam-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  background: rgba(252, 248, 238, 0.96);
+  border-bottom: 1px solid rgba(110, 88, 58, 0.2);
+  box-shadow: 0 2px 12px rgba(48, 36, 20, 0.05);
+}
+
+.hsk-exam-top-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hsk-exam-top-zh {
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #9e2a20;
+  white-space: nowrap;
+}
+
+.hsk-exam-top-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #261f18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hsk-exam-top-center {
+  flex: 1 1 200px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hsk-exam-prog-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #635748;
+}
+
+.hsk-exam-prog-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(92, 74, 52, 0.14);
+  overflow: hidden;
+}
+
+.hsk-exam-prog-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #1f7a53, #2f9b6c);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.hsk-exam-timer {
+  min-width: 82px;
+  text-align: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(45, 38, 32, 0.08);
+  color: #251f19;
+  border: 1px solid rgba(45, 38, 32, 0.18);
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.hsk-exam-timer.is-warn {
+  background: rgba(217, 119, 6, 0.14);
+  color: #9a4b06;
+  border-color: rgba(217, 119, 6, 0.42);
+  animation: hskExamPulseSoft 1.8s ease-in-out infinite;
+}
+
+.hsk-exam-timer.is-urgent {
+  background: rgba(185, 28, 28, 0.14);
+  color: #991b1b;
+  border-color: rgba(185, 28, 28, 0.48);
+  animation: hskExamPulseUrgent 0.9s ease-in-out infinite;
+}
+
+@keyframes hskExamPulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.82; transform: scale(1.03); }
+}
+
+@keyframes hskExamPulseUrgent {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.06); }
+}
+
+/* 2-Box Main Layout */
+.hsk-exam-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 0.95fr);
+  gap: 18px;
+  padding: 18px 22px;
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Left Box: Question Card */
+.hsk-exam-qbox {
+  background: rgba(255, 252, 245, 0.96);
+  border: 1px solid rgba(112, 88, 56, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(56, 42, 24, 0.08);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.hsk-exam-qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(112, 88, 56, 0.14);
+}
+
+.hsk-exam-qmeta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hsk-exam-qnum {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #241d17;
+}
+
+.hsk-exam-qtype {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(45, 38, 32, 0.08);
+  color: #4f4438;
+  border: 1px solid rgba(45, 38, 32, 0.16);
+}
+
+.hsk-exam-qtype.is-fill {
+  background: rgba(168, 50, 40, 0.1);
+  color: #8f261d;
+  border-color: rgba(168, 50, 40, 0.24);
+}
+
+.hsk-exam-auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #5b5043;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hsk-exam-auto-toggle input {
+  accent-color: #1f7a53;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.hsk-exam-qstage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 4px;
+}
+
+.hsk-exam-qstage.is-slide-next {
+  animation: hskExamSlideNext 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hsk-exam-qstage.is-slide-prev {
+  animation: hskExamSlidePrev 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hskExamSlideNext {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hskExamSlidePrev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hsk-exam-prompt-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7c6f5e;
+  margin-bottom: 10px;
+}
+
+.hsk-exam-prompt-vi {
+  font-size: clamp(1.32rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: #211b15;
+  line-height: 1.45;
+  margin-bottom: 24px;
+}
+
+.hsk-exam-prompt-zh {
+  font-family: 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', serif;
+  font-size: clamp(1.55rem, 2.75vw, 2.2rem);
+  font-weight: 500;
+  color: #1f1a14;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  margin-bottom: 26px;
+}
+
+.hsk-exam-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 0 12px 2px;
+  margin: 0 6px;
+  border-bottom: 3px solid #a83228;
+  color: #a83228;
+  font-family: 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', serif;
+  vertical-align: baseline;
+  background: rgba(168, 50, 40, 0.06);
+  border-radius: 6px 6px 0 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hsk-exam-blank.is-filled {
+  background: rgba(31, 122, 83, 0.12);
+  border-bottom-color: #1f7a53;
+  color: #175c3e;
+  animation: hskExamFillIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hskExamFillIn {
+  from { opacity: 0.2; transform: translateY(-4px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hsk-exam-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hsk-exam-opt {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f6efe0 100%);
+  border: 1.5px solid rgba(112, 88, 56, 0.22);
+  cursor: pointer;
+  text-align: left;
+  color: #211b15;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.hsk-exam-opt:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 38, 32, 0.45);
+  box-shadow: 0 7px 18px rgba(48, 36, 20, 0.1);
+}
+
+.hsk-exam-opt.is-selected {
+  background: linear-gradient(180deg, #f3faf6 0%, #e4f3eb 100%);
+  border-color: #1f7a53;
+  box-shadow: 0 6px 18px rgba(31, 122, 83, 0.16);
+  animation: hskExamBounce 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hskExamBounce {
+  0% { transform: scale(0.98); }
+  52% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.hsk-exam-opt-key {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(45, 38, 32, 0.08);
+  color: #3f352b;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hsk-exam-opt.is-selected .hsk-exam-opt-key {
+  background: #1f7a53;
+  color: #f6fff9;
+}
+
+.hsk-exam-opt-zh {
+  font-family: 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', serif;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1d1712;
+}
+
+.hsk-exam-qfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(112, 88, 56, 0.14);
+}
+
+.hsk-exam-shortcut-hint {
+  font-size: 0.72rem;
+  color: #7c6f5e;
+}
+
+/* Right Box: Question Map (1 -> 200) */
+.hsk-exam-mapbox {
+  background: rgba(252, 248, 238, 0.96);
+  border: 1px solid rgba(112, 88, 56, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(56, 42, 24, 0.07);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hsk-exam-map-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(112, 88, 56, 0.14);
+}
+
+.hsk-exam-map-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hsk-exam-filter-btn {
+  appearance: none;
+  border: 1px solid rgba(112, 88, 56, 0.2);
+  background: rgba(255, 252, 245, 0.85);
+  color: #4f4437;
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.hsk-exam-filter-btn.active {
+  background: #2b241d;
+  color: #fbf5e8;
+  border-color: #2b241d;
+}
+
+.hsk-exam-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.69rem;
+  color: #6b5f50;
+}
+
+.hsk-exam-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hsk-exam-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid rgba(112, 88, 56, 0.28);
+  background: #efe8d8;
+}
+
+.hsk-exam-dot.is-cur {
+  background: #fffdf8;
+  border-color: #261f18;
+  box-shadow: 0 0 0 1px #261f18;
+}
+
+.hsk-exam-dot.is-done {
+  background: #e2f4ea;
+  border-color: #1f7a53;
+}
+
+.hsk-exam-map-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 2px 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+
+.hsk-exam-cell {
+  appearance: none;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(112, 88, 56, 0.2);
+  background: #f2ebdc;
+  color: #4b4135;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hsk-exam-cell:hover {
+  transform: translateY(-1px);
+  border-color: rgba(45, 38, 32, 0.45);
+}
+
+.hsk-exam-cell.is-answered {
+  background: #e2f4ea;
+  border-color: #1f7a53;
+  color: #166041;
+}
+
+.hsk-exam-cell.is-current {
+  border-color: #211b15;
+  box-shadow: 0 0 0 2px rgba(33, 27, 21, 0.22);
+  font-weight: 700;
+}
+
+.hsk-exam-cell.just-popped {
+  animation: hskExamCellPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hskExamCellPop {
+  0% { transform: scale(0.9); }
+  45% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.hsk-exam-map-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 0.82rem;
+  color: #1f7a53;
+  font-weight: 600;
+}
+
+/* ---------- 5. Result Screen & Blind Wrong-Words Grid ---------- */
+.hsk-exam-result-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 26px 20px 38px;
+}
+
+.hsk-exam-result-card {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  border-radius: 20px;
+  background: rgba(255, 252, 245, 0.97);
+  border: 1px solid rgba(112, 88, 56, 0.24);
+  box-shadow: 0 18px 46px rgba(48, 36, 20, 0.14);
+  padding: 28px 30px;
+  animation: hskExamResultIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hskExamResultIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hsk-exam-res-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(112, 88, 56, 0.15);
+}
+
+.hsk-exam-ring-wrap {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  flex: 0 0 auto;
+}
+
+.hsk-exam-ring-svg {
+  width: 146px;
+  height: 146px;
+  transform: rotate(-90deg);
+}
+
+.hsk-exam-ring-bg {
+  fill: none;
+  stroke: rgba(112, 88, 56, 0.14);
+  stroke-width: 10;
+}
+
+.hsk-exam-ring-fg {
+  fill: none;
+  stroke: #a83228;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-ring-fg.is-pass {
+  stroke: #1f7a53;
+}
+
+.hsk-exam-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hsk-exam-ring-pct {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #211b15;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hsk-exam-ring-score {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b5f50;
+  font-variant-numeric: tabular-nums;
+}
+
+.hsk-exam-res-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.hsk-exam-res-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 2.5px solid #6e6559;
+  color: #5a5248;
+  background: rgba(110, 101, 89, 0.08);
+  transform-origin: center;
+  animation: hskExamStamp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.hsk-exam-res-stamp .zh-seal {
+  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+}
+
+.hsk-exam-res-stamp.is-pass {
+  border-color: #b52f24;
+  color: #9e241a;
+  background: rgba(181, 47, 36, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(181, 47, 36, 0.16);
+}
+
+@keyframes hskExamStamp {
+  0% { opacity: 0; transform: scale(1.75) rotate(-14deg); }
+  62% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.hsk-exam-res-title {
+  margin: 12px 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #211b15;
+}
+
+.hsk-exam-res-desc {
+  font-size: 0.86rem;
+  color: #5f5345;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.hsk-exam-res-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+/* Blind Wrong-Word Review Section */
+.hsk-exam-wrong-section {
+  margin-top: 22px;
+}
+
+.hsk-exam-wrong-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.hsk-exam-wrong-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #6b2019;
+}
+
+.hsk-exam-wrong-note {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  color: #6c6050;
+}
+
+.hsk-exam-wrong-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 11px;
+}
+
+.hsk-exam-wcard {
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5eddd 100%);
+  border: 1px solid rgba(112, 88, 56, 0.2);
+  padding: 13px 13px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+  opacity: 0;
+  animation: hskExamCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger-i, 0) * 28ms);
+}
+
+@keyframes hskExamCardIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hsk-exam-wcard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 50, 40, 0.36);
+  box-shadow: 0 7px 16px rgba(56, 42, 24, 0.1);
+}
+
+.hsk-exam-wcard.is-revealed {
+  border-color: rgba(31, 122, 83, 0.38);
+  background: linear-gradient(180deg, #f9fdfb 0%, #eaf5ef 100%);
+}
+
+.hsk-exam-wcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hsk-exam-wcard-zh {
+  font-family: 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #1f1913;
+  line-height: 1.2;
+}
+
+.hsk-exam-wcard-tts {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(112, 88, 56, 0.22);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4b4135;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.hsk-exam-wcard-tts:hover {
+  background: #2b241d;
+  color: #fff8eb;
+  transform: scale(1.08);
+}
+
+.hsk-exam-wcard-hint {
+  font-size: 0.72rem;
+  color: #847664;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(112, 88, 56, 0.08);
+  text-align: center;
+}
+
+.hsk-exam-wcard-back {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  animation: hskExamFillIn 0.2s ease both;
+}
+
+.hsk-exam-wcard.is-revealed .hsk-exam-wcard-hint {
+  display: none;
+}
+
+.hsk-exam-wcard.is-revealed .hsk-exam-wcard-back {
+  display: flex;
+}
+
+.hsk-exam-wcard-py {
+  font-family: 'Gentium Plus', 'Be Vietnam Pro', serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #9b3026;
+}
+
+.hsk-exam-wcard-vi {
+  font-size: 0.78rem;
+  color: #362d24;
+  line-height: 1.38;
+}
+
+.hsk-exam-perfect-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 13px;
+  text-align: center;
+  background: rgba(31, 122, 83, 0.09);
+  border: 1px solid rgba(31, 122, 83, 0.26);
+  color: #196140;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---------- 6. Confirm Dialog ---------- */
+.hsk-exam-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2700;
+  background: rgba(18, 14, 10, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.hsk-exam-confirm-backdrop.is-open {
+  opacity: 1;
+}
+
+.hsk-exam-confirm-card {
+  width: min(420px, 100%);
+  border-radius: 16px;
+  background: #fbf7ee;
+  border: 1px solid rgba(112, 88, 56, 0.28);
+  box-shadow: 0 22px 54px rgba(18, 14, 10, 0.36);
+  padding: 20px 22px 18px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hsk-exam-confirm-backdrop.is-open .hsk-exam-confirm-card {
+  transform: scale(1);
+}
+
+.hsk-exam-confirm-title {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #241d17;
+}
+
+.hsk-exam-confirm-msg {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  color: #5b4f41;
+  line-height: 1.5;
+}
+
+.hsk-exam-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 900px) {
+  .hsk-exam-topbar {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hsk-exam-top-center {
+    order: 3;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .hsk-exam-body {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .hsk-exam-qbox {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .hsk-exam-options {
+    grid-template-columns: 1fr;
+  }
+
+  .hsk-exam-mapbox {
+    max-height: 290px;
+  }
+
+  .hsk-exam-result-card {
+    padding: 20px 18px;
+  }
+
+  .hsk-exam-res-hero {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hsk-exam-res-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .hsk-exam-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hsk-exam-portal-card {
+    padding: 12px;
+  }
+
+  .hsk-exam-wrong-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  }
+}
+
+/* ---------- 8. Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hsk-exam-overlay,
+  .hsk-exam-modal-backdrop,
+  .hsk-exam-briefing-card,
+  .hsk-exam-wrong-modal-card,
+  .hsk-exam-confirm-backdrop,
+  .hsk-exam-confirm-card,
+  .hsk-exam-prog-fill,
+  .hsk-exam-ring-fg,
+  .hsk-exam-btn,
+  .hsk-exam-opt,
+  .hsk-exam-cell {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
