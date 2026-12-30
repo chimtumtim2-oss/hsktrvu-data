@@ -720,7 +720,7 @@
       align-items: baseline;
       justify-content: center;
       gap: 0.14em;
-      font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+      font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
       font-size: clamp(3.4rem, 11.2vw, 5.9rem);
       font-weight: 400;
       color: #1a1510;
@@ -1133,7 +1133,7 @@
 
     .brand-title {
       margin: 0;
-      font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+      font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
       font-size: clamp(2.15rem, 4.8vw, 3.05rem);
       font-weight: 400;
       color: var(--ink-deep);

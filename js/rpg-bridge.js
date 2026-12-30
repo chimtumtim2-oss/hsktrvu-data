@@ -565,7 +565,7 @@
     (() => {
       'use strict';
 
-      const RPG_ASSET_VER = '3';
+      const RPG_ASSET_VER = '4';
       const portalBtn = document.getElementById('moyun-bloodmoon-portal');
       const fxEl = document.getElementById('moyun-rpg-portal-fx');
       if (!portalBtn || !fxEl) return;

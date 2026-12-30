@@ -182,7 +182,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
 }
 
 .rpg-title-badge .zh {
-  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: 1.02rem;
   font-weight: 400;
   color: #f87171;
@@ -571,7 +571,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
 
 .rpg-cs-title-splash {
   margin: auto;
-  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: clamp(2.8rem, 6.5vw, 4.6rem);
   font-weight: 400;
   color: #fecaca;
@@ -615,7 +615,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   transform: translate(-50%, -56%) scale(1.04);
 }
 .rpg-bm-zh {
-  font-family: var(--font-calligraphy, 'Ma Shan Zheng', serif);
+  font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: clamp(2.4rem, 5.4vw, 4.1rem);
   font-weight: 400;
   line-height: 1.05;
@@ -624,7 +624,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   text-shadow: 0 0 28px rgba(220, 38, 38, 0.95), 0 4px 16px rgba(0, 0, 0, 0.95);
 }
 .rpg-bm-vi {
-  font-family: 'Noto Serif', var(--font-ui, 'Be Vietnam Pro', serif);
+  font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
   font-size: clamp(0.86rem, 1.5vw, 1.08rem);
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -745,7 +745,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
 .rpg-title-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: #f87171; margin-bottom: 2px; }
 .rpg-title-calli {
   margin: 0;
-  font-family: 'LikeJianJianTi', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-family: 'QuanHengDuLiang', 'Ma Shan Zheng', 'Noto Serif SC', serif;
   font-size: clamp(1.9rem, 3.8vw, 2.75rem);
   font-weight: 400;
   line-height: 1.05;
@@ -753,7 +753,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   text-shadow: 0 0 22px rgba(220, 38, 38, 0.85);
   letter-spacing: 0.06em;
 }
-.rpg-title-vi { font-family: 'Noto Serif', var(--font-ui, 'Be Vietnam Pro', serif); font-size: 0.86rem; font-weight: 700; color: #fde68a; margin-top: 2px; }
+.rpg-title-vi { font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif); font-size: 0.86rem; font-weight: 700; color: #fde68a; margin-top: 2px; }
 
 /* HSK Tier Tabs (HSK 1 / HSK 2 / HSK 3) */
 .rpg-tier-tabs {
@@ -2106,7 +2106,7 @@ body.moyun-rpg-open::-webkit-scrollbar {
   line-height: 1.02;
 }
 .rpg-topbar-sub {
-  font-family: 'Noto Serif', var(--font-ui, 'Be Vietnam Pro', sans-serif);
+  font-family: var(--font-ui, 'Be Vietnam Pro', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;

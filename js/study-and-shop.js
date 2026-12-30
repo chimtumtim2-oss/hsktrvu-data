@@ -1005,9 +1005,21 @@
             try { localStorage.setItem(GRAMMAR_WBW_KEY, grWbwEnabled ? '1' : '0'); } catch (_) {}
             syncWbwToggleUi();
             renderGrammarList();
+            try {
+              window.dispatchEvent(new CustomEvent('moyun:wbw-changed', { detail: { enabled: grWbwEnabled } }));
+            } catch (_) {}
           }
         });
       }
+      window.addEventListener('moyun:wbw-changed', (ev) => {
+        const nextVal = ev && ev.detail && typeof ev.detail.enabled === 'boolean'
+          ? ev.detail.enabled
+          : (localStorage.getItem(GRAMMAR_WBW_KEY) !== '0');
+        if (nextVal === grWbwEnabled) return;
+        grWbwEnabled = nextVal;
+        syncWbwToggleUi();
+        if (grModal && grModal.classList.contains('open')) renderGrammarList();
+      });
 
       if (grPills) {
         grPills.addEventListener('click', (e) => {

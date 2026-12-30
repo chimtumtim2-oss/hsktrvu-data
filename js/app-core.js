@@ -7231,18 +7231,84 @@
           }
         }
 
-        function open(lv, num, topicTitle) {
-          const k = keyOf(lv, num);
-          const rec = DATA[k];
-          if (!rec || !modal || !bodyEl) return;
-          stopSeq();
-          curKey = k;
-          curTitle = topicTitle || `Bài ${num}`;
+        const WBW_KEY = 'moyun_grammar_wbw_v1';
+        const TOKENS_URL = './data/lesson-theory-tokens.json?v=20261230-3';
+        let wbwEnabled = true;
+        try {
+          const savedWbw = localStorage.getItem(WBW_KEY);
+          if (savedWbw === '0' || savedWbw === 'false') wbwEnabled = false;
+        } catch (_) {}
 
-          if (titleEl) {
-            titleEl.innerHTML = `<span class="zh-main">HSK ${lv}</span><span class="vi-sub">${escapeHtml(curTitle)}</span>`;
+        let lessonTokensData = null;
+        let lessonTokensPromise = null;
+        let curLv = 1;
+        let curNum = 1;
+
+        function loadLessonTokens() {
+          if (lessonTokensData) return Promise.resolve(lessonTokensData);
+          if (lessonTokensPromise) return lessonTokensPromise;
+          lessonTokensPromise = fetch(TOKENS_URL, { cache: 'no-cache' })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((json) => {
+              if (json && typeof json === 'object') lessonTokensData = json;
+              return lessonTokensData;
+            })
+            .catch(() => {
+              lessonTokensPromise = null;
+              return null;
+            });
+          return lessonTokensPromise;
+        }
+
+        function syncLtWbwBtn() {
+          const btn = document.getElementById('btn-lt-wbw-toggle');
+          if (!btn) return;
+          btn.classList.toggle('is-on', wbwEnabled);
+          btn.setAttribute('aria-pressed', wbwEnabled ? 'true' : 'false');
+          btn.textContent = wbwEnabled ? 'Phân tích từng từ: Bật' : 'Phân tích từng từ: Tắt';
+        }
+        syncLtWbwBtn();
+
+        function renderLtTokenBlocksHtml(zhFull, tokens) {
+          const src = String(zhFull || '');
+          const allowedTypes = { subj: 1, verb: 1, noun: 1, adj: 1, mod: 1, key: 1, time: 1, aux: 1 };
+          const punctRe = /[，。？！、；：“”（）—'’",.?!:\s]/;
+          let cursor = 0;
+          const parts = [];
+          for (let i = 0; i < tokens.length; i++) {
+            const t = tokens[i];
+            if (!t || !t.zh) continue;
+            const pos = src.indexOf(t.zh, cursor);
+            if (pos > cursor) {
+              const gap = src.slice(cursor, pos).trim();
+              if (gap) parts.push(`<span class="grammar-tok-punct" aria-hidden="true">${escapeHtml(gap)}</span>`);
+            }
+            const tType = allowedTypes[t.type] ? t.type : 'aux';
+            parts.push(
+              `<button type="button" class="grammar-tok is-${tType}" data-tts="${escapeHtml(t.zh)}" title="Bấm để nghe: ${escapeHtml(t.zh)} (${escapeHtml(t.py || '')})">` +
+                `<span class="grammar-tok-zh">${escapeHtml(t.zh)}</span>` +
+                `<span class="grammar-tok-py">${escapeHtml(t.py || '')}</span>` +
+                `<span class="grammar-tok-vi">${escapeHtml(t.vi || '')}</span>` +
+                `<span class="grammar-tok-role">${escapeHtml(t.role || '')}</span>` +
+              `</button>`
+            );
+            if (pos !== -1) cursor = pos + t.zh.length;
           }
+          if (cursor < src.length) {
+            const tail = src.slice(cursor).trim();
+            if (tail && punctRe.test(tail)) {
+              parts.push(`<span class="grammar-tok-punct" aria-hidden="true">${escapeHtml(tail)}</span>`);
+            }
+          }
+          return parts.join('');
+        }
 
+        function renderCurrentLesson(preserveScroll) {
+          const rec = DATA[curKey];
+          if (!rec || !bodyEl) return;
+          const prevScroll = preserveScroll ? bodyEl.scrollTop : 0;
+          const tokRec = lessonTokensData && lessonTokensData[curKey] ? lessonTokensData[curKey] : null;
+          stopSeq();
           bodyEl.innerHTML = '';
 
           // Section 1: Grammar Points
@@ -7267,7 +7333,7 @@
             h.className = 'lt-g-title';
             h.textContent = `${idx + 1}. ${gp.t}`;
             gh.appendChild(h);
-            gh.appendChild(makeStarBtn(`g:${lv}:${num}:${idx}`, curTitle, `Gắn sao ngữ pháp ${gp.t}`));
+            gh.appendChild(makeStarBtn(`g:${curLv}:${curNum}:${idx}`, curTitle, `Gắn sao ngữ pháp ${gp.t}`));
             card.appendChild(gh);
 
             const pat = document.createElement('div');
@@ -7282,14 +7348,31 @@
 
             const exList = document.createElement('div');
             exList.className = 'lt-ex-list';
-            gp.e.forEach(([zh, py, vi]) => {
+            gp.e.forEach(([zh, py, vi], exIdx) => {
+              const toks = tokRec && tokRec.g && tokRec.g[idx] && Array.isArray(tokRec.g[idx][exIdx]) ? tokRec.g[idx][exIdx] : null;
               const row = document.createElement('div');
-              row.className = 'lt-ex-row';
-              const main = document.createElement('div');
-              main.className = 'lt-line-main';
-              main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
-              row.appendChild(main);
-              row.appendChild(makeSpkBtn(zh));
+              if (wbwEnabled && toks && toks.length) {
+                row.className = 'lt-ex-row is-wbw';
+                const top = document.createElement('div');
+                top.className = 'grammar-ex-top-row';
+                const tokRow = document.createElement('div');
+                tokRow.className = 'grammar-tok-row';
+                tokRow.innerHTML = renderLtTokenBlocksHtml(zh, toks);
+                top.appendChild(tokRow);
+                top.appendChild(makeSpkBtn(zh));
+                row.appendChild(top);
+                const nat = document.createElement('div');
+                nat.className = 'grammar-ex-natural';
+                nat.innerHTML = `<span class="grammar-natural-lbl">→ Dịch tự nhiên:</span> ${escapeHtml(vi)}`;
+                row.appendChild(nat);
+              } else {
+                row.className = 'lt-ex-row';
+                const main = document.createElement('div');
+                main.className = 'lt-line-main';
+                main.innerHTML = `<span class="lt-zh">${escapeHtml(zh)}</span><span class="lt-py">${escapeHtml(py)}</span><span class="lt-vi">${escapeHtml(vi)}</span>`;
+                row.appendChild(main);
+                row.appendChild(makeSpkBtn(zh));
+              }
               exList.appendChild(row);
             });
             card.appendChild(exList);
@@ -7317,31 +7400,76 @@
 
           const dList = document.createElement('div');
           dList.className = 'lt-dlg-list';
-          rec.d.forEach(([spk, zh, py, vi]) => {
+          rec.d.forEach(([spk, zh, py, vi], dlIdx) => {
+            const toks = tokRec && tokRec.d && Array.isArray(tokRec.d[dlIdx]) ? tokRec.d[dlIdx] : null;
             const row = document.createElement('div');
-            row.className = 'lt-dlg-row';
             row.dataset.zh = zh;
 
             const spkEl = document.createElement('span');
             spkEl.className = `lt-spk${spk === 'B' ? ' spk-b' : ''}`;
             spkEl.textContent = spk;
 
-            const main = document.createElement('div');
-            main.className = 'lt-line-main';
-            main.innerHTML = `<span class="lt-zh">${zh}</span><span class="lt-py">${py}</span><span class="lt-vi">${vi}</span>`;
-
-            row.appendChild(spkEl);
-            row.appendChild(main);
-            row.appendChild(makeSpkBtn(zh));
+            if (wbwEnabled && toks && toks.length) {
+              row.className = 'lt-dlg-row is-wbw';
+              const wbwMain = document.createElement('div');
+              wbwMain.className = 'lt-dlg-wbw-main';
+              const top = document.createElement('div');
+              top.className = 'grammar-ex-top-row';
+              const tokRow = document.createElement('div');
+              tokRow.className = 'grammar-tok-row';
+              tokRow.innerHTML = renderLtTokenBlocksHtml(zh, toks);
+              top.appendChild(tokRow);
+              top.appendChild(makeSpkBtn(zh));
+              wbwMain.appendChild(top);
+              const nat = document.createElement('div');
+              nat.className = 'grammar-ex-natural';
+              nat.innerHTML = `<span class="grammar-natural-lbl">→ Dịch tự nhiên:</span> ${escapeHtml(vi)}`;
+              wbwMain.appendChild(nat);
+              row.appendChild(spkEl);
+              row.appendChild(wbwMain);
+            } else {
+              row.className = 'lt-dlg-row';
+              const main = document.createElement('div');
+              main.className = 'lt-line-main';
+              main.innerHTML = `<span class="lt-zh">${escapeHtml(zh)}</span><span class="lt-py">${escapeHtml(py)}</span><span class="lt-vi">${escapeHtml(vi)}</span>`;
+              row.appendChild(spkEl);
+              row.appendChild(main);
+              row.appendChild(makeSpkBtn(zh));
+            }
             dList.appendChild(row);
           });
           dSec.appendChild(dList);
           bodyEl.appendChild(dSec);
 
           syncMarkBtn();
-          bodyEl.scrollTop = 0;
+          bodyEl.scrollTop = prevScroll;
+        }
+
+        function open(lv, num, topicTitle) {
+          const k = keyOf(lv, num);
+          const rec = DATA[k];
+          if (!rec || !modal || !bodyEl) return;
+          curKey = k;
+          curLv = lv;
+          curNum = num;
+          curTitle = topicTitle || `Bài ${num}`;
+
+          if (titleEl) {
+            titleEl.innerHTML = `<span class="zh-main">HSK ${lv}</span><span class="vi-sub">${escapeHtml(curTitle)}</span>`;
+          }
+
+          syncLtWbwBtn();
+          renderCurrentLesson(false);
           modal.classList.add('open');
           modal.setAttribute('aria-hidden', 'false');
+
+          if (!lessonTokensData) {
+            loadLessonTokens().then(() => {
+              if (modal && modal.classList.contains('open') && curKey === k) {
+                renderCurrentLesson(true);
+              }
+            });
+          }
         }
 
         function close() {
@@ -7352,10 +7480,51 @@
           }
         }
 
+        // Prefetch immediately so modal opens instantaneously with 4-layer word-by-word cards
+        loadLessonTokens();
+
+        window.addEventListener('moyun:wbw-changed', (ev) => {
+          const nextVal = ev && ev.detail && typeof ev.detail.enabled === 'boolean'
+            ? ev.detail.enabled
+            : (localStorage.getItem(WBW_KEY) !== '0');
+          if (nextVal === wbwEnabled) return;
+          wbwEnabled = nextVal;
+          syncLtWbwBtn();
+          if (modal && modal.classList.contains('open') && curKey) {
+            renderCurrentLesson(true);
+          }
+        });
+
         if (closeBtn) closeBtn.addEventListener('click', close);
         if (modal) {
           modal.addEventListener('click', (ev) => {
-            if (ev.target === modal) close();
+            if (ev.target === modal) {
+              close();
+              return;
+            }
+            const toggleBtn = ev.target && ev.target.closest ? ev.target.closest('#btn-lt-wbw-toggle') : null;
+            if (toggleBtn) {
+              wbwEnabled = !wbwEnabled;
+              try { localStorage.setItem(WBW_KEY, wbwEnabled ? '1' : '0'); } catch (_) {}
+              syncLtWbwBtn();
+              if (curKey) renderCurrentLesson(true);
+              try {
+                window.dispatchEvent(new CustomEvent('moyun:wbw-changed', { detail: { enabled: wbwEnabled } }));
+              } catch (_) {}
+              return;
+            }
+            const tokBtn = ev.target && ev.target.closest ? ev.target.closest('.grammar-tok') : null;
+            if (tokBtn) {
+              tokBtn.classList.remove('is-tok-pop');
+              void tokBtn.offsetWidth;
+              tokBtn.classList.add('is-tok-pop');
+              if (tokBtn.__tokTimer) clearTimeout(tokBtn.__tokTimer);
+              tokBtn.__tokTimer = setTimeout(() => tokBtn.classList.remove('is-tok-pop'), 240);
+              stopSeq();
+              const pBtn = document.getElementById('btn-lt-play-all');
+              if (pBtn) pBtn.dataset.playing = '0';
+              if (tokBtn.dataset.tts) speakChinese(tokBtn.dataset.tts, tokBtn);
+            }
           });
         }
         if (markBtn) {
