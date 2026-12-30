@@ -8,6 +8,7 @@
   'use strict';
 
   const STORAGE_KEY = 'moyun_hsk_exam_v1';
+  const STARRED_STORAGE_KEY = 'moyun_starred_words_v1';
   const DEV_UNLOCK_SESSION_KEY = 'moyun_dev_exam_unlock_v1';
   const SENTENCES_URL = './data/hsk-exam-sentences.json';
   const HSK_REWARDS = { 1: 9999, 2: 6666, 3: 13579 };
@@ -474,13 +475,21 @@
           }
         }
       }
-      return {
+      const options = fisherYates([s.word, ...dists.slice(0, 3)]);
+      const item = {
         type: 'fill',
         word: s.word,
         prompt: s.sentence,
         answer: s.word,
-        options: fisherYates([s.word, ...dists.slice(0, 3)]),
+        options,
       };
+      if (lv === 1) {
+        item.optionPinyins = options.map((opt) => {
+          const rec = wordMap.get(opt);
+          return rec && rec.pinyin ? String(rec.pinyin).normalize('NFC') : '';
+        });
+      }
+      return item;
     });
 
     // 3. Mix all questions together with Fisher-Yates
@@ -565,18 +574,111 @@
     });
   }
 
+  /* ---------------- Manual Star Sync (ZERO Auto-Starring) ---------------- */
+  function loadStarredArray() {
+    try {
+      const raw = localStorage.getItem(STARRED_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function isWordStarred(word) {
+    const ch = String(word || '').trim();
+    if (!ch) return false;
+    const list = loadStarredArray();
+    return list.some((it) => it && (it.key === ch || it.char === ch));
+  }
+
+  function syncMainPageStarButtons(word, active) {
+    const ch = String(word || '').trim();
+    if (!ch) return;
+    try {
+      const escSel = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') ? CSS.escape(ch) : ch;
+      document.querySelectorAll(`.btn-star-toggle[data-star-word="${escSel}"]`).forEach((btn) => {
+        btn.classList.toggle('is-starred', Boolean(active));
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.title = active ? 'Bỏ gắn sao từ này' : 'Gắn sao từ này để ôn lại';
+      });
+    } catch (_) {}
+  }
+
+  function toggleManualStarWord(word, levelHint) {
+    const ch = String(word || '').trim();
+    if (!ch) return false;
+    const list = loadStarredArray();
+    const idx = list.findIndex((it) => it && (it.key === ch || it.char === ch));
+    let nowStarred = false;
+    if (idx !== -1) {
+      list.splice(idx, 1);
+      nowStarred = false;
+    } else {
+      const info = lookupWordDetails(ch, levelHint);
+      const rawLv = Number((info && info.level) || levelHint || 1);
+      const hskLevel = rawLv >= 1 && rawLv <= 9 ? Math.floor(rawLv) : 1;
+      list.unshift({
+        key: ch,
+        char: ch,
+        pinyin: String((info && info.pinyin) || '').normalize('NFC'),
+        meaning: String((info && info.vi) || '').trim(),
+        hskLevel,
+        wrongCount: 0,
+        reviewCount: 0,
+        starredAt: Date.now(),
+      });
+      nowStarred = true;
+    }
+    try {
+      localStorage.setItem(STARRED_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+    if (window.__moyunBridge && typeof window.__moyunBridge.refreshStarred === 'function') {
+      try { window.__moyunBridge.refreshStarred(); } catch (_) {}
+    }
+    if (window.MoyunAccount && typeof window.MoyunAccount.scheduleCloudSync === 'function') {
+      try { window.MoyunAccount.scheduleCloudSync(); } catch (_) {}
+    }
+    syncMainPageStarButtons(ch, nowStarred);
+    return nowStarred;
+  }
+
+  function triggerCardFlipAnim(card) {
+    if (!card) return;
+    card.classList.remove('is-flipping');
+    void card.offsetWidth;
+    card.classList.add('is-flipping');
+    card.classList.toggle('is-revealed');
+    if (card.__flipCleanupTimer) clearTimeout(card.__flipCleanupTimer);
+    const cleanup = () => {
+      if (card.__flipCleanupTimer) {
+        clearTimeout(card.__flipCleanupTimer);
+        card.__flipCleanupTimer = 0;
+      }
+      card.classList.remove('is-flipping');
+    };
+    card.addEventListener('animationend', cleanup, { once: true });
+    card.__flipCleanupTimer = setTimeout(cleanup, 300);
+  }
+
   /* ---------------- Blind Wrong-Words Card Grid HTML ---------------- */
   function buildWrongGridHtml(words, levelHint) {
+    const lv = Number(levelHint) || 1;
     const list = Array.isArray(words) ? words : [];
     return list.map((ch, idx) => {
-      const info = lookupWordDetails(ch, levelHint);
+      const info = lookupWordDetails(ch, lv);
       const py = String(info.pinyin || '').trim();
       const vi = String(info.vi || '').trim() || 'Từ cần ôn kỹ lại';
+      const starred = isWordStarred(ch);
       return `
         <article class="hsk-exam-wcard" style="--stagger-i:${Math.min(idx, 22)}" data-exam-wcard="${esc(ch)}" tabindex="0" role="button" aria-label="Lật thẻ từ ${esc(ch)}">
           <div class="hsk-exam-wcard-top">
             <span class="hsk-exam-wcard-zh">${esc(ch)}</span>
-            <button type="button" class="hsk-exam-wcard-tts" data-exam-speak="${esc(ch)}" title="Nghe phát âm ${esc(ch)}" aria-label="Nghe phát âm ${esc(ch)}">${speakerSvg()}</button>
+            <div class="hsk-exam-wcard-tools">
+              <button type="button" class="hsk-exam-wcard-star${starred ? ' is-starred' : ''}" data-exam-star="${esc(ch)}" data-exam-star-lv="${lv}" aria-pressed="${starred ? 'true' : 'false'}" title="${starred ? 'Bỏ gắn sao từ này' : 'Gắn sao vào Ôn tập'}" aria-label="${starred ? 'Bỏ gắn sao' : 'Gắn sao'} ${esc(ch)}">${starred ? '★' : '☆'}</button>
+              <button type="button" class="hsk-exam-wcard-tts" data-exam-speak="${esc(ch)}" title="Nghe phát âm ${esc(ch)}" aria-label="Nghe phát âm ${esc(ch)}">${speakerSvg()}</button>
+            </div>
           </div>
           <div class="hsk-exam-wcard-hint">Bấm để lật xem Pinyin &amp; nghĩa</div>
           <div class="hsk-exam-wcard-back">
@@ -590,6 +692,24 @@
   function bindWrongGridEvents(container) {
     if (!container) return;
     container.addEventListener('click', (ev) => {
+      const starBtn = ev.target && ev.target.closest ? ev.target.closest('[data-exam-star]') : null;
+      if (starBtn) {
+        ev.stopPropagation();
+        const ch = starBtn.dataset.examStar || '';
+        const lv = Number(starBtn.dataset.examStarLv) || 1;
+        const nowStarred = toggleManualStarWord(ch, lv);
+        starBtn.classList.toggle('is-starred', nowStarred);
+        starBtn.classList.remove('is-star-pop');
+        void starBtn.offsetWidth;
+        starBtn.classList.add('is-star-pop');
+        starBtn.textContent = nowStarred ? '★' : '☆';
+        starBtn.setAttribute('aria-pressed', nowStarred ? 'true' : 'false');
+        starBtn.title = nowStarred ? 'Bỏ gắn sao từ này' : 'Gắn sao vào Ôn tập';
+        starBtn.setAttribute('aria-label', `${nowStarred ? 'Bỏ gắn sao' : 'Gắn sao'} ${ch}`);
+        if (starBtn.__starPopTimer) clearTimeout(starBtn.__starPopTimer);
+        starBtn.__starPopTimer = setTimeout(() => starBtn.classList.remove('is-star-pop'), 280);
+        return;
+      }
       const ttsBtn = ev.target && ev.target.closest ? ev.target.closest('[data-exam-speak]') : null;
       if (ttsBtn) {
         ev.stopPropagation();
@@ -598,15 +718,15 @@
       }
       const card = ev.target && ev.target.closest ? ev.target.closest('[data-exam-wcard]') : null;
       if (card) {
-        card.classList.toggle('is-revealed');
+        triggerCardFlipAnim(card);
       }
     });
     container.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
       const card = ev.target && ev.target.closest ? ev.target.closest('[data-exam-wcard]') : null;
-      if (card && !ev.target.closest('[data-exam-speak]')) {
+      if (card && !ev.target.closest('[data-exam-speak]') && !ev.target.closest('[data-exam-star]')) {
         ev.preventDefault();
-        card.classList.toggle('is-revealed');
+        triggerCardFlipAnim(card);
       }
     });
   }
@@ -752,7 +872,11 @@
           <div class="hsk-exam-stat-pill"><span>Điều kiện đạt &amp; thưởng</span><strong>≥ 80% (160/200) · +${gate.rewardAmount.toLocaleString('vi-VN')} SC</strong></div>
         </div>
         <div class="hsk-exam-warn-box">
-          <strong>Lưu ý quan trọng:</strong> Toàn bộ Pinyin sẽ bị <strong>ẩn 100%</strong> trong phòng thi. Bài thi <strong>không thể tạm dừng</strong> — thoát ra giữa chừng sẽ hủy bài và lần sau phải làm lại đề mới 200 câu.
+          <strong>Lưu ý quan trọng:</strong> ${
+            lv === 1
+              ? 'Phần <strong>Từ vựng (70%) ẩn 100% Pinyin</strong>; phần <strong>Điền vào câu (30%) có hỗ trợ Pinyin dưới 4 đáp án A–D</strong>.'
+              : 'Toàn bộ Pinyin sẽ bị <strong>ẩn 100%</strong> trong phòng thi.'
+          } Bài thi <strong>không thể tạm dừng</strong> — thoát ra giữa chừng sẽ hủy bài và lần sau phải làm lại đề mới 200 câu.
         </div>
         ${bestHtml}
         <div class="hsk-exam-brief-actions">
@@ -811,6 +935,11 @@
       return;
     }
     const lower = String(k || '').toLowerCase();
+    if (lower === 'f') {
+      ev.preventDefault();
+      toggleFlagCurrent();
+      return;
+    }
     const mapIdx = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
     if (Object.prototype.hasOwnProperty.call(mapIdx, lower)) {
       ev.preventDefault();
@@ -857,11 +986,46 @@
     return c;
   }
 
+  function countFlagged(session) {
+    if (!session || !Array.isArray(session.flagged)) return 0;
+    let c = 0;
+    for (let i = 0; i < session.flagged.length; i++) {
+      if (session.flagged[i]) c += 1;
+    }
+    return c;
+  }
+
+  function syncFlagButton(isFlagged, pulse = false) {
+    if (!activeOverlayEl) return;
+    const btn = activeOverlayEl.querySelector('#hsk-exam-flag-btn');
+    if (!btn) return;
+    btn.classList.toggle('is-flagged', Boolean(isFlagged));
+    btn.setAttribute('aria-pressed', isFlagged ? 'true' : 'false');
+    btn.textContent = isFlagged ? '⚑ Đã đánh dấu' : '⚑ Đánh dấu';
+    if (pulse) {
+      btn.classList.remove('just-toggled');
+      void btn.offsetWidth;
+      btn.classList.add('just-toggled');
+      if (btn.__flagPulseTimer) clearTimeout(btn.__flagPulseTimer);
+      btn.__flagPulseTimer = setTimeout(() => btn.classList.remove('just-toggled'), 280);
+    }
+  }
+
+  function toggleFlagCurrent() {
+    if (!activeSession || activeSession.submitted || !Array.isArray(activeSession.flagged)) return;
+    const idx = activeSession.currentIdx;
+    const next = !activeSession.flagged[idx];
+    activeSession.flagged[idx] = next;
+    syncFlagButton(next, true);
+    updateTopbarAndMap(-1);
+  }
+
   function updateTopbarAndMap(popCellIdx = -1) {
     if (!activeOverlayEl || !activeSession) return;
     const total = activeSession.questions.length;
     const answered = countAnswered(activeSession);
     const unanswered = total - answered;
+    const flaggedCount = countFlagged(activeSession);
 
     const progTxt = activeOverlayEl.querySelector('#hsk-exam-prog-txt');
     const progFill = activeOverlayEl.querySelector('#hsk-exam-prog-fill');
@@ -870,31 +1034,42 @@
 
     const fAll = activeOverlayEl.querySelector('#hsk-exam-f-all');
     const fUn = activeOverlayEl.querySelector('#hsk-exam-f-un');
+    const fFlag = activeOverlayEl.querySelector('#hsk-exam-f-flag');
     if (fAll) fAll.textContent = `Tất cả (${total})`;
     if (fUn) fUn.textContent = `Chưa làm (${unanswered})`;
+    if (fFlag) fFlag.textContent = `Đánh dấu (${flaggedCount})`;
 
     const fAllBtn = activeOverlayEl.querySelector('[data-map-filter="all"]');
     const fUnBtn = activeOverlayEl.querySelector('[data-map-filter="unanswered"]');
+    const fFlagBtn = activeOverlayEl.querySelector('[data-map-filter="flagged"]');
     if (fAllBtn) fAllBtn.classList.toggle('active', activeSession.mapFilter === 'all');
     if (fUnBtn) fUnBtn.classList.toggle('active', activeSession.mapFilter === 'unanswered');
+    if (fFlagBtn) fFlagBtn.classList.toggle('active', activeSession.mapFilter === 'flagged');
 
     const grid = activeOverlayEl.querySelector('#hsk-exam-map-grid');
     if (!grid) return;
 
     const showUnOnly = activeSession.mapFilter === 'unanswered';
+    const showFlagOnly = activeSession.mapFilter === 'flagged';
     const cells = [];
     for (let i = 0; i < total; i++) {
       const isDone = Boolean(activeSession.answers[i]);
+      const isFlag = Boolean(activeSession.flagged && activeSession.flagged[i]);
       if (showUnOnly && isDone) continue;
+      if (showFlagOnly && !isFlag) continue;
       const isCur = i === activeSession.currentIdx;
       const popCls = i === popCellIdx ? ' just-popped' : '';
       cells.push(
-        `<button type="button" class="hsk-exam-cell${isDone ? ' is-answered' : ''}${isCur ? ' is-current' : ''}${popCls}" data-jump-idx="${i}">${i + 1}</button>`
+        `<button type="button" class="hsk-exam-cell${isDone ? ' is-answered' : ''}${isFlag ? ' is-flagged' : ''}${isCur ? ' is-current' : ''}${popCls}" data-jump-idx="${i}" title="${isFlag ? `Câu ${i + 1} · Đã đánh dấu xem lại` : `Câu ${i + 1}`}">${i + 1}</button>`
       );
     }
-    grid.innerHTML = cells.length
-      ? cells.join('')
-      : '<div class="hsk-exam-map-empty">✓ Đã hoàn thành tất cả các câu!</div>';
+    if (cells.length) {
+      grid.innerHTML = cells.join('');
+    } else if (showFlagOnly) {
+      grid.innerHTML = '<div class="hsk-exam-map-empty is-muted">Chưa có câu nào được đánh dấu.</div>';
+    } else {
+      grid.innerHTML = '<div class="hsk-exam-map-empty">✓ Đã hoàn thành tất cả các câu!</div>';
+    }
   }
 
   function renderCurrentQuestion(dir = '') {
@@ -903,6 +1078,8 @@
     const total = activeSession.questions.length;
     const q = activeSession.questions[idx];
     const picked = activeSession.answers[idx] || '';
+    const isFlag = Boolean(activeSession.flagged && activeSession.flagged[idx]);
+    const showHsk1FillPinyin = activeSession.level === 1 && q.type === 'fill';
 
     const qNumEl = activeOverlayEl.querySelector('#hsk-exam-qnum');
     const qTypeEl = activeOverlayEl.querySelector('#hsk-exam-qtype');
@@ -911,6 +1088,7 @@
       qTypeEl.textContent = q.type === 'fill' ? 'Điền vào câu' : 'Từ vựng';
       qTypeEl.classList.toggle('is-fill', q.type === 'fill');
     }
+    syncFlagButton(isFlag, false);
 
     const stage = activeOverlayEl.querySelector('#hsk-exam-qstage');
     if (stage) {
@@ -919,7 +1097,7 @@
         const parts = q.prompt.split('____');
         const blankHtml = picked
           ? `<span class="hsk-exam-blank is-filled">${esc(picked)}</span>`
-          : '<span class="hsk-exam-blank">____</span>';
+          : '<span class="hsk-exam-blank" aria-label="chỗ trống">&nbsp;</span>';
         promptHtml =
           `<div class="hsk-exam-prompt-label">Chọn từ thích hợp nhất để điền vào chỗ trống:</div>` +
           `<div class="hsk-exam-prompt-zh">${esc(parts[0])}${blankHtml}${esc(parts[1] || '')}</div>`;
@@ -931,6 +1109,20 @@
 
       const optsHtml = q.options.map((optZh, oi) => {
         const isSel = picked === optZh;
+        if (showHsk1FillPinyin) {
+          const pyRaw = (Array.isArray(q.optionPinyins) && q.optionPinyins[oi])
+            ? q.optionPinyins[oi]
+            : (lookupWordDetails(optZh, 1).pinyin || '');
+          const py = String(pyRaw || '').trim();
+          return `
+            <button type="button" class="hsk-exam-opt${isSel ? ' is-selected' : ''}" data-opt-val="${esc(optZh)}">
+              <span class="hsk-exam-opt-key">${OPTION_KEYS[oi] || String(oi + 1)}</span>
+              <span class="hsk-exam-opt-body">
+                <span class="hsk-exam-opt-zh">${esc(optZh)}</span>
+                ${py ? `<span class="hsk-exam-opt-py">${esc(py)}</span>` : ''}
+              </span>
+            </button>`;
+        }
         return `
           <button type="button" class="hsk-exam-opt${isSel ? ' is-selected' : ''}" data-opt-val="${esc(optZh)}">
             <span class="hsk-exam-opt-key">${OPTION_KEYS[oi] || String(oi + 1)}</span>
@@ -939,10 +1131,23 @@
       }).join('');
 
       stage.classList.remove('is-slide-next', 'is-slide-prev');
+      if (stage.__slideCleanupTimer) {
+        clearTimeout(stage.__slideCleanupTimer);
+        stage.__slideCleanupTimer = 0;
+      }
       stage.innerHTML = `${promptHtml}<div class="hsk-exam-options">${optsHtml}</div>`;
       if (dir === 'next' || dir === 'prev') {
         void stage.offsetWidth;
         stage.classList.add(dir === 'next' ? 'is-slide-next' : 'is-slide-prev');
+        const cleanSlide = () => {
+          if (stage.__slideCleanupTimer) {
+            clearTimeout(stage.__slideCleanupTimer);
+            stage.__slideCleanupTimer = 0;
+          }
+          stage.classList.remove('is-slide-next', 'is-slide-prev');
+        };
+        stage.addEventListener('animationend', cleanSlide, { once: true });
+        stage.__slideCleanupTimer = setTimeout(cleanSlide, 320);
       }
     }
 
@@ -1224,6 +1429,7 @@
       devQuick,
       questions: generated.questions,
       answers: new Array(generated.questions.length).fill(null),
+      flagged: new Array(generated.questions.length).fill(false),
       currentIdx: 0,
       mapFilter: 'all',
       autoNext: true,
@@ -1262,15 +1468,18 @@
               <span class="hsk-exam-qnum" id="hsk-exam-qnum">Câu 1 / ${generated.totalCount}</span>
               <span class="hsk-exam-qtype" id="hsk-exam-qtype">Từ vựng</span>
             </div>
-            <label class="hsk-exam-auto-toggle">
-              <input type="checkbox" id="hsk-exam-auto-next" checked />
-              <span>Tự qua câu</span>
-            </label>
+            <div class="hsk-exam-qhead-controls">
+              <button type="button" class="hsk-exam-flag-btn" id="hsk-exam-flag-btn" data-exam-nav="flag" aria-pressed="false" title="Đánh dấu xem lại (Phím F)">⚑ Đánh dấu</button>
+              <label class="hsk-exam-auto-toggle">
+                <input type="checkbox" id="hsk-exam-auto-next" checked />
+                <span>Tự qua câu</span>
+              </label>
+            </div>
           </div>
           <div class="hsk-exam-qstage" id="hsk-exam-qstage"></div>
           <footer class="hsk-exam-qfoot">
             <button type="button" class="hsk-exam-btn" id="hsk-exam-prev" data-exam-nav="prev">← Câu trước</button>
-            <span class="hsk-exam-shortcut-hint">Phím tắt: A–D / 1–4 chọn · ← → chuyển câu</span>
+            <span class="hsk-exam-shortcut-hint">Phím tắt: A–D / 1–4 chọn · F đánh dấu · ← → chuyển câu</span>
             <button type="button" class="hsk-exam-btn hsk-exam-btn-primary" id="hsk-exam-next" data-exam-nav="next">Bỏ qua →</button>
           </footer>
         </section>
@@ -1279,11 +1488,13 @@
             <div class="hsk-exam-map-filters">
               <button type="button" class="hsk-exam-filter-btn active" data-map-filter="all" id="hsk-exam-f-all">Tất cả (${generated.totalCount})</button>
               <button type="button" class="hsk-exam-filter-btn" data-map-filter="unanswered" id="hsk-exam-f-un">Chưa làm (${generated.totalCount})</button>
+              <button type="button" class="hsk-exam-filter-btn" data-map-filter="flagged" id="hsk-exam-f-flag">Đánh dấu (0)</button>
             </div>
             <div class="hsk-exam-legend">
               <span><i class="hsk-exam-dot"></i>Chưa làm</span>
               <span><i class="hsk-exam-dot is-cur"></i>Đang xem</span>
               <span><i class="hsk-exam-dot is-done"></i>Đã chọn</span>
+              <span><i class="hsk-exam-dot is-flag"></i>⚑ Đánh dấu</span>
             </div>
           </div>
           <div class="hsk-exam-map-grid" id="hsk-exam-map-grid"></div>
@@ -1315,7 +1526,8 @@
       }
       const filterBtn = ev.target && ev.target.closest ? ev.target.closest('[data-map-filter]') : null;
       if (filterBtn) {
-        activeSession.mapFilter = filterBtn.dataset.mapFilter === 'unanswered' ? 'unanswered' : 'all';
+        const mf = filterBtn.dataset.mapFilter;
+        activeSession.mapFilter = (mf === 'unanswered' || mf === 'flagged') ? mf : 'all';
         updateTopbarAndMap(-1);
         return;
       }
@@ -1324,6 +1536,7 @@
         const nav = navBtn.dataset.examNav;
         if (nav === 'prev' && activeSession.currentIdx > 0) goToQuestion(activeSession.currentIdx - 1, 'prev');
         else if (nav === 'next' && activeSession.currentIdx < activeSession.questions.length - 1) goToQuestion(activeSession.currentIdx + 1, 'next');
+        else if (nav === 'flag') toggleFlagCurrent();
         else if (nav === 'submit') requestSubmitExam();
         else if (nav === 'exit') requestExitExam();
       }
@@ -1554,6 +1767,8 @@
     mergeCloudData,
     generateExam,
     gradeExam,
+    isWordStarred,
+    toggleManualStarWord,
     resetAllForDev,
     STORAGE_KEY,
   };
