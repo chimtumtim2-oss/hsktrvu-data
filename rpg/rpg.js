@@ -1294,6 +1294,13 @@
       bannerShown: false, bannerHidden: false,
     },
     shockwaves: [],
+    bloodMoonShockwave: {
+      active: false,
+      progress: 0,
+      originX: 320,
+      originY: 48,
+      triggered: false,
+    },
     chromaTimer: 0,
     chromaAmp: 0,
     eclipseEyeFired: false,
@@ -1670,10 +1677,21 @@
     if (bn) bn.classList.remove('is-show', 'is-fade');
   }
 
+  function resetBloodMoonShockwave(triggered = false) {
+    state.bloodMoonShockwave = {
+      active: false,
+      progress: 0,
+      originX: 320,
+      originY: 48,
+      triggered: Boolean(triggered),
+    };
+  }
+
   function startBloodMoonSequence() {
     state.preEclipseHush = true;
     state.bloodTriggered = true;
     state.bloodMoonBlend = 0;
+    resetBloodMoonShockwave(false);
     state.eclipseTimer = 0;
     state.bloodMoonAnimT = 0;
     state.eyelidOpen = 0;
@@ -2556,6 +2574,7 @@
     state.timeSec = 120;
     state.bloodTriggered = true;
     state.bloodMoonBlend = 1;
+    resetBloodMoonShockwave(true);
     state.bloodMoonSeq.active = false;
     state.eclipseTimer = 5.5;
     state.bloodMoonAnimT = 1;
@@ -2818,6 +2837,7 @@
     state.preEclipseHush = false;
     state.bloodTriggered = false;
     state.bloodMoonBlend = 0;
+    resetBloodMoonShockwave(false);
     state.eclipseTimer = 0;
     state.bloodMoonAnimT = 0;
     state.eyelidOpen = 0;
@@ -5453,6 +5473,13 @@
       sw.alpha = Math.max(0, sw.alpha - dt / 0.78);
       if (sw.alpha <= 0.01 || sw.r >= sw.maxR) state.shockwaves.splice(i, 1);
     }
+    if (state.bloodMoonShockwave.active) {
+      state.bloodMoonShockwave.progress += dt / 1.15;
+      if (state.bloodMoonShockwave.progress >= 1) {
+        state.bloodMoonShockwave.progress = 1;
+        state.bloodMoonShockwave.active = false;
+      }
+    }
 
     // Visual-only ambient micro-animations (always alive even on Title or overlays)
     const isPreMoonLift = !state.bloodTriggered && state.phase === 'play' && state.timeSec >= 91.6;
@@ -5683,6 +5710,14 @@
           ? Math.min(6.5 / 2.2, 1 + (state.timeScale - 1) * 0.35)
           : 1;
         state.bloodMoonBlend = Math.min(1, state.bloodMoonBlend + (dt * scaleBoost) / 6.5);
+      }
+      if (!state.bloodMoonShockwave.triggered && state.bloodMoonBlend >= 0.52) {
+        const epCfgSw = curEpisodeConfig();
+        state.bloodMoonShockwave.triggered = true;
+        state.bloodMoonShockwave.active = true;
+        state.bloodMoonShockwave.progress = 0;
+        state.bloodMoonShockwave.originX = epCfgSw.hasWindow ? WIN.cx : 320;
+        state.bloodMoonShockwave.originY = epCfgSw.hasWindow ? (WIN.cy - 2) : 48;
       }
       if (!state.bloodMoonSeq.active) {
         state.bloodMoonAnimT = 1;
@@ -8769,6 +8804,63 @@
       ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
     }
 
+    // Crimson Ink Awakening Shockwave (fires once at bloodMoonBlend >= 0.52, 0 blur, respects closed curtains)
+    if (state.bloodMoonShockwave.active && state.bloodMoonShockwave.progress < 1) {
+      const sw = state.bloodMoonShockwave;
+      const p = clamp(sw.progress, 0, 1);
+      const tEase = 1 - Math.pow(1 - p, 3);
+      const rMin = 18;
+      const rMax = Math.hypot(CW, CH) * 0.85;
+      const rMain = rMin + (rMax - rMin) * tEase;
+      const ox = sw.originX;
+      const oy = sw.originY;
+      const curtainAtten = (epCfg.hasWindow && state.curtainCloseAnim > 0.85) ? 0.25 : 1.0;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Subtle inner air-push annular band (alpha <= 0.12, fades cleanly to 0)
+      const bandWidth = 28 * (1 - p * 0.55);
+      const bandInner = Math.max(0, rMain - bandWidth);
+      const bandAlpha = 0.12 * Math.pow(1 - p, 1.5) * curtainAtten;
+      if (bandAlpha > 0.004 && rMain > bandInner + 1) {
+        const ag = ctx.createRadialGradient(ox, oy, bandInner, ox, oy, rMain);
+        ag.addColorStop(0, 'rgba(180, 18, 28, 0)');
+        ag.addColorStop(0.78, `rgba(180, 18, 28, ${bandAlpha.toFixed(3)})`);
+        ag.addColorStop(1, 'rgba(180, 18, 28, 0)');
+        ctx.fillStyle = ag;
+        ctx.beginPath();
+        ctx.arc(ox, oy, rMain, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Layer 1: Primary sharp crimson wave
+      const alpha1 = 0.58 * Math.pow(1 - p, 1.4) * curtainAtten;
+      if (alpha1 > 0.004) {
+        ctx.strokeStyle = `rgba(215, 28, 42, ${alpha1.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.5, 3.5 * (1 - p * 0.75));
+        ctx.beginPath();
+        ctx.arc(ox, oy, rMain, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Layer 2: Trailing dark crimson echo ring (progress > 0.08)
+      if (p > 0.08) {
+        const pTrail = p - 0.08;
+        const tTrail = 1 - Math.pow(1 - pTrail, 3);
+        const rTrail = rMin + (rMax - rMin) * tTrail;
+        const alpha2 = 0.32 * Math.pow(1 - p, 1.5) * curtainAtten;
+        if (alpha2 > 0.004) {
+          ctx.strokeStyle = `rgba(140, 12, 24, ${alpha2.toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.4, 1.6 * (1 - p));
+          ctx.beginPath();
+          ctx.arc(ox, oy, rTrail, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
     // Multi-Ring Crimson / Golden Shockwaves
     if (state.shockwaves.length) {
       ctx.save();
@@ -11812,10 +11904,10 @@
     const epCfg = curEpisodeConfig();
 
     if (act === 'win-night') { finishNight({ isDevSkip: true }); }
-    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonBlend = 0; state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; state.shockwaves = []; }
-    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
-    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
-    else if (act === 'ev-bloodmoon') { state.timeSec = 100; state.activeEvent = null; state.eyeSweep.phase = 'idle'; state.bloodMoonBlend = 0; startBloodMoonSequence(); }
+    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonBlend = 0; resetBloodMoonShockwave(false); state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; state.shockwaves = []; }
+    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonBlend = 1; resetBloodMoonShockwave(true); state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
+    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonBlend = 1; resetBloodMoonShockwave(true); state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
+    else if (act === 'ev-bloodmoon') { state.timeSec = 100; state.activeEvent = null; state.eyeSweep.phase = 'idle'; state.bloodMoonBlend = 0; resetBloodMoonShockwave(false); startBloodMoonSequence(); }
     else if (act === 'ev-knock-real' || act === 'ev-knock-fake') {
       const wantZombie = act === 'ev-knock-fake';
       const list = (night && night.knocks) || [];
@@ -11841,7 +11933,7 @@
       Sfx.doorKnock(false);
       showToast('🚪 [DEV] Lâm Hạo (P.403) đang gõ cửa!', 'ok', 3200);
     } else if (act === 'ev-sweep') {
-      state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseTimer = 6; state.eclipseEyeFired = true;
+      state.bloodTriggered = true; state.bloodMoonBlend = 1; resetBloodMoonShockwave(true); state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseTimer = 6; state.eclipseEyeFired = true;
       state.eyeSweep = { phase: 'warn', timer: 3.0, nextIn: 60, angle: -0.7, spotted: false };
       Sfx.eyeWarnStart();
       showToast('👁 [DEV] CẢNH BÁO: CON MẮT SẮP QUÉT PHÒNG!', 'err', 3800);
@@ -12103,6 +12195,7 @@
     state.overlayClosing = false;
     state.bloodMoonSeq.active = false;
     state.bloodMoonBlend = 0;
+    resetBloodMoonShockwave(false);
     state.shockwaves = [];
     hideBloodMoonBanner();
     resetEpisodeRuntimeState();
