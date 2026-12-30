@@ -576,12 +576,34 @@
     .srs-rate-btn[data-q="2"] { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.42); color: #92400e; }
     .srs-rate-btn[data-q="3"] { background: rgba(35, 110, 86, 0.13); border-color: rgba(35, 110, 86, 0.45); color: #19614a; }
     .srs-rate-btn[data-q="4"] { background: rgba(91, 95, 199, 0.13); border-color: rgba(91, 95, 199, 0.45); color: #3f439c; }
-    .grammar-dialog { max-width: min(780px, 95vw); display: flex; flex-direction: column; max-height: calc(100dvh - 28px); overflow: hidden; padding: 18px 22px 20px; }
+    .grammar-dialog { max-width: min(880px, 95vw); display: flex; flex-direction: column; max-height: calc(100dvh - 28px); overflow: hidden; padding: 18px 22px 20px; }
+    .grammar-toolbar-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 10px; margin: 2px 0 8px; border-radius: 10px;
+      background: rgba(45, 38, 30, 0.04); border: 1px solid rgba(45, 38, 30, 0.1);
+    }
+    .grammar-legend-strip { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.7rem; color: var(--ink-muted); }
+    .grammar-leg-chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
+    .grammar-leg-chip i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; border: 1px solid transparent; }
+    .grammar-leg-chip.is-key i { background: rgba(181, 56, 42, 0.22); border-color: rgba(181, 56, 42, 0.55); }
+    .grammar-leg-chip.is-subj i { background: rgba(53, 88, 118, 0.2); border-color: rgba(53, 88, 118, 0.52); }
+    .grammar-leg-chip.is-verb i { background: rgba(184, 102, 42, 0.2); border-color: rgba(184, 102, 42, 0.5); }
+    .grammar-leg-chip.is-noun i { background: rgba(35, 110, 86, 0.2); border-color: rgba(35, 110, 86, 0.5); }
+    .grammar-leg-chip.is-adj i { background: rgba(91, 95, 175, 0.2); border-color: rgba(91, 95, 175, 0.5); }
+    .grammar-leg-chip.is-time i { background: rgba(196, 138, 28, 0.22); border-color: rgba(196, 138, 28, 0.55); }
+    .grammar-wbw-toggle {
+      appearance: none; flex: 0 0 auto; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(45, 38, 30, 0.2); background: rgba(255, 253, 248, 0.92); color: var(--ink-body);
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+    }
+    .grammar-wbw-toggle:hover { border-color: rgba(164, 63, 50, 0.42); }
+    .grammar-wbw-toggle.is-on { background: rgba(164, 63, 50, 0.11); border-color: rgba(164, 63, 50, 0.42); color: #8c2c21; }
     .grammar-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 11px; padding-right: 4px; }
     .grammar-card {
       border: 1px solid rgba(45, 38, 30, 0.16); border-radius: 12px; background: rgba(255, 253, 248, 0.96);
       padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
-      contain: layout style paint; content-visibility: auto; contain-intrinsic-size: auto 185px;
+      contain: layout style paint; content-visibility: auto; contain-intrinsic-size: auto 240px;
     }
     .grammar-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .grammar-title { font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--ink-deep); }
@@ -590,8 +612,53 @@
       border: 1px dashed rgba(164, 63, 50, 0.34); font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 0.88rem; font-weight: 700; color: #8c2c21; line-height: 1.45;
     }
-    .grammar-ex-list { display: flex; flex-direction: column; gap: 6px; }
-    .grammar-ex-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; background: rgba(45, 38, 30, 0.04); }
+    .grammar-ex-list { display: flex; flex-direction: column; gap: 8px; }
+    .grammar-ex-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; background: rgba(45, 38, 30, 0.04); }
+    .grammar-ex-item.is-wbw { flex-direction: column; align-items: stretch; gap: 7px; padding: 9px 10px 8px; background: rgba(250, 246, 238, 0.86); border: 1px solid rgba(45, 38, 30, 0.08); }
+    .grammar-ex-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .grammar-tok-row { display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px; min-width: 0; flex: 1; }
+    .grammar-tok-punct { display: inline-flex; align-items: center; font-family: var(--font-hanzi); font-size: 1.15rem; color: var(--ink-muted); padding: 0 1px; user-select: none; }
+    .grammar-tok {
+      appearance: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 2px; min-width: 54px; padding: 6px 8px 5px; border-radius: 9px;
+      border: 1px solid rgba(45, 38, 30, 0.14); background: #fffdf8; cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .grammar-tok:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(45, 38, 30, 0.1); }
+    .grammar-tok:active { transform: translateY(0) scale(0.96); }
+    .grammar-tok.is-tok-pop { animation: grammarTokPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes grammarTokPop { 0% { transform: scale(0.94); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .grammar-tok-zh { font-family: var(--font-hanzi); font-size: 1.16rem; font-weight: 500; color: var(--ink-deep); line-height: 1.2; white-space: nowrap; }
+    .grammar-tok-py { font-family: var(--font-pinyin); font-size: 0.72rem; font-style: italic; color: var(--ink-muted); line-height: 1.15; white-space: nowrap; }
+    .grammar-tok-vi { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.7rem; font-weight: 600; color: var(--ink-body); line-height: 1.2; text-align: center; max-width: 96px; }
+    .grammar-tok-role {
+      margin-top: 2px; padding: 1.5px 6px; border-radius: 999px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.59rem; font-weight: 600;
+      line-height: 1.25; white-space: nowrap;
+    }
+    /* Pastel Thủy Mặc Role Colors */
+    .grammar-tok.is-key { background: rgba(181, 56, 42, 0.1); border-color: rgba(181, 56, 42, 0.45); box-shadow: inset 0 0 0 0.5px rgba(181, 56, 42, 0.18); }
+    .grammar-tok.is-key .grammar-tok-zh { color: #8c2218; font-weight: 600; }
+    .grammar-tok.is-key .grammar-tok-role { background: rgba(181, 56, 42, 0.18); color: #801f15; }
+    .grammar-tok.is-subj { background: rgba(53, 88, 118, 0.06); border-color: rgba(53, 88, 118, 0.28); }
+    .grammar-tok.is-subj .grammar-tok-role { background: rgba(53, 88, 118, 0.15); color: #26425b; }
+    .grammar-tok.is-verb { background: rgba(184, 102, 42, 0.06); border-color: rgba(184, 102, 42, 0.28); }
+    .grammar-tok.is-verb .grammar-tok-role { background: rgba(184, 102, 42, 0.16); color: #854414; }
+    .grammar-tok.is-noun { background: rgba(35, 110, 86, 0.06); border-color: rgba(35, 110, 86, 0.28); }
+    .grammar-tok.is-noun .grammar-tok-role { background: rgba(35, 110, 86, 0.15); color: #195642; }
+    .grammar-tok.is-adj,
+    .grammar-tok.is-mod { background: rgba(91, 95, 175, 0.06); border-color: rgba(91, 95, 175, 0.26); }
+    .grammar-tok.is-adj .grammar-tok-role,
+    .grammar-tok.is-mod .grammar-tok-role { background: rgba(91, 95, 175, 0.14); color: #3c4084; }
+    .grammar-tok.is-time,
+    .grammar-tok.is-aux { background: rgba(196, 138, 28, 0.07); border-color: rgba(196, 138, 28, 0.3); }
+    .grammar-tok.is-time .grammar-tok-role,
+    .grammar-tok.is-aux .grammar-tok-role { background: rgba(196, 138, 28, 0.18); color: #7c5108; }
+    .grammar-ex-natural {
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.79rem; color: var(--ink-body);
+      padding-top: 5px; border-top: 1px dashed rgba(45, 38, 30, 0.12); line-height: 1.4;
+    }
+    .grammar-natural-lbl { font-weight: 700; color: #5c4632; margin-right: 4px; }
     .grammar-ex-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .grammar-ex-zh { font-family: var(--font-hanzi); font-size: 1.15rem; color: var(--ink-deep); line-height: 1.3; }
     .grammar-ex-py { font-family: var(--font-pinyin); font-size: 0.84rem; color: var(--ink-muted); }
@@ -604,6 +671,10 @@
     @media (max-width: 640px) {
       .srs-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grammar-dialog { padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); }
+      .grammar-tok { min-width: 48px; padding: 5px 6px 4px; }
+      .grammar-tok-zh { font-size: 1.04rem; }
+      .grammar-tok-vi { font-size: 0.65rem; max-width: 78px; }
+      .grammar-wbw-toggle { width: 100%; text-align: center; }
     }
 
   

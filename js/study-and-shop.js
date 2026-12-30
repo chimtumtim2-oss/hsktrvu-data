@@ -800,29 +800,119 @@
       const grClear = document.getElementById('btn-grammar-search-clear');
       const grPills = document.getElementById('grammar-level-pills');
       const grCountText = document.getElementById('grammar-count-text');
+      const grWbwBtn = document.getElementById('btn-grammar-wbw-toggle');
 
+      const GRAMMAR_WBW_KEY = 'moyun_grammar_wbw_v1';
       let grLevel = 'all';
       let grQuery = '';
+      let grWbwEnabled = true;
+      try {
+        const savedWbw = localStorage.getItem(GRAMMAR_WBW_KEY);
+        if (savedWbw === '0' || savedWbw === 'false') grWbwEnabled = false;
+      } catch (_) {}
+
+      let grammarHandbookData = null;
+      let grammarHandbookPromise = null;
+
+      function getActiveGrammarData() {
+        return Array.isArray(grammarHandbookData) && grammarHandbookData.length ? grammarHandbookData : GRAMMAR_DATA;
+      }
+
+      function loadGrammarHandbook() {
+        if (grammarHandbookData) return Promise.resolve(grammarHandbookData);
+        if (grammarHandbookPromise) return grammarHandbookPromise;
+        grammarHandbookPromise = fetch('./data/grammar-handbook.json', { cache: 'no-cache' })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((json) => {
+            if (Array.isArray(json) && json.length) {
+              grammarHandbookData = json;
+            }
+            return getActiveGrammarData();
+          })
+          .catch(() => {
+            grammarHandbookPromise = null;
+            return getActiveGrammarData();
+          });
+        return grammarHandbookPromise;
+      }
+
+      function syncWbwToggleUi() {
+        if (!grWbwBtn) return;
+        grWbwBtn.classList.toggle('is-on', grWbwEnabled);
+        grWbwBtn.setAttribute('aria-pressed', grWbwEnabled ? 'true' : 'false');
+        grWbwBtn.textContent = grWbwEnabled ? 'Phân tích từng từ: Bật' : 'Phân tích từng từ: Tắt';
+      }
+      syncWbwToggleUi();
 
       function normalizeStr(s) {
         return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       }
 
+      function normalizeGrammarEx(rawEx) {
+        if (Array.isArray(rawEx)) {
+          return { zh: rawEx[0] || '', py: rawEx[1] || '', vi: rawEx[2] || '', tokens: null };
+        }
+        return {
+          zh: (rawEx && rawEx.zh) || '',
+          py: (rawEx && rawEx.py) || '',
+          vi: (rawEx && rawEx.vi) || '',
+          tokens: rawEx && Array.isArray(rawEx.tokens) ? rawEx.tokens : null,
+        };
+      }
+
+      function renderTokenBlocksHtml(zhFull, tokens) {
+        const src = String(zhFull || '');
+        const allowedTypes = { subj: 1, verb: 1, noun: 1, adj: 1, mod: 1, key: 1, time: 1, aux: 1 };
+        const punctRe = /[，。？！、；：“”（）,.\?!]/;
+        let cursor = 0;
+        const parts = [];
+        for (let i = 0; i < tokens.length; i++) {
+          const t = tokens[i];
+          if (!t || !t.zh) continue;
+          const pos = src.indexOf(t.zh, cursor);
+          if (pos > cursor) {
+            const gap = src.slice(cursor, pos).trim();
+            if (gap) parts.push(`<span class="grammar-tok-punct" aria-hidden="true">${escHtml(gap)}</span>`);
+          }
+          const tType = allowedTypes[t.type] ? t.type : 'aux';
+          parts.push(
+            `<button type="button" class="grammar-tok is-${tType}" data-tts="${escHtml(t.zh)}" title="Bấm để nghe: ${escHtml(t.zh)} (${escHtml(t.py || '')})">` +
+              `<span class="grammar-tok-zh">${escHtml(t.zh)}</span>` +
+              `<span class="grammar-tok-py">${escHtml(t.py || '')}</span>` +
+              `<span class="grammar-tok-vi">${escHtml(t.vi || '')}</span>` +
+              `<span class="grammar-tok-role">${escHtml(t.role || '')}</span>` +
+            `</button>`
+          );
+          if (pos !== -1) cursor = pos + t.zh.length;
+        }
+        if (cursor < src.length) {
+          const tail = src.slice(cursor).trim();
+          if (tail && punctRe.test(tail)) {
+            parts.push(`<span class="grammar-tok-punct" aria-hidden="true">${escHtml(tail)}</span>`);
+          }
+        }
+        return parts.join('');
+      }
+
       function renderGrammarList() {
         if (!grList) return;
+        const dataset = getActiveGrammarData();
         const q = normalizeStr(grQuery.trim());
-        const filtered = GRAMMAR_DATA.filter((item) => {
+        const filtered = dataset.filter((item) => {
           if (grLevel !== 'all' && String(item.lv) !== String(grLevel)) return false;
           if (!q) return true;
-          const hay = normalizeStr(
-            item.title + ' ' + item.formula + ' ' + item.pitfall + ' ' +
-            item.ex.map((e) => e.join(' ')).join(' ')
-          );
+          const exText = (item.ex || [])
+            .map((raw) => {
+              const ex = normalizeGrammarEx(raw);
+              return `${ex.zh} ${ex.py} ${ex.vi}`;
+            })
+            .join(' ');
+          const hay = normalizeStr(item.title + ' ' + item.formula + ' ' + item.pitfall + ' ' + exText);
           return hay.includes(q);
         });
 
         if (grCountText) {
-          grCountText.textContent = `Hiển thị ${filtered.length} / ${GRAMMAR_DATA.length} cấu trúc ngữ pháp`;
+          grCountText.textContent = `Hiển thị ${filtered.length} / ${dataset.length} cấu trúc ngữ pháp`;
         }
 
         if (!filtered.length) {
@@ -830,21 +920,35 @@
           return;
         }
 
+        const speakerIcon = '<svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+
         grList.innerHTML = filtered
           .map((item) => {
-            const exHtml = item.ex
-              .map(([zh, py, vi]) => `
-                <div class="grammar-ex-item">
-                  <div class="grammar-ex-text">
-                    <span class="grammar-ex-zh">${escHtml(zh)}</span>
-                    <span class="grammar-ex-py">${escHtml(py)}</span>
-                    <span class="grammar-ex-vi">${escHtml(vi)}</span>
+            const exHtml = (item.ex || [])
+              .map((raw) => {
+                const ex = normalizeGrammarEx(raw);
+                if (grWbwEnabled && ex.tokens && ex.tokens.length) {
+                  return `
+                    <div class="grammar-ex-item is-wbw">
+                      <div class="grammar-ex-top-row">
+                        <div class="grammar-tok-row">${renderTokenBlocksHtml(ex.zh, ex.tokens)}</div>
+                        <button type="button" class="icon-circle-btn grammar-tts-btn" data-tts="${escHtml(ex.zh)}" title="Nghe cả câu" aria-label="Nghe cả câu">${speakerIcon}</button>
+                      </div>
+                      <div class="grammar-ex-natural"><span class="grammar-natural-lbl">→ Dịch tự nhiên:</span> ${escHtml(ex.vi)}</div>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="grammar-ex-item">
+                    <div class="grammar-ex-text">
+                      <span class="grammar-ex-zh">${escHtml(ex.zh)}</span>
+                      <span class="grammar-ex-py">${escHtml(ex.py)}</span>
+                      <span class="grammar-ex-vi">${escHtml(ex.vi)}</span>
+                    </div>
+                    <button type="button" class="icon-circle-btn grammar-tts-btn" data-tts="${escHtml(ex.zh)}" title="Nghe câu mẫu" aria-label="Nghe câu mẫu">${speakerIcon}</button>
                   </div>
-                  <button type="button" class="icon-circle-btn grammar-tts-btn" data-tts="${escHtml(zh)}" title="Nghe câu mẫu" aria-label="Nghe câu mẫu">
-                    <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                  </button>
-                </div>
-              `)
+                `;
+              })
               .join('');
 
             return `
@@ -869,6 +973,11 @@
           grModal.classList.add('open');
           grModal.setAttribute('aria-hidden', 'false');
         }
+        if (!grammarHandbookData) {
+          loadGrammarHandbook().then(() => {
+            if (grModal && grModal.classList.contains('open')) renderGrammarList();
+          });
+        }
       }
 
       function closeGrammarModal() {
@@ -883,6 +992,15 @@
       if (btnOpenGrammar) btnOpenGrammar.addEventListener('click', openGrammarModal);
       if (btnGrammarClose) btnGrammarClose.addEventListener('click', closeGrammarModal);
       if (grModal) grModal.addEventListener('click', (e) => { if (e.target === grModal) closeGrammarModal(); });
+
+      if (grWbwBtn) {
+        grWbwBtn.addEventListener('click', () => {
+          grWbwEnabled = !grWbwEnabled;
+          try { localStorage.setItem(GRAMMAR_WBW_KEY, grWbwEnabled ? '1' : '0'); } catch (_) {}
+          syncWbwToggleUi();
+          renderGrammarList();
+        });
+      }
 
       if (grPills) {
         grPills.addEventListener('click', (e) => {
@@ -910,6 +1028,18 @@
       }
       if (grList) {
         grList.addEventListener('click', (e) => {
+          const tokBtn = e.target.closest('.grammar-tok');
+          if (tokBtn) {
+            tokBtn.classList.remove('is-tok-pop');
+            void tokBtn.offsetWidth;
+            tokBtn.classList.add('is-tok-pop');
+            if (tokBtn.__tokTimer) clearTimeout(tokBtn.__tokTimer);
+            tokBtn.__tokTimer = setTimeout(() => tokBtn.classList.remove('is-tok-pop'), 240);
+            if (typeof window.__moyunSpeak === 'function') {
+              window.__moyunSpeak(tokBtn.dataset.tts, tokBtn);
+            }
+            return;
+          }
           const btn = e.target.closest('.grammar-tts-btn');
           if (!btn) return;
           if (typeof window.__moyunSpeak === 'function') {
@@ -917,6 +1047,9 @@
           }
         });
       }
+
+      // Lazy prefetch so modal opens instantaneously with full word-by-word cards
+      setTimeout(() => { loadGrammarHandbook(); }, 1200);
 
       window.MoyunBatch1 = {
         openStageQuiz,

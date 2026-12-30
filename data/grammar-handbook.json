@@ -1,0 +1,1467 @@
+[
+  {
+    "lv": 1,
+    "title": "是 · Câu phán đoán \"là\"",
+    "formula": "Chủ ngữ + 是 + Danh từ",
+    "pitfall": "Không dùng 是 trước tính từ đơn thuần (Sai: 我是很忙 → Đúng: 我很忙).",
+    "ex": [
+      {
+        "zh": "我是越南学生。",
+        "py": "Wǒ shì Yuènán xuésheng.",
+        "vi": "Tôi là học sinh Việt Nam.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "是", "py": "shì", "vi": "là", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "越南", "py": "Yuènán", "vi": "Việt Nam", "role": "Định ngữ", "type": "mod" },
+          { "zh": "学生", "py": "xuésheng", "vi": "học sinh", "role": "Danh từ chính", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "这不是我的书。",
+        "py": "Zhè bú shì wǒ de shū.",
+        "vi": "Đây không phải sách của tôi.",
+        "tokens": [
+          { "zh": "这", "py": "zhè", "vi": "Đây", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "不", "py": "bú", "vi": "không", "role": "Phó từ", "type": "aux" },
+          { "zh": "是", "py": "shì", "vi": "là", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Đại từ", "type": "mod" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "aux" },
+          { "zh": "书", "py": "shū", "vi": "sách", "role": "Danh từ chính", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "吗 · Câu hỏi Có / Không",
+    "formula": "Câu trần thuật + 吗？",
+    "pitfall": "Không ghép 吗 với từ để hỏi (什么/哪儿/谁) hoặc câu chính phản (Sai: 你爱不爱我吗？).",
+    "ex": [
+      {
+        "zh": "你喝咖啡吗？",
+        "py": "Nǐ hē kāfēi ma?",
+        "vi": "Bạn có uống cà phê không?",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "喝", "py": "hē", "vi": "uống", "role": "Động từ", "type": "verb" },
+          { "zh": "咖啡", "py": "kāfēi", "vi": "cà phê", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "吗", "py": "ma", "vi": "không?", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "今天冷吗？",
+        "py": "Jīntiān lěng ma?",
+        "vi": "Hôm nay trời có lạnh không?",
+        "tokens": [
+          { "zh": "今天", "py": "jīntiān", "vi": "Hôm nay", "role": "Thời gian", "type": "time" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" },
+          { "zh": "吗", "py": "ma", "vi": "không?", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "的 · Trợ từ định ngữ (của)",
+    "formula": "Định ngữ + 的 + Danh từ trung tâm",
+    "pitfall": "Trật tự ngược với tiếng Việt: thành phần mô tả luôn đứng TRƯỚC danh từ chính.",
+    "ex": [
+      {
+        "zh": "这是我朋友的手机。",
+        "py": "Zhè shì wǒ péngyou de shǒujī.",
+        "vi": "Đây là điện thoại của bạn tôi.",
+        "tokens": [
+          { "zh": "这", "py": "zhè", "vi": "Đây", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "是", "py": "shì", "vi": "là", "role": "Động từ", "type": "verb" },
+          { "zh": "我朋友", "py": "wǒ péngyou", "vi": "bạn tôi", "role": "Định ngữ", "type": "mod" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "手机", "py": "shǒujī", "vi": "điện thoại", "role": "Danh từ chính", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "很漂亮的衣服",
+        "py": "hěn piàoliang de yīfu",
+        "vi": "bộ quần áo rất đẹp",
+        "tokens": [
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "漂亮", "py": "piàoliang", "vi": "đẹp", "role": "Định ngữ", "type": "adj" },
+          { "zh": "的", "py": "de", "vi": "của/mà", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "衣服", "py": "yīfu", "vi": "quần áo", "role": "Danh từ chính", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "有 / 没有 · Có / Không có",
+    "formula": "Chủ ngữ + 有 / 没有 + Tân ngữ",
+    "pitfall": "Phủ định của 有 luôn là 没有, tuyệt đối không nói 不有.",
+    "ex": [
+      {
+        "zh": "我有一个弟弟。",
+        "py": "Wǒ yǒu yí gè dìdi.",
+        "vi": "Tôi có một người em trai.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "有", "py": "yǒu", "vi": "có", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "一个", "py": "yí gè", "vi": "một người", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "弟弟", "py": "dìdi", "vi": "em trai", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "我现在没有时间。",
+        "py": "Wǒ xiànzài méiyǒu shíjiān.",
+        "vi": "Bây giờ tôi không có thời gian.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "现在", "py": "xiànzài", "vi": "bây giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "没有", "py": "méiyǒu", "vi": "không có", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "时间", "py": "shíjiān", "vi": "thời gian", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "在 + Địa điểm · Ở đâu / Làm gì ở đâu",
+    "formula": "Chủ ngữ + 在 + Địa điểm (+ Động từ)",
+    "pitfall": "Cụm \"在 + nơi chốn\" phải đặt TRƯỚC động từ, không đặt cuối câu như tiếng Việt.",
+    "ex": [
+      {
+        "zh": "我在图书馆学习中文。",
+        "py": "Wǒ zài túshūguǎn xuéxí Zhōngwén.",
+        "vi": "Tôi học tiếng Trung ở thư viện.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "在", "py": "zài", "vi": "ở", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "图书馆", "py": "túshūguǎn", "vi": "thư viện", "role": "Địa điểm", "type": "time" },
+          { "zh": "学习", "py": "xuéxí", "vi": "học", "role": "Động từ", "type": "verb" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "猫在椅子下面。",
+        "py": "Māo zài yǐzi xiàmiàn.",
+        "vi": "Con mèo ở dưới ghế.",
+        "tokens": [
+          { "zh": "猫", "py": "māo", "vi": "Con mèo", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "在", "py": "zài", "vi": "ở", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "椅子", "py": "yǐzi", "vi": "ghế", "role": "Danh từ", "type": "noun" },
+          { "zh": "下面", "py": "xiàmiàn", "vi": "phía dưới", "role": "Địa điểm", "type": "time" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "很 + Tính từ · Vị ngữ tính từ",
+    "formula": "Chủ ngữ + 很 / 非常 / 真 + Tính từ",
+    "pitfall": "Câu khẳng định dùng tính từ làm vị ngữ thường cần 很 để tự nhiên (không mang nghĩa \"rất\" mạnh).",
+    "ex": [
+      {
+        "zh": "今天的乌龙茶很好喝。",
+        "py": "Jīntiān de wūlóngchá hěn hǎohē.",
+        "vi": "Trà ô long hôm nay ngon lắm.",
+        "tokens": [
+          { "zh": "今天", "py": "jīntiān", "vi": "Hôm nay", "role": "Thời gian", "type": "time" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "aux" },
+          { "zh": "乌龙茶", "py": "wūlóngchá", "vi": "trà ô long", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "好喝", "py": "hǎohē", "vi": "ngon (uống)", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "中文不难。",
+        "py": "Zhōngwén bù nán.",
+        "vi": "Tiếng Trung không khó.",
+        "tokens": [
+          { "zh": "中文", "py": "Zhōngwén", "vi": "Tiếng Trung", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "不", "py": "bù", "vi": "không", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "难", "py": "nán", "vi": "khó", "role": "Tính từ", "type": "adj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "不 vs 没 · Phủ định",
+    "formula": "不 + Động từ/Tính từ (hiện tại/tương lai) | 没(有) + Động từ (quá khứ)",
+    "pitfall": "Hành động đã không xảy ra trong quá khứ dùng 没, không dùng 不 và bỏ 了 cuối câu.",
+    "ex": [
+      {
+        "zh": "我明天不去公司。",
+        "py": "Wǒ míngtiān bú qù gōngsī.",
+        "vi": "Ngày mai tôi không đến công ty.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "明天", "py": "míngtiān", "vi": "ngày mai", "role": "Thời gian", "type": "time" },
+          { "zh": "不", "py": "bú", "vi": "không", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "公司", "py": "gōngsī", "vi": "công ty", "role": "Địa điểm", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "昨天我没吃晚饭。",
+        "py": "Zuótiān wǒ méi chī wǎnfàn.",
+        "vi": "Hôm qua tôi không ăn tối.",
+        "tokens": [
+          { "zh": "昨天", "py": "zuótiān", "vi": "Hôm qua", "role": "Thời gian", "type": "time" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "没", "py": "méi", "vi": "không/chưa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "吃", "py": "chī", "vi": "ăn", "role": "Động từ", "type": "verb" },
+          { "zh": "晚饭", "py": "wǎnfàn", "vi": "bữa tối", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "Số từ + Lượng từ + Danh từ",
+    "formula": "Số từ / 这 / 那 + Lượng từ (个/本/杯...) + Danh từ",
+    "pitfall": "Số 2 đứng trước lượng từ đọc là 两 (liǎng), không nói 二个人.",
+    "ex": [
+      {
+        "zh": "给我两杯冰美式。",
+        "py": "Gěi wǒ liǎng bēi bīng měishì.",
+        "vi": "Cho tôi hai ly Americano đá.",
+        "tokens": [
+          { "zh": "给", "py": "gěi", "vi": "Cho", "role": "Động từ", "type": "verb" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Đại từ", "type": "subj" },
+          { "zh": "两杯", "py": "liǎng bēi", "vi": "hai ly", "role": "Số + Lượng từ", "type": "key" },
+          { "zh": "冰美式", "py": "bīng měishì", "vi": "Americano đá", "role": "Danh từ chính", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "那本书很有意思。",
+        "py": "Nà běn shū hěn yǒu yìsi.",
+        "vi": "Cuốn sách kia rất thú vị.",
+        "tokens": [
+          { "zh": "那本", "py": "nà běn", "vi": "cuốn kia", "role": "Số + Lượng từ", "type": "key" },
+          { "zh": "书", "py": "shū", "vi": "sách", "role": "Chủ ngữ", "type": "noun" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "有意思", "py": "yǒu yìsi", "vi": "thú vị", "role": "Tính từ", "type": "adj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "想 / 要 · Muốn / Cần",
+    "formula": "Chủ ngữ + 想 (nghĩ muốn) / 要 (muốn, sẽ) + Động từ",
+    "pitfall": "Phủ định của 要 (muốn) là 不想; 不要 thường mang nghĩa khuyên ngăn \"đừng\".",
+    "ex": [
+      {
+        "zh": "我想去中国旅游。",
+        "py": "Wǒ xiǎng qù Zhōngguó lǚyóu.",
+        "vi": "Tôi muốn đi Trung Quốc du lịch.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "想", "py": "xiǎng", "vi": "muốn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "中国", "py": "Zhōngguó", "vi": "Trung Quốc", "role": "Địa điểm", "type": "noun" },
+          { "zh": "旅游", "py": "lǚyóu", "vi": "du lịch", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "我要买一台新电脑。",
+        "py": "Wǒ yào mǎi yì tái xīn diànnǎo.",
+        "vi": "Tôi muốn/cần mua một chiếc máy tính mới.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "要", "py": "yào", "vi": "muốn/cần", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "买", "py": "mǎi", "vi": "mua", "role": "Động từ", "type": "verb" },
+          { "zh": "一台", "py": "yì tái", "vi": "một chiếc", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "新", "py": "xīn", "vi": "mới", "role": "Định ngữ", "type": "adj" },
+          { "zh": "电脑", "py": "diànnǎo", "vi": "máy tính", "role": "Danh từ chính", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "会 · Biết (kỹ năng) / Sẽ",
+    "formula": "Chủ ngữ + 会 + Động từ",
+    "pitfall": "Phân biệt 会 (biết qua học tập) với 知道 (biết thông tin/sự việc).",
+    "ex": [
+      {
+        "zh": "我会说一点儿汉语。",
+        "py": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
+        "vi": "Tôi biết nói một chút tiếng Trung.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "会", "py": "huì", "vi": "biết (kỹ năng)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "说", "py": "shuō", "vi": "nói", "role": "Động từ", "type": "verb" },
+          { "zh": "一点儿", "py": "yìdiǎnr", "vi": "một chút", "role": "Định ngữ", "type": "mod" },
+          { "zh": "汉语", "py": "Hànyǔ", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "明天会下雨吗？",
+        "py": "Míngtiān huì xiàyǔ ma?",
+        "vi": "Ngày mai trời có mưa không?",
+        "tokens": [
+          { "zh": "明天", "py": "míngtiān", "vi": "Ngày mai", "role": "Thời gian", "type": "time" },
+          { "zh": "会", "py": "huì", "vi": "sẽ", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "下雨", "py": "xiàyǔ", "vi": "mưa", "role": "Động từ", "type": "verb" },
+          { "zh": "吗", "py": "ma", "vi": "không?", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "能 / 可以 · Có thể / Được phép",
+    "formula": "Chủ ngữ + 能 / 可以 + Động từ",
+    "pitfall": "Từ chối lời xin phép lịch sự dùng 不能 hoặc 不行, ít dùng 不可以 khi nói trực tiếp.",
+    "ex": [
+      {
+        "zh": "我能坐这儿吗？",
+        "py": "Wǒ néng zuò zhèr ma?",
+        "vi": "Tôi có thể ngồi đây không?",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "能", "py": "néng", "vi": "có thể", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "坐", "py": "zuò", "vi": "ngồi", "role": "Động từ", "type": "verb" },
+          { "zh": "这儿", "py": "zhèr", "vi": "đây", "role": "Địa điểm", "type": "time" },
+          { "zh": "吗", "py": "ma", "vi": "không?", "role": "Trợ từ", "type": "aux" }
+        ]
+      },
+      {
+        "zh": "这里不可以抽烟。",
+        "py": "Zhèlǐ bù kěyǐ chōuyān.",
+        "vi": "Ở đây không được phép hút thuốc.",
+        "tokens": [
+          { "zh": "这里", "py": "zhèlǐ", "vi": "Ở đây", "role": "Địa điểm", "type": "time" },
+          { "zh": "不", "py": "bù", "vi": "không", "role": "Phó từ", "type": "aux" },
+          { "zh": "可以", "py": "kěyǐ", "vi": "được phép", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "抽烟", "py": "chōuyān", "vi": "hút thuốc", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "Trạng ngữ thời gian",
+    "formula": "Chủ ngữ + Thời gian + Động từ (hoặc Thời gian + Chủ ngữ + Động từ)",
+    "pitfall": "Thời gian luôn đứng TRƯỚC động từ, không bao giờ đứng cuối câu như tiếng Việt.",
+    "ex": [
+      {
+        "zh": "我每天晚上十点睡觉。",
+        "py": "Wǒ měitiān wǎnshang shí diǎn shuìjiào.",
+        "vi": "Mỗi tối tôi đi ngủ lúc 10 giờ.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "每天", "py": "měitiān", "vi": "mỗi ngày", "role": "Thời gian", "type": "key" },
+          { "zh": "晚上", "py": "wǎnshang", "vi": "buổi tối", "role": "Thời gian", "type": "time" },
+          { "zh": "十点", "py": "shí diǎn", "vi": "10 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "睡觉", "py": "shuìjiào", "vi": "đi ngủ", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "周末我们去看电影吧。",
+        "py": "Zhōumò wǒmen qù kàn diànyǐng ba.",
+        "vi": "Cuối tuần chúng ta đi xem phim nhé.",
+        "tokens": [
+          { "zh": "周末", "py": "zhōumò", "vi": "Cuối tuần", "role": "Thời gian", "type": "key" },
+          { "zh": "我们", "py": "wǒmen", "vi": "chúng ta", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "看", "py": "kàn", "vi": "xem", "role": "Động từ", "type": "verb" },
+          { "zh": "电影", "py": "diànyǐng", "vi": "phim", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "吧", "py": "ba", "vi": "nhé", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "了 (cuối câu) · Sự thay đổi trạng thái",
+    "formula": "Câu + 了",
+    "pitfall": "Khi dùng \"不 + V + 了\" mang nghĩa \"không làm gì nữa\", khác với 没 + V.",
+    "ex": [
+      {
+        "zh": "天气变冷了。",
+        "py": "Tiānqì biàn lěng le.",
+        "vi": "Trời trở lạnh rồi.",
+        "tokens": [
+          { "zh": "天气", "py": "tiānqì", "vi": "Thời tiết", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "变", "py": "biàn", "vi": "trở nên", "role": "Động từ", "type": "verb" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "我不抽烟了。",
+        "py": "Wǒ bù chōuyān le.",
+        "vi": "Tôi bỏ thuốc lá rồi (không hút nữa).",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "不", "py": "bù", "vi": "không", "role": "Phó từ", "type": "aux" },
+          { "zh": "抽烟", "py": "chōuyān", "vi": "hút thuốc", "role": "Động từ", "type": "verb" },
+          { "zh": "了", "py": "le", "vi": "nữa/rồi", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "呢 · Hỏi ngược / Hỏi vị trí",
+    "formula": "Danh từ + 呢？ (\"...thì sao?\" / \"...ở đâu?\")",
+    "pitfall": "呢 dùng để hỏi tắt khi ngữ cảnh đã rõ, không cần lặp lại cả câu.",
+    "ex": [
+      {
+        "zh": "我很好，你呢？",
+        "py": "Wǒ hěn hǎo, nǐ ne?",
+        "vi": "Tôi rất khỏe, còn bạn thì sao?",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "好", "py": "hǎo", "vi": "khỏe/tốt", "role": "Tính từ", "type": "adj" },
+          { "zh": "你", "py": "nǐ", "vi": "bạn", "role": "Đại từ", "type": "subj" },
+          { "zh": "呢", "py": "ne", "vi": "thì sao?", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "我的耳机呢？",
+        "py": "Wǒ de ěrjī ne?",
+        "vi": "Tai nghe của tôi đâu rồi?",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Định ngữ", "type": "mod" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "aux" },
+          { "zh": "耳机", "py": "ěrjī", "vi": "tai nghe", "role": "Danh từ chính", "type": "noun" },
+          { "zh": "呢", "py": "ne", "vi": "đâu rồi?", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 1,
+    "title": "吧 · Trợ từ đề nghị / phỏng đoán",
+    "formula": "Câu + 吧",
+    "pitfall": "Đặt cuối câu để làm giọng điệu mềm mại, rủ rê hoặc đoán chừng nhẹ nhàng.",
+    "ex": [
+      {
+        "zh": "我们一起去健身吧！",
+        "py": "Wǒmen yìqǐ qù jiànshēn ba!",
+        "vi": "Chúng ta cùng đi tập gym đi!",
+        "tokens": [
+          { "zh": "我们", "py": "wǒmen", "vi": "Chúng ta", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "一起", "py": "yìqǐ", "vi": "cùng nhau", "role": "Phó từ", "type": "mod" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "健身", "py": "jiànshēn", "vi": "tập gym", "role": "Động từ", "type": "verb" },
+          { "zh": "吧", "py": "ba", "vi": "đi/nhé!", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "你累了吧，快休息。",
+        "py": "Nǐ lèi le ba, kuài xiūxi.",
+        "vi": "Bạn mệt rồi nhỉ, mau nghỉ ngơi đi.",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "累", "py": "lèi", "vi": "mệt", "role": "Tính từ", "type": "adj" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "吧", "py": "ba", "vi": "nhỉ", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "快", "py": "kuài", "vi": "mau", "role": "Phó từ", "type": "mod" },
+          { "zh": "休息", "py": "xiūxi", "vi": "nghỉ ngơi", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "Câu hỏi chính phản (A 不 A / A 没 A)",
+    "formula": "Chủ ngữ + Động/Tính từ + 不/没 + Động/Tính từ",
+    "pitfall": "TUYỆT ĐỐI không thêm 吗 ở cuối câu chính phản (Sai: 你爱不爱我吗？).",
+    "ex": [
+      {
+        "zh": "你知不知道这件事？",
+        "py": "Nǐ zhī bù zhīdào zhè jiàn shì?",
+        "vi": "Bạn có biết chuyện này không?",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "知不知道", "py": "zhī bù zhīdào", "vi": "biết hay không", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "这件", "py": "zhè jiàn", "vi": "này (chiếc/việc)", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "事", "py": "shì", "vi": "chuyện/việc", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "你爱不爱我？",
+        "py": "Nǐ ài bú ài wǒ?",
+        "vi": "Bạn có yêu tôi không?",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "爱不爱", "py": "ài bú ài", "vi": "yêu hay không", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Tân ngữ", "type": "subj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "正在 / 在...呢 · Hành động đang diễn ra",
+    "formula": "Chủ ngữ + (正)在 + Động từ + Tân ngữ (+ 呢)",
+    "pitfall": "Không dùng 了 ở cuối câu đang diễn ra (Sai: 我正在吃饭了).",
+    "ex": [
+      {
+        "zh": "我正在写作业呢。",
+        "py": "Wǒ zhèngzài xiě zuòyè ne.",
+        "vi": "Tôi đang làm bài tập đây.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "正在", "py": "zhèngzài", "vi": "đang", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "写", "py": "xiě", "vi": "viết/làm", "role": "Động từ", "type": "verb" },
+          { "zh": "作业", "py": "zuòyè", "vi": "bài tập", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "呢", "py": "ne", "vi": "đây (đang)", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "他在听中文歌。",
+        "py": "Tā zài tīng Zhōngwén gē.",
+        "vi": "Anh ấy đang nghe nhạc Trung.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "在", "py": "zài", "vi": "đang", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "听", "py": "tīng", "vi": "nghe", "role": "Động từ", "type": "verb" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Định ngữ", "type": "mod" },
+          { "zh": "歌", "py": "gē", "vi": "bài hát", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "Câu so sánh hơn với 比",
+    "formula": "A + 比 + B + Tính từ (+ 一点儿 / 得多 / Cụm số)",
+    "pitfall": "Không dùng 很 / 非常 trước tính từ trong câu chữ 比 (Sai: 今天比昨天很冷).",
+    "ex": [
+      {
+        "zh": "今天比昨天冷得多。",
+        "py": "Jīntiān bǐ zuótiān lěng de duō.",
+        "vi": "Hôm nay lạnh hơn hôm qua nhiều.",
+        "tokens": [
+          { "zh": "今天", "py": "jīntiān", "vi": "Hôm nay", "role": "Thời gian", "type": "time" },
+          { "zh": "比", "py": "bǐ", "vi": "so với/hơn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "昨天", "py": "zuótiān", "vi": "hôm qua", "role": "Thời gian", "type": "time" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" },
+          { "zh": "得多", "py": "de duō", "vi": "hơn nhiều", "role": "Định ngữ", "type": "mod" }
+        ]
+      },
+      {
+        "zh": "他比我大两岁。",
+        "py": "Tā bǐ wǒ dà liǎng suì.",
+        "vi": "Anh ấy lớn hơn tôi hai tuổi.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "比", "py": "bǐ", "vi": "so với/hơn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Đại từ", "type": "subj" },
+          { "zh": "大", "py": "dà", "vi": "lớn tuổi", "role": "Tính từ", "type": "adj" },
+          { "zh": "两岁", "py": "liǎng suì", "vi": "hai tuổi", "role": "Số + Lượng từ", "type": "mod" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "没有 · So sánh không bằng",
+    "formula": "A + 没有 + B + (那么) + Tính từ",
+    "pitfall": "Không dùng 不比 để dịch \"không bằng\" thông thường; 不比 mang nghĩa phản bác \"chẳng kém gì\".",
+    "ex": [
+      {
+        "zh": "河内没有北京那么冷。",
+        "py": "Hénèi méiyǒu Běijīng nàme lěng.",
+        "vi": "Hà Nội không lạnh bằng Bắc Kinh.",
+        "tokens": [
+          { "zh": "河内", "py": "Hénèi", "vi": "Hà Nội", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "没有", "py": "méiyǒu", "vi": "không bằng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "北京", "py": "Běijīng", "vi": "Bắc Kinh", "role": "Địa điểm", "type": "noun" },
+          { "zh": "那么", "py": "nàme", "vi": "như vậy", "role": "Phó từ", "type": "mod" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "我唱得没有你好听。",
+        "py": "Wǒ chàng de méiyǒu nǐ hǎotīng.",
+        "vi": "Tôi hát không hay bằng bạn.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "唱得", "py": "chàng de", "vi": "hát (mức độ)", "role": "Động từ", "type": "verb" },
+          { "zh": "没有", "py": "méiyǒu", "vi": "không bằng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "你", "py": "nǐ", "vi": "bạn", "role": "Đại từ", "type": "subj" },
+          { "zh": "好听", "py": "hǎotīng", "vi": "hay (nghe)", "role": "Tính từ", "type": "adj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "了 (sau động từ) · Hành động đã hoàn thành",
+    "formula": "Chủ ngữ + Động từ + 了 + (Số lượng) + Tân ngữ",
+    "pitfall": "Tân ngữ sau V+了 thường cần có định ngữ/số lượng để câu trọn ý.",
+    "ex": [
+      {
+        "zh": "我买了一杯乌龙茶。",
+        "py": "Wǒ mǎi le yì bēi wūlóngchá.",
+        "vi": "Tôi đã mua một ly trà ô long.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "买", "py": "mǎi", "vi": "mua", "role": "Động từ", "type": "verb" },
+          { "zh": "了", "py": "le", "vi": "đã/rồi", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "一杯", "py": "yì bēi", "vi": "một ly", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "乌龙茶", "py": "wūlóngchá", "vi": "trà ô long", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "他看了三个小时电影。",
+        "py": "Tā kàn le sān gè xiǎoshí diànyǐng.",
+        "vi": "Anh ấy đã xem phim suốt 3 tiếng.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "看", "py": "kàn", "vi": "xem", "role": "Động từ", "type": "verb" },
+          { "zh": "了", "py": "le", "vi": "đã", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "三个小时", "py": "sān gè xiǎoshí", "vi": "3 tiếng đồng hồ", "role": "Thời gian", "type": "time" },
+          { "zh": "电影", "py": "diànyǐng", "vi": "phim", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "过 · Từng trải nghiệm trong quá khứ",
+    "formula": "Chủ ngữ + Động từ + 过 + Tân ngữ (Phủ định: 没 + V + 过)",
+    "pitfall": "Khi phủ định với 没, vẫn phải GIỮ chữ 过 (khác với 了 phải bỏ khi có 没).",
+    "ex": [
+      {
+        "zh": "我去过上海两次。",
+        "py": "Wǒ qù guo Shànghǎi liǎng cì.",
+        "vi": "Tôi đã từng đi Thượng Hải hai lần.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "过", "py": "guo", "vi": "đã từng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "上海", "py": "Shànghǎi", "vi": "Thượng Hải", "role": "Địa điểm", "type": "noun" },
+          { "zh": "两次", "py": "liǎng cì", "vi": "hai lần", "role": "Số + Lượng từ", "type": "mod" }
+        ]
+      },
+      {
+        "zh": "我没吃过北京烤鸭。",
+        "py": "Wǒ méi chī guo Běijīng kǎoyā.",
+        "vi": "Tôi chưa từng ăn vịt quay Bắc Kinh.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "没", "py": "méi", "vi": "chưa", "role": "Phó từ", "type": "aux" },
+          { "zh": "吃", "py": "chī", "vi": "ăn", "role": "Động từ", "type": "verb" },
+          { "zh": "过", "py": "guo", "vi": "từng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "北京烤鸭", "py": "Běijīng kǎoyā", "vi": "vịt quay Bắc Kinh", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "因为...所以... · Bởi vì... nên...",
+    "formula": "因为 + Nguyên nhân，所以 + Kết quả",
+    "pitfall": "Nếu 2 vế cùng chủ ngữ, chủ ngữ có thể đặt trước hoặc sau 因为.",
+    "ex": [
+      {
+        "zh": "因为下雨，所以我没去跑步。",
+        "py": "Yīnwèi xiàyǔ, suǒyǐ wǒ méi qù pǎobù.",
+        "vi": "Vì trời mưa nên tôi không đi chạy bộ.",
+        "tokens": [
+          { "zh": "因为", "py": "yīnwèi", "vi": "Bởi vì", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "下雨", "py": "xiàyǔ", "vi": "trời mưa", "role": "Động từ", "type": "verb" },
+          { "zh": "所以", "py": "suǒyǐ", "vi": "cho nên", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "没", "py": "méi", "vi": "không", "role": "Phó từ", "type": "aux" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "跑步", "py": "pǎobù", "vi": "chạy bộ", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "因为太忙了，所以忘了回消息。",
+        "py": "Yīnwèi tài máng le, suǒyǐ wàng le huí xiāoxi.",
+        "vi": "Vì bận quá nên quên nhắn tin lại.",
+        "tokens": [
+          { "zh": "因为", "py": "yīnwèi", "vi": "Bởi vì", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "太", "py": "tài", "vi": "quá", "role": "Phó từ", "type": "aux" },
+          { "zh": "忙", "py": "máng", "vi": "bận", "role": "Tính từ", "type": "adj" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "所以", "py": "suǒyǐ", "vi": "nên", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "忘了", "py": "wàng le", "vi": "quên mất", "role": "Động từ", "type": "verb" },
+          { "zh": "回消息", "py": "huí xiāoxi", "vi": "trả lời tin nhắn", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "虽然...但是... · Tuy... nhưng...",
+    "formula": "虽然 + Vế 1，但是 + Vế 2",
+    "pitfall": "Trong tiếng Trung, 虽然 và 但是 thường đi thành cặp cùng lúc (tiếng Anh chỉ dùng 1 trong 2).",
+    "ex": [
+      {
+        "zh": "虽然汉字很难，但是很有趣。",
+        "py": "Suīrán Hànzì hěn nán, dànshì hěn yǒuqù.",
+        "vi": "Tuy chữ Hán rất khó nhưng rất thú vị.",
+        "tokens": [
+          { "zh": "虽然", "py": "suīrán", "vi": "Tuy rằng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "汉字", "py": "Hànzì", "vi": "chữ Hán", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "难", "py": "nán", "vi": "khó", "role": "Tính từ", "type": "adj" },
+          { "zh": "但是", "py": "dànshì", "vi": "nhưng mà", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "有趣", "py": "yǒuqù", "vi": "thú vị", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "虽然很累，但我还是坚持学习。",
+        "py": "Suīrán hěn lèi, dàn wǒ háishi jiānchí xuéxí.",
+        "vi": "Tuy rất mệt nhưng tôi vẫn kiên trì học.",
+        "tokens": [
+          { "zh": "虽然", "py": "suīrán", "vi": "Tuy", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "累", "py": "lèi", "vi": "mệt", "role": "Tính từ", "type": "adj" },
+          { "zh": "但", "py": "dàn", "vi": "nhưng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "还是", "py": "háishi", "vi": "vẫn", "role": "Phó từ", "type": "aux" },
+          { "zh": "坚持", "py": "jiānchí", "vi": "kiên trì", "role": "Động từ", "type": "verb" },
+          { "zh": "学习", "py": "xuéxí", "vi": "học tập", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "得 · Bổ ngữ trạng thái (đánh giá mức độ)",
+    "formula": "Chủ ngữ + (Tân ngữ) + Động từ + 得 + 很 + Tính từ",
+    "pitfall": "Nếu động từ có tân ngữ phải lặp lại động từ (说汉语说得很好) hoặc đưa tân ngữ lên trước.",
+    "ex": [
+      {
+        "zh": "你汉字写得很漂亮！",
+        "py": "Nǐ Hànzì xiě de hěn piàoliang!",
+        "vi": "Bạn viết chữ Hán đẹp quá!",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "汉字", "py": "Hànzì", "vi": "chữ Hán", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "写", "py": "xiě", "vi": "viết", "role": "Động từ", "type": "verb" },
+          { "zh": "得", "py": "de", "vi": "đến mức", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "漂亮", "py": "piàoliang", "vi": "đẹp", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "他汉语说得非常流利。",
+        "py": "Tā Hànyǔ shuō de fēicháng liúlì.",
+        "vi": "Anh ấy nói tiếng Trung rất trôi chảy.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "汉语", "py": "Hànyǔ", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "说", "py": "shuō", "vi": "nói", "role": "Động từ", "type": "verb" },
+          { "zh": "得", "py": "de", "vi": "đến mức", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "非常", "py": "fēicháng", "vi": "vô cùng", "role": "Phó từ", "type": "aux" },
+          { "zh": "流利", "py": "liúlì", "vi": "trôi chảy", "role": "Tính từ", "type": "adj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "着 · Trạng thái đang duy trì",
+    "formula": "Chủ ngữ + Động từ + 着 (+ Tân ngữ)",
+    "pitfall": "着 nhấn mạnh trạng thái tĩnh kéo dài, khác với 正在 nhấn mạnh hành động đang diễn tiến.",
+    "ex": [
+      {
+        "zh": "门开着呢。",
+        "py": "Mén kāi zhe ne.",
+        "vi": "Cửa đang mở đấy.",
+        "tokens": [
+          { "zh": "门", "py": "mén", "vi": "Cửa", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "开", "py": "kāi", "vi": "mở", "role": "Động từ", "type": "verb" },
+          { "zh": "着", "py": "zhe", "vi": "đang (giữ)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "呢", "py": "ne", "vi": "đấy", "role": "Trợ từ", "type": "aux" }
+        ]
+      },
+      {
+        "zh": "他穿着一件黑色外套。",
+        "py": "Tā chuān zhe yí jiàn hēisè wàitào.",
+        "vi": "Anh ấy đang mặc một chiếc áo khoác đen.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "穿", "py": "chuān", "vi": "mặc", "role": "Động từ", "type": "verb" },
+          { "zh": "着", "py": "zhe", "vi": "đang (giữ)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "一件", "py": "yí jiàn", "vi": "một chiếc", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "黑色", "py": "hēisè", "vi": "màu đen", "role": "Định ngữ", "type": "adj" },
+          { "zh": "外套", "py": "wàitào", "vi": "áo khoác", "role": "Danh từ chính", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "要 / 快要 / 就要...了 · Sắp sửa",
+    "formula": "(Thời gian) + 快(要) / 就要 + Động từ + 了",
+    "pitfall": "Khi câu có mốc thời gian cụ thể phía trước (như 下个月), bắt buộc dùng 就要...了, không dùng 快要.",
+    "ex": [
+      {
+        "zh": "快要考试了，我要认真复习。",
+        "py": "Kuàiyào kǎoshì le, wǒ yào rènzhēn fùxí.",
+        "vi": "Sắp thi rồi, tôi phải ôn tập nghiêm túc.",
+        "tokens": [
+          { "zh": "快要", "py": "kuàiyào", "vi": "Sắp", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "考试", "py": "kǎoshì", "vi": "thi", "role": "Động từ", "type": "verb" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "要", "py": "yào", "vi": "phải/cần", "role": "Phó từ", "type": "aux" },
+          { "zh": "认真", "py": "rènzhēn", "vi": "nghiêm túc", "role": "Tính từ", "type": "adj" },
+          { "zh": "复习", "py": "fùxí", "vi": "ôn tập", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "下个月我就要去北京了。",
+        "py": "Xià gè yuè wǒ jiùyào qù Běijīng le.",
+        "vi": "Tháng sau tôi sắp đi Bắc Kinh rồi.",
+        "tokens": [
+          { "zh": "下个月", "py": "xià gè yuè", "vi": "Tháng sau", "role": "Thời gian", "type": "time" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "就要", "py": "jiùyào", "vi": "sắp sửa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "北京", "py": "Běijīng", "vi": "Bắc Kinh", "role": "Địa điểm", "type": "noun" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "从...到... · Từ... đến...",
+    "formula": "从 + Thời gian/Địa điểm A + 到 + B",
+    "pitfall": "Có thể dùng cho cả không gian lẫn thời gian.",
+    "ex": [
+      {
+        "zh": "从河内到胡志明市坐飞机两小时。",
+        "py": "Cóng Hénèi dào Húzhìmíngshì zuò fēijī liǎng xiǎoshí.",
+        "vi": "Từ Hà Nội đến TP.HCM đi máy bay mất 2 tiếng.",
+        "tokens": [
+          { "zh": "从", "py": "cóng", "vi": "Từ", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "河内", "py": "Hénèi", "vi": "Hà Nội", "role": "Địa điểm", "type": "noun" },
+          { "zh": "到", "py": "dào", "vi": "đến", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "胡志明市", "py": "Húzhìmíngshì", "vi": "TP.HCM", "role": "Địa điểm", "type": "noun" },
+          { "zh": "坐飞机", "py": "zuò fēijī", "vi": "đi máy bay", "role": "Động từ", "type": "verb" },
+          { "zh": "两小时", "py": "liǎng xiǎoshí", "vi": "2 tiếng", "role": "Thời gian", "type": "time" }
+        ]
+      },
+      {
+        "zh": "我从八点学到十点。",
+        "py": "Wǒ cóng bā diǎn xué dào shí diǎn.",
+        "vi": "Tôi học từ 8 giờ đến 10 giờ.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "从", "py": "cóng", "vi": "từ", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "八点", "py": "bā diǎn", "vi": "8 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "学", "py": "xué", "vi": "học", "role": "Động từ", "type": "verb" },
+          { "zh": "到", "py": "dào", "vi": "đến", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "十点", "py": "shí diǎn", "vi": "10 giờ", "role": "Thời gian", "type": "time" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "离 · Khoảng cách từ A đến B",
+    "formula": "A + 离 + B + 很近 / 很远 / Số khoảng cách",
+    "pitfall": "Không dùng 从 thay cho 离 khi nói khoảng cách tĩnh (Sai: 我家从学校很近).",
+    "ex": [
+      {
+        "zh": "我家离健身房很近。",
+        "py": "Wǒ jiā lí jiànshēnfáng hěn jìn.",
+        "vi": "Nhà tôi cách phòng gym rất gần.",
+        "tokens": [
+          { "zh": "我家", "py": "wǒ jiā", "vi": "Nhà tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "离", "py": "lí", "vi": "cách", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "健身房", "py": "jiànshēnfáng", "vi": "phòng gym", "role": "Địa điểm", "type": "noun" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "近", "py": "jìn", "vi": "gần", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "学校离这里有五公里。",
+        "py": "Xuéxiào lí zhèlǐ yǒu wǔ gōnglǐ.",
+        "vi": "Trường học cách đây 5 km.",
+        "tokens": [
+          { "zh": "学校", "py": "xuéxiào", "vi": "Trường học", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "离", "py": "lí", "vi": "cách", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "这里", "py": "zhèlǐ", "vi": "đây", "role": "Địa điểm", "type": "time" },
+          { "zh": "有", "py": "yǒu", "vi": "có/khoảng", "role": "Động từ", "type": "verb" },
+          { "zh": "五公里", "py": "wǔ gōnglǐ", "vi": "5 km", "role": "Số + Lượng từ", "type": "mod" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "还是 vs 或者 · \"Hoặc / Hay là\"",
+    "formula": "还是 (dùng trong câu hỏi lựa chọn) | 或者 (dùng trong câu trần thuật)",
+    "pitfall": "Người Việt hay nhầm dùng 或者 trong câu hỏi — nhớ: có dấu hỏi (?) thì ưu tiên 还是.",
+    "ex": [
+      {
+        "zh": "你喝茶还是喝咖啡？",
+        "py": "Nǐ hē chá háishi hē kāfēi?",
+        "vi": "Bạn uống trà hay uống cà phê?",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "喝", "py": "hē", "vi": "uống", "role": "Động từ", "type": "verb" },
+          { "zh": "茶", "py": "chá", "vi": "trà", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "还是", "py": "háishi", "vi": "hay là", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "喝", "py": "hē", "vi": "uống", "role": "Động từ", "type": "verb" },
+          { "zh": "咖啡", "py": "kāfēi", "vi": "cà phê", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "周末我打算看书或者打游戏。",
+        "py": "Zhōumò wǒ dǎsuàn kànshū huòzhě dǎ yóuxì.",
+        "vi": "Cuối tuần tôi định đọc sách hoặc chơi game.",
+        "tokens": [
+          { "zh": "周末", "py": "zhōumò", "vi": "Cuối tuần", "role": "Thời gian", "type": "time" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "打算", "py": "dǎsuàn", "vi": "dự định", "role": "Động từ", "type": "verb" },
+          { "zh": "看书", "py": "kànshū", "vi": "đọc sách", "role": "Động từ", "type": "verb" },
+          { "zh": "或者", "py": "huòzhě", "vi": "hoặc là", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "打游戏", "py": "dǎ yóuxì", "vi": "chơi game", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 2,
+    "title": "Bổ ngữ thời lượng (Làm trong bao lâu)",
+    "formula": "Chủ ngữ + Động từ + (了) + Thời lượng + (的) + Tân ngữ",
+    "pitfall": "Nếu động từ mang tân ngữ chung (吃饭, 睡觉, 游泳), phải chèn thời lượng vào giữa (睡了八个小时觉).",
+    "ex": [
+      {
+        "zh": "我每天练半个小时汉字。",
+        "py": "Wǒ měitiān liàn bàn gè xiǎoshí Hànzì.",
+        "vi": "Mỗi ngày tôi luyện viết chữ Hán nửa tiếng.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "每天", "py": "měitiān", "vi": "mỗi ngày", "role": "Thời gian", "type": "time" },
+          { "zh": "练", "py": "liàn", "vi": "luyện", "role": "Động từ", "type": "verb" },
+          { "zh": "半个小时", "py": "bàn gè xiǎoshí", "vi": "nửa tiếng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "汉字", "py": "Hànzì", "vi": "chữ Hán", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "我学中文学了一年了。",
+        "py": "Wǒ xué Zhōngwén xué le yì nián le.",
+        "vi": "Tôi đã học tiếng Trung được một năm rồi.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "学", "py": "xué", "vi": "học", "role": "Động từ", "type": "verb" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "学了", "py": "xué le", "vi": "học được", "role": "Động từ", "type": "verb" },
+          { "zh": "一年", "py": "yì nián", "vi": "một năm", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Câu chữ 把 · Xử lý tác động lên đối tượng",
+    "formula": "Chủ ngữ + 把 + Tân ngữ xác định + Động từ + Thành phần khác (了/完/好/在...)",
+    "pitfall": "Sau động từ trong câu chữ 把 KHÔNG BAO GIỜ để trơ 1 động từ đơn (Sai: 我把书看 → Đúng: 我把书看完了).",
+    "ex": [
+      {
+        "zh": "请把手机放到桌子上。",
+        "py": "Qǐng bǎ shǒujī fàng dào zhuōzi shàng.",
+        "vi": "Xin hãy đặt điện thoại lên bàn.",
+        "tokens": [
+          { "zh": "请", "py": "qǐng", "vi": "Xin hãy", "role": "Phó từ", "type": "aux" },
+          { "zh": "把", "py": "bǎ", "vi": "đem/lấy", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "手机", "py": "shǒujī", "vi": "điện thoại", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "放到", "py": "fàng dào", "vi": "đặt lên/vào", "role": "Động từ", "type": "verb" },
+          { "zh": "桌子上", "py": "zhuōzi shàng", "vi": "trên bàn", "role": "Địa điểm", "type": "time" }
+        ]
+      },
+      {
+        "zh": "我把今天的生词都背完了。",
+        "py": "Wǒ bǎ jīntiān de shēngcí dōu bèi wán le.",
+        "vi": "Tôi đã học thuộc hết từ mới hôm nay rồi.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "把", "py": "bǎ", "vi": "đem", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "今天", "py": "jīntiān", "vi": "hôm nay", "role": "Thời gian", "type": "time" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "aux" },
+          { "zh": "生词", "py": "shēngcí", "vi": "từ mới", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "都", "py": "dōu", "vi": "đều", "role": "Phó từ", "type": "aux" },
+          { "zh": "背完了", "py": "bèi wán le", "vi": "thuộc xong rồi", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Câu bị động với 被 / 叫 / 让",
+    "formula": "Chủ ngữ (bị tác động) + 被 + (Tác nhân) + Động từ + Thành phần khác",
+    "pitfall": "Phủ định 没 hoặc phó từ (已经/都) phải đặt TRƯỚC chữ 被, không đặt sau 被.",
+    "ex": [
+      {
+        "zh": "我的蛋糕被弟弟吃了。",
+        "py": "Wǒ de dàngāo bèi dìdi chī le.",
+        "vi": "Bánh ngọt của tôi bị em trai ăn mất rồi.",
+        "tokens": [
+          { "zh": "我的", "py": "wǒ de", "vi": "Của tôi", "role": "Định ngữ", "type": "mod" },
+          { "zh": "蛋糕", "py": "dàngāo", "vi": "bánh ngọt", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "被", "py": "bèi", "vi": "bị", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "弟弟", "py": "dìdi", "vi": "em trai", "role": "Danh từ", "type": "noun" },
+          { "zh": "吃了", "py": "chī le", "vi": "ăn mất rồi", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "他的手机被人偷走了。",
+        "py": "Tā de shǒujī bèi rén tōuzǒu le.",
+        "vi": "Điện thoại anh ấy bị người ta lấy trộm mất.",
+        "tokens": [
+          { "zh": "他的", "py": "tā de", "vi": "Của anh ấy", "role": "Định ngữ", "type": "mod" },
+          { "zh": "手机", "py": "shǒujī", "vi": "điện thoại", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "被", "py": "bèi", "vi": "bị", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "人", "py": "rén", "vi": "người ta", "role": "Danh từ", "type": "noun" },
+          { "zh": "偷走了", "py": "tōuzǒu le", "vi": "trộm mất rồi", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Bổ ngữ kết quả (完/懂/见/错/好/到)",
+    "formula": "Động từ + Kết quả (完/懂/见/错/到/好)",
+    "pitfall": "Bổ ngữ kết quả dính liền sau động từ, 了 đứng sau cả cụm (写错了, không phải 写了错).",
+    "ex": [
+      {
+        "zh": "我听懂了老师的话。",
+        "py": "Wǒ tīngdǒng le lǎoshī de huà.",
+        "vi": "Tôi nghe hiểu lời thầy nói rồi.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "听", "py": "tīng", "vi": "nghe", "role": "Động từ", "type": "verb" },
+          { "zh": "懂", "py": "dǒng", "vi": "hiểu (kết quả)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "老师的", "py": "lǎoshī de", "vi": "của thầy", "role": "Định ngữ", "type": "mod" },
+          { "zh": "话", "py": "huà", "vi": "lời nói", "role": "Danh từ chính", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "不好意思，我写错了一个字。",
+        "py": "Bù hǎoyìsi, wǒ xiěcuò le yí gè zì.",
+        "vi": "Xin lỗi, tôi viết sai mất một chữ.",
+        "tokens": [
+          { "zh": "不好意思", "py": "bù hǎoyìsi", "vi": "Xin lỗi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "写", "py": "xiě", "vi": "viết", "role": "Động từ", "type": "verb" },
+          { "zh": "错", "py": "cuò", "vi": "sai (kết quả)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "了", "py": "le", "vi": "mất rồi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "一个字", "py": "yí gè zì", "vi": "một chữ", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Bổ ngữ khả năng (V + 得/不 + Kết quả)",
+    "formula": "Động từ + 得 (làm được) / 不 (không làm được) + Kết quả",
+    "pitfall": "Không dùng đồng thời 能 với dạng phủ định V+不+KQ (Sai: 我不能做不完).",
+    "ex": [
+      {
+        "zh": "这些字你看得清楚吗？",
+        "py": "Zhèxiē zì nǐ kàn de qīngchu ma?",
+        "vi": "Mấy chữ này bạn nhìn có rõ không?",
+        "tokens": [
+          { "zh": "这些字", "py": "zhèxiē zì", "vi": "Mấy chữ này", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "你", "py": "nǐ", "vi": "bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "看得清楚", "py": "kàn de qīngchu", "vi": "nhìn rõ được", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "吗", "py": "ma", "vi": "không?", "role": "Trợ từ", "type": "aux" }
+        ]
+      },
+      {
+        "zh": "作业太多了，我今天做不完。",
+        "py": "Zuòyè tài duō le, wǒ jīntiān zuò bu wán.",
+        "vi": "Bài tập nhiều quá, hôm nay tôi làm không xong.",
+        "tokens": [
+          { "zh": "作业", "py": "zuòyè", "vi": "Bài tập", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "太多", "py": "tài duō", "vi": "nhiều quá", "role": "Tính từ", "type": "adj" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "今天", "py": "jīntiān", "vi": "hôm nay", "role": "Thời gian", "type": "time" },
+          { "zh": "做不完", "py": "zuò bu wán", "vi": "làm không xong", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Bổ ngữ xu hướng đơn (来 / 去)",
+    "formula": "Động từ + (Địa điểm) + 来 (hướng về người nói) / 去 (ra xa người nói)",
+    "pitfall": "Nếu tân ngữ là NƠI CHỐN (宿舍, 家), bắt buộc đặt giữa động từ và 来/去 (回家去, không nói 回去家).",
+    "ex": [
+      {
+        "zh": "外面冷，快进来吧！",
+        "py": "Wàimiàn lěng, kuài jìnlái ba!",
+        "vi": "Ngoài trời lạnh lắm, mau vào đây đi!",
+        "tokens": [
+          { "zh": "外面", "py": "wàimiàn", "vi": "Bên ngoài", "role": "Địa điểm", "type": "time" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" },
+          { "zh": "快", "py": "kuài", "vi": "mau", "role": "Phó từ", "type": "mod" },
+          { "zh": "进", "py": "jìn", "vi": "vào", "role": "Động từ", "type": "verb" },
+          { "zh": "来", "py": "lái", "vi": "đây (về gần)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "吧", "py": "ba", "vi": "đi!", "role": "Trợ từ", "type": "aux" }
+        ]
+      },
+      {
+        "zh": "他已经回宿舍去了。",
+        "py": "Tā yǐjīng huí sùshè qù le.",
+        "vi": "Anh ấy đã về ký túc xá rồi.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "已经", "py": "yǐjīng", "vi": "đã", "role": "Phó từ", "type": "aux" },
+          { "zh": "回", "py": "huí", "vi": "về", "role": "Động từ", "type": "verb" },
+          { "zh": "宿舍", "py": "sùshè", "vi": "ký túc xá", "role": "Địa điểm", "type": "noun" },
+          { "zh": "去", "py": "qù", "vi": "đi (ra xa)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "Bổ ngữ xu hướng kép (进来/出去/起来/下来)",
+    "formula": "Động từ + 上/下/进/出/回/过/起 + 来/去",
+    "pitfall": "V + 起来 còn có nghĩa mở rộng là \"bắt đầu làm gì đó\" (như 哭起来, 热起来).",
+    "ex": [
+      {
+        "zh": "他拿出来一本笔记本。",
+        "py": "Tā náchūlái yì běn bǐjìběn.",
+        "vi": "Anh ấy lấy ra một cuốn sổ tay.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "拿", "py": "ná", "vi": "lấy", "role": "Động từ", "type": "verb" },
+          { "zh": "出来", "py": "chūlái", "vi": "ra ngoài đây", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "一本", "py": "yì běn", "vi": "một cuốn", "role": "Số + Lượng từ", "type": "mod" },
+          { "zh": "笔记本", "py": "bǐjìběn", "vi": "sổ tay", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "大家突然笑了起来。",
+        "py": "Dàjiā tūrán xiào le qǐlái.",
+        "vi": "Mọi người bỗng nhiên bật cười.",
+        "tokens": [
+          { "zh": "大家", "py": "dàjiā", "vi": "Mọi người", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "突然", "py": "tūrán", "vi": "đột nhiên", "role": "Phó từ", "type": "mod" },
+          { "zh": "笑了", "py": "xiào le", "vi": "cười", "role": "Động từ", "type": "verb" },
+          { "zh": "起来", "py": "qǐlái", "vi": "lên (bắt đầu)", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "如果...就... · Nếu... thì...",
+    "formula": "如果 + Điều kiện，(Chủ ngữ) + 就 + Kết quả",
+    "pitfall": "Chữ 就 phải đứng SAU chủ ngữ vế 2 (我们就去, tuyệt đối không nói 就我们去).",
+    "ex": [
+      {
+        "zh": "如果你有空，我们就去喝茶。",
+        "py": "Rúguǒ nǐ yǒukòng, wǒmen jiù qù hēchá.",
+        "vi": "Nếu bạn rảnh thì chúng ta đi uống trà.",
+        "tokens": [
+          { "zh": "如果", "py": "rúguǒ", "vi": "Nếu", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "你", "py": "nǐ", "vi": "bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "有空", "py": "yǒukòng", "vi": "có thời gian rảnh", "role": "Động từ", "type": "verb" },
+          { "zh": "我们", "py": "wǒmen", "vi": "chúng ta", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "就", "py": "jiù", "vi": "thì", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去喝茶", "py": "qù hēchá", "vi": "đi uống trà", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "如果明天不下雨，我就去爬山。",
+        "py": "Rúguǒ míngtiān bú xiàyǔ, wǒ jiù qù páshān.",
+        "vi": "Nếu ngày mai không mưa thì tôi đi leo núi.",
+        "tokens": [
+          { "zh": "如果", "py": "rúguǒ", "vi": "Nếu", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "明天", "py": "míngtiān", "vi": "ngày mai", "role": "Thời gian", "type": "time" },
+          { "zh": "不下雨", "py": "bú xiàyǔ", "vi": "không mưa", "role": "Động từ", "type": "verb" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "就", "py": "jiù", "vi": "thì", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去爬山", "py": "qù páshān", "vi": "đi leo núi", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "不但...而且... · Không những... mà còn...",
+    "formula": "不但 + Vế 1，而且 + Vế 2",
+    "pitfall": "Cùng 1 chủ ngữ: đặt chủ ngữ TRƯỚC 不但. Khác chủ ngữ: đặt chủ ngữ SAU 不但.",
+    "ex": [
+      {
+        "zh": "他不但会写汉字，而且写得很快。",
+        "py": "Tā búdàn huì xiě Hànzì, érqiě xiě de hěn kuài.",
+        "vi": "Anh ấy không những biết viết chữ Hán mà còn viết rất nhanh.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "不但", "py": "búdàn", "vi": "không những", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "会写", "py": "huì xiě", "vi": "biết viết", "role": "Động từ", "type": "verb" },
+          { "zh": "汉字", "py": "Hànzì", "vi": "chữ Hán", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "而且", "py": "érqiě", "vi": "mà còn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "写得", "py": "xiě de", "vi": "viết", "role": "Động từ", "type": "verb" },
+          { "zh": "很快", "py": "hěn kuài", "vi": "rất nhanh", "role": "Tính từ", "type": "adj" }
+        ]
+      },
+      {
+        "zh": "这家店不但便宜，而且很好吃。",
+        "py": "Zhè jiā diàn búdàn piányi, érqiě hěn hǎochī.",
+        "vi": "Quán này không những rẻ mà còn rất ngon.",
+        "tokens": [
+          { "zh": "这家店", "py": "zhè jiā diàn", "vi": "Quán này", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "不但", "py": "búdàn", "vi": "không những", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "便宜", "py": "piányi", "vi": "rẻ", "role": "Tính từ", "type": "adj" },
+          { "zh": "而且", "py": "érqiě", "vi": "mà còn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
+          { "zh": "好吃", "py": "hǎochī", "vi": "ngon (ăn)", "role": "Tính từ", "type": "adj" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "一边...一边... · Vừa... vừa...",
+    "formula": "Chủ ngữ + 一边 + Động từ 1，一边 + Động từ 2",
+    "pitfall": "Chỉ dùng cho 2 hành động CÓ THỂ diễn ra cùng lúc; 2 tính chất dùng 又...又...",
+    "ex": [
+      {
+        "zh": "我喜欢一边听音乐一边练字。",
+        "py": "Wǒ xǐhuan yìbiān tīng yīnyuè yìbiān liànzì.",
+        "vi": "Tôi thích vừa nghe nhạc vừa luyện chữ.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "喜欢", "py": "xǐhuan", "vi": "thích", "role": "Động từ", "type": "verb" },
+          { "zh": "一边", "py": "yìbiān", "vi": "vừa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "听音乐", "py": "tīng yīnyuè", "vi": "nghe nhạc", "role": "Động từ", "type": "verb" },
+          { "zh": "一边", "py": "yìbiān", "vi": "vừa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "练字", "py": "liànzì", "vi": "luyện chữ", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "别一边走路一边看手机。",
+        "py": "Bié yìbiān zǒulù yìbiān kàn shǒujī.",
+        "vi": "Đừng vừa đi đường vừa xem điện thoại.",
+        "tokens": [
+          { "zh": "别", "py": "bié", "vi": "Đừng", "role": "Phó từ", "type": "aux" },
+          { "zh": "一边", "py": "yìbiān", "vi": "vừa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "走路", "py": "zǒulù", "vi": "đi bộ", "role": "Động từ", "type": "verb" },
+          { "zh": "一边", "py": "yìbiān", "vi": "vừa", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "看手机", "py": "kàn shǒujī", "vi": "xem điện thoại", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "越...越... · Càng... càng...",
+    "formula": "Chủ ngữ + 越 + A + 越 + B (hoặc 越来越 + Tính từ)",
+    "pitfall": "Không thêm 很 sau 越来越 (Sai: 越来越很忙 → Đúng: 越来越忙).",
+    "ex": [
+      {
+        "zh": "你的中文说得越来越流利了。",
+        "py": "Nǐ de Zhōngwén shuō de yuèláiyuè liúlì le.",
+        "vi": "Tiếng Trung của bạn nói càng ngày càng trôi chảy rồi.",
+        "tokens": [
+          { "zh": "你的", "py": "nǐ de", "vi": "Của bạn", "role": "Định ngữ", "type": "mod" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "说得", "py": "shuō de", "vi": "nói", "role": "Động từ", "type": "verb" },
+          { "zh": "越来越", "py": "yuèláiyuè", "vi": "càng ngày càng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "流利", "py": "liúlì", "vi": "trôi chảy", "role": "Tính từ", "type": "adj" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" }
+        ]
+      },
+      {
+        "zh": "天气越冷，我越想喝热茶。",
+        "py": "Tiānqì yuè lěng, wǒ yuè xiǎng hē rèchá.",
+        "vi": "Trời càng lạnh tôi càng muốn uống trà nóng.",
+        "tokens": [
+          { "zh": "天气", "py": "tiānqì", "vi": "Thời tiết", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "越", "py": "yuè", "vi": "càng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "冷", "py": "lěng", "vi": "lạnh", "role": "Tính từ", "type": "adj" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "越", "py": "yuè", "vi": "càng", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "想喝", "py": "xiǎng hē", "vi": "muốn uống", "role": "Động từ", "type": "verb" },
+          { "zh": "热茶", "py": "rèchá", "vi": "trà nóng", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "一...就... · Hễ... là... / Vừa... đã...",
+    "formula": "Chủ ngữ + 一 + Động từ 1 + 就 + Động từ 2",
+    "pitfall": "Cực hay dùng để diễn tả 2 hành động nối tiếp sát nút hoặc điều kiện tất yếu.",
+    "ex": [
+      {
+        "zh": "我一回到家就打开电脑。",
+        "py": "Wǒ yì huídào jiā jiù dǎkāi diànnǎo.",
+        "vi": "Tôi vừa về tới nhà là mở máy tính ngay.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "一", "py": "yì", "vi": "vừa mới", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "回到家", "py": "huídào jiā", "vi": "về tới nhà", "role": "Động từ", "type": "verb" },
+          { "zh": "就", "py": "jiù", "vi": "liền/ngay", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "打开", "py": "dǎkāi", "vi": "mở", "role": "Động từ", "type": "verb" },
+          { "zh": "电脑", "py": "diànnǎo", "vi": "máy tính", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "他一喝咖啡就睡不着。",
+        "py": "Tā yì hē kāfēi jiù shuìbuzháo.",
+        "vi": "Anh ấy hễ uống cà phê là mất ngủ.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "一", "py": "yì", "vi": "hễ", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "喝咖啡", "py": "hē kāfēi", "vi": "uống cà phê", "role": "Động từ", "type": "verb" },
+          { "zh": "就", "py": "jiù", "vi": "là", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "睡不着", "py": "shuìbuzháo", "vi": "không ngủ được", "role": "Động từ", "type": "verb" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "除了...以外，都 / 还... · Ngoài... ra",
+    "formula": "除了 + A (+ 以外)，都 (trừ A ra) / 还 (bao gồm cả A)",
+    "pitfall": "Nhìn vế sau để phân biệt nghĩa: có 都 = loại trừ; có 还/也 = bao gồm thêm.",
+    "ex": [
+      {
+        "zh": "除了周日以外，我每天都去健身。",
+        "py": "Chúle Zhōurì yǐwài, wǒ měitiān dōu qù jiànshēn.",
+        "vi": "Trừ Chủ nhật ra, ngày nào tôi cũng đi gym.",
+        "tokens": [
+          { "zh": "除了", "py": "chúle", "vi": "Trừ/Ngoài", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "周日", "py": "Zhōurì", "vi": "Chủ nhật", "role": "Thời gian", "type": "time" },
+          { "zh": "以外", "py": "yǐwài", "vi": "ra", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "每天", "py": "měitiān", "vi": "mỗi ngày", "role": "Thời gian", "type": "time" },
+          { "zh": "都", "py": "dōu", "vi": "đều", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去健身", "py": "qù jiànshēn", "vi": "đi tập gym", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "除了英语以外，我还学中文。",
+        "py": "Chúle Yīngyǔ yǐwài, wǒ hái xué Zhōngwén.",
+        "vi": "Ngoài tiếng Anh ra, tôi còn học thêm tiếng Trung.",
+        "tokens": [
+          { "zh": "除了", "py": "chúle", "vi": "Ngoài", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "英语", "py": "Yīngyǔ", "vi": "tiếng Anh", "role": "Danh từ", "type": "noun" },
+          { "zh": "以外", "py": "yǐwài", "vi": "ra", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "还", "py": "hái", "vi": "còn", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "学", "py": "xué", "vi": "học", "role": "Động từ", "type": "verb" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "才 vs 就 · Muộn/Ít vs Sớm/Nhanh",
+    "formula": "Thời gian/Số lượng + 才 (chậm, khó, ít) / 就 (sớm, nhanh, dễ) + Động từ",
+    "pitfall": "Câu dùng 才 thường KHÔNG thêm 了 ở cuối câu; câu dùng 就 hay đi kèm 了.",
+    "ex": [
+      {
+        "zh": "他八点才起床。",
+        "py": "Tā bā diǎn cái qǐchuáng.",
+        "vi": "Tận 8 giờ anh ấy mới chịu thức dậy.",
+        "tokens": [
+          { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "八点", "py": "bā diǎn", "vi": "8 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "才", "py": "cái", "vi": "mới (muộn)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "起床", "py": "qǐchuáng", "vi": "thức dậy", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "我六点就起床了。",
+        "py": "Wǒ liù diǎn jiù qǐchuáng le.",
+        "vi": "Mới 6 giờ tôi đã thức dậy rồi.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "六点", "py": "liù diǎn", "vi": "6 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "就", "py": "jiù", "vi": "đã (sớm)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "起床", "py": "qǐchuáng", "vi": "thức dậy", "role": "Động từ", "type": "verb" },
+          { "zh": "了", "py": "le", "vi": "rồi", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "先...再...然后... · Trước tiên... sau đó... rồi...",
+    "formula": "先 + Hành động 1，再 + Hành động 2，然后 + Hành động 3",
+    "pitfall": "再 dùng cho hành động CHƯA xảy ra (tương lai); hành động đã lặp lại trong quá khứ dùng 又.",
+    "ex": [
+      {
+        "zh": "先背生词，再练写字，然后做测验。",
+        "py": "Xiān bèi shēngcí, zài liàn xiězì, ránhòu zuò cèyàn.",
+        "vi": "Trước tiên thuộc từ mới, rồi luyện viết, sau đó làm bài kiểm tra.",
+        "tokens": [
+          { "zh": "先", "py": "xiān", "vi": "Trước tiên", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "背生词", "py": "bèi shēngcí", "vi": "thuộc từ mới", "role": "Động từ", "type": "verb" },
+          { "zh": "再", "py": "zài", "vi": "rồi", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "练写字", "py": "liàn xiězì", "vi": "luyện viết", "role": "Động từ", "type": "verb" },
+          { "zh": "然后", "py": "ránhòu", "vi": "sau đó", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "做测验", "py": "zuò cèyàn", "vi": "làm kiểm tra", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "你先休息一下，再继续工作吧。",
+        "py": "Nǐ xiān xiūxi yíxià, zài jìxù gōngzuò ba.",
+        "vi": "Bạn nghỉ chút đã rồi hẵng làm việc tiếp nhé.",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "先", "py": "xiān", "vi": "trước", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "休息一下", "py": "xiūxi yíxià", "vi": "nghỉ một chút", "role": "Động từ", "type": "verb" },
+          { "zh": "再", "py": "zài", "vi": "rồi mới", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "继续工作", "py": "jìxù gōngzuò", "vi": "làm việc tiếp", "role": "Động từ", "type": "verb" },
+          { "zh": "吧", "py": "ba", "vi": "nhé", "role": "Trợ từ", "type": "aux" }
+        ]
+      }
+    ]
+  },
+  {
+    "lv": 3,
+    "title": "是...的 · Nhấn mạnh Thời gian / Địa điểm / Cách thức",
+    "formula": "Chủ ngữ + 是 + [Thời gian / Nơi chốn / Phương thức] + Động từ + 的",
+    "pitfall": "Chỉ dùng cho sự việc ĐÃ XẢY RA để nhấn mạnh chi tiết (khi nào, ở đâu, bằng cách nào, ai làm).",
+    "ex": [
+      {
+        "zh": "我是去年开始学中文的。",
+        "py": "Wǒ shì qùnián kāishǐ xué Zhōngwén de.",
+        "vi": "Tôi bắt đầu học tiếng Trung là vào năm ngoái.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "是", "py": "shì", "vi": "là (nhấn)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "去年", "py": "qùnián", "vi": "năm ngoái", "role": "Thời gian", "type": "time" },
+          { "zh": "开始学", "py": "kāishǐ xué", "vi": "bắt đầu học", "role": "Động từ", "type": "verb" },
+          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "的", "py": "de", "vi": "(khẳng định)", "role": "Từ khóa chính", "type": "key" }
+        ]
+      },
+      {
+        "zh": "你是怎么来河内的？",
+        "py": "Nǐ shì zěnme lái Hénèi de?",
+        "vi": "Bạn đến Hà Nội bằng cách nào vậy?",
+        "tokens": [
+          { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "是", "py": "shì", "vi": "là (nhấn)", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "怎么", "py": "zěnme", "vi": "bằng cách nào", "role": "Định ngữ", "type": "mod" },
+          { "zh": "来", "py": "lái", "vi": "đến", "role": "Động từ", "type": "verb" },
+          { "zh": "河内", "py": "Hénèi", "vi": "Hà Nội", "role": "Địa điểm", "type": "noun" },
+          { "zh": "的", "py": "de", "vi": "vậy?", "role": "Từ khóa chính", "type": "key" }
+        ]
+      }
+    ]
+  }
+]

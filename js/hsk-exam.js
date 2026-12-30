@@ -1,7 +1,7 @@
 /* ============================================================
    MOYUN HSK 1 / 2 / 3 FINAL EXAM SYSTEM
    Classic IIFE (no ES module) exposing window.MoyunHskExam
-   Standard: 200 questions · 30 min · 70% Vocab / 30% Fill-in · Pass >= 80%
+   Standard: 200 questions · 45 min · 70% Vocab / 30% Fill-in · Pass >= 80%
    DEV Quick: 5 questions (3 Vocab + 2 Fill-in) · 3 min · Pass >= 80%
 ============================================================ */
 (function () {
@@ -355,7 +355,7 @@
     const totalCount = devQuick ? 5 : 200;
     const vocabCount = devQuick ? 3 : 140;
     const fillCount = devQuick ? 2 : 60;
-    const durationSec = devQuick ? 180 : 1800;
+    const durationSec = devQuick ? 180 : 45 * 60;
 
     // Deduplicate valid level words
     const wordMap = new Map();
@@ -483,11 +483,8 @@
         answer: s.word,
         options,
       };
-      if (lv === 1) {
-        item.optionPinyins = options.map((opt) => {
-          const rec = wordMap.get(opt);
-          return rec && rec.pinyin ? String(rec.pinyin).normalize('NFC') : '';
-        });
+      if (lv === 1 && typeof s.pinyin === 'string' && s.pinyin.split('____').length === 2) {
+        item.promptPinyin = s.pinyin;
       }
       return item;
     });
@@ -644,24 +641,6 @@
     return nowStarred;
   }
 
-  function triggerCardFlipAnim(card) {
-    if (!card) return;
-    card.classList.remove('is-flipping');
-    void card.offsetWidth;
-    card.classList.add('is-flipping');
-    card.classList.toggle('is-revealed');
-    if (card.__flipCleanupTimer) clearTimeout(card.__flipCleanupTimer);
-    const cleanup = () => {
-      if (card.__flipCleanupTimer) {
-        clearTimeout(card.__flipCleanupTimer);
-        card.__flipCleanupTimer = 0;
-      }
-      card.classList.remove('is-flipping');
-    };
-    card.addEventListener('animationend', cleanup, { once: true });
-    card.__flipCleanupTimer = setTimeout(cleanup, 300);
-  }
-
   /* ---------------- Blind Wrong-Words Card Grid HTML ---------------- */
   function buildWrongGridHtml(words, levelHint) {
     const lv = Number(levelHint) || 1;
@@ -680,10 +659,12 @@
               <button type="button" class="hsk-exam-wcard-tts" data-exam-speak="${esc(ch)}" title="Nghe phát âm ${esc(ch)}" aria-label="Nghe phát âm ${esc(ch)}">${speakerSvg()}</button>
             </div>
           </div>
-          <div class="hsk-exam-wcard-hint">Bấm để lật xem Pinyin &amp; nghĩa</div>
-          <div class="hsk-exam-wcard-back">
-            ${py ? `<span class="hsk-exam-wcard-py">${esc(py)}</span>` : ''}
-            <span class="hsk-exam-wcard-vi">${esc(vi)}</span>
+          <div class="hsk-exam-wcard-body">
+            <div class="hsk-exam-wcard-hint">Bấm để lật xem Pinyin &amp; nghĩa</div>
+            <div class="hsk-exam-wcard-back">
+              ${py ? `<span class="hsk-exam-wcard-py">${esc(py)}</span>` : ''}
+              <span class="hsk-exam-wcard-vi">${esc(vi)}</span>
+            </div>
           </div>
         </article>`;
     }).join('');
@@ -718,7 +699,7 @@
       }
       const card = ev.target && ev.target.closest ? ev.target.closest('[data-exam-wcard]') : null;
       if (card) {
-        triggerCardFlipAnim(card);
+        card.classList.toggle('is-revealed');
       }
     });
     container.addEventListener('keydown', (ev) => {
@@ -726,7 +707,7 @@
       const card = ev.target && ev.target.closest ? ev.target.closest('[data-exam-wcard]') : null;
       if (card && !ev.target.closest('[data-exam-speak]') && !ev.target.closest('[data-exam-star]')) {
         ev.preventDefault();
-        triggerCardFlipAnim(card);
+        card.classList.toggle('is-revealed');
       }
     });
   }
@@ -867,14 +848,14 @@
         </div>
         <div class="hsk-exam-stat-grid">
           <div class="hsk-exam-stat-pill"><span>Số lượng câu hỏi</span><strong>200 câu (đề mới mỗi lượt)</strong></div>
-          <div class="hsk-exam-stat-pill"><span>Thời gian làm bài</span><strong>30 phút (liên tục)</strong></div>
+          <div class="hsk-exam-stat-pill"><span>Thời gian làm bài</span><strong>45 phút (liên tục)</strong></div>
           <div class="hsk-exam-stat-pill"><span>Cấu trúc đề thi</span><strong>70% Từ vựng · 30% Điền câu</strong></div>
           <div class="hsk-exam-stat-pill"><span>Điều kiện đạt &amp; thưởng</span><strong>≥ 80% (160/200) · +${gate.rewardAmount.toLocaleString('vi-VN')} SC</strong></div>
         </div>
         <div class="hsk-exam-warn-box">
           <strong>Lưu ý quan trọng:</strong> ${
             lv === 1
-              ? 'Phần <strong>Từ vựng (70%) ẩn 100% Pinyin</strong>; phần <strong>Điền vào câu (30%) có hỗ trợ Pinyin dưới 4 đáp án A–D</strong>.'
+              ? 'Phần <strong>Từ vựng (70%) ẩn 100% Pinyin</strong>; phần <strong>Điền vào câu (30%) có hỗ trợ Pinyin ngay dưới câu hỏi</strong> (chỗ trống &amp; 4 đáp án A–D ẩn Pinyin).'
               : 'Toàn bộ Pinyin sẽ bị <strong>ẩn 100%</strong> trong phòng thi.'
           } Bài thi <strong>không thể tạm dừng</strong> — thoát ra giữa chừng sẽ hủy bài và lần sau phải làm lại đề mới 200 câu.
         </div>
@@ -1079,7 +1060,7 @@
     const q = activeSession.questions[idx];
     const picked = activeSession.answers[idx] || '';
     const isFlag = Boolean(activeSession.flagged && activeSession.flagged[idx]);
-    const showHsk1FillPinyin = activeSession.level === 1 && q.type === 'fill';
+    const showHsk1FillPinyin = activeSession.level === 1 && q.type === 'fill' && typeof q.promptPinyin === 'string' && q.promptPinyin.split('____').length === 2;
 
     const qNumEl = activeOverlayEl.querySelector('#hsk-exam-qnum');
     const qTypeEl = activeOverlayEl.querySelector('#hsk-exam-qtype');
@@ -1098,9 +1079,15 @@
         const blankHtml = picked
           ? `<span class="hsk-exam-blank is-filled">${esc(picked)}</span>`
           : '<span class="hsk-exam-blank" aria-label="chỗ trống">&nbsp;</span>';
+        let pyLineHtml = '';
+        if (showHsk1FillPinyin) {
+          const pyParts = q.promptPinyin.split('____');
+          pyLineHtml = `<div class="hsk-exam-prompt-py">${esc(pyParts[0])}<span class="hsk-exam-py-blank" aria-hidden="true">&nbsp;</span>${esc(pyParts[1] || '')}</div>`;
+        }
         promptHtml =
           `<div class="hsk-exam-prompt-label">Chọn từ thích hợp nhất để điền vào chỗ trống:</div>` +
-          `<div class="hsk-exam-prompt-zh">${esc(parts[0])}${blankHtml}${esc(parts[1] || '')}</div>`;
+          `<div class="hsk-exam-prompt-zh${showHsk1FillPinyin ? ' has-py-below' : ''}">${esc(parts[0])}${blankHtml}${esc(parts[1] || '')}</div>` +
+          pyLineHtml;
       } else {
         promptHtml =
           `<div class="hsk-exam-prompt-label">Chọn chữ Hán đúng với nghĩa tiếng Việt sau:</div>` +
@@ -1109,20 +1096,6 @@
 
       const optsHtml = q.options.map((optZh, oi) => {
         const isSel = picked === optZh;
-        if (showHsk1FillPinyin) {
-          const pyRaw = (Array.isArray(q.optionPinyins) && q.optionPinyins[oi])
-            ? q.optionPinyins[oi]
-            : (lookupWordDetails(optZh, 1).pinyin || '');
-          const py = String(pyRaw || '').trim();
-          return `
-            <button type="button" class="hsk-exam-opt${isSel ? ' is-selected' : ''}" data-opt-val="${esc(optZh)}">
-              <span class="hsk-exam-opt-key">${OPTION_KEYS[oi] || String(oi + 1)}</span>
-              <span class="hsk-exam-opt-body">
-                <span class="hsk-exam-opt-zh">${esc(optZh)}</span>
-                ${py ? `<span class="hsk-exam-opt-py">${esc(py)}</span>` : ''}
-              </span>
-            </button>`;
-        }
         return `
           <button type="button" class="hsk-exam-opt${isSel ? ' is-selected' : ''}" data-opt-val="${esc(optZh)}">
             <span class="hsk-exam-opt-key">${OPTION_KEYS[oi] || String(oi + 1)}</span>
@@ -1581,7 +1554,7 @@
       badgeHtml = `<span class="hsk-exam-portal-badge">Sẵn sàng thi${devNote}</span>`;
       subTxt = gate.record.bestScore > 0
         ? `Kỷ lục: ${gate.record.bestPercent}% (${gate.record.bestScore}/${gate.record.bestTotal}) · Cần đạt ≥ 80% để hoàn thành HSK ${lv}`
-        : `200 câu · 30 phút · 70% Từ vựng / 30% Điền câu · 0 Pinyin · Đạt ≥ 80%`;
+        : `200 câu · 45 phút · 70% Từ vựng / 30% Điền câu · ${lv === 1 ? 'Pinyin dưới câu điền' : '0 Pinyin'} · Đạt ≥ 80%`;
       primaryBtnHtml = `<button type="button" class="hsk-exam-btn hsk-exam-btn-crimson" data-portal-act="exam">📜 Vào Kỳ Thi HSK ${lv}</button>`;
       rewardBtnHtml = gate.rewardClaimed
         ? `<span class="hsk-exam-claimed-pill">✓ Đã nhận thưởng ${rewTxt} SC</span>`
