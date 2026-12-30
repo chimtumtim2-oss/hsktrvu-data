@@ -5310,8 +5310,111 @@
       display: none;
     }
 
-    .practice-stage-shell.input-mode-type .prompt-actions-row {
+    .practice-stage-shell.input-mode-type .prompt-actions-row,
+    .practice-stage-shell.input-mode-type .brush-size-bar {
       display: none;
+    }
+
+    .brush-size-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin: 6px auto 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(45, 38, 30, 0.04);
+      border: 1px solid rgba(45, 38, 30, 0.14);
+    }
+
+    .brush-size-label {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brush-size-pills {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .brush-size-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 38, 30, 0.16);
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--ink-body);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+
+    .brush-size-btn:hover {
+      border-color: rgba(164, 63, 50, 0.42);
+      color: var(--ink-deep);
+    }
+
+    .brush-size-btn:active {
+      transform: scale(0.96);
+    }
+
+    .brush-size-btn.active {
+      background: var(--ink-deep);
+      border-color: var(--ink-deep);
+      color: #fffaf0;
+      box-shadow: 0 2px 8px rgba(26, 23, 20, 0.18);
+    }
+
+    .brush-size-dot {
+      display: inline-block;
+      width: var(--dot-sz, 6px);
+      height: var(--dot-sz, 6px);
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    body[data-mode="roadmap"] .brush-size-btn.active {
+      background: #355876;
+      border-color: #355876;
+    }
+
+    body[data-mode="article"] .brush-size-btn.active {
+      background: #214536;
+      border-color: #214536;
+    }
+
+    @media (max-width: 768px) {
+      .brush-size-bar {
+        gap: 4px 6px;
+        padding: 4px 8px;
+        margin-top: 4px;
+        border-radius: 12px;
+      }
+      .brush-size-label {
+        font-size: 0.69rem;
+      }
+      .brush-size-btn {
+        min-height: 26px;
+        padding: 3px 7px;
+        font-size: 0.69rem;
+        gap: 4px;
+      }
     }
 
     .practice-typing-pane {

@@ -39,9 +39,9 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(s);"></script>
 
   <link rel="stylesheet" href="./css/base.css?v=20261230-3" />
-  <link rel="stylesheet" href="./css/modes.css?v=20261230-3" />
+  <link rel="stylesheet" href="./css/modes.css?v=20261230-4" />
   <link rel="stylesheet" href="./css/features.css" />
-  <link rel="stylesheet" href="./css/polish.css?v=20261230-3" />
+  <link rel="stylesheet" href="./css/polish.css?v=20261230-4" />
   <link rel="stylesheet" href="./css/hsk-exam.css?v=20261230-2" />
 </head>
 <body data-mode="song">
@@ -1905,6 +1905,24 @@
               <span class="bi-nowrap"><span class="zh-main">跳过</span><span class="vi-sub">Bỏ qua</span></span>
             </button>
           </div>
+
+          <div id="brush-size-bar" class="brush-size-bar" role="group" aria-label="Chỉnh độ dày nét bút">
+            <span class="brush-size-label">Nét bút</span>
+            <div class="brush-size-pills">
+              <button type="button" class="brush-size-btn" data-brush-scale="0.6" aria-pressed="false" title="Nét siêu mảnh (0.6x)">
+                <i class="brush-size-dot" style="--dot-sz:4px" aria-hidden="true"></i><span>Siêu mảnh</span>
+              </button>
+              <button type="button" class="brush-size-btn active" data-brush-scale="0.8" aria-pressed="true" title="Nét mảnh mặc định (0.8x)">
+                <i class="brush-size-dot" style="--dot-sz:6px" aria-hidden="true"></i><span>Mảnh</span>
+              </button>
+              <button type="button" class="brush-size-btn" data-brush-scale="1.0" aria-pressed="false" title="Nét vừa (1.0x)">
+                <i class="brush-size-dot" style="--dot-sz:8px" aria-hidden="true"></i><span>Vừa</span>
+              </button>
+              <button type="button" class="brush-size-btn" data-brush-scale="1.3" aria-pressed="false" title="Nét đậm (1.3x)">
+                <i class="brush-size-dot" style="--dot-sz:11px" aria-hidden="true"></i><span>Đậm</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="writer-stage-wrap">
@@ -3555,7 +3573,7 @@
   </div>
 
   <script src="./js/data-catalog.js"></script>
-  <script src="./js/app-core.js?v=20261230-3"></script>
+  <script src="./js/app-core.js?v=20261230-4"></script>
   <script src="./js/account-and-media.js"></script>
   <script src="./js/profile-and-arcade.js"></script>
   <script src="./js/study-and-shop.js?v=20261230-3"></script>

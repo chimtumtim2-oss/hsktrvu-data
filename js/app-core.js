@@ -14071,10 +14071,72 @@
       // ============================================================
       // 5. DUAL-LAYER REAL HANDWRITING BRUSH LAYER (FOR STAGE 2 & STAGE 3)
       // ============================================================
-      function createRealHandLayer(boxEl, canvasEl, boxIndex) {
+      const BRUSH_SIZE_KEY = 'moyun_brush_size_scale';
+      const BRUSH_SIZE_ALLOWED = [0.6, 0.8, 1.0, 1.3];
+      let currentBrushSizeScale = 0.8;
+      try {
+        const savedScale = Number(localStorage.getItem(BRUSH_SIZE_KEY));
+        if (BRUSH_SIZE_ALLOWED.includes(savedScale)) {
+          currentBrushSizeScale = savedScale;
+        }
+      } catch (_) {}
+
+      function getBrushSizeScale() {
+        return currentBrushSizeScale;
+      }
+
+      function computeDrawingWidth(boxSize) {
+        return Math.max(7, Math.round(boxSize * 0.068 * currentBrushSizeScale));
+      }
+
+      function syncBrushSizeUI() {
+        const bar = document.getElementById('brush-size-bar');
+        if (!bar) return;
+        bar.querySelectorAll('.brush-size-btn').forEach((btn) => {
+          const val = Number(btn.dataset.brushScale);
+          const isMatch = Math.abs(val - currentBrushSizeScale) < 0.01;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+      }
+
+      function setBrushSizeScale(val) {
+        const num = Number(val);
+        if (!BRUSH_SIZE_ALLOWED.includes(num)) return;
+        currentBrushSizeScale = num;
+        try { localStorage.setItem(BRUSH_SIZE_KEY, String(num)); } catch (_) {}
+        syncBrushSizeUI();
+        // Live-update HanziWriter drawingWidth for next stroke without resetting quiz or clearing strokes
+        if (state && Array.isArray(state.activeWriters)) {
+          state.activeWriters.forEach((w, idx) => {
+            if (!w) return;
+            try {
+              const boxEl = state.activeBoxEls && state.activeBoxEls[idx];
+              const sz = (boxEl && (parseFloat(boxEl.style.width) || boxEl.clientWidth)) || 200;
+              const nextW = computeDrawingWidth(sz);
+              if (w._options) w._options.drawingWidth = nextW;
+              if (w._quiz && w._quiz._options) w._quiz._options.drawingWidth = nextW;
+            } catch (_) {}
+          });
+        }
+      }
+
+      (() => {
+        const bar = document.getElementById('brush-size-bar');
+        if (bar) {
+          bar.addEventListener('click', (ev) => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('.brush-size-btn') : null;
+            if (!btn) return;
+            setBrushSizeScale(btn.dataset.brushScale);
+          });
+        }
+        syncBrushSizeUI();
+      })();
+
+      function createRealHandLayer(boxEl, canvasEl, boxIndex, initialSize) {
         const ctx = canvasEl.getContext('2d');
 
-        let size = boxEl.clientWidth || 220;
+        let size = initialSize || boxEl.clientWidth || 220;
         let dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         let committedStrokes = [];
         let committedPairs = [];
@@ -14317,8 +14379,8 @@
           lastTime = performance.now();
           arcLen = 0;
           lastVel = 0.25;
-          // Slightly scaled brush thickness for the Mi-zi-ge box size
-          const baseScale = Math.max(0.9, size / 220);
+          // Slightly scaled brush thickness for the Mi-zi-ge box size & user brush preference
+          const baseScale = Math.max(0.72, size / 220) * getBrushSizeScale();
           const bMode = window.__moyunBrushStyle || 'normal';
           lastRadius = ((bMode === 'kaishu' || bMode === 'feibai') ? 4.4 : (bMode === 'starlight' ? 2.4 : 1.65)) * baseScale;
 
@@ -14343,7 +14405,7 @@
           arcLen += dist;
           lastVel = lastVel * 0.55 + (dist / dt) * 0.45;
 
-          const baseScale = Math.max(0.9, size / 220);
+          const baseScale = Math.max(0.72, size / 220) * getBrushSizeScale();
           const bMode = (activeStroke[0] && activeStroke[0].m) || (window.__moyunBrushStyle || 'normal');
           const isExpressive = bMode === 'kaishu' || bMode === 'feibai';
           const minR = (isExpressive ? 1.15 : 1.35) * baseScale;
@@ -14562,14 +14624,22 @@
         }
 
         if (vw <= 768) {
-          const availW = vw - 24;
-          const gap = 8;
-          const perRow = charCount === 1 ? 1 : charCount <= 3 ? charCount : 2;
+          const availW = vw - 28;
+          const gap = 10;
+          const perRow = Math.min(charCount, 2);
           const rows = Math.ceil(charCount / perRow);
           const maxByWidth = Math.floor((availW - (perRow - 1) * gap) / perRow);
           const maxByHeight = Math.floor((availH - (rows - 1) * gap) / rows);
-          const ideal = charCount === 1 ? Math.min(Math.floor(vw * 0.72), 252) : charCount === 2 ? 176 : 148;
-          return Math.max(106, Math.min(ideal, maxByWidth, maxByHeight));
+          if (charCount === 1) {
+            const ideal = Math.min(Math.floor(vw * 0.72), 252);
+            return Math.max(120, Math.min(ideal, maxByWidth, maxByHeight));
+          }
+          if (charCount === 2) {
+            return Math.max(120, Math.min(176, maxByWidth, maxByHeight));
+          }
+          const ideal = 168;
+          const floorMin = Math.min(145, maxByWidth);
+          return Math.max(floorMin, Math.min(ideal, maxByWidth, maxByHeight));
         }
 
         const availW = Math.min(820, vw - 28);
@@ -14580,6 +14650,17 @@
         const maxByHeight = Math.floor((availH - (rows - 1) * gap) / rows);
         const ideal = charCount === 1 ? 248 : charCount === 2 ? 208 : 178;
         return Math.max(128, Math.min(ideal, maxByWidth, maxByHeight));
+      }
+
+      function syncWriterStageLayout(charCount, boxSize) {
+        if (!dom.writerStage) return;
+        if (window.innerWidth <= 768 && charCount >= 3) {
+          dom.writerStage.style.maxWidth = `${boxSize * 2 + 12}px`;
+          dom.writerStage.classList.add('is-mobile-two-col');
+        } else {
+          dom.writerStage.style.maxWidth = '';
+          dom.writerStage.classList.remove('is-mobile-two-col');
+        }
       }
 
       function updateStageHeaderUI() {
@@ -15495,6 +15576,7 @@ function handleWordCompleted(item, opts = {}) {
         // Build multi-character boxes (Stage 1 / Starred: standard HanziWriter with outline ON; Stage 2 & 3 including Radicals: Dual-layer real brush canvas)
         dom.writerStage.innerHTML = '';
         const boxSize = computeWriterBoxSize(chars.length);
+        syncWriterStageLayout(chars.length, boxSize);
         const pad = Math.max(12, Math.round(boxSize * 0.08));
         const isStage1 = state.stage === 1 || isStarredMode;
 
@@ -15574,7 +15656,7 @@ function handleWordCompleted(item, opts = {}) {
           let handLayer = null;
           if (!isStage1) {
             const handCanvas = box.querySelector('.hand-canvas');
-            handLayer = createRealHandLayer(box, handCanvas, idx);
+            handLayer = createRealHandLayer(box, handCanvas, idx, boxSize);
           } else {
             targetEl.addEventListener('pointerdown', () => { state.isPointerWriting = true; });
             targetEl.addEventListener('pointerup', () => { state.isPointerWriting = false; });
@@ -15594,7 +15676,7 @@ function handleWordCompleted(item, opts = {}) {
             radicalColor: isStage1 ? pal.radicalColor : 'rgba(0,0,0,0)',
             outlineColor: pal.outlineColor,
             drawingColor: isStage1 ? pal.drawingColor : 'rgba(0,0,0,0)',
-            drawingWidth: Math.max(12, Math.round(boxSize * 0.072)),
+            drawingWidth: computeDrawingWidth(boxSize),
             highlightColor: isStage1 ? pal.highlightColor : 'rgba(0,0,0,0)',
             highlightCompleteColor: isStage1 ? pal.highlightCompleteColor : 'rgba(0,0,0,0)',
             strokeAnimationSpeed: 1,
@@ -17116,7 +17198,9 @@ function handleWordCompleted(item, opts = {}) {
             if (!item) return;
             const chars = Array.from(item.word);
             const newSize = computeWriterBoxSize(chars.length);
+            syncWriterStageLayout(chars.length, newSize);
             const newPad = Math.max(12, Math.round(newSize * 0.08));
+            const nextDrawW = computeDrawingWidth(newSize);
             state.activeBoxEls.forEach((box, idx) => {
               box.style.width = `${newSize}px`;
               box.style.height = `${newSize}px`;
@@ -17124,6 +17208,10 @@ function handleWordCompleted(item, opts = {}) {
               if (w && typeof w.updateDimensions === 'function') {
                 w.updateDimensions({ width: newSize, height: newSize, padding: newPad });
               }
+              try {
+                if (w && w._options) w._options.drawingWidth = nextDrawW;
+                if (w && w._quiz && w._quiz._options) w._quiz._options.drawingWidth = nextDrawW;
+              } catch (_) {}
               const hl = state.activeHandLayers[idx];
               if (hl) hl.resize(newSize);
             });
