@@ -1030,6 +1030,11 @@
           hoverPoly: [[0.222, 0.300], [0.262, 0.300], [0.264, 0.422], [0.222, 0.422]],
         },
         {
+          id: 'switch', x: 201, y: 112, w: 16, h: 24, anchorX: 209, anchorY: 108, minNight: 18, hitPriority: 2,
+          standPoint: { x: 222, y: 184 },
+          hoverPoly: [[0.314, 0.310], [0.340, 0.310], [0.340, 0.378], [0.314, 0.378]],
+        },
+        {
           id: 'inkstone', x: 122, y: 168, w: 36, h: 17, anchorX: 140, anchorY: 166, minNight: 21, bossOnly: true, hitPriority: 3,
           standPoint: { x: 146, y: 234 },
           hoverPoly: [[0.194, 0.468], [0.244, 0.468], [0.248, 0.512], [0.190, 0.512]],
@@ -1300,6 +1305,8 @@
       originX: 320,
       originY: 48,
       triggered: false,
+      shakeTimer: 0,
+      flashTimer: 0,
     },
     chromaTimer: 0,
     chromaAmp: 0,
@@ -1331,6 +1338,7 @@
     curtainProgress: 0,
     curtainCloseAnim: 0,
     roomDarkness: 0,
+    boothLightAnim: 1,
     curtainClosedTime: 0,
     curtainSuffocation: 0,
     curtainScratchAcc: 0,
@@ -1369,6 +1377,9 @@
     spotsDone: new Set(),
     missedWords: new Set(),
     tonightWords: [],
+    vocabDeck: null,
+    lessonDecks: Object.create(null),
+    recentQuizWords: [],
     player: {
       x: 320, y: 266, vx: 0, vy: 0,
       scaleX: 1, scaleY: 1,
@@ -1456,6 +1467,7 @@
     if (bossBn) bossBn.classList.remove('is-show', 'is-fade', 'is-whip');
     state.curtainCloseAnim = 0;
     state.roomDarkness = 0;
+    state.boothLightAnim = 1;
     state.curtainClosedTime = 0;
     state.curtainSuffocation = 0;
     state.curtainScratchAcc = 0;
@@ -1684,6 +1696,8 @@
       originX: 320,
       originY: 48,
       triggered: Boolean(triggered),
+      shakeTimer: 0,
+      flashTimer: 0,
     };
   }
 
@@ -2867,6 +2881,7 @@
     state.ventTimer = 0;
     state.batteryDeadTimer = 0;
     state.roomLightOn = true;
+    state.boothLightAnim = 1;
     state.flashlightOn = false;
     state.blackoutActive = false;
     state.darkDurationSec = 0;
@@ -2931,10 +2946,11 @@
     };
 
     const night = curNight();
-    const pool = getLessonWords(state.story.hskLevel || 1, night.lessonNums || [1]);
-    const missed = pool.filter((w) => state.missedWords.has(w.word));
-    const rest = shuffle(pool.filter((w) => !state.missedWords.has(w.word)));
-    state.tonightWords = [...missed, ...rest];
+    const rawPool = getLessonWords(state.story.hskLevel || 1, night.lessonNums || [1]);
+    state.tonightWords = buildCleanVocabPool(rawPool, night.lessonNums || [1]);
+    state.recentQuizWords = [];
+    state.lessonDecks = Object.create(null);
+    state.vocabDeck = createVocabDeck(state.tonightWords, state.recentQuizWords);
     state.eventQueue = buildNightEvents(night);
 
     Sfx.setEpisode(curEpisodeId());
@@ -3145,18 +3161,171 @@
   // ============================================================
   // 8. QUIZZES, SYSTEM LOCK, FRIDGE & KETTLE
   // ============================================================
-  function pickQuizWords(count) {
-    const pool = state.tonightWords;
-    if (!pool.length) return [];
-    const missed = pool.filter((w) => state.missedWords.has(w.word));
-    const rest = shuffle(pool.filter((w) => !state.missedWords.has(w.word)));
-    const ordered = state.nightIdx >= 3 ? [...shuffle(missed), ...rest] : shuffle([...missed.slice(0, 2), ...rest]);
-    return ordered.slice(0, Math.max(1, count));
+  function normalizeVocabEntry(w) {
+    if (!w) return null;
+    const word = String(w.word || w.hanzi || w.cn || '').trim();
+    const vi = String(w.vi || w.meaning || '').trim();
+    const pinyin = String(w.pinyin || w.py || '').trim();
+    if (!word || !vi) return null;
+    return { word, pinyin, vi };
   }
 
-  function buildVocabQuestion(target) {
-    const distractors = shuffle(state.tonightWords.filter((w) => w.word !== target.word)).slice(0, 2);
-    return { target, options: shuffle([target, ...distractors]) };
+  function buildCleanVocabPool(baseWords, lessonNums) {
+    const out = [];
+    const seen = new Set();
+    const pushUnique = (w) => {
+      const norm = normalizeVocabEntry(w);
+      if (!norm || seen.has(norm.word)) return;
+      seen.add(norm.word);
+      out.push(norm);
+    };
+    (baseWords || []).forEach(pushUnique);
+    if (out.length < 10) {
+      const lv = (state.story && state.story.hskLevel) || 1;
+      const nums = Array.isArray(lessonNums) && lessonNums.length ? lessonNums.map(Number) : [1];
+      const maxL = Math.max(1, ...nums);
+      const earlier = [];
+      for (let i = 1; i <= maxL; i++) earlier.push(i);
+      getLessonWords(lv, earlier).forEach(pushUnique);
+      if (out.length < 10 && Array.isArray(state.tonightWords)) {
+        state.tonightWords.forEach(pushUnique);
+      }
+      if (out.length < 10) {
+        getLessonWords(lv, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]).forEach(pushUnique);
+      }
+    }
+    return out;
+  }
+
+  function createVocabDeck(poolWords, sharedRecent) {
+    const pool = [];
+    const seen = new Set();
+    (poolWords || []).forEach((w) => {
+      const norm = normalizeVocabEntry(w);
+      if (!norm || seen.has(norm.word)) return;
+      seen.add(norm.word);
+      pool.push(norm);
+    });
+    const recent = Array.isArray(sharedRecent) ? sharedRecent : [];
+    const recentCap = Math.min(5, Math.max(0, pool.length - 1));
+    let bag = [];
+    let lastWord = null;
+
+    const refillBag = () => {
+      bag = shuffle(pool);
+      if (bag.length > 1 && lastWord && bag[0].word === lastWord) {
+        const swapIdx = 1 + Math.floor(Math.random() * (bag.length - 1));
+        [bag[0], bag[swapIdx]] = [bag[swapIdx], bag[0]];
+      }
+    };
+
+    const recordDrawn = (word) => {
+      lastWord = word;
+      if (recentCap <= 0) return;
+      const idx = recent.indexOf(word);
+      if (idx !== -1) recent.splice(idx, 1);
+      recent.push(word);
+      while (recent.length > recentCap) recent.shift();
+    };
+
+    const draw = (missedSet, excludeSet, allowMissedBoost = true) => {
+      if (!pool.length) return null;
+      if (pool.length === 1) {
+        recordDrawn(pool[0].word);
+        return pool[0];
+      }
+      const isBlocked = (w) => {
+        if (!w) return true;
+        if (excludeSet && excludeSet.has(w.word)) return true;
+        if (recentCap > 0 && recent.includes(w.word)) return true;
+        return false;
+      };
+
+      // ~25% gentle priority for missedWords, strictly respecting recentWords anti-repeat
+      if (allowMissedBoost && missedSet && missedSet.size > 0 && Math.random() < 0.25) {
+        const missedCands = pool.filter((w) => missedSet.has(w.word) && !isBlocked(w));
+        if (missedCands.length) {
+          const pickedMissed = shuffle(missedCands)[0];
+          const bIdx = bag.findIndex((x) => x.word === pickedMissed.word);
+          if (bIdx !== -1) bag.splice(bIdx, 1);
+          recordDrawn(pickedMissed.word);
+          return pickedMissed;
+        }
+      }
+
+      if (!bag.length) refillBag();
+      let pickIdx = bag.findIndex((w) => !isBlocked(w));
+      if (pickIdx === -1) {
+        refillBag();
+        pickIdx = bag.findIndex((w) => !isBlocked(w));
+      }
+      let chosen = null;
+      if (pickIdx !== -1) {
+        chosen = bag.splice(pickIdx, 1)[0];
+      } else {
+        // Fallback when recent window overlaps all remaining words (still avoids excludeSet)
+        const avail = shuffle(pool.filter((w) => !(excludeSet && excludeSet.has(w.word)) && w.word !== lastWord));
+        chosen = avail[0] || pool.find((w) => !(excludeSet && excludeSet.has(w.word))) || pool[0];
+        const bIdx = bag.findIndex((x) => x.word === chosen.word);
+        if (bIdx !== -1) bag.splice(bIdx, 1);
+      }
+      recordDrawn(chosen.word);
+      return chosen;
+    };
+
+    const drawMany = (count, missedSet, allowMissedBoost = true) => {
+      const want = Math.max(1, count);
+      const out = [];
+      const batchSeen = new Set();
+      for (let i = 0; i < want; i++) {
+        const w = draw(missedSet, batchSeen, allowMissedBoost);
+        if (!w) break;
+        if (batchSeen.has(w.word) && out.length >= pool.length) break;
+        batchSeen.add(w.word);
+        out.push(w);
+      }
+      return out;
+    };
+
+    return { pool, draw, drawMany, refillBag };
+  }
+
+  function pickQuizWords(count) {
+    if (!state.vocabDeck) {
+      const night = curNight();
+      const base = state.tonightWords.length
+        ? state.tonightWords
+        : getLessonWords((state.story && state.story.hskLevel) || 1, (night && night.lessonNums) || [1]);
+      state.tonightWords = buildCleanVocabPool(base, (night && night.lessonNums) || [1]);
+      state.vocabDeck = createVocabDeck(state.tonightWords, state.recentQuizWords);
+    }
+    return state.vocabDeck.drawMany(Math.max(1, count), state.missedWords, true);
+  }
+
+  function buildVocabQuestion(target, customPool) {
+    const tNorm = normalizeVocabEntry(target) || target;
+    const tVi = String(tNorm.vi || '').trim().toLowerCase();
+    const sources = [];
+    if (Array.isArray(customPool)) sources.push(...customPool);
+    if (Array.isArray(state.tonightWords)) sources.push(...state.tonightWords);
+    if (sources.length < 6) {
+      const night = curNight();
+      sources.push(...buildCleanVocabPool(sources, (night && night.lessonNums) || [1]));
+    }
+    const seenWords = new Set([tNorm.word]);
+    const seenMeanings = new Set([tVi]);
+    const uniqueCands = [];
+    for (let i = 0; i < sources.length; i++) {
+      const w = normalizeVocabEntry(sources[i]);
+      if (!w) continue;
+      const viKey = w.vi.trim().toLowerCase();
+      if (seenWords.has(w.word) || seenMeanings.has(viKey)) continue;
+      seenWords.add(w.word);
+      seenMeanings.add(viKey);
+      uniqueCands.push(w);
+    }
+    const distractors = shuffle(uniqueCands).slice(0, 2);
+    return { target: tNorm, options: shuffle([tNorm, ...distractors]) };
   }
 
   function togglePauseMenu(forceState) {
@@ -3186,12 +3355,23 @@
     updateHudDom();
   }
 
+  function clearTransientQuizContexts(closedName) {
+    if (closedName === 'fuelQuiz') state.fuelQuizCtx = null;
+    else if (closedName === 'serumBench') state.serumCtx = null;
+    else if (closedName === 'radio') state.radioCtx = null;
+    else if (closedName === 'tranceWake') state.tranceWakeCtx = null;
+    else if (closedName === 'generator') state.generatorCtx = null;
+    else if (closedName === 'chainRepair') state.chainRepairCtx = null;
+  }
+
   function closeOverlay(immediate = false) {
     if (state.overlay === 'defense' || state.overlay === 'boss') return;
-    if (state.overlay === 'pause') state.paused = false;
+    const prevName = state.overlay;
+    if (prevName === 'pause') state.paused = false;
     clearNpcTypewriter();
-    if (immediate || !state.overlay) {
+    if (immediate || !prevName) {
       clearModalTimers();
+      clearTransientQuizContexts(prevName);
       state.overlay = null;
       state.overlayClosing = false;
       renderOverlayDom();
@@ -3199,10 +3379,11 @@
       return;
     }
     if (state.overlayClosing) return;
-    if (state.overlay === 'rules') Sfx.paperRustle();
+    if (prevName === 'rules') Sfx.paperRustle();
     state.overlayClosing = true;
     const layer = document.getElementById('rpg-overlay-layer');
     closeModalAnimated(layer, () => {
+      clearTransientQuizContexts(prevName);
       state.overlay = null;
       state.overlayClosing = false;
       renderOverlayDom();
@@ -3226,14 +3407,15 @@
   }
 
   function pickSpecificLessonWord(lessonNums, preferMissed = false) {
-    const pool = getLessonWords(state.story.hskLevel || 1, lessonNums);
-    const base = pool.length ? pool : state.tonightWords;
-    if (!base.length) return null;
-    if (preferMissed) {
-      const missed = base.filter((w) => state.missedWords.has(w.word));
-      if (missed.length) return shuffle(missed)[0];
+    const nums = Array.isArray(lessonNums) && lessonNums.length ? lessonNums.map(Number) : [1];
+    const key = nums.slice().sort((a, b) => a - b).join(',');
+    if (!state.lessonDecks) state.lessonDecks = Object.create(null);
+    if (!state.lessonDecks[key]) {
+      const raw = getLessonWords((state.story && state.story.hskLevel) || 1, nums);
+      const clean = buildCleanVocabPool(raw, nums);
+      state.lessonDecks[key] = createVocabDeck(clean, state.recentQuizWords);
     }
-    return shuffle(base)[0];
+    return state.lessonDecks[key].draw(state.missedWords, null, Boolean(preferMissed));
   }
 
   function startDoorRepair() {
@@ -3369,7 +3551,11 @@
     state.nightQuizTotal += 1;
     if (ok) state.nightQuizCorrect += 1;
 
-    if (ok) { btn.classList.add('is-ok'); Sfx.ok(); }
+    if (ok) {
+      btn.classList.add('is-ok');
+      Sfx.ok();
+      if (q.target && q.target.word) state.missedWords.delete(q.target.word);
+    }
     else {
       btn.classList.add('is-err');
       Sfx.wrong();
@@ -4297,21 +4483,29 @@
       return;
     }
     if (tgt.id === 'switch') {
+      const isEp5 = curEpisodeId() === 5;
       if (state.battery <= 0) { showToast('⚡ Pin 0%!', 'err', 2400); return; }
-      if (state.blackoutActive) { showToast('⚡ Đang cúp điện tổng! Gạt Cầu dao ngay phía dưới!', 'err', 3000); return; }
+      if (state.blackoutActive) {
+        showToast(isEp5 ? '⚡ Đèn bốt bảo vệ đã tắt vì cúp điện! Gạt Cầu dao tường phải!' : '⚡ Đang cúp điện tổng! Gạt Cầu dao ngay phía dưới!', 'err', 3000);
+        return;
+      }
       Sfx.switchClick();
       state.roomLightOn = !state.roomLightOn;
+      if (isEp5) {
+        showToast(state.roomLightOn ? '💡 Đã bật đèn bốt bảo vệ' : '🌑 Đã tắt đèn bốt bảo vệ', '', 2200);
+      }
       updateHudDom();
       return;
     }
     if (tgt.id === 'breaker') {
+      const isEp5 = curEpisodeId() === 5;
       if (state.battery <= 0) { showToast('⚡ Pin 0%!', 'err', 2400); return; }
       Sfx.switchClick();
       if (state.blackoutActive) {
         state.blackoutActive = false;
         state.roomLightOn = true;
         startEventBreather();
-        showToast('⚡ Đã đóng lại Cầu dao điện! Phòng sáng trở lại.', 'ok', 3000);
+        showToast(isEp5 ? '⚡ Đã đóng lại Cầu dao! Đèn Bốt Bảo Vệ sáng trở lại.' : '⚡ Đã đóng lại Cầu dao điện! Phòng sáng trở lại.', 'ok', 3000);
       }
       updateHudDom();
       return;
@@ -4654,7 +4848,7 @@
     if (obj.id === 'phone') return state.wechatUnread > 0 ? `💬 WeChat (${state.wechatUnread} mới) [Q]` : '💬 Điện thoại WeChat [Q]';
     if (obj.id === 'locker') return state.spotsDone.has('locker') ? 'Tủ đồ (Đã mở)' : 'Lục Tủ đồ';
     if (obj.id === 'supplyBox') return state.spotsDone.has('supplyBox') ? 'Thùng tiếp tế (Đã lục)' : 'Lục Thùng tiếp tế';
-    if (obj.id === 'switch') return state.roomLightOn ? 'Tắt đèn trần' : 'Bật đèn trần';
+    if (obj.id === 'switch') return ep === 5 ? (state.roomLightOn ? '💡 Tắt Đèn Bốt Bảo Vệ' : '💡 Bật Đèn Bốt Bảo Vệ') : (state.roomLightOn ? 'Tắt đèn trần' : 'Bật đèn trần');
     if (obj.id === 'breaker') return state.blackoutActive ? '⚡ ĐÓNG LẠI CẦU DAO!' : 'Hộp cầu dao điện';
     if (obj.id === 'rules') return 'Đọc Quy Tắc Sinh Tồn [R]';
     if (obj.id === 'door') {
@@ -4781,6 +4975,13 @@
       cam.shakeRot = (1.6 * Math.PI / 180) * sh * Math.sin(bt * 29.5);
     } else {
       cam.shakeX = 0; cam.shakeY = 0; cam.shakeRot = 0;
+    }
+    if (state.bloodMoonShockwave && state.bloodMoonShockwave.shakeTimer > 0) {
+      const swFrac = clamp(state.bloodMoonShockwave.shakeTimer / 0.35, 0, 1);
+      const swAmp = 5 * swFrac;
+      const bt = cam.breathT;
+      cam.shakeX += swAmp * Math.sin(bt * 57.3 + 0.7);
+      cam.shakeY += swAmp * Math.cos(bt * 49.1 + 1.9);
     }
 
     if (!state.bloodMoonSeq.active && state.phase !== 'cutscene') {
@@ -5474,11 +5675,17 @@
       if (sw.alpha <= 0.01 || sw.r >= sw.maxR) state.shockwaves.splice(i, 1);
     }
     if (state.bloodMoonShockwave.active) {
-      state.bloodMoonShockwave.progress += dt / 1.15;
+      state.bloodMoonShockwave.progress += dt / 1.05;
       if (state.bloodMoonShockwave.progress >= 1) {
         state.bloodMoonShockwave.progress = 1;
         state.bloodMoonShockwave.active = false;
       }
+    }
+    if (state.bloodMoonShockwave.shakeTimer > 0) {
+      state.bloodMoonShockwave.shakeTimer = Math.max(0, state.bloodMoonShockwave.shakeTimer - dt);
+    }
+    if (state.bloodMoonShockwave.flashTimer > 0) {
+      state.bloodMoonShockwave.flashTimer = Math.max(0, state.bloodMoonShockwave.flashTimer - dt);
     }
 
     // Visual-only ambient micro-animations (always alive even on Title or overlays)
@@ -5492,17 +5699,24 @@
     }
     state.curtainProgress = state.curtainCloseAnim;
     const epHasWinNow = curEpisodeConfig().hasWindow;
+    const isEp5Outdoor = curEpisodeId() === 5 || Boolean(curEpisodeConfig().isOutdoor);
     const roomLitNow = state.battery > 0 && !state.blackoutActive && state.roomLightOn;
+    state.boothLightAnim = damp(state.boothLightAnim, roomLitNow ? 1 : 0, 16, dt);
+    if (Math.abs(state.boothLightAnim - (roomLitNow ? 1 : 0)) < 0.002) {
+      state.boothLightAnim = roomLitNow ? 1 : 0;
+    }
     const suffNorm = epHasWinNow ? clamp(state.curtainSuffocation / 100, 0, 1) : 0;
     const targetRoomDarkness = state.battery <= 0
       ? 1.0
-      : clamp(
-          (roomLitNow ? 0.0 : 0.62) +
-          (epHasWinNow ? state.curtainCloseAnim * (roomLitNow ? 0.16 : 0.20) : 0) +
-          suffNorm * 0.14,
-          0,
-          0.92
-        );
+      : (isEp5Outdoor
+        ? lerp(0.50, 0.44, state.boothLightAnim)
+        : clamp(
+            (roomLitNow ? 0.0 : 0.62) +
+            (epHasWinNow ? state.curtainCloseAnim * (roomLitNow ? 0.16 : 0.20) : 0) +
+            suffNorm * 0.14,
+            0,
+            0.92
+          ));
     state.roomDarkness = damp(state.roomDarkness, targetRoomDarkness, 8, dt);
 
     // Smooth Dizziness intensity when Sanity (air) < 35% — ALWAYS active visually even in DEV godMode!
@@ -5711,13 +5925,15 @@
           : 1;
         state.bloodMoonBlend = Math.min(1, state.bloodMoonBlend + (dt * scaleBoost) / 6.5);
       }
-      if (!state.bloodMoonShockwave.triggered && state.bloodMoonBlend >= 0.52) {
+      if (!state.bloodMoonShockwave.triggered && state.bloodMoonBlend >= 0.50) {
         const epCfgSw = curEpisodeConfig();
         state.bloodMoonShockwave.triggered = true;
         state.bloodMoonShockwave.active = true;
         state.bloodMoonShockwave.progress = 0;
         state.bloodMoonShockwave.originX = epCfgSw.hasWindow ? WIN.cx : 320;
         state.bloodMoonShockwave.originY = epCfgSw.hasWindow ? (WIN.cy - 2) : 48;
+        state.bloodMoonShockwave.shakeTimer = 0.35;
+        state.bloodMoonShockwave.flashTimer = 0.32;
       }
       if (!state.bloodMoonSeq.active) {
         state.bloodMoonAnimT = 1;
@@ -6152,7 +6368,7 @@
       }
     } else if (!isDarkNow) {
       state.darkDurationSec = Math.max(0, state.darkDurationSec - simDt * 1.5);
-      if (state.shadowLurker && state.roomLightOn && !state.blackoutActive) { Sfx.shadowBurn(); state.shadowLurker = null; }
+      if (state.shadowLurker && state.roomLightOn && !state.blackoutActive && curEpisodeId() !== 5) { Sfx.shadowBurn(); state.shadowLurker = null; }
     }
 
     if (state.shadowLurker && !isReading && !state.bloodMoonSeq.active) {
@@ -6361,7 +6577,7 @@
             state.blackoutActive = true; state.roomLightOn = false;
             Sfx.zap(); addTrauma(0.45); triggerHitStop(0.045);
             npcSay('ajie', '停电了！快开电闸！(Cúp điện! Gạt cầu dao bên phải!)', 4500);
-            showToast('⚡ CÚP ĐIỆN ĐỘT NGỘT! Bật đèn pin [F] tìm Cầu dao ở tường phải!', 'err', 5000);
+            showToast(curEpisodeId() === 5 ? '⚡ CÚP ĐIỆN! Đèn bốt bảo vệ đã tắt vì cúp điện! Bật đèn pin [F] tìm Cầu dao ở tường phải!' : '⚡ CÚP ĐIỆN ĐỘT NGỘT! Bật đèn pin [F] tìm Cầu dao ở tường phải!', 'err', 5000);
           } else if (ev.type === 'trance') {
             if (state.tranceWardSec > 0) {
               startEventBreather();
@@ -6473,7 +6689,7 @@
     if (!isReading && !state.bloodMoonSeq.active) {
       if (state.battery > 0) {
         let baseDrain = 0.025;
-        if (state.roomLightOn && !state.blackoutActive) baseDrain += 0.052;
+        if (state.roomLightOn && !state.blackoutActive) baseDrain += (curEpisodeId() === 5 ? 0.034 : 0.052);
         const flashDrainReal = state.flashlightOn
           ? ((!state.roomLightOn || state.blackoutActive) ? 2.4 : 1.2)
           : 0;
@@ -7733,7 +7949,7 @@
       }
     }
 
-    // Episode 5 Outdoor Notice Sheet pinned on left brick gate pillar (clear & reachable!)
+    // Episode 5 Outdoor Notice Sheet, Guard Booth Wall Switch & Localized Booth Lamp OFF Mask
     if (epId === 5) {
       ctx.save();
       ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(243, 111, 15, 23);
@@ -7744,6 +7960,40 @@
       ctx.fillRect(244, 123, 10, 1);
       ctx.fillRect(244, 127, 8, 1);
       ctx.fillStyle = '#dc2626'; ctx.fillRect(248, 108, 3, 2);
+
+      // Wall-mounted Guard Booth light switch at (204, 118)
+      ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.fillRect(205, 119, 8, 12);
+      ctx.fillStyle = '#334155'; ctx.fillRect(204, 118, 8, 12);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(205, 119, 6, 10);
+      ctx.fillStyle = (state.roomLightOn && !state.blackoutActive && state.battery > 0) ? '#4ade80' : '#ef4444';
+      ctx.fillRect(207, 121, 2, 2);
+
+      // Localized OFF darkening over booth windows & wall lantern bulb (smooth via boothLightAnim)
+      const offAmt = clamp(1 - state.boothLightAnim, 0, 1);
+      if (offAmt > 0.01) {
+        ctx.fillStyle = `rgba(10, 14, 24, ${(0.68 * offAmt).toFixed(3)})`;
+        ctx.fillRect(86, 102, 92, 70);
+        ctx.beginPath();
+        ctx.moveTo(181, 102);
+        ctx.lineTo(201, 78);
+        ctx.lineTo(201, 148);
+        ctx.lineTo(181, 169);
+        ctx.closePath();
+        ctx.fill();
+
+        // Darken wall lantern glass & soft local falloff around (209, 96)
+        const dg = ctx.createRadialGradient(209, 96, 2, 209, 96, 24);
+        dg.addColorStop(0, `rgba(14, 18, 28, ${(0.48 * offAmt).toFixed(3)})`);
+        dg.addColorStop(1, 'rgba(14, 18, 28, 0)');
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.arc(209, 96, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(12, 14, 22, ${(0.82 * offAmt).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(209, 96, 6, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -8529,7 +8779,7 @@
       lightCtx.fillRect(0, 0, CW, CH);
     }
 
-    const flashConeActive = !lightsDead && !roomLit && state.flashlightOn;
+    const flashConeActive = !lightsDead && state.flashlightOn && (epId === 5 || !roomLit);
     lightCtx.globalCompositeOperation = 'lighter';
     if (!lightsDead) {
       const addGlow = (gx, gy, r0, r1, col0, col1) => {
@@ -8538,7 +8788,7 @@
         lightCtx.fillStyle = g; lightCtx.fillRect(gx - r1, gy - r1, r1 * 2, r1 * 2);
       };
 
-      if (roomLit) {
+      if (roomLit && epId !== 5) {
         const ts = tubeStrength * lerp(1.0, 0.78, state.curtainCloseAnim * (epCfg.hasWindow ? 1 : 0));
         addGlow(320, 198, 22, 235, `rgba(${Math.round(135 * ts)},${Math.round(124 * ts)},${Math.round(112 * ts)},0.90)`, 'rgba(0,0,0,0)');
       } else {
@@ -8566,9 +8816,12 @@
           addGlow(136, 316, 2, 28, state.generatorCooldown <= 0 ? 'rgba(74,222,128,0.52)' : 'rgba(245,158,11,0.34)', 'rgba(0,0,0,0)');
         }
       }
-      if (epId === 5) {
-        // Warm guard booth lantern & window spill
-        addGlow(164, 152, 8, 92, 'rgba(251,191,108,0.52)', 'rgba(0,0,0,0)');
+      if (epId === 5 && state.boothLightAnim > 0.01) {
+        // Localized warm Guard Booth wall lantern & window spill (smooth via boothLightAnim, never lights sky)
+        const ba = state.boothLightAnim;
+        addGlow(209, 98, 4, 108, `rgba(255,206,120,${(0.86 * ba).toFixed(3)})`, 'rgba(251,191,108,0)');
+        addGlow(132, 146, 12, 125, `rgba(251,191,108,${(0.72 * ba).toFixed(3)})`, 'rgba(251,191,108,0)');
+        addGlow(162, 206, 8, 102, `rgba(245,182,102,${(0.42 * ba).toFixed(3)})`, 'rgba(245,182,102,0)');
       }
       if (phoneObj) {
         const phCol = state.wechatUnread > 0 ? (Math.sin(t * 9) > 0 ? 'rgba(52,211,153,0.82)' : 'rgba(248,113,113,0.72)') : 'rgba(56,189,248,0.44)';
@@ -8804,57 +9057,62 @@
       ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
     }
 
-    // Crimson Ink Awakening Shockwave (fires once at bloodMoonBlend >= 0.52, 0 blur, respects closed curtains)
+    // High-Impact Luminous Blood Moon Shockwave (fires once at bloodMoonBlend >= 0.50, 0 blur, respects closed curtains at 0.55x)
     if (state.bloodMoonShockwave.active && state.bloodMoonShockwave.progress < 1) {
       const sw = state.bloodMoonShockwave;
       const p = clamp(sw.progress, 0, 1);
       const tEase = 1 - Math.pow(1 - p, 3);
-      const rMin = 18;
-      const rMax = Math.hypot(CW, CH) * 0.85;
-      const rMain = rMin + (rMax - rMin) * tEase;
+      const rMin = 16;
+      const rMax = Math.hypot(CW, CH) * 1.05;
+      const r = rMin + (rMax - rMin) * tEase;
       const ox = sw.originX;
       const oy = sw.originY;
-      const curtainAtten = (epCfg.hasWindow && state.curtainCloseAnim > 0.85) ? 0.25 : 1.0;
+      const curtainAtten = (epCfg.hasWindow && state.curtainCloseAnim > 0.85) ? 0.55 : 1.0;
+      const fade = Math.pow(1 - p, 1.25) * curtainAtten;
 
       ctx.save();
-      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalCompositeOperation = 'lighter';
 
-      // Subtle inner air-push annular band (alpha <= 0.12, fades cleanly to 0)
-      const bandWidth = 28 * (1 - p * 0.55);
-      const bandInner = Math.max(0, rMain - bandWidth);
-      const bandAlpha = 0.12 * Math.pow(1 - p, 1.5) * curtainAtten;
-      if (bandAlpha > 0.004 && rMain > bandInner + 1) {
-        const ag = ctx.createRadialGradient(ox, oy, bandInner, ox, oy, rMain);
-        ag.addColorStop(0, 'rgba(180, 18, 28, 0)');
-        ag.addColorStop(0.78, `rgba(180, 18, 28, ${bandAlpha.toFixed(3)})`);
-        ag.addColorStop(1, 'rgba(180, 18, 28, 0)');
-        ctx.fillStyle = ag;
+      // Wide glowing energy band (r - 56 -> r + 14) with 4 smooth stops
+      const bandInner = Math.max(0, r - 56);
+      const bandOuter = r + 14;
+      if (fade > 0.004 && bandOuter > bandInner + 2) {
+        const bg = ctx.createRadialGradient(ox, oy, bandInner, ox, oy, bandOuter);
+        bg.addColorStop(0, 'rgba(180, 10, 28, 0)');
+        bg.addColorStop(0.55, `rgba(220, 22, 42, ${(0.42 * fade).toFixed(3)})`);
+        bg.addColorStop(0.82, `rgba(255, 72, 88, ${(0.72 * fade).toFixed(3)})`);
+        bg.addColorStop(1, 'rgba(255, 110, 110, 0)');
+        ctx.fillStyle = bg;
         ctx.beginPath();
-        ctx.arc(ox, oy, rMain, 0, Math.PI * 2);
+        ctx.arc(ox, oy, bandOuter, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Layer 1: Primary sharp crimson wave
-      const alpha1 = 0.58 * Math.pow(1 - p, 1.4) * curtainAtten;
-      if (alpha1 > 0.004) {
-        ctx.strokeStyle = `rgba(215, 28, 42, ${alpha1.toFixed(3)})`;
-        ctx.lineWidth = Math.max(0.5, 3.5 * (1 - p * 0.75));
+      // Thick luminous main core + ~4px bright inner core
+      if (fade > 0.004) {
+        ctx.strokeStyle = `rgba(255, 88, 96, ${(0.88 * fade).toFixed(3)})`;
+        ctx.lineWidth = Math.max(1.2, 15 * (1 - p * 0.65));
         ctx.beginPath();
-        ctx.arc(ox, oy, rMain, 0, Math.PI * 2);
+        ctx.arc(ox, oy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(255, 185, 185, ${(0.75 * fade).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, 4 * (1 - p * 0.55));
+        ctx.beginPath();
+        ctx.arc(ox, oy, r, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Layer 2: Trailing dark crimson echo ring (progress > 0.08)
-      if (p > 0.08) {
-        const pTrail = p - 0.08;
-        const tTrail = 1 - Math.pow(1 - pTrail, 3);
-        const rTrail = rMin + (rMax - rMin) * tTrail;
-        const alpha2 = 0.32 * Math.pow(1 - p, 1.5) * curtainAtten;
-        if (alpha2 > 0.004) {
-          ctx.strokeStyle = `rgba(140, 12, 24, ${alpha2.toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.4, 1.6 * (1 - p));
+      // Secondary aftershock ring trailing behind (p > 0.12)
+      if (p > 0.12) {
+        const p2s = clamp((p - 0.12) / 0.88, 0, 1);
+        const r2 = rMin + (rMax - rMin) * (1 - Math.pow(1 - p2s, 3));
+        const fade2 = Math.pow(1 - p2s, 1.3) * curtainAtten;
+        if (fade2 > 0.004) {
+          ctx.strokeStyle = `rgba(215, 24, 42, ${(0.55 * fade2).toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.8, 8 * (1 - p2s * 0.6));
           ctx.beginPath();
-          ctx.arc(ox, oy, rTrail, 0, Math.PI * 2);
+          ctx.arc(ox, oy, r2, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
@@ -8947,6 +9205,16 @@
       iv.addColorStop(0.65, `rgba(185, 28, 28, ${(state.impactVignette * 0.28).toFixed(2)})`);
       iv.addColorStop(1, `rgba(153, 18, 24, ${(state.impactVignette * 0.78).toFixed(2)})`);
       ctx.fillStyle = iv;
+      ctx.fillRect(0, 0, CW, CH);
+    }
+
+    if (state.bloodMoonShockwave && state.bloodMoonShockwave.flashTimer > 0.005) {
+      const sf = clamp(state.bloodMoonShockwave.flashTimer / 0.32, 0, 1);
+      const sv = ctx.createRadialGradient(CW / 2, CH / 2, CW * 0.20, CW / 2, CH / 2, CW * 0.64);
+      sv.addColorStop(0, 'rgba(180, 12, 24, 0)');
+      sv.addColorStop(0.65, `rgba(185, 18, 30, ${(0.12 * sf).toFixed(3)})`);
+      sv.addColorStop(1, `rgba(165, 12, 24, ${(0.28 * sf).toFixed(3)})`);
+      ctx.fillStyle = sv;
       ctx.fillRect(0, 0, CW, CH);
     }
 
@@ -10799,8 +11067,11 @@
       layer.innerHTML = `
         <div class="rpg-modal-card">
           <div class="rpg-modal-kicker">💡 BẢNG CÔNG TẮC BỐT GÁC CỔNG SAU</div>
-          <div class="rpg-modal-desc">Điều khiển hệ thống Đèn Pha Cao Áp & Còi Hú của Xe Buýt Đêm để bảo vệ sân và cổng sắt.</div>
+          <div class="rpg-modal-desc">Điều khiển Đèn Bốt Bảo Vệ, Đèn Pha Cao Áp & Còi Hú của Xe Buýt Đêm để bảo vệ sân và cổng sắt.</div>
           <div class="rpg-btn-row" style="flex-direction:column;">
+            <button type="button" class="rpg-btn ${state.roomLightOn && !state.blackoutActive ? 'rpg-btn-ghost' : 'rpg-btn-amber'}" data-rpg-action="ep5-booth-light" ${state.blackoutActive || state.battery <= 0 ? 'disabled' : ''}>
+              ${state.blackoutActive ? '⚡ Đèn Bốt Bảo Vệ (Đang cúp điện)' : (state.roomLightOn ? '🌑 Tắt Đèn Bốt Bảo Vệ' : '💡 Bật Đèn Bốt Bảo Vệ')}
+            </button>
             <button type="button" class="rpg-btn rpg-btn-amber" data-rpg-action="ep5-headlights" ${hlReady ? '' : 'disabled'}>
               ${state.headlightsCd > 0 ? `💡 Đèn Pha Cao Áp (hồi ${Math.ceil(state.headlightsCd)}s)` : '💡 Bật Đèn Pha Cao Áp 4s (-18% Pin · Thiêu sạch Bóng Đen)'}
             </button>
@@ -11652,6 +11923,13 @@
         Sfx.emDoorToggle(state.emDoorRight);
         renderOverlayDom(); updateHudDom();
       }
+    } else if (act === 'ep5-booth-light') {
+      if (state.battery <= 0) { showToast('⚡ Pin 0%!', 'err', 2400); return; }
+      if (state.blackoutActive) { showToast('⚡ Đèn bốt bảo vệ đã tắt vì cúp điện! Gạt Cầu dao tường phải!', 'err', 3000); return; }
+      Sfx.switchClick();
+      state.roomLightOn = !state.roomLightOn;
+      showToast(state.roomLightOn ? '💡 Đã bật đèn bốt bảo vệ' : '🌑 Đã tắt đèn bốt bảo vệ', '', 2200);
+      renderOverlayDom(); updateHudDom();
     } else if (act === 'ep5-headlights') {
       if (state.headlightsCd <= 0 && state.battery >= 18) {
         state.battery = Math.max(0, state.battery - 18);
@@ -11943,7 +12221,7 @@
       showToast('👁 [DEV] BÓNG ĐEN XUẤT HIỆN! Bật Đèn pin [F] rọi chuột để đốt tan!', 'err', 4000);
     } else if (act === 'ev-blackout') {
       state.blackoutActive = true; state.roomLightOn = false; Sfx.zap(); addTrauma(0.45);
-      showToast('⚡ [DEV] CÚP ĐIỆN ĐỘT NGỘT! Gạt Cầu dao tường phải!', 'err', 4200);
+      showToast(curEpisodeId() === 5 ? '⚡ [DEV] CÚP ĐIỆN! Đèn bốt bảo vệ đã tắt vì cúp điện!' : '⚡ [DEV] CÚP ĐIỆN ĐỘT NGỘT! Gạt Cầu dao tường phải!', 'err', 4200);
     } else if (act === 'ev-trance') {
       const victim = state.npcs.find((n) => !n.exhausted) || state.npcs[0];
       if (victim) {
