@@ -1119,6 +1119,14 @@
   function easeOutQuint(t) { const x = clamp(t, 0, 1); return 1 - Math.pow(1 - x, 5); }
   function easeInOutQuint(t) { const x = clamp(t, 0, 1); return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2; }
   function smoothstep(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+  function lerpRGB(r0, g0, b0, r1, g1, b1, t) {
+    const k = clamp(t, 0, 1);
+    return [
+      Math.round(r0 + (r1 - r0) * k),
+      Math.round(g0 + (g1 - g0) * k),
+      Math.round(b0 + (b1 - b0) * k),
+    ];
+  }
 
   // Camera & Impact Rig (micro-parallax, breathing, non-linear trauma shake, hit-stop, zero black-edge clamp)
   const BASE_CAM_ZOOM = 1.03;
@@ -1275,6 +1283,7 @@
     // Choreographed "Trăng Máu Nhập" (00:00 Blood Moon Arrival — 3.2s curve)
     preEclipseHush: false,
     bloodTriggered: false,
+    bloodMoonBlend: 0,
     eclipseTimer: 0,
     bloodMoonAnimT: 0,
     eyelidOpen: 0,
@@ -1664,6 +1673,7 @@
   function startBloodMoonSequence() {
     state.preEclipseHush = true;
     state.bloodTriggered = true;
+    state.bloodMoonBlend = 0;
     state.eclipseTimer = 0;
     state.bloodMoonAnimT = 0;
     state.eyelidOpen = 0;
@@ -2545,6 +2555,7 @@
     state.overlayClosing = false;
     state.timeSec = 120;
     state.bloodTriggered = true;
+    state.bloodMoonBlend = 1;
     state.bloodMoonSeq.active = false;
     state.eclipseTimer = 5.5;
     state.bloodMoonAnimT = 1;
@@ -2806,6 +2817,7 @@
     state.pendingImpactFn = null;
     state.preEclipseHush = false;
     state.bloodTriggered = false;
+    state.bloodMoonBlend = 0;
     state.eclipseTimer = 0;
     state.bloodMoonAnimT = 0;
     state.eyelidOpen = 0;
@@ -3875,7 +3887,6 @@
         state.bossCtx = null;
         state.doorHp = 100;
         state.shockwaves.push({ r: 16, maxR: 920, alpha: 0.92, width: 6, col: '251,191,36', spd: 760 });
-        state.shockwaves.push({ r: 8, maxR: 780, alpha: 0.72, width: 3.5, col: '239,68,68', spd: 610 });
         state.screenFlash = 0.68;
         state.flashColor = '251,191,36';
         addTrauma(0.62);
@@ -4803,11 +4814,12 @@
     state.bloodMoonAnimT = animT;
     state.eclipseTimer = animT * 5.5;
 
-    // Continuous smoothstep + easeOutQuint eyelid curve with 1 natural quick squint micro-dip before snapping wide
+    // Continuous smoothstep + easeOutQuint eyelid curve synced to Phase 2 of bloodMoonBlend
     const prevLid = state.eyelidOpen;
-    const baseOpen = easeOutQuint(smoothstep(0.28, 0.78, animT));
-    const squintDip = Math.sin(smoothstep(0.52, 0.66, animT) * Math.PI) * 0.14;
-    state.eyelidOpen = clamp(baseOpen - squintDip, 0, 1);
+    const p2Seq = smoothstep(0.28, 0.78, state.bloodMoonBlend);
+    const baseOpen = easeOutQuint(p2Seq);
+    const squintDip = Math.sin(smoothstep(0.46, 0.62, state.bloodMoonBlend) * Math.PI) * 0.10;
+    state.eyelidOpen = clamp(baseOpen - squintDip, 0, 0.98);
     state.eyeLidVel = (state.eyelidOpen - prevLid) / Math.max(0.004, animDt);
     state.eyePrevLid = state.eyelidOpen;
 
@@ -4828,33 +4840,12 @@
       Sfx.dipBgm(-24, 0.25);
     }
 
-    // Impact burst + trauma + shockwaves (ZERO DOM writes during active eyelid split!)
+    // Subtle impact cue without giant pink-red shockwaves, harsh red flash, or sudden ash burst
     if (animT >= 0.46 && !seq.hitDone) {
       seq.hitDone = true;
       state.eclipseEyeFired = true;
-      addTrauma(0.82);
+      addTrauma(0.32);
       Sfx.bloodMoonImpact();
-      state.shockwaves.push({ r: 24, maxR: 1450, alpha: 0.92, width: 6, col: '239,68,68', spd: 1820 });
-      state.shockwaves.push({ r: 10, maxR: 1200, alpha: 0.68, width: 3.5, col: '248,113,113', spd: 1460 });
-      state.chromaTimer = 0.42;
-      state.chromaAmp = 5.2;
-      state.screenFlash = 0.38;
-      state.flashColor = '220,38,38';
-      const wRect = curEpisodeConfig().hasWindow ? WIN : { cx: 320, cy: 48, w: 140, h: 72 };
-      for (let i = 0; i < 24; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 28 + Math.random() * 95;
-        spawnParticle(
-          'ash',
-          wRect.cx + (Math.random() - 0.5) * wRect.w * 0.75,
-          wRect.cy + (Math.random() - 0.5) * wRect.h * 0.6,
-          Math.cos(ang) * spd,
-          Math.sin(ang) * spd + 18,
-          1.2 + Math.random() * 1.4,
-          Math.random() < 0.5 ? 2 : 3,
-          248, 86, 86, 0.85, 16
-        );
-      }
     }
 
     // Defer HTML banner to animT >= 0.74 (after eyelid split is mostly complete -> zero mid-open stutter!)
@@ -4892,7 +4883,6 @@
       seq.active = false;
       state.bloodMoonAnimT = 1;
       state.eclipseTimer = 5.5;
-      state.eyelidOpen = 0.96;
       state.eyeLidVel = 0;
       if (!seq.bgmSwitched) {
         seq.bgmSwitched = true;
@@ -5688,10 +5678,20 @@
     }
 
     if (state.bloodTriggered) {
+      if (state.bloodMoonBlend < 1) {
+        const scaleBoost = state.timeScale > 1
+          ? Math.min(6.5 / 2.2, 1 + (state.timeScale - 1) * 0.35)
+          : 1;
+        state.bloodMoonBlend = Math.min(1, state.bloodMoonBlend + (dt * scaleBoost) / 6.5);
+      }
       if (!state.bloodMoonSeq.active) {
         state.bloodMoonAnimT = 1;
         if (state.eclipseTimer < 5.5) state.eclipseTimer = Math.min(5.5, state.eclipseTimer + dt);
-        state.eyelidOpen = 0.96 + Math.sin(performance.now() * 0.0021) * 0.04;
+        const p2Now = smoothstep(0.28, 0.78, state.bloodMoonBlend);
+        const targetLid = p2Now < 0.999
+          ? easeOutQuint(p2Now) * 0.96
+          : (0.96 + Math.sin(performance.now() * 0.0021) * 0.04);
+        state.eyelidOpen = damp(state.eyelidOpen, targetLid, 8.5, dt);
       }
       if (!state.bloodMoonSeq.active && state.eyeSweep.phase === 'idle') {
         state.nextBlinkIn -= dt;
@@ -5709,7 +5709,8 @@
         state.eyeBlinkTimer = 0;
         state.eyeBlink = 0;
       }
-      if (state.eclipseTimer > 3.1 && Math.random() < dt * 2.4) {
+      const p3Spawn = smoothstep(0.55, 1.0, state.bloodMoonBlend);
+      if (p3Spawn > 0.01 && Math.random() < dt * 2.4 * p3Spawn) {
         const bars = [266, 280, 294, 309, 323, 338, 353, 368];
         state.bloodDrops.push({ x: bars[Math.floor(Math.random() * bars.length)], y: 42 + Math.random() * 14, vy: 14 + Math.random() * 12 });
       }
@@ -5717,13 +5718,13 @@
         state.bloodDrops[i].y += state.bloodDrops[i].vy * dt;
         if (state.bloodDrops[i].y > WIN.y + WIN.h) state.bloodDrops.splice(i, 1);
       }
-      // Subtle post-00:00 crimson ash
-      if (!state.bloodMoonSeq.active && Math.random() < dt * 1.4 && state.curtainProgress < 0.85) {
+      // Subtle Phase 3 crimson ash
+      if (!state.bloodMoonSeq.active && p3Spawn > 0.01 && Math.random() < dt * 1.4 * p3Spawn && state.curtainProgress < 0.85) {
         spawnParticle(
           'ash',
           WIN.x + Math.random() * WIN.w, WIN.y + WIN.h + 4,
           (Math.random() - 0.5) * 18, 12 + Math.random() * 16,
-          1.4 + Math.random() * 1.0, 1.5, 239, 68, 68, 0.52, 0
+          1.4 + Math.random() * 1.0, 1.5, 239, 68, 68, 0.52 * p3Spawn, 0
         );
       }
     }
@@ -6859,113 +6860,50 @@
     const sweepActive = st.sweepPhase !== 'idle';
     const rushActive = st.rushActive;
     const nightNum = st.nightNum;
-    const preT = st.preT;
+    const b = clamp(st.bloodBlend != null ? st.bloodBlend : 1, 0, 1);
+    const p1 = st.p1 != null ? st.p1 : smoothstep(0.00, 0.32, b);
+    const p2 = st.p2 != null ? st.p2 : smoothstep(0.28, 0.78, b);
 
     g.save();
     g.globalCompositeOperation = 'source-over';
 
-    // ========================================================
-    // PHASE A (animT < 0.28): ECLIPSE SHADOW SLIDE + CRIMSON SLIT GLOW (NO BLACKOUT DESYNC!)
-    // ========================================================
-    if (isSeq && animT < 0.28) {
-      const mR = Math.round(lerp(248, 224, preT));
-      const mG = Math.round(lerp(222, 92, preT));
-      const mB = Math.round(lerp(154, 48, preT));
+    // Phase 1 (0.00 -> 0.32): Cold moonlight dims smoothly (100% -> 35%), fades out as Phase 2 enters
+    if (p2 < 0.99) {
+      const coldDim = lerp(1.0, 0.35, p1);
+      const coldVis = (1 - p2) * coldDim;
+      const [cmR, cmG, cmB] = lerpRGB(224, 234, 248, 124, 118, 148, p1);
       const mg = g.createRadialGradient(cx, cy, 4, cx, cy, r * 2.1);
-      mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.50)`);
-      mg.addColorStop(0.55, `rgba(185,28,28,${(0.24 * smoothstep(0.10, 0.28, animT)).toFixed(3)})`);
-      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      mg.addColorStop(0, `rgba(${cmR},${cmG},${cmB},${(0.38 * coldVis).toFixed(3)})`);
+      mg.addColorStop(0.55, `rgba(${cmR},${cmG},${cmB},${(0.14 * coldVis).toFixed(3)})`);
+      mg.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = mg;
       g.beginPath(); g.arc(cx, cy, r * 2.1, 0, Math.PI * 2); g.fill();
 
-      g.fillStyle = `rgb(${mR},${mG},${mB})`;
+      g.fillStyle = `rgba(${cmR},${cmG},${cmB},${(0.90 * (1 - p2) * lerp(1.0, 0.55, p1)).toFixed(3)})`;
       g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
 
-      const ep = easeInOutQuint(clamp(animT / 0.28, 0, 1));
-      const shX = cx + (1 - ep) * (r * 2.1);
-      g.fillStyle = 'rgba(24, 5, 10, 0.92)';
-      g.beginPath(); g.arc(shX, cy, r + 0.8, 0, Math.PI * 2); g.fill();
-
-      // Piercing crimson eye-slit glow bleeding through eclipse shadow from animT >= 0.16
-      if (animT >= 0.16) {
-        const slitP = smoothstep(0.16, 0.28, animT);
-        g.save();
-        g.globalCompositeOperation = 'lighter';
-        g.strokeStyle = `rgba(248, 86, 86, ${(0.82 * slitP).toFixed(2)})`;
-        g.lineWidth = 1.4 + slitP * 2.0;
-        g.beginPath();
-        g.moveTo(cx - r * 0.78 * slitP, cy);
-        g.lineTo(cx + r * 0.78 * slitP, cy);
-        g.stroke();
-        g.restore();
+      if (p1 > 0.01) {
+        const shX = cx + (1 - p1) * (r * 2.1);
+        g.fillStyle = `rgba(14, 10, 24, ${(0.76 * p1 * (1 - p2)).toFixed(3)})`;
+        g.beginPath(); g.arc(shX, cy, r + 0.8, 0, Math.PI * 2); g.fill();
       }
+    }
+
+    if (p2 <= 0.005) {
       g.restore();
       return;
     }
 
-    // ========================================================
-    // PHASE B (0.28 -> 0.62 & RUSH): COMPRESS/BOUNCE + 8-LAYER RADIAL ZOOM MOTION BLUR + CHROMA SPLIT
-    // ========================================================
-    let bounceScale = 1.0;
-    let zoomBlurStrength = 0;
-    if (isSeq && animT < 0.62) {
-      if (animT < 0.40) {
-        bounceScale = lerp(1.0, 0.86, smoothstep(0.28, 0.40, animT));
-        zoomBlurStrength = smoothstep(0.32, 0.40, animT) * 0.45;
-      } else {
-        const bp = smoothstep(0.40, 0.62, animT);
-        bounceScale = bp < 0.36
-          ? lerp(0.86, 1.24, easeOutQuint(bp / 0.36))
-          : lerp(1.24, 1.0, smoothstep(0.36, 1.0, bp));
-        zoomBlurStrength = 1 - Math.abs((animT - 0.48) / 0.14);
-      }
-    } else if (rushActive) {
-      zoomBlurStrength = Math.max(0, Math.sin(t * 7.2)) * 0.55;
-    }
-
-    zoomBlurStrength = clamp(zoomBlurStrength, 0, 1);
-    if (zoomBlurStrength > 0.03) {
-      g.save();
-      g.globalCompositeOperation = 'lighter';
-      // 8 concentric expanding rings sliding alpha 0.26 -> 0.03
-      for (let zi = 0; zi < 8; zi++) {
-        const frac = zi / 7;
-        const zr = r * (1.02 + frac * (0.95 + zoomBlurStrength * 0.65));
-        const zA = zoomBlurStrength * lerp(0.26, 0.03, frac);
-        g.strokeStyle = `rgba(248, 72, 72, ${zA.toFixed(3)})`;
-        g.lineWidth = Math.max(1.0, 4.4 - frac * 3.0);
-        g.beginPath(); g.arc(cx, cy, zr, 0, Math.PI * 2); g.stroke();
-      }
-      // Chromatic separation (±5px Red / Cyan offset rings)
-      const chOff = 5 * zoomBlurStrength;
-      g.strokeStyle = `rgba(56, 242, 255, ${(0.24 * zoomBlurStrength).toFixed(3)})`;
-      g.lineWidth = 2.0;
-      g.beginPath(); g.arc(cx - chOff, cy, r * 1.12, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = `rgba(255, 34, 68, ${(0.28 * zoomBlurStrength).toFixed(3)})`;
-      g.beginPath(); g.arc(cx + chOff, cy, r * 1.12, 0, Math.PI * 2); g.stroke();
-
-      // 12 radial speed streaks around moon disc
-      for (let sr = 0; sr < 12; sr++) {
-        const sa = (sr * Math.PI * 2) / 12 + t * 0.35;
-        const r0 = r * (1.05 + (sr % 2) * 0.14);
-        const r1 = r * (1.45 + zoomBlurStrength * 0.85 + (sr % 3) * 0.18);
-        g.strokeStyle = `rgba(254, 165, 165, ${(0.28 * zoomBlurStrength).toFixed(3)})`;
-        g.lineWidth = sr % 2 === 0 ? 1.8 : 1.1;
-        g.beginPath();
-        g.moveTo(cx + Math.cos(sa) * r0, cy + Math.sin(sa) * r0);
-        g.lineTo(cx + Math.cos(sa) * r1, cy + Math.sin(sa) * r1);
-        g.stroke();
-      }
-      g.restore();
-    }
-
-    const pulse = (1 + Math.sin(t * (sweepActive ? 8.5 : (rushActive ? 6.5 : 2.9))) * (sweepActive ? 0.055 : 0.032)) * bounceScale;
+    // Phase 2 (0.28 -> 0.78): Subtle breathing Blood Moon + Episode-exclusive Eye fade in smoothly
+    g.save();
+    g.globalAlpha *= p2;
+    const pulse = 1 + Math.sin(t * (sweepActive ? 6.5 : (rushActive ? 5.2 : 2.2))) * (sweepActive ? 0.032 : 0.018);
     const discR = r * pulse;
 
-    // Lock eyelidOpen: smooth continuous curve during 00:00; 0.92 -> 1.0 post-00:00 with 0.18s blink
+    // Smooth continuous eyelid opening during 00:00 transition with 0.18s blink post-awakening
     const blinkClose = (isSeq || sweepActive) ? 0 : Math.sin(st.eyeBlink);
-    const baseOpen = isSeq ? st.eyelidOpen : clamp(st.eyelidOpen || 0.96, 0.92, 1.0);
-    const lidAmt = Math.max(0.03, baseOpen * (1 - blinkClose * 0.92));
+    const baseOpen = clamp(st.eyelidOpen, 0, 1);
+    const lidAmt = Math.max(0.02, baseOpen * (1 - blinkClose * 0.92));
 
     // Compute gaze target (during animT 0.70->1.0 performs a full menacing glance sweep!)
     let targetNx = 0, targetNy = 0;
@@ -7010,8 +6948,8 @@
     // ========================================================
     if (epId === 1) {
       const aura = g.createRadialGradient(cx, cy, discR * 0.5, cx, cy, discR * 2.25);
-      aura.addColorStop(0, 'rgba(220,38,38,0.72)');
-      aura.addColorStop(1, 'rgba(220,38,38,0)');
+      aura.addColorStop(0, 'rgba(200, 28, 36, 0.58)');
+      aura.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = aura;
       g.beginPath(); g.arc(cx, cy, discR * 2.25, 0, Math.PI * 2); g.fill();
 
@@ -7042,9 +6980,9 @@
     else if (epId === 2) {
       // Blazing fiery corona outside jet-black eclipse core
       const corona = g.createRadialGradient(cx, cy, discR * 0.76, cx, cy, discR * 2.35);
-      corona.addColorStop(0, rushActive ? 'rgba(255,130,90,0.95)' : 'rgba(239,68,68,0.86)');
-      corona.addColorStop(0.36, 'rgba(185,28,28,0.44)');
-      corona.addColorStop(1, 'rgba(0,0,0,0)');
+      corona.addColorStop(0, rushActive ? 'rgba(255,130,90,0.88)' : 'rgba(215,48,48,0.72)');
+      corona.addColorStop(0.36, 'rgba(180,18,28,0.34)');
+      corona.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = corona;
       g.beginPath(); g.arc(cx, cy, discR * 2.35, 0, Math.PI * 2); g.fill();
 
@@ -7106,9 +7044,9 @@
     // ========================================================
     else if (epId === 3) {
       const aura = g.createRadialGradient(cx, cy, discR * 0.45, cx, cy, discR * 2.2);
-      aura.addColorStop(0, 'rgba(249,115,22,0.72)');
-      aura.addColorStop(0.5, 'rgba(185,28,28,0.34)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      aura.addColorStop(0, 'rgba(235,105,22,0.62)');
+      aura.addColorStop(0.5, 'rgba(180,18,28,0.28)');
+      aura.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = aura;
       g.beginPath(); g.arc(cx, cy, discR * 2.2, 0, Math.PI * 2); g.fill();
 
@@ -7146,8 +7084,8 @@
     // ========================================================
     else if (epId === 4) {
       const aura = g.createRadialGradient(cx, cy, discR * 0.45, cx, cy, discR * 2.15);
-      aura.addColorStop(0, 'rgba(225,29,72,0.72)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      aura.addColorStop(0, 'rgba(215,24,62,0.60)');
+      aura.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = aura;
       g.beginPath(); g.arc(cx, cy, discR * 2.15, 0, Math.PI * 2); g.fill();
 
@@ -7194,12 +7132,12 @@
     // ========================================================
     else {
       const isHighAwake = nightNum >= 20 || sweepActive || rushActive;
-      const aura = g.createRadialGradient(cx, cy, discR * 0.55, cx, cy, discR * 4.4);
-      aura.addColorStop(0, isHighAwake ? 'rgba(239,68,68,0.62)' : 'rgba(220,38,38,0.48)');
-      aura.addColorStop(0.45, 'rgba(153,27,27,0.22)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      const aura = g.createRadialGradient(cx, cy, discR * 0.55, cx, cy, discR * 3.8);
+      aura.addColorStop(0, isHighAwake ? 'rgba(180, 18, 28, 0.42)' : 'rgba(180, 18, 28, 0.32)');
+      aura.addColorStop(0.48, 'rgba(120, 14, 24, 0.14)');
+      aura.addColorStop(1, 'rgba(180, 18, 28, 0)');
       g.fillStyle = aura;
-      g.beginPath(); g.arc(cx, cy, discR * 4.4, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx, cy, discR * 3.8, 0, Math.PI * 2); g.fill();
 
       // Clean 1:1 giant crimson Blood Moon disc (NO bowling-ball craters!)
       const discG = g.createRadialGradient(cx - 5, cy - 6, 4, cx, cy, discR);
@@ -7264,20 +7202,20 @@
       drawSingleEye(g, cx + sideOffX, cy + sideOffY, discR * 0.32, discR * 0.20, sideOpts(-1));
     }
 
+    g.restore(); // End Phase 2 p2 alpha
     g.restore();
   }
 
-  function drawWindowWeatherBarsCurtains(t, preT, epId, nightNum) {
-    const seq = state.bloodMoonSeq;
-    const animT = state.bloodTriggered ? (seq.active ? state.bloodMoonAnimT : 1) : 0;
-
+  function drawWindowWeatherBarsCurtains(t, p1, p2, p3, epId, nightNum) {
     if (state.windowShadow.active && !state.curtainClosed) {
       ctx.fillStyle = 'rgba(6,2,8,0.92)'; ctx.fillRect(WIN.cx - 24, WIN.y + 16, 48, 46);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(WIN.cx - 12, WIN.y + 32, 5, 3); ctx.fillRect(WIN.cx + 7, WIN.y + 32, 5, 3);
     }
 
-    // Episode-Exclusive Window Weather after 00:00 impact
-    if (state.bloodTriggered && animT >= 0.48) {
+    // Episode-Exclusive Window Weather fades in strictly during Phase 3 (0.55 -> 1.00)
+    if (p3 > 0.01) {
+      ctx.save();
+      ctx.globalAlpha *= p3;
       if (epId === 1) {
         for (let ri = 0; ri < state.rain.length; ri++) {
           const r = state.rain[ri];
@@ -7322,6 +7260,7 @@
           ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 11); ctx.stroke();
         }
       }
+      ctx.restore();
     }
 
     if (nightNum >= 2) {
@@ -7337,12 +7276,12 @@
       ctx.stroke();
     }
 
-    if (nightNum >= 4 && state.curtainCloseAnim < 0.99) {
+    if (nightNum >= 4 && p3 > 0.01 && state.curtainCloseAnim < 0.99) {
       const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
-      const mPulse = (0.24 + Math.sin(t * 2.6) * 0.08) * openFactor;
+      const mPulse = (0.24 + Math.sin(t * 2.6) * 0.08) * openFactor * p3;
       const mgMist = ctx.createLinearGradient(WIN.cx, WIN.y + WIN.h - 22, WIN.cx, WIN.y + WIN.h + 4);
-      mgMist.addColorStop(0, 'rgba(185,28,28,0)');
-      mgMist.addColorStop(1, `rgba(220,38,38,${mPulse.toFixed(3)})`);
+      mgMist.addColorStop(0, 'rgba(180, 18, 28, 0)');
+      mgMist.addColorStop(1, `rgba(190, 24, 34, ${mPulse.toFixed(3)})`);
       ctx.fillStyle = mgMist;
       ctx.fillRect(WIN.x, WIN.y + WIN.h - 22, WIN.w, 24);
     }
@@ -7350,14 +7289,13 @@
     // Dark iron bars & mullions layered ON TOP of Moon + Eye
     const bars = [266, 279, 294, 309, 323, 338, 353, 368];
     const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
-    const barRimA = preT > 0.05 ? (state.bloodTriggered ? 0.36 : preT * 0.55) * openFactor : 0;
+    const [rimR, rimG, rimB] = lerpRGB(172, 200, 240, 224, 48, 56, p2);
+    const barRimA = (0.14 * lerp(1.0, 0.35, p1) * (1 - p2) + 0.34 * p2) * openFactor;
     bars.forEach((bx) => {
       ctx.fillStyle = '#1b1419';
       ctx.fillRect(bx, WIN.y, 2, WIN.h);
       if (barRimA > 0.02) {
-        ctx.fillStyle = state.bloodTriggered
-          ? `rgba(239,68,68,${barRimA.toFixed(2)})`
-          : `rgba(251,146,60,${barRimA.toFixed(2)})`;
+        ctx.fillStyle = `rgba(${rimR},${rimG},${rimB},${barRimA.toFixed(3)})`;
         ctx.fillRect(bx + 2, WIN.y, 1, WIN.h);
       }
     });
@@ -7365,19 +7303,17 @@
     ctx.fillRect(WIN.cx - 2, WIN.y, 4, WIN.h);
     ctx.fillRect(WIN.x, WIN.cy - 1, WIN.w, 3);
 
-    if (epId === 1) {
-      ctx.fillStyle = '#dc2626';
+    if (epId === 1 && p3 > 0.01 && state.bloodDrops.length) {
+      ctx.fillStyle = `rgba(220, 38, 38, ${p3.toFixed(2)})`;
       state.bloodDrops.forEach((d) => ctx.fillRect(d.x, d.y, 2, 5));
     }
   }
 
   function getCurtainMetrics(t) {
-    const seq = state.bloodMoonSeq;
-    const animT = state.bloodTriggered ? (seq.active ? state.bloodMoonAnimT : 1) : 0;
     const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
-    const billowMult = (seq.active && animT >= 0.56 && animT <= 0.92) ? 3.0 : 1.0;
-    // Sway dampens to 0 as curtains seal shut so no gaps flash in the center
-    const sway = (state.bloodTriggered ? Math.sin(t * 5.2 * (billowMult > 1 ? 1.5 : 1)) * 2.2 : Math.sin(t * 2.1) * 1.1) * billowMult * openFactor;
+    const bSw = state.bloodTriggered ? clamp(state.bloodMoonBlend, 0, 1) : 0;
+    // Sway dampens smoothly as curtains seal shut so no gaps flash in the center
+    const sway = (Math.sin(t * 2.2) * lerp(1.1, 0.5, bSw) + Math.sin(t * 4.6) * (1.5 * bSw)) * openFactor;
     const cw = 6 + state.curtainCloseAnim * (WIN.w * 0.5 - 5);
     const leftW = Math.max(2, cw + sway);
     const rightX = Math.min(WIN.x + WIN.w - 2, WIN.x + WIN.w - cw + sway);
@@ -7411,18 +7347,20 @@
     }
   }
 
-  function drawEp5NightClouds(t) {
+  function drawEp5NightClouds(t, p1, p2) {
     const cloudBands = [
       { y: 20, h: 9, w: 132, speed: 6.2, off: 40, a: 0.32 },
       { y: 66, h: 11, w: 162, speed: -4.8, off: 270, a: 0.36 },
       { y: 84, h: 9, w: 146, speed: 5.0, off: 480, a: 0.30 },
     ];
+    const p2v = p2 || 0;
+    const [cR, cG, cB] = lerpRGB(12, 16, 28, 24, 5, 11, p2v);
     for (let ci = 0; ci < cloudBands.length; ci++) {
       const cb = cloudBands[ci];
       const span = CW + cb.w * 2;
       const cx = (((cb.off + t * cb.speed) % span) + span) % span - cb.w;
-      const cCol = state.bloodTriggered ? `rgba(24, 5, 11, ${cb.a})` : `rgba(12, 16, 28, ${cb.a * 0.85})`;
-      ctx.fillStyle = cCol;
+      const cA = cb.a * lerp(0.85, 1.0, p2v);
+      ctx.fillStyle = `rgba(${cR}, ${cG}, ${cB}, ${cA.toFixed(3)})`;
       ctx.beginPath();
       ctx.ellipse(cx + cb.w * 0.5, cb.y, cb.w * 0.5, cb.h * 0.55, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -7432,33 +7370,24 @@
     }
   }
 
-  function renderWindowDynamic(t, bloodGrade, lookX, lookY) {
+  function renderWindowDynamic(t, b, p1, p2, p3, lookX, lookY) {
     const epId = curEpisodeId();
     const epCfg = curEpisodeConfig();
-    const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 1;
     const nightNum = state.nightIdx + 1;
 
-    // Pre-00:00 sky & golden harvest moon (Post-00:00 Blood Moon + Eye is drawn in source-over AFTER multiply!)
+    // Pre-00:00 sky & pure cold night moon (NO hard clip box, NO red/orange pre-tint)
     if (!epCfg.hasWindow) {
       if (!state.bloodTriggered) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, CW, 124);
-        ctx.clip();
         const mx = 320, my = 48, mr = 35;
-        const mR = Math.round(lerp(246, 232, preT));
-        const mG = Math.round(lerp(222, 128, preT));
-        const mB = Math.round(lerp(158, 60, preT));
-        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 138);
-        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.42)`);
-        mg.addColorStop(0.55, `rgba(${mR},${Math.round(mG * 0.72)},${Math.round(mB * 0.6)},0.14)`);
-        mg.addColorStop(1, 'rgba(0,0,0,0)');
+        const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 155);
+        mg.addColorStop(0, 'rgba(218, 230, 246, 0.38)');
+        mg.addColorStop(0.55, 'rgba(148, 174, 214, 0.14)');
+        mg.addColorStop(1, 'rgba(180, 18, 28, 0)');
         ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, 138, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(${mR},${mG},${mB},0.88)`;
+        ctx.beginPath(); ctx.arc(mx, my, 155, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(218, 230, 246, 0.88)';
         ctx.beginPath(); ctx.arc(mx, my, mr * 0.92, 0, Math.PI * 2); ctx.fill();
-        drawEp5NightClouds(t);
-        ctx.restore();
+        drawEp5NightClouds(t, 0, 0);
       }
       return;
     }
@@ -7473,39 +7402,37 @@
     if (openFactor >= 0.01) {
       ctx.save();
       ctx.globalAlpha = openFactor;
-      const skyR = Math.round(lerp(lerp(11, 26, preT), epId === 4 ? 36 : 44, bloodGrade));
-      const skyG = Math.round(lerp(lerp(18, 12, preT), epId === 4 ? 9 : 7, bloodGrade));
-      const skyB = Math.round(lerp(lerp(38, 22, preT), epId === 4 ? 26 : 14, bloodGrade));
+      const [s1R, s1G, s1B] = lerpRGB(11, 18, 38, 18, 14, 30, p1);
+      const [skyR, skyG, skyB] = lerpRGB(s1R, s1G, s1B, epId === 4 ? 36 : 44, epId === 4 ? 9 : 7, epId === 4 ? 26 : 14, p2);
       ctx.fillStyle = `rgb(${skyR},${skyG},${skyB})`;
       ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
 
-      if (epId === 4 && state.bloodTriggered) {
+      if (epId === 4 && p3 > 0.05) {
         const boltCycle = (t * 0.34) % 1;
         const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
         if (ep4L > 0) {
-          ctx.fillStyle = `rgba(248, 113, 113, ${(ep4L * 0.42).toFixed(2)})`;
+          ctx.fillStyle = `rgba(248, 113, 113, ${(ep4L * 0.42 * p3).toFixed(3)})`;
           ctx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
         }
       }
 
       const clX = WIN.x + ((t * (epId === 4 ? 18 : 8)) % 160) - 35;
-      ctx.fillStyle = `rgba(${Math.round(lerp(34, 82, bloodGrade))},${Math.round(lerp(48, 16, bloodGrade))},${Math.round(lerp(82, 24, bloodGrade))},0.55)`;
+      const [clR, clG, clB] = lerpRGB(34, 48, 82, 82, 16, 24, p2);
+      ctx.fillStyle = `rgba(${clR},${clG},${clB},0.55)`;
       ctx.fillRect(clX, WIN.y + 8, 48, 7);
       ctx.fillRect(clX + 62, WIN.y + 24, 52, 6);
 
       if (!state.bloodTriggered) {
         const mx = WIN.cx, my = WIN.cy - 2, mr = 25;
-        const mR = Math.round(lerp(248, 232, preT));
-        const mG = Math.round(lerp(222, 130, preT));
-        const mB = Math.round(lerp(152, 56, preT));
         const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr * 1.65);
-        mg.addColorStop(0, `rgba(${mR},${mG},${mB},0.48)`); mg.addColorStop(1, 'rgba(0,0,0,0)');
+        mg.addColorStop(0, 'rgba(224, 234, 248, 0.42)');
+        mg.addColorStop(1, 'rgba(180, 18, 28, 0)');
         ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 1.65, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgb(${mR},${mG},${mB})`;
+        ctx.fillStyle = 'rgb(224, 234, 248)';
         ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
       }
 
-      drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
+      drawWindowWeatherBarsCurtains(t, p1, p2, p3, epId, nightNum);
       ctx.restore();
     } else {
       // Closed backing so zero light bleeds through behind curtains
@@ -7518,22 +7445,24 @@
     ctx.restore();
   }
 
-  function renderPostMultiplyBloodMoon(t, bloodGrade, lookX, lookY) {
+  function renderPostMultiplyBloodMoon(t, b, p1, p2, p3, lookX, lookY) {
     if (!state.bloodTriggered || state.dawnBlend >= 0.98) return;
     const epId = curEpisodeId();
     const epCfg = curEpisodeConfig();
-    const preT = 1;
     const nightNum = state.nightIdx + 1;
     const rushActive = Boolean((state.zombieRush && state.zombieRush.phase === 'rush') || state.bloodRainActive);
     const moonSt = {
       t,
-      preT,
+      bloodBlend: b,
+      p1,
+      p2,
+      p3,
       nightNum,
       lookX,
       lookY,
       seqActive: state.bloodMoonSeq.active,
       bloodMoonAnimT: state.bloodMoonSeq.active ? state.bloodMoonAnimT : 1,
-      eyelidOpen: state.bloodMoonSeq.active ? state.eyelidOpen : clamp(state.eyelidOpen || 0.96, 0.92, 1.0),
+      eyelidOpen: clamp(state.eyelidOpen || 0, 0, 1),
       eyeBlink: state.eyeBlink,
       sweepPhase: state.eyeSweep.phase,
       rushActive,
@@ -7544,26 +7473,29 @@
     const dawnAlpha = state.dawnBlend > 0.01 ? clamp(1 - state.dawnBlend, 0, 1) : 1;
 
     if (!epCfg.hasWindow) {
-      // Ep5: Giant 1:1 Triple-Eye Blood Moon naturally embedded behind gate arch (~85% visible)
+      // Ep5: NO horizontal clip or hard fillRect! All sky gradients fade cleanly to rgba(180, 18, 28, 0).
       ctx.globalAlpha = dawnAlpha;
-      ctx.beginPath();
-      ctx.rect(0, 0, CW, 124);
-      ctx.clip();
-      const skyHaze = ctx.createRadialGradient(320, 48, 22, 320, 56, 210);
-      skyHaze.addColorStop(0, 'rgba(185, 28, 28, 0.36)');
-      skyHaze.addColorStop(0.42, 'rgba(90, 12, 24, 0.24)');
-      skyHaze.addColorStop(0.78, 'rgba(22, 6, 16, 0.12)');
-      skyHaze.addColorStop(1, 'rgba(8, 4, 12, 0)');
-      ctx.fillStyle = skyHaze;
-      ctx.fillRect(0, 0, CW, 124);
+      const eclipseWashA = 0.34 * p1 * (1 - p2 * 0.6);
+      if (eclipseWashA > 0.005) {
+        const skyWash = ctx.createLinearGradient(0, 0, 0, 210);
+        skyWash.addColorStop(0, `rgba(14, 10, 24, ${eclipseWashA.toFixed(3)})`);
+        skyWash.addColorStop(1, 'rgba(180, 18, 28, 0)');
+        ctx.fillStyle = skyWash;
+        ctx.fillRect(0, 0, CW, 210);
+      }
+      if (p2 > 0.01) {
+        const skyHaze = ctx.createRadialGradient(320, 48, 20, 320, 48, 250);
+        skyHaze.addColorStop(0, `rgba(180, 18, 28, ${(0.30 * p2).toFixed(3)})`);
+        skyHaze.addColorStop(0.45, `rgba(125, 16, 28, ${(0.15 * p2).toFixed(3)})`);
+        skyHaze.addColorStop(0.78, `rgba(180, 18, 28, ${(0.04 * p2).toFixed(3)})`);
+        skyHaze.addColorStop(1, 'rgba(180, 18, 28, 0)');
+        ctx.fillStyle = skyHaze;
+        ctx.beginPath();
+        ctx.arc(320, 48, 250, 0, Math.PI * 2);
+        ctx.fill();
+      }
       drawBloodMoonAndEye(ctx, 5, 320, 48, 36, moonSt);
-      drawEp5NightClouds(t);
-      const archMist = ctx.createLinearGradient(0, 76, 0, 124);
-      archMist.addColorStop(0, 'rgba(14, 6, 12, 0)');
-      archMist.addColorStop(0.55, 'rgba(14, 6, 12, 0.42)');
-      archMist.addColorStop(1, 'rgba(10, 4, 10, 0.86)');
-      ctx.fillStyle = archMist;
-      ctx.fillRect(0, 76, CW, 48);
+      drawEp5NightClouds(t, p1, p2);
     } else {
       const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
       const cm = getCurtainMetrics(t);
@@ -7574,11 +7506,11 @@
         ctx.rect(cm.gapLeft, WIN.y, cm.gapW, WIN.h);
         ctx.clip();
         drawBloodMoonAndEye(ctx, epId, WIN.cx, WIN.cy - 2, 25, moonSt);
-        if (epId === 4) {
+        if (epId === 4 && p3 > 0.1) {
           const boltCycle = (t * 0.34) % 1;
           const ep4L = (boltCycle > 0.91 && boltCycle < 0.945) ? 0.72 : ((boltCycle > 0.955 && boltCycle < 0.975) ? 0.45 : 0);
           if (ep4L > 0.3) {
-            ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4L * 0.9).toFixed(2)})`;
+            ctx.strokeStyle = `rgba(254, 202, 202, ${(ep4L * 0.9 * p3).toFixed(3)})`;
             ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.moveTo(WIN.x + 28, WIN.y + 2);
@@ -7588,11 +7520,11 @@
             ctx.stroke();
           }
         }
-        drawWindowWeatherBarsCurtains(t, preT, epId, nightNum);
-      } else if (state.curtainCloseAnim > 0.85) {
+        drawWindowWeatherBarsCurtains(t, p1, p2, p3, epId, nightNum);
+      } else if (state.curtainCloseAnim > 0.85 && p2 > 0.01) {
         // When curtains are sealed shut: ONLY a subtle <=2px crimson slit along the far outer left/right window edges
-        const edgeA = (0.20 + Math.sin(t * 2.4) * 0.05) * dawnAlpha * smoothstep(0.85, 1.0, state.curtainCloseAnim);
-        ctx.fillStyle = `rgba(220, 38, 38, ${edgeA.toFixed(3)})`;
+        const edgeA = (0.20 + Math.sin(t * 2.4) * 0.05) * dawnAlpha * p2 * smoothstep(0.85, 1.0, state.curtainCloseAnim);
+        ctx.fillStyle = `rgba(195, 28, 36, ${edgeA.toFixed(3)})`;
         ctx.fillRect(WIN.x, WIN.y + 1, 1.5, WIN.h - 2);
         ctx.fillRect(WIN.x + WIN.w - 1.5, WIN.y + 1, 1.5, WIN.h - 2);
       }
@@ -7633,17 +7565,16 @@
     const roomLit = !lightsDead && !state.blackoutActive && state.roomLightOn;
     const seq = state.bloodMoonSeq;
 
-    const bloodGrade = state.bloodTriggered ? smoothstep(0.6, 3.2, seq.active ? seq.t : state.eclipseTimer) : 0;
+    const b = state.bloodTriggered ? clamp(state.bloodMoonBlend, 0, 1) : 0;
+    const p1 = smoothstep(0.00, 0.32, b);
+    const p2 = smoothstep(0.28, 0.78, b);
+    const p3 = smoothstep(0.55, 1.00, b);
     const isPreOsc = !state.bloodTriggered && state.phase === 'play' && state.timeSec >= 91.6;
     const preDim = isPreOsc ? (0.955 + Math.sin(t * 27) * 0.045) : 1.0; // Safe [0.91, 1.0] micro-osc
-    const inPhase4Flicker = seq.active && seq.t >= 3.20 && seq.t <= 4.70;
     let subtleTubeOsc = 1.0;
-    if (roomLit && inPhase4Flicker) {
-      // Safe non-epileptic flicker [0.72, 1.0]
-      subtleTubeOsc = 0.86 + Math.sin(t * 14) * 0.10 + Math.cos(t * 23) * 0.04;
-    } else if (roomLit && (state.bloodTriggered || state.air < 35)) {
-      const flickerAmp = (state.air < 35 ? 0.13 : 0) + (nightNum >= 3 ? 0.09 : 0.055);
-      subtleTubeOsc = 0.87 + Math.sin(t * 15) * flickerAmp + Math.sin(t * 29) * (flickerAmp * 0.5);
+    if (roomLit && (p2 > 0.01 || state.air < 35)) {
+      const flickerAmp = (state.air < 35 ? 0.13 : 0) + (nightNum >= 3 ? 0.09 : 0.055) * p2;
+      subtleTubeOsc = 1.0 - (0.13 * p2) + Math.sin(t * 15) * flickerAmp + Math.sin(t * 29) * (flickerAmp * 0.5);
     }
     const tubeStrength = roomLit ? clamp(preDim * subtleTubeOsc, 0.68, 1.0) : 0;
 
@@ -7673,7 +7604,7 @@
     // ========================================================
     const lookX = state.phase === 'title' ? mouse.x : state.player.x;
     const lookY = state.phase === 'title' ? mouse.y : state.player.y;
-    renderWindowDynamic(t, bloodGrade, lookX, lookY);
+    renderWindowDynamic(t, b, p1, p2, p3, lookX, lookY);
 
     // Episode 1 Dorm 404 Exclusive Props (STRICTLY GUARDED: NEVER LEAK TO EP 2–5!)
     if (epId === 1) {
@@ -7707,7 +7638,8 @@
       ctx.fillStyle = '#d4d0c5'; ctx.beginPath(); ctx.arc(422, 46, 8, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(hrAng) * 4.5, 46 + Math.sin(hrAng) * 4.5); ctx.stroke();
-      ctx.strokeStyle = state.bloodTriggered ? '#b91c1c' : '#334155'; ctx.lineWidth = 1;
+      const [ckR, ckG, ckB] = lerpRGB(51, 65, 85, 185, 28, 28, p2);
+      ctx.strokeStyle = `rgb(${ckR},${ckG},${ckB})`; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(422, 46); ctx.lineTo(422 + Math.cos(minAng) * 6.5, 46 + Math.sin(minAng) * 6.5); ctx.stroke();
 
       // Standing Fan Spinning Blades at (542, 174) — Ep1 Dorm 404 ONLY
@@ -7812,7 +7744,8 @@
         }
       }
     }
-    ctx.fillStyle = state.bloodTriggered ? 'rgba(220,38,38,0.5)' : 'rgba(250,224,148,0.38)';
+    const [dcR, dcG, dcB] = lerpRGB(210, 224, 244, 220, 38, 38, p2);
+    ctx.fillStyle = `rgba(${dcR},${dcG},${dcB},${lerp(0.34, 0.48, p2).toFixed(3)})`;
     ctx.fillRect(292, 336, 56, 4);
     if (state.activeEvent) { ctx.fillStyle = '#050308'; ctx.fillRect(306, 336, 28, 4); }
     else if (state.corridorShadow.active) { ctx.fillStyle = '#050308'; ctx.fillRect(state.corridorShadow.x, 336, 18, 4); }
@@ -8065,10 +7998,10 @@
       });
     }
 
-    // Episode 1: Slanted crimson window-bar floor shadow + rising crimson ash embers after 00:00
-    if (epId === 1 && state.bloodTriggered && !state.dawnActive) {
-      if (state.curtainProgress < 0.85) {
-        const vis = 1 - state.curtainProgress;
+    // Episode 1: Slanted crimson window-bar floor shadow (Phase 2) + rising crimson ash embers (Phase 3)
+    if (epId === 1 && !state.dawnActive) {
+      if (p2 > 0.01 && state.curtainCloseAnim < 0.99) {
+        const vis = (1 - state.curtainCloseAnim) * p2;
         ctx.save();
         ctx.fillStyle = `rgba(185, 28, 28, ${(0.12 * vis).toFixed(3)})`;
         ctx.beginPath();
@@ -8084,48 +8017,54 @@
         }
         ctx.restore();
       }
-      ctx.save();
-      for (let ei = 0; ei < 12; ei++) {
-        const ex = 228 + ((ei * 37.3 + Math.sin(t * 1.4 + ei) * 14) % 184);
-        const ey = 256 - ((t * (14 + (ei % 4) * 5) + ei * 23) % 142);
-        const ea = (0.30 + Math.sin(t * 5 + ei) * 0.18) * clamp((ey - 114) / 36, 0, 1);
-        ctx.fillStyle = `rgba(248, 113, 113, ${ea.toFixed(2)})`;
-        ctx.fillRect(Math.round(ex), Math.round(ey), ei % 3 === 0 ? 2 : 1.4, ei % 3 === 0 ? 2 : 1.4);
+      if (p3 > 0.01) {
+        ctx.save();
+        for (let ei = 0; ei < 12; ei++) {
+          const ex = 228 + ((ei * 37.3 + Math.sin(t * 1.4 + ei) * 14) % 184);
+          const ey = 256 - ((t * (14 + (ei % 4) * 5) + ei * 23) % 142);
+          const ea = (0.30 + Math.sin(t * 5 + ei) * 0.18) * clamp((ey - 114) / 36, 0, 1) * p3;
+          ctx.fillStyle = `rgba(248, 113, 113, ${ea.toFixed(3)})`;
+          ctx.fillRect(Math.round(ex), Math.round(ey), ei % 3 === 0 ? 2 : 1.4, ei % 3 === 0 ? 2 : 1.4);
+        }
+        ctx.restore();
       }
-      ctx.restore();
     }
 
     // Episode 2: Floor Crawler + Bitten NPC ring + Quarantine Strobe + Door 502 Seeping Mist (NO straight rain lines!)
     if (epId === 2) {
-      if (state.bloodTriggered && !state.dawnActive) {
-        // Slow-blinking crimson quarantine strobe on upper right wall + wet tile floor bounce
-        const strobe = Math.max(0, Math.sin(t * 2.4));
-        const strobePow = strobe * strobe;
-        if (strobePow > 0.05) {
+      if (!state.dawnActive) {
+        // Slow-blinking crimson quarantine strobe (Phase 2) + wet tile floor bounce
+        if (p2 > 0.01) {
+          const strobe = Math.max(0, Math.sin(t * 2.4));
+          const strobePow = strobe * strobe * p2;
+          if (strobePow > 0.03) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const sg = ctx.createRadialGradient(526, 56, 2, 526, 56, 42);
+            sg.addColorStop(0, `rgba(239, 68, 68, ${(0.72 * strobePow).toFixed(3)})`);
+            sg.addColorStop(1, 'rgba(180, 18, 28, 0)');
+            ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(526, 56, 42, 0, Math.PI * 2); ctx.fill();
+            const fg = ctx.createRadialGradient(502, 162, 6, 502, 162, 74);
+            fg.addColorStop(0, `rgba(220, 38, 38, ${(0.22 * strobePow).toFixed(3)})`);
+            fg.addColorStop(1, 'rgba(180, 18, 28, 0)');
+            ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(502, 162, 74, 34, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = `rgba(252, 165, 165, ${p2.toFixed(2)})`; ctx.fillRect(524, 54, 4, 4);
+          }
+        }
+        // Drifting gray-red mist creeping under Door 502 (Phase 3)
+        if (p3 > 0.01) {
           ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          const sg = ctx.createRadialGradient(526, 56, 2, 526, 56, 42);
-          sg.addColorStop(0, `rgba(239, 68, 68, ${(0.72 * strobePow).toFixed(2)})`);
-          sg.addColorStop(1, 'rgba(239, 68, 68, 0)');
-          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(526, 56, 42, 0, Math.PI * 2); ctx.fill();
-          const fg = ctx.createRadialGradient(502, 162, 6, 502, 162, 74);
-          fg.addColorStop(0, `rgba(220, 38, 38, ${(0.22 * strobePow).toFixed(2)})`);
-          fg.addColorStop(1, 'rgba(220, 38, 38, 0)');
-          ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(502, 162, 74, 34, 0, 0, Math.PI * 2); ctx.fill();
+          for (let mi = 0; mi < 4; mi++) {
+            const mx0 = 290 + ((mi * 21 + Math.sin(t * 0.9 + mi * 1.7) * 14));
+            const my0 = 334 + Math.sin(t * 1.3 + mi) * 3;
+            const mg = ctx.createRadialGradient(mx0, my0, 2, mx0, my0, 28);
+            mg.addColorStop(0, `rgba(156, 68, 76, ${(0.24 * p3).toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(156, 68, 76, 0)');
+            ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(mx0, my0, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
+          }
           ctx.restore();
-          ctx.fillStyle = '#fca5a5'; ctx.fillRect(524, 54, 4, 4);
         }
-        // Drifting gray-red mist creeping under Door 502
-        ctx.save();
-        for (let mi = 0; mi < 4; mi++) {
-          const mx0 = 290 + ((mi * 21 + Math.sin(t * 0.9 + mi * 1.7) * 14));
-          const my0 = 334 + Math.sin(t * 1.3 + mi) * 3;
-          const mg = ctx.createRadialGradient(mx0, my0, 2, mx0, my0, 28);
-          mg.addColorStop(0, 'rgba(156, 68, 76, 0.24)');
-          mg.addColorStop(1, 'rgba(156, 68, 76, 0)');
-          ctx.fillStyle = mg; ctx.beginPath(); ctx.ellipse(mx0, my0, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
       }
       if (state.infectedNpcId) {
         const bn = state.npcs.find((n) => n.id === state.infectedNpcId);
@@ -8173,37 +8112,40 @@
 
     // Episode 3: Stainless-Steel Table Crimson Sheen + Under-Table Smoke + Black Cat + Bleeding Calendar
     if (epId === 3) {
-      if (state.bloodTriggered && !state.dawnActive) {
-        const vis = 1 - state.curtainProgress;
+      if (!state.dawnActive) {
+        const openFactor = Math.max(0, 1 - state.curtainCloseAnim);
+        const vis = openFactor * p2;
         const tableCenters = [192, 320, 448];
-        // 3 Metallic Crimson Sheen Strips across the 3 stainless-steel dining tables
-        if (vis > 0.12) {
+        // 3 Metallic Crimson Sheen Strips across the 3 stainless-steel dining tables (Phase 2)
+        if (vis > 0.02) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
           for (let ti = 0; ti < 3; ti++) {
             const tx = tableCenters[ti];
             const shimmer = 0.16 + Math.sin(t * 2.2 + ti * 1.4) * 0.05;
             const sg = ctx.createLinearGradient(tx - 28, 178, tx + 28, 224);
-            sg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+            sg.addColorStop(0, 'rgba(180, 18, 28, 0)');
             sg.addColorStop(0.45, `rgba(248, 113, 113, ${(shimmer * vis).toFixed(3)})`);
             sg.addColorStop(0.55, `rgba(254, 202, 202, ${(shimmer * 1.25 * vis).toFixed(3)})`);
-            sg.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            sg.addColorStop(1, 'rgba(180, 18, 28, 0)');
             ctx.fillStyle = sg;
             ctx.fillRect(tx - 30, 179, 60, 46);
           }
           ctx.restore();
         }
-        // Slow-moving dark smoke swirls beneath the 3 tables
-        ctx.save();
-        for (let ti = 0; ti < 3; ti++) {
-          const sx = tableCenters[ti] + Math.sin(t * 0.8 + ti * 2.1) * 14;
-          const sy = 230 + Math.cos(t * 0.7 + ti) * 3;
-          const dg = ctx.createRadialGradient(sx, sy, 3, sx, sy, 28);
-          dg.addColorStop(0, 'rgba(10, 4, 14, 0.44)');
-          dg.addColorStop(1, 'rgba(10, 4, 14, 0)');
-          ctx.fillStyle = dg; ctx.beginPath(); ctx.ellipse(sx, sy, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
+        // Slow-moving dark smoke swirls beneath the 3 tables (Phase 3)
+        if (p3 > 0.01) {
+          ctx.save();
+          for (let ti = 0; ti < 3; ti++) {
+            const sx = tableCenters[ti] + Math.sin(t * 0.8 + ti * 2.1) * 14;
+            const sy = 230 + Math.cos(t * 0.7 + ti) * 3;
+            const dg = ctx.createRadialGradient(sx, sy, 3, sx, sy, 28);
+            dg.addColorStop(0, `rgba(10, 4, 14, ${(0.44 * p3).toFixed(3)})`);
+            dg.addColorStop(1, 'rgba(10, 4, 14, 0)');
+            ctx.fillStyle = dg; ctx.beginPath(); ctx.ellipse(sx, sy, 30, 11, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
       const cat = state.blackCat;
       renderables.push({
@@ -8266,9 +8208,10 @@
 
     // Episode 4: EM Door lock glows, Heater glow, Frantic Red Server LEDs & CCTV Red Interference Scanline
     if (epId === 4) {
-      if (state.bloodTriggered && !state.dawnActive && !state.blackoutActive && state.battery > 0) {
-        // Frantic chaotic red server-rack LEDs on left & right server racks
+      if (p2 > 0.01 && !state.dawnActive && !state.blackoutActive && state.battery > 0) {
+        // Frantic chaotic red server-rack LEDs on left & right server racks (Phase 2 fade)
         ctx.save();
+        ctx.globalAlpha = p2;
         for (let ri = 0; ri < 14; ri++) {
           const blinkL = Math.sin(t * (11 + (ri % 5) * 4.3) + ri * 2.1) > 0.1;
           const blinkR = Math.sin(t * (12 + ((ri + 2) % 5) * 3.9) + ri * 1.7) > 0.15;
@@ -8315,67 +8258,73 @@
       }
     }
 
-    // Episode 5: Rippling Courtyard Puddle Blood-Moon Reflection, Night 21 Red Fog/Embers & Twin Crisp Bus Headlights
+    // Episode 5: Rippling Courtyard Puddle Reflection synced to bloodMoonBlend, Night 21 Red Fog/Embers & Twin Crisp Bus Headlights
     if (epId === 5) {
-      if (state.bloodTriggered && !state.dawnActive) {
-        // Shimmering wave-rippled reflection synced 100% with sky moon (bloodMoonAnimT, eyelidOpen, eyeGazeX/Y)
-        const pAnimT = state.bloodMoonSeq.active ? state.bloodMoonAnimT : 1;
-        const pLid = state.bloodMoonSeq.active ? state.eyelidOpen : clamp(state.eyelidOpen || 0.96, 0.92, 1.0);
+      if (!state.dawnActive) {
+        // Phase 1 dims cold moonlight shimmer (100% -> 35%); Phase 2 shifts via lerpRGB to restrained deep crimson
+        const coldDim = lerp(1.0, 0.35, p1);
+        const [pR, pG, pB] = lerpRGB(190, 210, 240, 185, 28, 28, p2);
+        const puddleA = lerp(0.14 * coldDim, 0.28, p2);
         const pBlink = (state.bloodMoonSeq.active || state.eyeSweep.phase !== 'idle') ? 0 : Math.sin(state.eyeBlink);
-        const pOpen = Math.max(0, pLid * (1 - pBlink * 0.92));
-        const pCrimson = smoothstep(0.18, 0.45, pAnimT);
+        const pOpen = Math.max(0, clamp(state.eyelidOpen || 0, 0, 1) * (1 - pBlink * 0.92));
+
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(326, 184, 54, 15, 0, 0, Math.PI * 2);
         ctx.clip();
         const pg = ctx.createRadialGradient(326, 184, 3, 326, 184, 48);
-        pg.addColorStop(0, `rgba(${Math.round(lerp(240, 239, pCrimson))}, ${Math.round(lerp(180, 68, pCrimson))}, ${Math.round(lerp(110, 68, pCrimson))}, ${(0.22 + 0.26 * pCrimson).toFixed(2)})`);
-        pg.addColorStop(0.55, `rgba(185, 28, 28, ${(0.24 * pCrimson).toFixed(2)})`);
-        pg.addColorStop(1, 'rgba(127, 29, 29, 0)');
+        pg.addColorStop(0, `rgba(${pR}, ${pG}, ${pB}, ${puddleA.toFixed(3)})`);
+        pg.addColorStop(0.55, `rgba(${pR}, ${pG}, ${pB}, ${(puddleA * 0.45).toFixed(3)})`);
+        pg.addColorStop(1, 'rgba(180, 18, 28, 0)');
         ctx.fillStyle = pg;
         ctx.fillRect(270, 168, 112, 34);
+
+        const [wR, wG, wB] = lerpRGB(190, 210, 240, 224, 92, 96, p2);
+        const [hcR, hcG, hcB] = lerpRGB(224, 236, 252, 248, 178, 178, p2);
         for (let wi = 0; wi < 7; wi++) {
           const wy = 172 + wi * 3.6;
           const waveX = Math.sin(t * 2.8 + wi * 1.1) * 5.5;
           const waveW = 36 - Math.abs(wi - 3) * 7;
           ctx.fillStyle = wi === 3
-            ? `rgba(254, 202, 202, ${(0.12 + 0.24 * pCrimson).toFixed(2)})`
-            : `rgba(248, 113, 113, ${(0.10 + 0.18 * pCrimson).toFixed(2)})`;
+            ? `rgba(${hcR}, ${hcG}, ${hcB}, ${(lerp(0.11 * coldDim, 0.22, p2)).toFixed(3)})`
+            : `rgba(${wR}, ${wG}, ${wB}, ${(lerp(0.08 * coldDim, 0.16, p2)).toFixed(3)})`;
           ctx.fillRect(Math.round(326 - waveW * 0.5 + waveX), Math.round(wy), Math.round(waveW), 1.6);
         }
-        // Synced Triple-Eye reflection — only opens & gazes in lockstep with sky moon eyelidOpen & eyeGazeX/Y!
-        if (pOpen > 0.04) {
+
+        // Synced Triple-Eye reflection — restrained alpha (p2 * 0.70), locked in phase with sky moon eyelidOpen & eyeGazeX/Y
+        if (p2 > 0.05 && pOpen > 0.04) {
+          const rScale = p2 * 0.70;
           const refSway = Math.sin(t * 2.4) * 2.0;
           const rGazeX = (state.eyeGazeX || 0) * 5.2;
           const rGazeY = (state.eyeGazeY || 0) * 1.4;
           const eyeH = Math.max(0.8, 4.6 * pOpen);
-          ctx.fillStyle = `rgba(255, 224, 220, ${(0.24 * pOpen).toFixed(2)})`;
+          ctx.fillStyle = `rgba(242, 212, 208, ${(0.22 * pOpen * rScale).toFixed(3)})`;
           ctx.beginPath(); ctx.ellipse(326 + refSway, 184, 15, eyeH, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(220, 38, 38, ${(0.44 * pOpen).toFixed(2)})`;
+          ctx.fillStyle = `rgba(185, 28, 34, ${(0.44 * pOpen * rScale).toFixed(3)})`;
           ctx.beginPath(); ctx.ellipse(326 + refSway + rGazeX, 184 + rGazeY, 7.2, Math.min(3.3, eyeH * 0.85), 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(12, 2, 5, ${(0.58 * pOpen).toFixed(2)})`;
+          ctx.fillStyle = `rgba(12, 2, 5, ${(0.58 * pOpen * rScale).toFixed(3)})`;
           ctx.beginPath(); ctx.arc(326 + refSway + rGazeX, 184 + rGazeY, Math.min(2.4, eyeH * 0.6), 0, Math.PI * 2); ctx.fill();
           const sideVis = (nightNum >= 20 || state.eyeSweep.phase !== 'idle') ? pOpen : pOpen * 0.48;
           if (sideVis > 0.06) {
-            ctx.fillStyle = `rgba(248, 113, 113, ${(0.34 * sideVis).toFixed(2)})`;
+            ctx.fillStyle = `rgba(210, 62, 66, ${(0.34 * sideVis * rScale).toFixed(3)})`;
             ctx.beginPath(); ctx.ellipse(307 + refSway * 0.8 + rGazeX * 0.5, 186, 6.2, Math.max(0.7, 2.2 * sideVis), 0.18, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.ellipse(345 + refSway * 0.8 + rGazeX * 0.5, 186, 6.2, Math.max(0.7, 2.2 * sideVis), -0.18, 0, Math.PI * 2); ctx.fill();
           }
         }
         ctx.restore();
 
-        // Intensified crimson fog & rising ash embers on Night 21 Grand Boss
-        if (nightNum >= 21) {
+        // Intensified crimson fog & rising ash embers on Night 21 Grand Boss (Phase 3)
+        if (nightNum >= 21 && p3 > 0.01) {
           ctx.save();
-          const fPulse = 0.16 + Math.sin(t * 1.8) * 0.05;
+          const fPulse = (0.16 + Math.sin(t * 1.8) * 0.05) * p3;
           const bf = ctx.createLinearGradient(0, 120, 0, CH);
-          bf.addColorStop(0, 'rgba(153, 27, 27, 0)');
-          bf.addColorStop(1, `rgba(185, 28, 28, ${fPulse.toFixed(3)})`);
+          bf.addColorStop(0, 'rgba(180, 18, 28, 0)');
+          bf.addColorStop(1, `rgba(180, 22, 30, ${fPulse.toFixed(3)})`);
           ctx.fillStyle = bf; ctx.fillRect(0, 120, CW, CH - 120);
           for (let ei = 0; ei < 16; ei++) {
             const ex = ((ei * 43.7 + Math.sin(t * 1.5 + ei) * 20) % CW + CW) % CW;
             const ey = CH - ((t * (18 + (ei % 4) * 7) + ei * 29) % 240);
-            ctx.fillStyle = `rgba(252, 165, 165, ${(0.34 + Math.sin(t * 6 + ei) * 0.22).toFixed(2)})`;
+            ctx.fillStyle = `rgba(252, 165, 165, ${((0.34 + Math.sin(t * 6 + ei) * 0.22) * p3).toFixed(3)})`;
             ctx.fillRect(Math.round(ex), Math.round(ey), ei % 3 === 0 ? 2 : 1.4, ei % 3 === 0 ? 2 : 1.4);
           }
           ctx.restore();
@@ -8525,13 +8474,14 @@
     } else {
       const darkT = clamp(state.roomDarkness, 0, 0.94);
       const litMul = Math.min(1.22, brightMul);
-      const ep3NeonShift = (epId === 3 && state.bloodTriggered) ? (0.5 + 0.5 * Math.sin(t * 7.4)) : 0;
-      const litR = lerp(152, epId === 3 ? lerp(136, 174, ep3NeonShift) : 166, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
-      const litG = lerp(158, epId === 3 ? lerp(146, 98, ep3NeonShift) : 108, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
-      const litB = lerp(176, epId === 3 ? lerp(164, 108, ep3NeonShift) : 118, bloodGrade) * Math.max(0.75, tubeStrength) * litMul;
-      const darkR = lerp(52, 66, bloodGrade) * brightMul;
-      const darkG = lerp(58, 32, bloodGrade) * brightMul;
-      const darkB = lerp(78, 42, bloodGrade) * brightMul;
+      const p1Dim = lerp(1.0, 0.86, p1 * (1 - p2));
+      const ep3NeonShift = (epId === 3 && p2 > 0.01) ? (0.5 + 0.5 * Math.sin(t * 7.4)) * p2 : 0;
+      const litR = lerp(152, epId === 3 ? lerp(136, 174, ep3NeonShift) : 166, p2) * Math.max(0.75, tubeStrength) * litMul * p1Dim;
+      const litG = lerp(158, epId === 3 ? lerp(146, 98, ep3NeonShift) : 108, p2) * Math.max(0.75, tubeStrength) * litMul * p1Dim;
+      const litB = lerp(176, epId === 3 ? lerp(164, 108, ep3NeonShift) : 118, p2) * Math.max(0.75, tubeStrength) * litMul * p1Dim;
+      const darkR = lerp(52, 66, p2) * brightMul * p1Dim;
+      const darkG = lerp(58, 32, p2) * brightMul * p1Dim;
+      const darkB = lerp(78, 42, p2) * brightMul * p1Dim;
       const curR = Math.min(238, Math.round(lerp(litR, darkR, darkT)));
       const curG = Math.min(238, Math.round(lerp(litG, darkG, darkT)));
       const curB = Math.min(242, Math.round(lerp(litB, darkB, darkT)));
@@ -8607,16 +8557,14 @@
 
       if (epCfg.hasWindow) {
         if (openFactor >= 0.01) {
-          const wr = Math.round(lerp(215, 232, bloodGrade));
-          const wg = Math.round(lerp(190, 44, bloodGrade));
-          const wb = Math.round(lerp(128, 52, bloodGrade));
-          addGlow(WIN.cx, 128, 16, 178, `rgba(${wr},${wg},${wb},${(0.76 * openFactor * openFactor).toFixed(3)})`, 'rgba(0,0,0,0)');
+          const spillDim = lerp(1.0, 0.35, p1 * (1 - p2 * 0.75));
+          const [wr, wg, wb] = lerpRGB(186, 208, 242, 215, 36, 44, p2);
+          addGlow(WIN.cx, 128, 16, 178, `rgba(${wr},${wg},${wb},${(0.74 * spillDim * openFactor * openFactor).toFixed(3)})`, 'rgba(180, 18, 28, 0)');
         }
       } else {
-        const wr = Math.round(lerp(150, 215, bloodGrade));
-        const wg = Math.round(lerp(168, 42, bloodGrade));
-        const wb = Math.round(lerp(205, 52, bloodGrade));
-        addGlow(320, 82, 18, 220, `rgba(${wr},${wg},${wb},0.46)`, 'rgba(0,0,0,0)');
+        const spillDim = lerp(1.0, 0.35, p1 * (1 - p2 * 0.72));
+        const [wr, wg, wb] = lerpRGB(154, 176, 218, 195, 32, 40, p2);
+        addGlow(320, 82, 18, 220, `rgba(${wr},${wg},${wb},${(0.42 * spillDim).toFixed(3)})`, 'rgba(180, 18, 28, 0)');
       }
 
       if (flashConeActive) {
@@ -8644,7 +8592,7 @@
     ctx.restore();
 
     // Post-Multiply Blood Moon & Episode-Exclusive Eye in source-over (NEVER darkened by multiply!)
-    renderPostMultiplyBloodMoon(t, bloodGrade, lookX, lookY);
+    renderPostMultiplyBloodMoon(t, b, p1, p2, p3, lookX, lookY);
 
     // Post-Multiply Burn Progress Ring & White Shudder Flash for Under-Table Lurker & Floor Crawler
     if (state.underTableLurker && !lightsDead) {
@@ -8749,15 +8697,13 @@
     if (epCfg.hasWindow && !lightsDead && openFactor >= 0.01) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const preT = !state.bloodTriggered ? smoothstep(91.6, 100, state.timeSec) : 0;
-      const sr = Math.round(lerp(lerp(245, 220, Math.max(bloodGrade, preT * 0.5)), 255, state.dawnBlend));
-      const sg = Math.round(lerp(lerp(214, 34, bloodGrade), 192, state.dawnBlend));
-      const sb = Math.round(lerp(lerp(136, 40, bloodGrade), 112, state.dawnBlend));
-      const phase4Boost = (seq.active && seq.t >= 3.2 && seq.t <= 4.7) ? 0.12 : 0;
-      const sAlpha = (0.14 + phase4Boost + state.dawnBlend * 0.18 + (state.bloodTriggered && !state.dawnActive ? Math.sin(t * 3.2) * 0.035 : 0)) * openFactor;
+      const [r0, g0, b0] = lerpRGB(204, 222, 248, 215, 34, 42, p2);
+      const [sr, sg, sb] = lerpRGB(r0, g0, b0, 255, 192, 112, state.dawnBlend);
+      const rayDim = lerp(1.0, 0.35, p1 * (1 - p2 * 0.75));
+      const sAlpha = (0.14 * rayDim + state.dawnBlend * 0.18 + p2 * (1 - state.dawnBlend) * Math.sin(t * 2.6) * 0.025) * openFactor;
       const shaftG = ctx.createLinearGradient(WIN.cx, WIN.y + 10, WIN.cx, 232);
       shaftG.addColorStop(0, `rgba(${sr},${sg},${sb},${sAlpha.toFixed(3)})`);
-      shaftG.addColorStop(1, 'rgba(0,0,0,0)');
+      shaftG.addColorStop(1, 'rgba(180, 18, 28, 0)');
       ctx.fillStyle = shaftG;
       ctx.beginPath();
       ctx.moveTo(WIN.x + 4, WIN.y + WIN.h); ctx.lineTo(WIN.x + WIN.w - 4, WIN.y + WIN.h);
@@ -8766,12 +8712,12 @@
       ctx.restore();
     }
 
-    // Post-00:00 Low Crimson Floor Mist (Phase 5 onward)
-    if (state.bloodTriggered && !state.dawnActive && (seq.active ? seq.t >= 4.4 : state.eclipseTimer >= 4.4)) {
-      const mistA = clamp(((seq.active ? seq.t : state.eclipseTimer) - 4.4) * 0.16, 0, 0.14);
+    // Phase 3 Low Crimson Floor Mist (0.55 -> 1.00)
+    if (p3 > 0.01 && !state.dawnActive) {
+      const mistA = 0.14 * p3;
       const fmG = ctx.createLinearGradient(0, CH - 64, 0, CH);
-      fmG.addColorStop(0, 'rgba(153,27,27,0)');
-      fmG.addColorStop(1, `rgba(185,28,28,${mistA.toFixed(3)})`);
+      fmG.addColorStop(0, 'rgba(180, 18, 28, 0)');
+      fmG.addColorStop(1, `rgba(180, 22, 30, ${mistA.toFixed(3)})`);
       ctx.fillStyle = fmG;
       ctx.fillRect(0, CH - 64, CW, 64);
     }
@@ -8810,8 +8756,8 @@
               r = 255; g = 236; b = 172;
             }
           }
-        } else if (state.bloodTriggered && !state.dawnActive) {
-          r = 248; g = 148; b = 148;
+        } else if (p3 > 0.01 && !state.dawnActive) {
+          [r, g, b] = lerpRGB(pt.r, pt.g, pt.b, 248, 132, 132, p3);
         }
         ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(2)})`;
         ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
@@ -8924,7 +8870,8 @@
         const r = 46 + frostAmt * 74;
         const cg = ctx.createRadialGradient(cx0, cy0, 4, cx0, cy0, r);
         cg.addColorStop(0, `rgba(147, 197, 253, ${(0.34 * frostAmt).toFixed(2)})`);
-        cg.addColorStop(0.52, state.bloodTriggered ? `rgba(190, 64, 118, ${(0.22 * frostAmt).toFixed(2)})` : `rgba(56, 189, 248, ${(0.18 * frostAmt).toFixed(2)})`);
+        const [frR, frG, frB] = lerpRGB(56, 189, 248, 190, 64, 118, p2);
+        cg.addColorStop(0.52, `rgba(${frR}, ${frG}, ${frB}, ${(lerp(0.18, 0.22, p2) * frostAmt).toFixed(3)})`);
         cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = cg;
         ctx.beginPath(); ctx.arc(cx0, cy0, r, 0, Math.PI * 2); ctx.fill();
@@ -8949,6 +8896,11 @@
         }
       }
       ctx.restore();
+    }
+
+    if (p3 > 0.01 && state.dawnBlend < 0.98) {
+      ctx.fillStyle = `rgba(145, 16, 26, ${(0.075 * p3 * (1 - state.dawnBlend)).toFixed(3)})`;
+      ctx.fillRect(0, 0, CW, CH);
     }
 
     const gr = bakeGrainTile();
@@ -11860,10 +11812,10 @@
     const epCfg = curEpisodeConfig();
 
     if (act === 'win-night') { finishNight({ isDevSkip: true }); }
-    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; }
-    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
-    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
-    else if (act === 'ev-bloodmoon') { state.timeSec = 100; state.activeEvent = null; state.eyeSweep.phase = 'idle'; startBloodMoonSequence(); }
+    else if (act === 'time-2357') { state.timeSec = 95; state.preEclipseHush = false; state.bloodTriggered = false; state.bloodMoonBlend = 0; state.bloodMoonAnimT = 0; state.eyelidOpen = 0; state.bloodMoonSeq.active = false; state.shockwaves = []; }
+    else if (act === 'time-0200') { state.timeSec = 300; state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; Sfx.playBgm('bloodmoon', 1.0); }
+    else if (act === 'time-0456') { state.timeSec = 593; state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonSeq.active = false; state.eclipseTimer = 6; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseEyeFired = true; }
+    else if (act === 'ev-bloodmoon') { state.timeSec = 100; state.activeEvent = null; state.eyeSweep.phase = 'idle'; state.bloodMoonBlend = 0; startBloodMoonSequence(); }
     else if (act === 'ev-knock-real' || act === 'ev-knock-fake') {
       const wantZombie = act === 'ev-knock-fake';
       const list = (night && night.knocks) || [];
@@ -11889,7 +11841,7 @@
       Sfx.doorKnock(false);
       showToast('🚪 [DEV] Lâm Hạo (P.403) đang gõ cửa!', 'ok', 3200);
     } else if (act === 'ev-sweep') {
-      state.bloodTriggered = true; state.eclipseTimer = 6; state.eclipseEyeFired = true;
+      state.bloodTriggered = true; state.bloodMoonBlend = 1; state.bloodMoonAnimT = 1; state.eyelidOpen = 0.96; state.eclipseTimer = 6; state.eclipseEyeFired = true;
       state.eyeSweep = { phase: 'warn', timer: 3.0, nextIn: 60, angle: -0.7, spotted: false };
       Sfx.eyeWarnStart();
       showToast('👁 [DEV] CẢNH BÁO: CON MẮT SẮP QUÉT PHÒNG!', 'err', 3800);
@@ -12150,6 +12102,7 @@
     state.dawnActive = false;
     state.overlayClosing = false;
     state.bloodMoonSeq.active = false;
+    state.bloodMoonBlend = 0;
     state.shockwaves = [];
     hideBloodMoonBanner();
     resetEpisodeRuntimeState();
