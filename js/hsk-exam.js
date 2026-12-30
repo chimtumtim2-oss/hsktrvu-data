@@ -10,7 +10,7 @@
   const STORAGE_KEY = 'moyun_hsk_exam_v1';
   const STARRED_STORAGE_KEY = 'moyun_starred_words_v1';
   const DEV_UNLOCK_SESSION_KEY = 'moyun_dev_exam_unlock_v1';
-  const SENTENCES_URL = './data/hsk-exam-sentences.json';
+  const SENTENCES_URL = './data/hsk-exam-sentences.json?v=20261230-2';
   const HSK_REWARDS = { 1: 9999, 2: 6666, 3: 13579 };
   const OPTION_KEYS = ['A', 'B', 'C', 'D'];
   const AUTO_NEXT_DELAY_MS = 240;
@@ -1554,11 +1554,11 @@
       badgeHtml = `<span class="hsk-exam-portal-badge">Sẵn sàng thi${devNote}</span>`;
       subTxt = gate.record.bestScore > 0
         ? `Kỷ lục: ${gate.record.bestPercent}% (${gate.record.bestScore}/${gate.record.bestTotal}) · Cần đạt ≥ 80% để hoàn thành HSK ${lv}`
-        : `200 câu · 45 phút · 70% Từ vựng / 30% Điền câu · ${lv === 1 ? 'Pinyin dưới câu điền' : '0 Pinyin'} · Đạt ≥ 80%`;
+        : `200 câu · 45 phút · 70% Từ vựng / 30% Điền câu · Đạt ≥ 80%`;
       primaryBtnHtml = `<button type="button" class="hsk-exam-btn hsk-exam-btn-crimson" data-portal-act="exam">📜 Vào Kỳ Thi HSK ${lv}</button>`;
       rewardBtnHtml = gate.rewardClaimed
         ? `<span class="hsk-exam-claimed-pill">✓ Đã nhận thưởng ${rewTxt} SC</span>`
-        : `<button type="button" class="hsk-exam-btn hsk-exam-btn-reward-wait" data-portal-act="exam">📜 Đạt ≥ 80% để mở khóa ${rewTxt} SC</button>`;
+        : '';
     } else {
       cardCls += ' is-locked';
       badgeHtml = `<span class="hsk-exam-portal-badge is-lock">Đang khóa</span>`;

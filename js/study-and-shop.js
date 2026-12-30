@@ -821,7 +821,7 @@
       function loadGrammarHandbook() {
         if (grammarHandbookData) return Promise.resolve(grammarHandbookData);
         if (grammarHandbookPromise) return grammarHandbookPromise;
-        grammarHandbookPromise = fetch('./data/grammar-handbook.json', { cache: 'no-cache' })
+        grammarHandbookPromise = fetch('./data/grammar-handbook.json?v=20261230-2', { cache: 'no-cache' })
           .then((res) => (res.ok ? res.json() : null))
           .then((json) => {
             if (Array.isArray(json) && json.length) {
@@ -837,10 +837,11 @@
       }
 
       function syncWbwToggleUi() {
-        if (!grWbwBtn) return;
-        grWbwBtn.classList.toggle('is-on', grWbwEnabled);
-        grWbwBtn.setAttribute('aria-pressed', grWbwEnabled ? 'true' : 'false');
-        grWbwBtn.textContent = grWbwEnabled ? 'Phân tích từng từ: Bật' : 'Phân tích từng từ: Tắt';
+        const btn = document.getElementById('btn-grammar-wbw-toggle') || grWbwBtn;
+        if (!btn) return;
+        btn.classList.toggle('is-on', grWbwEnabled);
+        btn.setAttribute('aria-pressed', grWbwEnabled ? 'true' : 'false');
+        btn.textContent = grWbwEnabled ? 'Phân tích từng từ: Bật' : 'Phân tích từng từ: Tắt';
       }
       syncWbwToggleUi();
 
@@ -968,6 +969,7 @@
 
       function openGrammarModal() {
         if (!requireProFeature('Sổ tay Ngữ pháp cốt lõi HSK 1–3')) return;
+        syncWbwToggleUi();
         renderGrammarList();
         if (grModal) {
           grModal.classList.add('open');
@@ -991,14 +993,19 @@
       const btnGrammarClose = document.getElementById('btn-grammar-close');
       if (btnOpenGrammar) btnOpenGrammar.addEventListener('click', openGrammarModal);
       if (btnGrammarClose) btnGrammarClose.addEventListener('click', closeGrammarModal);
-      if (grModal) grModal.addEventListener('click', (e) => { if (e.target === grModal) closeGrammarModal(); });
-
-      if (grWbwBtn) {
-        grWbwBtn.addEventListener('click', () => {
-          grWbwEnabled = !grWbwEnabled;
-          try { localStorage.setItem(GRAMMAR_WBW_KEY, grWbwEnabled ? '1' : '0'); } catch (_) {}
-          syncWbwToggleUi();
-          renderGrammarList();
+      if (grModal) {
+        grModal.addEventListener('click', (e) => {
+          if (e.target === grModal) {
+            closeGrammarModal();
+            return;
+          }
+          const wbwToggle = e.target && e.target.closest ? e.target.closest('#btn-grammar-wbw-toggle') : null;
+          if (wbwToggle) {
+            grWbwEnabled = !grWbwEnabled;
+            try { localStorage.setItem(GRAMMAR_WBW_KEY, grWbwEnabled ? '1' : '0'); } catch (_) {}
+            syncWbwToggleUi();
+            renderGrammarList();
+          }
         });
       }
 
@@ -1048,8 +1055,8 @@
         });
       }
 
-      // Lazy prefetch so modal opens instantaneously with full word-by-word cards
-      setTimeout(() => { loadGrammarHandbook(); }, 1200);
+      // Prefetch immediately so modal opens instantaneously with full word-by-word cards
+      loadGrammarHandbook();
 
       window.MoyunBatch1 = {
         openStageQuiz,

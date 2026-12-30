@@ -8222,23 +8222,7 @@
             }
           });
 
-          const msNow = getMilestones();
-          const lvRew = HSK_LEVEL_REWARDS[state.roadmapLevel];
-          const examPassedNow = Boolean(
-            window.MoyunHskExam &&
-              typeof window.MoyunHskExam.isPassed === 'function' &&
-              window.MoyunHskExam.isPassed(state.roadmapLevel)
-          );
-          const lvRewHtml = lvRew
-            ? msNow.levels[String(state.roadmapLevel)]
-              ? ` · ✓ Đã nhận <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
-              : examPassedNow
-              ? ` · 🏆 Đã đạt thi · Chờ nhận <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
-              : words.length > 0 && practicedTotal >= words.length
-              ? ` · 📜 Đạt thi HSK ${state.roadmapLevel} (≥ 80%) để mở <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
-              : ` · Thi đậu (≥ 80%): <strong>+${lvRew.toLocaleString('vi-VN')} SC</strong>`
-            : '';
-          dom.roadmapProgText.innerHTML = `<strong>HSK ${state.roadmapLevel}</strong> · Đã luyện <strong>${practicedTotal} / ${words.length}</strong> từ (${pct}%)${lvRewHtml}`;
+          dom.roadmapProgText.innerHTML = `<strong>HSK ${state.roadmapLevel}</strong> · Đã luyện <strong>${practicedTotal} / ${words.length}</strong> từ (${pct}%)`;
           dom.roadmapClearedPill.textContent = `${clearedStagesTotal} / ${stages.length} ải thông quan`;
           dom.roadmapProgFill.style.width = `${pct}%`;
           if (dom.roadmapProgBar) dom.roadmapProgBar.setAttribute('aria-valuenow', String(pct));
