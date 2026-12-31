@@ -29,11 +29,11 @@
             "vi": "Tôi về nhà đây"
           },
           "real": {
-            "zh": "我先走了",
-            "pinyin": "wǒ xiān zǒu le",
-            "vi": "Tôi đi trước nhé"
+            "zh": "我先撤了",
+            "pinyin": "wǒ xiān chè le",
+            "vi": "Mình đi trước nha"
           },
-          "note": "Câu chào về cực tự nhiên khi tan học, tan làm hoặc rời cuộc vui."
+          "note": "撤 vốn là \"rút lui\", giới trẻ dùng đùa khi rời cuộc chơi hay tan làm; nghe vui và tự nhiên hơn 我先走了."
         },
         {
           "id": "g03",
@@ -43,11 +43,11 @@
             "vi": "Bạn có khỏe không"
           },
           "real": {
-            "zh": "最近怎么样",
-            "pinyin": "zuìjìn zěnmeyàng",
-            "vi": "Dạo này sao rồi"
+            "zh": "最近咋样",
+            "pinyin": "zuìjìn zǎyàng",
+            "vi": "Dạo này thế nào rồi"
           },
-          "note": "Người bản xứ rất ít hỏi 你好吗, họ hỏi thăm dạo này thế nào."
+          "note": "咋 là dạng khẩu ngữ của 怎么; 最近咋样 là câu hỏi thăm quen thuộc, người bản xứ rất ít hỏi 你好吗."
         },
         {
           "id": "g04",
@@ -57,25 +57,25 @@
             "vi": "Tạm biệt"
           },
           "real": {
-            "zh": "回头见",
-            "pinyin": "huítóu jiàn",
-            "vi": "Gặp lại sau nhé"
+            "zh": "回见啊",
+            "pinyin": "huíjiàn a",
+            "vi": "Gặp lại sau nha"
           },
-          "note": "Dùng khi sắp còn gặp lại, nghe gần gũi hơn 再见."
+          "note": "Rút gọn của 回头见, thêm 啊 cho ấm giọng; dùng khi biết chắc sắp gặp lại."
         },
         {
           "id": "g05",
           "book": {
-            "zh": "很久不见",
-            "pinyin": "hěn jiǔ bú jiàn",
-            "vi": "Đã lâu không gặp"
+            "zh": "很久没见了",
+            "pinyin": "hěn jiǔ méi jiàn le",
+            "vi": "Lâu rồi không gặp nhỉ"
           },
           "real": {
-            "zh": "好久不见",
-            "pinyin": "hǎojiǔ bú jiàn",
-            "vi": "Lâu quá không gặp"
+            "zh": "好久不见啊",
+            "pinyin": "hǎojiǔ bú jiàn a",
+            "vi": "Lâu quá không gặp nha"
           },
-          "note": "Cụm cửa miệng tự nhiên khi gặp lại bạn cũ."
+          "note": "Sách hay viết 很久没见了; gặp lại bạn cũ người ta mở lời bằng 好久不见啊 cho tự nhiên."
         },
         {
           "id": "g06",
@@ -85,11 +85,11 @@
             "vi": "Bạn ăn cơm chưa"
           },
           "real": {
-            "zh": "吃了吗",
-            "pinyin": "chī le ma",
+            "zh": "吃了没",
+            "pinyin": "chī le méi",
             "vi": "Ăn chưa đấy"
           },
-          "note": "Lời chào xã giao kiểu hỏi thăm quen thuộc ở Trung Quốc."
+          "note": "Rút gọn của 你吃饭了吗. Đây là lời chào xã giao, không phải hỏi thật sự xem bạn đã ăn cơm chưa."
         },
         {
           "id": "g07",
@@ -113,11 +113,11 @@
             "vi": "Chúc ngủ ngon"
           },
           "real": {
-            "zh": "早点睡吧",
-            "pinyin": "zǎodiǎn shuì ba",
-            "vi": "Ngủ sớm đi nhé"
+            "zh": "早点儿睡吧",
+            "pinyin": "zǎodiǎnr shuì ba",
+            "vi": "Ngủ sớm đi nha"
           },
-          "note": "Vừa chúc ngủ ngon vừa thể hiện sự quan tâm."
+          "note": "Thêm 儿 và 吧 nghe như người thân nhắc nhở: vừa chúc ngủ ngon vừa quan tâm."
         },
         {
           "id": "g09",
@@ -127,11 +127,11 @@
             "vi": "Thượng lộ bình an"
           },
           "real": {
-            "zh": "路上小心",
-            "pinyin": "lùshang xiǎoxīn",
-            "vi": "Đi đường cẩn thận nhé"
+            "zh": "路上慢点儿",
+            "pinyin": "lùshang màn diǎnr",
+            "vi": "Đi đường từ từ nha"
           },
-          "note": "Dùng hằng ngày khi tiễn bạn về, nhất là buổi tối."
+          "note": "Tiễn ai ra cửa, câu cửa miệng là 路上慢点儿: dặn cẩn thận mà không trang trọng như 一路平安."
         },
         {
           "id": "g10",
@@ -162,11 +162,11 @@
             "vi": "Tôi buồn ngủ"
           },
           "real": {
-            "zh": "困死了",
-            "pinyin": "kùn sǐ le",
-            "vi": "Buồn ngủ chết đi được"
+            "zh": "困得不行了",
+            "pinyin": "kùn de bùxíng le",
+            "vi": "Buồn ngủ quá trời luôn"
           },
-          "note": "Cấu trúc Tính từ + 死了 nhấn mạnh mức độ cực kỳ cao."
+          "note": "得不行 nhấn mạnh mức độ cực cao, nghe trẻ hơn 死了 mà vẫn đúng kiểu than thở."
         },
         {
           "id": "e02",
@@ -218,11 +218,11 @@
             "vi": "Tôi rất đói"
           },
           "real": {
-            "zh": "饿扁了",
-            "pinyin": "è biǎn le",
-            "vi": "Đói meo cả bụng rồi"
+            "zh": "饿疯了",
+            "pinyin": "è fēng le",
+            "vi": "Đói phát điên rồi"
           },
-          "note": "扁 nghĩa là xẹp lép, diễn tả bụng đói đến mức xẹp luôn."
+          "note": "疯 là \"phát điên\", ghép sau tính từ để nói mức độ quá đà; hợp lúc tan học, tan làm."
         },
         {
           "id": "e06",
@@ -232,11 +232,11 @@
             "vi": "Tôi rất tức giận"
           },
           "real": {
-            "zh": "气死我了",
-            "pinyin": "qì sǐ wǒ le",
-            "vi": "Tức muốn nổ phổi"
+            "zh": "气炸了",
+            "pinyin": "qì zhà le",
+            "vi": "Tức muốn nổ tung"
           },
-          "note": "Bộc lộ cảm xúc bực bội trực tiếp khi kể chuyện với bạn."
+          "note": "炸 là \"nổ\", từ than giận cực phổ biến trong tin nhắn và chuyện trò của giới trẻ."
         },
         {
           "id": "e07",
@@ -274,11 +274,11 @@
             "vi": "Tôi rất căng thẳng"
           },
           "real": {
-            "zh": "慌死了",
-            "pinyin": "huāng sǐ le",
-            "vi": "Run muốn chết luôn"
+            "zh": "慌得不行",
+            "pinyin": "huāng de bùxíng",
+            "vi": "Hốt hoảng quá trời"
           },
-          "note": "Thường dùng trước lúc thi cử, thuyết trình hoặc gặp sự cố."
+          "note": "Thường dùng trước lúc thi cử, thuyết trình; 慌 là lo lắng/hốt hoảng, không phải \"run rẩy\"."
         },
         {
           "id": "e10",
@@ -288,11 +288,11 @@
             "vi": "Vô cùng tốt"
           },
           "real": {
-            "zh": "太棒了",
-            "pinyin": "tài bàng le",
-            "vi": "Tuyệt vời ông mặt trời"
+            "zh": "绝了",
+            "pinyin": "jué le",
+            "vi": "Đỉnh chóp luôn"
           },
-          "note": "Khen ngợi hào hứng, tràn đầy năng lượng."
+          "note": "绝了 là từ khen cửa miệng của giới trẻ, dùng cho món ngon, bài hát hay một pha xử lý đẹp đều được."
         }
       ]
     },
@@ -309,11 +309,11 @@
             "vi": "Làm phiền một chút"
           },
           "real": {
-            "zh": "借过",
-            "pinyin": "jièguò",
-            "vi": "Cho qua với"
+            "zh": "借过一下",
+            "pinyin": "jièguò yíxià",
+            "vi": "Cho qua chút với ạ"
           },
-          "note": "Ngắn gọn, lịch sự khi cần chen qua đám đông, tàu điện, thang máy."
+          "note": "Thêm 一下 nghe lịch sự hơn khi chen qua đám đông, tàu điện hoặc thang máy."
         },
         {
           "id": "s02",
@@ -337,11 +337,11 @@
             "vi": "Xin hỏi đi thế nào"
           },
           "real": {
-            "zh": "往哪边走",
-            "pinyin": "wǎng nǎbiān zǒu",
-            "vi": "Đi hướng nào vậy"
+            "zh": "这地方怎么走",
+            "pinyin": "zhè dìfang zěnme zǒu",
+            "vi": "Chỗ này đi sao nhỉ"
           },
-          "note": "Hỏi thẳng hướng đi, nhanh gọn và dễ hiểu."
+          "note": "Nói 这地方 thay cho 请问... khi đã chỉ tay vào bản đồ hoặc điểm đến, nhanh và tự nhiên."
         },
         {
           "id": "s04",
@@ -379,11 +379,11 @@
             "vi": "Xin lái nhanh một chút"
           },
           "real": {
-            "zh": "师傅开快点",
-            "pinyin": "shīfu kāi kuàidiǎn",
-            "vi": "Bác tài chạy nhanh chút nhé"
+            "zh": "师傅，麻烦开快点儿",
+            "pinyin": "shīfu, máfan kāi kuài diǎnr",
+            "vi": "Bác ơi, chạy nhanh chút nha"
           },
-          "note": "Gọi tài xế taxi/xe công nghệ là 师傅 cực kỳ thân thiện và lịch sự."
+          "note": "Gọi tài xế là 师傅, thêm 麻烦...点儿 để nhờ mà vẫn lịch sự, không thành câu mệnh lệnh."
         },
         {
           "id": "s07",
@@ -435,11 +435,11 @@
             "vi": "Giao thông rất tắc nghẽn"
           },
           "real": {
-            "zh": "堵死了",
-            "pinyin": "dǔ sǐ le",
-            "vi": "Tắc cứng ngắc luôn"
+            "zh": "堵成停车场了",
+            "pinyin": "dǔ chéng tíngchēchǎng le",
+            "vi": "Tắc đứng im như bãi đỗ xe luôn"
           },
-          "note": "Than kẹt xe giờ cao điểm cực chuẩn bản xứ."
+          "note": "Nói cường điệu kiểu \"biến thành bãi đỗ xe\" là cách than kẹt xe giờ cao điểm rất bản xứ."
         }
       ]
     },
@@ -456,11 +456,11 @@
             "vi": "Tôi muốn cái này"
           },
           "real": {
-            "zh": "来一个这个",
-            "pinyin": "lái yígè zhège",
-            "vi": "Lấy cho một phần này"
+            "zh": "来份这个",
+            "pinyin": "lái fèn zhège",
+            "vi": "Cho mình một phần này nha"
           },
-          "note": "Dùng động từ 来 khi gọi món ở quán ăn nghe cực kỳ tự nhiên."
+          "note": "来 + lượng từ là kiểu gọi món cực tự nhiên; 份 dùng cho phần/suất, gọn hơn 我要这个."
         },
         {
           "id": "f02",
@@ -470,11 +470,11 @@
             "vi": "Cái này bao nhiêu tiền"
           },
           "real": {
-            "zh": "怎么卖",
-            "pinyin": "zěnme mài",
-            "vi": "Cái này bán sao vậy"
+            "zh": "怎么卖啊",
+            "pinyin": "zěnme mài a",
+            "vi": "Bán sao vậy ạ"
           },
-          "note": "Hỏi giá ở chợ hoặc quán vỉa hè, hỏi cả đơn giá theo cân/phần."
+          "note": "Hỏi giá ở chợ, quán vỉa hè; 怎么卖 hỏi luôn cả đơn giá theo cân hay theo phần."
         },
         {
           "id": "f03",
@@ -498,11 +498,11 @@
             "vi": "Vô cùng ngon"
           },
           "real": {
-            "zh": "太香了",
-            "pinyin": "tài xiāng le",
-            "vi": "Ngon xỉu thơm nức mũi"
+            "zh": "香迷糊了",
+            "pinyin": "xiāng míhu le",
+            "vi": "Thơm đến mê luôn"
           },
-          "note": "香 không chỉ là thơm mà khẩu ngữ còn dùng để khen cực ngon."
+          "note": "香迷糊了 đang hot: \"thơm đến mức lú cả đầu\", khen đồ ăn mạnh hơn 太香了."
         },
         {
           "id": "f05",
@@ -526,11 +526,11 @@
             "vi": "Có thể rẻ hơn chút không"
           },
           "real": {
-            "zh": "少点呗",
-            "pinyin": "shǎo diǎn bei",
-            "vi": "Bớt chút đi mà"
+            "zh": "便宜点儿呗",
+            "pinyin": "piányi diǎnr bei",
+            "vi": "Bớt cho chút đi mà"
           },
-          "note": "Trợ từ 呗 giúp câu mặc cả nghe mềm mỏng, dễ thương hơn."
+          "note": "儿 hóa + trợ từ 呗 làm câu mặc cả mềm, kiểu nũng nịu mà vẫn lịch sự."
         },
         {
           "id": "f07",
@@ -582,11 +582,11 @@
             "vi": "Tôi trả bằng điện thoại"
           },
           "real": {
-            "zh": "扫一下码",
-            "pinyin": "sǎo yíxià mǎ",
-            "vi": "Quét mã thanh toán nhé"
+            "zh": "我扫你",
+            "pinyin": "wǒ sǎo nǐ",
+            "vi": "Mình quét mã nha"
           },
-          "note": "Đời thực ở Trung Quốc đa số đều quét QR WeChat/Alipay."
+          "note": "Ngoài đời hay hỏi 我扫你还是你扫我 (ai quét mã của ai); nói gọn 我扫你 là xong."
         }
       ]
     },
@@ -626,16 +626,16 @@
         {
           "id": "c03",
           "book": {
-            "zh": "不要紧",
-            "pinyin": "bú yàojǐn",
-            "vi": "Không quan trọng"
+            "zh": "都可以",
+            "pinyin": "dōu kěyǐ",
+            "vi": "Cái nào cũng được ạ."
           },
           "real": {
-            "zh": "无所谓",
-            "pinyin": "wúsuǒwèi",
-            "vi": "Sao cũng được kệ đi"
+            "zh": "都行",
+            "pinyin": "dōu xíng",
+            "vi": "Tùy bạn, kiểu nào cũng ok."
           },
-          "note": "Thể hiện thái độ thoải mái, không để tâm."
+          "note": "Bị hỏi chọn món hay chọn chỗ, sách dạy 都可以; ngoài đời người trẻ nói gọn là 都行, nghe nhẹ tênh và thoải mái hơn."
         },
         {
           "id": "c04",
@@ -659,11 +659,11 @@
             "vi": "Tôi không biết"
           },
           "real": {
-            "zh": "不清楚",
-            "pinyin": "bù qīngchu",
-            "vi": "Không rõ nữa"
+            "zh": "我也不太清楚",
+            "pinyin": "wǒ yě bú tài qīngchu",
+            "vi": "Mình cũng không rõ lắm"
           },
-          "note": "Nghe mềm và lịch sự hơn nói thẳng 我不知道."
+          "note": "Thêm 也...不太 làm câu \"không biết\" mềm đi, nghe như đang cùng đoán chứ không phủi tay."
         },
         {
           "id": "c06",
@@ -750,11 +750,11 @@
             "vi": "Xin đợi một chút"
           },
           "real": {
-            "zh": "等会儿",
-            "pinyin": "děng huìr",
-            "vi": "Đợi xíu nhé"
+            "zh": "等一下哈",
+            "pinyin": "děng yíxià ha",
+            "vi": "Đợi xíu nha"
           },
-          "note": "Ngắn gọn, dùng với bạn bè hoặc đồng nghiệp thân."
+          "note": "哈 cuối câu rất hay gặp trong tin nhắn, giữ giọng thân thiện, không bị cụt lủn."
         },
         {
           "id": "r02",
@@ -794,7 +794,7 @@
           "real": {
             "zh": "行没问题",
             "pinyin": "xíng méi wèntí",
-            "vi": "Okela chuyện nhỏ"
+            "vi": "Ok, chuyện nhỏ thôi"
           },
           "note": "行 trong khẩu ngữ tương đương với OK."
         },
@@ -836,7 +836,7 @@
           "real": {
             "zh": "收到",
             "pinyin": "shōudào",
-            "vi": "Đã rõ nhận lệnh"
+            "vi": "Nhận được rồi nha"
           },
           "note": "Cực kỳ hay dùng khi chat nhóm công việc, lớp học hoặc hẹn hò."
         },

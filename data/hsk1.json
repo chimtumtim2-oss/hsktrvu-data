@@ -40,15 +40,15 @@
     "vi": "ngài, ông, bà (kính ngữ của 你)",
     "parts": "",
     "ex": "您好！请问您贵姓？",
-    "exVi": "Chào ngài! Xin hỏi ngài họ gì?",
+    "exVi": "Chào ngài ạ! Xin hỏi ngài họ gì ạ?",
     "exs": [
       [
         "您好！请问您贵姓？",
-        "Chào ngài! Xin hỏi ngài họ gì?"
+        "Chào ngài ạ! Xin hỏi ngài họ gì ạ?"
       ],
       [
         "谢谢您！",
-        "Cảm ơn ngài/thầy/cô!"
+        "Cảm ơn thầy/cô ạ!"
       ]
     ],
     "topic": "Bài 1: Chào hỏi & Lịch sự"
@@ -76,11 +76,11 @@
     "vi": "các, chúng (hậu tố số nhiều cho người)",
     "parts": "",
     "ex": "同学们好！",
-    "exVi": "Chào các bạn học!",
+    "exVi": "Chào các bạn ạ!",
     "exs": [
       [
         "同学们好！",
-        "Chào các bạn học!"
+        "Chào các bạn ạ!"
       ],
       [
         "朋友们都来了。",
@@ -192,7 +192,7 @@
       ],
       [
         "非常谢谢老师。",
-        "Vô cùng cảm ơn thầy/cô."
+        "Cảm ơn thầy/cô nhiều lắm ạ!"
       ]
     ],
     "topic": "Bài 1: Chào hỏi & Lịch sự"
@@ -281,8 +281,8 @@
         "Cảm ơn bạn! — Đừng khách sáo."
       ],
       [
-        "不客气，应该的。",
-        "Không có gì, việc nên làm mà."
+        "不客气，没关系。",
+        "Không có gì, không sao đâu."
       ]
     ],
     "topic": "Bài 1: Chào hỏi & Lịch sự"
@@ -318,7 +318,7 @@
       ],
       [
         "老师，再见！",
-        "Thưa thầy/cô, tạm biệt!"
+        "Chào thầy/cô ạ, tạm biệt ạ!"
       ]
     ],
     "topic": "Bài 1: Chào hỏi & Lịch sự"
@@ -497,8 +497,8 @@
         "Bạn là người nước nào?"
       ],
       [
-        "我去过很多国。",
-        "Tôi đã đi nhiều nước."
+        "他是中国人。",
+        "Anh ấy là người Trung Quốc."
       ]
     ],
     "topic": "Bài 2: Bạn tên là gì? (Giới thiệu bản thân)"
@@ -678,7 +678,7 @@
       ],
       [
         "这位先生是医生。",
-        "Vị tiên sinh này là bác sĩ."
+        "Ông ấy là bác sĩ."
       ]
     ],
     "topic": "Bài 2: Bạn tên là gì? (Giới thiệu bản thân)"
@@ -900,7 +900,7 @@
     "topic": "Bài 3: Cô ấy là giáo viên của tôi (Người quanh ta)"
   },
   "学生": {
-    "py": "xuéshēng",
+    "py": "xuésheng",
     "vi": "học sinh, sinh viên",
     "parts": "学 (học) + 生 (người học)",
     "ex": "我是大学生。",
@@ -1026,7 +1026,7 @@
     "topic": "Bài 3: Cô ấy là giáo viên của tôi (Người quanh ta)"
   },
   "小朋友": {
-    "py": "xiǎopéngyǒu",
+    "py": "xiǎopéngyou",
     "vi": "bạn nhỏ, em bé",
     "parts": "小 (nhỏ) + 朋友 (bạn)",
     "ex": "小朋友，你几岁了？",
@@ -1055,8 +1055,8 @@
         "Bây giờ là 2 giờ 05 phút."
       ],
       [
-        "零下很冷。",
-        "Dưới 0 độ rất lạnh."
+        "今天零下，很冷。",
+        "Hôm nay dưới 0 độ, lạnh lắm."
       ]
     ],
     "topic": "Bài 4: Gia đình & Con số (Đếm số & Hỏi tuổi)"
@@ -1325,8 +1325,8 @@
         "Chiếc điện thoại này 3.000 tệ."
       ],
       [
-        "大千世界。",
-        "Thế giới rộng lớn."
+        "我有一千块钱。",
+        "Mình có một nghìn tệ."
       ]
     ],
     "topic": "Bài 4: Gia đình & Con số (Đếm số & Hỏi tuổi)"

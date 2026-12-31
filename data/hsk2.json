@@ -526,11 +526,11 @@
     "vi": "không tệ, khá tốt",
     "parts": "不 (không) + 错 (sai/tệ)",
     "ex": "你的汉语说得不错。",
-    "exVi": "Tiếng Trung của bạn nói khá tốt.",
+    "exVi": "Tiếng Trung của bạn nói khá ổn đấy.",
     "exs": [
       [
         "你的汉语说得不错。",
-        "Tiếng Trung của bạn nói khá tốt."
+        "Tiếng Trung của bạn nói khá ổn đấy."
       ],
       [
         "这家饭馆的菜不错。",
@@ -1318,11 +1318,11 @@
     "vi": "tiêu (tiền/thời gian); bông hoa",
     "parts": "",
     "ex": "这件衣服花了我两百块。",
-    "exVi": "Chiếc áo này tốn của tôi 200 tệ.",
+    "exVi": "Cái áo này tốn những 200 tệ đấy.",
     "exs": [
       [
         "这件衣服花了我两百块。",
-        "Chiếc áo này tốn của tôi 200 tệ."
+        "Cái áo này tốn những 200 tệ đấy."
       ],
       [
         "桌子上放着一盆花。",
@@ -1335,12 +1335,12 @@
     "py": "wàn",
     "vi": "vạn (10.000)",
     "parts": "",
-    "ex": "一万块钱。",
-    "exVi": "Một vạn tệ (10.000 tệ).",
+    "ex": "这个手机一万块。",
+    "exVi": "Chiếc điện thoại này một vạn tệ đấy.",
     "exs": [
       [
-        "一万块钱。",
-        "Một vạn tệ (10.000 tệ)."
+        "这个手机一万块。",
+        "Chiếc điện thoại này một vạn tệ đấy."
       ],
       [
         "这个城市有一百万人。",
@@ -1533,12 +1533,12 @@
     "py": "mén",
     "vi": "cửa, cổng",
     "parts": "",
-    "ex": "请打开门。",
-    "exVi": "Làm ơn mở cửa.",
+    "ex": "请打开门，外面有人。",
+    "exVi": "Mở cửa đi, có người ngoài kia.",
     "exs": [
       [
-        "请打开门。",
-        "Làm ơn mở cửa."
+        "请打开门，外面有人。",
+        "Mở cửa đi, có người ngoài kia."
       ],
       [
         "出门记得带手机。",
@@ -1551,12 +1551,12 @@
     "py": "dǎkāi",
     "vi": "mở ra, bật lên",
     "parts": "打 (đánh/tác động) + 开 (mở)",
-    "ex": "请打开书。",
-    "exVi": "Xin hãy mở sách ra.",
+    "ex": "请打开书，跟我读。",
+    "exVi": "Mở sách ra, đọc theo mình nhé.",
     "exs": [
       [
-        "请打开书。",
-        "Xin hãy mở sách ra."
+        "请打开书，跟我读。",
+        "Mở sách ra, đọc theo mình nhé."
       ],
       [
         "天气热，打开门吧。",
@@ -1587,12 +1587,12 @@
     "py": "jiān",
     "vi": "gian, căn (lượng từ cho phòng)",
     "parts": "",
-    "ex": "一间教室。",
-    "exVi": "Một phòng học.",
+    "ex": "这间教室很大。",
+    "exVi": "Phòng học này rộng lắm.",
     "exs": [
       [
-        "一间教室。",
-        "Một phòng học."
+        "这间教室很大。",
+        "Phòng học này rộng lắm."
       ],
       [
         "这个酒店有两百间房。",
@@ -2955,12 +2955,12 @@
     "py": "qíng",
     "vi": "nắng, quang đãng",
     "parts": "",
-    "ex": "今天天气很晴。",
-    "exVi": "Hôm nay trời rất nắng đẹp.",
+    "ex": "天晴了，我们出去玩吧。",
+    "exVi": "Trời quang rồi, chúng ta ra ngoài chơi đi.",
     "exs": [
       [
-        "今天天气很晴。",
-        "Hôm nay trời rất nắng đẹp."
+        "天晴了，我们出去玩吧。",
+        "Trời quang rồi, chúng ta ra ngoài chơi đi."
       ],
       [
         "明天是晴天。",
@@ -3467,8 +3467,8 @@
         "Tôi đến từ Việt Nam."
       ],
       [
-        "从早上八点到下午五点。",
-        "Từ 8 giờ sáng đến 5 giờ chiều."
+        "我从八点学到下午五点。",
+        "Mình học từ 8 giờ đến 5 giờ chiều."
       ]
     ],
     "topic": "Bài 10: Trải nghiệm, Trạng thái & Liên kết câu"

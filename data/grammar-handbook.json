@@ -8,7 +8,7 @@
       {
         "zh": "我是越南学生。",
         "py": "Wǒ shì Yuènán xuésheng.",
-        "vi": "Tôi là học sinh Việt Nam.",
+        "vi": "Mình là học sinh Việt Nam.",
         "tokens": [
           { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
           { "zh": "是", "py": "shì", "vi": "là", "role": "Từ khóa chính", "type": "key" },
@@ -411,7 +411,7 @@
       {
         "zh": "我很好，你呢？",
         "py": "Wǒ hěn hǎo, nǐ ne?",
-        "vi": "Tôi rất khỏe, còn bạn thì sao?",
+        "vi": "Tôi ổn mà, còn bạn thì sao?",
         "tokens": [
           { "zh": "我", "py": "wǒ", "vi": "Tôi", "role": "Chủ ngữ", "type": "subj" },
           { "zh": "很", "py": "hěn", "vi": "rất", "role": "Phó từ", "type": "aux" },
@@ -421,14 +421,14 @@
         ]
       },
       {
-        "zh": "我的耳机呢？",
-        "py": "Wǒ de ěrjī ne?",
-        "vi": "Tai nghe của tôi đâu rồi?",
+        "zh": "我的书呢？",
+        "py": "Wǒ de shū ne?",
+        "vi": "Sách của mình đâu nhỉ?",
         "tokens": [
           { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Định ngữ", "type": "mod" },
           { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "aux" },
-          { "zh": "耳机", "py": "ěrjī", "vi": "tai nghe", "role": "Danh từ chính", "type": "noun" },
-          { "zh": "呢", "py": "ne", "vi": "đâu rồi?", "role": "Từ khóa chính", "type": "key" }
+          { "zh": "书", "py": "shū", "vi": "sách", "role": "Danh từ chính", "type": "noun" },
+          { "zh": "呢", "py": "ne", "vi": "đâu nhỉ?", "role": "Từ khóa chính", "type": "key" }
         ]
       }
     ]
@@ -484,13 +484,13 @@
         ]
       },
       {
-        "zh": "你爱不爱我？",
-        "py": "Nǐ ài bú ài wǒ?",
-        "vi": "Bạn có yêu tôi không?",
+        "zh": "你喝不喝奶茶？",
+        "py": "Nǐ hē bu hē nǎichá?",
+        "vi": "Bạn uống trà sữa không?",
         "tokens": [
           { "zh": "你", "py": "nǐ", "vi": "Bạn", "role": "Chủ ngữ", "type": "subj" },
-          { "zh": "爱不爱", "py": "ài bú ài", "vi": "yêu hay không", "role": "Từ khóa chính", "type": "key" },
-          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Tân ngữ", "type": "subj" }
+          { "zh": "喝不喝", "py": "hē bu hē", "vi": "có uống hay không", "role": "Từ khóa chính", "type": "key" },
+          { "zh": "奶茶", "py": "nǎichá", "vi": "trà sữa", "role": "Tân ngữ", "type": "noun" }
         ]
       }
     ]
@@ -514,15 +514,15 @@
         ]
       },
       {
-        "zh": "他在听中文歌。",
-        "py": "Tā zài tīng Zhōngwén gē.",
-        "vi": "Anh ấy đang nghe nhạc Trung.",
+        "zh": "他在听中文歌呢。",
+        "py": "Tā zài tīng Zhōngwén gē ne.",
+        "vi": "Anh ấy đang nghe nhạc Trung đấy.",
         "tokens": [
           { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
           { "zh": "在", "py": "zài", "vi": "đang", "role": "Từ khóa chính", "type": "key" },
           { "zh": "听", "py": "tīng", "vi": "nghe", "role": "Động từ", "type": "verb" },
-          { "zh": "中文", "py": "Zhōngwén", "vi": "tiếng Trung", "role": "Định ngữ", "type": "mod" },
-          { "zh": "歌", "py": "gē", "vi": "bài hát", "role": "Tân ngữ", "type": "noun" }
+          { "zh": "中文歌", "py": "Zhōngwén gē", "vi": "nhạc Trung", "role": "Tân ngữ", "type": "noun" },
+          { "zh": "呢", "py": "ne", "vi": "đấy", "role": "Từ khóa chính", "type": "key" }
         ]
       }
     ]
@@ -782,7 +782,7 @@
       {
         "zh": "他穿着一件黑色外套。",
         "py": "Tā chuān zhe yí jiàn hēisè wàitào.",
-        "vi": "Anh ấy đang mặc một chiếc áo khoác đen.",
+        "vi": "Anh ấy mặc một chiếc áo khoác đen.",
         "tokens": [
           { "zh": "他", "py": "tā", "vi": "Anh ấy", "role": "Chủ ngữ", "type": "subj" },
           { "zh": "穿", "py": "chuān", "vi": "mặc", "role": "Động từ", "type": "verb" },
@@ -838,7 +838,7 @@
       {
         "zh": "从河内到胡志明市坐飞机两小时。",
         "py": "Cóng Hénèi dào Húzhìmíngshì zuò fēijī liǎng xiǎoshí.",
-        "vi": "Từ Hà Nội đến TP.HCM đi máy bay mất 2 tiếng.",
+        "vi": "Từ Hà Nội vào TP.HCM bay mất 2 tiếng.",
         "tokens": [
           { "zh": "从", "py": "cóng", "vi": "Từ", "role": "Từ khóa chính", "type": "key" },
           { "zh": "河内", "py": "Hénèi", "vi": "Hà Nội", "role": "Địa điểm", "type": "noun" },

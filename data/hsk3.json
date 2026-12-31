@@ -480,7 +480,7 @@
       ],
       [
         "谢谢你们的热情欢迎。",
-        "Cảm ơn sự chào đón nhiệt tình của các bạn."
+        "Cảm ơn các bạn đã đón tiếp nhiệt tình quá!"
       ]
     ],
     "topic": "Bài 2: Tính cách, Cảm xúc & Ứng xử"
@@ -570,7 +570,7 @@
       ],
       [
         "欢迎大家来我家做客。",
-        "Chào mừng mọi người đến nhà tôi chơi."
+        "Mời mọi người đến nhà mình chơi nha!"
       ]
     ],
     "topic": "Bài 2: Tính cách, Cảm xúc & Ứng xử"
@@ -1128,7 +1128,7 @@
       ],
       [
         "把空调调到二十六度吧。",
-        "Chỉnh điều hòa lên 26 độ đi."
+        "Chỉnh điều hòa về 26 độ đi."
       ]
     ],
     "topic": "Bài 3: Nhà cửa, Đồ gia dụng & Dọn dẹp"
@@ -1156,11 +1156,11 @@
     "vi": "điện",
     "parts": "",
     "ex": "手机没电了。",
-    "exVi": "Điện thoại hết pin (điện) rồi.",
+    "exVi": "Điện thoại hết pin rồi.",
     "exs": [
       [
         "手机没电了。",
-        "Điện thoại hết pin (điện) rồi."
+        "Điện thoại hết pin rồi."
       ],
       [
         "请节约用电。",
@@ -1390,11 +1390,11 @@
     "vi": "khối lớp, năm học",
     "parts": "年 (năm) + 级 (cấp/khối)",
     "ex": "你在几年级？",
-    "exVi": "Bạn học lớp/năm mấy?",
+    "exVi": "Bạn đang học năm mấy rồi?",
     "exs": [
       [
         "你在几年级？",
-        "Bạn học lớp/năm mấy?"
+        "Bạn đang học năm mấy rồi?"
       ],
       [
         "我是大学三年级学生。",
@@ -2279,8 +2279,8 @@
         "Bạn thấy tiếng Trung có khó không?"
       ],
       [
-        "万事开头难。",
-        "Vạn sự khởi đầu nan."
+        "这个汉字有点儿难。",
+        "Chữ Hán này hơi khó đấy."
       ]
     ],
     "topic": "Bài 5: Luyện tập, Thành tích & Ngữ văn"
@@ -3000,7 +3000,7 @@
       ],
       [
         "一公斤等于两斤。",
-        "1 ki-lô-gam bằng 2 cân Trung Quốc."
+        "Một kí-lô bằng hai cân Trung Quốc."
       ]
     ],
     "topic": "Bài 7: Mua sắm, Trang phục & Đơn vị đo"
@@ -3208,11 +3208,11 @@
     "vi": "cân (Trung Quốc = 0,5 kg)",
     "parts": "",
     "ex": "苹果五块钱一斤。",
-    "exVi": "Táo 5 tệ một cân (0,5 kg).",
+    "exVi": "Táo 5 tệ một cân Trung Quốc (0,5 kg) nhé.",
     "exs": [
       [
         "苹果五块钱一斤。",
-        "Táo 5 tệ một cân (0,5 kg)."
+        "Táo 5 tệ một cân Trung Quốc (0,5 kg) nhé."
       ],
       [
         "我要买两斤香蕉。",
@@ -6069,11 +6069,11 @@
     "py": "huì",
     "vi": "cuộc họp, hội nghị",
     "parts": "",
-    "ex": "下午三点有一个重要会。",
+    "ex": "下午三点有一个重要的会。",
     "exVi": "3 giờ chiều có một cuộc họp quan trọng.",
     "exs": [
       [
-        "下午三点有一个重要会。",
+        "下午三点有一个重要的会。",
         "3 giờ chiều có một cuộc họp quan trọng."
       ],
       [
@@ -8831,8 +8831,8 @@
         "Xin dùng bút đen hoặc bút xanh để điền."
       ],
       [
-        "一天喝两或三杯水不够。",
-        "Một ngày uống hai hoặc ba cốc nước là không đủ."
+        "请留下你的电话或邮箱。",
+        "Hãy để lại số điện thoại hoặc email của bạn."
       ]
     ],
     "topic": "Bài 20: Liên từ, Câu ghép & Bổ trợ ngữ pháp HSK 3"
