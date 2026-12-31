@@ -821,7 +821,7 @@
       function loadGrammarHandbook() {
         if (grammarHandbookData) return Promise.resolve(grammarHandbookData);
         if (grammarHandbookPromise) return grammarHandbookPromise;
-        grammarHandbookPromise = fetch('./data/grammar-handbook.json?v=20261230-2', { cache: 'no-cache' })
+        grammarHandbookPromise = fetch('./data/grammar-handbook.json?v=20261231-1', { cache: 'no-cache' })
           .then((res) => (res.ok ? res.json() : null))
           .then((json) => {
             if (Array.isArray(json) && json.length) {
@@ -915,6 +915,10 @@
         if (grCountText) {
           grCountText.textContent = `Hiển thị ${filtered.length} / ${dataset.length} cấu trúc ngữ pháp`;
         }
+        if (grPills) {
+          const allPill = grPills.querySelector('[data-glv="all"]');
+          if (allPill) allPill.textContent = `Tất cả (${dataset.length})`;
+        }
 
         if (!filtered.length) {
           grList.innerHTML = '<div class="spoken-empty">Không tìm thấy cấu trúc ngữ pháp nào khớp từ khóa.</div>';
@@ -956,7 +960,7 @@
               <article class="grammar-card">
                 <div class="grammar-card-head">
                   <span class="grammar-title">${escHtml(item.title)}</span>
-                  <span class="hsk-badge lv-${item.lv}">HSK ${item.lv}</span>
+                  <span class="hsk-badge lv-${item.lv}">${item.lv === 0 ? 'Cơ bản' : `HSK ${item.lv}`}</span>
                 </div>
                 <div class="grammar-formula">${escHtml(item.formula)}</div>
                 <div class="grammar-ex-list">${exHtml}</div>
@@ -1021,11 +1025,31 @@
         if (grModal && grModal.classList.contains('open')) renderGrammarList();
       });
 
+      function ensureBasicGrammarPill() {
+        if (!grPills || grPills.querySelector('[data-glv="0"], [data-lv="0"]')) return;
+        const basicBtn = document.createElement('button');
+        basicBtn.type = 'button';
+        basicBtn.className = 'spoken-topic-pill';
+        basicBtn.dataset.glv = '0';
+        basicBtn.dataset.lv = '0';
+        basicBtn.textContent = 'Cơ bản';
+        const hsk1Btn = grPills.querySelector('[data-glv="1"]');
+        const allBtn = grPills.querySelector('[data-glv="all"]');
+        if (hsk1Btn) {
+          grPills.insertBefore(basicBtn, hsk1Btn);
+        } else if (allBtn && allBtn.nextSibling) {
+          grPills.insertBefore(basicBtn, allBtn.nextSibling);
+        } else {
+          grPills.appendChild(basicBtn);
+        }
+      }
+
       if (grPills) {
+        ensureBasicGrammarPill();
         grPills.addEventListener('click', (e) => {
           const btn = e.target.closest('.spoken-topic-pill');
           if (!btn) return;
-          grLevel = btn.dataset.glv || 'all';
+          grLevel = btn.dataset.glv || btn.dataset.lv || 'all';
           grPills.querySelectorAll('.spoken-topic-pill').forEach((b) => b.classList.toggle('active', b === btn));
           renderGrammarList();
         });

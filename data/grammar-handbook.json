@@ -1,5 +1,63 @@
 [
   {
+    "lv": 0,
+    "title": "Cơ bản · Cấu tạo câu tiếng Trung",
+    "formula": "Khung câu: Chủ ngữ + Thời gian + Địa điểm + Động từ + Tân ngữ ｜ 3 cái ngược tiếng Việt: ① Bối cảnh đứng TRƯỚC động từ (我在图书馆学习中文) · ② Thời gian khung → mốc (早上八点, 明天下午三点) · ③ Định ngữ 的 đứng TRƯỚC danh từ (我朋友的手机) ｜ 2 cái lạ hơn: Vị ngữ tính từ cần 很 (我很忙, không nói 我是很忙) · Thời gian đứng trước chủ ngữ và có thể lược chủ ngữ (十一点半下课。)",
+    "pitfall": "3 lỗi kinh điển: 我吃饭八点 → 我八点吃饭 · 我学习中文在图书馆 → 我在图书馆学习中文 · 我是很忙 → 我很忙. Mẹo nhớ: tiếng Trung zoom VÀO (dựng khung → chốt mốc → hành động); tiếng Việt zoom RA (chấm giờ → dán nhãn → kéo bối cảnh).",
+    "ex": [
+      {
+        "zh": "我们早上八点在教室上课。",
+        "py": "Wǒmen zǎoshang bā diǎn zài jiàoshì shàngkè.",
+        "vi": "Chúng tôi vào học ở lớp lúc 8 giờ sáng.",
+        "tokens": [
+          { "zh": "我们", "py": "wǒmen", "vi": "Chúng tôi", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "早上", "py": "zǎoshang", "vi": "buổi sáng", "role": "Thời gian", "type": "time" },
+          { "zh": "八点", "py": "bā diǎn", "vi": "8 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "在", "py": "zài", "vi": "ở", "role": "Giới từ", "type": "key" },
+          { "zh": "教室", "py": "jiàoshì", "vi": "lớp học", "role": "Địa điểm", "type": "noun" },
+          { "zh": "上课", "py": "shàngkè", "vi": "vào học", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "明天下午三点我去超市。",
+        "py": "Míngtiān xiàwǔ sān diǎn wǒ qù chāoshì.",
+        "vi": "3 giờ chiều mai mình đi siêu thị.",
+        "tokens": [
+          { "zh": "明天", "py": "míngtiān", "vi": "Ngày mai", "role": "Thời gian", "type": "time" },
+          { "zh": "下午", "py": "xiàwǔ", "vi": "buổi chiều", "role": "Thời gian", "type": "time" },
+          { "zh": "三点", "py": "sān diǎn", "vi": "3 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "我", "py": "wǒ", "vi": "mình", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "去", "py": "qù", "vi": "đi", "role": "Động từ", "type": "verb" },
+          { "zh": "超市", "py": "chāoshì", "vi": "siêu thị", "role": "Tân ngữ", "type": "noun" }
+        ]
+      },
+      {
+        "zh": "十一点半下课。",
+        "py": "Shíyī diǎn bàn xiàkè.",
+        "vi": "11 giờ rưỡi tan học.",
+        "tokens": [
+          { "zh": "十一点", "py": "shíyī diǎn", "vi": "11 giờ", "role": "Thời gian", "type": "time" },
+          { "zh": "半", "py": "bàn", "vi": "rưỡi", "role": "Thời gian", "type": "time" },
+          { "zh": "下课", "py": "xiàkè", "vi": "tan học", "role": "Động từ", "type": "verb" }
+        ]
+      },
+      {
+        "zh": "我朋友的手机在桌子上。",
+        "py": "Wǒ péngyou de shǒujī zài zhuōzi shàng.",
+        "vi": "Điện thoại của bạn tôi để trên bàn.",
+        "tokens": [
+          { "zh": "我", "py": "wǒ", "vi": "tôi", "role": "Định ngữ", "type": "mod" },
+          { "zh": "朋友", "py": "péngyou", "vi": "bạn", "role": "Định ngữ", "type": "mod" },
+          { "zh": "的", "py": "de", "vi": "của", "role": "Trợ từ", "type": "key" },
+          { "zh": "手机", "py": "shǒujī", "vi": "điện thoại", "role": "Chủ ngữ", "type": "subj" },
+          { "zh": "在", "py": "zài", "vi": "ở", "role": "Động từ", "type": "verb" },
+          { "zh": "桌子", "py": "zhuōzi", "vi": "bàn", "role": "Danh từ", "type": "noun" },
+          { "zh": "上", "py": "shàng", "vi": "trên", "role": "Phương vị", "type": "mod" }
+        ]
+      }
+    ]
+  },
+  {
     "lv": 1,
     "title": "是 · Câu phán đoán \"là\"",
     "formula": "Chủ ngữ + 是 + Danh từ",
