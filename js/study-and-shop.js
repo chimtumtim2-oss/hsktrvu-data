@@ -821,7 +821,7 @@
       function loadGrammarHandbook() {
         if (grammarHandbookData) return Promise.resolve(grammarHandbookData);
         if (grammarHandbookPromise) return grammarHandbookPromise;
-        grammarHandbookPromise = fetch('./data/grammar-handbook.json?v=20261231-1', { cache: 'no-cache' })
+        grammarHandbookPromise = fetch('./data/grammar-handbook.json?v=20261231-2', { cache: 'no-cache' })
           .then((res) => (res.ok ? res.json() : null))
           .then((json) => {
             if (Array.isArray(json) && json.length) {
@@ -895,6 +895,62 @@
         return parts.join('');
       }
 
+      function renderGrammarGuideHtml(guide) {
+        if (!guide || typeof guide !== 'object') return '';
+        const parts = [];
+        if (Array.isArray(guide.compare) && guide.compare.length) {
+          const cards = guide.compare
+            .map((c) => {
+              if (!c) return '';
+              return `
+                <div class="grammar-guide-compare-card">
+                  <div class="grammar-guide-label">${escHtml(c.label || '')}</div>
+                  <div class="grammar-guide-row">
+                    <div class="grammar-guide-head-inline">
+                      <span class="grammar-guide-tag is-zh">Trung</span>
+                      <span class="grammar-guide-rule">${escHtml(c.zhRule || '')}</span>
+                    </div>
+                    <span class="grammar-guide-zh">${escHtml(c.zhEx || '')}</span>
+                  </div>
+                  <div class="grammar-guide-row">
+                    <div class="grammar-guide-head-inline">
+                      <span class="grammar-guide-tag is-vi">Việt</span>
+                      <span class="grammar-guide-rule">${escHtml(c.viRule || '')}</span>
+                    </div>
+                    <span class="grammar-guide-vi">${escHtml(c.viEx || '')}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+          parts.push(`
+            ${guide.compareTitle ? `<div class="grammar-guide-sec-title">${escHtml(guide.compareTitle)}</div>` : ''}
+            <div class="grammar-guide-compare-grid">${cards}</div>
+          `);
+        }
+        if (Array.isArray(guide.notes) && guide.notes.length) {
+          const notesHtml = guide.notes
+            .map((n) => {
+              if (!n) return '';
+              return `
+                <div class="grammar-guide-note">
+                  <strong>${escHtml(n.label || '')}</strong>
+                  <span>${escHtml(n.text || '')}</span>
+                </div>
+              `;
+            })
+            .join('');
+          parts.push(`
+            ${guide.notesTitle ? `<div class="grammar-guide-sec-title">${escHtml(guide.notesTitle)}</div>` : ''}
+            <div class="grammar-guide-notes">${notesHtml}</div>
+          `);
+        }
+        if (guide.tip) {
+          parts.push(`<div class="grammar-guide-tip"><strong>💡 Mẹo nhớ:</strong> ${escHtml(guide.tip)}</div>`);
+        }
+        return parts.length ? `<div class="grammar-guide">${parts.join('')}</div>` : '';
+      }
+
       function renderGrammarList() {
         if (!grList) return;
         const dataset = getActiveGrammarData();
@@ -908,7 +964,17 @@
               return `${ex.zh} ${ex.py} ${ex.vi}`;
             })
             .join(' ');
-          const hay = normalizeStr(item.title + ' ' + item.formula + ' ' + item.pitfall + ' ' + exText);
+          const g = item.guide;
+          const guideText = g && typeof g === 'object'
+            ? [
+                g.compareTitle || '',
+                ...(Array.isArray(g.compare) ? g.compare.map((c) => `${c.label || ''} ${c.zhRule || ''} ${c.zhEx || ''} ${c.viRule || ''} ${c.viEx || ''}`) : []),
+                g.notesTitle || '',
+                ...(Array.isArray(g.notes) ? g.notes.map((n) => `${n.label || ''} ${n.text || ''}`) : []),
+                g.tip || '',
+              ].join(' ')
+            : '';
+          const hay = normalizeStr(item.title + ' ' + item.formula + ' ' + guideText + ' ' + item.pitfall + ' ' + exText);
           return hay.includes(q);
         });
 
@@ -963,6 +1029,7 @@
                   <span class="hsk-badge lv-${item.lv}">${item.lv === 0 ? 'Cơ bản' : `HSK ${item.lv}`}</span>
                 </div>
                 <div class="grammar-formula">${escHtml(item.formula)}</div>
+                ${renderGrammarGuideHtml(item.guide)}
                 <div class="grammar-ex-list">${exHtml}</div>
                 <div class="grammar-pitfall"><strong>⚠ Hay sai:</strong> ${escHtml(item.pitfall)}</div>
               </article>

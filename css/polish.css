@@ -671,6 +671,40 @@
       background: rgba(181, 56, 42, 0.06); font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
       font-size: 0.8rem; color: #6b261d; line-height: 1.45;
     }
+    .grammar-guide { display: flex; flex-direction: column; gap: 10px; margin: 2px 0; }
+    .grammar-guide-sec-title {
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.03em; text-transform: uppercase; color: #6e5640;
+    }
+    .grammar-guide-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grammar-guide-compare-card {
+      background: rgba(250, 246, 238, 0.92); border: 1px solid rgba(45, 38, 30, 0.12);
+      border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .grammar-guide-label { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--ink-deep); }
+    .grammar-guide-row { display: flex; flex-direction: column; gap: 2px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.76rem; line-height: 1.4; }
+    .grammar-guide-head-inline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; }
+    .grammar-guide-tag {
+      display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.64rem; font-weight: 700; line-height: 1.3;
+    }
+    .grammar-guide-tag.is-zh { background: rgba(140, 44, 33, 0.12); color: #8c2c21; }
+    .grammar-guide-tag.is-vi { background: rgba(53, 88, 118, 0.12); color: #355876; }
+    .grammar-guide-rule { font-weight: 600; color: var(--ink-body); }
+    .grammar-guide-zh { font-family: 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', serif; font-size: 0.95rem; color: var(--ink-deep); line-height: 1.35; }
+    .grammar-guide-vi { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.75rem; font-style: italic; color: var(--ink-muted); line-height: 1.35; }
+    .grammar-guide-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grammar-guide-note {
+      padding: 8px 10px; border-radius: 9px; background: rgba(53, 88, 118, 0.05);
+      border: 1px solid rgba(53, 88, 118, 0.18); font-family: 'Be Vietnam Pro', 'ToneOZ-Tsuipita-TC', 'Noto Serif SC', sans-serif;
+      font-size: 0.78rem; line-height: 1.45; color: var(--ink-body); display: flex; flex-direction: column; gap: 2px;
+    }
+    .grammar-guide-note strong { font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.78rem; color: #26425b; }
+    .grammar-guide-tip {
+      padding: 7px 10px; border-left: 2.8px solid #c48a1c; border-radius: 0 8px 8px 0;
+      background: rgba(196, 138, 28, 0.09); font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem; line-height: 1.45; color: #5c4210;
+    }
     @media (max-width: 640px) {
       .srs-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grammar-dialog { padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); }
@@ -678,6 +712,7 @@
       .grammar-tok-zh { font-size: 1.04rem; }
       .grammar-tok-vi { font-size: 0.65rem; max-width: 78px; }
       .grammar-wbw-toggle { width: 100%; text-align: center; }
+      .grammar-guide-compare-grid, .grammar-guide-notes { grid-template-columns: 1fr; }
     }
 
   

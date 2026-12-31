@@ -2,8 +2,46 @@
   {
     "lv": 0,
     "title": "Cơ bản · Cấu tạo câu tiếng Trung",
-    "formula": "Khung câu: Chủ ngữ + Thời gian + Địa điểm + Động từ + Tân ngữ ｜ 3 cái ngược tiếng Việt: ① Bối cảnh đứng TRƯỚC động từ (我在图书馆学习中文) · ② Thời gian khung → mốc (早上八点, 明天下午三点) · ③ Định ngữ 的 đứng TRƯỚC danh từ (我朋友的手机) ｜ 2 cái lạ hơn: Vị ngữ tính từ cần 很 (我很忙, không nói 我是很忙) · Thời gian đứng trước chủ ngữ và có thể lược chủ ngữ (十一点半下课。)",
-    "pitfall": "3 lỗi kinh điển: 我吃饭八点 → 我八点吃饭 · 我学习中文在图书馆 → 我在图书馆学习中文 · 我是很忙 → 我很忙. Mẹo nhớ: tiếng Trung zoom VÀO (dựng khung → chốt mốc → hành động); tiếng Việt zoom RA (chấm giờ → dán nhãn → kéo bối cảnh).",
+    "formula": "Chủ ngữ + Thời gian + Địa điểm + Động từ + Tân ngữ",
+    "guide": {
+      "compareTitle": "3 cái ngược với tiếng Việt",
+      "compare": [
+        {
+          "label": "① Bối cảnh",
+          "zhRule": "Đứng TRƯỚC động từ",
+          "zhEx": "我在图书馆学习中文",
+          "viRule": "Đẩy ra SAU",
+          "viEx": "tôi học tiếng Trung ở thư viện"
+        },
+        {
+          "label": "② Thời gian",
+          "zhRule": "Khung lớn → Mốc nhỏ",
+          "zhEx": "早上八点 · 明天下午三点",
+          "viRule": "Mốc nhỏ → Khung lớn",
+          "viEx": "8 giờ sáng · 3 giờ chiều mai"
+        },
+        {
+          "label": "③ Định ngữ 的",
+          "zhRule": "Đứng TRƯỚC danh từ",
+          "zhEx": "我朋友的手机",
+          "viRule": "Đứng SAU danh từ",
+          "viEx": "điện thoại của bạn tôi"
+        }
+      ],
+      "notesTitle": "2 điểm lạ cần nhớ",
+      "notes": [
+        {
+          "label": "Vị ngữ tính từ cần 很",
+          "text": "我很忙 (không nói 我是很忙)"
+        },
+        {
+          "label": "Thời gian rất linh hoạt",
+          "text": "Đứng trước chủ ngữ hoặc lược luôn chủ ngữ: 十一点半下课。 = \"11 giờ rưỡi tan học.\""
+        }
+      ],
+      "tip": "Tiếng Trung zoom VÀO (dựng khung → chốt mốc → hành động) · Tiếng Việt zoom RA (chấm giờ → dán nhãn → kéo bối cảnh)."
+    },
+    "pitfall": "✕ 我吃饭八点 → ✓ 我八点吃饭 ｜ ✕ 我学习中文在图书馆 → ✓ 我在图书馆学习中文 ｜ ✕ 我是很忙 → ✓ 我很忙",
     "ex": [
       {
         "zh": "我们早上八点在教室上课。",
