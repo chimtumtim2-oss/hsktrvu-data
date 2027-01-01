@@ -581,7 +581,7 @@
       let rpgLoaded = false;
       let isTransitioning = false;
       let fxAudioCtx = null;
-      let userCompactPref = null;
+      let userCompactPref = '1';
       let sessionOverrideHome = false;
       let manualExpandDuringStudy = false;
       let wasInStudyMode = false;
@@ -608,9 +608,9 @@
         toggleEl.setAttribute('role', 'button');
         toggleEl.setAttribute('tabindex', '0');
         toggleEl.className = 'bm-portal-toggle';
-        toggleEl.setAttribute('aria-label', 'Thu nhỏ góc phải');
-        toggleEl.setAttribute('title', 'Thu nhỏ góc phải');
-        toggleEl.textContent = '−';
+        toggleEl.setAttribute('aria-label', 'Mở rộng thẻ Trăng Máu');
+        toggleEl.setAttribute('title', 'Mở rộng thẻ Trăng Máu');
+        toggleEl.textContent = '⤢';
         portalBtn.appendChild(toggleEl);
       }
 
