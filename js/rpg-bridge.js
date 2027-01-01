@@ -570,9 +570,49 @@
       const fxEl = document.getElementById('moyun-rpg-portal-fx');
       if (!portalBtn || !fxEl) return;
 
+      const COMPACT_STORAGE_KEY = 'moyun_rpg_portal_compact';
+      const STUDY_SCREEN_IDS = [
+        'screen-map',
+        'screen-practice',
+        'screen-typing',
+        'screen-falling-game',
+        'screen-stage-quiz'
+      ];
       let rpgLoaded = false;
       let isTransitioning = false;
       let fxAudioCtx = null;
+      let userCompactPref = null;
+      let sessionOverrideHome = false;
+      let manualExpandDuringStudy = false;
+      let wasInStudyMode = false;
+      let compactSyncRaf = 0;
+      let resizeDebounceTimer = null;
+
+      try {
+        const storedPref = localStorage.getItem(COMPACT_STORAGE_KEY);
+        if (storedPref === '1' || storedPref === '0') userCompactPref = storedPref;
+      } catch (_) {}
+
+      let tooltipEl = portalBtn.querySelector('.bm-portal-tooltip');
+      if (!tooltipEl) {
+        tooltipEl = document.createElement('span');
+        tooltipEl.className = 'bm-portal-tooltip';
+        tooltipEl.setAttribute('aria-hidden', 'true');
+        tooltipEl.textContent = '血月宿舍 · Trăng Máu 404';
+        portalBtn.appendChild(tooltipEl);
+      }
+
+      let toggleEl = portalBtn.querySelector('.bm-portal-toggle');
+      if (!toggleEl) {
+        toggleEl = document.createElement('span');
+        toggleEl.setAttribute('role', 'button');
+        toggleEl.setAttribute('tabindex', '0');
+        toggleEl.className = 'bm-portal-toggle';
+        toggleEl.setAttribute('aria-label', 'Thu nhỏ góc phải');
+        toggleEl.setAttribute('title', 'Thu nhỏ góc phải');
+        toggleEl.textContent = '−';
+        portalBtn.appendChild(toggleEl);
+      }
 
       function isPhoneDevice() {
         const ua = navigator.userAgent || '';
@@ -588,6 +628,128 @@
         return !!(window.MoyunAccount && typeof window.MoyunAccount.isProOrAdmin === 'function' && window.MoyunAccount.isProOrAdmin());
       }
 
+      function isElementVisible(el) {
+        if (!el || el.classList.contains('hidden')) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+      }
+
+      function isInStudyOrModalMode() {
+        const setupScreen = document.getElementById('screen-setup');
+        if (setupScreen && setupScreen.classList.contains('hidden')) return true;
+
+        for (let i = 0; i < STUDY_SCREEN_IDS.length; i += 1) {
+          const el = document.getElementById(STUDY_SCREEN_IDS[i]);
+          if (el && !el.classList.contains('hidden')) return true;
+        }
+
+        const body = document.body;
+        if (
+          body.classList.contains('hsk-exam-open')
+          || body.classList.contains('in-fg-playing')
+          || body.classList.contains('moyun-rpg-open')
+          || body.classList.contains('intro-fullscreen-lock')
+        ) {
+          return true;
+        }
+
+        const duelLiveBar = document.getElementById('duel-live-bar');
+        if (duelLiveBar && !duelLiveBar.classList.contains('hidden')) return true;
+        const duelCountdown = document.getElementById('duel-countdown-overlay');
+        if (duelCountdown && !duelCountdown.classList.contains('hidden')) return true;
+
+        const heroBar = document.querySelector('.setup-hero-bar');
+        if (heroBar) {
+          const heroStyle = window.getComputedStyle(heroBar);
+          if (
+            heroStyle.display === 'none'
+            || heroBar.offsetParent === null
+            || heroBar.getBoundingClientRect().height < 10
+          ) {
+            return true;
+          }
+        }
+
+        if (document.querySelector('.modal-backdrop.open, .modal-backdrop.is-open, .hsk-exam-overlay.is-open')) {
+          return true;
+        }
+
+        return false;
+      }
+
+      function wouldOverlapProfileOnHome() {
+        if (window.innerWidth <= 1460) return true;
+        const heroRight = document.querySelector('.hero-top-right');
+        if (heroRight && isElementVisible(heroRight)) {
+          const rect = heroRight.getBoundingClientRect();
+          if (rect.width > 0 && rect.right > window.innerWidth - 246 && rect.top < 96 && rect.bottom > 10) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function syncPortalCompactState() {
+        const inStudy = isInStudyOrModalMode();
+        if (!wasInStudyMode && inStudy) {
+          manualExpandDuringStudy = false;
+        }
+        wasInStudyMode = inStudy;
+
+        const isManualCompact = userCompactPref === '1';
+        const isAutoCompact = inStudy
+          ? !manualExpandDuringStudy
+          : (wouldOverlapProfileOnHome() && !sessionOverrideHome);
+
+        portalBtn.classList.toggle('is-compact', isManualCompact);
+        portalBtn.classList.toggle('is-auto-compact', !isManualCompact && isAutoCompact);
+
+        const compactNow = isManualCompact || isAutoCompact;
+        if (toggleEl) {
+          const label = compactNow ? 'Mở rộng thẻ Trăng Máu' : 'Thu nhỏ góc phải';
+          toggleEl.textContent = compactNow ? '⤢' : '−';
+          toggleEl.setAttribute('title', label);
+          toggleEl.setAttribute('aria-label', label);
+          toggleEl.setAttribute('aria-pressed', String(compactNow));
+        }
+      }
+
+      function scheduleSyncCompact() {
+        if (compactSyncRaf) return;
+        compactSyncRaf = requestAnimationFrame(() => {
+          compactSyncRaf = 0;
+          syncPortalCompactState();
+        });
+      }
+
+      function saveCompactPref(val) {
+        userCompactPref = val;
+        try {
+          localStorage.setItem(COMPACT_STORAGE_KEY, val);
+        } catch (_) {}
+      }
+
+      function handleToggleCompact(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const currentlyCompact = portalBtn.classList.contains('is-compact')
+          || portalBtn.classList.contains('is-auto-compact');
+        const inStudy = isInStudyOrModalMode();
+
+        if (currentlyCompact) {
+          saveCompactPref('0');
+          if (inStudy) manualExpandDuringStudy = true;
+          else sessionOverrideHome = true;
+        } else {
+          saveCompactPref('1');
+          if (inStudy) manualExpandDuringStudy = false;
+          else sessionOverrideHome = false;
+        }
+        syncPortalCompactState();
+      }
+
       function syncPortalAccessUi() {
         const onPhone = isPhoneDevice();
         portalBtn.style.display = onPhone ? 'none' : '';
@@ -595,6 +757,7 @@
         portalBtn.classList.toggle('is-unlocked', unlocked);
         const hintEl = portalBtn.querySelector('.bm-portal-pro-hint');
         if (hintEl) hintEl.style.display = unlocked ? 'none' : '';
+        syncPortalCompactState();
       }
 
       function getPortalOrigin() {
@@ -777,6 +940,14 @@
         isTransitioning = false;
       }
 
+      if (toggleEl) {
+        toggleEl.addEventListener('click', handleToggleCompact);
+        toggleEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            handleToggleCompact(e);
+          }
+        });
+      }
       portalBtn.addEventListener('click', enterBloodMoon);
 
       // Keep Pro badge synced whenever account role pill updates
@@ -786,14 +957,40 @@
         const obs = new MutationObserver(syncPortalAccessUi);
         obs.observe(tierPill, { attributes: true, childList: true, characterData: true, subtree: true });
       }
+
+      if (typeof MutationObserver !== 'undefined') {
+        const compactObs = new MutationObserver(scheduleSyncCompact);
+        const obsOpts = { attributes: true, attributeFilter: ['class', 'style'] };
+        const targets = [
+          document.body,
+          document.getElementById('screen-setup'),
+          document.getElementById('duel-live-bar'),
+          document.getElementById('duel-countdown-overlay'),
+          document.querySelector('.setup-hero-bar')
+        ];
+        STUDY_SCREEN_IDS.forEach((id) => targets.push(document.getElementById(id)));
+        document.querySelectorAll('.modal-backdrop').forEach((el) => targets.push(el));
+        targets.forEach((el) => {
+          if (el) compactObs.observe(el, obsOpts);
+        });
+      }
+
       window.addEventListener('load', syncPortalAccessUi);
-      window.addEventListener('resize', syncPortalAccessUi, { passive: true });
+      window.addEventListener('resize', () => {
+        if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+        resizeDebounceTimer = setTimeout(() => {
+          resizeDebounceTimer = null;
+          scheduleSyncCompact();
+          syncPortalAccessUi();
+        }, 120);
+      }, { passive: true });
       setTimeout(syncPortalAccessUi, 700);
       setTimeout(syncPortalAccessUi, 2000);
 
       window.MoyunRPGPortal = {
         enter: enterBloodMoon,
         exitToHome,
-        syncAccess: syncPortalAccessUi
+        syncAccess: syncPortalAccessUi,
+        syncCompact: syncPortalCompactState
       };
     })();
