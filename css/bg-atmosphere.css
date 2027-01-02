@@ -1,0 +1,88 @@
+/* ============================================================
+   MOYUN LIVING INK-WASH BACKGROUND (HIGH GRAPHICS MODE ONLY)
+   Strictly scoped to html.moyun-bg-high-active.
+   Zero impact on tabs, buttons, cards, modals, header, or portal.
+   Zero filter: blur() — pure GPU transform / opacity / Canvas 2D.
+   ============================================================ */
+
+/* Completely inert & hidden whenever NOT in High mode */
+#moyun-bg-mist,
+#moyun-bg-atmosphere {
+  display: none !important;
+}
+
+/* Active only when js/bg-atmosphere.js confirms mode === "high" */
+html.moyun-bg-high-active #moyun-bg-mist {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+html.moyun-bg-high-active .moyun-mist-band {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--mu-mist-rgb, 194, 148, 52), var(--mu-mist-alpha, 0.075)) 0%,
+    rgba(var(--mu-mist-rgb, 194, 148, 52), calc(var(--mu-mist-alpha, 0.075) * 0.4)) 46%,
+    rgba(var(--mu-mist-rgb, 194, 148, 52), 0) 74%
+  );
+}
+
+html.moyun-bg-high-active .moyun-mist-1 {
+  top: -22vmax;
+  left: -18vmax;
+  width: 68vmax;
+  height: 52vmax;
+  --mu-mist-alpha: 0.075;
+}
+
+html.moyun-bg-high-active .moyun-mist-2 {
+  top: 18vh;
+  right: -24vmax;
+  width: 62vmax;
+  height: 48vmax;
+  --mu-mist-alpha: 0.06;
+}
+
+html.moyun-bg-high-active .moyun-mist-3 {
+  bottom: -24vmax;
+  left: 14vw;
+  width: 72vmax;
+  height: 44vmax;
+  --mu-mist-alpha: 0.055;
+}
+
+html.moyun-bg-high-active #moyun-bg-atmosphere {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Safe transform origins for background art SVGs / canvas while High mode is on */
+html.moyun-bg-high-active #ink-bg-canvas {
+  transform-origin: center center;
+}
+
+html.moyun-bg-high-active .temple-pavilion-svg,
+html.moyun-bg-high-active .starred-book-svg {
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #moyun-bg-mist,
+  #moyun-bg-atmosphere {
+    display: none !important;
+  }
+}
